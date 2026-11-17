@@ -1,0 +1,77 @@
+# Decisions Log
+
+Append new decisions at the bottom under a dated heading. Never rewrite an old entry;
+supersede it with a new one that names the entry it replaces.
+
+## 2026-11-17 — Project setup (decided by the author)
+
+- Numbering: Parts 01-10. Chapters numbered within Parts (1.1, 1.2 ... 10.10).
+  Sections use three levels (1.1.3). Figures: "Figure 1.1.3: caption" (chapter 1.1,
+  figure 3). Cross-references: "see Section 6.6.2".
+- Headings: "# Chapter 1.1 — Title", "## 1.1.3 Section title", "### Subsection".
+- Callouts, each marker on its own line, with a space so Pandoc fenced divs parse them:
+  "::: tip", "::: warning", "::: version", "::: interview", "::: exercise", closed by
+  ":::".
+- Diagrams: ASCII only (no box-drawing characters; PDF fonts may lack them) or Mermaid,
+  under 90 characters wide, each with a figure caption.
+- Each chapter starts with a "::: version" box stating the pinned versions it uses.
+- Every code example that produces output must be saved under examples/<chapter>/ or in
+  acme-orders/, actually run, and its real output pasted into the book. Never guess
+  output.
+- Runnable TypeScript examples use the .mts extension and run directly with Node.js type
+  stripping. Imports use explicit ".mts" extensions.
+- tsconfig: strict, noUncheckedIndexedAccess, noUnusedLocals, erasableSyntaxOnly,
+  allowImportingTsExtensions, noEmit, module "nodenext", target "es2024",
+  lib ["es2024", "esnext.temporal"], types ["node"].
+  erasableSyntaxOnly means: no enums, no namespaces with values, no parameter
+  properties; classes declare fields explicitly.
+- Tests use the built-in node:test runner until Part 10, which introduces Vitest.
+- Money is always integer minor units with explicit, named rounding policies.
+- Dates: instants stored in UTC; calendar values as plain dates/times; Temporal for
+  logic.
+- In code, write emoji and special characters as escape sequences (e.g. "\u{1F44D}").
+- Quiz answers live only in the Answer Key (item 10).
+- One section per writing session. After each section: update progress.md,
+  glossary.md (terms defined in that section), decisions.md (if anything was decided),
+  run scripts/check-book.mjs, commit to git.
+
+## 2026-11-17 — Project setup (added during setup; author to review)
+
+These fill gaps the author's decisions left open. Each one is marked so it can be
+confirmed or replaced.
+
+- Versions: pinned set recorded in course/versions.md. TypeScript stays on 6.0.3, not
+  7.x, because typescript-eslint 8.73.0 declares "typescript <6.1.0" and
+  @nestjs/cli 12.0.13 depends on "typescript ~6.0.2". PostgreSQL 18 (19 is still a
+  release candidate).
+- tsconfig also sets "verbatimModuleSyntax": true. Reason: Node type stripping does not
+  remove plain imports of type-only names, so such an import fails at run time; this
+  option makes tsc require "import type" and catches the mistake before running.
+- Title comments: the first line of every source block names its file, using the
+  language's comment syntax: "// file: examples/1.1/closures.mts",
+  "-- file: acme-orders/db/001-init.sql", "# file: acme-orders/compose.yaml".
+  A fragment that is not a whole file uses "// excerpt: <file> (<what is shown>)".
+  A snippet that exists only in the book (rare) uses "// snippet: <description>".
+- Output blocks: fence tag "text"; the first line is the command that produced the
+  output, prefixed with "$ " (for example "$ node examples/1.1/closures.mts"). This
+  line is the block's title.
+- Figures: an ASCII diagram uses the fence tag "diagram"; a Mermaid diagram uses
+  "mermaid". The line after the closing fence (one blank line allowed) is the caption,
+  "Figure 1.1.3: caption". Images use the caption as alt text. check-book.mjs enforces
+  this.
+- Section files: book/<NN-part-slug>/<chapter>.<section 2 digits>-<slug>.md, for
+  example book/01-javascript-typescript/1.1.03-values-primitives-references.md. Plain
+  string sorting puts 1.10 before 1.2, so the scripts sort with natural (numeric)
+  order. Each file holds exactly one "## X.Y.Z" section; the chapter's first section
+  file also holds the "# Chapter X.Y — Title" heading and the "::: version" box.
+- Mapping chapter anatomy to sections (default; write-section may adjust per chapter
+  and must record it): X.Y.1 = Why this matters + Learning objectives and
+  prerequisites; then one section per core concept; then one section each for the
+  guided lab, common mistakes and debugging clinic, exercises, interview section,
+  self-check quiz, summary/cheat sheet/further reading, and the Answer Key.
+- Examples outside acme-orders/ are type-checked with examples/tsconfig.json, which
+  extends acme-orders/tsconfig.json so both use one set of compiler options. The
+  repository root has a small package.json for TypeScript, @types/node and the book
+  scripts.
+- build-pdf.sh does not use Pandoc's --number-sections, because headings already carry
+  their numbers ("## 1.1.3 ..."); automatic numbering would print them twice.

@@ -1,0 +1,150 @@
+# Outline
+
+Chapters are numbered within Parts. Each chapter's detailed section list (X.Y.1,
+X.Y.2, ...) is added here by write-section before the chapter's first section is
+written, and the addition is recorded in course/decisions.md.
+
+Status of each chapter lives in course/progress.md, not here.
+
+## Part 01 — JavaScript & TypeScript (book/01-javascript-typescript/)
+
+- 1.1 Values, Scope & Closures
+- 1.2 Functions, "this" & Functional Techniques
+- 1.3 Objects, Prototypes, Classes & Proxies
+- 1.4 Types, Coercion, Numbers, Strings & Dates
+- 1.5 Collections, Iterators & Generators
+- 1.6 Asynchronous JavaScript: Event Loop, Promises & Async/Await
+- 1.7 Error Handling, Cancellation & Resource Management
+- 1.8 Modules: ESM, CommonJS & Bundling
+- 1.9 Memory, Garbage Collection & Runtime Performance
+- 1.10 TypeScript Foundations: Structural Typing, Inference & Narrowing
+- 1.11 Generics & Type-Level Programming
+- 1.12 TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation
+
+## Part 02 — React (book/02-react/)
+
+- 2.1 React's Mental Model: Components, JSX & Rendering
+- 2.2 Reconciliation, Keys & Component Identity
+- 2.3 State: useState, useReducer & State Design
+- 2.4 Effects, Refs & Synchronizing with External Systems
+- 2.5 Context, Composition & Component Patterns
+- 2.6 Server State & Data Fetching
+- 2.7 Suspense, Transitions & Concurrent Rendering
+- 2.8 Forms & Actions: useActionState, useOptimistic & Validation
+- 2.9 Client State Management at Scale
+- 2.10 Performance: React Compiler, Memoization & Profiling
+- 2.11 Accessibility, Styling & Design Systems
+
+## Part 03 — Next.js (book/03-nextjs/)
+
+- 3.1 App Router Architecture & Routing
+- 3.2 Server Components, Client Components & Boundaries
+- 3.3 Layouts, Loading, Error & Not-Found UI
+- 3.4 Data Fetching & Rendering Strategies
+- 3.5 Caching: Cache Components, "use cache" & Revalidation
+- 3.6 Server Actions & Mutations
+- 3.7 Route Handlers & Backend-for-Frontend Patterns
+- 3.8 Proxy (Middleware), Authentication & Multi-Tenant Routing
+- 3.9 Metadata, SEO, Internationalization, Images & Fonts
+- 3.10 Performance & Core Web Vitals
+- 3.11 Deployment, Self-Hosting & Production Security
+
+## Part 04 — Node.js (book/04-nodejs/)
+
+- 4.1 Node Architecture: V8, libuv & Event Loop Phases
+- 4.2 Blocking Code, the Thread Pool & Worker Threads
+- 4.3 Buffers, Encodings & Binary Data
+- 4.4 Streams & Backpressure
+- 4.5 File System & Process I/O
+- 4.6 EventEmitter, Async Hooks & AsyncLocalStorage
+- 4.7 HTTP, Networking & the Fetch API
+- 4.8 Configuration, Logging & Error Strategy
+- 4.9 Child Processes, Clustering & Scaling a Node Process
+- 4.10 Diagnostics: Profiling, Heap Snapshots & Memory Leaks
+- 4.11 Graceful Shutdown, Health Checks & Running in Containers
+
+## Part 05 — Express & NestJS (book/05-express-nestjs/)
+
+- 5.1 Express Internals: Middleware, Routing & the Request Lifecycle
+- 5.2 Express Error Handling, Validation & Project Structure
+- 5.3 NestJS Architecture: Modules, Providers & Dependency Injection
+- 5.4 Controllers, DTOs & Validation with Standard Schema
+- 5.5 The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters
+- 5.6 Configuration, Request Context & Multi-Tenancy in NestJS
+- 5.7 Data Access in NestJS
+- 5.8 Background Jobs, Scheduling & Queues
+- 5.9 Microservices & Transports
+- 5.10 NestJS in Production: Observability, Performance & Upgrades
+
+## Part 06 — Databases, Caching & Data Modeling (book/06-databases-caching/)
+
+- 6.1 Relational Fundamentals & Data Modeling
+- 6.2 SQL Mastery: Joins, CTEs, Window Functions & Aggregation
+- 6.3 Schema Design, Constraints & Migrations
+- 6.4 Indexes: How They Work & How to Choose Them
+- 6.5 Query Planning & Performance Tuning
+- 6.6 Transactions, Isolation Levels & MVCC
+- 6.7 Locking, Concurrency Control & Idempotency
+- 6.8 Multi-Tenancy Strategies & Row-Level Security
+- 6.9 ORMs, Query Builders & Connection Pooling
+- 6.10 Replication, Partitioning & Backups
+- 6.11 Caching Patterns & Invalidation
+- 6.12 Redis in Depth
+- 6.13 NoSQL & Search: Document Stores, Key-Value & Full-Text Search
+
+## Part 07 — API Design & Messaging (book/07-api-design-messaging/)
+
+- 7.1 HTTP Semantics for API Designers
+- 7.2 REST Resource Design, Pagination & Filtering
+- 7.3 Errors, Versioning, Idempotency & API Evolution
+- 7.4 OpenAPI, Contracts & Documentation
+- 7.5 GraphQL: Schema Design, Resolvers & Performance
+- 7.6 RPC Styles: tRPC & gRPC
+- 7.7 Real-Time: Polling, SSE & WebSockets
+- 7.8 Webhooks & Third-Party Integrations
+- 7.9 Messaging Fundamentals: Queues, Logs & Delivery Guarantees
+- 7.10 Event-Driven Architecture: Outbox, Sagas & Event Sourcing
+- 7.11 Rate Limiting, Throttling & API Gateways
+
+## Part 08 — Security & Authentication (book/08-security-authentication/)
+
+- 8.1 Threat Modeling & Security Principles
+- 8.2 Injection & Input Handling
+- 8.3 XSS, CSP & Browser Security
+- 8.4 CSRF, CORS, Cookies & the Same-Origin Policy
+- 8.5 SSRF, Deserialization & Server-Side Attacks
+- 8.6 Password Storage, Sessions & Session Security
+- 8.7 Tokens & JWT: Design and Pitfalls
+- 8.8 OAuth 2 & OpenID Connect
+- 8.9 MFA, Passkeys & WebAuthn
+- 8.10 Authorization Models: RBAC, ABAC & ReBAC
+- 8.11 Secrets, Cryptography Basics & Data Protection
+- 8.12 Supply-Chain Security, Audit Logging & Compliance
+
+## Part 09 — System Design (Backend + Frontend) (book/09-system-design/)
+
+- 9.1 The System Design Method & Interview Framework
+- 9.2 Estimation & Capacity Planning
+- 9.3 Load Balancing, Reverse Proxies & CDNs
+- 9.4 Scaling Data: Replication, Sharding & Consistency
+- 9.5 Distributed Systems Fundamentals: CAP, PACELC, Consensus & Clocks
+- 9.6 Reliability Patterns: Timeouts, Retries, Circuit Breakers & Bulkheads
+- 9.7 Observability: Logs, Metrics, Traces & SLOs
+- 9.8 Deployment Strategies & Infrastructure
+- 9.9 Frontend Architecture: Rendering Strategies & Performance Budgets
+- 9.10 Frontend at Scale: Micro-Frontends, Monorepos & Design Systems
+- 9.11 Case Studies: Rate Limiter, Notification System, News Feed & Search
+- 9.12 Capstone: Designing Acme Orders at Scale
+
+## Part 10 — Testing & Code Quality (book/10-testing-code-quality/)
+
+- 10.1 Testing Strategy & Philosophy
+- 10.2 Unit Testing & Test Doubles
+- 10.3 Integration Testing with Real Dependencies
+- 10.4 Testing APIs & Contracts
+- 10.5 Testing React Components
+- 10.6 End-to-End Testing with Playwright
+- 10.7 Performance, Load & Security Testing
+- 10.8 Code Quality: Linting, Formatting, Types & Code Review
+- 10.9 Refactoring, Clean Architecture & Technical Debt
+- 10.10 CI/CD, Quality Gates & Release Engineering

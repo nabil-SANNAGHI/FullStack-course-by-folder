@@ -1,0 +1,177 @@
+# Progress
+
+Next: 1.1.1
+
+Statuses: not started | in progress (last section done) | drafted | reviewed.
+Update this file at the end of every writing session.
+
+## Section log
+
+| Date | Section | File | Notes |
+| --- | --- | --- | --- |
+
+## Chapters
+
+
+### Part 01 — JavaScript & TypeScript
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 1.1 | Values, Scope & Closures | not started |
+| 1.2 | Functions, "this" & Functional Techniques | not started |
+| 1.3 | Objects, Prototypes, Classes & Proxies | not started |
+| 1.4 | Types, Coercion, Numbers, Strings & Dates | not started |
+| 1.5 | Collections, Iterators & Generators | not started |
+| 1.6 | Asynchronous JavaScript: Event Loop, Promises & Async/Await | not started |
+| 1.7 | Error Handling, Cancellation & Resource Management | not started |
+| 1.8 | Modules: ESM, CommonJS & Bundling | not started |
+| 1.9 | Memory, Garbage Collection & Runtime Performance | not started |
+| 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | not started |
+| 1.11 | Generics & Type-Level Programming | not started |
+| 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | not started |
+
+### Part 02 — React
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 2.1 | React's Mental Model: Components, JSX & Rendering | not started |
+| 2.2 | Reconciliation, Keys & Component Identity | not started |
+| 2.3 | State: useState, useReducer & State Design | not started |
+| 2.4 | Effects, Refs & Synchronizing with External Systems | not started |
+| 2.5 | Context, Composition & Component Patterns | not started |
+| 2.6 | Server State & Data Fetching | not started |
+| 2.7 | Suspense, Transitions & Concurrent Rendering | not started |
+| 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | not started |
+| 2.9 | Client State Management at Scale | not started |
+| 2.10 | Performance: React Compiler, Memoization & Profiling | not started |
+| 2.11 | Accessibility, Styling & Design Systems | not started |
+
+### Part 03 — Next.js
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 3.1 | App Router Architecture & Routing | not started |
+| 3.2 | Server Components, Client Components & Boundaries | not started |
+| 3.3 | Layouts, Loading, Error & Not-Found UI | not started |
+| 3.4 | Data Fetching & Rendering Strategies | not started |
+| 3.5 | Caching: Cache Components, "use cache" & Revalidation | not started |
+| 3.6 | Server Actions & Mutations | not started |
+| 3.7 | Route Handlers & Backend-for-Frontend Patterns | not started |
+| 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | not started |
+| 3.9 | Metadata, SEO, Internationalization, Images & Fonts | not started |
+| 3.10 | Performance & Core Web Vitals | not started |
+| 3.11 | Deployment, Self-Hosting & Production Security | not started |
+
+### Part 04 — Node.js
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 4.1 | Node Architecture: V8, libuv & Event Loop Phases | not started |
+| 4.2 | Blocking Code, the Thread Pool & Worker Threads | not started |
+| 4.3 | Buffers, Encodings & Binary Data | not started |
+| 4.4 | Streams & Backpressure | not started |
+| 4.5 | File System & Process I/O | not started |
+| 4.6 | EventEmitter, Async Hooks & AsyncLocalStorage | not started |
+| 4.7 | HTTP, Networking & the Fetch API | not started |
+| 4.8 | Configuration, Logging & Error Strategy | not started |
+| 4.9 | Child Processes, Clustering & Scaling a Node Process | not started |
+| 4.10 | Diagnostics: Profiling, Heap Snapshots & Memory Leaks | not started |
+| 4.11 | Graceful Shutdown, Health Checks & Running in Containers | not started |
+
+### Part 05 — Express & NestJS
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 5.1 | Express Internals: Middleware, Routing & the Request Lifecycle | not started |
+| 5.2 | Express Error Handling, Validation & Project Structure | not started |
+| 5.3 | NestJS Architecture: Modules, Providers & Dependency Injection | not started |
+| 5.4 | Controllers, DTOs & Validation with Standard Schema | not started |
+| 5.5 | The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters | not started |
+| 5.6 | Configuration, Request Context & Multi-Tenancy in NestJS | not started |
+| 5.7 | Data Access in NestJS | not started |
+| 5.8 | Background Jobs, Scheduling & Queues | not started |
+| 5.9 | Microservices & Transports | not started |
+| 5.10 | NestJS in Production: Observability, Performance & Upgrades | not started |
+
+### Part 06 — Databases, Caching & Data Modeling
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 6.1 | Relational Fundamentals & Data Modeling | not started |
+| 6.2 | SQL Mastery: Joins, CTEs, Window Functions & Aggregation | not started |
+| 6.3 | Schema Design, Constraints & Migrations | not started |
+| 6.4 | Indexes: How They Work & How to Choose Them | not started |
+| 6.5 | Query Planning & Performance Tuning | not started |
+| 6.6 | Transactions, Isolation Levels & MVCC | not started |
+| 6.7 | Locking, Concurrency Control & Idempotency | not started |
+| 6.8 | Multi-Tenancy Strategies & Row-Level Security | not started |
+| 6.9 | ORMs, Query Builders & Connection Pooling | not started |
+| 6.10 | Replication, Partitioning & Backups | not started |
+| 6.11 | Caching Patterns & Invalidation | not started |
+| 6.12 | Redis in Depth | not started |
+| 6.13 | NoSQL & Search: Document Stores, Key-Value & Full-Text Search | not started |
+
+### Part 07 — API Design & Messaging
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 7.1 | HTTP Semantics for API Designers | not started |
+| 7.2 | REST Resource Design, Pagination & Filtering | not started |
+| 7.3 | Errors, Versioning, Idempotency & API Evolution | not started |
+| 7.4 | OpenAPI, Contracts & Documentation | not started |
+| 7.5 | GraphQL: Schema Design, Resolvers & Performance | not started |
+| 7.6 | RPC Styles: tRPC & gRPC | not started |
+| 7.7 | Real-Time: Polling, SSE & WebSockets | not started |
+| 7.8 | Webhooks & Third-Party Integrations | not started |
+| 7.9 | Messaging Fundamentals: Queues, Logs & Delivery Guarantees | not started |
+| 7.10 | Event-Driven Architecture: Outbox, Sagas & Event Sourcing | not started |
+| 7.11 | Rate Limiting, Throttling & API Gateways | not started |
+
+### Part 08 — Security & Authentication
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 8.1 | Threat Modeling & Security Principles | not started |
+| 8.2 | Injection & Input Handling | not started |
+| 8.3 | XSS, CSP & Browser Security | not started |
+| 8.4 | CSRF, CORS, Cookies & the Same-Origin Policy | not started |
+| 8.5 | SSRF, Deserialization & Server-Side Attacks | not started |
+| 8.6 | Password Storage, Sessions & Session Security | not started |
+| 8.7 | Tokens & JWT: Design and Pitfalls | not started |
+| 8.8 | OAuth 2 & OpenID Connect | not started |
+| 8.9 | MFA, Passkeys & WebAuthn | not started |
+| 8.10 | Authorization Models: RBAC, ABAC & ReBAC | not started |
+| 8.11 | Secrets, Cryptography Basics & Data Protection | not started |
+| 8.12 | Supply-Chain Security, Audit Logging & Compliance | not started |
+
+### Part 09 — System Design
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 9.1 | The System Design Method & Interview Framework | not started |
+| 9.2 | Estimation & Capacity Planning | not started |
+| 9.3 | Load Balancing, Reverse Proxies & CDNs | not started |
+| 9.4 | Scaling Data: Replication, Sharding & Consistency | not started |
+| 9.5 | Distributed Systems Fundamentals: CAP, PACELC, Consensus & Clocks | not started |
+| 9.6 | Reliability Patterns: Timeouts, Retries, Circuit Breakers & Bulkheads | not started |
+| 9.7 | Observability: Logs, Metrics, Traces & SLOs | not started |
+| 9.8 | Deployment Strategies & Infrastructure | not started |
+| 9.9 | Frontend Architecture: Rendering Strategies & Performance Budgets | not started |
+| 9.10 | Frontend at Scale: Micro-Frontends, Monorepos & Design Systems | not started |
+| 9.11 | Case Studies: Rate Limiter, Notification System, News Feed & Search | not started |
+| 9.12 | Capstone: Designing Acme Orders at Scale | not started |
+
+### Part 10 — Testing & Code Quality
+
+| Chapter | Title | Status |
+| --- | --- | --- |
+| 10.1 | Testing Strategy & Philosophy | not started |
+| 10.2 | Unit Testing & Test Doubles | not started |
+| 10.3 | Integration Testing with Real Dependencies | not started |
+| 10.4 | Testing APIs & Contracts | not started |
+| 10.5 | Testing React Components | not started |
+| 10.6 | End-to-End Testing with Playwright | not started |
+| 10.7 | Performance, Load & Security Testing | not started |
+| 10.8 | Code Quality: Linting, Formatting, Types & Code Review | not started |
+| 10.9 | Refactoring, Clean Architecture & Technical Debt | not started |
+| 10.10 | CI/CD, Quality Gates & Release Engineering | not started |

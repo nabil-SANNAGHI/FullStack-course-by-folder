@@ -1,0 +1,19 @@
+{
+  "name": "senior-fullstack-course-book",
+  "private": true,
+  "type": "module",
+  "description": "Book sources, examples and scripts for Senior Full-Stack Developer: The Complete Course",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check": "node scripts/check-book.mjs",
+    "words": "node scripts/word-count.mjs",
+    "pdf": "bash scripts/build-pdf.sh",
+    "typecheck:examples": "tsc -p examples/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "6.0.3"
+  }
+}

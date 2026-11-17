@@ -1,0 +1,4 @@
+{
+  "extends": "../acme-orders/tsconfig.json",
+  "include": ["**/*.mts"]
+}
