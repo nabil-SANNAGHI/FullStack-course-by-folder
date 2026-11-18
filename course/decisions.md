@@ -361,3 +361,19 @@ Key.
   note as an implementation detail. The O(n^3) figure for general tree diffing is
   attributed to the legacy React documentation (legacy.reactjs.org "Reconciliation",
   listed for 2.2.11 further reading).
+
+## 2026-11-18 — Section 2.2.3 example choices
+
+- identity-position.tsx shows a mount through `useState(hint)` written to a
+  `data-mount-hint` attribute (no setter, no logging during render), and adds a third
+  variant (SummaryPanel: a `false` sibling before the field keeps its slot) to back the
+  "rendering nothing keeps a slot" rule with real output.
+- happy-dom 21.0.4 supports `input.focus()` and `document.activeElement` once the
+  container is appended to `document.body`; after the nested-definition remount the
+  active element is BODY (verified in identity-nested-definition.tsx). The 2.2 plan's
+  "not verified yet" item for focus is resolved.
+- Both mistakes are runtime bugs, so nothing was added under examples/2.2/broken/; no
+  compiler errors are quoted. Calling a component as a function is stated in prose
+  only (cross-reference to 2.1.8), without an example. No discrepancy with react.dev
+  "Preserving and Resetting State" was observed, so no `::: version` note.
+- Glossary: mount, unmount and remount get one row each.
