@@ -1,0 +1,11 @@
+// file: acme-orders/web/tsconfig.json
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "esnext.temporal", "dom", "dom.iterable"]
+  },
+  "include": ["src", "test", "vite.config.ts"]
+}

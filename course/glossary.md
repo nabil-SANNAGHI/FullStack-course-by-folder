@@ -20,3 +20,4 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | pure rendering (idempotent components) | 2.1.6 | A component returns the same elements for the same props and performs no side effects while rendering, so calling it again changes nothing. |
 | side effect | 2.1.6 | A change a function makes that is visible outside it (writing outer variables, mutating inputs, DOM, logging, requests); forbidden during render. |
 | Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds. |
+| Vite (dev server, build) | 2.1.7 | A build tool for web apps: its dev server compiles each module on request and updates the open page on save; `vite build` bundles the app for production into dist/. |

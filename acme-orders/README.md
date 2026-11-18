@@ -1,9 +1,10 @@
 # Acme Orders
 
 The running project of the course: a multi-tenant ordering platform. Each chapter's
-guided lab extends it. Nothing beyond the health check exists yet.
+guided lab extends it. It has a health check (src/) and a Vite + React web app (web/).
 
-- `npm test` runs the node:test suite (`src/**/*.test.mts`).
-- `npm run typecheck` runs `tsc` with the strict settings in tsconfig.json.
+- `npm test` runs the node:test suite (`src/` and `web/` tests) through tsx.
+- `npm run typecheck` runs `tsc` on src/ and `tsc -p web` on the web app.
+- `npm run dev:web` starts the Vite dev server; `npm run build:web` builds web/dist/.
 
 Requires Node.js 26 (TypeScript files run directly through type stripping).

@@ -207,3 +207,26 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   written later and would naturally own it (Chapter 1.2, functional techniques). The
   Part 01 plan must either treat 2.1.6's definition as a later refresher and move
   ownership to 1.2 (updating the glossary row), or not re-define it.
+
+## 2026-11-18 — Section 2.1.7 lab toolchain
+
+- web/ is a separate TypeScript project: web/tsconfig.json extends acme-orders/tsconfig.json
+  and adds jsx "react-jsx", module "esnext", moduleResolution "bundler" and the DOM libs;
+  it includes src, test and vite.config.ts. `npm run typecheck` is `tsc && tsc -p web`.
+  acme-orders/tsconfig.json is unchanged (src only, no DOM types).
+- Tests run with the tsx CLI: `tsx --tsconfig web/tsconfig.json --test
+  "{src,web}/**/*.test.*"`. Verified: tsx applies a tsconfig's jsx option only to files
+  that config includes, so `node --import tsx --test` from acme-orders/ compiled the web
+  tests with the classic transform and they failed (React is not defined). Later chapters
+  keep this script; web tests must stay under web/src or web/test.
+- Vite runs with the project root as a CLI argument (`vite web`, `vite build web`); the
+  config is found in web/vite.config.ts (checked with `--debug`: vite:react-* plugins
+  loaded). Output goes to web/dist/ (ignored by the root .gitignore). Config shape:
+  `defineConfig({ plugins: [react()] })` with Vite 8.3.8 and @vitejs/plugin-react 6.3.0.
+- package.json is shown in the book as real `npm pkg get scripts dependencies
+  devDependencies` output, because JSON cannot carry a title comment. web/index.html
+  starts with an HTML title comment (`<!-- file: ... -->`) and uses the fence tag `html`
+  (not in the style guide's tag list; check-book accepts it). web/tsconfig.json carries a
+  `// file:` comment (tsconfig allows comments).
+- money.ts formats integer minor units by building an exact decimal string and passing
+  it to Intl.NumberFormat.format (ES2023 string input); no floating-point arithmetic.

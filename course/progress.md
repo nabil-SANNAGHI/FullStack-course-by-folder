@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.1.7
+Next: 2.1.8
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -16,6 +16,7 @@ Update this file at the end of every writing session.
 | 2026-11-18 | 2.1.4 | book/02-react/2.1.04-props-and-children.md | Core: props, typing, destructuring and defaults, read-only props (dev freeze vs production), children and ReactNode; 649 prose words (budget 600); examples props-children.tsx, props-readonly.tsx (also run with NODE_ENV=production); terms: props, children prop |
 | 2026-11-18 | 2.1.5 | book/02-react/2.1.05-rendering-and-the-root.md | Core: trigger, render, commit; createRoot and root.render; re-render keeps the same DOM node; server vs client output and hydration (term only); Figure 2.1.1; 760 prose words (budget 700); examples render-commit.tsx, server-vs-client.tsx; terms: rendering, render phase, commit phase, root (createRoot), hydration |
 | 2026-11-18 | 2.1.6 | book/02-react/2.1.06-pure-rendering-strict-mode.md | Core: side effects, pure rendering, local mutation, Strict Mode double render (dev only, shown with NODE_ENV=production), fix from props; 626 prose words (budget 600); examples impure-render.tsx (also run with NODE_ENV=production), pure-render.tsx; terms: side effect, pure rendering (idempotent components), Strict Mode |
+| 2026-11-18 | 2.1.7 | book/02-react/2.1.07-lab-app-shell-catalog.md | Lab: Vite 8 + React app shell and static catalog in acme-orders/web/ (money.ts, ProductCard, ProductList, App, main.tsx, render helper, 5 web tests); 688 prose words (budget 650); npm run typecheck, npm test (6 pass) and npm run build:web run with real output; terms: Vite (dev server, build) |
 
 ## Chapters
 
