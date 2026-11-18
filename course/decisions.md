@@ -163,3 +163,11 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   the compiled `jsx()` call shown in the text is real output, not hand-typed.
 - jsx-expressions.tsx and jsx-escaping.tsx use renderToStaticMarkup (no `<!-- -->`
   markers) so output lines stay within 90 characters; the text names it in one sentence.
+
+## 2026-11-18 — Section 2.1.4 example choices
+
+- props-readonly.tsx is also run with `NODE_ENV=production` to show, with real output,
+  that React freezes props only in development; the section adds a `::: version` note.
+- The TypeScript error for assigning to a `Readonly` prop is quoted in prose from a real
+  tsc run on a scratch file (not kept), not from a saved example.
+- "Composition" is only named with a forward reference to Chapter 2.5 (its owner).

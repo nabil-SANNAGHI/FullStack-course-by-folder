@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.1.4
+Next: 2.1.5
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -13,6 +13,7 @@ Update this file at the end of every writing session.
 | 2026-11-18 | 2.1.1 | book/02-react/2.1.01-why-this-matters.md | Chapter heading, version box, scenario, objectives, prerequisites; 495 prose words (budget 400); no terms, no examples |
 | 2026-11-18 | 2.1.2 | book/02-react/2.1.02-components-and-elements.md | Core: components and React elements; 564 prose words (budget 600); examples element-object.tsx, first-component.tsx; terms: component (function component), React element |
 | 2026-11-18 | 2.1.3 | book/02-react/2.1.03-jsx-and-the-transform.md | Core: JSX, the automatic JSX transform, expressions, conditions, lists, the `0` pitfall, escaping; 699 prose words (budget 700); examples jsx-runtime.tsx, jsx-expressions.tsx, jsx-escaping.tsx; terms: JSX, JSX transform, JSX escaping of text |
+| 2026-11-18 | 2.1.4 | book/02-react/2.1.04-props-and-children.md | Core: props, typing, destructuring and defaults, read-only props (dev freeze vs production), children and ReactNode; 649 prose words (budget 600); examples props-children.tsx, props-readonly.tsx (also run with NODE_ENV=production); terms: props, children prop |
 
 ## Chapters
 
