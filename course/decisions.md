@@ -230,3 +230,13 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   `// file:` comment (tsconfig allows comments).
 - money.ts formats integer minor units by building an exact decimal string and passing
   it to Intl.NumberFormat.format (ES2023 string input); no floating-point arithmetic.
+
+## 2026-11-18 — Section 2.1.8 broken examples
+
+- Broken React files for Chapter 2.1 are type-checked with their own config,
+  examples/2.1/broken/tsconfig.json (extends examples/tsconfig.react.json, includes
+  *.tsx, empty exclude), run as `npx tsc -p examples/2.1/broken`. It keeps the examples'
+  strict settings, so the book shows the errors readers would see in the project.
+- tsc error lines longer than 90 characters are wrapped with `| fold -s -w 90`; the pipe
+  appears in the command line and the text says it only wraps lines. Trailing spaces
+  left by fold are trimmed.
