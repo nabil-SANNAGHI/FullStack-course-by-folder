@@ -278,3 +278,12 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   whose comments state the chapter's rules, shown with its real output, so the rules
   cost code words, not prose words. Further reading lists only the pages named in the
   chapter plan, each fetched on 2026-11-18; the React reference pages share one bullet.
+
+## 2026-11-18 — Section 2.1.13 answer key
+
+- Exercise solutions live in examples/2.1/solutions/ (as planned in 2.1.9). The
+  OrderSummary solution renders the discount row as a single `<p>` instead of a
+  `dt`/`dd` pair, to avoid a Fragment (taught in Chapter 2.2). The `tone="error"`
+  compile error is explained in prose only (no broken file), so the 2.1.8 tsc output for
+  examples/2.1/broken/ stays unchanged. The challenge test prints the impure renders
+  with `t.diagnostic` so they appear at a fixed place in the test report.

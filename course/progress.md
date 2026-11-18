@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.1.13
+Next: 2.2.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -22,6 +22,7 @@ Update this file at the end of every writing session.
 | 2026-11-18 | 2.1.10 | book/02-react/2.1.10-interview.md | Interview: 8 questions in `::: interview` callouts (element vs component, JSX compile target, render vs commit, purity, Strict Mode, escaping vs XSS, props vs state, hydration), each with model answer and follow-up; 437 prose words (budget 400); no examples; no terms; follow-up notes for 2.1.13 in chapter plan |
 | 2026-11-18 | 2.1.11 | book/02-react/2.1.11-quiz.md | Quiz: 9 questions, no answers (answers in 2.1.13); 3 "what does this print" questions run from examples/2.1/quiz/ (q1-element.tsx, q3-stock.tsx, q4-escaping.tsx); real output and answer notes in chapter plan under "Quiz answer notes"; 142 prose words (budget 150); no terms |
 | 2026-11-18 | 2.1.12 | book/02-react/2.1.12-summary.md | Summary of 2.1.2-2.1.7, one-page cheat sheet (examples/2.1/cheat-sheet.tsx, run with real output), further reading (11 react.dev, typescriptlang.org and vite.dev links, each fetched 2026-11-18); 199 prose words (budget 200); no terms |
+| 2026-11-18 | 2.1.13 | book/02-react/2.1.13-answer-key.md | Answer key: 9 quiz answers (quiz files re-run, outputs match the plan notes), 3 exercise solutions in examples/2.1/solutions/ (ex-badge.tsx, ex-order-summary.tsx, ex-pure.test.tsx: 4 tests pass), 8 interview follow-up notes; 436 prose words (budget 400); chapter total 6,264 prose words; no terms |
 
 ## Chapters
 
