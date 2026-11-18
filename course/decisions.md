@@ -271,3 +271,10 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   questions lives in examples/2.1/quiz/ and is shown without output; the real output,
   intended answers and one-line explanations are in course/plans/chapter-2.1.md under
   "Quiz answer notes" for the Answer Key (2.1.13).
+
+## 2026-11-18 — Section 2.1.12 summary format
+
+- The cheat sheet is one runnable, type-checked file (examples/2.1/cheat-sheet.tsx)
+  whose comments state the chapter's rules, shown with its real output, so the rules
+  cost code words, not prose words. Further reading lists only the pages named in the
+  chapter plan, each fetched on 2026-11-18; the React reference pages share one bullet.
