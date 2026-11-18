@@ -348,3 +348,16 @@ Key.
   automatic-mode decision): interview 950 (11 questions), Answer Key 700, core 2,950.
 - A probe showed `<><Child /></>` -> `[<Child />]` resetting state in React 19.3.1, which
   differs from the react.dev Fragment caveat; 2.2.4 prints only its own real results.
+
+## 2026-11-18 — Section 2.2.2 example choices
+
+- happy-dom 21.0.4 delivers MutationObserver records to the callback during `act`, so
+  `observer.takeRecords()` after `act` returned an empty list (verified with a probe).
+  render-no-commit.tsx therefore collects records in the callback; real output shows no
+  mutations for identical output and one `characterData` mutation for changed text.
+- The type-change mistake (reconcile-type-change.tsx) is a runtime bug, so it lives in
+  examples/2.2/, not broken/; no compiler errors are quoted in 2.2.2.
+- No discrepancy with react.dev found for the two heuristics; fiber gets a `::: version`
+  note as an implementation detail. The O(n^3) figure for general tree diffing is
+  attributed to the legacy React documentation (legacy.reactjs.org "Reconciliation",
+  listed for 2.2.11 further reading).
