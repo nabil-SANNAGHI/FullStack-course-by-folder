@@ -263,3 +263,11 @@ cheat sheet and further reading; 2.1.13 Answer Key.
 
 - Confirmed by the author: exercise solutions live in examples/X.Y/solutions/ (not in
   examples/X.Y/), for every chapter.
+
+## 2026-11-18 — Section 2.1.11 quiz format
+
+- 2.1.11 holds 9 numbered questions (bold number, short-answer form, no multiple-choice
+  options, to stay within the 150-word budget). Code for "what does this print"
+  questions lives in examples/2.1/quiz/ and is shown without output; the real output,
+  intended answers and one-line explanations are in course/plans/chapter-2.1.md under
+  "Quiz answer notes" for the Answer Key (2.1.13).

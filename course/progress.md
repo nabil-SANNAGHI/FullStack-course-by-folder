@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.1.11
+Next: 2.1.12
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -20,6 +20,7 @@ Update this file at the end of every writing session.
 | 2026-11-18 | 2.1.8 | book/02-react/2.1.08-debugging-clinic.md | Clinic: falsy `0` with `&&`, lowercase component name (real tsc error from examples/2.1/broken/), impure shared list doubled under Strict Mode, mutating props and calling a component as a function (named, cross-referenced); 372 prose words (budget 400); examples clinic-falsy-zero.tsx, clinic-impure-list.tsx, broken/lowercase-component.tsx; no terms |
 | 2026-11-18 | 2.1.9 | book/02-react/2.1.09-exercises.md | Exercises: guided Badge, independent OrderSummary (no `0` leak, minor units), challenge purity test (server vs client); 197 prose words (budget 200); no examples (solutions in 2.1.13, notes in chapter plan); no terms |
 | 2026-11-18 | 2.1.10 | book/02-react/2.1.10-interview.md | Interview: 8 questions in `::: interview` callouts (element vs component, JSX compile target, render vs commit, purity, Strict Mode, escaping vs XSS, props vs state, hydration), each with model answer and follow-up; 437 prose words (budget 400); no examples; no terms; follow-up notes for 2.1.13 in chapter plan |
+| 2026-11-18 | 2.1.11 | book/02-react/2.1.11-quiz.md | Quiz: 9 questions, no answers (answers in 2.1.13); 3 "what does this print" questions run from examples/2.1/quiz/ (q1-element.tsx, q3-stock.tsx, q4-escaping.tsx); real output and answer notes in chapter plan under "Quiz answer notes"; 142 prose words (budget 150); no terms |
 
 ## Chapters
 

@@ -305,3 +305,52 @@ only Chapter 2.1 material.
 8. Purity and hydration: the client must produce the same output as the server HTML
    for the nodes to be reused; an impure component can give different output on each
    render (2.1.5, 2.1.6, exercise challenge in 2.1.9).
+
+## Quiz answer notes
+
+Added 2026-11-18 by Section 2.1.11, for the quiz answers in 2.1.13. Code questions were
+run from the repository root with Node 26.13.1 and React 19.3.1; the output below is
+real (paste it into 2.1.13 with the command line).
+
+1. Code: examples/2.1/quiz/q1-element.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.1/quiz/q1-element.tsx
+   function { name: 'Ada' }
+   ```
+   Explanation: JSX creates an element whose `type` is the component function itself;
+   React has not called `Greeting`, so there is no `<p>` yet (2.1.2).
+2. `jsx("p", { children: "Hi" })` imported from `react/jsx-runtime` (automatic
+   transform); attributes and children go into one props object (2.1.3).
+3. Code: examples/2.1/quiz/q3-stock.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.1/quiz/q3-stock.tsx
+   <p>In stock<b>: 3</b></p>
+   <p>In stock0</p>
+   ```
+   Explanation: `0 && ...` evaluates to `0`, and React renders numbers as text; fix
+   with `count > 0 &&` or a ternary (2.1.3, 2.1.8).
+4. Code: examples/2.1/quiz/q4-escaping.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.1/quiz/q4-escaping.tsx
+   <h2 title="&lt;i&gt;Mug&lt;/i&gt;">&lt;i&gt;Mug&lt;/i&gt;</h2>
+   ```
+   Explanation: React escapes strings in both children and attribute values, so the
+   markup shows as text and no `<i>` element is created (2.1.3).
+5. JSX treats a lowercase tag as a built-in HTML element (the string "productCard"),
+   not a reference to the function; tsc reports TS2339 (property does not exist on
+   type 'JSX.IntrinsicElements', real error in 2.1.8); rename to `ProductCard`
+   (2.1.2, 2.1.8).
+6. The commit phase changes the DOM; the render phase only calls components. A
+   re-render with new props keeps the same DOM node and updates only what differs
+   (render-commit.tsx node identity, 2.1.5).
+7. Development: props are frozen, so the assignment throws `TypeError: Cannot assign to
+   read only property 'title' ...` (ES modules are strict). Production: no freeze, the
+   assignment silently succeeds and the bug ships; typing props as `Readonly<...>`
+   catches it at compile time (2.1.4).
+8. Strict Mode calls each component twice per render in development to expose
+   impurity; the counter is a side effect on a value from outside the render, so it
+   runs twice. The fix is a pure component computing from props; Strict Mode does
+   nothing in production builds (2.1.6, impure-render.tsx).
+9. `hydrateRoot` attaches React to the DOM nodes the server HTML already created and
+   reuses them; `createRoot` builds new nodes. Hydration needs the client render to
+   match the server output, which purity ensures (2.1.5, 2.1.6).
