@@ -171,3 +171,10 @@ cheat sheet and further reading; 2.1.13 Answer Key.
 - The TypeScript error for assigning to a `Readonly` prop is quoted in prose from a real
   tsc run on a scratch file (not kept), not from a saved example.
 - "Composition" is only named with a forward reference to Chapter 2.5 (its owner).
+
+## 2026-11-18 — Reproducible error output
+
+- Code that intentionally fails to compile lives in examples/X.Y/broken/, excluded
+  from npm run typecheck:examples, so every quoted compiler error can be reproduced.
+  Section 2.1.4 quotes a tsc error from a deleted scratch file; the Chapter 2.1 review
+  must save that file under examples/2.1/broken/ and re-capture the error.

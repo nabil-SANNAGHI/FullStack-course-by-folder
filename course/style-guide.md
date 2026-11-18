@@ -140,6 +140,11 @@ counter: 2
   React examples (Part 02) are .tsx and run with `node --import tsx examples/2.1/x.tsx`;
   tsx reads the JSX setting from the root tsconfig.json, so they fail from other folders.
   In acme-orders/, run its own scripts from acme-orders/.
+- Compiler and type errors shown in the book are output too. The file that produces
+  them is saved under examples/X.Y/broken/ (excluded from npm run typecheck:examples)
+  and the error is captured with `npx tsc --noEmit -p examples/tsconfig.react.json`
+  style commands or `npx tsc --noEmit --jsx react-jsx <file>`; the title line shows the
+  command used. Never quote an error from a deleted scratch file.
 - If output varies between runs (timestamps, ids, timings), say so and explain which
   parts vary.
 
