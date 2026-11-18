@@ -377,3 +377,20 @@ Key.
   only (cross-reference to 2.1.8), without an example. No discrepancy with react.dev
   "Preserving and Resetting State" was observed, so no `::: version` note.
 - Glossary: mount, unmount and remount get one row each.
+
+## 2026-11-18 — Section 2.2.4 example choices
+
+- Fragment identity re-tested carefully (React 19.3.1, happy-dom 21.0.4, client render
+  with `act`, child inside a component, at the root and inside a `<div>`, with and
+  without keys). `<><Child /></>` -> `[<Child />]` (unkeyed) KEEPS state, in agreement
+  with the caveat on react.dev/reference/react/Fragment. The chapter plan's earlier
+  probe result (reset) was not reproduced; the plan's probe also reported
+  `[<Child />]` -> `<><><Child /></></>` resetting, which is the documented two-level
+  case and may have been confused with it. A keyed one-element array and a second
+  Fragment level both reset. fragment-identity.tsx prints these four cases; the
+  `::: version` note names the react.dev page and says the results agree with it.
+- The unkeyed-array case prints React's missing-key warning on stderr; 2.2.4 hides it
+  with `2>/dev/null` (shown in the command) and leaves reading the warning to 2.2.7.
+- key-as-prop error captured from examples/2.2/broken/ (new tsconfig.json, a copy of the
+  2.1 pattern): TS2339 "Property 'key' does not exist on type 'CartRowProps'".
+- Prose 918 words against a budget of 850 (within 10%).

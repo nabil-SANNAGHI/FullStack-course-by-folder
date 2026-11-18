@@ -10,10 +10,12 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | component (function component) | 2.1.2 | A function that takes one props object and returns React elements describing UI; its name starts with a capital letter. |
 | component identity | 2.2.3 | What React uses to match a component across renders: its type (compared with ===) plus its position (slot) among its parent's children, plus its key; same identity keeps DOM nodes and state. |
 | fiber | 2.2.2 | React's internal record for one mounted component or DOM node (type, props, DOM node, remembered values) that new elements are compared against; an implementation detail, not a public API. |
+| Fragment | 2.2.4 | `<>...</>` or `<Fragment>`: groups children without adding a DOM node; only `<Fragment key={id}>` can carry a key (for example dt/dd pairs in a list). |
 | hydration | 2.1.5 | Attaching React to HTML the server already sent (hydrateRoot), reusing those DOM nodes instead of creating new ones; term only in 2.1. |
 | JSX | 2.1.3 | A syntax extension to JavaScript for writing React elements as tags; compiled to function calls before it runs. |
 | JSX escaping of text | 2.1.3 | React renders embedded strings as text, replacing characters such as < > and " with entities in children and attribute values. |
 | JSX transform | 2.1.3 | The compile step that rewrites JSX tags into calls; the automatic runtime calls jsx() from react/jsx-runtime (tsconfig "jsx": "react-jsx"). |
+| key | 2.2.4 | A string or number on an element that identifies it among its siblings; React matches list children by key, then type; must be unique among siblings, stable, taken from the data, and is not passed to the component as a prop. |
 | mount | 2.2.3 | A component appearing at a place in the tree for the first time: React creates its DOM nodes and state; useState reads its initial value only then. |
 | props | 2.1.4 | The single, read-only object React passes to a component; JSX attributes become its fields; typed with a TypeScript type. |
 | pure rendering (idempotent components) | 2.1.6 | A component returns the same elements for the same props and performs no side effects while rendering, so calling it again changes nothing. |
