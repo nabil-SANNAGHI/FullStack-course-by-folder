@@ -33,6 +33,8 @@ Update this file at the end of every writing session.
 
 ### Part 02 — React
 
+Chapter plans: approved automatically (2026-11-18, author: "I approve all chapters")
+
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 2.1 | React's Mental Model: Components, JSX & Rendering | not started |

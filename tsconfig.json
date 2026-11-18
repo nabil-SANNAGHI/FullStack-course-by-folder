@@ -1,0 +1,9 @@
+{
+  "//": "Used only by tsx when running examples from the repository root (JSX setting).",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "nodenext",
+    "target": "es2024"
+  },
+  "files": []
+}

@@ -1,6 +1,6 @@
 # Part 02 Plan — React
 
-Status: draft (awaiting approval)
+Status: approved (2026-11-18)
 
 Written 2026-11-18. Binding for every chapter plan in Part 02 once approved. A chapter
 plan that needs to deviate stops for the author.

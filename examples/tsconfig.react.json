@@ -1,0 +1,8 @@
+{
+  "extends": "../acme-orders/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["es2024", "esnext.temporal", "dom", "dom.iterable"]
+  },
+  "include": ["2.*/**/*.mts", "2.*/**/*.ts", "2.*/**/*.tsx"]
+}
