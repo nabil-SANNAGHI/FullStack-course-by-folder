@@ -257,3 +257,28 @@ Not verified yet (verify in the section that uses it):
   decide whether web/tsconfig.json is a separate project run by the typecheck script).
 - The exact TypeScript error text for a lowercase component tag (2.1.8; paste real tsc
   output).
+
+## Exercise solution notes
+
+Added 2026-11-18 by Section 2.1.9. Solutions live in examples/2.1/solutions/ (covered by
+examples/tsconfig.react.json); run from the repository root.
+
+- Guided (ex-badge.tsx): `Badge({ tone, children })` typed `{ tone: "info" | "warning";
+  children: ReactNode }`, returns `<span className={`badge badge-${tone}`}>`; logs
+  renderToStaticMarkup of "Low stock" (warning) and "New" (info); run with
+  `node --import tsx examples/2.1/solutions/ex-badge.tsx`; the `tone="error"`
+  explanation is prose (literal union rejects the string), optionally backed by a real
+  tsc error from a file in examples/2.1/broken/.
+- Independent (ex-order-summary.tsx): imports formatMoney and type Money from
+  ../../../acme-orders/web/src/domain/money.ts (probe 2026-11-18: runs with tsx and
+  type-checks); total = subtotal.amountMinor - discount.amountMinor in the same
+  currency; discount row rendered with `discount.amountMinor > 0 && (...)`; logs
+  markup for discounts 500 and 0; run with `node --import tsx`.
+- Challenge (ex-pure.test.tsx): CatalogList of two cards from props only; tests with
+  node:test + node:assert/strict + happy-dom GlobalRegistrator + act, as in
+  examples/2.1/server-vs-client.tsx: (1) renderToString twice equal, (2) createRoot +
+  StrictMode twice equal innerHTML, (3) server HTML with `<!-- -->` removed equals client
+  innerHTML (probe 2026-11-18 confirmed for text + formatMoney children), (4) an impure
+  variant pushing into a module-level array yields different HTML on the second render
+  (assert.notEqual); run with `node --import tsx --test
+  examples/2.1/solutions/ex-pure.test.tsx`.

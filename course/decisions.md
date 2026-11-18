@@ -240,3 +240,13 @@ cheat sheet and further reading; 2.1.13 Answer Key.
 - tsc error lines longer than 90 characters are wrapped with `| fold -s -w 90`; the pipe
   appears in the command line and the text says it only wraps lines. Trailing spaces
   left by fold are trimmed.
+
+## 2026-11-18 — Section 2.1.9 exercise solution files
+
+- Exercise solutions for Chapter 2.1 live in examples/2.1/solutions/ (ex-badge.tsx,
+  ex-order-summary.tsx, ex-pure.test.tsx), not directly in examples/2.1/ as the chapter
+  plan listed, so solutions stay apart from the chapter's teaching examples. File names
+  are unchanged. Notes for the Answer Key are in course/plans/chapter-2.1.md under
+  "Exercise solution notes".
+- 2.1.9 contains no code or output; exercises are specified in prose inside
+  `::: exercise` callouts, so no output is typed by hand.
