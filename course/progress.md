@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.1.2
+Next: 2.1.3
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -11,6 +11,7 @@ Update this file at the end of every writing session.
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
 | 2026-11-18 | 2.1.1 | book/02-react/2.1.01-why-this-matters.md | Chapter heading, version box, scenario, objectives, prerequisites; 495 prose words (budget 400); no terms, no examples |
+| 2026-11-18 | 2.1.2 | book/02-react/2.1.02-components-and-elements.md | Core: components and React elements; 564 prose words (budget 600); examples element-object.tsx, first-component.tsx; terms: component (function component), React element |
 
 ## Chapters
 

@@ -150,3 +150,9 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   (ProductList.test.tsx, money.test.ts) to satisfy the Part plan's "npm test passes"
   rule.
 - Word budget 6,000 prose words across 13 sections.
+
+## 2026-11-18 — Section 2.1.2 examples use createElement only
+
+- JSX is defined in Section 2.1.3, so the 2.1.2 examples build elements with
+  createElement (no JSX syntax) to avoid using a term before it is taught.
+- first-component.tsx also calls Greeting directly as the "what if" variation.
