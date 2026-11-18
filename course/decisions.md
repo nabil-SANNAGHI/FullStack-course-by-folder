@@ -298,3 +298,26 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   file never changes another section's output. 2.1.8 updated accordingly.
 - Review findings: reviews/chapter-2.1.md; chapter stays "drafted" until the
   "Needs author decision" items are resolved.
+
+## 2026-11-18 — Fully automatic mode for Part 02; Chapter 2.1 review decisions
+
+- The author asked for Part 02 to run without approval stops ("continue without my
+  approval ... do it automatically"). Review items listed under "Needs author decision"
+  are decided by Claude, applied, and logged here; the author reviews this log later.
+  Failing checks and unverifiable outputs are still fixed (or the content removed)
+  before moving on, never skipped.
+- Budgets: a chapter may use the full 5,500-7,000 range; the Part plan's per-chapter
+  numbers are targets, not ceilings. Chapter plans from 2.2 on must give the interview
+  section at least 900 words (10-12 questions with senior-depth answers), the Answer
+  Key at least 700, and core sections enough room that steps 7-9 (mistakes, trade-offs,
+  performance/security/testing) are more than one paragraph; a step that does not
+  apply is stated in one sentence.
+- Chapter 2.1 review (reviews/chapter-2.1.md), decisions:
+  1. Deepen core sections 2.1.2-2.1.6 (steps 7-9), chapter total at most 7,000: yes.
+  2. Interview: 10 questions with senior-depth answers and follow-ups: yes.
+  3. Introduce tsx at first use: yes.
+  4. Name "virtual DOM" in 2.1: no; the Part plan gives it to 2.2.
+  5. Back the paraphrased `tone="error"` compiler error with a broken/ file: yes.
+  6. Escape the literal yen sign in money.test.ts: yes ("¥").
+  7. Restate "one root per app" as an opinion with a reason: yes.
+  8. Trim 2.1.1: no; the chapter budget is raised instead.
