@@ -258,3 +258,8 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   here (to stay within the 400-word budget); notes for them are recorded in
   course/plans/chapter-2.1.md under "Interview follow-up notes" for the Answer Key
   (2.1.13). No code or output in the section.
+
+## 2026-11-18 — Exercise solutions folder confirmed
+
+- Confirmed by the author: exercise solutions live in examples/X.Y/solutions/ (not in
+  examples/X.Y/), for every chapter.
