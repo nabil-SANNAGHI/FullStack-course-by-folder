@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.1.1
+Next: 2.1.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -37,7 +37,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 2.1 | React's Mental Model: Components, JSX & Rendering | not started |
+| 2.1 | React's Mental Model: Components, JSX & Rendering | planned |
 | 2.2 | Reconciliation, Keys & Component Identity | not started |
 | 2.3 | State: useState, useReducer & State Design | not started |
 | 2.4 | Effects, Refs & Synchronizing with External Systems | not started |

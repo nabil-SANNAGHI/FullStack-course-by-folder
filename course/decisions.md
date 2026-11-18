@@ -133,3 +133,20 @@ Plan: course/plans/part-02.md. Key decisions:
   (scripts/typecheck-examples.mjs) runs both configs and skips one with no files.
 - A root tsconfig.json exists only so tsx applies "jsx": "react-jsx" to examples/2.*.
   Examples must be run from the repository root.
+
+## 2026-11-18 — Chapter 2.1 plan (approved automatically)
+
+Plan: course/plans/chapter-2.1.md. Sections (book/02-react/): 2.1.1 Why this matters,
+objectives and prerequisites; 2.1.2 Components and React elements; 2.1.3 JSX and the
+JSX transform; 2.1.4 Props and the children prop; 2.1.5 Rendering: the render phase, the
+commit phase and the root; 2.1.6 Pure rendering and Strict Mode; 2.1.7 Guided lab: the
+Acme Orders app shell and product catalog; 2.1.8 Common mistakes and debugging clinic;
+2.1.9 Exercises; 2.1.10 Interview questions; 2.1.11 Self-check quiz; 2.1.12 Summary,
+cheat sheet and further reading; 2.1.13 Answer Key.
+
+- Default anatomy mapping, unchanged. One placement choice within it: the term "Vite"
+  is defined in the lab (2.1.7), where it is first needed, not in a core section.
+- No deviation from course/plans/part-02.md. The lab adds two test files
+  (ProductList.test.tsx, money.test.ts) to satisfy the Part plan's "npm test passes"
+  rule.
+- Word budget 6,000 prose words across 13 sections.

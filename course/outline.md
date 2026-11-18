@@ -24,6 +24,19 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 02 — React (book/02-react/)
 
 - 2.1 React's Mental Model: Components, JSX & Rendering
+  - 2.1.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.1.01-why-this-matters.md
+  - 2.1.2 Components and React elements (core) -> 2.1.02-components-and-elements.md
+  - 2.1.3 JSX and the JSX transform (core) -> 2.1.03-jsx-and-the-transform.md
+  - 2.1.4 Props and the children prop (core) -> 2.1.04-props-and-children.md
+  - 2.1.5 Rendering: the render phase, the commit phase and the root (core) -> 2.1.05-rendering-and-the-root.md
+  - 2.1.6 Pure rendering and Strict Mode (core) -> 2.1.06-pure-rendering-strict-mode.md
+  - 2.1.7 Guided lab: the Acme Orders app shell and product catalog (guided lab) -> 2.1.07-lab-app-shell-catalog.md
+  - 2.1.8 Common mistakes and debugging clinic (debugging clinic) -> 2.1.08-debugging-clinic.md
+  - 2.1.9 Exercises (exercises) -> 2.1.09-exercises.md
+  - 2.1.10 Interview questions (interview) -> 2.1.10-interview.md
+  - 2.1.11 Self-check quiz (quiz) -> 2.1.11-quiz.md
+  - 2.1.12 Summary, cheat sheet and further reading (summary) -> 2.1.12-summary.md
+  - 2.1.13 Answer Key (answer key) -> 2.1.13-answer-key.md
 - 2.2 Reconciliation, Keys & Component Identity
 - 2.3 State: useState, useReducer & State Design
 - 2.4 Effects, Refs & Synchronizing with External Systems
