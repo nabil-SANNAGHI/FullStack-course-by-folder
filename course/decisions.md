@@ -250,3 +250,11 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   "Exercise solution notes".
 - 2.1.9 contains no code or output; exercises are specified in prose inside
   `::: exercise` callouts, so no output is typed by hand.
+
+## 2026-11-18 — Section 2.1.10 interview format
+
+- 2.1.10 holds 8 questions, one `::: interview` callout each, with a bold numbered
+  question, a model answer and one follow-up question. Follow-up answers are not given
+  here (to stay within the 400-word budget); notes for them are recorded in
+  course/plans/chapter-2.1.md under "Interview follow-up notes" for the Answer Key
+  (2.1.13). No code or output in the section.

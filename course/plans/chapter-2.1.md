@@ -282,3 +282,26 @@ examples/tsconfig.react.json); run from the repository root.
   variant pushing into a module-level array yields different HTML on the second render
   (assert.notEqual); run with `node --import tsx --test
   examples/2.1/solutions/ex-pure.test.tsx`.
+
+## Interview follow-up notes
+
+Added 2026-11-18 by Section 2.1.10, for the interview notes in 2.1.13. Each note uses
+only Chapter 2.1 material.
+
+1. Calling `Cart()` yourself: returns its elements, so React never sees a `Cart`
+   component, only what it returned (Sections 2.1.2, 2.1.8); identity consequences in
+   Chapter 2.2.
+2. `count && <Badge />` prints `0`: `&&` returns its falsy left side, and React renders
+   numbers as text; fix with `count > 0` or a ternary returning `null` (2.1.3, 2.1.8).
+3. Reading the DOM during render: the previous commit, one update behind
+   (render-commit.tsx, 2.1.5).
+4. Work that changes the world: event handlers or effects (Chapter 2.4), never render
+   (2.1.6).
+5. Removing `<StrictMode>`: hides the symptom and keeps the bug; make the component
+   pure, keep Strict Mode (2.1.6, 2.1.8).
+6. Strings passed through props: escaped like any other text (2.1.4).
+7. `Readonly` vs freeze: React freezes props only in development; in production the
+   assignment silently succeeds, while `Readonly` fails at compile time (2.1.4).
+8. Purity and hydration: the client must produce the same output as the server HTML
+   for the nodes to be reused; an impure component can give different output on each
+   render (2.1.5, 2.1.6, exercise challenge in 2.1.9).
