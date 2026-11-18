@@ -99,3 +99,26 @@ confirmed or replaced.
 - scripts/check-refs.mjs checks that Section, Chapter and Figure references resolve;
   references to sections planned in outline.md but not yet written are reported as
   forward references, not errors.
+
+## 2026-11-18 — Part 02 plan (draft, awaiting approval)
+
+Plan: course/plans/part-02.md. Key decisions:
+
+- Part 02 is written before Part 01. It cites Part 01 at chapter level with a short
+  refresher where a concept is load-bearing; section-level links are added in the
+  Part 01 review. Part 02 labs do not depend on Part 01 lab code.
+- Chapter order unchanged (2.1-2.11). Term ownership table in the plan; notable
+  choices: custom hooks owned by 2.4, Strict Mode by 2.1, useSyncExternalStore by 2.9,
+  optimistic update (concept) by 2.6 and useOptimistic by 2.8, React Compiler and all
+  memoization by 2.10.
+- React examples are .tsx and run with `node --import tsx` (tsx 4.23.15), with
+  react-dom/server or happy-dom for headless rendering; tests stay on node:test with
+  `--import tsx`. Supersedes, for React files only, ".mts run directly with Node type
+  stripping" (2026-11-17), because Node.js cannot run .tsx.
+- Lab: a Vite + React app in acme-orders/web/, inside the existing acme-orders package;
+  its domain helpers live in web/src/domain/. Constraint on the Part 01 plan: no files
+  under acme-orders/web/.
+- Server state uses an in-process fake API (web/src/api/fake-server.ts) until the real
+  API exists (Parts 04-05). Client store: Zustand (Redux Toolkit for comparison).
+- Word budget 70,600 prose words for 11 chapters.
+- Versions: Part 02 tooling rows added to course/versions.md.

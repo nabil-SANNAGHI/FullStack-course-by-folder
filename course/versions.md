@@ -18,6 +18,24 @@ rows from this file.
 | PostgreSQL | 18 (18.7) | 18 is the newest GA major. 19 is at RC 2, not GA | https://www.postgresql.org/support/versioning/ |
 | Pandoc (build only) | 3.14 | Installed locally | pandoc --version |
 
+## Part 02 tooling (verified 2026-11-18, npm registry)
+
+| Tool | Pinned | Notes | Source |
+| --- | --- | --- | --- |
+| @types/react / @types/react-dom | 19.3.0 | Matches React 19.3 | https://www.npmjs.com/package/@types/react |
+| Vite | 8.3.8 | engines: node ^20.19.0 or >=22.12.0 | https://www.npmjs.com/package/vite |
+| @vitejs/plugin-react | 6.3.0 | Peer: vite ^8.0.0 | https://www.npmjs.com/package/@vitejs/plugin-react |
+| tsx | 4.23.15 | Runs .tsx examples and tests (Node cannot strip JSX) | https://www.npmjs.com/package/tsx |
+| @happy-dom/global-registrator | 21.0.4 | DOM for headless examples and node:test | https://www.npmjs.com/package/@happy-dom/global-registrator |
+| @tanstack/react-query | 5.108.0 | Peer: react ^18 or ^19 | https://www.npmjs.com/package/@tanstack/react-query |
+| Zustand | 5.1.0 | Peer: react >=18 | https://www.npmjs.com/package/zustand |
+| Redux Toolkit / react-redux | 2.14.0 / 9.3.1 | Comparison in Chapter 2.9 only | https://www.npmjs.com/package/@reduxjs/toolkit |
+| Zod | 4.6.7 | Standard Schema support: verify before 2.8 | https://www.npmjs.com/package/zod |
+| babel-plugin-react-compiler | 1.0.0 | Vite 8 integration: verify before 2.10 | https://www.npmjs.com/package/babel-plugin-react-compiler |
+
+React 19.3.0 was released 2026-09-09 and 19.3.1 on 2026-10-14 (npm publish times).
+Node.js does not run .tsx files: https://nodejs.org/api/typescript.html
+
 ## TypeScript 6.0 vs 7.x
 
 TypeScript 7.0 (the native Go-based compiler) shipped without a programmatic compiler
