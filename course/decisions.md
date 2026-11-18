@@ -75,3 +75,27 @@ confirmed or replaced.
   scripts.
 - build-pdf.sh does not use Pandoc's --number-sections, because headings already carry
   their numbers ("## 1.1.3 ..."); automatic numbering would print them twice.
+
+## 2026-11-18 — Chapter and Part workflows
+
+- New project commands: /write-chapter <X.Y> and /write-part <NN>, alongside
+  /write-section and /review-section (all in .claude/skills/). The author asked for
+  write-part; write-chapter was created with it because write-part builds on it.
+- Supersedes "One section per writing session" (2026-11-17) for these two commands
+  only: they write a whole chapter or Part in one session, but each section is written
+  by a fresh subagent that follows write-section and reads only the project files, and
+  each section still gets its own commit "Section X.Y.Z: title".
+- Plans live in course/plans/: part-NN.md and chapter-X.Y.md. Each has a "Status:" line
+  (draft, then approved); an approved plan is binding for later steps. Part plans need
+  the author's reply "approved". Chapter plans need it too, unless the command was
+  started with "approve chapter plans automatically" (write-part records that in
+  progress.md so a resumed session keeps it). A chapter plan that deviates from its
+  Part plan always stops for the author.
+- Chapter statuses in progress.md: not started, planned, in progress, drafted (review
+  has open items), complete (chapter review passed).
+- Reviews are written to reviews/chapter-X.Y.md and reviews/part-NN.md. Only
+  meaning-preserving fixes are applied automatically; everything else is listed under
+  "Needs author decision".
+- scripts/check-refs.mjs checks that Section, Chapter and Figure references resolve;
+  references to sections planned in outline.md but not yet written are reported as
+  forward references, not errors.

@@ -17,7 +17,7 @@ other resource and then pass senior-level interviews.
   course/versions.md.
 - Never invent APIs. If unsure, say so and name the official page to verify.
 - Book content is written to files under book/, never only in chat.
-- One section per session.
+- One section per session (or per subagent, when write-chapter or write-part runs).
 
 ## File map
 
@@ -29,14 +29,19 @@ other resource and then pass senior-level interviews.
 - course/versions.md: pinned, verified versions with sources.
 - course/glossary.md: every defined term and the section that defines it.
 - course/progress.md: chapter status, section log, and the "Next:" section.
+- course/plans/: part-NN.md (Part plan) and chapter-X.Y.md (chapter plan); each has a
+  "Status:" line and is binding once approved.
+- reviews/: chapter-X.Y.md and part-NN.md review findings.
 - book/NN-part/X.Y.ZZ-slug.md: one file per section (e.g. 1.1.03-...md).
 - examples/X.Y/: small runnable examples per chapter (type-checked by
   examples/tsconfig.json).
 - acme-orders/: the running project, extended by each chapter's lab.
 - scripts/check-book.mjs: format checks; must pass before every commit.
 - scripts/word-count.mjs: prose and code words per chapter vs 5,500-7,000.
-- scripts/build-pdf.sh: builds build/book.pdf with Pandoc.
-- .claude/skills/write-section, .claude/skills/review-section: project commands.
+- scripts/check-refs.mjs: every Section/Chapter/Figure reference resolves.
+- scripts/build-pdf.sh: builds build/book.pdf with Pandoc (BOOK_DIR for one Part).
+- .claude/skills/: project commands /write-section, /review-section, /write-chapter,
+  /write-part (the last two run one subagent per section).
 
 ## Session protocol
 

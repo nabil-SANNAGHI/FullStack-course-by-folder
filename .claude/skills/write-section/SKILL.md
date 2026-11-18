@@ -18,9 +18,15 @@ Write exactly one section. Do not start the next one.
 4. Do not read other book files unless this section cross-references them; then read
    only the referenced section.
 
-## 2. First section of a chapter only (X.Y.1)
+## 2. Plans
 
-Before writing, if the chapter in `course/outline.md` has no detailed section list:
+If `course/plans/chapter-<X.Y>.md` exists, read it: its section list, terms, examples,
+lab steps and word budget for this section are binding. If it is not "approved", stop
+and say so. If `course/plans/part-<NN>.md` exists, follow its term ownership and
+allowed-before-taught rules. Skip the rest of this step when a chapter plan exists.
+
+First section of a chapter only (X.Y.1), when there is no chapter plan: before writing,
+if the chapter in `course/outline.md` has no detailed section list:
 
 1. Design the chapter's section list so it covers the full chapter anatomy from
    `course/brief.md` (items 1-10), using the default mapping in `course/decisions.md`

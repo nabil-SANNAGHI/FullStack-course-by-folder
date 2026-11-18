@@ -8,6 +8,7 @@
   },
   "scripts": {
     "check": "node scripts/check-book.mjs",
+    "refs": "node scripts/check-refs.mjs",
     "words": "node scripts/word-count.mjs",
     "pdf": "bash scripts/build-pdf.sh",
     "typecheck:examples": "tsc -p examples/tsconfig.json"

@@ -2,7 +2,8 @@
 
 Next: 1.1.1
 
-Statuses: not started | in progress (last section done) | drafted | reviewed.
+Statuses: not started | planned (chapter plan approved) | in progress | drafted
+(written, review has open items) | complete (written and chapter review passed).
 Update this file at the end of every writing session.
 
 ## Section log
