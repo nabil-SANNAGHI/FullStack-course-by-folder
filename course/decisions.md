@@ -321,3 +321,30 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   6. Escape the literal yen sign in money.test.ts: yes ("¥").
   7. Restate "one root per app" as an opinion with a reason: yes.
   8. Trim 2.1.1: no; the chapter budget is raised instead.
+
+## 2026-11-18 — Chapter 2.2 plan (approved automatically)
+
+Plan: course/plans/chapter-2.2.md. Sections (book/02-react/): 2.2.1 Why this matters,
+objectives and prerequisites; 2.2.2 Reconciliation and the virtual DOM; 2.2.3 Component
+identity: type and position in the tree; 2.2.4 Keys in lists and Fragments; 2.2.5
+Resetting state on purpose with a key; 2.2.6 Guided lab: cart lines with stable keys;
+2.2.7 Common mistakes and debugging clinic; 2.2.8 Exercises; 2.2.9 Interview questions;
+2.2.10 Self-check quiz; 2.2.11 Summary, cheat sheet and further reading; 2.2.12 Answer
+Key.
+
+- Default anatomy mapping with four core sections (12 sections in all). Placement
+  choice within it: Fragment is taught in the keys section (2.2.4), not in a section of
+  its own, because keyed Fragments are a list concern and the concept is small.
+- No deviation from course/plans/part-02.md. Additions: the terms mount, unmount,
+  remount (2.2.3) and fiber (2.2.2, term only) are defined here; no chapter owns them
+  and 2.1 used `root.unmount` without a definition.
+- Updates in all examples come from calling root.render again with new props, never from
+  event handlers or state setters (Chapter 2.3). useState appears only as
+  `useState(initial)` with the one-line explanation part-02.md section 4 allows.
+- Lab: creates web/src/cart/CartLines.tsx and CartLines.test.tsx; App.tsx unchanged
+  (Chapter 2.3 mounts the cart). The index-key "before" state is kept reproducible in
+  examples/2.2/lab/.
+- Budget 6,550 prose words (Part plan target 5,800; the full range is allowed by the
+  automatic-mode decision): interview 950 (11 questions), Answer Key 700, core 2,950.
+- A probe showed `<><Child /></>` -> `[<Child />]` resetting state in React 19.3.1, which
+  differs from the react.dev Fragment caveat; 2.2.4 prints only its own real results.

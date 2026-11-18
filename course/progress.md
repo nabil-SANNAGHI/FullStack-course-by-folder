@@ -51,7 +51,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 2.1 | React's Mental Model: Components, JSX & Rendering | complete |
-| 2.2 | Reconciliation, Keys & Component Identity | not started |
+| 2.2 | Reconciliation, Keys & Component Identity | planned |
 | 2.3 | State: useState, useReducer & State Design | not started |
 | 2.4 | Effects, Refs & Synchronizing with External Systems | not started |
 | 2.5 | Context, Composition & Component Patterns | not started |

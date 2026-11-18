@@ -38,6 +38,18 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.1.12 Summary, cheat sheet and further reading (summary) -> 2.1.12-summary.md
   - 2.1.13 Answer Key (answer key) -> 2.1.13-answer-key.md
 - 2.2 Reconciliation, Keys & Component Identity
+  - 2.2.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.2.01-why-this-matters.md
+  - 2.2.2 Reconciliation and the virtual DOM (core) -> 2.2.02-reconciliation-virtual-dom.md
+  - 2.2.3 Component identity: type and position in the tree (core) -> 2.2.03-component-identity.md
+  - 2.2.4 Keys in lists and Fragments (core) -> 2.2.04-keys-and-fragments.md
+  - 2.2.5 Resetting state on purpose with a key (core) -> 2.2.05-resetting-state-with-key.md
+  - 2.2.6 Guided lab: cart lines with stable keys (guided lab) -> 2.2.06-lab-cart-lines.md
+  - 2.2.7 Common mistakes and debugging clinic (debugging clinic) -> 2.2.07-debugging-clinic.md
+  - 2.2.8 Exercises (exercises) -> 2.2.08-exercises.md
+  - 2.2.9 Interview questions (interview) -> 2.2.09-interview.md
+  - 2.2.10 Self-check quiz (quiz) -> 2.2.10-quiz.md
+  - 2.2.11 Summary, cheat sheet and further reading (summary) -> 2.2.11-summary.md
+  - 2.2.12 Answer Key (answer key) -> 2.2.12-answer-key.md
 - 2.3 State: useState, useReducer & State Design
 - 2.4 Effects, Refs & Synchronizing with External Systems
 - 2.5 Context, Composition & Component Patterns
