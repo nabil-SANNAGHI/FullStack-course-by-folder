@@ -103,7 +103,7 @@ containing only `:::`. Do not nest callouts.
 - Correct, complete and runnable. No placeholders, no `...`, no elided bodies. No
   pseudo-code unless the block is labeled as pseudo-code in its title comment.
 - Every fenced block has a language tag: `ts`, `tsx`, `js`, `json`, `sql`, `bash`,
-  `yaml`, `text`, `diagram`, `mermaid`, `markdown`.
+  `yaml`, `html`, `css`, `text`, `diagram`, `mermaid`, `markdown`.
 - First line of every source block is a title comment naming its file:
   `// file: examples/1.1/closures.mts`, `-- file: acme-orders/db/001-init.sql`,
   `# file: acme-orders/compose.yaml`. A fragment of a larger file uses
