@@ -21,20 +21,20 @@ section of its own.
 
 | No. | Title | File | Anatomy item | Words |
 | --- | --- | --- | --- | --- |
-| 2.1.1 | Why this matters, objectives and prerequisites | 2.1.01-why-this-matters.md | 1, 2 | 400 |
-| 2.1.2 | Components and React elements | 2.1.02-components-and-elements.md | 3 (core) | 600 |
-| 2.1.3 | JSX and the JSX transform | 2.1.03-jsx-and-the-transform.md | 3 (core) | 700 |
-| 2.1.4 | Props and the children prop | 2.1.04-props-and-children.md | 3 (core) | 600 |
-| 2.1.5 | Rendering: the render phase, the commit phase and the root | 2.1.05-rendering-and-the-root.md | 3 (core) | 700 |
-| 2.1.6 | Pure rendering and Strict Mode | 2.1.06-pure-rendering-strict-mode.md | 3 (core) | 600 |
-| 2.1.7 | Guided lab: the Acme Orders app shell and product catalog | 2.1.07-lab-app-shell-catalog.md | 4 | 650 |
-| 2.1.8 | Common mistakes and debugging clinic | 2.1.08-debugging-clinic.md | 5 | 400 |
+| 2.1.1 | Why this matters, objectives and prerequisites | 2.1.01-why-this-matters.md | 1, 2 | 500 |
+| 2.1.2 | Components and React elements | 2.1.02-components-and-elements.md | 3 (core) | 690 |
+| 2.1.3 | JSX and the JSX transform | 2.1.03-jsx-and-the-transform.md | 3 (core) | 800 |
+| 2.1.4 | Props and the children prop | 2.1.04-props-and-children.md | 3 (core) | 710 |
+| 2.1.5 | Rendering: the render phase, the commit phase and the root | 2.1.05-rendering-and-the-root.md | 3 (core) | 840 |
+| 2.1.6 | Pure rendering and Strict Mode | 2.1.06-pure-rendering-strict-mode.md | 3 (core) | 660 |
+| 2.1.7 | Guided lab: the Acme Orders app shell and product catalog | 2.1.07-lab-app-shell-catalog.md | 4 | 690 |
+| 2.1.8 | Common mistakes and debugging clinic | 2.1.08-debugging-clinic.md | 5 | 380 |
 | 2.1.9 | Exercises | 2.1.09-exercises.md | 6 | 200 |
-| 2.1.10 | Interview questions | 2.1.10-interview.md | 7 | 400 |
+| 2.1.10 | Interview questions | 2.1.10-interview.md | 7 | 690 |
 | 2.1.11 | Self-check quiz | 2.1.11-quiz.md | 8 | 150 |
 | 2.1.12 | Summary, cheat sheet and further reading | 2.1.12-summary.md | 9 | 200 |
-| 2.1.13 | Answer Key | 2.1.13-answer-key.md | 10 | 400 |
-| | Total | | | 6,000 |
+| 2.1.13 | Answer Key | 2.1.13-answer-key.md | 10 | 490 |
+| | Total | | | 7,000 |
 
 ### 2.1.1 Why this matters, objectives and prerequisites
 
@@ -228,8 +228,9 @@ configs). Existing health tests must keep passing.
 
 ## 4. Word budget
 
-6,000 prose words (part-02.md section 7: 2.1 = 6,000). Allowed range: 5,500-6,600
-(the chapter limit 5,500-7,000 intersected with 10% of the budget). Per-section budgets
+7,000 prose words, the chapter maximum (raised from 6,000 by course/decisions.md,
+2026-11-18, Chapter 2.1 review decisions; the Part plan's 6,000 is a target, not a
+ceiling). Allowed range: 5,500-7,000. Per-section budgets (revised after the review)
 in section 1. The lab tests (ProductList.test.tsx, money.test.ts) are not listed in the
 Part plan's lab row but follow its rule that every chapter ends with `npm test` passing;
 they add files, not scope.
@@ -354,3 +355,16 @@ real (paste it into 2.1.13 with the command line).
 9. `hydrateRoot` attaches React to the DOM nodes the server HTML already created and
    reuses them; `createRoot` builds new nodes. Hydration needs the client render to
    match the server output, which purity ensures (2.1.5, 2.1.6).
+
+## Review revision notes
+
+Added 2026-11-18 when applying review decisions 1, 2, 3, 5, 6 and 7. New examples, all
+run from the repository root with real output in the book: examples/2.1/element-snapshot.tsx
+and element-typeof.tsx (2.1.2: stale element mistake; `$$typeof` and JSON injection),
+jsx-key-jsxs.tsx (2.1.3: key as third argument, `jsxs`), props-spread.tsx (2.1.4:
+spreading untrusted props), root-twice.tsx (2.1.5: a root per update vs one root),
+broken/badge-tone.tsx (2.1.13: real TS2322 for `tone="error"`). tsx is introduced in
+2.1.2 before its first use, with the real ERR_UNKNOWN_FILE_EXTENSION from plain `node`.
+The interview has 10 questions (new: 9 `$$typeof`, 10 calling `root.render` again);
+notes 1-10 are in 2.1.13. "Virtual DOM" and batching stay out of 2.1 (owned by 2.2 and
+2.3).

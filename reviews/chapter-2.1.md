@@ -122,3 +122,37 @@ lab. The chapter is at 6,278 of a 6,600 cap, so deepening needs a budget decisio
    per app, because ..." (style guide section 1, opinions with reasons).
 8. 2.1.1 is 495 prose words against a 400 budget. Proposal: trim the scenario's second
    paragraph, or accept and record the deviation.
+
+## Resolution of author decisions
+
+Decided in course/decisions.md (2026-11-18, "Fully automatic mode for Part 02; Chapter
+2.1 review decisions"); applied 2026-11-18. Chapter total after the changes: 6,962
+prose words (limit 7,000).
+
+1. Applied (decision 1). Core sections 2.1.2-2.1.6 now give steps 7-9 their own
+   subsections. 2.1.2: stale-element mistake with broken code, symptom, diagnosis and
+   fix (element-snapshot.tsx); `$$typeof` internals and JSON injection
+   (element-typeof.tsx, version note); trade-offs and security/testing paragraphs.
+   2.1.3: `jsx(type, props, key)` and `jsxs` with compiler output (jsx-key-jsxs.tsx);
+   trade-offs and performance/security/testing split. 2.1.4: separate trade-offs and
+   performance/security/testing subsections; spreading untrusted props
+   (props-spread.tsx). 2.1.5: a root per update as a second broken example with real
+   output (root-twice.tsx); performance, security ("no implications of its own") and
+   testing sentences. 2.1.6: performance (dev timings), security (does not apply) and
+   testing. Batching was not added: the Part plan gives it to Chapter 2.3.
+2. Applied (decision 2). 2.1.10 has 10 questions with longer model answers (new: 9
+   `$$typeof`, 10 calling `root.render` again); 2.1.13 has 10 interview notes.
+3. Applied (decision 3). tsx is introduced in 2.1.2 before the first output, with the
+   real ERR_UNKNOWN_FILE_EXTENSION from running a .tsx file with plain `node`.
+4. Declined (decision 4): "virtual DOM" belongs to Chapter 2.2.
+5. Applied (decision 5). examples/2.1/broken/badge-tone.tsx with real TS2322 output in
+   2.1.13; the paraphrase was removed.
+6. Applied (decision 6). money.test.ts writes the yen sign as `"¥1,500"`; the book
+   copy in 2.1.7 matches the file byte for byte; `npm test` 6/6 pass.
+7. Applied (decision 7). 2.1.5: "I recommend one root per app, because ..." with the
+   reasons (one tree shares props; one render/unmount manages it).
+8. Declined (decision 8): 2.1.1 kept at 495 words; the chapter budget was raised.
+
+Checks after the changes: check-book no problems; check-refs 0 broken;
+typecheck:examples ok; acme-orders `npm run typecheck` exit 0 and `npm test` 6/6 pass;
+every `$ ` command in 2.1.2-2.1.6 and 2.1.13 re-run and identical.
