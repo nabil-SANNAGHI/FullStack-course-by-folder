@@ -287,3 +287,14 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   compile error is explained in prose only (no broken file), so the 2.1.8 tsc output for
   examples/2.1/broken/ stays unchanged. The challenge test prints the impure renders
   with `t.diagnostic` so they appear at a fixed place in the test report.
+
+## 2026-11-18 — Chapter 2.1 review
+
+- The Readonly-prop error in 2.1.4 is now reproducible:
+  examples/2.1/broken/props-readonly-assign.tsx, shown with real output (TS2540; the
+  wording matched the earlier quote).
+- With several files in examples/2.1/broken/, each quoted error is captured as
+  `npx tsc -p examples/2.1/broken | grep <file-stem> | fold -s -w 90`, so adding a broken
+  file never changes another section's output. 2.1.8 updated accordingly.
+- Review findings: reviews/chapter-2.1.md; chapter stays "drafted" until the
+  "Needs author decision" items are resolved.
