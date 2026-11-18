@@ -189,3 +189,14 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   the `<!-- -->` text separators that hydration relies on; a `::: version` note says
   they are an implementation detail (React 19.3.1).
 - No compiler errors are quoted, so nothing was added under examples/2.1/broken/.
+
+## 2026-11-18 — Section 2.1.6 example choices
+
+- "side effect" is defined in 2.1.6 (needed to define pure rendering; not owned by any
+  chapter in part-02.md and not yet in the glossary).
+- impure-render.tsx runs in both builds: `act` is undefined in the production build of
+  react 19.3.1, so its `commit` helper calls the work and waits 50 ms when
+  NODE_ENV=production. Real output shows Strict Mode doubling the counter in
+  development (screen shows the second call's result, 2 and 4) and no doubling in
+  production; the book calls which result is kept an implementation detail.
+- No compiler errors are quoted, so nothing was added under examples/2.1/broken/.

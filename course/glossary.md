@@ -17,3 +17,6 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | render phase | 2.1.5 | The step in which React calls components and collects the elements they return; the DOM does not change yet. |
 | rendering | 2.1.5 | React calling your components to find out what the screen should show; each update goes trigger, render, commit. |
 | root (createRoot) | 2.1.5 | The place where React owns the DOM; createRoot(container) from react-dom/client creates it and root.render(element) renders into it. |
+| pure rendering (idempotent components) | 2.1.6 | A component returns the same elements for the same props and performs no side effects while rendering, so calling it again changes nothing. |
+| side effect | 2.1.6 | A change a function makes that is visible outside it (writing outer variables, mutating inputs, DOM, logging, requests); forbidden during render. |
+| Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds. |

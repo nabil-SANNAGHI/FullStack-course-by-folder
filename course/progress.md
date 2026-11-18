@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.1.6
+Next: 2.1.7
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -15,6 +15,7 @@ Update this file at the end of every writing session.
 | 2026-11-18 | 2.1.3 | book/02-react/2.1.03-jsx-and-the-transform.md | Core: JSX, the automatic JSX transform, expressions, conditions, lists, the `0` pitfall, escaping; 699 prose words (budget 700); examples jsx-runtime.tsx, jsx-expressions.tsx, jsx-escaping.tsx; terms: JSX, JSX transform, JSX escaping of text |
 | 2026-11-18 | 2.1.4 | book/02-react/2.1.04-props-and-children.md | Core: props, typing, destructuring and defaults, read-only props (dev freeze vs production), children and ReactNode; 649 prose words (budget 600); examples props-children.tsx, props-readonly.tsx (also run with NODE_ENV=production); terms: props, children prop |
 | 2026-11-18 | 2.1.5 | book/02-react/2.1.05-rendering-and-the-root.md | Core: trigger, render, commit; createRoot and root.render; re-render keeps the same DOM node; server vs client output and hydration (term only); Figure 2.1.1; 760 prose words (budget 700); examples render-commit.tsx, server-vs-client.tsx; terms: rendering, render phase, commit phase, root (createRoot), hydration |
+| 2026-11-18 | 2.1.6 | book/02-react/2.1.06-pure-rendering-strict-mode.md | Core: side effects, pure rendering, local mutation, Strict Mode double render (dev only, shown with NODE_ENV=production), fix from props; 626 prose words (budget 600); examples impure-render.tsx (also run with NODE_ENV=production), pure-render.tsx; terms: side effect, pure rendering (idempotent components), Strict Mode |
 
 ## Chapters
 
