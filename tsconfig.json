@@ -1,9 +1,10 @@
 {
-  "//": "Used only by tsx when running examples from the repository root (JSX setting).",
+  "//": "Read by tsx when running React examples from the repository root. Type checking uses examples/tsconfig*.json.",
   "compilerOptions": {
     "jsx": "react-jsx",
     "module": "nodenext",
-    "target": "es2024"
+    "target": "es2024",
+    "noEmit": true
   },
-  "files": []
+  "include": ["examples/2.*/**/*"]
 }

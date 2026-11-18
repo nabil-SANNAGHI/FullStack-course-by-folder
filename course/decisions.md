@@ -122,3 +122,14 @@ Plan: course/plans/part-02.md. Key decisions:
   API exists (Parts 04-05). Client store: Zustand (Redux Toolkit for comparison).
 - Word budget 70,600 prose words for 11 chapters.
 - Versions: Part 02 tooling rows added to course/versions.md.
+
+## 2026-11-18 — Part 02 approved; React example tooling
+
+- Part 02 plan approved by the author; all Part 02 chapter plans are approved
+  automatically ("I approve all chapters").
+- Root devDependencies add react 19.3.1, react-dom 19.3.1, @types/react 19.3.0,
+  @types/react-dom 19.3.0, tsx 4.23.15, @happy-dom/global-registrator 21.0.4.
+- examples/tsconfig.react.json type-checks examples/2.*; npm run typecheck:examples
+  (scripts/typecheck-examples.mjs) runs both configs and skips one with no files.
+- A root tsconfig.json exists only so tsx applies "jsx": "react-jsx" to examples/2.*.
+  Examples must be run from the repository root.

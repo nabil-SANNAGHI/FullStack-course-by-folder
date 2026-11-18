@@ -136,6 +136,10 @@ counter: 1
 counter: 2
 ```
 
+- Run every example from the repository root, so the command matches the title line.
+  React examples (Part 02) are .tsx and run with `node --import tsx examples/2.1/x.tsx`;
+  tsx reads the JSX setting from the root tsconfig.json, so they fail from other folders.
+  In acme-orders/, run its own scripts from acme-orders/.
 - If output varies between runs (timestamps, ids, timings), say so and explain which
   parts vary.
 
