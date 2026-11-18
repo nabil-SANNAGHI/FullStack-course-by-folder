@@ -200,3 +200,10 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   development (screen shows the second call's result, 2 and 4) and no doubling in
   production; the book calls which result is kept an implementation detail.
 - No compiler errors are quoted, so nothing was added under examples/2.1/broken/.
+
+## 2026-11-18 — Term owned early: side effect
+
+- Section 2.1.6 defines "side effect" (needed to define pure rendering). Part 01 is
+  written later and would naturally own it (Chapter 1.2, functional techniques). The
+  Part 01 plan must either treat 2.1.6's definition as a later refresher and move
+  ownership to 1.2 (updating the glossary row), or not re-define it.
