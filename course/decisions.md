@@ -178,3 +178,14 @@ cheat sheet and further reading; 2.1.13 Answer Key.
   from npm run typecheck:examples, so every quoted compiler error can be reproduced.
   Section 2.1.4 quotes a tsc error from a deleted scratch file; the Chapter 2.1 review
   must save that file under examples/2.1/broken/ and re-capture the error.
+
+## 2026-11-18 — Section 2.1.5 example choices
+
+- render-commit.tsx logs container.innerHTML from inside the component (marked "demo
+  only" in a comment) to show with real output that the DOM still holds the previous
+  commit during the render phase. Section 2.1.6 must not contradict this: it is an
+  impure read used for teaching, not a pattern.
+- server-vs-client.tsx uses renderToString (not renderToStaticMarkup) on purpose, to show
+  the `<!-- -->` text separators that hydration relies on; a `::: version` note says
+  they are an implementation detail (React 19.3.1).
+- No compiler errors are quoted, so nothing was added under examples/2.1/broken/.
