@@ -156,3 +156,10 @@ cheat sheet and further reading; 2.1.13 Answer Key.
 - JSX is defined in Section 2.1.3, so the 2.1.2 examples build elements with
   createElement (no JSX syntax) to avoid using a term before it is taught.
 - first-component.tsx also calls Greeting directly as the "what if" variation.
+
+## 2026-11-18 — Section 2.1.3 example choices
+
+- jsx-runtime.tsx also prints TypeScript's transpileModule output for one JSX line, so
+  the compiled `jsx()` call shown in the text is real output, not hand-typed.
+- jsx-expressions.tsx and jsx-escaping.tsx use renderToStaticMarkup (no `<!-- -->`
+  markers) so output lines stay within 90 characters; the text names it in one sentence.
