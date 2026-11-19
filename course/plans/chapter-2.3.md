@@ -604,7 +604,47 @@ examples/2.3/solutions/, importing nothing from acme-orders/.
 
 ### Interview follow-up notes
 
-(Added by the 2.3.9 writer.)
+Recorded 2026-11-19 by the 2.3.9 writer, for the Answer Key (2.3.12). Each note is 2-3
+sentences and relies only on Chapters 2.1-2.3, Part 01 and the named examples (all
+re-run with Node 26.13.1 on 2026-11-19; outputs as quoted in Sections 2.3.2-2.3.7).
+
+1. Key change: a new key is a new identity (Section 2.2.5), so React unmounts the card
+   and mounts a fresh one; the quantity is lost and the lazy initializer runs again
+   (quantity-picker.tsx counts one initializer call per mount). Use this on purpose to
+   reset state; never let it happen by accident with unstable keys.
+2. Mixed queue: 42. `n + 5` was computed from the snapshot (0) and queued "replace with
+   5"; the updater received 5 and returned 6; `setN(42)` replaced it (updater-queue.tsx
+   prints "updater received 5, returns 6" and "render: n = 42").
+3. `act`: it processes the queued updates and commits them before it returns, so the
+   next line asserts on the updated DOM. Without it the assertion can run before React
+   has rendered the batch, and a log inside the handler shows only the snapshot.
+4. Always-true condition: it runs today because the call order happens not to change,
+   but the Rules of Hooks forbid it and the linter flags it. The first time the
+   condition becomes false (a new prop, a refactor), every later hook shifts slots;
+   move the condition inside the hook's use, not around the call.
+5. Structural sharing: the city update copied only the objects on the path to the
+   change (the order and `shipTo`) and reused the untouched `lines` array, so
+   nested-update.ts prints "lines array shared?  true". Unchanged parts keep their
+   identity, so `===` comparisons stay cheap and correct.
+6. Return the same state object: React bails out, and the UI keeps its last valid state
+   (the lab's quantity rule and notes-reducer.test.ts "blank or too long text returns
+   the same state object"). Throwing would happen while React renders the reducer and
+   break the screen; validate earlier if the user needs a message.
+7. Yes. Production calls the reducer once, so the screen looks right, but the reducer
+   still mutates the previous state: snapshots change under earlier renders and the
+   bail-out hides updates (mutation-bug.tsx, notes-list.tsx). A test that freezes the
+   input with `Object.freeze` fails with a TypeError in any mode.
+8. Per-line rounding rounds many times and the rounding errors add up, so the sum of
+   line taxes can differ from the tax on the subtotal by a cent or more. The lab's
+   policy rounds once, on the subtotal, half to even, in integer minor units; whatever
+   rule the tax authority requires, name it, test it, and use the same rule on the server.
+9. When only one child uses it any more: keep state as close as possible to where it is
+   used ("lift only as far as needed", Section 2.3.5). Fewer components re-render on
+   each change and fewer props are threaded through.
+10. The cart reducer returns the same state for a quantity outside 1-99, so React keeps
+    the old state, and because the input is controlled it restores the state's value
+    ("3") after the keystroke (Cart.test.tsx in the lab, Section 2.3.6). The user sees
+    the edit undone; show a message if that is confusing.
 
 ### Quiz answer notes
 

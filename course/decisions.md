@@ -704,3 +704,14 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   no history entry.
 - The derived-state exercise uses cart lines (selected line copy and stored item count)
   rather than repeating the product list of examples/2.3/selected-id.tsx.
+
+## 2026-11-19 — Section 2.3.9 interview
+
+- Ten questions as planned, with shortened wording so the section fits 1,100 prose
+  words: question 3 drops "how do you force a synchronous update" from its heading (the
+  answer still covers `flushSync`), question 8 asks about the stored total and rounding
+  (the answer defines derived state). Model answers are 82-87 words.
+- Answers cite only examples/2.3/ files and the lab by section; no new code or output.
+  Every cited example was re-run with Node 26.13.1 and its output matched the book.
+- Follow-up answers for 2.3.12 are in course/plans/chapter-2.3.md, "Interview follow-up
+  notes".
