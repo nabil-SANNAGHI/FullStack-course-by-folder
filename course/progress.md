@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.3.4
+Next: 2.3.5
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -38,6 +38,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.3.1 | book/02-react/2.3.01-why-this-matters.md | Chapter heading, version box, scenario (stored cart total drifts from the lines after a quantity change; double-click handler calling `setQty(qty + 1)` twice adds one), 7 objectives, prerequisites; 440 prose words (budget 400, within 10%); no terms, no examples |
 | 2026-11-19 | 2.3.2 | book/02-react/2.3.02-state-and-usestate.md | Core: event handlers, state and useState (lazy initializer, typing), hooks and the Rules of Hooks; steps 7-9 (hook after early return: real warning and error; useState(null) TS2353); 823 prose words (budget 750, within 10%); examples dom.ts, local-variable.tsx, counter.tsx, quantity-picker.tsx, hook-after-return.tsx, broken/usestate-null.tsx; terms: event handler, state, useState, lazy initializer, hook, Rules of Hooks |
 | 2026-11-19 | 2.3.3 | book/02-react/2.3.03-snapshots-updaters-batching.md | Core: state as a snapshot, the update queue, updater functions, batching (automatic batching version note, across an await), Object.is bail-out, flushSync named; steps 7-9 (reading state after setting it; stale value in a timer); 745 prose words (budget 700, within 10%); examples snapshot.tsx, updater-queue.tsx, batching.tsx, stale-timeout.tsx, bail-out.tsx; terms: snapshot (state as a snapshot), updater function, batching |
+| 2026-11-19 | 2.3.4 | book/02-react/2.3.04-immutable-updates-usereducer.md | Core: mutation bug (push + same reference: no render, earlier snapshot changed), immutable updates (spread, map/filter/with/toSorted, copy along the path, structural sharing), readonly types (real tsc errors), useReducer, reducer, action, dispatch, init, exhaustive `never` check (real tsc error), @types/react 19 inference version note (real tsc error for the old generic), mutating reducer (component called, screen unchanged), trade-offs, node:test with Object.freeze; 785 prose words (budget 800, within 10%); examples mutation-bug.tsx, nested-update.ts, notes-reducer.ts, notes-reducer.test.ts (5 pass), notes-list.tsx, broken/readonly-mutation.tsx, broken/reducer-missing-case.tsx, broken/reducer-old-generic.tsx; terms: immutable update, useReducer, reducer, action (reducer sense) |
 
 ## Chapters
 

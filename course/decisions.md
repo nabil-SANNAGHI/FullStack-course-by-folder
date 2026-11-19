@@ -614,3 +614,22 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   planned one on automatic batching. flushSync verified to exist in react-dom 19.3.1.
 - No compiler error in this section (the plan lists no broken/ file for 2.3.3).
 - Prose 745 words against a budget of 700 (within 10%).
+
+## 2026-11-19 — Section 2.3.4 example choices
+
+- nested-update.ts is .ts, not the plan's .tsx, because it has no JSX (the plan's own
+  rule: .ts when a file contains no JSX). The notes reducer (add, toggle, remove, a
+  200-character limit, `createNotes` as the `init` function) is the section's one
+  reducer example; the small "toggle/counter" reducer appears only in the broken/
+  files (a door reducer for the missing case, a count reducer for the old generic),
+  to stay within the 800-word budget.
+- Added examples/2.3/broken/reducer-old-generic.tsx: `useReducer<Reducer<S, A>>(...)`
+  gives TS2558 "Expected 2 type arguments, but got 1." with @types/react 19.3.0; shown
+  under the planned `::: version` note on type inference.
+- Real behavior (React 19.3.1, happy-dom 21.0.4): `setNotes(notes)` after `push` did
+  not call the component at all; a mutating reducer returning the same state DID call
+  the component once (render 2) but left the screen unchanged, and the next action
+  (toggle) revealed the hidden note. This matches react.dev's "may still need to call
+  your component" wording, so no extra version note. The first render's array was
+  shown to contain the pushed note (snapshot changed under it).
+- Prose 785 words against a budget of 800.
