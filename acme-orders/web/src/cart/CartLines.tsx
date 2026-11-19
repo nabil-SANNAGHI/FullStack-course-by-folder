@@ -1,6 +1,7 @@
 // file: acme-orders/web/src/cart/CartLines.tsx
 import { formatMoney } from "../domain/money.ts";
 import type { Money } from "../domain/money.ts";
+import { MAX_QUANTITY } from "./cartReducer.ts";
 
 export type CartLine = {
   readonly productId: string;
@@ -12,6 +13,9 @@ export type CartLine = {
 type CartLinesProps = {
   lines: readonly CartLine[];
   locale: string;
+  // Both optional: without them the lines are read-only, as in Chapter 2.2.
+  onQuantityChange?: (productId: string, quantity: number) => void;
+  onRemove?: (productId: string) => void;
 };
 
 // Integer minor units times an integer quantity: exact, no rounding needed.
@@ -22,7 +26,8 @@ function lineTotal(line: CartLine): Money {
   };
 }
 
-export function CartLines({ lines, locale }: CartLinesProps) {
+export function CartLines(props: CartLinesProps) {
+  const { lines, locale, onQuantityChange, onRemove } = props;
   if (lines.length === 0) {
     return <p className="empty">Your cart is empty.</p>;
   }
@@ -31,10 +36,29 @@ export function CartLines({ lines, locale }: CartLinesProps) {
       {lines.map((line) => (
         <li key={line.productId} data-product-id={line.productId}>
           <span className="name">{line.name}</span>
-          <span className="quantity">Qty {line.quantity}</span>
+          {onQuantityChange === undefined ? (
+            <span className="quantity">Qty {line.quantity}</span>
+          ) : (
+            <input // controlled: the cart state drives the value, onChange writes it
+              type="number"
+              className="quantity"
+              aria-label={`Quantity of ${line.name}`}
+              min={1}
+              max={MAX_QUANTITY}
+              value={line.quantity}
+              onChange={(event) =>
+                onQuantityChange(line.productId, Number(event.currentTarget.value))
+              }
+            />
+          )}
           <span className="unit-price">{formatMoney(line.unitPrice, locale)}</span>
           <span className="line-total">{formatMoney(lineTotal(line), locale)}</span>
           <input className="note" aria-label={`Packer note for ${line.name}`} />
+          {onRemove !== undefined && (
+            <button type="button" onClick={() => onRemove(line.productId)}>
+              Remove {line.name}
+            </button>
+          )}
         </li>
       ))}
     </ul>

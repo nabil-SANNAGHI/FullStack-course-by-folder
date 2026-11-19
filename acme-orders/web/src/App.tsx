@@ -1,5 +1,5 @@
 // file: acme-orders/web/src/App.tsx
-import { ProductList } from "./catalog/ProductList.tsx";
+import { Cart } from "./cart/Cart.tsx";
 import type { Product } from "./catalog/ProductCard.tsx";
 
 // Static data for now; Chapter 2.6 loads products from an API.
@@ -25,7 +25,7 @@ export function App() {
         <h1>Acme Orders</h1>
       </header>
       <main>
-        <ProductList products={products} locale="en-US" />
+        <Cart products={products} locale="en-US" taxRateBps={825} />
       </main>
     </>
   );

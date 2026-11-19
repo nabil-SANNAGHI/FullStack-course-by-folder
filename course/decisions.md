@@ -650,3 +650,26 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   into the uncontrolled note rendered nothing. Matches react.dev; no `::: version`
   note. No compiler error in this section (the plan lists no broken/ file).
 - Prose 820 words against a budget of 750 (within 10%).
+
+## 2026-11-19 — Section 2.3.6 lab choices
+
+- `cartTotals(lines, taxRateBps)` returns `null` for an empty cart (an empty cart has
+  no currency to total in) instead of zero amounts; Cart.tsx hides the totals then.
+  This keeps the plan's two-argument signature without inventing a default currency.
+- money.ts gains `roundHalfEven(numerator, denominator)` (exact, BigInt division,
+  RangeError for unsafe integers or a non-positive denominator), `taxOf(amount,
+  rateBps)` and `BASIS_POINTS_PER_UNIT = 10_000`. Policy: tax computed once on the
+  subtotal, in integer minor units, rounded half to even.
+- web/test/render.tsx exports `click(element)` as well as the planned `type(input,
+  text)`; both wrap `act`, so test files never import React themselves (which keeps
+  render.tsx, and with it dom.ts, the first React-related import). The `after` hook
+  that unregisters happy-dom moved into dom.ts with the registration.
+- Buttons are labeled by text ("Add Mug to cart", "Remove Mug") so tests find them by
+  name; `MAX_QUANTITY = 99` is exported from cartReducer.ts and used as the quantity
+  input's `max`. ProductCard/ProductList/CartLines tests and web/test/before/ were
+  re-run unchanged: all pass, and the before/ test still fails with
+  `'' !== 'gift wrap'`.
+- Plan item resolved: `type="number"` inputs in happy-dom 21.0.4 deliver `onChange`
+  like text inputs (Cart.test.tsx), and a rejected edit ("0") leaves the controlled
+  value at "3". A throwaway probe also confirmed that importing dom.ts after
+  react-dom/client makes only the typing test fail; the book does not quote it.

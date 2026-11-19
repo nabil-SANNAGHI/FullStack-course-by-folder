@@ -1,14 +1,8 @@
 // file: acme-orders/web/test/render.tsx
-import { GlobalRegistrator } from "@happy-dom/global-registrator";
-import { after } from "node:test";
+import "./dom.ts"; // first: registers the DOM before react-dom is loaded
 import { act, StrictMode } from "react";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-
-// A browser-like DOM for this test file; node --test runs each file in its own process.
-GlobalRegistrator.register();
-Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-after(() => GlobalRegistrator.unregister());
 
 export type Rendered = {
   container: HTMLElement;
@@ -33,4 +27,19 @@ export async function render(ui: ReactNode): Promise<Rendered> {
       container.remove();
     },
   };
+}
+
+// Clicks inside act, so the state update is rendered and committed before it returns.
+export async function click(element: HTMLElement): Promise<void> {
+  await act(() => element.click());
+}
+
+// Types like a browser: React ignores a plain `input.value = text` (it compares with
+// the last value it saw), so set the value natively and fire a bubbling input event.
+export async function type(input: HTMLInputElement, text: string): Promise<void> {
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  await act(() => {
+    descriptor?.set?.call(input, text);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
 }
