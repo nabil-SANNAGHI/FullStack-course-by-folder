@@ -766,3 +766,12 @@ build:web re-pasted after decision 1.
 8. Declined: 2.3.11 list share (Further reading is a reference list, not teaching).
 9. Declined: deepening interview answers/Answer Key (meet the plan; 7,000 cap).
 10. Declined: 2.2.6 outputs and file blocks show Chapter 2.2's lab state, as before.
+
+## 2026-11-19 — Section budgets are ceilings from Chapter 2.4
+
+- Chapters 2.1-2.3 each ended at the 7,000 cap because sections used the +10% allowance,
+  leaving reviews no room to add depth. From Chapter 2.4, a section's word budget is a
+  ceiling (aim for 90-100% of it); only the chapter plan's total of about 6,600 leaves
+  the review its headroom.
+- Lab outputs pasted in earlier chapters (test counts, build sizes) show the state of
+  acme-orders at that chapter; later labs change them. That is expected, not drift.
