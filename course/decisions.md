@@ -534,3 +534,12 @@ Findings: reviews/chapter-2.2.md. Decided automatically (fully automatic mode).
   ex-pure.test.tsx still import money.ts from acme-orders/; fix in a 2.1 touch-up or the
   Part 02 review.
 - Chapter 2.2 status: complete. Next stays 2.3.1.
+
+## 2026-11-19 — Planning rules from the Chapter 2.2 review
+
+- Chapter plans from 2.3 on target about 6,600 prose words, leaving ~400 words of
+  headroom under the 7,000 cap for review fixes (2.1 and 2.2 both ended at the cap).
+- Interview sections: 10 questions with model answers of 80-100 words each (about
+  1,000 words). Depth beats count; the brief's minimum is 8.
+- Known leftover for the Part 02 review: two files in examples/2.1/solutions/ import
+  from acme-orders/, which breaks the 2026-11-19 rule; make them self-contained.
