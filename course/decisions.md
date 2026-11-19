@@ -487,3 +487,12 @@ Key.
 - No code or output in the section; answers cite the chapter's example files by name.
   Follow-up notes for 2.2.12 are in course/plans/chapter-2.2.md under "Interview
   follow-up notes".
+
+## 2026-11-19 — Section 2.2.11 summary
+
+- Same format as 2.1.12: the cheat sheet is one runnable, type-checked file
+  (examples/2.2/cheat-sheet.tsx) whose comments state the chapter's rules; it uses
+  `useState` only as the mount-time read already used in 2.2.3-2.2.5. Further reading
+  lists exactly the five pages named in the chapter plan, each fetched on 2026-11-19.
+- Chapter total after 2.2.11 is 6,286 prose words, so the Answer Key (2.2.12) must stay
+  between 700 and 714 prose words to keep the chapter within 7,000.

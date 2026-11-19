@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.2.11
+Next: 2.2.12
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -33,6 +33,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.2.8 | book/02-react/2.2.08-exercises.md | Exercises: 6 in `::: exercise` callouts, 2 per tier (guided: re-sorted list keys, customer form reset by key; independent: OrderSummary as `<dl>` with keyed Fragments, compact toggle keeping the input; challenge: identity-rules tests, key-warning test helper); 218 prose words (budget 200, within 10%); no examples (solutions in 2.2.12, each probed with a throwaway run; notes in chapter plan); no terms |
 | 2026-11-19 | 2.2.9 | book/02-react/2.2.09-interview.md | Interview: 11 questions in `::: interview` callouts (what reconciliation compares, virtual DOM, linear-diff assumptions, identity, ternary vs two `&&` slots, index keys, random keys, resetting a form, nested definitions, key uniqueness scope, re-sorting 1,000 rows), each with model answer citing the chapter's example files and a follow-up; 1,010 prose words (budget 950, within 10%); no examples; no terms; follow-up notes for 2.2.12 in chapter plan |
 | 2026-11-19 | 2.2.10 | book/02-react/2.2.10-quiz.md | Quiz: 9 questions, no answers (answers in 2.2.12); 3 "what does this print" questions run from examples/2.2/quiz/ (q1-same-node.tsx, q4-index-remove.tsx, q8-key-reset.tsx); real output and answer notes for all 9 in chapter plan under "Quiz answer notes"; 151 prose words (budget 150); chapter running total 6,087 prose words; no terms |
+| 2026-11-19 | 2.2.11 | book/02-react/2.2.11-summary.md | Summary of 2.2.2-2.2.7, one-page cheat sheet (examples/2.2/cheat-sheet.tsx, run with real output), further reading (5 react.dev and legacy.reactjs.org links from the chapter plan, each fetched 2026-11-19); 199 prose words (budget 200); chapter running total 6,286 prose words, leaving 714 for the Answer Key (budget 700) under the 7,000 cap; no terms |
 
 ## Chapters
 
