@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.3.1
+Next: 2.3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -35,6 +35,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.2.10 | book/02-react/2.2.10-quiz.md | Quiz: 9 questions, no answers (answers in 2.2.12); 3 "what does this print" questions run from examples/2.2/quiz/ (q1-same-node.tsx, q4-index-remove.tsx, q8-key-reset.tsx); real output and answer notes for all 9 in chapter plan under "Quiz answer notes"; 151 prose words (budget 150); chapter running total 6,087 prose words; no terms |
 | 2026-11-19 | 2.2.11 | book/02-react/2.2.11-summary.md | Summary of 2.2.2-2.2.7, one-page cheat sheet (examples/2.2/cheat-sheet.tsx, run with real output), further reading (5 react.dev and legacy.reactjs.org links from the chapter plan, each fetched 2026-11-19); 199 prose words (budget 200); chapter running total 6,286 prose words, leaving 714 for the Answer Key (budget 700) under the 7,000 cap; no terms |
 | 2026-11-19 | 2.2.12 | book/02-react/2.2.12-answer-key.md | Answer Key: 9 quiz answers (quiz files re-run, output matches the plan notes), 6 full exercise solutions in examples/2.2/solutions/ (ex-sorted-list, ex-customer-reset, ex-order-summary-dl, ex-compact-panel, ex-identity.test 4/4, ex-key-warnings.test 3/3; real output; typecheck:examples passes; no acme-orders imports), 11 interview follow-up notes; 703 prose words (budget 700); chapter total 6,989 prose words; no terms; chapter left in progress for review |
+| 2026-11-19 | 2.3.1 | book/02-react/2.3.01-why-this-matters.md | Chapter heading, version box, scenario (stored cart total drifts from the lines after a quantity change; double-click handler calling `setQty(qty + 1)` twice adds one), 7 objectives, prerequisites; 440 prose words (budget 400, within 10%); no terms, no examples |
 
 ## Chapters
 
@@ -64,7 +65,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | --- | --- | --- |
 | 2.1 | React's Mental Model: Components, JSX & Rendering | complete |
 | 2.2 | Reconciliation, Keys & Component Identity | complete |
-| 2.3 | State: useState, useReducer & State Design | planned |
+| 2.3 | State: useState, useReducer & State Design | in progress |
 | 2.4 | Effects, Refs & Synchronizing with External Systems | not started |
 | 2.5 | Context, Composition & Component Patterns | not started |
 | 2.6 | Server State & Data Fetching | not started |
