@@ -12,6 +12,7 @@ after(() => GlobalRegistrator.unregister());
 
 export type Rendered = {
   container: HTMLElement;
+  rerender: (ui: ReactNode) => Promise<void>;
   unmount: () => Promise<void>;
 };
 
@@ -23,6 +24,10 @@ export async function render(ui: ReactNode): Promise<Rendered> {
   await act(() => root.render(<StrictMode>{ui}</StrictMode>));
   return {
     container,
+    // Renders new elements into the same root, as root.render does in Section 2.1.5.
+    rerender: async (next) => {
+      await act(() => root.render(<StrictMode>{next}</StrictMode>));
+    },
     unmount: async () => {
       await act(() => root.unmount());
       container.remove();

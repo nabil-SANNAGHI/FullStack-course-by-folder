@@ -409,3 +409,23 @@ Key.
 - Step 6 ("what if") is covered by the moved-key variations under "What if the key
   moves? Two common mistakes", which also serve as step 7.
 - Prose 645 words against a budget of 600 (within 10%).
+
+## 2026-11-19 — Section 2.2.6 lab choices
+
+- acme-orders/web/test/render.tsx gains `rerender(ui)` (same root, inside StrictMode).
+  The chapter plan listed no changed files, but its lab test must re-render with new
+  props (Section 2.1.5) while importing this helper; the change is additive and the
+  existing tests are unchanged. Later labs may use `rerender`.
+- The root tsconfig.json now also includes `acme-orders/web/test/**/*`, so tsx applies
+  the react-jsx transform to render.tsx when examples/2.2/lab/cart-lines-index-key.test.tsx
+  imports it from the repository root (without it: "React is not defined"). The example
+  then runs with two React copies (root and acme-orders node_modules). That works for
+  CartLines, which uses no hooks; it is not verified for components with hooks, so
+  later examples must check it before relying on it.
+- The failing "before" output is captured with `| sed '/^ *at /,$d'` to drop the stack
+  trace, which contains absolute local paths.
+- Step 1 shows the full index-keyed CartLines.tsx; Step 4 shows the fixed `map` as an
+  excerpt, so the final acme-orders file matches the book. The test file is shown as two
+  consecutive excerpts that together equal the file. A temporary revert to index keys
+  (not kept) made the note and reorder tests fail, as the text states.
+- Prose 652 words against a budget of 600 (within 10%).
