@@ -480,3 +480,47 @@ sentences and relies only on Chapters 2.1-2.2 and the named examples.
 11. Virtualize when rendering rows the user cannot see dominates the cost, typically
     thousands of rows: only visible rows render (Chapter 2.10). Keys are still needed
     inside the visible window.
+
+## Quiz answer notes
+
+Added 2026-11-19 by Section 2.2.10, for the quiz answers in 2.2.12. Code questions were
+run from the repository root with Node 26.13.1, React 19.3.1 and happy-dom 21.0.4; the
+output below is real (paste it into 2.2.12 with the command line).
+
+1. Code: examples/2.2/quiz/q1-same-node.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.2/quiz/q1-same-node.tsx
+   true false
+   ```
+   Explanation: same type `p` with new props updates the node in place; `p` to `h2` is a
+   different type, so the old node is replaced (2.2.2).
+2. Element type and position among the parent's children (its slot), refined by the key
+   in lists; same type at the same slot (and same key) keeps DOM and state (2.2.2, 2.2.3).
+3. Diffing is extra work on top of the DOM writes, not a faster DOM; React's benefit is
+   declaring the whole UI while the commit stays minimal (2.2.2).
+4. Code: examples/2.2/quiz/q4-index-remove.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.2/quiz/q4-index-remove.tsx
+   Lamp note-1
+   Tea note-2
+   ```
+   Explanation: with index keys, keys 0 and 1 survive and get the new names, key 2 is
+   removed; typed text stays with the DOM node, so Mug's note now sits under Lamp (2.2.4).
+5. Every key is new on every render, so every `<li>` unmounts and mounts again (new DOM
+   nodes, state and typed text lost, keys-random.tsx); generating values during render
+   breaks purity (2.1.6, 2.2.4).
+6. Keys are compared among the elements in the array; the array holds `<CartRow>`
+   elements without keys, and a key inside the child is not seen at that level. Put
+   `key={line.productId}` on `<CartRow>` in the `map` (2.2.7).
+7. The short syntax cannot take a key; write `<Fragment key={item.id}>` around the pair
+   (2.2.4).
+8. Code: examples/2.2/quiz/q8-key-reset.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.2/quiz/q8-key-reset.tsx
+   [ 'gift wrap', 'gift wrap', 'fragile' ]
+   ```
+   Explanation: same key keeps the component, and `useState` reads its initial value only
+   at mount, so the new note is ignored; a new key remounts and reads "fragile" (2.2.5).
+9. The nested function is a new type on every render (types compared by reference), so
+   React unmounts and remounts the field: typed text and focus are lost; move it to
+   module level (2.2.3).
