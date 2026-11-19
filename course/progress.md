@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.3.12
+Next: 2.4.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -46,6 +46,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.3.9 | book/02-react/2.3.09-interview.md | Interview: 10 questions in `::: interview` callouts (state vs props vs local variable, snapshots and updaters, batching and React 18, hook order, mutation and bail-out, useState vs useReducer and reducer tests, reducer purity under Strict Mode, derived cart total and half-even rounding, lifting state up vs context/store, controlled vs uncontrolled and their warnings), model answers 82-87 words (average 85) citing the chapter's example files, each with a follow-up; 1,099 prose words (budget 1,000, within 10%); chapter running total 5,911; no examples (cited examples re-run, outputs unchanged); no terms; follow-up notes for 2.3.12 in chapter plan |
 | 2026-11-19 | 2.3.10 | book/02-react/2.3.10-quiz.md | Quiz: 9 questions, no answers (answers in 2.3.12); 3 "what does this print" questions run from examples/2.3/quiz/ (q1-queue.tsx, q4-push.tsx, q7-initializer.tsx); real output and answer notes for all 9 in chapter plan under "Quiz answer notes"; 155 prose words (budget 150); chapter running total 6,066 prose words; no terms |
 | 2026-11-19 | 2.3.11 | book/02-react/2.3.11-summary.md | Summary of 2.3.2-2.3.6, one-page cheat sheet (examples/2.3/cheat-sheet.tsx: reducer with same-state rule and `never` check, lazy initializer, updaters, snapshot log, lifted state, derived total, controlled inputs; run with real output; typecheck:examples passes), further reading (12 react.dev pages from the chapter plan in 4 bullets, each fetched 2026-11-19); 208 prose words (budget 200, within 10%); chapter running total 6,274 prose words, leaving 726 for the Answer Key (budget 700) under the 7,000 cap; no terms |
+| 2026-11-19 | 2.3.12 | book/02-react/2.3.12-answer-key.md | Answer Key: 9 quiz answers (quiz files re-run, output matches the plan notes), 6 full exercise solutions in examples/2.3/solutions/ (ex-add-three, ex-coupon-input, ex-order-status + test 3/3, ex-derived-state, ex-undoable + test 3/3, ex-split-bill + test 4/4; real output inserted by script; typecheck:examples passes; no acme-orders imports), 10 interview follow-up notes; 722 prose words (budget 700); chapter total 6,996 prose words; no terms; chapter left in progress for review |
 
 ## Chapters
 

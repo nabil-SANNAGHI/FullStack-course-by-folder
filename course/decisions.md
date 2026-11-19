@@ -736,3 +736,13 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   file's comment names this as the Section 2.3.3 bail-out detail rather than hiding it.
 - Further reading: all 12 react.dev pages listed in the chapter plan loaded on
   2026-11-19 and match their descriptions; grouped in four bullets.
+
+## 2026-11-19 — Section 2.3.12 answer key
+
+- Exercise solutions written in examples/2.3/solutions/ as the plan notes describe;
+  outputs match the 2.3.8 probes. Additions beyond the notes: ex-order-status.test.ts
+  also checks that `shipped` from pending returns the same object; ex-undoable.ts adds
+  `initHistory` and a test that a new action clears the redo stack; ex-split-bill.test.ts
+  adds a parts-sum-to-total test (including `Number.MAX_SAFE_INTEGER` and a zero weight)
+  and RangeError cases. Interview notes shortened from the plan's follow-up notes to keep
+  the section at 722 prose words (chapter 6,996, under the 7,000 cap).
