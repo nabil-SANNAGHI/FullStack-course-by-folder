@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.2.8
+Next: 2.2.9
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -30,6 +30,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.2.5 | book/02-react/2.2.05-resetting-state-with-key.md | Core: state reset by key (changed key on a non-list element remounts it), stale draft without key vs reset with key, key on the wrong (inner) element, key that changes too often (id:savedAt loses typed text and focus), trade-offs vs adjusting/lifting state, remount cost, multi-tenant privacy, testing; 645 prose words (budget 600, within 10%); examples key-reset.tsx, key-wrong-element.tsx, key-unstable.tsx; terms: state reset by key |
 | 2026-11-19 | 2.2.6 | book/02-react/2.2.06-lab-cart-lines.md | Lab: CartLines.tsx built index-keyed, failing note test (real output from examples/2.2/lab), fixed with key={line.productId}, reorder (node identity) and empty-cart tests; render.tsx gains rerender; npm test 9/9 and npm run typecheck pass; 652 prose words (budget 600, within 10%); no terms |
 | 2026-11-19 | 2.2.7 | book/02-react/2.2.07-debugging-clinic.md | Clinic: missing key (warning and its "Check the render method of" line; no warning in production), duplicate keys (real duplicated/stale rows, composite-key fix), key inside the row component (warning names the parent), reading `props.key` after adding it to the props type (runtime warning, attribute dropped), debugging method (console, node identity, DevTools Components panel as documented on react.dev); 440 prose words (budget 400, within 10%); examples clinic-missing-key.tsx, clinic-duplicate-keys.tsx, clinic-key-inside-child.tsx, clinic-key-prop-read.tsx; no terms |
+| 2026-11-19 | 2.2.8 | book/02-react/2.2.08-exercises.md | Exercises: 6 in `::: exercise` callouts, 2 per tier (guided: re-sorted list keys, customer form reset by key; independent: OrderSummary as `<dl>` with keyed Fragments, compact toggle keeping the input; challenge: identity-rules tests, key-warning test helper); 218 prose words (budget 200, within 10%); no examples (solutions in 2.2.12, each probed with a throwaway run; notes in chapter plan); no terms |
 
 ## Chapters
 

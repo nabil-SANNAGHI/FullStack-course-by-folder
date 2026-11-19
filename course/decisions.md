@@ -463,3 +463,18 @@ Key.
   updates, keys or remounts; the section describes only what the page states and says
   so. Resolves the plan's last "not verified yet" item.
 - Prose 440 words against a budget of 400 (within 10%).
+
+## 2026-11-19 — Section 2.2.8 exercises
+
+- Six exercises, two per tier, instead of the plan's three: guided ex-sorted-list.tsx
+  and ex-customer-reset.tsx; independent ex-order-summary-dl.tsx and
+  ex-compact-panel.tsx; challenge ex-identity.test.tsx and ex-key-warnings.test.tsx,
+  all in examples/2.2/solutions/. The three added exercises practice 2.2.5 (key reset),
+  2.2.3 (slots) and 2.2.7 (key warnings). Each was probed with a throwaway run; notes in
+  course/plans/chapter-2.2.md under "Exercise solution notes".
+- The OrderSummary exercise no longer reuses the 2.1 solution file, which imports
+  money.ts from acme-orders/; per the 2026-11-19 rule, the solution copies Money and
+  formatMoney into its own file.
+- As in 2.1.9, the section holds no code or output; exercises are prose in
+  `::: exercise` callouts. Prose 218 words against a budget of 200 (within 10%).
+

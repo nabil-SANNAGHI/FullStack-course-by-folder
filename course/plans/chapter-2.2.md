@@ -412,3 +412,34 @@ Not verified yet (verify in the section that uses it):
 - Whether React DevTools still offers "highlight updates" and how remounts appear
   (2.2.7; check react.dev/learn/react-developer-tools; describe only what that page
   states).
+
+## Exercise solution notes
+
+Recorded 2026-11-19 by the 2.2.8 writer. Each solution was checked with a throwaway run
+(React 19.3.1, happy-dom 21.0.4, Node 26; files deleted); 2.2.12 writes the real files,
+which import nothing from acme-orders/.
+
+- Guided, ex-sorted-list.tsx: Mug 1250, Lamp 3900, Tea 800 in cents; render ascending,
+  re-render descending, compare the `<li>` holding "Tea" before and after: false with
+  index keys (the node now shows Lamp), true with `key={p.id}`.
+- Guided, ex-customer-reset.tsx: `useState(customer.note)` written to `data-draft`;
+  switching c1 ("VIP") to c2 ("") leaves draft "VIP" without a key and "" with
+  `key={customer.id}`.
+- Independent, ex-order-summary-dl.tsx: rows array (subtotal, discount only when
+  amountMinor > 0, total) mapped to `<Fragment key={row.id}><dt/><dd/></Fragment>`;
+  local Money type and formatMoney copied from Section 2.1.7; renderToStaticMarkup for
+  discounts 500 and 0 (probe: `<dl>` with 3 and 2 pairs, $49.90 / -$5.00 / $44.90).
+- Independent, ex-compact-panel.tsx: heading `compact ? <h4> : <h2>` in slot 0,
+  `{!compact && <p>}` in slot 1, `<NoteField />` in slot 2, wrapper type and className
+  only change; after typing and `focus()` then toggling: same node true, value kept,
+  `document.activeElement` is the input (container appended to body).
+- Challenge, ex-identity.test.tsx: four node:test tests with a `renderTwice(a, b,
+  between)` helper: keyed reorder keeps `<li>` nodes; `<Seed key>` with a new key shows
+  the new initial value (and without a key keeps the old one); `<div><input>` to
+  `<section><input>` empties typed text; index keys plus an insert at the top leave
+  "note-a" on the first input. All 4 passed in the probe.
+- Challenge, ex-key-warnings.test.tsx: helper replaces `console.error` inside
+  try/finally while rendering with `act`, returns messages containing "key"; React passes
+  a format string (`%s` placeholders) plus arguments, so join the arguments. Unkeyed list:
+  one warning containing "Check the render method of `Unkeyed`"; keyed: none; duplicate
+  keys: "Encountered two children with the same key". All 3 passed in the probe.
