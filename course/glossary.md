@@ -26,6 +26,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | rendering | 2.1.5 | React calling your components to find out what the screen should show; each update goes trigger, render, commit. |
 | root (createRoot) | 2.1.5 | The place where React owns the DOM; createRoot(container) from react-dom/client creates it and root.render(element) renders into it. |
 | side effect | 2.1.6 | A change a function makes that is visible outside it (writing outer variables, mutating inputs, DOM, logging, requests); forbidden during render. |
+| state reset by key | 2.2.5 | Giving an element a key that changes (for example `key={order.id}`) so React unmounts the old component and mounts a fresh one, discarding all state and DOM below it. |
 | Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds. |
 | unmount | 2.2.3 | A component leaving its place in the tree: React removes its DOM nodes and discards its state. |
 | virtual DOM | 2.2.2 | Popular name for the element tree React holds in memory as a description of the DOM; misleading if read as "a faster DOM", since diffing is extra work on top of DOM writes. |

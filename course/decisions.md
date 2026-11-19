@@ -394,3 +394,18 @@ Key.
 - key-as-prop error captured from examples/2.2/broken/ (new tsconfig.json, a copy of the
   2.1 pattern): TS2339 "Property 'key' does not exist on type 'CartRowProps'".
 - Prose 918 words against a budget of 850 (within 10%).
+
+## 2026-11-19 — Section 2.2.5 example choices
+
+- Three examples: key-reset.tsx (stale draft without key, reset with key, node identity
+  shows the remount cost), key-wrong-element.tsx (key on an inner `<div>`: the textarea
+  is recreated but fed the stale draft held above the key), and key-unstable.tsx, added
+  beyond the plan's two files so the second mistake (a key that changes too often) has
+  real output: an `${id}:${savedAt}` key remounts on autosave, losing typed text and
+  focus; `order.id` keeps both. Updates still come from root.render, with no setters.
+- The security paragraph (multi-tenant draft leak) is prose only, without an example.
+- Behavior matches react.dev/learn/preserving-and-resetting-state ("Resetting a form
+  with a key", fetched 2026-11-19); no `::: version` note needed.
+- Step 6 ("what if") is covered by the moved-key variations under "What if the key
+  moves? Two common mistakes", which also serve as step 7.
+- Prose 645 words against a budget of 600 (within 10%).
