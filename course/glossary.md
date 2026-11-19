@@ -11,6 +11,8 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | commit phase | 2.1.5 | The step after the render phase in which React applies the rendered result to the DOM, changing only what differs. |
 | component (function component) | 2.1.2 | A function that takes one props object and returns React elements describing UI; its name starts with a capital letter. |
 | component identity | 2.2.3 | What React uses to match a component across renders: its type (compared with ===) plus its position (slot) among its parent's children, plus its key; same identity keeps DOM nodes and state. |
+| controlled input | 2.3.5 | An input whose `value` prop comes from React state and whose onChange writes every edit back to that state, so the field always shows what the state says; lets you format or validate each keystroke. |
+| derived state | 2.3.5 | A value computed during render from props and state (a cart total, a count, a filtered list) instead of being stored, so it can never disagree with its inputs. |
 | event handler | 2.3.2 | A function passed as a prop such as onClick or onChange that React calls when the user acts; it runs outside rendering, so it may cause side effects such as requesting a state update. |
 | fiber | 2.2.2 | React's internal record for one mounted component or DOM node (type, props, DOM node, remembered values) that new elements are compared against; an implementation detail, not a public API. |
 | Fragment | 2.2.4 | `<>...</>` or `<Fragment>`: groups children without adding a DOM node; only `<Fragment key={id}>` can carry a key (for example dt/dd pairs in a list). |
@@ -22,6 +24,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | JSX transform | 2.1.3 | The compile step that rewrites JSX tags into calls; the automatic runtime calls jsx() from react/jsx-runtime (tsconfig "jsx": "react-jsx"). |
 | key | 2.2.4 | A string or number on an element that identifies it among its siblings; React matches list children by key, then type; must be unique among siblings, stable, taken from the data, and is not passed to the component as a prop. |
 | lazy initializer | 2.3.2 | A function passed to useState instead of a value, `useState(() => compute())`; React calls it only at mount, so an expensive initial value is not recomputed on every render. |
+| lifting state up | 2.3.5 | Moving state that several components need to their closest common parent, passing the value down as props and callbacks (such as onQueryChange) down for children to request changes; one source of truth. |
 | mount | 2.2.3 | A component appearing at a place in the tree for the first time: React creates its DOM nodes and state; useState reads its initial value only then. |
 | props | 2.1.4 | The single, read-only object React passes to a component; JSX attributes become its fields; typed with a TypeScript type. |
 | pure rendering (idempotent components) | 2.1.6 | A component returns the same elements for the same props and performs no side effects while rendering, so calling it again changes nothing. |
@@ -38,6 +41,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | state | 2.3.2 | Data a component remembers between renders, kept by React on the component's fiber at its place in the tree; changing it through its setter re-renders the component. |
 | state reset by key | 2.2.5 | Giving an element a key that changes (for example `key={order.id}`) so React unmounts the old component and mounts a fresh one, discarding all state and DOM below it. |
 | Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds. |
+| uncontrolled input | 2.3.5 | An input that keeps its value in the DOM, given a starting value with `defaultValue` and read when needed (for example from the form on submit); typing does not re-render the component. |
 | unmount | 2.2.3 | A component leaving its place in the tree: React removes its DOM nodes and discards its state. |
 | updater function | 2.3.3 | A function passed to a setter instead of a value, `setN((x) => x + 1)`; React calls it during the next render with the result of the previous queued update. |
 | useReducer | 2.3.4 | The hook `const [state, dispatch] = useReducer(reducer, initialArg, init?)`; dispatch(action) queues the action, and React runs it through the reducer during the next render, batched like setter calls. |

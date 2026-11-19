@@ -633,3 +633,20 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   your component" wording, so no extra version note. The first render's array was
   shown to contain the pushed note (snapshot changed under it).
 - Prose 785 words against a budget of 800.
+
+## 2026-11-19 — Section 2.3.5 example choices
+
+- Five examples as planned: stored-vs-derived.tsx ("+ lamp" forgets the stored total:
+  $69.50 stays while the derived cart shows $115.00), selected-id.tsx (the copy keeps
+  the old price after a price raise), lift-state.tsx, controlled-sku.tsx (controlled
+  SKU and uncontrolled note side by side, with a demo-only render counter),
+  prop-copy.tsx (copied prop, read prop, and a draft reset by key in one file).
+- Toolchain finding (happy-dom 21.0.4): clicking a submit button inside a form that is
+  not attached to the document does not submit it (as in browsers, a detached form is
+  not submitted). controlled-sku.tsx appends its container to `document.body`; other
+  examples keep detached containers.
+- Real behavior (React 19.3.1): every controlled keystroke rendered the owner once,
+  including characters the onChange filter dropped (7 keystrokes, 7 renders); typing
+  into the uncontrolled note rendered nothing. Matches react.dev; no `::: version`
+  note. No compiler error in this section (the plan lists no broken/ file).
+- Prose 820 words against a budget of 750 (within 10%).
