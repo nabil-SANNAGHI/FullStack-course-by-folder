@@ -443,3 +443,40 @@ which import nothing from acme-orders/.
   a format string (`%s` placeholders) plus arguments, so join the arguments. Unkeyed list:
   one warning containing "Check the render method of `Unkeyed`"; keyed: none; duplicate
   keys: "Encountered two children with the same key". All 3 passed in the probe.
+
+## Interview follow-up notes
+
+Recorded 2026-11-19 by the 2.2.9 writer, for the Answer Key (2.2.12). Each note is 2-3
+sentences and relies only on Chapters 2.1-2.2 and the named examples.
+
+1. Outside edits: React compares elements with its own record, not the DOM, so it does
+   not see the edit. It writes only what its comparison says changed, so the outside
+   change persists until React happens to write the same property, then is silently
+   overwritten. Give every node one owner.
+2. No DOM writes: render-no-commit.tsx counts component calls and records DOM changes
+   with a MutationObserver; identical output records 0 mutations while the component is
+   still called, and changed text records 1 (`characterData`).
+3. Identical markup: no. Two components are different types (compared with `===`), so
+   rule 1 replaces the subtree, DOM nodes and state included, even though the markup
+   matches.
+4. Calling a component as a function (Section 2.1.8): it gets no identity of its own;
+   React sees only the returned elements, owned by the caller, so any state it holds
+   belongs to the caller's position.
+5. `null` before a component: no shift. `false` and `null` still occupy their slot, so
+   the component keeps its slot and state (SummaryPanel in identity-position.tsx).
+6. Index key and the warning: the warning fires only when a key is missing. An index is
+   a valid key value, and React cannot know it is unstable, so the bug becomes silent.
+7. No ids: build a composite key from stable fields (`${orderId}:${lineNo}`), or assign
+   ids once when the data is loaded or created, never during render. Use the index only
+   for a static list whose rows hold no state.
+8. Key on an inner `<div>`: state of the component above the key (the draft in
+   `OrderNoteEditor`) survives; only the DOM below the key is recreated, and the new
+   textarea is fed the stale draft (key-wrong-element.tsx). Move the key to the editor.
+9. Module-level factory: safe if it is called once at module level and its result
+   stored in a constant, because the type is then one stable function. Calling the
+   factory during render creates a new type each time, the same bug as nesting.
+10. Product name as key: names can change; an edit changes the key and remounts the row,
+    losing its state and typed values. Keys should come from ids that never change.
+11. Virtualize when rendering rows the user cannot see dominates the cost, typically
+    thousands of rows: only visible rows render (Chapter 2.10). Keys are still needed
+    inside the visible window.

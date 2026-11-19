@@ -478,3 +478,12 @@ Key.
 - As in 2.1.9, the section holds no code or output; exercises are prose in
   `::: exercise` callouts. Prose 218 words against a budget of 200 (within 10%).
 
+
+## 2026-11-19 — Section 2.2.9 interview
+
+- Eleven questions as planned. Model answers run about 55-70 words, below the plan's
+  70-100, because eleven answers of 70+ words plus questions and follow-ups exceed the
+  section budget of 950 (+10%); the budget wins. Prose 1,010 words.
+- No code or output in the section; answers cite the chapter's example files by name.
+  Follow-up notes for 2.2.12 are in course/plans/chapter-2.2.md under "Interview
+  follow-up notes".
