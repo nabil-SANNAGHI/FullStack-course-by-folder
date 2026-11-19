@@ -572,3 +572,25 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   ProductCard/ProductList gain optional `onAdd`; CartLines gains optional controlled
   quantity and remove controls. Cart.tsx owns the reducer and renders catalog and cart
   (lifting state up), so Chapter 2.4 still changes Cart.tsx as the Part plan says.
+
+## 2026-11-19 — Section 2.3.2 example choices
+
+- examples/2.3/dom.ts registers happy-dom, sets `IS_REACT_ACT_ENVIRONMENT`, and exports
+  `type(input, text)` and `cleanup()`; every client example imports it first. The
+  section explains the import order in two sentences as a test-environment detail and
+  shows the file.
+- local-variable.tsx also re-renders from outside and clicks once more, so "the
+  variable restarts on every render" rests on real output (the handler's variable grew
+  to 3 while the screen stayed at 0; after the re-render it printed 1).
+- The lazy initializer is shown inside quantity-picker.tsx (a demo-only call counter:
+  2 calls for two cards across five clicks) instead of a separate file.
+- hook-after-return.tsx prints both the dev warning "React has detected a change in the
+  order of Hooks ..." (with its call-order table) and the error "Rendered more hooks
+  than during the previous render." (React 19.3.1, happy-dom 21.0.4); it also runs the
+  fixed component. Resolves the plan's "not verified yet" item on which one prints.
+- broken/usestate-null.tsx gives TS2353 ("'id' does not exist in type '(prevState:
+  null) => null'"), not TS2345: tsc reports the failed match against the setter's
+  function form. The text says so and points to Section 2.3.3.
+- No behavior differed from react.dev, so no `::: version` note. Prose 823 words
+  against a budget of 750 (within 10%). Trailing spaces left by `fold -s` are removed
+  from pasted output lines.

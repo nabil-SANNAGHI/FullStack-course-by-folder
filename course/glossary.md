@@ -9,13 +9,16 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | commit phase | 2.1.5 | The step after the render phase in which React applies the rendered result to the DOM, changing only what differs. |
 | component (function component) | 2.1.2 | A function that takes one props object and returns React elements describing UI; its name starts with a capital letter. |
 | component identity | 2.2.3 | What React uses to match a component across renders: its type (compared with ===) plus its position (slot) among its parent's children, plus its key; same identity keeps DOM nodes and state. |
+| event handler | 2.3.2 | A function passed as a prop such as onClick or onChange that React calls when the user acts; it runs outside rendering, so it may cause side effects such as requesting a state update. |
 | fiber | 2.2.2 | React's internal record for one mounted component or DOM node (type, props, DOM node, remembered values) that new elements are compared against; an implementation detail, not a public API. |
 | Fragment | 2.2.4 | `<>...</>` or `<Fragment>`: groups children without adding a DOM node; only `<Fragment key={id}>` can carry a key (for example dt/dd pairs in a list). |
+| hook | 2.3.2 | A function whose name starts with `use` that lets a component use a React feature (state, and later effects, refs and context); React matches hook calls to stored data by call order. |
 | hydration | 2.1.5 | Attaching React to HTML the server already sent (hydrateRoot), reusing those DOM nodes instead of creating new ones; term only in 2.1. |
 | JSX | 2.1.3 | A syntax extension to JavaScript for writing React elements as tags; compiled to function calls before it runs. |
 | JSX escaping of text | 2.1.3 | React renders embedded strings as text, replacing characters such as < > and " with entities in children and attribute values. |
 | JSX transform | 2.1.3 | The compile step that rewrites JSX tags into calls; the automatic runtime calls jsx() from react/jsx-runtime (tsconfig "jsx": "react-jsx"). |
 | key | 2.2.4 | A string or number on an element that identifies it among its siblings; React matches list children by key, then type; must be unique among siblings, stable, taken from the data, and is not passed to the component as a prop. |
+| lazy initializer | 2.3.2 | A function passed to useState instead of a value, `useState(() => compute())`; React calls it only at mount, so an expensive initial value is not recomputed on every render. |
 | mount | 2.2.3 | A component appearing at a place in the tree for the first time: React creates its DOM nodes and state; useState reads its initial value only then. |
 | props | 2.1.4 | The single, read-only object React passes to a component; JSX attributes become its fields; typed with a TypeScript type. |
 | pure rendering (idempotent components) | 2.1.6 | A component returns the same elements for the same props and performs no side effects while rendering, so calling it again changes nothing. |
@@ -25,9 +28,12 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | render phase | 2.1.5 | The step in which React calls components and collects the elements they return; the DOM does not change yet. |
 | rendering | 2.1.5 | React calling your components to find out what the screen should show; each update goes trigger, render, commit. |
 | root (createRoot) | 2.1.5 | The place where React owns the DOM; createRoot(container) from react-dom/client creates it and root.render(element) renders into it. |
+| Rules of Hooks | 2.3.2 | Call hooks only at the top level of a component or custom hook, never inside conditions, loops, nested functions, event handlers or after an early return, so the call order is the same on every render. |
 | side effect | 2.1.6 | A change a function makes that is visible outside it (writing outer variables, mutating inputs, DOM, logging, requests); forbidden during render. |
+| state | 2.3.2 | Data a component remembers between renders, kept by React on the component's fiber at its place in the tree; changing it through its setter re-renders the component. |
 | state reset by key | 2.2.5 | Giving an element a key that changes (for example `key={order.id}`) so React unmounts the old component and mounts a fresh one, discarding all state and DOM below it. |
 | Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds. |
 | unmount | 2.2.3 | A component leaving its place in the tree: React removes its DOM nodes and discards its state. |
+| useState | 2.3.2 | The hook `const [value, setValue] = useState(initial)`: returns the stored value on each render and a setter that stores a new value and schedules a re-render; the initial value is read only at mount. |
 | virtual DOM | 2.2.2 | Popular name for the element tree React holds in memory as a description of the DOM; misleading if read as "a faster DOM", since diffing is extra work on top of DOM writes. |
 | Vite (dev server, build) | 2.1.7 | A build tool for web apps: its dev server compiles each module on request and updates the open page on save; `vite build` bundles the app for production into dist/. |
