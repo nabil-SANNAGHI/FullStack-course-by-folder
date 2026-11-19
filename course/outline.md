@@ -51,6 +51,18 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.2.11 Summary, cheat sheet and further reading (summary) -> 2.2.11-summary.md
   - 2.2.12 Answer Key (answer key) -> 2.2.12-answer-key.md
 - 2.3 State: useState, useReducer & State Design
+  - 2.3.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.3.01-why-this-matters.md
+  - 2.3.2 State and useState: a component's memory (core) -> 2.3.02-state-and-usestate.md
+  - 2.3.3 State as a snapshot: updater functions and batching (core) -> 2.3.03-snapshots-updaters-batching.md
+  - 2.3.4 Immutable updates and useReducer (core) -> 2.3.04-immutable-updates-usereducer.md
+  - 2.3.5 State design: derived state, lifting state up and controlled inputs (core) -> 2.3.05-state-design.md
+  - 2.3.6 Guided lab: the cart reducer and totals (guided lab) -> 2.3.06-lab-cart-reducer.md
+  - 2.3.7 Common mistakes and debugging clinic (debugging clinic) -> 2.3.07-debugging-clinic.md
+  - 2.3.8 Exercises (exercises) -> 2.3.08-exercises.md
+  - 2.3.9 Interview questions (interview) -> 2.3.09-interview.md
+  - 2.3.10 Self-check quiz (quiz) -> 2.3.10-quiz.md
+  - 2.3.11 Summary, cheat sheet and further reading (summary) -> 2.3.11-summary.md
+  - 2.3.12 Answer Key (answer key) -> 2.3.12-answer-key.md
 - 2.4 Effects, Refs & Synchronizing with External Systems
 - 2.5 Context, Composition & Component Patterns
 - 2.6 Server State & Data Fetching

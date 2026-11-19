@@ -543,3 +543,32 @@ Findings: reviews/chapter-2.2.md. Decided automatically (fully automatic mode).
   1,000 words). Depth beats count; the brief's minimum is 8.
 - Known leftover for the Part 02 review: two files in examples/2.1/solutions/ import
   from acme-orders/, which breaks the 2026-11-19 rule; make them self-contained.
+
+## 2026-11-19 — Chapter 2.3 plan (approved automatically)
+
+Plan: course/plans/chapter-2.3.md. Sections (book/02-react/): 2.3.1 Why this matters,
+objectives and prerequisites; 2.3.2 State and useState: a component's memory; 2.3.3
+State as a snapshot: updater functions and batching; 2.3.4 Immutable updates and
+useReducer; 2.3.5 State design: derived state, lifting state up and controlled inputs;
+2.3.6 Guided lab: the cart reducer and totals; 2.3.7 Common mistakes and debugging
+clinic; 2.3.8 Exercises; 2.3.9 Interview questions; 2.3.10 Self-check quiz; 2.3.11
+Summary, cheat sheet and further reading; 2.3.12 Answer Key.
+
+- Default anatomy mapping with four core sections (12 sections). Placement choices:
+  "event handler" (owned by no chapter) is defined in 2.3.2; immutable update shares
+  2.3.4 with useReducer; derived state, lifting state up and controlled/uncontrolled
+  inputs share 2.3.5. Also defined here: snapshot (2.3.3), lazy initializer (2.3.2).
+- Budget 6,600 prose words (target rule of 2026-11-19): core 3,000, interview 1,000
+  (10 questions, 80-100-word answers), Answer Key 700, clinic 350.
+- Toolchain finding (probe 2026-11-19): react-dom checks for a DOM when first loaded,
+  so registering happy-dom in a file's body after a static react-dom import leaves
+  `onChange` dead for input events (clicks still work). Examples import a setup module
+  examples/2.3/dom.ts first; typing uses the native value setter plus a bubbling
+  `input` event (plain `input.value =` did not fire `onChange`).
+- Lab additions beyond part-02.md row 2.3 (additive; existing tests unchanged), decided
+  in automatic mode: web/src/cart/Cart.test.tsx; web/test/dom.ts, with render.tsx
+  importing it first and gaining a `type` helper; money.ts gains `roundHalfEven` and a
+  basis-point tax helper (named policy: tax once on the subtotal, half to even);
+  ProductCard/ProductList gain optional `onAdd`; CartLines gains optional controlled
+  quantity and remove controls. Cart.tsx owns the reducer and renders catalog and cart
+  (lifting state up), so Chapter 2.4 still changes Cart.tsx as the Part plan says.
