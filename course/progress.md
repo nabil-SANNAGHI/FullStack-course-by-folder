@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.2.12
+Next: 2.3.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -34,6 +34,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.2.9 | book/02-react/2.2.09-interview.md | Interview: 11 questions in `::: interview` callouts (what reconciliation compares, virtual DOM, linear-diff assumptions, identity, ternary vs two `&&` slots, index keys, random keys, resetting a form, nested definitions, key uniqueness scope, re-sorting 1,000 rows), each with model answer citing the chapter's example files and a follow-up; 1,010 prose words (budget 950, within 10%); no examples; no terms; follow-up notes for 2.2.12 in chapter plan |
 | 2026-11-19 | 2.2.10 | book/02-react/2.2.10-quiz.md | Quiz: 9 questions, no answers (answers in 2.2.12); 3 "what does this print" questions run from examples/2.2/quiz/ (q1-same-node.tsx, q4-index-remove.tsx, q8-key-reset.tsx); real output and answer notes for all 9 in chapter plan under "Quiz answer notes"; 151 prose words (budget 150); chapter running total 6,087 prose words; no terms |
 | 2026-11-19 | 2.2.11 | book/02-react/2.2.11-summary.md | Summary of 2.2.2-2.2.7, one-page cheat sheet (examples/2.2/cheat-sheet.tsx, run with real output), further reading (5 react.dev and legacy.reactjs.org links from the chapter plan, each fetched 2026-11-19); 199 prose words (budget 200); chapter running total 6,286 prose words, leaving 714 for the Answer Key (budget 700) under the 7,000 cap; no terms |
+| 2026-11-19 | 2.2.12 | book/02-react/2.2.12-answer-key.md | Answer Key: 9 quiz answers (quiz files re-run, output matches the plan notes), 6 full exercise solutions in examples/2.2/solutions/ (ex-sorted-list, ex-customer-reset, ex-order-summary-dl, ex-compact-panel, ex-identity.test 4/4, ex-key-warnings.test 3/3; real output; typecheck:examples passes; no acme-orders imports), 11 interview follow-up notes; 703 prose words (budget 700); chapter total 6,989 prose words; no terms; chapter left in progress for review |
 
 ## Chapters
 

@@ -496,3 +496,15 @@ Key.
   lists exactly the five pages named in the chapter plan, each fetched on 2026-11-19.
 - Chapter total after 2.2.11 is 6,286 prose words, so the Answer Key (2.2.12) must stay
   between 700 and 714 prose words to keep the chapter within 7,000.
+
+## 2026-11-19 — Section 2.2.12 answer key
+
+- All six exercise solutions are written in full (the plan named three; 2.2.8 has six).
+  Files in examples/2.2/solutions/ import nothing from acme-orders/; ex-order-summary-dl
+  copies Money and formatMoney from Section 2.1.7 and splits its HTML output at
+  `</dd><dt>` so output lines stay within 90 characters.
+- Code blocks and outputs in the section were inserted by a script that reads the files
+  and runs the commands, so nothing was typed by hand. Quiz output matches the plan's
+  "Quiz answer notes" exactly.
+- Prose 703 words; chapter total 6,989 (within 7,000). No glossary terms. The chapter
+  stays "in progress" until its review; Next is 2.3.1.
