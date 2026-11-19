@@ -8,12 +8,16 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | action (reducer sense) | 2.3.4 | A plain object describing what happened, such as `{ type: "added", text }`, typed as a discriminated union on `type` and passed to dispatch; not the React 19 Action of Chapter 2.8. |
 | batching | 2.3.3 | React waiting until an event handler finishes, then processing all queued state updates in one render; since React 18 also for updates in timeouts, promises and native handlers (automatic batching). |
 | children prop | 2.1.4 | The props.children field holding whatever is written between a component's opening and closing tags; usually typed as ReactNode. |
+| cleanup (cleanup function) | 2.4.2 | The function an effect's setup returns; React calls it before the next setup (with the old values) and on unmount, to undo what setup did. |
 | commit phase | 2.1.5 | The step after the render phase in which React applies the rendered result to the DOM, changing only what differs. |
 | component (function component) | 2.1.2 | A function that takes one props object and returns React elements describing UI; its name starts with a capital letter. |
 | component identity | 2.2.3 | What React uses to match a component across renders: its type (compared with ===) plus its position (slot) among its parent's children, plus its key; same identity keeps DOM nodes and state. |
 | controlled input | 2.3.5 | An input whose `value` prop comes from React state and whose onChange writes every edit back to that state, so the field always shows what the state says; lets you format or validate each keystroke. |
+| dependency array | 2.4.2 | The second argument of useEffect listing the props and state the setup reads; React compares each entry with Object.is and reruns (cleanup, then setup) when one changed; no array means after every commit, [] means after mount only. |
 | derived state | 2.3.5 | A value computed during render from props and state (a cart total, a count, a filtered list) instead of being stored, so it can never disagree with its inputs. |
+| effect | 2.4.2 | Code React runs after a commit to synchronize a component with an external system, declared with useEffect; it runs because the component is on screen, not because the user acted. |
 | event handler | 2.3.2 | A function passed as a prop such as onClick or onChange that React calls when the user acts; it runs outside rendering, so it may cause side effects such as requesting a state update. |
+| external system | 2.4.2 | Anything React does not control: browser APIs, timers, network connections, storage, third-party widgets. |
 | fiber | 2.2.2 | React's internal record for one mounted component or DOM node (type, props, DOM node, remembered values) that new elements are compared against; an implementation detail, not a public API. |
 | Fragment | 2.2.4 | `<>...</>` or `<Fragment>`: groups children without adding a DOM node; only `<Fragment key={id}>` can carry a key (for example dt/dd pairs in a list). |
 | hook | 2.3.2 | A function whose name starts with `use` that lets a component use a React feature (state, and later effects, refs and context); React matches hook calls to stored data by call order. |
@@ -40,10 +44,11 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | snapshot (state as a snapshot) | 2.3.3 | Within one render, state is a constant: handlers created during that render keep its values, and calling a setter changes only what the next render sees. |
 | state | 2.3.2 | Data a component remembers between renders, kept by React on the component's fiber at its place in the tree; changing it through its setter re-renders the component. |
 | state reset by key | 2.2.5 | Giving an element a key that changes (for example `key={order.id}`) so React unmounts the old component and mounts a fresh one, discarding all state and DOM below it. |
-| Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds. |
+| Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds; since React 18 it also runs each effect setup, cleanup, setup on mount (Section 2.4.2). |
 | uncontrolled input | 2.3.5 | An input that keeps its value in the DOM, given a starting value with `defaultValue` and read when needed (for example from the form on submit); typing does not re-render the component. |
 | unmount | 2.2.3 | A component leaving its place in the tree: React removes its DOM nodes and discards its state. |
 | updater function | 2.3.3 | A function passed to a setter instead of a value, `setN((x) => x + 1)`; React calls it during the next render with the result of the previous queued update. |
+| useEffect | 2.4.2 | The hook `useEffect(setup, dependencies?)`: React runs setup after the commit (in a browser usually after the paint), never during render; setup may return a cleanup. |
 | useReducer | 2.3.4 | The hook `const [state, dispatch] = useReducer(reducer, initialArg, init?)`; dispatch(action) queues the action, and React runs it through the reducer during the next render, batched like setter calls. |
 | useState | 2.3.2 | The hook `const [value, setValue] = useState(initial)`: returns the stored value on each render and a setter that stores a new value and schedules a re-render; the initial value is read only at mount. |
 | virtual DOM | 2.2.2 | Popular name for the element tree React holds in memory as a description of the DOM; misleading if read as "a faster DOM", since diffing is extra work on top of DOM writes. |

@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.4.2
+Next: 2.4.3
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -48,6 +48,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.3.11 | book/02-react/2.3.11-summary.md | Summary of 2.3.2-2.3.6, one-page cheat sheet (examples/2.3/cheat-sheet.tsx: reducer with same-state rule and `never` check, lazy initializer, updaters, snapshot log, lifted state, derived total, controlled inputs; run with real output; typecheck:examples passes), further reading (12 react.dev pages from the chapter plan in 4 bullets, each fetched 2026-11-19); 208 prose words (budget 200, within 10%); chapter running total 6,274 prose words, leaving 726 for the Answer Key (budget 700) under the 7,000 cap; no terms |
 | 2026-11-19 | 2.3.12 | book/02-react/2.3.12-answer-key.md | Answer Key: 9 quiz answers (quiz files re-run, output matches the plan notes), 6 full exercise solutions in examples/2.3/solutions/ (ex-add-three, ex-coupon-input, ex-order-status + test 3/3, ex-derived-state, ex-undoable + test 3/3, ex-split-bill + test 4/4; real output inserted by script; typecheck:examples passes; no acme-orders imports), 10 interview follow-up notes; 722 prose words (budget 700); chapter total 6,996 prose words; no terms; chapter left in progress for review |
 | 2026-11-19 | 2.4.1 | book/02-react/2.4.01-why-this-matters.md | Chapter heading, version box (plan section 5), scenario (shared warehouse tablet: order A's slower response overwrote B's, panel showed B's heading with A's lines; cart saved under one fixed `localStorage` key leaked to a second tenant), 7 one-line objectives, prerequisites (2.1.5-2.1.6, 2.2.3, 2.2.5, 2.3.2-2.3.6; Chapters 1.1, 1.6, 1.7, 1.9, 1.11, 1.12); 350 prose words (ceiling 350); tenant and localStorage glossed inline, effects and refs cross-referenced forward; no terms, no examples |
+| 2026-11-19 | 2.4.2 | book/02-react/2.4.02-effects-and-cleanup.md | Core: external system, effect, useEffect, dependency array (three forms), cleanup; Strict Mode setup-cleanup-setup (version note); mistakes: missing cleanup (AbortSignal fix), effect-copied derived state; trade-offs; performance, security, testing; 700 prose words (ceiling 700); 7 examples + dom.ts in examples/2.4/ |
 
 ## Chapters
 

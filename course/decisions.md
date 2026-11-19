@@ -833,3 +833,15 @@ reading; 2.4.13 Answer Key.
 - Objectives are seven one-line bullets with a bare section number "(2.4.2)" instead of
   "see Section 2.4.2", to keep bullets under 25% of the section's lines and the section
   at its 350-word ceiling (350 exactly).
+
+## 2026-11-19 — Section 2.4.2 choices
+
+- examples/2.4/dom.ts is examples/2.3/dom.ts plus `sleep(ms)`, as the plan specifies.
+- The leak examples count listeners by dispatching one event and counting handler calls
+  (happy-dom has no listener-count API). effect-missing-cleanup.tsx keeps a separate
+  counter per component, because the leaky variant's listeners stay on `window` for the
+  rest of the run. effect-subscribe.tsx reads `navigator.onLine` (true in happy-dom).
+- Real behavior matched react.dev in React 19.3.1 (no version deviation): Strict Mode
+  logged connect, disconnect, connect on mount and disconnect on unmount.
+- The plan's "testing" point is taught in prose against the examples' own assertions
+  (title, listener calls before and after unmount); no separate test file.
