@@ -6,5 +6,5 @@
     "target": "es2024",
     "noEmit": true
   },
-  "include": ["examples/2.*/**/*", "acme-orders/web/test/**/*"]
+  "include": ["examples/2.*/**/*"]
 }

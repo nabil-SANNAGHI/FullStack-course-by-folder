@@ -1,8 +1,9 @@
-// file: examples/2.2/lab/cart-lines-index-key.test.tsx
-// The lab's first test, run against the index-keyed "before" version of CartLines.
+// file: acme-orders/web/test/before/cart-lines-index-key.failing.tsx
+// The lab's first test, run against the index-keyed first version of CartLines.
+// The name has no ".test.", so npm test skips it; it fails on purpose when run.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { render } from "../../../acme-orders/web/test/render.tsx";
+import { render } from "../render.tsx";
 import { CartLines } from "./CartLinesIndexKey.tsx";
 import type { CartLine } from "./CartLinesIndexKey.tsx";
 

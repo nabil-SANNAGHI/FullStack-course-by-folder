@@ -508,3 +508,29 @@ Key.
   "Quiz answer notes" exactly.
 - Prose 703 words; chapter total 6,989 (within 7,000). No glossary terms. The chapter
   stays "in progress" until its review; Next is 2.3.1.
+
+## 2026-11-19 — Chapter 2.2 review
+
+Findings: reviews/chapter-2.2.md. Decided automatically (fully automatic mode).
+
+- Applied: the failing lab version moved from examples/2.2/lab/ to
+  acme-orders/web/test/before/ (CartLinesIndexKey.tsx, cart-lines-index-key.failing.tsx,
+  skipped by `npm test`), run from acme-orders/ with real output in 2.2.6; root
+  tsconfig.json includes only examples/2.*.
+- Applied: 2.2.7's production claim is backed by examples/2.2/clinic-missing-key-modes.tsx
+  (no `act`, runs in both modes); real output shows the warning only in development.
+- Applied in part: interview answers Q1, Q4, Q7, Q8, Q9 deepened (69-84 words); Q2, Q5,
+  Q6, Q10 stay at 63-67 words because the chapter is at the 7,000 cap.
+- Applied: removed 2.2.6's unshown "temporary revert" result (points to Step 3's run).
+- Applied: 2.2.4 incident wording (removal, not insertion); 2.2.6 test description
+  (node identity, not "what a packer sees"); 2.2.5 privacy overclaim softened.
+- Applied: "React DevTools" cross-referenced to 2.2.7 in 2.2.4; "SKU" expanded.
+- Applied: words traded from 2.2.1, 2.2.6 and 2.2.7 without loss of meaning; four
+  over-long prose paragraphs reflowed. Chapter total 6,999 prose words.
+- Declined: 2.2.6 Step 1 keeps the `// file:` title for the first, index-keyed version
+  of CartLines.tsx (differs from disk only by the Step 4 excerpt), as a lab shows a file
+  evolving.
+- Declined (out of scope): examples/2.1/solutions/ex-order-summary.tsx and
+  ex-pure.test.tsx still import money.ts from acme-orders/; fix in a 2.1 touch-up or the
+  Part 02 review.
+- Chapter 2.2 status: complete. Next stays 2.3.1.

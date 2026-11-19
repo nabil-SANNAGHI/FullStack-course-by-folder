@@ -1,6 +1,8 @@
-// file: examples/2.2/lab/CartLinesIndexKey.tsx
-import { formatMoney } from "../../../acme-orders/web/src/domain/money.ts";
-import type { Money } from "../../../acme-orders/web/src/domain/money.ts";
+// file: acme-orders/web/test/before/CartLinesIndexKey.tsx
+// The index-keyed first version of src/cart/CartLines.tsx (Section 2.2.6), kept so the
+// failing test next to it can be run on purpose. Not imported by the app.
+import { formatMoney } from "../../src/domain/money.ts";
+import type { Money } from "../../src/domain/money.ts";
 
 export type CartLine = {
   readonly productId: string;

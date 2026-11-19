@@ -373,8 +373,10 @@ Changes: none (App.tsx stays unchanged; Chapter 2.3 creates Cart.tsx and mounts 
 cart in App.tsx, per the Part plan). `npm test` and `npm run typecheck` must pass in
 acme-orders/.
 
-Supporting (not in acme-orders/): examples/2.2/lab/CartLinesIndexKey.tsx and
-examples/2.2/lab/cart-lines-index-key.test.tsx, the reproducible "before" state.
+Supporting: the reproducible "before" state, first planned under examples/2.2/lab/,
+now lives in acme-orders/web/test/before/ (CartLinesIndexKey.tsx and
+cart-lines-index-key.failing.tsx, skipped by `npm test`), moved by the chapter review
+per course/decisions.md 2026-11-19 "Examples must not import acme-orders code".
 
 ## 4. Word budget
 
