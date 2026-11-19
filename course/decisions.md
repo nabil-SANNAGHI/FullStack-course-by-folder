@@ -725,3 +725,14 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   `../dom.ts` first and renders without `<StrictMode>`. Lifting state up has no quiz
   question (interview question 9 and the lab, Section 2.3.6, cover it)
   to keep the section at 155 prose words. Answers and real output are in the chapter plan.
+
+## 2026-11-19 — Section 2.3.11 summary and cheat sheet
+
+- examples/2.3/cheat-sheet.tsx renders a cart (no `<StrictMode>`): `ProductCard` with a
+  lazy initializer and a "+2" button calling an updater twice, `Cart` with
+  `useReducer` (lines only; adding an existing product merges; quantity outside 1-99
+  returns the same state), a derived total and two controlled inputs. Real run: typing
+  "0" into the quantity kept "3" but still counted one `Cart` render (renders 3); the
+  file's comment names this as the Section 2.3.3 bail-out detail rather than hiding it.
+- Further reading: all 12 react.dev pages listed in the chapter plan loaded on
+  2026-11-19 and match their descriptions; grouped in four bullets.
