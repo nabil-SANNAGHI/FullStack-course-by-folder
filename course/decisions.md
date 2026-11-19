@@ -823,3 +823,13 @@ reading; 2.4.13 Answer Key.
   without an argument, implicit ref-callback returns and async effect callbacks; the
   key-change pattern under StrictMode; `flushSync` then `focus()` inside `act`; the
   further-reading URLs.
+
+## 2026-11-19 — Section 2.4.1 choices
+
+- "Tenant" and `localStorage` are glossed inline in 2.4.1 (one clause each) because the
+  scenario needs them before Chapter 2.5 and 2.4.7 use them; no glossary rows (neither
+  is owned by Part 02 section 3). Effects and refs are cross-referenced forward to
+  Sections 2.4.2 and 2.4.4.
+- Objectives are seven one-line bullets with a bare section number "(2.4.2)" instead of
+  "see Section 2.4.2", to keep bullets under 25% of the section's lines and the section
+  at its 350-word ceiling (350 exactly).

@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.4.1
+Next: 2.4.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -47,6 +47,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.3.10 | book/02-react/2.3.10-quiz.md | Quiz: 9 questions, no answers (answers in 2.3.12); 3 "what does this print" questions run from examples/2.3/quiz/ (q1-queue.tsx, q4-push.tsx, q7-initializer.tsx); real output and answer notes for all 9 in chapter plan under "Quiz answer notes"; 155 prose words (budget 150); chapter running total 6,066 prose words; no terms |
 | 2026-11-19 | 2.3.11 | book/02-react/2.3.11-summary.md | Summary of 2.3.2-2.3.6, one-page cheat sheet (examples/2.3/cheat-sheet.tsx: reducer with same-state rule and `never` check, lazy initializer, updaters, snapshot log, lifted state, derived total, controlled inputs; run with real output; typecheck:examples passes), further reading (12 react.dev pages from the chapter plan in 4 bullets, each fetched 2026-11-19); 208 prose words (budget 200, within 10%); chapter running total 6,274 prose words, leaving 726 for the Answer Key (budget 700) under the 7,000 cap; no terms |
 | 2026-11-19 | 2.3.12 | book/02-react/2.3.12-answer-key.md | Answer Key: 9 quiz answers (quiz files re-run, output matches the plan notes), 6 full exercise solutions in examples/2.3/solutions/ (ex-add-three, ex-coupon-input, ex-order-status + test 3/3, ex-derived-state, ex-undoable + test 3/3, ex-split-bill + test 4/4; real output inserted by script; typecheck:examples passes; no acme-orders imports), 10 interview follow-up notes; 722 prose words (budget 700); chapter total 6,996 prose words; no terms; chapter left in progress for review |
+| 2026-11-19 | 2.4.1 | book/02-react/2.4.01-why-this-matters.md | Chapter heading, version box (plan section 5), scenario (shared warehouse tablet: order A's slower response overwrote B's, panel showed B's heading with A's lines; cart saved under one fixed `localStorage` key leaked to a second tenant), 7 one-line objectives, prerequisites (2.1.5-2.1.6, 2.2.3, 2.2.5, 2.3.2-2.3.6; Chapters 1.1, 1.6, 1.7, 1.9, 1.11, 1.12); 350 prose words (ceiling 350); tenant and localStorage glossed inline, effects and refs cross-referenced forward; no terms, no examples |
 
 ## Chapters
 
@@ -77,7 +78,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.1 | React's Mental Model: Components, JSX & Rendering | complete |
 | 2.2 | Reconciliation, Keys & Component Identity | complete |
 | 2.3 | State: useState, useReducer & State Design | complete |
-| 2.4 | Effects, Refs & Synchronizing with External Systems | planned |
+| 2.4 | Effects, Refs & Synchronizing with External Systems | in progress |
 | 2.5 | Context, Composition & Component Patterns | not started |
 | 2.6 | Server State & Data Fetching | not started |
 | 2.7 | Suspense, Transitions & Concurrent Rendering | not started |
