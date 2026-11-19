@@ -429,3 +429,14 @@ Key.
   consecutive excerpts that together equal the file. A temporary revert to index keys
   (not kept) made the note and reorder tests fail, as the text states.
 - Prose 652 words against a budget of 600 (within 10%).
+
+## 2026-11-19 — Examples must not import acme-orders code
+
+- Section 2.2.6's example under examples/2.2/lab/ imports acme-orders/web files, so it
+  loads two copies of React (root node_modules and acme-orders/node_modules). That only
+  works for components without hooks; with hooks it fails ("Invalid hook call").
+- Rule from now on: files under examples/ never import from acme-orders/. A lab that
+  shows a failing version keeps it inside acme-orders/web/ (for example a test file that
+  is run on purpose with its real failing output) and runs it from acme-orders/.
+- The Chapter 2.2 review moves examples/2.2/lab/ accordingly, updates 2.2.6 with the
+  real output, and removes acme-orders/web/test from the root tsconfig.json include.
