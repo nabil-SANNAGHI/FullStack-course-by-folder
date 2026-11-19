@@ -64,6 +64,19 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.3.11 Summary, cheat sheet and further reading (summary) -> 2.3.11-summary.md
   - 2.3.12 Answer Key (answer key) -> 2.3.12-answer-key.md
 - 2.4 Effects, Refs & Synchronizing with External Systems
+  - 2.4.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.4.01-why-this-matters.md
+  - 2.4.2 Effects: synchronizing with an external system (core) -> 2.4.02-effects-and-cleanup.md
+  - 2.4.3 Dependencies, race conditions and Effect Events (core) -> 2.4.03-dependencies-races-effect-events.md
+  - 2.4.4 Refs: values that do not render, and DOM nodes (core) -> 2.4.04-refs.md
+  - 2.4.5 Layout effects and imperative escape hatches (core) -> 2.4.05-layout-effects-imperative-handles.md
+  - 2.4.6 Custom hooks: reusing stateful logic (core) -> 2.4.06-custom-hooks.md
+  - 2.4.7 Guided lab: a per-tenant persisted cart and focus after add (guided lab) -> 2.4.07-lab-persisted-cart.md
+  - 2.4.8 Common mistakes and debugging clinic (debugging clinic) -> 2.4.08-debugging-clinic.md
+  - 2.4.9 Exercises (exercises) -> 2.4.09-exercises.md
+  - 2.4.10 Interview questions (interview) -> 2.4.10-interview.md
+  - 2.4.11 Self-check quiz (quiz) -> 2.4.11-quiz.md
+  - 2.4.12 Summary, cheat sheet and further reading (summary) -> 2.4.12-summary.md
+  - 2.4.13 Answer Key (answer key) -> 2.4.13-answer-key.md
 - 2.5 Context, Composition & Component Patterns
 - 2.6 Server State & Data Fetching
 - 2.7 Suspense, Transitions & Concurrent Rendering

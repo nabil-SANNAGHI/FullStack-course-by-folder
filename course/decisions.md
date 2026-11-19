@@ -775,3 +775,51 @@ build:web re-pasted after decision 1.
   the review its headroom.
 - Lab outputs pasted in earlier chapters (test counts, build sizes) show the state of
   acme-orders at that chapter; later labs change them. That is expected, not drift.
+
+## 2026-11-19 — Chapter 2.4 plan (approved automatically)
+
+Plan: course/plans/chapter-2.4.md. Sections (book/02-react/): 2.4.1 Why this matters,
+objectives and prerequisites; 2.4.2 Effects: synchronizing with an external system;
+2.4.3 Dependencies, race conditions and Effect Events; 2.4.4 Refs: values that do not
+render, and DOM nodes; 2.4.5 Layout effects and imperative escape hatches; 2.4.6 Custom
+hooks: reusing stateful logic; 2.4.7 Guided lab: a per-tenant persisted cart and focus
+after add; 2.4.8 Common mistakes and debugging clinic; 2.4.9 Exercises; 2.4.10
+Interview questions; 2.4.11 Self-check quiz; 2.4.12 Summary, cheat sheet and further
+reading; 2.4.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections). Placement choices: the
+  four effect terms share 2.4.2; race conditions and useEffectEvent share 2.4.3; the
+  four ref terms share 2.4.4; useLayoutEffect, useImperativeHandle and Fragment refs
+  share a brief 2.4.5 with shared steps 7-9. Also defined (owned by no chapter):
+  external system (2.4.2), reactive value (2.4.3); the Strict Mode glossary row is
+  extended for double-invoked effects.
+- Budget 6,600 prose words, section budgets as ceilings: core 3,000, interview 1,050
+  (10 questions, 80-100-word answers), Answer Key 700-770. The Part plan's 7,000 target
+  is not used (it equals the cap); 6,600 is within 10% of it, so not a deviation.
+- No deviation from course/plans/part-02.md. Lab additions (additive, decided in
+  automatic mode): `isCartState` guard in cartReducer.ts (+ tests); Cart.tsx takes a
+  `tenantId` prop and replaces useReducer with `useLocalStorageState` plus
+  `setCart((c) => cartReducer(c, action))` (the reducer stays the pure core);
+  CartLines.tsx gains an optional ref-callback prop for quantity inputs; focus after
+  add uses `flushSync` in the handler, not an effect; App.tsx passes
+  `tenantId="acme-demo"` until Chapter 2.5's tenant context. Storage key
+  `acme-orders:cart:<tenantId>:v1`; stored data validated on read; the hook test is
+  `.tsx`. Fallback if the in-render key-change pattern misbehaves: `key={tenantId}` on
+  Cart (Section 2.2.5), to be logged by the 2.4.7 writer.
+- Verification (Part plan section 8 "To verify at chapter time"), 2026-11-19:
+  useEffectEvent and Activity are stable. react.dev/blog/2025/10/01/react-19-2 lists
+  `<Activity>` and `useEffectEvent` as new features of the React 19.2 release on npm;
+  https://react.dev/reference/react/useEffectEvent and
+  https://react.dev/reference/react/Activity carry no canary or experimental badge;
+  react.dev/blog/2026/09/09/react-19-3 lists only bug fixes for both. Both are exported
+  by react 19.3.1 and typed in @types/react 19.3.0; a local probe ran useEffectEvent
+  from an effect. Fragment refs: "now stable in React 19.3" (19.3 blog post); a probe
+  received a FragmentInstance from `<Fragment ref>`. Ref as a prop, ref-callback
+  cleanup and the forwardRef deprecation plan confirmed on
+  react.dev/blog/2024/12/05/react-19. Activity stays owned by Chapter 2.7 and is not
+  named in 2.4.
+- Not verified yet (writers check before use): FragmentInstance.focus() in happy-dom;
+  the exact "Maximum update depth exceeded" output; the tsc errors for `useRef()`
+  without an argument, implicit ref-callback returns and async effect callbacks; the
+  key-change pattern under StrictMode; `flushSync` then `focus()` inside `act`; the
+  further-reading URLs.
