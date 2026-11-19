@@ -440,3 +440,26 @@ Key.
   is run on purpose with its real failing output) and runs it from acme-orders/.
 - The Chapter 2.2 review moves examples/2.2/lab/ accordingly, updates 2.2.6 with the
   real output, and removes acme-orders/web/test from the root tsconfig.json include.
+
+## 2026-11-19 — Section 2.2.7 clinic choices
+
+- Warnings are shown with `2>&1 | fold -s -w 90` in the command. In React 19.3.1 under
+  Node and happy-dom, the key warnings print without a component stack; the text
+  matches the plan's 2026-11-18 probe. No `::: version` note: nothing contradicts
+  react.dev.
+- Duplicate keys: the real symptom (React 19.3.1, happy-dom 21.0.4) is a duplicated row
+  after an insertion and two stale rows left after removal; the text says the exact
+  wrong output is unsupported and may differ. Fix shown: composite key
+  `${productId}:${size}`.
+- clinic-key-prop-read.tsx adds `key?: string` to the props type so the file
+  type-checks; that is the realistic way to reach the runtime warning, and the text
+  says never to do it.
+- "No key warning in production" rests on a throwaway probe (renderToStaticMarkup with
+  NODE_ENV=production printed no warning); `act` is not exported by the production
+  build of react, so the client examples cannot run with NODE_ENV=production. The probe
+  output is not quoted.
+- DevTools: react.dev/learn/react-developer-tools (fetched 2026-11-19) mentions the
+  Components and Profiler panels and inspecting props and state, but not highlighting
+  updates, keys or remounts; the section describes only what the page states and says
+  so. Resolves the plan's last "not verified yet" item.
+- Prose 440 words against a budget of 400 (within 10%).
