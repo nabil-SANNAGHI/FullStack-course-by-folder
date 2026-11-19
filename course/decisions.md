@@ -673,3 +673,24 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   like text inputs (Cart.test.tsx), and a rejected edit ("0") leaves the controlled
   value at "3". A throwaway probe also confirmed that importing dom.ts after
   react-dom/client makes only the typing test fail; the book does not quote it.
+
+## 2026-11-19 — Section 2.3.7 example choices
+
+- The plan's examples/2.3/clinic-setter-in-render.tsx became
+  examples/2.3/broken/setter-in-render.tsx: `onClick={setQty(qty + 1)}` does not
+  type-check (TS2322, `void` not assignable to `MouseEventHandler<HTMLButtonElement> |
+  undefined`), so it cannot live in the type-checked examples. The book shows the real
+  tsc error and then runs the same file with tsx (types stripped), which throws "Too
+  many re-renders. React limits the number of renders to prevent an infinite loop."
+  (React 19.3.1). Running a broken/ file is allowed; it is still excluded from
+  typecheck:examples.
+- The plan's clinic-uncontrolled-to-controlled.tsx is named
+  clinic-uncontrolled-switch.tsx: the run command with the longer name was 91
+  characters, over the 90-character limit.
+- Real behavior (React 19.3.1, happy-dom 21.0.4): the mutating reducer under
+  `<StrictMode>` showed "Mug,Mug" after one click, with no warning; `value` without
+  `onChange` warned and the field stayed "1" after typing "3"; the undefined-to-defined
+  switch warned but the field still showed the typed text. All match react.dev; no
+  `::: version` note. No production run is shown (Strict Mode being development-only is
+  taught and run in Section 2.1.6).
+- Prose 382 words against a budget of 350 (within 10%).
