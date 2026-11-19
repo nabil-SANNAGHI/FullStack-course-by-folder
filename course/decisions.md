@@ -715,3 +715,13 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   Every cited example was re-run with Node 26.13.1 and its output matched the book.
 - Follow-up answers for 2.3.12 are in course/plans/chapter-2.3.md, "Interview follow-up
   notes".
+
+## 2026-11-19 — Section 2.3.10 quiz
+
+- Nine short-answer questions as planned (same format as 2.2.10), three of them "what
+  does this print" with code in examples/2.3/quiz/ (q1-queue.tsx: snapshot plus a mixed
+  updater queue; q4-push.tsx: mutation bail-out revealed by an unrelated update;
+  q7-initializer.tsx: eager vs lazy initializer call counts). Each imports
+  `../dom.ts` first and renders without `<StrictMode>`. Lifting state up has no quiz
+  question (interview question 9 and the lab, Section 2.3.6, cover it)
+  to keep the section at 155 prose words. Answers and real output are in the chapter plan.

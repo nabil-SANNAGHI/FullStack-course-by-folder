@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.3.10
+Next: 2.3.11
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -44,6 +44,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.3.7 | book/02-react/2.3.07-debugging-clinic.md | Clinic: setter called in render (`onClick={setQty(qty + 1)}`: real TS2322 from examples/2.3/broken/setter-in-render.tsx, and the same file run with tsx throws "Too many re-renders"), mutating reducer doubled under Strict Mode (Mug,Mug), `value` without `onChange` (warning; field stays "1"), uncontrolled-to-controlled switch (warning; fix: initial ""), debugging method (console, purity, log in render, DevTools Components panel); 382 prose words (budget 350, within 10%); examples broken/setter-in-render.tsx, clinic-strict-reducer.tsx, clinic-value-no-onchange.tsx, clinic-uncontrolled-switch.tsx; no terms |
 | 2026-11-19 | 2.3.8 | book/02-react/2.3.08-exercises.md | Exercises: 6 in `::: exercise` callouts, 2 per tier (guided: "+3" button fixed with updaters, controlled coupon field; independent: order-status reducer with tests, selected id and derived count instead of stored copies; challenge: generic `undoable` wrapper around the notes reducer with tests, bill split by largest remainder with tests); 218 prose words (budget 200, within 10%); chapter running total 4,812; no examples (solutions in 2.3.12, each probed with a throwaway run; notes in chapter plan); no terms |
 | 2026-11-19 | 2.3.9 | book/02-react/2.3.09-interview.md | Interview: 10 questions in `::: interview` callouts (state vs props vs local variable, snapshots and updaters, batching and React 18, hook order, mutation and bail-out, useState vs useReducer and reducer tests, reducer purity under Strict Mode, derived cart total and half-even rounding, lifting state up vs context/store, controlled vs uncontrolled and their warnings), model answers 82-87 words (average 85) citing the chapter's example files, each with a follow-up; 1,099 prose words (budget 1,000, within 10%); chapter running total 5,911; no examples (cited examples re-run, outputs unchanged); no terms; follow-up notes for 2.3.12 in chapter plan |
+| 2026-11-19 | 2.3.10 | book/02-react/2.3.10-quiz.md | Quiz: 9 questions, no answers (answers in 2.3.12); 3 "what does this print" questions run from examples/2.3/quiz/ (q1-queue.tsx, q4-push.tsx, q7-initializer.tsx); real output and answer notes for all 9 in chapter plan under "Quiz answer notes"; 155 prose words (budget 150); chapter running total 6,066 prose words; no terms |
 
 ## Chapters
 

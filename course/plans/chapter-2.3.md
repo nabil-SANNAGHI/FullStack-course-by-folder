@@ -648,4 +648,52 @@ re-run with Node 26.13.1 on 2026-11-19; outputs as quoted in Sections 2.3.2-2.3.
 
 ### Quiz answer notes
 
-(Added by the 2.3.10 writer.)
+Added 2026-11-19 by Section 2.3.10, for the quiz answers in 2.3.12. Code questions were
+run from the repository root with Node 26.13.1, React 19.3.1 and happy-dom 21.0.4; the
+output below is real (paste it into 2.3.12 with the command line).
+
+1. Code: examples/2.3/quiz/q1-queue.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.3/quiz/q1-queue.tsx
+   handler: n = 1
+   screen: 12
+   ```
+   Explanation: the handler reads its snapshot (1); the queue runs 1 + 1 = 2, then
+   "replace with 6" (`n + 5` used the snapshot), then 6 * 2 = 12 (2.3.3).
+2. A `let` restarts at 0 on every render (the function runs again), and changing it
+   does not ask React to re-render; state fixes both (2.3.2, local-variable.tsx).
+3. The first render returns before `useState`; the next one calls one more hook, so
+   React errors "Rendered more hooks than during the previous render." (with the hook
+   order warning): hooks are matched to state by call order. Fix: hooks first, early
+   return after (2.3.2, hook-after-return.tsx).
+4. Code: examples/2.3/quiz/q4-push.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.3/quiz/q4-push.tsx
+   after tag:  gift
+   after bump: gift,fragile
+   ```
+   Explanation: `push` mutates and `setTags(tags)` passes the same array, so `Object.is`
+   bails out; the unrelated bump re-renders and reveals the mutated array (2.3.4).
+5. Two: the two updates before the `await` are batched into one render, the one after
+   it into another; automatic batching (React 18+) applies after `await` too, but the
+   handler cannot batch across the pause (2.3.3, batching.tsx).
+6. React may call a reducer more than once and expects the same result from the same
+   inputs; under Strict Mode (development) it calls the reducer twice, so a pushing
+   reducer adds the item twice ("Mug,Mug", 2.3.7, clinic-strict-reducer.tsx). Fix:
+   return a new array (2.3.4).
+7. Code: examples/2.3/quiz/q7-initializer.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.3/quiz/q7-initializer.tsx
+   Eager initializer calls: 4
+   Lazy initializer calls: 1
+   ```
+   Explanation: `useState(loadDraft())` calls the function on every render (mount plus
+   three clicks) and ignores the result after mount; `useState(loadDraft)` passes the
+   function, which React calls only at mount (2.3.2, lazy initializer).
+8. Two sources of truth disagree: a handler that changes `lines` but forgets `total`
+   leaves a stale total (stored-vs-derived.tsx). Fix: derive the total from `lines`
+   during render, never store it (2.3.5; the lab's `cartTotals`, 2.3.6).
+9. A read-only field: typing does not change it because React restores `value` from
+   state; development prints "You provided a `value` prop to a form field without an
+   `onChange` handler. ..." Fix: add `onChange` that sets the state, or use
+   `defaultValue` for an uncontrolled field (2.3.7, clinic-value-no-onchange.tsx).
