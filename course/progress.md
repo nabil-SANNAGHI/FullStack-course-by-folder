@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.3.3
+Next: 2.3.4
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -37,6 +37,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.2.12 | book/02-react/2.2.12-answer-key.md | Answer Key: 9 quiz answers (quiz files re-run, output matches the plan notes), 6 full exercise solutions in examples/2.2/solutions/ (ex-sorted-list, ex-customer-reset, ex-order-summary-dl, ex-compact-panel, ex-identity.test 4/4, ex-key-warnings.test 3/3; real output; typecheck:examples passes; no acme-orders imports), 11 interview follow-up notes; 703 prose words (budget 700); chapter total 6,989 prose words; no terms; chapter left in progress for review |
 | 2026-11-19 | 2.3.1 | book/02-react/2.3.01-why-this-matters.md | Chapter heading, version box, scenario (stored cart total drifts from the lines after a quantity change; double-click handler calling `setQty(qty + 1)` twice adds one), 7 objectives, prerequisites; 440 prose words (budget 400, within 10%); no terms, no examples |
 | 2026-11-19 | 2.3.2 | book/02-react/2.3.02-state-and-usestate.md | Core: event handlers, state and useState (lazy initializer, typing), hooks and the Rules of Hooks; steps 7-9 (hook after early return: real warning and error; useState(null) TS2353); 823 prose words (budget 750, within 10%); examples dom.ts, local-variable.tsx, counter.tsx, quantity-picker.tsx, hook-after-return.tsx, broken/usestate-null.tsx; terms: event handler, state, useState, lazy initializer, hook, Rules of Hooks |
+| 2026-11-19 | 2.3.3 | book/02-react/2.3.03-snapshots-updaters-batching.md | Core: state as a snapshot, the update queue, updater functions, batching (automatic batching version note, across an await), Object.is bail-out, flushSync named; steps 7-9 (reading state after setting it; stale value in a timer); 745 prose words (budget 700, within 10%); examples snapshot.tsx, updater-queue.tsx, batching.tsx, stale-timeout.tsx, bail-out.tsx; terms: snapshot (state as a snapshot), updater function, batching |
 
 ## Chapters
 

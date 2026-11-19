@@ -594,3 +594,23 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
 - No behavior differed from react.dev, so no `::: version` note. Prose 823 words
   against a budget of 750 (within 10%). Trailing spaces left by `fold -s` are removed
   from pasted output lines.
+
+## 2026-11-19 — Section 2.3.3 example choices
+
+- Five examples: snapshot.tsx (set, then report: the message shows the old value;
+  fixed by computing `next` once), updater-queue.tsx (three values give 1, three
+  updaters give 3, mixed queue `n + 5`, updater, `42` gives 42 with the updater running
+  during the render, after the handler finished), batching.tsx (three updates, one
+  render; two updates before and two after an `await`, one render each; the handler
+  still reads its own render's `qty` after the `await`), stale-timeout.tsx (two fast
+  clicks with a 10 ms timer: 1 with `qty + 1`, 2 with an updater; real timers inside
+  `act`), bail-out.tsx.
+- Bail-out (React 19.3.1, happy-dom 21.0.4): setting the current value again rendered
+  nothing; the first repeat after a change called the component once but skipped its
+  child; the next repeat rendered nothing. This matches react.dev's wording ("may still
+  need to call your component before skipping the children", fetched 2026-11-19 from
+  react.dev/reference/react/useState), which the section quotes; resolves that plan
+  item. No behavior differed from react.dev, so the only `::: version` note is the
+  planned one on automatic batching. flushSync verified to exist in react-dom 19.3.1.
+- No compiler error in this section (the plan lists no broken/ file for 2.3.3).
+- Prose 745 words against a budget of 700 (within 10%).

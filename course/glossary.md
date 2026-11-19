@@ -5,6 +5,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 
 | Term | Defined in section | One-line definition |
 | --- | --- | --- |
+| batching | 2.3.3 | React waiting until an event handler finishes, then processing all queued state updates in one render; since React 18 also for updates in timeouts, promises and native handlers (automatic batching). |
 | children prop | 2.1.4 | The props.children field holding whatever is written between a component's opening and closing tags; usually typed as ReactNode. |
 | commit phase | 2.1.5 | The step after the render phase in which React applies the rendered result to the DOM, changing only what differs. |
 | component (function component) | 2.1.2 | A function that takes one props object and returns React elements describing UI; its name starts with a capital letter. |
@@ -30,10 +31,12 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | root (createRoot) | 2.1.5 | The place where React owns the DOM; createRoot(container) from react-dom/client creates it and root.render(element) renders into it. |
 | Rules of Hooks | 2.3.2 | Call hooks only at the top level of a component or custom hook, never inside conditions, loops, nested functions, event handlers or after an early return, so the call order is the same on every render. |
 | side effect | 2.1.6 | A change a function makes that is visible outside it (writing outer variables, mutating inputs, DOM, logging, requests); forbidden during render. |
+| snapshot (state as a snapshot) | 2.3.3 | Within one render, state is a constant: handlers created during that render keep its values, and calling a setter changes only what the next render sees. |
 | state | 2.3.2 | Data a component remembers between renders, kept by React on the component's fiber at its place in the tree; changing it through its setter re-renders the component. |
 | state reset by key | 2.2.5 | Giving an element a key that changes (for example `key={order.id}`) so React unmounts the old component and mounts a fresh one, discarding all state and DOM below it. |
 | Strict Mode | 2.1.6 | `<StrictMode>` from react: a development-only checker that calls each component twice per render to expose impurity; ignored in production builds. |
 | unmount | 2.2.3 | A component leaving its place in the tree: React removes its DOM nodes and discards its state. |
+| updater function | 2.3.3 | A function passed to a setter instead of a value, `setN((x) => x + 1)`; React calls it during the next render with the result of the previous queued update. |
 | useState | 2.3.2 | The hook `const [value, setValue] = useState(initial)`: returns the stored value on each render and a setter that stores a new value and schedules a re-render; the initial value is read only at mount. |
 | virtual DOM | 2.2.2 | Popular name for the element tree React holds in memory as a description of the DOM; misleading if read as "a faster DOM", since diffing is extra work on top of DOM writes. |
 | Vite (dev server, build) | 2.1.7 | A build tool for web apps: its dev server compiles each module on request and updates the open page on save; `vite build` bundles the app for production into dist/. |
