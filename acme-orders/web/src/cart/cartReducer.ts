@@ -77,6 +77,9 @@ export function cartTotals(lines: readonly CartLine[], taxRateBps: number) {
     }
     subtotalMinor += line.unitPrice.amountMinor * line.quantity;
   }
+  if (!Number.isSafeInteger(subtotalMinor)) {
+    throw new RangeError(`subtotal is not a safe integer: ${subtotalMinor}`);
+  }
   const subtotal: Money = { amountMinor: subtotalMinor, currency };
   const tax = taxOf(subtotal, taxRateBps); // throws RangeError past the safe range
   const total: Money = { amountMinor: subtotalMinor + tax.amountMinor, currency };

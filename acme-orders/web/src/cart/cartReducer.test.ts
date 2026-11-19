@@ -65,3 +65,8 @@ test("refuses to total lines in different currencies", () => {
   const yen = { productId: "y", name: "Y", quantity: 1, unitPrice };
   assert.throws(() => cartTotals([...cart.lines, yen], 825), { name: "RangeError" });
 });
+
+test("refuses a subtotal outside the safe integer range, even at a zero rate", () => {
+  const huge = { productId: "h", name: "H", quantity: 99, unitPrice: usd(2 ** 50) };
+  assert.throws(() => cartTotals([huge], 0), { name: "RangeError" });
+});

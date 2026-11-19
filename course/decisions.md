@@ -746,3 +746,23 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   adds a parts-sum-to-total test (including `Number.MAX_SAFE_INTEGER` and a zero weight)
   and RangeError cases. Interview notes shortened from the plan's follow-up notes to keep
   the section at 722 prose words (chapter 6,996, under the 7,000 cap).
+
+## 2026-11-19 — Chapter 2.3 review
+
+Review: reviews/chapter-2.3.md (fully automatic mode). Status set to complete; prose
+6,994 words. All 40 pasted outputs re-run and matched; npm test (23), typecheck and
+build:web re-pasted after decision 1.
+
+1. Applied: `cartTotals` throws RangeError for an unsafe subtotal (unchecked at a zero
+   tax rate before); new cartReducer test; one sentence in 2.3.6. Additive to the lab
+   in plan section 3.
+2. Applied: merged the two Section 2.3.5 objectives in 2.3.1 (lists 28% -> 24%).
+3. Applied: 2.3.5 file-input claim corrected (scripts can clear, never choose a file).
+4. Applied: 2.3.3 version note says "listeners added with `addEventListener`" instead
+   of the undefined "native event handlers".
+5. Applied: 2.3.2 duplicate `type` helper paragraph folded into the setup paragraph.
+6. Applied: reflowed over-long and broken prose lines in 2.3.1, 2.3.2, 2.3.3, 2.3.7.
+7. Declined: renaming clinic files to the plan's names (current names are accurate).
+8. Declined: 2.3.11 list share (Further reading is a reference list, not teaching).
+9. Declined: deepening interview answers/Answer Key (meet the plan; 7,000 cap).
+10. Declined: 2.2.6 outputs and file blocks show Chapter 2.2's lab state, as before.
