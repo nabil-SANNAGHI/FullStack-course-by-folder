@@ -694,3 +694,13 @@ Summary, cheat sheet and further reading; 2.3.12 Answer Key.
   `::: version` note. No production run is shown (Strict Mode being development-only is
   taught and run in Section 2.1.6).
 - Prose 382 words against a budget of 350 (within 10%).
+
+## 2026-11-19 — Section 2.3.8 exercise choices
+
+- The split-bill challenge splits by integer weights (equal shares are weights of 1),
+  so largest remainder matters beyond a plain equal split; ties go to the earlier payer.
+- The undoable challenge imports the notes reducer from examples/2.3/notes-reducer.ts
+  (an example file, not acme-orders/); an inner action that returns the same state adds
+  no history entry.
+- The derived-state exercise uses cart lines (selected line copy and stored item count)
+  rather than repeating the product list of examples/2.3/selected-id.tsx.

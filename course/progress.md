@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.3.8
+Next: 2.3.9
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -42,6 +42,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.3.5 | book/02-react/2.3.05-state-design.md | Core: derived state (stored total drifts after a quantity change; four principles: compute, do not duplicate, avoid contradictions with a status union, group), selected id vs selected copy, key reset instead of prop copy, lifting state up (search box, count, list), controlled vs uncontrolled inputs (SKU upper-cased per keystroke, one render per keystroke; uncontrolled note read with FormData on submit, no renders); steps 7-9 (copying a prop into state; draft reset by key); 820 prose words (budget 750, within 10%); examples stored-vs-derived.tsx, selected-id.tsx, lift-state.tsx, controlled-sku.tsx, prop-copy.tsx; terms: derived state, lifting state up, controlled input, uncontrolled input |
 | 2026-11-19 | 2.3.6 | book/02-react/2.3.06-lab-cart-reducer.md | Lab: roundHalfEven and taxOf (basis points, half-even policy, BigInt division, safe-integer RangeError) in money.ts + 3 tests; cartReducer.ts (added/quantityChanged/removed/cleared, 1-99 rule returns same state, cartTotals derived, null for empty cart, RangeError for mixed currencies) + 6 tests; web/test/dom.ts imported first by render.tsx, plus click/type helpers in act; optional onAdd (ProductCard/ProductList), onQuantityChange (controlled type="number") and onRemove (CartLines); Cart.tsx with useReducer mounted in App.tsx; Cart.test.tsx 4 tests; npm test 22/22, npm run typecheck and npm run build:web pass; earlier tests unchanged and the before/ failing test still fails as in 2.2.6; 599 prose words (budget 600); chapter running total 4,212; no terms |
 | 2026-11-19 | 2.3.7 | book/02-react/2.3.07-debugging-clinic.md | Clinic: setter called in render (`onClick={setQty(qty + 1)}`: real TS2322 from examples/2.3/broken/setter-in-render.tsx, and the same file run with tsx throws "Too many re-renders"), mutating reducer doubled under Strict Mode (Mug,Mug), `value` without `onChange` (warning; field stays "1"), uncontrolled-to-controlled switch (warning; fix: initial ""), debugging method (console, purity, log in render, DevTools Components panel); 382 prose words (budget 350, within 10%); examples broken/setter-in-render.tsx, clinic-strict-reducer.tsx, clinic-value-no-onchange.tsx, clinic-uncontrolled-switch.tsx; no terms |
+| 2026-11-19 | 2.3.8 | book/02-react/2.3.08-exercises.md | Exercises: 6 in `::: exercise` callouts, 2 per tier (guided: "+3" button fixed with updaters, controlled coupon field; independent: order-status reducer with tests, selected id and derived count instead of stored copies; challenge: generic `undoable` wrapper around the notes reducer with tests, bill split by largest remainder with tests); 218 prose words (budget 200, within 10%); chapter running total 4,812; no examples (solutions in 2.3.12, each probed with a throwaway run; notes in chapter plan); no terms |
 
 ## Chapters
 

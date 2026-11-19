@@ -567,7 +567,40 @@ Not verified yet (writers must check before relying on them):
 
 ### Exercise solution notes
 
-(Added by the 2.3.8 writer.)
+Recorded 2026-11-19 by the 2.3.8 writer. Each solution was checked with a throwaway run
+(React 19.3.1, happy-dom 21.0.4, Node 26; ex-undoable.ts and ex-split-bill.ts also passed
+`npm run typecheck:examples`; files deleted); 2.3.12 writes the real files in
+examples/2.3/solutions/, importing nothing from acme-orders/.
+
+- Guided, ex-add-three.tsx: Broken (three `setN(n + 1)`) and Fixed (three
+  `setN((x) => x + 1)`) buttons, no StrictMode, three clicks each: probe printed
+  "broken 3" and "fixed 9".
+- Guided, ex-coupon-input.tsx: `useState("")`, `onChange` sets
+  `e.target.value.toUpperCase().replace(/\s/g, "")`; typing " save 10 " one character
+  at a time with `type` gave input value "SAVE10" and the echoed `<p>` "SAVE10".
+- Independent, ex-order-status.ts (+ .test.ts): `Status = "pending" | "paid" |
+  "shipped" | "cancelled"`, actions paid/shipped/cancelled, exhaustive `never` default;
+  paid only from pending, shipped only from paid, cancelled from pending or paid, else
+  `return state`; tests (frozen input): pending -> paid -> shipped, cancel after shipped
+  returns the same object (`assert.equal`), cancel when paid; 3 tests passed.
+- Independent, ex-derived-state.tsx: lines Mug qty 1, Lamp qty 2; Broken stores
+  `selected` (a line copy) and `count` (`useState(3)`); Fixed stores `selectedId` and
+  derives `selected` (find) and `count` (sum of qty); click select Mug, then "bump" (every
+  qty + 1): probe printed "broken 1 / 3" and "fixed 2 / 5".
+- Challenge, ex-undoable.ts (+ .test.ts): `History<S> = { past, present, future }`,
+  `UndoAction<A> = A | { type: "undo" } | { type: "redo" }`,
+  `undoable<S, A extends { type: string }>(reducer)` returns a reducer; undo/redo with
+  nothing to move return the same history; an inner action whose result is the same
+  state object returns the same history (no entry); a new action clears `future`.
+  Imports `notesReducer` and `createNotes` from ../notes-reducer.ts (an example file,
+  not acme-orders). Test: add "Fragile" (2 notes), undo (1), redo (2), extra redo and an
+  empty "added" return the same object; passed.
+- Challenge, ex-split-bill.ts (+ .test.ts): `splitBill(totalCents, weights)` with
+  BigInt: floor(total * w / sum) each, then the leftover cents one each by largest
+  remainder `total * w % sum`, ties to the lower index; RangeError for a non-safe or
+  negative total, negative/non-integer weights or a zero weight sum. Probe:
+  `splitBill(1000, [1, 1, 1])` = [334, 333, 333]; `splitBill(1001, [1, 2, 3])` =
+  [167, 334, 500]; tests passed.
 
 ### Interview follow-up notes
 
