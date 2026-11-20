@@ -845,3 +845,21 @@ reading; 2.4.13 Answer Key.
   logged connect, disconnect, connect on mount and disconnect on unmount.
 - The plan's "testing" point is taught in prose against the examples' own assertions
   (title, listener calls before and after unmount); no separate test file.
+
+## 2026-11-20 — Section 2.4.3 choices
+
+- examples/2.4/stale-interval.tsx keeps the plan's file name but uses a fake clock
+  (an `EventTarget` fired once per `act`) instead of `setInterval`. A probe with a real
+  10 ms interval inside one `act(() => sleep(55))` showed that `act` queues every state
+  update until its scope ends, so the "listed dependency" variant stayed at 1 and the
+  output did not match browser behavior; one tick per `act` is deterministic and does.
+- The race variants (broken, ignore flag, flag without cleanup as the what-if, abort)
+  share one file, examples/2.4/race-condition.tsx, as the plan allows. The fake API
+  answers A-1 after 60 ms and B-2 after 10 ms; the final screen is shown after both.
+- examples/2.4/effect-event.tsx also serves as the "silenced dependency list" mistake
+  (`LocaleSilenced`), so no separate file. Real behavior in React 19.3.1 matched
+  react.dev (no version deviation): the Effect Event variant connected once and used
+  the latest locale.
+- The lint version note names no plugin version: the react.dev useEffectEvent reference
+  (fetched 2026-11-20) says eslint-plugin-react-hooks enforces Effect Event call sites
+  but gives no version number.

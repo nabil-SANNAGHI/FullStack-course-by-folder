@@ -16,6 +16,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | dependency array | 2.4.2 | The second argument of useEffect listing the props and state the setup reads; React compares each entry with Object.is and reruns (cleanup, then setup) when one changed; no array means after every commit, [] means after mount only. |
 | derived state | 2.3.5 | A value computed during render from props and state (a cart total, a count, a filtered list) instead of being stored, so it can never disagree with its inputs. |
 | effect | 2.4.2 | Code React runs after a commit to synchronize a component with an external system, declared with useEffect; it runs because the component is on screen, not because the user acted. |
+| Effect Event | 2.4.3 | A function created with useEffectEvent that always sees the latest props and state, is called only from inside effects, and is not reactive, so it is not listed as a dependency. |
 | event handler | 2.3.2 | A function passed as a prop such as onClick or onChange that React calls when the user acts; it runs outside rendering, so it may cause side effects such as requesting a state update. |
 | external system | 2.4.2 | Anything React does not control: browser APIs, timers, network connections, storage, third-party widgets. |
 | fiber | 2.2.2 | React's internal record for one mounted component or DOM node (type, props, DOM node, remembered values) that new elements are compared against; an implementation detail, not a public API. |
@@ -32,7 +33,9 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | mount | 2.2.3 | A component appearing at a place in the tree for the first time: React creates its DOM nodes and state; useState reads its initial value only then. |
 | props | 2.1.4 | The single, read-only object React passes to a component; JSX attributes become its fields; typed with a TypeScript type. |
 | pure rendering (idempotent components) | 2.1.6 | A component returns the same elements for the same props and performs no side effects while rendering, so calling it again changes nothing. |
+| race condition in effects (stale response) | 2.4.3 | Two runs of one effect have overlapping async work and the older one finishes last, overwriting the newer result with a stale response; fixed with an ignore flag set in cleanup or an AbortController aborted in cleanup. |
 | React element | 2.1.2 | A plain, immutable object ({ type, props, key }) describing one piece of UI; created by createElement or JSX. |
+| reactive value | 2.4.3 | A prop, a piece of state, or anything computed from them during render; every reactive value an effect reads belongs in its dependency array. |
 | reconciliation | 2.2.2 | React comparing the new element tree with the last committed one, place by place: a different type replaces the subtree, the same type is kept and updated. |
 | reducer | 2.3.4 | A pure function `(state, action) => nextState` that holds a component's update rules; returning the same state object means nothing changed. |
 | remount | 2.2.3 | An unmount followed by a mount in the same update (for example after a type or slot change): the component looks the same but starts with fresh DOM and state. |
@@ -49,6 +52,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | unmount | 2.2.3 | A component leaving its place in the tree: React removes its DOM nodes and discards its state. |
 | updater function | 2.3.3 | A function passed to a setter instead of a value, `setN((x) => x + 1)`; React calls it during the next render with the result of the previous queued update. |
 | useEffect | 2.4.2 | The hook `useEffect(setup, dependencies?)`: React runs setup after the commit (in a browser usually after the paint), never during render; setup may return a cleanup. |
+| useEffectEvent | 2.4.3 | The hook `useEffectEvent(fn)` (stable since React 19.2) that returns an Effect Event; call it only from effects, never during render or passed to other components; its identity changes every render. |
 | useReducer | 2.3.4 | The hook `const [state, dispatch] = useReducer(reducer, initialArg, init?)`; dispatch(action) queues the action, and React runs it through the reducer during the next render, batched like setter calls. |
 | useState | 2.3.2 | The hook `const [value, setValue] = useState(initial)`: returns the stored value on each render and a setter that stores a new value and schedules a re-render; the initial value is read only at mount. |
 | virtual DOM | 2.2.2 | Popular name for the element tree React holds in memory as a description of the DOM; misleading if read as "a faster DOM", since diffing is extra work on top of DOM writes. |
