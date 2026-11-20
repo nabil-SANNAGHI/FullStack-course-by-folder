@@ -977,3 +977,14 @@ reading; 2.4.13 Answer Key.
 - Challenge 1 listens on `[state.key]` and assumes `initial` and `isValue` are stable
   (module-level guard, as in the lab); probe confirmed one storage listener per mounted
   hook, moved on key change and removed on unmount.
+
+## 2026-11-20 — Section 2.4.10 choices
+
+- Interview answers are 80-86 words (average 82), the low end of the plan's 80-100, so
+  the section fits its 1,050-word ceiling exactly (questions, follow-ups and intro use
+  the rest). Answers cite example files and their real outputs; all cited examples and
+  the lab hook test were re-run on 2026-11-20 with unchanged output, so no new example
+  files were added.
+- Follow-up answers recorded in course/plans/chapter-2.4.md use only Chapter 2.4
+  material; memoization (Chapter 2.10) and Playwright (Chapter 10.6) appear only as
+  forward references.

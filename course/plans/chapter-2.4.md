@@ -700,7 +700,48 @@ acme-orders/.
 
 ### Interview follow-up notes
 
-(Recorded by the 2.4.10 writer.)
+Recorded 2026-11-20 by the 2.4.10 writer. Every example cited in 2.4.10 was re-run with
+Node 26.13.1 on 2026-11-20 and its output matched the book. 2.4.13 writes each answer in
+2-3 sentences; no new example files are needed (the cited ones suffice).
+
+1. "Checkout viewed" log: an effect, because being on screen causes it, not a click.
+   Strict Mode sends it twice in development only (effect-strict-mode.tsx logs connect,
+   disconnect, connect); production sends it once, so filter development traffic rather
+   than adding a "has run" ref.
+2. Function prop: a function created in the parent's render is a new object every
+   render, so `Object.is` never matches and the effect re-runs after every parent render,
+   as the object in effect-object-dep.tsx did. Depend on primitives, or call it through
+   an Effect Event when it only reacts to an update (effect-event.tsx); memoizing the
+   function is Chapter 2.10 (forward reference only).
+3. Never twice (placing an order): the click causes it, so it belongs in the event
+   handler, which Strict Mode does not double; an effect is the wrong place. The server
+   should still reject a duplicate submission (no chapter number given).
+4. Strict Mode mounts setup, cleanup, setup, so the first run's request is the "older
+   run": its cleanup sets the flag or aborts it, and only the second response applies
+   (Section 2.4.3: "the same race in miniature"). A missing cleanup shows up in
+   development as a duplicate apply.
+5. Swallowing every error: a network failure or a bug in the `then` callback disappears
+   silently and the panel stays on "loading" with nothing logged. Ignore only
+   `error.name === "AbortError"` (race-condition.tsx `AbortPanel`) and rethrow or record
+   the rest.
+6. Passing an Effect Event to a child: react.dev's caveats say call it only from effects,
+   and its identity changes every render; a child could call it during render or in a
+   handler, outside that contract, and a current eslint-plugin-react-hooks reports it
+   (Section 2.4.3 version note). Pass an ordinary callback prop instead.
+7. Render may write a ref only to initialize it once (Section 2.4.4: "except to
+   initialize it once"), e.g. `if (ref.current === null) ref.current = create();`; every
+   render then sees the same value, so render stays pure.
+8. An expression-bodied arrow returns what `Map.set` returns, the Map, and @types/react
+   19 allows a ref callback to return only a cleanup or nothing: tsc reports TS2322
+   (examples/2.4/broken/ref-callback-return.tsx). Use a block body,
+   `(node) => { nodes.set("mug", node); }`, or return a cleanup that deletes the entry.
+9. happy-dom has no layout engine, so heights read 0 (layout-effect-order.tsx prints
+   "height 0") and it never paints. Layout measurement and flicker need a real browser
+   (Playwright, Chapter 10.6).
+10. Listen for the window "storage" event, which other tabs fire when they write; ignore
+    other keys and storage areas, re-read through the same guard, and remove the
+    listener in the cleanup. This is Challenge 1 of Section 2.4.9 (ex-storage-sync; see
+    "Exercise solution notes" above).
 
 ### Quiz answer notes
 
