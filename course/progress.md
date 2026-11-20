@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.4.13
+Next: 2.5.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -59,6 +59,7 @@ Update this file at the end of every writing session.
 | 2026-11-20 | 2.4.10 | book/02-react/2.4.10-interview.md | Interview: 10 questions in `::: interview` callouts (effect vs render vs handler, re-run rules and cleanup, Strict Mode double setup, stale detail-panel race, ignore flag vs AbortController, useEffectEvent, useRef vs useState, DOM refs in React 19 with handles and Fragment refs, useEffect vs useLayoutEffect timing, per-tenant localStorage hook), model answers 80-86 words (average 82) citing the chapter's example files, each with a follow-up; 1,050 prose words (ceiling 1,050); chapter running total 5,497; no examples (cited examples and lab hook test re-run, outputs unchanged); no terms; follow-up notes for 2.4.13 in chapter plan |
 | 2026-11-20 | 2.4.11 | book/02-react/2.4.11-quiz.md | Quiz: 9 short-answer questions, no answers; 3 "what does this print" (examples/2.4/quiz/q1-rerun-order.tsx effect and cleanup order on a dependency change, q4-strict-update.tsx Strict Mode doubles setup on mount only, q7-ref-screen.tsx ref change shown only after an unrelated render); 141 prose words (ceiling 150); chapter running total 5,638; no terms; answer notes with real output in chapter plan |
 | 2026-11-20 | 2.4.12 | book/02-react/2.4.12-summary.md | Summary of 2.4.2-2.4.7, cheat sheet (examples/2.4/cheat-sheet.tsx: online-status custom hook with an effect and AbortSignal cleanup, race-safe order panel with ignore flag and useEffectEvent, ref as a prop with useImperativeHandle, ref counter, ref callbacks with cleanup in a Map, flushSync focus after add, useLayoutEffect before useEffect order, derived count; run with real output; typecheck:examples passes), further reading (15 official pages: 6 react.dev Learn, 4 reference, 3 blog posts, HTML Standard Web storage; each fetched 2026-11-20) in 4 bullets; 195 prose words (ceiling 200); chapter running total 5,833; no terms |
+| 2026-11-20 | 2.4.13 | book/02-react/2.4.13-answer-key.md | Answer key: 9 quiz answers (quiz files re-run, outputs match the plan notes), 6 exercise solutions in examples/2.4/solutions/ (ex-shortcut-cleanup.tsx, ex-focus-quantity.tsx, ex-customer-lookup.tsx, ex-document-title.ts + .test.tsx: 1 test passes, ex-storage-sync.ts + .test.tsx: 2 tests pass, ex-focus-group.tsx), all run with real output; typecheck:examples passes; 10 interview follow-up notes; 766 prose words (floor 700, ceiling 770); chapter total 6,598 prose words; no terms; chapter 2.4 stays in progress for review |
 
 ## Chapters
 

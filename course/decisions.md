@@ -1013,3 +1013,18 @@ reading; 2.4.13 Answer Key.
   without `<StrictMode>` and without a Fragment ref, to stay near one page; Strict Mode
   and Fragment refs are named in the summary only, with their own examples in 2.4.2 and
   2.4.5.
+
+## 2026-11-20 — Section 2.4.13 choices
+
+- Solutions are complete files in examples/2.4/solutions/, each importing `../dom.ts`
+  first and nothing from acme-orders/; code and output were inserted into the section by
+  a script from the files and real runs (Node 26).
+- Challenge 1 (ex-storage-sync.ts) lists `initial` and `isValue` in the storage effect's
+  dependency array instead of leaving them out with a comment (the plan note said
+  "assumed stable"): leaving them out would be the silenced-dependency mistake of
+  Section 2.4.3. With the lab's module-level guard and initial value they never change,
+  so the listener still moves only on a key change (the test counts one listener).
+- Challenge 2 (ex-focus-group.tsx) keeps the 2.4.9 design (two effects on a
+  `useRef<FragmentInstance>`; buttons first) and shows the listener's removal by clicking
+  a node kept from before the unmount.
+- Chapter 2.4 stays "in progress" until its review; "Next:" moves to 2.5.1.
