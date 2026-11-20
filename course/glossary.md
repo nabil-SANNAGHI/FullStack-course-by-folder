@@ -38,6 +38,9 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | reactive value | 2.4.3 | A prop, a piece of state, or anything computed from them during render; every reactive value an effect reads belongs in its dependency array. |
 | reconciliation | 2.2.2 | React comparing the new element tree with the last committed one, place by place: a different type replaces the subtree, the same type is kept and updated. |
 | reducer | 2.3.4 | A pure function `(state, action) => nextState` that holds a component's update rules; returning the same state object means nothing changed. |
+| ref | 2.4.4 | A plain object `{ current }` that React keeps for a component between renders; changing `current` does not re-render; read or write it in handlers and effects, not during render (except one-time initialization). |
+| ref as a prop | 2.4.4 | Since React 19, a function component receives `ref` like any other prop and can pass it to a DOM element, so a parent reaches a node inside the child; replaces `forwardRef` for function components. |
+| ref callback | 2.4.4 | A function passed as `ref`: React calls it with the node after attaching it and, since React 19, runs the cleanup it returns when the node detaches (without a cleanup, React calls it with null); used to register a list of nodes in a Map. |
 | remount | 2.2.3 | An unmount followed by a mount in the same update (for example after a type or slot change): the component looks the same but starts with fresh DOM and state. |
 | render phase | 2.1.5 | The step in which React calls components and collects the elements they return; the DOM does not change yet. |
 | rendering | 2.1.5 | React calling your components to find out what the screen should show; each update goes trigger, render, commit. |
@@ -54,6 +57,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | useEffect | 2.4.2 | The hook `useEffect(setup, dependencies?)`: React runs setup after the commit (in a browser usually after the paint), never during render; setup may return a cleanup. |
 | useEffectEvent | 2.4.3 | The hook `useEffectEvent(fn)` (stable since React 19.2) that returns an Effect Event; call it only from effects, never during render or passed to other components; its identity changes every render. |
 | useReducer | 2.3.4 | The hook `const [state, dispatch] = useReducer(reducer, initialArg, init?)`; dispatch(action) queues the action, and React runs it through the reducer during the next render, batched like setter calls. |
+| useRef | 2.4.4 | The hook `const ref = useRef(initial)` that returns the same ref object on every render; `useRef<HTMLInputElement>(null)` is the DOM-ref form, and @types/react 19 requires the argument. |
 | useState | 2.3.2 | The hook `const [value, setValue] = useState(initial)`: returns the stored value on each render and a setter that stores a new value and schedules a re-render; the initial value is read only at mount. |
 | virtual DOM | 2.2.2 | Popular name for the element tree React holds in memory as a description of the DOM; misleading if read as "a faster DOM", since diffing is extra work on top of DOM writes. |
 | Vite (dev server, build) | 2.1.7 | A build tool for web apps: its dev server compiles each module on request and updates the open page on save; `vite build` bundles the app for production into dist/. |

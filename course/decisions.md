@@ -863,3 +863,25 @@ reading; 2.4.13 Answer Key.
 - The lint version note names no plugin version: the react.dev useEffectEvent reference
   (fetched 2026-11-20) says eslint-plugin-react-hooks enforces Effect Event call sites
   but gives no version number.
+
+## 2026-11-20 — Section 2.4.4 choices
+
+- examples/2.4/broken/tsconfig.json is a copy of examples/2.3/broken/tsconfig.json
+  (comment updated); errors are captured with `npx tsc -p examples/2.4/broken | grep
+  <stem> | fold -s -w 90`, and with `grep -A2` for ref-callback-return so the
+  continuation lines naming `void | (() => VoidOrUndefinedOnly)` are shown.
+- Verified (React 19.3.1, @types/react 19.3.0, happy-dom 21.0.4): `useRef<T>()` without an
+  argument fails with TS2554 "Expected 1 arguments, but got 0"; an expression-bodied ref
+  callback fails with TS2322; a ref-callback cleanup that returns a value (for example
+  `() => map.delete(id)`, a boolean) is also rejected, so the examples use a block body.
+  `flushSync` inside `act` commits the new input before the handler's next line and
+  `focus()` then moves `document.activeElement` (container attached to `document.body`).
+  Real behavior matched react.dev (no version deviation).
+- ref-vs-state.tsx follows the plan's "click counter in a ref vs state"; the interval-id
+  use is named in prose only. The `let` variant loses its count only after a re-render,
+  so the example re-renders from the parent before reporting.
+- ref-focus.tsx watches React set and clear a ref with a ref object created outside
+  React (`{ current: null }` typed `RefObject`), to show `null` after removal without
+  reading a ref during render elsewhere.
+- One `::: version` callout covers ref as a prop, ref-callback cleanup, the forwardRef
+  deprecation plan and the two @types/react 19 rules, to stay within the 650-word ceiling.
