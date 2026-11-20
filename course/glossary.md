@@ -21,6 +21,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | external system | 2.4.2 | Anything React does not control: browser APIs, timers, network connections, storage, third-party widgets. |
 | fiber | 2.2.2 | React's internal record for one mounted component or DOM node (type, props, DOM node, remembered values) that new elements are compared against; an implementation detail, not a public API. |
 | Fragment | 2.2.4 | `<>...</>` or `<Fragment>`: groups children without adding a DOM node; only `<Fragment key={id}>` can carry a key (for example dt/dd pairs in a list). |
+| Fragment ref (FragmentInstance) | 2.4.5 | A ref on `<Fragment ref={r}>` (not the `<>` shorthand; stable since React 19.3): React sets it to a FragmentInstance whose methods (focus, addEventListener, observeUsing and others) act on the Fragment's DOM children without a wrapper element. |
 | hook | 2.3.2 | A function whose name starts with `use` that lets a component use a React feature (state, and later effects, refs and context); React matches hook calls to stored data by call order. |
 | hydration | 2.1.5 | Attaching React to HTML the server already sent (hydrateRoot), reusing those DOM nodes instead of creating new ones; term only in 2.1. |
 | immutable update | 2.3.4 | Producing a new object or array for every value that changes (spread, map, filter, with, toSorted) while sharing unchanged parts, instead of modifying the old value. |
@@ -56,6 +57,8 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | updater function | 2.3.3 | A function passed to a setter instead of a value, `setN((x) => x + 1)`; React calls it during the next render with the result of the previous queued update. |
 | useEffect | 2.4.2 | The hook `useEffect(setup, dependencies?)`: React runs setup after the commit (in a browser usually after the paint), never during render; setup may return a cleanup. |
 | useEffectEvent | 2.4.3 | The hook `useEffectEvent(fn)` (stable since React 19.2) that returns an Effect Event; call it only from effects, never during render or passed to other components; its identity changes every render. |
+| useImperativeHandle | 2.4.5 | The hook `useImperativeHandle(ref, () => handle, deps?)`: sets a parent's ref (received as a prop) to an object of methods the component chooses, such as `{ focus, reset }`, instead of its DOM node; for commands, not data. |
+| useLayoutEffect | 2.4.5 | The hook `useLayoutEffect(setup, dependencies?)`: same signature as useEffect, but React runs it after changing the DOM and before the browser paints, blocking the paint; for measuring layout; does not run on the server. |
 | useReducer | 2.3.4 | The hook `const [state, dispatch] = useReducer(reducer, initialArg, init?)`; dispatch(action) queues the action, and React runs it through the reducer during the next render, batched like setter calls. |
 | useRef | 2.4.4 | The hook `const ref = useRef(initial)` that returns the same ref object on every render; `useRef<HTMLInputElement>(null)` is the DOM-ref form, and @types/react 19 requires the argument. |
 | useState | 2.3.2 | The hook `const [value, setValue] = useState(initial)`: returns the stored value on each render and a setter that stores a new value and schedules a re-render; the initial value is read only at mount. |

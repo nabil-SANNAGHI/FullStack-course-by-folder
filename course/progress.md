@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.4.5
+Next: 2.4.6
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -51,6 +51,7 @@ Update this file at the end of every writing session.
 | 2026-11-19 | 2.4.2 | book/02-react/2.4.02-effects-and-cleanup.md | Core: external system, effect, useEffect, dependency array (three forms), cleanup; Strict Mode setup-cleanup-setup (version note); mistakes: missing cleanup (AbortSignal fix), effect-copied derived state; trade-offs; performance, security, testing; 700 prose words (ceiling 700); 7 examples + dom.ts in examples/2.4/ |
 | 2026-11-20 | 2.4.3 | book/02-react/2.4.03-dependencies-races-effect-events.md | Core: reactive value (stale closure ticker: listed dependency vs updater), race condition in effects / stale response (broken, ignore flag, flag without cleanup, AbortController), Effect Event and useEffectEvent (locale listed reconnects, silenced is stale; version note 19.2); mistakes: object dependency created in render, silenced dependency list; trade-offs; performance, security, testing; 688 prose words (ceiling 700); examples stale-interval.tsx, race-condition.tsx, effect-object-dep.tsx, effect-event.tsx; terms: reactive value, race condition in effects (stale response), Effect Event, useEffectEvent |
 | 2026-11-20 | 2.4.4 | book/02-react/2.4.04-refs.md | Core: ref and useRef (click counter: state renders 5, `let` loses the count after a parent re-render, ref keeps it with 2 renders), `useRef<T>(null)` and the real tsc error without an argument, DOM refs set in commit and cleared on removal, ref as a prop (QuantityInput focused by "Change quantity"; render-time read is `null`), ref callbacks with cleanup in a Map (removed node leaks without cleanup) and the implicit-return tsc error, `flushSync` then `focus()` after add; mistake: ref read in render does not update the screen; trade-offs; performance, security, testing; one version note; 649 prose words (ceiling 650); examples ref-vs-state.tsx, ref-focus.tsx, ref-callback-map.tsx, flush-sync-focus.tsx, ref-read-in-render.tsx, broken/use-ref-no-arg.tsx, broken/ref-callback-return.tsx (+ broken/tsconfig.json); terms: ref, useRef, ref as a prop, ref callback |
+| 2026-11-20 | 2.4.5 | book/02-react/2.4.05-layout-effects-imperative-handles.md | Core (brief): useLayoutEffect (order render, layout effect, effect; cleanups before setups; happy-dom heights 0, flicker browser-only via `npm run dev:web`; not on the server; useInsertionEffect named), useImperativeHandle (QuantityStepper exposes only focus and reset), Fragment ref / FragmentInstance (focus first input, one click listener on each first-level child, no wrapper; version note 19.3); shared mistake: data pushed through a handle (`setItems`) vs props; trade-offs; performance, security, testing; 419 prose words (ceiling 420); examples layout-effect-order.tsx, imperative-handle.tsx, fragment-ref.tsx, imperative-handle-push.tsx; terms: useLayoutEffect, useImperativeHandle, Fragment ref (FragmentInstance) |
 
 ## Chapters
 

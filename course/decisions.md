@@ -885,3 +885,21 @@ reading; 2.4.13 Answer Key.
   reading a ref during render elsewhere.
 - One `::: version` callout covers ref as a prop, ref-callback cleanup, the forwardRef
   deprecation plan and the two @types/react 19 rules, to stay within the 650-word ceiling.
+
+## 2026-11-20 — Section 2.4.5 choices
+
+- Verified (React 19.3.1, happy-dom 21.0.4): `FragmentInstance.focus()` moves
+  `document.activeElement`, but happy-dom treats every connected element as focusable.
+  React's focus() calls `focus()` on each node in order until a focus event fires
+  (react-dom-client.development.js, setFocusIfFocusable), so in happy-dom a leading
+  `<h3>` or `<label>` received focus where a browser would skip it to the input. The
+  example therefore puts the inputs first, and the prose says why. The 2.4.9 Challenge 2
+  solution (FocusGroup) must also put a focusable element first, or explain the
+  difference. Not a React deviation: react.dev's description holds in a browser.
+- layout-effect-order.tsx reads `getBoundingClientRect().height` once to show that
+  happy-dom reports 0 (the plan said "measures nothing"; reading it makes the limitation
+  visible in real output instead of only in prose).
+- The shared mistake has a runnable example, imperative-handle-push.tsx (PushedCart vs
+  PropsCart), so step 7 has real output. useImperativeHandle and Fragment refs matched
+  react.dev (no version deviation); the useImperativeHandle handle keys are read in a
+  click handler, not during render (2.4.4 rule).
