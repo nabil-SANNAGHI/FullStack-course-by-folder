@@ -1,4 +1,5 @@
 // file: acme-orders/web/src/cart/CartLines.tsx
+import type { RefCallback } from "react";
 import { formatMoney } from "../domain/money.ts";
 import type { Money } from "../domain/money.ts";
 import { MAX_QUANTITY } from "./cartReducer.ts";
@@ -16,6 +17,8 @@ type CartLinesProps = {
   // Both optional: without them the lines are read-only, as in Chapter 2.2.
   onQuantityChange?: (productId: string, quantity: number) => void;
   onRemove?: (productId: string) => void;
+  // Optional: gives each quantity input a ref callback, so Cart can focus it.
+  quantityRef?: (productId: string) => RefCallback<HTMLInputElement>;
 };
 
 // Integer minor units times an integer quantity: exact, no rounding needed.
@@ -27,7 +30,7 @@ function lineTotal(line: CartLine): Money {
 }
 
 export function CartLines(props: CartLinesProps) {
-  const { lines, locale, onQuantityChange, onRemove } = props;
+  const { lines, locale, onQuantityChange, onRemove, quantityRef } = props;
   if (lines.length === 0) {
     return <p className="empty">Your cart is empty.</p>;
   }
@@ -46,6 +49,7 @@ export function CartLines(props: CartLinesProps) {
               min={1}
               max={MAX_QUANTITY}
               value={line.quantity}
+              ref={quantityRef?.(line.productId)}
               onChange={(event) =>
                 onQuantityChange(line.productId, Number(event.currentTarget.value))
               }

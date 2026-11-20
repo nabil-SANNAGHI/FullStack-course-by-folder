@@ -85,3 +85,33 @@ export function cartTotals(lines: readonly CartLine[], taxRateBps: number) {
   const total: Money = { amountMinor: subtotalMinor + tax.amountMinor, currency };
   return { subtotal, tax, total } satisfies CartTotals;
 }
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+function isCartLine(value: unknown): value is CartLine {
+  if (!isRecord(value) || !isRecord(value.unitPrice)) return false;
+  const { productId, name, quantity, unitPrice } = value;
+  return (
+    typeof productId === "string" &&
+    typeof name === "string" &&
+    typeof quantity === "number" &&
+    Number.isInteger(quantity) &&
+    quantity >= 1 &&
+    quantity <= MAX_QUANTITY &&
+    Number.isSafeInteger(unitPrice.amountMinor) &&
+    typeof unitPrice.currency === "string"
+  );
+}
+
+// A type guard for data from outside the program, such as localStorage. Types are
+// erased at run time, so the shape and the reducer's rules are checked by hand: valid
+// lines, one line per product, and one currency (cartTotals throws on a mix).
+export function isCartState(value: unknown): value is CartState {
+  if (!isRecord(value) || !Array.isArray(value.lines)) return false;
+  const lines: unknown[] = value.lines;
+  if (!lines.every(isCartLine)) return false;
+  const ids = new Set(lines.map((line) => line.productId));
+  const currencies = new Set(lines.map((line) => line.unitPrice.currency));
+  return ids.size === lines.length && currencies.size <= 1;
+}

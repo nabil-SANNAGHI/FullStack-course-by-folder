@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Product } from "../catalog/ProductCard.tsx";
-import { cartReducer, cartTotals, initialCart } from "./cartReducer.ts";
+import { cartReducer, cartTotals, initialCart, isCartState } from "./cartReducer.ts";
 import type { CartAction, CartState } from "./cartReducer.ts";
 
 const usd = (amountMinor: number) => ({ amountMinor, currency: "USD" });
@@ -69,4 +69,22 @@ test("refuses to total lines in different currencies", () => {
 test("refuses a subtotal outside the safe integer range, even at a zero rate", () => {
   const huge = { productId: "h", name: "H", quantity: 99, unitPrice: usd(2 ** 50) };
   assert.throws(() => cartTotals([huge], 0), { name: "RangeError" });
+});
+
+test("the guard accepts a real cart and rejects anything else", () => {
+  assert.equal(isCartState(JSON.parse(JSON.stringify(cart))), true);
+  assert.equal(isCartState(initialCart), true);
+  const line = cart.lines[0];
+  const yen = { ...line, productId: "y", unitPrice: { amountMinor: 1, currency: "JPY" } };
+  const rejected: unknown[] = [
+    null,
+    [],
+    { lines: "none" },
+    { lines: [{ ...line, quantity: 0 }] },
+    { lines: [{ ...line, quantity: "2" }] },
+    { lines: [{ ...line, unitPrice: { amountMinor: 14.99, currency: "USD" } }] },
+    { lines: [line, line] }, // two lines for one product
+    { lines: [line, yen] }, // two currencies
+  ];
+  for (const value of rejected) assert.equal(isCartState(value), false);
 });

@@ -918,3 +918,27 @@ reading; 2.4.13 Answer Key.
   claims only that the linter cannot check call sites of a non-`use` helper.
 - Real behavior in React 19.3.1 matched react.dev (no version deviation, no `::: version`
   callout needed).
+
+## 2026-11-20 — Section 2.4.7 choices
+
+- The key-change pattern in useLocalStorageState (state holds `{ key, value }`; when the
+  key differs during render, `setState` re-reads the new key) was tested under
+  `<StrictMode>` (acme-orders/web/test/render.tsx wraps every render) and works: the
+  other key's value is shown and neither key is overwritten. No `key={tenantId}`
+  fallback is needed in App.tsx.
+- isCartState checks more than the plan's shape list: unique product ids and a single
+  currency across lines, because a stored cart breaking either rule would give duplicate
+  React keys or make `cartTotals` throw during render. amountMinor must be a safe
+  integer (not required non-negative); the server recomputes prices (Part 08).
+- The setter keeps the same state object when the new value is `Object.is`-equal, so a
+  reducer that returns the same cart (a rejected rule) still lets React skip the update,
+  as in Section 2.3.6.
+- The failing-setItem test mocks `localStorage.setItem` on the instance with
+  `t.mock.method`, not `Storage.prototype`: happy-dom 21.0.4 binds Storage methods onto
+  the instance on first access (ClassMethodBinder), so a prototype mock is ignored once
+  an earlier test has called `setItem` (observed in a run).
+- CartLines' new prop is
+  `quantityRef?: (productId: string) => RefCallback<HTMLInputElement>`, as the plan
+  suggested; Cart's ref callback returns a cleanup that deletes the Map entry.
+- Verified: `flushSync` inside `act` with the hook's updater commits the new line before
+  `focus()` (Cart.test.tsx "adding a product moves the focus to its quantity input").

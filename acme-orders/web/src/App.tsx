@@ -25,7 +25,7 @@ export function App() {
         <h1>Acme Orders</h1>
       </header>
       <main>
-        <Cart products={products} locale="en-US" taxRateBps={825} />
+        <Cart tenantId="acme-demo" products={products} locale="en-US" taxRateBps={825} />
       </main>
     </>
   );

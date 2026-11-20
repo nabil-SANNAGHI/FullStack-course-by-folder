@@ -1,6 +1,6 @@
 // file: acme-orders/web/src/cart/Cart.test.tsx
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { beforeEach, test } from "node:test";
 import { click, render, type } from "../../test/render.tsx";
 import type { Product } from "../catalog/ProductCard.tsx";
 import { Cart } from "./Cart.tsx";
@@ -23,9 +23,11 @@ function byName<T extends HTMLElement>(root: HTMLElement, css: string, name: str
 const text = (container: HTMLElement, selector: string) =>
   Array.from(container.querySelectorAll(selector), (el) => el.textContent);
 
+beforeEach(() => localStorage.clear()); // every test starts with no saved cart
+
 test("adding a product twice gives one line with quantity 2", async () => {
   const { container, unmount } = await render(
-    <Cart products={products} locale="en-US" taxRateBps={825} />,
+    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
   );
   const addMug = byName(container, "button", "Add Mug to cart");
   await click(addMug);
@@ -38,7 +40,7 @@ test("adding a product twice gives one line with quantity 2", async () => {
 
 test("typing a quantity updates the line and the derived totals", async () => {
   const { container, unmount } = await render(
-    <Cart products={products} locale="en-US" taxRateBps={825} />,
+    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
   );
   await click(byName(container, "button", "Add Lamp to cart"));
   const quantity = byName<HTMLInputElement>(container, "input", "Quantity of Lamp");
@@ -51,7 +53,7 @@ test("typing a quantity updates the line and the derived totals", async () => {
 
 test("a tie in the tax is rounded half to even on screen", async () => {
   const { container, unmount } = await render(
-    <Cart products={products} locale="en-US" taxRateBps={825} />,
+    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
   );
   await click(byName(container, "button", "Add Tin to cart"));
   assert.deepEqual(text(container, ".totals dd"), ["$10.00", "$0.82", "$10.82"]);
@@ -60,11 +62,45 @@ test("a tie in the tax is rounded half to even on screen", async () => {
 
 test("removing the last line empties the cart and hides the totals", async () => {
   const { container, unmount } = await render(
-    <Cart products={products} locale="en-US" taxRateBps={825} />,
+    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
   );
   await click(byName(container, "button", "Add Mug to cart"));
   await click(byName(container, "button", "Remove Mug"));
   assert.deepEqual(text(container, ".cart p"), ["Your cart is empty."]);
   assert.equal(container.querySelector(".totals"), null);
+  await unmount();
+});
+
+const renderCart = (tenantId: string) =>
+  render(
+    <Cart tenantId={tenantId} products={products} locale="en-US" taxRateBps={825} />,
+  );
+
+test("the saved cart comes back after a remount, for the same tenant only", async () => {
+  const first = await renderCart("t-1");
+  await click(byName(first.container, "button", "Add Mug to cart"));
+  await click(byName(first.container, "button", "Add Mug to cart"));
+  await first.unmount();
+  const again = await renderCart("t-1");
+  const quantity = byName<HTMLInputElement>(again.container, "input", "Quantity of Mug");
+  assert.equal(quantity.value, "2");
+  await again.unmount();
+  const other = await renderCart("t-2");
+  assert.deepEqual(text(other.container, ".cart p"), ["Your cart is empty."]);
+  await other.unmount();
+});
+
+test("corrupt saved data gives an empty cart instead of a crash", async () => {
+  localStorage.setItem("acme-orders:cart:t-1:v1", '{"lines":[{"productId":');
+  const { container, unmount } = await renderCart("t-1");
+  assert.deepEqual(text(container, ".cart p"), ["Your cart is empty."]);
+  await unmount();
+});
+
+test("adding a product moves the focus to its quantity input", async () => {
+  const { container, unmount } = await renderCart("t-1");
+  await click(byName(container, "button", "Add Lamp to cart"));
+  const quantity = byName<HTMLInputElement>(container, "input", "Quantity of Lamp");
+  assert.equal(document.activeElement, quantity);
   await unmount();
 });
