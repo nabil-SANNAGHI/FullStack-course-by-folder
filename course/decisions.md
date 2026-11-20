@@ -942,3 +942,25 @@ reading; 2.4.13 Answer Key.
   suggested; Cart's ref callback returns a cleanup that deletes the Map entry.
 - Verified: `flushSync` inside `act` with the hook's updater commits the new line before
   `focus()` (Cart.test.tsx "adding a product moves the focus to its quantity input").
+
+## 2026-11-20 — Section 2.4.8 choices
+
+- Verified (React 19.3.1, happy-dom 21.0.4): an effect with no dependency array that
+  sets a new array each time is NOT stopped by React. react-dom logs "Maximum update
+  depth exceeded. This can happen when a component calls setState inside useEffect, ..."
+  through console.error (a warning, not a thrown error) and keeps rendering; `act` never
+  returns. clinic-infinite-loop.tsx therefore has a demo-only brake (no setState after
+  1,000 renders) and prints the first warning plus a warning count (19, stable across
+  runs). Matches react.dev's troubleshooting advice; no `::: version` note.
+- broken/async-effect.tsx is also run: React logs "useEffect must not return anything
+  besides a function..." (multi-line; the book filters it with grep, command shown) and
+  unmount throws "destroy is not a function". The tsc error is TS2345 (`() =>
+  Promise<void>` not assignable to `EffectCallback`).
+- The stale interval was already shown with a fake clock in 2.4.3; the clinic uses a
+  real 10 ms setInterval (ticks may vary, the stuck n of 1 does not) and cross-references
+  2.4.3, to stay new material.
+- In `act`, async work started by an effect must be awaited in a separate
+  `await act(() => sleep(n))` after the render's act; sleeping inside the same act
+  callback runs before the effects (observed; same pattern as race-condition.tsx).
+- DevTools: the text claims only that the Components panel shows props and state
+  (Section 2.2.7), not that it shows effects or what changed.
