@@ -657,7 +657,46 @@ Not verified yet (writers must check before relying on them):
 
 ### Exercise solution notes
 
-(Recorded by the 2.4.9 writer.)
+Recorded 2026-11-20 by the 2.4.9 writer. Each solution was checked with a throwaway run
+(React 19.3.1, happy-dom 21.0.4, Node 26; all passed `npm run typecheck:examples`; files
+deleted); 2.4.13 writes the real files in examples/2.4/solutions/, importing nothing from
+acme-orders/.
+
+- Guided 1, ex-shortcut-cleanup.tsx: Broken and Fixed search boxes; effect with `[]`
+  adds a document "keydown" listener ("/" calls `preventDefault` and focuses the input
+  ref), demo-only listener counter; under `<StrictMode>` probe printed Broken mounted 2,
+  unmounted 2; Fixed (cleanup removes the listener) mounted 1, unmounted 0; dispatching
+  a "/" KeyboardEvent on document focused the input in both.
+- Guided 2, ex-focus-quantity.tsx: `QuantityInput({ ref, ...props }:
+  ComponentProps<"input">)`; parent `useRef<HTMLInputElement>(null)`, button calls
+  `inputRef.current?.focus()` in onClick; container appended to document.body; probe
+  printed focused false before the click, true after.
+- Independent 1, ex-customer-lookup.tsx: fake `fetchCustomer(id, signal)` with delays
+  C-1 60 ms, C-2 10 ms (rejects with an AbortError DOMException on abort); render C-1,
+  then C-2, `await act(() => sleep(80))`; probe: Broken "C-2: name of C-1", Fixed
+  (AbortController in the effect, cleanup aborts, AbortError ignored in catch) "C-2: name
+  of C-2". Do not set "loading" state inside the effect.
+- Independent 2, ex-document-title.ts + .test.tsx: effect on `[title]` saves
+  `document.title` as previous, sets title, cleanup restores previous; test under
+  `<StrictMode>`: "Acme Orders" -> "Order A-1" -> "Order B-2" -> unmount -> "Acme
+  Orders"; 1 test passed.
+- Challenge 1, ex-storage-sync.ts + .test.tsx: lab hook copied verbatim, plus an effect on
+  `[state.key]` adding a window "storage" listener (ignore other storageArea; key null
+  or equal re-reads via `read` and `setState({ key, value })`; cleanup removes it).
+  Test helper `otherTab(key, value)` sets localStorage then dispatches `new
+  StorageEvent("storage", { key, oldValue, newValue, storageArea: localStorage })`;
+  under StrictMode: 0 -> 5 on key a; event for b ignored; corrupt "{bad" gives initial 0;
+  key change to b shows 9; event for a then ignored; test passed. Spy probe: storage
+  listeners 1 mounted, 1 after key change, 0 after unmount. `initial` and `isValue` are
+  assumed stable (module-level guard); say so in a comment.
+- Challenge 2, ex-focus-group.tsx: `useRef<FragmentInstance>(null)` on `<Fragment ref>`;
+  effect `[]` calls `ref.current?.focus()` (mount only); effect `[onActivate]` adds a
+  "click" listener calling `onActivate(event.currentTarget as HTMLElement)`, cleanup
+  removes it (a ref callback re-created each render would refocus every render). Children
+  two buttons then a `<p>` (focusable first, happy-dom rule); probe: container children
+  BUTTON,BUTTON,P (no wrapper), focused "paid", click on "shipped" reported it; after a
+  re-render with a new onActivate focus stayed "paid" and a `<p>` click reached the new
+  handler only; no calls after unmount.
 
 ### Interview follow-up notes
 

@@ -964,3 +964,16 @@ reading; 2.4.13 Answer Key.
   callback runs before the effects (observed; same pattern as race-condition.tsx).
 - DevTools: the text claims only that the Components panel shows props and state
   (Section 2.2.7), not that it shows effects or what changed.
+
+## 2026-11-20 — Section 2.4.9 choices
+
+- Exercises follow the plan's six (two per tier); file names in the callouts are short
+  (directory named once in the intro) to stay under the 200-word ceiling (185).
+- Challenge 2 (FocusGroup) uses a `useRef<FragmentInstance>` object with two effects
+  (focus on mount with `[]`; click listener on `[onActivate]`) instead of a ref callback:
+  an inline ref callback is re-created every render, so it would refocus and re-attach on
+  each render, and useCallback is not taught until later. Probe confirmed focus stays put
+  after a re-render. The callout asks for a focusable first child (2.4.5 happy-dom rule).
+- Challenge 1 listens on `[state.key]` and assumes `initial` and `isValue` are stable
+  (module-level guard, as in the lab); probe confirmed one storage listener per mounted
+  hook, moved on key change and removed on unmount.
