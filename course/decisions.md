@@ -1001,3 +1001,15 @@ reading; 2.4.13 Answer Key.
   useImperativeHandle and Fragment refs (interview questions 8 and 9 cover them) and the
   lab's localStorage hook (interview question 10). Answers and real output are in the
   chapter plan, "Quiz answer notes".
+
+## 2026-11-20 — Section 2.4.12 choices
+
+- Further reading lists 15 of the plan's candidate pages in 4 bullets (plan limit five),
+  all fetched on 2026-11-20; left out to stay within the 200-word ceiling (links count
+  as prose words): Learn "Lifecycle of Reactive Effects" and "Referencing Values with
+  Refs", reference useLayoutEffect, useImperativeHandle and the common-components page.
+  All of those also loaded on 2026-11-20.
+- The cheat sheet (examples/2.4/cheat-sheet.tsx) applies the chapter's main rules once
+  without `<StrictMode>` and without a Fragment ref, to stay near one page; Strict Mode
+  and Fragment refs are named in the summary only, with their own examples in 2.4.2 and
+  2.4.5.

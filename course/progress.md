@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.4.12
+Next: 2.4.13
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -58,6 +58,7 @@ Update this file at the end of every writing session.
 | 2026-11-20 | 2.4.9 | book/02-react/2.4.09-exercises.md | Exercises: 6 in `::: exercise` callouts, 2 per tier (guided: "/" shortcut listener cleanup counted under StrictMode, "Change quantity" focus through ref as a prop; independent: customer lookup race fixed with AbortController, useDocumentTitle hook with test; challenge: lab hook copy synced across tabs with the storage event and a StorageEvent test, FocusGroup with a Fragment ref and a focusable first child); 185 prose words (ceiling 200); chapter running total 4,447; no examples (solutions in 2.4.13, each probed with a throwaway run; notes in chapter plan); no terms |
 | 2026-11-20 | 2.4.10 | book/02-react/2.4.10-interview.md | Interview: 10 questions in `::: interview` callouts (effect vs render vs handler, re-run rules and cleanup, Strict Mode double setup, stale detail-panel race, ignore flag vs AbortController, useEffectEvent, useRef vs useState, DOM refs in React 19 with handles and Fragment refs, useEffect vs useLayoutEffect timing, per-tenant localStorage hook), model answers 80-86 words (average 82) citing the chapter's example files, each with a follow-up; 1,050 prose words (ceiling 1,050); chapter running total 5,497; no examples (cited examples and lab hook test re-run, outputs unchanged); no terms; follow-up notes for 2.4.13 in chapter plan |
 | 2026-11-20 | 2.4.11 | book/02-react/2.4.11-quiz.md | Quiz: 9 short-answer questions, no answers; 3 "what does this print" (examples/2.4/quiz/q1-rerun-order.tsx effect and cleanup order on a dependency change, q4-strict-update.tsx Strict Mode doubles setup on mount only, q7-ref-screen.tsx ref change shown only after an unrelated render); 141 prose words (ceiling 150); chapter running total 5,638; no terms; answer notes with real output in chapter plan |
+| 2026-11-20 | 2.4.12 | book/02-react/2.4.12-summary.md | Summary of 2.4.2-2.4.7, cheat sheet (examples/2.4/cheat-sheet.tsx: online-status custom hook with an effect and AbortSignal cleanup, race-safe order panel with ignore flag and useEffectEvent, ref as a prop with useImperativeHandle, ref counter, ref callbacks with cleanup in a Map, flushSync focus after add, useLayoutEffect before useEffect order, derived count; run with real output; typecheck:examples passes), further reading (15 official pages: 6 react.dev Learn, 4 reference, 3 blog posts, HTML Standard Web storage; each fetched 2026-11-20) in 4 bullets; 195 prose words (ceiling 200); chapter running total 5,833; no terms |
 
 ## Chapters
 
