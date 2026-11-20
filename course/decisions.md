@@ -1028,3 +1028,36 @@ reading; 2.4.13 Answer Key.
   `useRef<FragmentInstance>`; buttons first) and shows the listener's removal by clicking
   a node kept from before the unmount.
 - Chapter 2.4 stays "in progress" until its review; "Next:" moves to 2.5.1.
+
+## 2026-11-20 — Chapter 2.4 review
+
+Review: reviews/chapter-2.4.md (fully automatic mode). Status set to complete; prose
+6,973 words (was 6,598). All 44 pasted outputs re-run and matched; 50 file blocks match
+their files; no code changed.
+
+1. Applied: reflowed the over-long and broken prose lines in 2.4.1 and the new
+   paragraphs in 2.4.2, 2.4.4 and 2.4.10.
+2. Applied: 2.4.2 glosses "the paint" (the browser drawing the new pixels) at first use.
+3. Applied: 2.4.2 Trade-offs adds react.dev's "You Might Not Need an Effect" cases
+   (reset by `key`, notify a parent in the handler, effect chains into one handler or
+   reducer action).
+4. Applied: 2.4.3 names the stale-display gap both race fixes leave (B's heading over
+   A's lines until B answers; probed) and its remedies (id check, `key={orderId}`).
+5. Applied: 2.4.4 render-time ref read diagnosis explains the intermittent look.
+6. Applied: 2.4.4 performance notes `useRef(new Map())` evaluates its argument every
+   render; initialize expensive refs once.
+7. Applied: 2.4.6 Trade-offs: hook parameters become effect dependencies; pass
+   primitives or module-level values.
+8. Applied: interview Q1, Q5, Q9, Q10 deepened (answers now 80-94 words).
+9. Applied: sections 2.4.2, 2.4.3, 2.4.4, 2.4.6 and 2.4.10 exceed their plan ceilings,
+   by design: the ceilings reserved this review's headroom for core steps 7-9 and
+   interview depth; the chapter stays under 7,000.
+10. Declined: `typeof window` guard in useLocalStorageState (client-only Vite app;
+    server rendering is Part 03's concern).
+11. Declined: changing the non-abort rethrow in `.catch` (intended "do not swallow"
+    lesson; error UI is Chapter 2.6).
+12. Declined: removing "tenant context" from 2.4.7 (the plan's Chapter 2.5 forward
+    reference).
+13. Declined: a runnable example for the stale-display gap (27 words of headroom; probe
+    and existing mechanism back the claim).
+14. Declined: deepening interview Q2-Q4, Q6-Q8 (complete at 80-84 words; no headroom).
