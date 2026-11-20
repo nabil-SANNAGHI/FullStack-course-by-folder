@@ -988,3 +988,16 @@ reading; 2.4.13 Answer Key.
 - Follow-up answers recorded in course/plans/chapter-2.4.md use only Chapter 2.4
   material; memoization (Chapter 2.10) and Playwright (Chapter 10.6) appear only as
   forward references.
+
+## 2026-11-20 — Section 2.4.11 quiz
+
+- Nine short-answer questions as planned (same format as 2.3.10), three of them "what
+  does this print" with code in examples/2.4/quiz/ (q1-rerun-order.tsx: render, cleanup
+  with the old value, setup, and no re-run for an equal dependency; q4-strict-update.tsx:
+  Strict Mode doubles setup on mount but not on a dependency change;
+  q7-ref-screen.tsx: a ref change shows only after an unrelated state render). Each
+  imports `../dom.ts` first; only q4 uses `<StrictMode>`, because it is the point.
+- Not quizzed, to stay at 141 prose words (ceiling 150): useLayoutEffect,
+  useImperativeHandle and Fragment refs (interview questions 8 and 9 cover them) and the
+  lab's localStorage hook (interview question 10). Answers and real output are in the
+  chapter plan, "Quiz answer notes".

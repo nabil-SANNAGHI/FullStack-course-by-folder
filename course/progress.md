@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.4.11
+Next: 2.4.12
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -57,6 +57,7 @@ Update this file at the end of every writing session.
 | 2026-11-20 | 2.4.8 | book/02-react/2.4.08-debugging-clinic.md | Debugging clinic: effect without a dependency array setting a new array (React 19.3.1 warns "Maximum update depth exceeded..." via console.error, does not throw; demo brake at 1,000 renders, 19 warnings), async effect callback (real tsc TS2345 from broken/async-effect.tsx; run shows React's warning and "destroy is not a function" on unmount; fix inner async function + ignore flag), stale real setInterval (n stuck at 1; fix updater), setup/cleanup logging under StrictMode (mount setup-cleanup-setup, no re-run on unrelated prop, cleanup old id before new setup) + DevTools pointer; 343 prose words (ceiling 350); examples clinic-infinite-loop.tsx, broken/async-effect.tsx, clinic-stale-interval.tsx, clinic-effect-log.tsx; no terms |
 | 2026-11-20 | 2.4.9 | book/02-react/2.4.09-exercises.md | Exercises: 6 in `::: exercise` callouts, 2 per tier (guided: "/" shortcut listener cleanup counted under StrictMode, "Change quantity" focus through ref as a prop; independent: customer lookup race fixed with AbortController, useDocumentTitle hook with test; challenge: lab hook copy synced across tabs with the storage event and a StorageEvent test, FocusGroup with a Fragment ref and a focusable first child); 185 prose words (ceiling 200); chapter running total 4,447; no examples (solutions in 2.4.13, each probed with a throwaway run; notes in chapter plan); no terms |
 | 2026-11-20 | 2.4.10 | book/02-react/2.4.10-interview.md | Interview: 10 questions in `::: interview` callouts (effect vs render vs handler, re-run rules and cleanup, Strict Mode double setup, stale detail-panel race, ignore flag vs AbortController, useEffectEvent, useRef vs useState, DOM refs in React 19 with handles and Fragment refs, useEffect vs useLayoutEffect timing, per-tenant localStorage hook), model answers 80-86 words (average 82) citing the chapter's example files, each with a follow-up; 1,050 prose words (ceiling 1,050); chapter running total 5,497; no examples (cited examples and lab hook test re-run, outputs unchanged); no terms; follow-up notes for 2.4.13 in chapter plan |
+| 2026-11-20 | 2.4.11 | book/02-react/2.4.11-quiz.md | Quiz: 9 short-answer questions, no answers; 3 "what does this print" (examples/2.4/quiz/q1-rerun-order.tsx effect and cleanup order on a dependency change, q4-strict-update.tsx Strict Mode doubles setup on mount only, q7-ref-screen.tsx ref change shown only after an unrelated render); 141 prose words (ceiling 150); chapter running total 5,638; no terms; answer notes with real output in chapter plan |
 
 ## Chapters
 

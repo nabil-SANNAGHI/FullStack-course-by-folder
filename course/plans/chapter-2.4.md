@@ -745,4 +745,51 @@ Node 26.13.1 on 2026-11-20 and its output matched the book. 2.4.13 writes each a
 
 ### Quiz answer notes
 
-(Recorded by the 2.4.11 writer.)
+Recorded 2026-11-20 by the 2.4.11 writer, for the quiz answers in 2.4.13. Code questions
+were run from the repository root with Node 26.13.1, React 19.3.1 and happy-dom 21.0.4;
+the output below is real (2.4.13 re-runs them and pastes it with the command line).
+
+1. Code: examples/2.4/quiz/q1-rerun-order.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.4/quiz/q1-rerun-order.tsx
+   render A-1, setup A-1, render B-2, cleanup A-1, setup B-2, render B-2, cleanup B-2
+   ```
+   Explanation: setup runs after the commit; on a change React renders, then cleans up
+   with the old value (A-1, its closure) before the new setup; the third render has the
+   same `orderId` (`Object.is`), so no re-run; unmount runs the last cleanup (2.4.2).
+2. (a) Rendering: the total is derived from the lines (2.3.5; an effect copying it costs
+   an extra render, 2.4.2). (b) The event handler: the click causes it. (c) An effect: it
+   syncs an external system because the order is on screen ("would this run if the user
+   did nothing?", 2.4.2).
+3. Order B's heading with A's data (a stale response, the 2.4.1 incident). Fixes: an
+   `ignore` flag set in the cleanup, or an AbortController aborted in the cleanup with the
+   AbortError ignored (2.4.3, race-condition.tsx).
+4. Code: examples/2.4/quiz/q4-strict-update.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.4/quiz/q4-strict-update.tsx
+   mount:  subscribe mug, unsubscribe mug, subscribe mug
+   change: unsubscribe mug, subscribe tee
+   ```
+   Explanation: in development Strict Mode runs setup, cleanup, setup once on mount to
+   prove the cleanup undoes the setup; a dependency change is an ordinary re-run, not
+   doubled (2.4.2).
+5. `options` is a new object every render, so `Object.is` never matches and the effect
+   re-runs after every render; depend on the primitive `orderId` and create the object
+   inside the effect (2.4.3, effect-object-dep.tsx).
+6. Listing `locale` reconnects the subscription whenever the locale changes; omitting it
+   reads a stale locale. Read it in an Effect Event (`useEffectEvent`), which sees the
+   latest values and is not listed (2.4.3, effect-event.tsx).
+7. Code: examples/2.4/quiz/q7-ref-screen.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.4/quiz/q7-ref-screen.tsx
+   after 3 scans:  Scans: 0
+   after refresh: Scans: 3
+   ```
+   Explanation: changing `ref.current` does not trigger a render, so the screen keeps 0;
+   the unrelated state update re-renders and reads the ref (3). Reading a ref during
+   render is the mistake; what the screen shows belongs in state (2.4.4).
+8. It treats it as a cleanup and calls it when the node is detached, instead of
+   calling the callback with `null` (2.4.4, version note: since React 19).
+9. No: each call gets its own state and effects; they share the logic only. Both update
+   from one `online`/`offline` event because each subscribes separately (2.4.6,
+   custom-hook-separate-state.tsx, use-online-status.tsx).
