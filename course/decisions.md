@@ -903,3 +903,18 @@ reading; 2.4.13 Answer Key.
   PropsCart), so step 7 has real output. useImperativeHandle and Fragment refs matched
   react.dev (no version deviation); the useImperativeHandle handle keys are read in a
   click handler, not during render (2.4.4 rule).
+
+## 2026-11-20 — Section 2.4.6 choices
+
+- The "two components calling useOnlineStatus" what-if is shown in the smallest example
+  itself (HeaderStatus and CheckoutButton; a demo-only subscription counter shows 2, then
+  0 after unmount), so no separate file. The conditional-call what-if refers to Section
+  2.3.2 without a new run, as the plan allows.
+- use-debounced-value.test.tsx uses real timers inside `act` (waits of 20 and 60 ms
+  against a 50 ms delay) and records searches in an effect of the test component; the
+  assertion `["", "ACM"]` shows that three keystrokes give one search after mount.
+- The "helper without `use`" mistake is taught in prose only: eslint-plugin-react-hooks
+  is not installed in this repository, so no real lint output can be quoted; the text
+  claims only that the linter cannot check call sites of a non-`use` helper.
+- Real behavior in React 19.3.1 matched react.dev (no version deviation, no `::: version`
+  callout needed).
