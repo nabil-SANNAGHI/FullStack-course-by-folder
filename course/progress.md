@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.5.1
+Next: 2.5.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -60,6 +60,7 @@ Update this file at the end of every writing session.
 | 2026-11-20 | 2.4.11 | book/02-react/2.4.11-quiz.md | Quiz: 9 short-answer questions, no answers; 3 "what does this print" (examples/2.4/quiz/q1-rerun-order.tsx effect and cleanup order on a dependency change, q4-strict-update.tsx Strict Mode doubles setup on mount only, q7-ref-screen.tsx ref change shown only after an unrelated render); 141 prose words (ceiling 150); chapter running total 5,638; no terms; answer notes with real output in chapter plan |
 | 2026-11-20 | 2.4.12 | book/02-react/2.4.12-summary.md | Summary of 2.4.2-2.4.7, cheat sheet (examples/2.4/cheat-sheet.tsx: online-status custom hook with an effect and AbortSignal cleanup, race-safe order panel with ignore flag and useEffectEvent, ref as a prop with useImperativeHandle, ref counter, ref callbacks with cleanup in a Map, flushSync focus after add, useLayoutEffect before useEffect order, derived count; run with real output; typecheck:examples passes), further reading (15 official pages: 6 react.dev Learn, 4 reference, 3 blog posts, HTML Standard Web storage; each fetched 2026-11-20) in 4 bullets; 195 prose words (ceiling 200); chapter running total 5,833; no terms |
 | 2026-11-20 | 2.4.13 | book/02-react/2.4.13-answer-key.md | Answer key: 9 quiz answers (quiz files re-run, outputs match the plan notes), 6 exercise solutions in examples/2.4/solutions/ (ex-shortcut-cleanup.tsx, ex-focus-quantity.tsx, ex-customer-lookup.tsx, ex-document-title.ts + .test.tsx: 1 test passes, ex-storage-sync.ts + .test.tsx: 2 tests pass, ex-focus-group.tsx), all run with real output; typecheck:examples passes; 10 interview follow-up notes; 766 prose words (floor 700, ceiling 770); chapter total 6,598 prose words; no terms; chapter 2.4 stays in progress for review |
+| 2026-11-23 | 2.5.1 | book/02-react/2.5.01-why-this-matters.md | Chapter heading, version box (plan section 5), scenario (yen tenant: `locale` drilled through six layers, one layer dropped it and the optional prop's "en-US" default formatted the totals wrong; a second team's single tenant-and-cart value re-rendered the whole app on every cart keystroke), 7 one-line objectives, prerequisites (2.1.4, 2.2.3, 2.3.2, 2.3.4, 2.3.5, 2.4.4, 2.4.6, 2.4.7; Chapters 1.10, 1.11); 349 prose words (ceiling 350); locale glossed inline, prop drilling, composition and context cross-referenced forward; no terms, no examples |
 
 ## Chapters
 
@@ -91,7 +92,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.2 | Reconciliation, Keys & Component Identity | complete |
 | 2.3 | State: useState, useReducer & State Design | complete |
 | 2.4 | Effects, Refs & Synchronizing with External Systems | complete |
-| 2.5 | Context, Composition & Component Patterns | planned |
+| 2.5 | Context, Composition & Component Patterns | in progress |
 | 2.6 | Server State & Data Fetching | not started |
 | 2.7 | Suspense, Transitions & Concurrent Rendering | not started |
 | 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | not started |
