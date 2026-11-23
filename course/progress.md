@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.6.1
+Next: 2.6.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -73,6 +73,7 @@ Update this file at the end of every writing session.
 | 2026-11-23 | 2.5.11 | book/02-react/2.5.11-quiz.md | Quiz: 9 short-answer questions, no answers (nearest provider with nesting and a self-read, composed children skipping re-renders, reader vs non-reader counts, use vs useContext after an early return, object-literal vs string vs state value, null default with a throwing hook, state/dispatch split, compound components vs cloneElement, HOC created during render); 127 prose words (ceiling 150); chapter running total 5,594; examples quiz/q1-nearest-provider.tsx, quiz/q3-reader-counts.tsx, quiz/q5-literal-value.tsx; no terms; answer notes in chapter plan |
 | 2026-11-23 | 2.5.12 | book/02-react/2.5.12-summary.md | Summary of 2.5.2-2.5.7, cheat sheet (examples/2.5/cheat-sheet.tsx: null-default TenantContext with provider component and throwing useTenant hook, Price reading the tenant via use, state/dispatch split contexts with render counts, compound Details with static parts, generic List render prop, module-level withTenant HOC, composed Card with slot, reader outside the provider throwing; run with real output; typecheck:examples passes), further reading (8 official pages: 3 react.dev Learn, 4 reference incl. Legacy React APIs, React 19 blog post; each fetched 2026-11-23) in 3 bullets; 179 prose words (ceiling 200); chapter running total 5,773; no terms |
 | 2026-11-23 | 2.5.13 | book/02-react/2.5.13-answer-key.md | Answer key: 9 quiz answers (quiz files re-run, outputs match the plan notes), 6 exercise solutions in examples/2.5/solutions/ (ex-compose-header.tsx: leaf 4 drilled vs 1 composed, ex-theme-context.tsx, ex-split-cart-context.tsx: bar 4 combined vs 1 split, ex-tabs.tsx + .test.tsx: 2 tests pass, ex-data-table.tsx + .test.tsx: 1 test pass plus 2 `@ts-expect-error` checks, ex-hoc-to-hook.tsx + .test.tsx: 2 tests pass), all run with real output inserted by script; typecheck:examples passes; 10 interview follow-up notes; 731 prose words (floor 700, ceiling 770); chapter total 6,504 prose words; no terms; chapter 2.5 stays in progress for review |
+| 2026-11-23 | 2.6.1 | book/02-react/2.6.01-why-this-matters.md | Chapter heading, version box (plan section 5, incl. @tanstack/react-query 5.108.0), scenario (staff dashboard fetching in effects: badge, table and drawer each fetched the order list, three identical requests per page view; tenant switch briefly showed the previous tenant's orders; stale table after placing an order led to a duplicate order; customer, lines, shipment loaded as three sequential round trips on slow Wi-Fi), 7 one-line objectives, prerequisites (2.3.2, 2.3.5, 2.4.2, 2.4.3, 2.4.6, 2.5.3, 2.5.4; Chapters 1.6, 1.7, 1.11, 1.12); 350 prose words (ceiling 350); round trip glossed inline; no terms, no examples |
 
 ## Chapters
 
@@ -105,7 +106,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.3 | State: useState, useReducer & State Design | complete |
 | 2.4 | Effects, Refs & Synchronizing with External Systems | complete |
 | 2.5 | Context, Composition & Component Patterns | complete |
-| 2.6 | Server State & Data Fetching | planned |
+| 2.6 | Server State & Data Fetching | in progress |
 | 2.7 | Suspense, Transitions & Concurrent Rendering | not started |
 | 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | not started |
 | 2.9 | Client State Management at Scale | not started |
