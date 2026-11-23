@@ -1387,3 +1387,29 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   ceiling. In copy-into-state.tsx each check waits in two act() calls: with one, the
   rerender after the write (and so the refetch it triggers) was observed only after
   that act() ended, and the list was still old when printed.
+
+
+## 2026-11-23 — Section 2.6.3: install and verified behavior
+
+- Installed @tanstack/react-query 5.108.0 in the repository root devDependencies with
+  `npm install -E -D @tanstack/react-query@5.108.0` (added 3 packages; npm also printed
+  install-script warnings for the already installed esbuild and fsevents, shown as is).
+  acme-orders/ is untouched until Section 2.6.7. versions.md row re-checked: pin kept.
+- Verified by runs (5.108.0, React 19.3.1, happy-dom 21.0.4): two readers of one key
+  mounted together make one request; when the key changes while the old key's request
+  is in flight and the query function used `signal`, the old request is aborted
+  (logged "aborted: acme-jp") and only the new key's data is shown. Default query retry
+  is 3 inside the examples: query-core decides "server" once, at load, from
+  `typeof window === "undefined"`, and dom.ts registers happy-dom first; with
+  `retryDelay: 0` a failing query made 4 calls (default delay doubles from 1 s, per the
+  query-core retryer source). tsc error for unnarrowed `data` is TS18048.
+- `queryClient.clear()` at the end of each example: a probe without it still exited
+  promptly in this setup (cleanup() unregisters happy-dom), so the text says only that
+  clear() drops cached entries and their garbage-collection timers, not that the
+  process would hang.
+- `status` "loading" renamed "pending" (and isLoading to isPending) in v5, checked on
+  the v5 migration guide; given as a version note.
+- The plan's what-if variations are merged into the examples to fit the 700-word
+  ceiling: (a) two readers in order-queries.tsx, (b) the missing tenant in
+  key-missing-tenant.tsx (also the mistake), (c) and (d) in query-error.tsx.
+

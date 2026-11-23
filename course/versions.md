@@ -27,7 +27,7 @@ rows from this file.
 | @vitejs/plugin-react | 6.3.0 | Peer: vite ^8.0.0 | https://www.npmjs.com/package/@vitejs/plugin-react |
 | tsx | 4.23.15 | Runs .tsx examples and tests (Node cannot strip JSX) | https://www.npmjs.com/package/tsx |
 | @happy-dom/global-registrator | 21.0.4 | DOM for headless examples and node:test | https://www.npmjs.com/package/@happy-dom/global-registrator |
-| @tanstack/react-query | 5.108.0 | Peer: react ^18 or ^19 | https://www.npmjs.com/package/@tanstack/react-query |
+| @tanstack/react-query | 5.108.0 | Peer: react ^18 or ^19; installed in root devDependencies 2026-11-23 (latest 5.108.4, pin kept) | https://www.npmjs.com/package/@tanstack/react-query |
 | Zustand | 5.1.0 | Peer: react >=18 | https://www.npmjs.com/package/zustand |
 | Redux Toolkit / react-redux | 2.14.0 / 9.3.1 | Comparison in Chapter 2.9 only | https://www.npmjs.com/package/@reduxjs/toolkit |
 | Zod | 4.6.7 | Standard Schema support: verify before 2.8 | https://www.npmjs.com/package/zod |
