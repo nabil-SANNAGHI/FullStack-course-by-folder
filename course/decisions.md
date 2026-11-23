@@ -1185,3 +1185,25 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   reason generic HOC typing is awkward).
 - No React 19.3.1 behavior differed from react.dev in this section; no compiler errors
   quoted, so no new file in examples/2.5/broken/.
+
+## 2026-11-23 — Section 2.5.7 choices
+
+- OrderTable's root renders no element (only the provider), so the caller writes the
+  `<table>` and `<OrderTable.Empty>` can render a `<p>` outside it (a `<p>` inside a
+  `<table>` is invalid HTML). Default row columns: id, customer, placed, status, total.
+- Sort toggle: the same column flips asc/desc; a new column starts ascending; default
+  placedAt descending (newest first).
+- placedAt is a plain ISO date string ("2026-11-20") compared with `localeCompare`, not
+  `Temporal.PlainDate.compare`: the book has not taught Temporal yet, and sorting dates of
+  one fixed ISO form as text needs no date arithmetic.
+- Lab addition beyond the plan's file list: web/src/App.test.tsx and
+  `<Cart key={tenant.id}>` in App. Without the key, Cart's first render after a tenant
+  switch (before useLocalStorageState re-renders with the new key, Section 2.4.7) still
+  holds the old tenant's USD lines and `useFormatMoney` throws "expected an amount in
+  JPY, got USD" (real run, App.test.tsx fails). The key gives each tenant a fresh Cart
+  (Section 2.2.5). App also has a small `RecentOrders` component so JSX lines stay
+  within 90 characters.
+- TenantContext.test.tsx and the outside-root OrderTable test use `renderToString`
+  (no state needed; a throwing render surfaces as a plain exception for
+  `assert.throws`). Test tenant id is "t-1" so the existing storage-key test is unchanged.
+- money.ts is unchanged; `formatMoney` is now called only through `useFormatMoney`.

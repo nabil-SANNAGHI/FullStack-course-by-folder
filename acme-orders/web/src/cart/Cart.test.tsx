@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { click, render, type } from "../../test/render.tsx";
+import { testTenant, withTenant } from "../../test/tenant.tsx";
 import type { Product } from "../catalog/ProductCard.tsx";
 import { Cart } from "./Cart.tsx";
 
@@ -27,7 +28,7 @@ beforeEach(() => localStorage.clear()); // every test starts with no saved cart
 
 test("adding a product twice gives one line with quantity 2", async () => {
   const { container, unmount } = await render(
-    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
+    withTenant(<Cart products={products} taxRateBps={825} />),
   );
   const addMug = byName(container, "button", "Add Mug to cart");
   await click(addMug);
@@ -40,7 +41,7 @@ test("adding a product twice gives one line with quantity 2", async () => {
 
 test("typing a quantity updates the line and the derived totals", async () => {
   const { container, unmount } = await render(
-    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
+    withTenant(<Cart products={products} taxRateBps={825} />),
   );
   await click(byName(container, "button", "Add Lamp to cart"));
   const quantity = byName<HTMLInputElement>(container, "input", "Quantity of Lamp");
@@ -53,7 +54,7 @@ test("typing a quantity updates the line and the derived totals", async () => {
 
 test("a tie in the tax is rounded half to even on screen", async () => {
   const { container, unmount } = await render(
-    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
+    withTenant(<Cart products={products} taxRateBps={825} />),
   );
   await click(byName(container, "button", "Add Tin to cart"));
   assert.deepEqual(text(container, ".totals dd"), ["$10.00", "$0.82", "$10.82"]);
@@ -62,7 +63,7 @@ test("a tie in the tax is rounded half to even on screen", async () => {
 
 test("removing the last line empties the cart and hides the totals", async () => {
   const { container, unmount } = await render(
-    <Cart tenantId="t-1" products={products} locale="en-US" taxRateBps={825} />,
+    withTenant(<Cart products={products} taxRateBps={825} />),
   );
   await click(byName(container, "button", "Add Mug to cart"));
   await click(byName(container, "button", "Remove Mug"));
@@ -71,10 +72,12 @@ test("removing the last line empties the cart and hides the totals", async () =>
   await unmount();
 });
 
+// The same UI under another tenant id: only the id differs from testTenant.
 const renderCart = (tenantId: string) =>
-  render(
-    <Cart tenantId={tenantId} products={products} locale="en-US" taxRateBps={825} />,
-  );
+  render(withTenant(<Cart products={products} taxRateBps={825} />, {
+    ...testTenant,
+    id: tenantId,
+  }));
 
 test("the saved cart comes back after a remount, for the same tenant only", async () => {
   const first = await renderCart("t-1");

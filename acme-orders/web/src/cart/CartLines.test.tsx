@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { render } from "../../test/render.tsx";
+import { withTenant } from "../../test/tenant.tsx";
 import { CartLines } from "./CartLines.tsx";
 import type { CartLine } from "./CartLines.tsx";
 
@@ -26,13 +27,13 @@ function noteOf(container: HTMLElement, productId: string): string | undefined {
 
 test("a typed note stays with its product when a line above is removed", async () => {
   const { container, rerender, unmount } = await render(
-    <CartLines lines={[mug, lamp, tea]} locale="en-US" />,
+    withTenant(<CartLines lines={[mug, lamp, tea]} />),
   );
   const lampNote = rowOf(container, "p-200").querySelector("input");
   if (lampNote === null) throw new Error("no note input");
   lampNote.value = "gift wrap"; // the packer types, as in a browser
 
-  await rerender(<CartLines lines={[lamp, tea]} locale="en-US" />); // mug removed
+  await rerender(withTenant(<CartLines lines={[lamp, tea]} />)); // mug removed
   assert.equal(noteOf(container, "p-200"), "gift wrap");
   assert.equal(noteOf(container, "p-300"), "");
   await unmount();
@@ -40,10 +41,10 @@ test("a typed note stays with its product when a line above is removed", async (
 
 test("reordering moves the existing rows instead of recreating them", async () => {
   const { container, rerender, unmount } = await render(
-    <CartLines lines={[mug, lamp, tea]} locale="en-US" />,
+    withTenant(<CartLines lines={[mug, lamp, tea]} />),
   );
   const before = [...container.querySelectorAll("li")];
-  await rerender(<CartLines lines={[tea, lamp, mug]} locale="en-US" />);
+  await rerender(withTenant(<CartLines lines={[tea, lamp, mug]} />));
   const after = [...container.querySelectorAll("li")];
   const reversed = before.toReversed();
   after.forEach((li, i) => assert.equal(li, reversed[i])); // same node objects, moved
@@ -53,7 +54,7 @@ test("reordering moves the existing rows instead of recreating them", async () =
 });
 
 test("shows a message instead of an empty list", async () => {
-  const { container, unmount } = await render(<CartLines lines={[]} locale="en-US" />);
+  const { container, unmount } = await render(withTenant(<CartLines lines={[]} />));
   assert.equal(container.innerHTML, '<p class="empty">Your cart is empty.</p>');
   await unmount();
 });

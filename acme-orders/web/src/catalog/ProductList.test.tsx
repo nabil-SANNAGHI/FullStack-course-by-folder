@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { render } from "../../test/render.tsx";
+import { withTenant } from "../../test/tenant.tsx";
 import type { Product } from "./ProductCard.tsx";
 import { ProductList } from "./ProductList.tsx";
 
@@ -13,7 +14,7 @@ const products: readonly Product[] = [
 
 test("renders one card per product with a formatted price", async () => {
   const { container, unmount } = await render(
-    <ProductList products={products} locale="en-US" />,
+    withTenant(<ProductList products={products} />),
   );
   const names = Array.from(container.querySelectorAll("h2"), (h) => h.textContent);
   const prices = Array.from(container.querySelectorAll(".price"), (p) => p.textContent);
@@ -25,7 +26,7 @@ test("renders one card per product with a formatted price", async () => {
 
 test("shows a message instead of an empty list", async () => {
   const { container, unmount } = await render(
-    <ProductList products={[]} locale="en-US" />,
+    withTenant(<ProductList products={[]} />),
   );
   assert.equal(container.innerHTML, '<p class="empty">No products yet.</p>');
   await unmount();

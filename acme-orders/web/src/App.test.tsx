@@ -1,0 +1,45 @@
+// file: acme-orders/web/src/App.test.tsx
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
+import { act } from "react";
+import { click, render } from "../test/render.tsx";
+import { App } from "./App.tsx";
+
+beforeEach(() => localStorage.clear());
+
+// Selects an option like a browser: set the value natively, then fire "change".
+async function choose(select: HTMLSelectElement, value: string): Promise<void> {
+  const proto = HTMLSelectElement.prototype;
+  const descriptor = Object.getOwnPropertyDescriptor(proto, "value");
+  await act(() => {
+    descriptor?.set?.call(select, value);
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
+function button(container: HTMLElement, name: string): HTMLButtonElement {
+  const buttons = [...container.querySelectorAll("button")];
+  const found = buttons.find((candidate) => candidate.textContent === name);
+  if (found === undefined) throw new Error(`no button "${name}"`);
+  return found;
+}
+
+const texts = (container: HTMLElement, selector: string) =>
+  Array.from(container.querySelectorAll(selector), (el) => el.textContent);
+
+test("switching the tenant switches prices, orders and the saved cart", async () => {
+  const { container, unmount } = await render(<App />);
+  await click(button(container, "Add Stoneware mug to cart"));
+  assert.deepEqual(texts(container, ".totals .total"), ["$16.23"]);
+
+  const select = container.querySelector("select");
+  if (select === null) throw new Error("no tenant select");
+  await choose(select, "acme-jp");
+  assert.deepEqual(texts(container, ".price"), ["￥2,200"]);
+  assert.deepEqual(texts(container, ".cart p"), ["Your cart is empty."]);
+  assert.deepEqual(texts(container, "td.total"), ["￥15,800", "￥214,500"]);
+
+  await choose(select, "acme-demo"); // the first tenant's cart is still saved
+  assert.deepEqual(texts(container, ".totals .total"), ["$16.23"]);
+  await unmount();
+});
