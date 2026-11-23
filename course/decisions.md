@@ -1100,3 +1100,17 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   post confirm `<Context>` as a provider since 19, `<Context.Provider>` to be deprecated
   in a future version, and `use(context)` callable conditionally. Unverified items are
   listed in the plan, section 6.
+
+## 2026-11-23 — Section 2.5.2 choices
+
+- examples/2.5/dom.ts was created in 2.5.2, whose render-count example is the chapter's
+  first client-rendering example; 2.5.2 names it as the chapter's copy of the Chapter
+  2.4 setup module in one clause, and the "import it first" explanation stays in 2.5.3
+  as planned.
+- 2.5.2 examples use yen amounts (no minor unit, so `amountMinor` is whole yen and
+  Intl.NumberFormat formats an integer exactly). The wrong-locale symptom is the
+  halfwidth `¥` with `lang="en-US"` instead of `ja-JP`'s fullwidth `￥` (real output,
+  Node 26.13.1 ICU); Price renders `lang={locale}` so the locale used is visible.
+- boolean-props.tsx demonstrates the contradiction with `showDiscount` and `compact`
+  (tax left off) so the output line stays within 90 characters.
+- No React 19.3.1 behavior differed from react.dev in this section.

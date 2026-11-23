@@ -12,6 +12,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | commit phase | 2.1.5 | The step after the render phase in which React applies the rendered result to the DOM, changing only what differs. |
 | component (function component) | 2.1.2 | A function that takes one props object and returns React elements describing UI; its name starts with a capital letter. |
 | component identity | 2.2.3 | What React uses to match a component across renders: its type (compared with ===) plus its position (slot) among its parent's children, plus its key; same identity keeps DOM nodes and state. |
+| composition | 2.5.2 | Building a component from pieces its parent passes in as elements (children or slot props typed ReactNode, such as title), so the component that owns the data renders the leaf and middle layers only place what they receive. |
 | controlled input | 2.3.5 | An input whose `value` prop comes from React state and whose onChange writes every edit back to that state, so the field always shows what the state says; lets you format or validate each keystroke. |
 | custom hook | 2.4.6 | A function whose name starts with `use` and that calls other hooks; it shares logic, not state: every call gets its own state and effects, and its hook calls run in the calling component's call order. |
 | dependency array | 2.4.2 | The second argument of useEffect listing the props and state the setup reads; React compares each entry with Object.is and reruns (cleanup, then setup) when one changed; no array means after every commit, [] means after mount only. |
@@ -33,6 +34,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | lazy initializer | 2.3.2 | A function passed to useState instead of a value, `useState(() => compute())`; React calls it only at mount, so an expensive initial value is not recomputed on every render. |
 | lifting state up | 2.3.5 | Moving state that several components need to their closest common parent, passing the value down as props and callbacks (such as onQueryChange) down for children to request changes; one source of truth. |
 | mount | 2.2.3 | A component appearing at a place in the tree for the first time: React creates its DOM nodes and state; useState reads its initial value only then. |
+| prop drilling | 2.5.2 | Passing a prop through components that do not use it, only so that a deeper component can; every middle layer must accept and forward it, and one can drop it silently. |
 | props | 2.1.4 | The single, read-only object React passes to a component; JSX attributes become its fields; typed with a TypeScript type. |
 | pure rendering (idempotent components) | 2.1.6 | A component returns the same elements for the same props and performs no side effects while rendering, so calling it again changes nothing. |
 | race condition in effects (stale response) | 2.4.3 | Two runs of one effect have overlapping async work and the older one finishes last, overwriting the newer result with a stale response; fixed with an ignore flag set in cleanup or an AbortController aborted in cleanup. |
