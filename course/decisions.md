@@ -1114,3 +1114,22 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
 - boolean-props.tsx demonstrates the contradiction with `showDiscount` and `compact`
   (tax left off) so the output line stays within 90 characters.
 - No React 19.3.1 behavior differed from react.dev in this section.
+
+## 2026-11-23 — Section 2.5.3 choices
+
+- legacy-provider.tsx was merged into context-basics.tsx (the plan allows it): the
+  example prints `LocaleContext.Provider === LocaleContext` (true) and renders through
+  `<LocaleContext.Provider>`.
+- What-if (a), provider removed, is shown by context-basics.tsx's "no provider" line
+  rather than a separate run.
+- use-conditional.tsx: `useContext` after a conditional early return, preceded by a
+  `useState`, produces React 19.3.1's real dev warning "React has detected a change in
+  the order of Hooks called by WithUseContext" (hook table: `undefined` then
+  `useContext`); the value is still read correctly. Quoted as real output.
+- createContext() with no argument gives TS2554 "Expected 1 arguments, but got 0."
+  under @types/react 19.3.0 (real tsc output; the mistake is kept).
+- useContext gets no glossary row; it is named in the use(context) row ("see also").
+- tenant-price.tsx divides minor units by the currency's fraction digits from
+  `Intl.NumberFormat#resolvedOptions().maximumFractionDigits` (2 for USD, 0 for JPY),
+  so one amount in minor units formats correctly for both tenants.
+- No React 19.3.1 behavior differed from react.dev in this section.

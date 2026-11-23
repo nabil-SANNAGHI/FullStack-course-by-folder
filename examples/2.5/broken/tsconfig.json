@@ -1,0 +1,6 @@
+{
+  "//": "Type-checks the deliberately broken React examples of Chapter 2.5 (tsc -p examples/2.5/broken). Not part of npm run typecheck:examples.",
+  "extends": "../../tsconfig.react.json",
+  "include": ["*.tsx"],
+  "exclude": []
+}
