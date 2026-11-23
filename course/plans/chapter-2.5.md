@@ -693,7 +693,46 @@ acme-orders/.
 
 ### Interview follow-up notes
 
-(To be recorded by the 2.5.10 writer.)
+Recorded 2026-11-23 by the 2.5.10 writer. Every example cited in 2.5.10 was re-run with
+Node 26.13.1 on 2026-11-23 and its output matched the book sections. 2.5.13 writes each
+answer in 2-3 sentences; no new example files are needed (the cited ones suffice).
+
+1. Composition's cost: the owner grows, because it now builds the leaf and must know
+   what it needs; for values read at many depths that becomes the root building every
+   leaf, which is when context fits. Bonus: composition-render-count.tsx printed Price
+   renders 4 (drilled) vs 1 (composed) after mount and 3 clicks.
+2. `null` default: a tenant or a theme with no provider has no meaningful value, and a
+   realistic default (provider-below.tsx, drilling.tsx: "en-US") hides the bug. `null`
+   lets the hook detect the missing provider and throw (tenant-provider.tsx: "useTenant
+   must be used inside <TenantProvider>").
+3. Linter: the eslint-plugin-react-hooks rules (Section 2.3.2) flag `useContext` after
+   a conditional early return before it runs; at runtime React warns only when a render
+   actually takes the other path (use-conditional.tsx: warning on the hidden -> shown
+   render). `use` is allowed there by design.
+4. `middle` stayed 1 because `<Middle />` was created by the caller and passed to the
+   provider component as `children` (Section 2.5.2): the provider's state change
+   re-renders the provider, not that element; React then re-renders only the readers.
+5. `dispatch` from useReducer keeps the same identity across renders (Section 2.3.4),
+   so a context whose value is only `dispatch` never changes and its readers never
+   re-render for it (split-contexts.tsx: button 1 split vs 4 merged).
+6. One context per field multiplies providers, hooks and nesting and splits values
+   that change together (a tenant's id, currency and locale switch as one). Split by
+   change frequency and by what readers use together, not by field.
+7. A test helper wraps the UI in `TenantProvider` with a test tenant (the lab's
+   web/test/tenant.tsx `withTenant(ui, tenant = testTenant)`); a second tenant is passed
+   explicitly or through a nested provider, and one test asserts that `useTenant`
+   throws outside the provider.
+8. Static properties cannot carry the root's type parameter to the parts, so
+   generic-select.tsx uses a factory, `createSelect<T>()`, that returns `Select` and
+   `Option` typed for one `T` (`StatusSelect = createSelect<Status>()`; printed
+   "selected: Shipped").
+9. Pin behavior first with tests on the rendered output, add the provider and hook,
+   convert callers one at a time (the HOC can call the hook meanwhile), and run the same
+   tests before and after; Exercise Challenge 2 (ex-hoc-to-hook) does exactly that with
+   one test loop over `Before` and `After`.
+10. Log in a mount effect with cleanup (Section 2.4.2): a remount prints cleanup then
+    setup on each parent render; or watch typed state reset as in hoc-in-render.tsx
+    (after click=""). Then look for a component type created during render.
 
 ### Quiz answer notes
 

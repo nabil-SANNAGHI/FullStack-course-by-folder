@@ -1233,3 +1233,14 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
 - HOC-to-hook keeps both versions in one file (`Before`, `After`) so one test proves
   identical output; tests that need no state use renderToString without dom.ts.
 - No glossary rows (no new terms).
+
+## 2026-11-23 — Section 2.5.10 choices
+
+- Interview answers are 80-89 words (average 82), the low end of the plan's 80-100, so
+  the section fits its 1,050-word ceiling exactly. Answers cite example files under
+  examples/2.5/ and their real outputs (all re-run on 2026-11-23, unchanged); no new
+  example files. Lab facts (the `RangeError` currency check, `OrderTable.Rows`) are
+  cited in prose only, with no lab code or output.
+- Q3 states only the verified Server Components fact ("cannot read context with `use`",
+  react.dev use reference), not a broader claim about `useContext`.
+- Plan questions 1, 3, 6 and 10 were shortened in wording (same topics) to save words.
