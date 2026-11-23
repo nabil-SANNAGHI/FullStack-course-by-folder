@@ -1456,3 +1456,23 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   orders list instead (fake-api.ts is used as is; it has no notes).
 - Version note states only what 5.108.0 has (trailing `context` with `client`,
   `onMutateResult`); no claim about the version that introduced it.
+
+## 2026-11-23 — Section 2.6.6: examples and verified behavior
+
+- The scenario's customer, lines and shipment are modelled with the unchanged fake API
+  (fake-api.ts used as is): order A-1002 (getOrder), products (getProducts) and the
+  order list as the customer's history (getOrders). The dependent query reads the
+  newest order's id from getOrders, then getOrder.
+- Verified by runs (5.108.0, React 19.3.1, happy-dom 21.0.4; 100 ms latency, times
+  rounded to 50 ms, identical across 3 runs): nested page starts at 0/100/200 ms and
+  shows at 300 ms; hoisted starts all at 0 and shows at 100 ms; inside one
+  `act(() => sleep(400))` nested children mounted and fetched without extra act calls.
+  `enabled: false` detail renders pending/idle, then fetches at 100 ms. Hover prefetch
+  via `queryClient.query(...).catch(() => {})` (React onMouseEnter fired by a bubbling
+  "mouseover" in happy-dom): staleTime 0 shows data on first render and refetches (2
+  requests), staleTime 30_000 makes 1 request. A spinner early return delays an
+  independent child's query by one round trip.
+- prefetch-stale-time.tsx merged into prefetch-on-hover.tsx (the plan allows it); the
+  mistake lives in early-return.tsx. The deprecation of prefetchQuery, fetchQuery and
+  ensureQueryData is given as a version note (typings checked in
+  hydration-Bwo9mbMU.d.ts).
