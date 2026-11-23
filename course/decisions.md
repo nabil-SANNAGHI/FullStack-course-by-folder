@@ -1308,3 +1308,56 @@ mode, 2026-11-18). Chapter total 6,975 prose words (was 6,504).
 - Declined: separate example for the actions-object claim (same mechanism as `Literal`).
 - Declined: render-props quiz question (interview Q9 and Challenge 1 cover it).
 - Declined: other interview answers and the clinic left as they are (already complete).
+
+## 2026-11-23 — Chapter 2.6 plan (approved automatically)
+
+Plan: course/plans/chapter-2.6.md. Sections (book/02-react/): 2.6.1 Why this matters,
+objectives and prerequisites; 2.6.2 Server state vs client state; 2.6.3 TanStack Query:
+the query client, useQuery and query keys; 2.6.4 The cache lifecycle: staleTime, gcTime
+and invalidation; 2.6.5 Mutations and optimistic updates; 2.6.6 Request waterfalls and
+prefetching; 2.6.7 Guided lab: a fake API, product and order queries, placing an order;
+2.6.8 Common mistakes and debugging clinic; 2.6.9 Exercises; 2.6.10 Interview
+questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further reading;
+2.6.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections). Placement choices:
+  server vs client state with the effect-fetching failure (2.6.2); TanStack Query,
+  query key and deduplication share 2.6.3; staleTime, gcTime and client cache
+  invalidation share 2.6.4; mutation and optimistic update share 2.6.5; request
+  waterfall and prefetching share 2.6.6. Extra API glossary rows: QueryClient,
+  useQuery (2.6.3), useMutation (2.6.5).
+- Budget 6,600 prose words, section budgets as ceilings: core 3,000, interview 1,050
+  (10 questions, 80-100-word answers), Answer Key 700-770. The Part plan's 6,800 target
+  is not used; 6,600 is within 10% of it, so not a deviation.
+- No deviation from course/plans/part-02.md. Suspense only as "a query can also suspend
+  a component; Chapter 2.7" (no useSuspenseQuery); useOptimistic only as a Chapter 2.8
+  forward reference.
+- Install plan: @tanstack/react-query 5.108.0, exact pin (`npm install -E`). Root
+  devDependencies in Section 2.6.3 (first section whose examples import it);
+  acme-orders dependencies in Section 2.6.7 (the lab, first acme-orders code that
+  imports it). Both commands and their real output are shown in those sections.
+- Examples: examples/2.6/fake-api.ts is the chapter's own in-process fake API (latency,
+  call counter, failNext, AbortSignal), independent of the lab's fake server. Examples
+  use `retry: false` unless retries are the point and end with `queryClient.clear()`.
+- Lab additions (additive, decided in automatic mode): web/src/api/ApiContext.tsx
+  (ApiProvider + useApi, for test injection), web/src/orders/RecentOrders.tsx (moved
+  from App.tsx; reads the orders query and feeds OrderTable), web/test/query.tsx
+  (test QueryClient with retries off, `withQuery` wrapper); demoOrders.ts deleted and
+  App's product data moved into the fake server seed; ProductList and Cart drop the
+  `products` prop; Cart gains a "Place order" button using the mutation; OrderTable
+  marks the optimistic order row "Saving..."; the fake server recomputes order totals
+  from its own prices; client.ts validates responses with type guards (no Zod yet).
+- Verification 2026-11-23: npm lists 5.108.0 (published 2026-11-17; latest 5.108.4,
+  pin kept, versions.md row under 30 days old). TanStack v5 docs (important defaults,
+  useQuery, useMutation, QueryClient, optimistic updates, prefetching, request
+  waterfalls, query keys, invalidation, caching, testing; URLs in the plan, section 6)
+  confirm staleTime 0, gcTime 5 minutes, query retry 3 on the client (0 on the
+  server), mutation retry 0, `retry: false` for tests, prefix-matching invalidation,
+  and the cancel/snapshot/rollback/invalidate pattern. Found: in 5.108.0
+  `prefetchQuery`, `fetchQuery` and `ensureQueryData` are deprecated in favour of
+  `queryClient.query(options)` (typings and prefetching guide), so 2.6.6 teaches
+  `query(...).catch(...)` with a version note; mutation callbacks take a trailing
+  `context` with `client`. A throwaway probe (5.108.0, React 19.3.1, happy-dom 21.0.4)
+  confirmed one request for two simultaneous readers, gcTime 300000, invalidation
+  refetch, `query()` not retrying, and the mutation callback arguments. Unverified
+  items are listed in the plan, section 6.

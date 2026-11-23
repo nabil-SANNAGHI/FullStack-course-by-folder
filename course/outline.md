@@ -92,6 +92,19 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.5.12 Summary, cheat sheet and further reading (summary) -> 2.5.12-summary.md
   - 2.5.13 Answer Key (answer key) -> 2.5.13-answer-key.md
 - 2.6 Server State & Data Fetching
+  - 2.6.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.6.01-why-this-matters.md
+  - 2.6.2 Server state vs client state (core) -> 2.6.02-server-vs-client-state.md
+  - 2.6.3 TanStack Query: the query client, useQuery and query keys (core) -> 2.6.03-tanstack-query-basics.md
+  - 2.6.4 The cache lifecycle: staleTime, gcTime and invalidation (core) -> 2.6.04-cache-lifecycle.md
+  - 2.6.5 Mutations and optimistic updates (core) -> 2.6.05-mutations-optimistic.md
+  - 2.6.6 Request waterfalls and prefetching (core) -> 2.6.06-waterfalls-prefetching.md
+  - 2.6.7 Guided lab: a fake API, product and order queries, placing an order (guided lab) -> 2.6.07-lab-fake-api-queries.md
+  - 2.6.8 Common mistakes and debugging clinic (debugging clinic) -> 2.6.08-debugging-clinic.md
+  - 2.6.9 Exercises (exercises) -> 2.6.09-exercises.md
+  - 2.6.10 Interview questions (interview) -> 2.6.10-interview.md
+  - 2.6.11 Self-check quiz (quiz) -> 2.6.11-quiz.md
+  - 2.6.12 Summary, cheat sheet and further reading (summary) -> 2.6.12-summary.md
+  - 2.6.13 Answer Key (answer key) -> 2.6.13-answer-key.md
 - 2.7 Suspense, Transitions & Concurrent Rendering
 - 2.8 Forms & Actions: useActionState, useOptimistic & Validation
 - 2.9 Client State Management at Scale
