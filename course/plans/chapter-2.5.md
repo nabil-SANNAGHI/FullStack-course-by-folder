@@ -654,7 +654,42 @@ Not verified yet (writers must check before relying on them):
 
 ### Exercise solution notes
 
-(To be recorded by the 2.5.9 writer.)
+Recorded 2026-11-23 by the 2.5.9 writer. Each solution was checked with a throwaway run
+(React 19.3.1, happy-dom 21.0.4, Node 26; all passed `npm run typecheck:examples`; files
+deleted); 2.5.13 writes the real files in examples/2.5/solutions/, importing nothing from
+acme-orders/.
+
+- Guided 1, ex-compose-header.tsx: drilled version (Header with menu-toggle state passes
+  `name` to Toolbar, which passes it to the leaf) vs composed (Header and Toolbar take a
+  `user: ReactNode` slot; the caller builds `<ComposedName name="Ada" />`); demo-only
+  leaf counters, no StrictMode, 3 menu clicks; probe printed drilled 4, composed 1.
+- Guided 2, ex-theme-context.tsx: `createContext<Theme | null>(null)`, `ThemeProvider
+  ({ theme, children })` renders `<ThemeContext value>`, `useTheme` reads with `use` and
+  throws "useTheme must be used inside <ThemeProvider>"; renderToString probe: page
+  light, nested sidebar dark; Panel outside any provider throws that message.
+- Independent 1, ex-split-cart-context.tsx: useReducer cart ({ quantity }, "increment");
+  combined context `{ cart, dispatch }` vs StateContext + DispatchContext (dispatch
+  outer); counters for the Add bar and the quantity reader, mount plus 3 clicks; probe:
+  combined bar 4, qty 4; split bar 1, qty 4; quantity 4 in both.
+- Independent 2, ex-tabs.tsx + ex-tabs.test.tsx: root `Tabs({ initial, children })` with
+  useState and a private context; `useTabs(part)` throws "<Tabs.Tab> must be used inside
+  <Tabs>"; Tab is a button with `aria-selected` and onClick select; Panel renders a
+  section only when selected; static parts List, Tab, Panel. Test (dom.ts, createRoot):
+  panel "L", click second tab, panel "N" and aria-selected "true"; outside-root via
+  renderToString + assert.throws; 2 tests passed.
+- Challenge 1, ex-data-table.tsx + ex-data-table.test.tsx: `Column<T> = { [K in keyof
+  T]: { key: K; header: string; render?: (value: T[K], row: T) => ReactNode } }[keyof
+  T]` (mapped union so render gets the key's type); cells use `render` or
+  `String(row[key])`; `getKey` for row keys. renderToString, no dom.ts. Pass rows as a
+  typed `Order[]` variable: an inline literal widened `status` to string (TS2322 in the
+  probe). Test asserts "$12.50" and PAID; `// @ts-expect-error` lines for an unknown key
+  and a wrong render parameter type both held; 1 test passed.
+- Challenge 2, ex-hoc-to-hook.tsx + ex-hoc-to-hook.test.tsx: one UserContext and
+  `CurrentUserProvider`; `Before` = Greeting, Badge, Delete (admin-only `disabled`) each
+  wrapped by `withCurrentUser` at module level; `After` = same three calling
+  `useCurrentUser()` (throws outside the provider). Test loops over both with the same
+  expected renderToString HTML for a clerk: `<p>Hi <!-- -->Ada</p><span>clerk</span>
+  <button disabled="">Delete <!-- -->A-1</button>` (one string, no space); 2 tests passed.
 
 ### Interview follow-up notes
 

@@ -1222,3 +1222,14 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   clinic case. Section 2.5.7 already explains it with App.test.tsx, the plan limits the
   clinic to new material, and the 350-word ceiling has no room for a fourth case.
 - No React 19.3.1 behavior differed from react.dev in this section; no glossary rows.
+
+## 2026-11-23 — Section 2.5.9 choices
+
+- The six exercises are the plan's list, unchanged; file names as planned in
+  examples/2.5/solutions/. As in 2.4.9, the section holds no code or output.
+- DataTable columns are a mapped union over `keyof T`, so each column's render prop
+  receives that key's value type; the solution passes rows as a typed variable because
+  an inline literal widened a union field to string in the probe.
+- HOC-to-hook keeps both versions in one file (`Before`, `After`) so one test proves
+  identical output; tests that need no state use renderToString without dom.ts.
+- No glossary rows (no new terms).
