@@ -1413,3 +1413,24 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   ceiling: (a) two readers in order-queries.tsx, (b) the missing tenant in
   key-missing-tenant.tsx (also the mistake), (c) and (d) in query-error.tsx.
 
+
+## 2026-11-23 — Section 2.6.4: examples merged and verified behavior
+
+- Verified by runs (5.108.0, React 19.3.1, happy-dom 21.0.4): with staleTime 0 a
+  remount shows cached data as success/fetching and refetches, and
+  `focusManager.setFocused(false)` then `(true)` refetches again (focus refetch is
+  demonstrable in happy-dom, so stale-time.tsx includes it; no separate
+  focus-refetch.tsx); with staleTime 30_000 neither refetches. An inactive entry with
+  gcTime 100 is gone after 200 ms (remount starts from pending); with the default it is
+  still cached. `invalidateQueries` with `exact: true` on `["tenants", "acme-us"]`
+  matches no entry; the prefix refetches both active acme-us entries and not acme-jp.
+  After `act(() => placeOrder())` a second `act()` is needed before the screen shows
+  the refetched list (same observation as 2.6.2).
+- The plan's invalidate-prefix.tsx is merged into invalidate-orders.tsx (realistic
+  example plus the exact-vs-prefix what-if) to fit the 600-word ceiling.
+- `staleTime: 'static'` is not taught: the 5.108.0 typings say static queries are never
+  refetched by refetchQueries (so not by invalidation), but it was not run; only
+  `Infinity` is named.
+- `cacheTime` renamed `gcTime` in v5 checked on the v5 migration guide (fetched
+  2026-11-23); given as a version note.
+
