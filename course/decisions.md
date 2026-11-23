@@ -1268,3 +1268,20 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   without `<StrictMode>`; the HOC is shown at module level only, and the lab's
   OrderTable and currency check are named in the summary only.
 - No glossary rows (no new terms).
+
+## 2026-11-23 — Section 2.5.13 choices
+
+- Solutions are complete files in examples/2.5/solutions/; client-rendering files
+  import `../dom.ts` first, renderToString-only files need none, and none imports from
+  acme-orders/. Code and output were inserted into the section by a script from the
+  files and real runs (Node 26).
+- Independent 1 (ex-split-cart-context.tsx) prints quantity 3 after 3 clicks from 0
+  (the plan note said 4); counts match the note (combined bar 4, qty 4; split bar 1,
+  qty 4). The real output is quoted.
+- Challenge 1 (ex-data-table.test.tsx) keeps its compile-time checks as exported
+  `@ts-expect-error` declarations, so typecheck:examples fails if either stops being an
+  error. The inline-literal widening from the plan note is not claimed (not re-verified).
+- Challenge 2 (ex-hoc-to-hook.tsx) keeps both versions in one file: `withCurrentUser`
+  calls `useCurrentUser` during the migration, and one test loop checks `Before` and
+  `After` against the same HTML.
+- Chapter 2.5 stays "in progress" until its review; "Next:" moves to 2.6.1.
