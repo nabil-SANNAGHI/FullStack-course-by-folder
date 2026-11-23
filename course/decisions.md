@@ -1133,3 +1133,21 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   `Intl.NumberFormat#resolvedOptions().maximumFractionDigits` (2 for USD, 0 for JPY),
   so one amount in minor units formats correctly for both tenants.
 - No React 19.3.1 behavior differed from react.dev in this section.
+
+## 2026-11-23 — Section 2.5.4 choices
+
+- tenant-provider.tsx uses `renderToString` (no state needed): the outside-provider
+  error is thrown out of `renderToString` and caught by the example, which prints its
+  message; React 19.3.1 printed nothing else.
+- context-rerenders.tsx runs three provider components (switching value, object-literal
+  value, module-level constant) with `<Middle />` passed as `children`; React 19.3.1
+  re-rendered the reader 4/4/1 times after mount and 3 clicks while Middle and the
+  non-reader rendered once, matching react.dev.
+- split-contexts.tsx serves as both the step-7 broken code (merged "AppContext" with an
+  object-literal value) and what-if (b): the merged dispatch-only button re-rendered on
+  every add (4), the split one did not (1), confirming that a useReducer dispatch-only
+  context reader does not re-render on state changes (plan section 6 item verified).
+  A generic `useRequired<T>(context)` hook keeps the readers short. Clicks on an Add
+  button replace "typing in one field" from the plan.
+- No React 19.3.1 behavior differed from react.dev in this section; no glossary rows
+  (the plan defines no terms here).
