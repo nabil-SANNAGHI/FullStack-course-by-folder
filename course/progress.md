@@ -104,7 +104,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.2 | Reconciliation, Keys & Component Identity | complete |
 | 2.3 | State: useState, useReducer & State Design | complete |
 | 2.4 | Effects, Refs & Synchronizing with External Systems | complete |
-| 2.5 | Context, Composition & Component Patterns | in progress |
+| 2.5 | Context, Composition & Component Patterns | complete |
 | 2.6 | Server State & Data Fetching | not started |
 | 2.7 | Suspense, Transitions & Concurrent Rendering | not started |
 | 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | not started |

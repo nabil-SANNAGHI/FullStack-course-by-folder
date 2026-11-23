@@ -1285,3 +1285,26 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   calls `useCurrentUser` during the migration, and one test loop checks `Before` and
   `After` against the same HTML.
 - Chapter 2.5 stays "in progress" until its review; "Next:" moves to 2.6.1.
+
+## 2026-11-23 — Chapter 2.5 review
+
+Findings and details: reviews/chapter-2.5.md. Decided automatically (fully automatic
+mode, 2026-11-18). Chapter total 6,975 prose words (was 6,504).
+
+- Applied: 2.5.4 opening no longer claims 2.5.1 described a null crash.
+- Applied: 2.5.1 "US amounts" corrected to "yen totals in US format".
+- Applied: two over-long prose lines and two broken wraps reflowed (2.5.3, 2.5.4, 2.5.5).
+- Applied: lab `key={tenant.id}` paragraph states the mechanism precisely (hook returns
+  the old cart for the rest of the render; the yen formatter throws); probe confirmed.
+- Applied: compound components, render prop and HOC bold at definition.
+- Applied: 2.5.2 third mistake (optional drilled prop; make it required) and
+  composition-only-when-the-owner-has-the-data trade-off.
+- Applied: 2.5.3 real-app diagnosis and context's hidden-dependency trade-off.
+- Applied: 2.5.4 actions-object caveat to the dispatch split; cost of splitting.
+- Applied: 2.5.5 implicit root/part contract trade-off; 2.5.6 combined-pattern cost.
+- Applied: interview Q2, Q4, Q6, Q8, Q10 deepened (answers 81-99 words).
+- Applied: seven section ceilings exceeded by the review's planned headroom use.
+- Declined: broken/ file for the required-prop error (not quoted; no headroom).
+- Declined: separate example for the actions-object claim (same mechanism as `Literal`).
+- Declined: render-props quiz question (interview Q9 and Challenge 1 cover it).
+- Declined: other interview answers and the clinic left as they are (already complete).
