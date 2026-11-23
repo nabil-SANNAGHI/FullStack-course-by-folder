@@ -1244,3 +1244,16 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
 - Q3 states only the verified Server Components fact ("cannot read context with `use`",
   react.dev use reference), not a broader claim about `useContext`.
 - Plan questions 1, 3, 6 and 10 were shortened in wording (same topics) to save words.
+
+## 2026-11-23 — Section 2.5.11 quiz
+
+- Nine short-answer questions as planned (same format as 2.4.11), three of them "what
+  does this print" with code in examples/2.5/quiz/ (q1-nearest-provider.tsx: nearest
+  provider, nested override, default outside, and a component reading above the
+  provider it renders; q3-reader-counts.tsx: reader vs `children` non-reader vs a
+  non-reader in the provider's own JSX; q5-literal-value.tsx: object literal vs string
+  literal vs state object as the value). Each imports `../dom.ts` first and renders with
+  createRoot without `<StrictMode>`.
+- Not quizzed, to stay at 127 prose words (ceiling 150): render props (interview
+  question 9 covers them) and the lab's currency check. Answers and real output are in
+  the chapter plan, "Quiz answer notes".

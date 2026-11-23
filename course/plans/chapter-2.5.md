@@ -736,4 +736,56 @@ answer in 2-3 sentences; no new example files are needed (the cited ones suffice
 
 ### Quiz answer notes
 
-(To be recorded by the 2.5.11 writer.)
+Recorded 2026-11-23 by the 2.5.11 writer, for the quiz answers in 2.5.13. Code questions
+were run from the repository root with Node 26.13.1, React 19.3.1 and happy-dom 21.0.4;
+the output below is real (2.5.13 re-runs them and pastes it with the command line).
+
+1. Code: examples/2.5/quiz/q1-nearest-provider.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.5/quiz/q1-nearest-provider.tsx
+   header: USD | store itself: JPY | store price: EUR | footer: JPY
+   ```
+   Explanation: each reader gets the nearest provider above it in the tree, or the
+   default ("USD") when there is none; Store's own read sees JPY, because a component
+   cannot read a provider it renders itself; the nested EUR applies only below it (2.5.3,
+   context-basics.tsx, provider-below.tsx).
+2. No. The `children` element was created by the parent's render, so when only the
+   middle layer re-renders it is the same object and React skips it (2.5.2,
+   composition-render-count.tsx: Price 4 drilled vs 1 composed).
+3. Code: examples/2.5/quiz/q3-reader-counts.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.5/quiz/q3-reader-counts.tsx
+   reader 3, plain 1, inline 3
+   ```
+   Explanation: each toggle changes the value, so the reader re-renders (1 + 2); Plain
+   was passed as `children`, reads no context and is skipped; Inline reads no context
+   but is created in the provider component's own JSX, so it re-renders with it (2.5.4,
+   context-rerenders.tsx; 2.5.2).
+4. `use(context)`; `useContext` is a hook and must follow the Rules of Hooks (2.3.2), so
+   after a conditional early return React warns when the hook order changes (2.5.3,
+   use-conditional.tsx).
+5. Code: examples/2.5/quiz/q5-literal-value.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.5/quiz/q5-literal-value.tsx
+   ObjectLiteral: reader 3
+   StringLiteral: reader 1
+   StateObject: reader 1
+   ```
+   Explanation: React compares provider values with `Object.is`; `{ locale }` written in
+   render is a new object each time, so the reader re-renders on every unrelated click;
+   an equal string and an object kept in state are the same value, so it does not
+   (2.5.4).
+6. A realistic default tenant would silently show (or scope storage to) the wrong
+   tenant when a provider is missing; `null` lets `useTenant` detect it and throw a clear
+   error near the cause, and narrows the type to `Tenant` (2.5.4, tenant-provider.tsx:
+   "useTenant must be used inside <TenantProvider>").
+7. `dispatch` from useReducer keeps its identity across renders (2.3.4), so the
+   dispatch context's value never changes and its readers are not re-rendered by cart
+   changes (2.5.4, split-contexts.tsx: button 1 split vs 4 merged).
+8. The root holds the state and provides it through a private context; each part reads
+   it with a hook that throws outside the root. `Children.map` + `cloneElement` reach
+   only direct children, so a part wrapped in another element gets nothing (2.5.5,
+   children-clone.tsx: wrapped button stayed aria-expanded="false").
+9. Each render creates a new component type, so React unmounts the old one and mounts a
+   new one, and `Price`'s state resets (2.2.3; 2.5.6, hoc-in-render.tsx: after click="").
+   Fix: call the HOC once at module level.
