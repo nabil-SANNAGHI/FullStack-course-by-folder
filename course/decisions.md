@@ -1061,3 +1061,42 @@ their files; no code changed.
 13. Declined: a runnable example for the stale-display gap (27 words of headroom; probe
     and existing mechanism back the claim).
 14. Declined: deepening interview Q2-Q4, Q6-Q8 (complete at 80-84 words; no headroom).
+
+## 2026-11-23 — Chapter 2.5 plan (approved automatically)
+
+Plan: course/plans/chapter-2.5.md. Sections (book/02-react/): 2.5.1 Why this matters,
+objectives and prerequisites; 2.5.2 Prop drilling and composition; 2.5.3 Context:
+createContext, the provider and use; 2.5.4 Context in practice: provider hooks,
+splitting and re-renders; 2.5.5 Compound components; 2.5.6 Render props and
+higher-order components; 2.5.7 Guided lab: tenant context and a compound OrderTable;
+2.5.8 Common mistakes and debugging clinic; 2.5.9 Exercises; 2.5.10 Interview
+questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further reading;
+2.5.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections). Placement choices:
+  composition is taught with prop drilling (2.5.2), before context, as the first fix;
+  the four context terms share 2.5.3; 2.5.4 (provider component + throwing custom hook,
+  re-render rules, splitting, stable values without memoization) owns no new Part-plan
+  term; render props and HOCs share a brief 2.5.6 with shared steps 7-9.
+- Budget 6,600 prose words, section budgets as ceilings: core 3,000, interview 1,050
+  (10 questions, 80-100-word answers), Answer Key 700-770. The Part plan's 6,000 target
+  is not used; 6,600 is within 10% of it, so not a deviation.
+- No deviation from course/plans/part-02.md. Memoizing a context value appears only as
+  a forward reference to Chapter 2.10 (no advice, no memo/useMemo/useCallback code).
+- Lab additions (additive, decided in automatic mode): `useFormatMoney()` in
+  TenantContext.tsx (formats with the tenant's locale and throws a RangeError when an
+  amount's currency differs from the tenant's; money.ts unchanged); the `tenantId` and
+  `locale` props are removed from Cart, CartLines, ProductList and ProductCard (existing
+  tests keep their assertions and wrap UI with a new web/test/tenant.tsx `withTenant`
+  helper); web/src/orders/demoOrders.ts (static demo orders, replaced in Chapter 2.6);
+  App.tsx gets two module-level demo tenants (USD en-US and JPY ja-JP), a tenant switcher
+  in state, products per tenant, and mounts the compound OrderTable (SortHeader, Rows
+  with an optional render prop, Empty).
+- Verification 2026-11-23: React 19.3.1 exports createContext, use and useContext;
+  @types/react 19.3.0 requires createContext's argument and types `<Context value>` as a
+  provider; a probe confirmed default values, nested override, `use` after an early
+  return, value updates, and that `<Context.Provider>` still works
+  (`Ctx.Provider === Ctx`). react.dev createContext and use references and the React 19
+  post confirm `<Context>` as a provider since 19, `<Context.Provider>` to be deprecated
+  in a future version, and `use(context)` callable conditionally. Unverified items are
+  listed in the plan, section 6.

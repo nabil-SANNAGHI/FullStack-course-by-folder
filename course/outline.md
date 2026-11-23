@@ -78,6 +78,19 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.4.12 Summary, cheat sheet and further reading (summary) -> 2.4.12-summary.md
   - 2.4.13 Answer Key (answer key) -> 2.4.13-answer-key.md
 - 2.5 Context, Composition & Component Patterns
+  - 2.5.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.5.01-why-this-matters.md
+  - 2.5.2 Prop drilling and composition (core) -> 2.5.02-prop-drilling-composition.md
+  - 2.5.3 Context: createContext, the provider and use (core) -> 2.5.03-context.md
+  - 2.5.4 Context in practice: provider hooks, splitting and re-renders (core) -> 2.5.04-context-in-practice.md
+  - 2.5.5 Compound components (core) -> 2.5.05-compound-components.md
+  - 2.5.6 Render props and higher-order components (core) -> 2.5.06-render-props-hocs.md
+  - 2.5.7 Guided lab: tenant context and a compound OrderTable (guided lab) -> 2.5.07-lab-tenant-context-order-table.md
+  - 2.5.8 Common mistakes and debugging clinic (debugging clinic) -> 2.5.08-debugging-clinic.md
+  - 2.5.9 Exercises (exercises) -> 2.5.09-exercises.md
+  - 2.5.10 Interview questions (interview) -> 2.5.10-interview.md
+  - 2.5.11 Self-check quiz (quiz) -> 2.5.11-quiz.md
+  - 2.5.12 Summary, cheat sheet and further reading (summary) -> 2.5.12-summary.md
+  - 2.5.13 Answer Key (answer key) -> 2.5.13-answer-key.md
 - 2.6 Server State & Data Fetching
 - 2.7 Suspense, Transitions & Concurrent Rendering
 - 2.8 Forms & Actions: useActionState, useOptimistic & Validation
