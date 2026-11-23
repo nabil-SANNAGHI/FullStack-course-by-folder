@@ -1361,3 +1361,29 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   confirmed one request for two simultaneous readers, gcTime 300000, invalidation
   refetch, `query()` not retrying, and the mutation callback arguments. Unverified
   items are listed in the plan, section 6.
+
+
+## 2026-11-23 — Section 2.6.2: fake API shape and glossary rows
+
+- examples/2.6/fake-api.ts (used as is by later sections): `createFakeApi({ latencyMs?,
+  failures? })` (defaults 50 ms, 0) returns an object with `getProducts(tenantId,
+  signal?)`, `getOrders(tenantId, signal?)`, `getOrder(tenantId, id, signal?)`,
+  `placeOrder(tenantId, { customer, productId, quantity }, signal?)` (the server computes
+  `totalMinor` from its own price; new ids A-1003, A-1004, ... per API instance),
+  `latencyMs` (mutable, so a later example can change the delay between calls), `log`
+  (one entry per call in start order, for example "getOrders acme-us"), `calls` (getter,
+  `log.length`) and `failNext(n)` (the next n calls reject with
+  `Error("fake API: <call> failed")` after the delay; a failed placeOrder writes
+  nothing). An aborted signal rejects with `signal.reason`; data is returned through
+  `structuredClone`. Seed: tenants "acme-us" (products mug 1200, lamp 4500; orders
+  A-1001 Ada, A-1002 Linus) and "acme-jp" (product tea; order J-2001 Yuki). Types
+  exported: Product, Order (id, customer, productId, quantity, totalMinor, status
+  "placed" | "shipped"), OrderInput, FakeApiOptions, FakeApi. Each example creates its
+  own instance, so seed data starts fresh.
+- examples/2.6/dom.ts copied from examples/2.5/dom.ts (header updated to Chapter 2.6).
+- Glossary: two rows, "client state" and "server state".
+- The plan's what-if variations (a third reader; stale after a write) are shown in the
+  same run as the motivating example (effect-fetch-duplicates.tsx) to fit the 550-word
+  ceiling. In copy-into-state.tsx each check waits in two act() calls: with one, the
+  rerender after the write (and so the refetch it triggers) was observed only after
+  that act() ended, and the list was still old when printed.

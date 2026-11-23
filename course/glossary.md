@@ -9,6 +9,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | batching | 2.3.3 | React waiting until an event handler finishes, then processing all queued state updates in one render; since React 18 also for updates in timeouts, promises and native handlers (automatic batching). |
 | children prop | 2.1.4 | The props.children field holding whatever is written between a component's opening and closing tags; usually typed as ReactNode. |
 | cleanup (cleanup function) | 2.4.2 | The function an effect's setup returns; React calls it before the next setup (with the old values) and on unmount, to undo what setup did. |
+| client state | 2.6.2 | Data the browser owns and is the source of truth for (form drafts, the open tab, the cart before checkout, UI preferences); it changes only when this user acts. Kept in useState, useReducer, context or a store. |
 | commit phase | 2.1.5 | The step after the render phase in which React applies the rendered result to the DOM, changing only what differs. |
 | component (function component) | 2.1.2 | A function that takes one props object and returns React elements describing UI; its name starts with a capital letter. |
 | component identity | 2.2.3 | What React uses to match a component across renders: its type (compared with ===) plus its position (slot) among its parent's children, plus its key; same identity keeps DOM nodes and state. |
@@ -56,6 +57,7 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | rendering | 2.1.5 | React calling your components to find out what the screen should show; each update goes trigger, render, commit. |
 | root (createRoot) | 2.1.5 | The place where React owns the DOM; createRoot(container) from react-dom/client creates it and root.render(element) renders into it. |
 | Rules of Hooks | 2.3.2 | Call hooks only at the top level of a component or custom hook, never inside conditions, loops, nested functions, event handlers or after an early return, so the call order is the same on every render. |
+| server state | 2.6.2 | Data whose source of truth lives elsewhere (a server, a database); the client holds only a possibly out-of-date copy that is fetched asynchronously, shared with other users, changed without this client knowing and may fail to load, so it needs loading and error states, a shared cache, staleness rules, updates after writes and race handling. |
 | side effect | 2.1.6 | A change a function makes that is visible outside it (writing outer variables, mutating inputs, DOM, logging, requests); forbidden during render. |
 | snapshot (state as a snapshot) | 2.3.3 | Within one render, state is a constant: handlers created during that render keep its values, and calling a setter changes only what the next render sees. |
 | state | 2.3.2 | Data a component remembers between renders, kept by React on the component's fiber at its place in the tree; changing it through its setter re-renders the component. |
