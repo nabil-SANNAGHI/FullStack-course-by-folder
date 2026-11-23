@@ -1257,3 +1257,14 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
 - Not quizzed, to stay at 127 prose words (ceiling 150): render props (interview
   question 9 covers them) and the lab's currency check. Answers and real output are in
   the chapter plan, "Quiz answer notes".
+
+## 2026-11-23 — Section 2.5.12 choices
+
+- Further reading lists 8 official pages in 3 bullets (plan limit five), each fetched on
+  2026-11-23; react.dev "Legacy React APIs" (https://react.dev/reference/react/legacy)
+  lists `Children` and `cloneElement` as legacy APIs not recommended for new code, so it
+  stands in for separate Children and cloneElement links.
+- The cheat sheet (examples/2.5/cheat-sheet.tsx) applies the chapter's rules once
+  without `<StrictMode>`; the HOC is shown at module level only, and the lab's
+  OrderTable and currency check are named in the summary only.
+- No glossary rows (no new terms).

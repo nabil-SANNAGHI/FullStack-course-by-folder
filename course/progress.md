@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.5.12
+Next: 2.5.13
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -71,6 +71,7 @@ Update this file at the end of every writing session.
 | 2026-11-23 | 2.5.9 | book/02-react/2.5.09-exercises.md | Exercises: 6 in `::: exercise` callouts, 2 per tier (guided: header drill replaced by a slot prop with leaf render counts, ThemeProvider/useTheme with nested override; independent: cart context split into state and dispatch with render counts, compound Tabs with test; challenge: generic DataTable<T> with keyof T columns and render props plus test, withCurrentUser HOC converted to useCurrentUser with a before/after test); 200 prose words (ceiling 200); chapter running total 4,417; no examples (solutions in 2.5.13, each probed with a throwaway run; notes in chapter plan); no terms |
 | 2026-11-23 | 2.5.10 | book/02-react/2.5.10-interview.md | Interview: 10 questions in `::: interview` callouts (prop drilling and composition first, nearest-provider lookup and defaults, use vs useContext, re-renders on value change with the object-literal pitfall, keeping context cheap without memoization, context vs a store, tenant context design and boundaries, compound components, render props vs hooks vs HOCs, HOC created during render), model answers 80-89 words (average 82) citing the chapter's example files, each with a follow-up; 1,050 prose words (ceiling 1,050); chapter running total 5,467; no examples (cited examples re-run, outputs unchanged); no terms; follow-up notes for 2.5.13 in chapter plan |
 | 2026-11-23 | 2.5.11 | book/02-react/2.5.11-quiz.md | Quiz: 9 short-answer questions, no answers (nearest provider with nesting and a self-read, composed children skipping re-renders, reader vs non-reader counts, use vs useContext after an early return, object-literal vs string vs state value, null default with a throwing hook, state/dispatch split, compound components vs cloneElement, HOC created during render); 127 prose words (ceiling 150); chapter running total 5,594; examples quiz/q1-nearest-provider.tsx, quiz/q3-reader-counts.tsx, quiz/q5-literal-value.tsx; no terms; answer notes in chapter plan |
+| 2026-11-23 | 2.5.12 | book/02-react/2.5.12-summary.md | Summary of 2.5.2-2.5.7, cheat sheet (examples/2.5/cheat-sheet.tsx: null-default TenantContext with provider component and throwing useTenant hook, Price reading the tenant via use, state/dispatch split contexts with render counts, compound Details with static parts, generic List render prop, module-level withTenant HOC, composed Card with slot, reader outside the provider throwing; run with real output; typecheck:examples passes), further reading (8 official pages: 3 react.dev Learn, 4 reference incl. Legacy React APIs, React 19 blog post; each fetched 2026-11-23) in 3 bullets; 179 prose words (ceiling 200); chapter running total 5,773; no terms |
 
 ## Chapters
 
