@@ -1434,3 +1434,25 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
 - `cacheTime` renamed `gcTime` in v5 checked on the v5 migration guide (fetched
   2026-11-23); given as a version note.
 
+
+
+## 2026-11-23 — Section 2.6.5: examples merged and verified behavior
+
+- Verified by runs (5.108.0, React 19.3.1, happy-dom 21.0.4): two clicks 5 ms apart
+  with a 20 ms write both run (placeOrder 2) unless the button is disabled while
+  pending (placeOrder 1). Two clicks in back-to-back act() calls with no delay both ran
+  even with the guard: the mutation's pending state reaches React only after a timer
+  tick (TanStack's notify scheduler), so the example waits 5 ms between clicks and the
+  text calls it a fast double click. double-submit.tsx is merged into mutation-basic.tsx.
+- A failing optimistic mutation shows the rolled-back list while still `pending`, and
+  turns `error` only after the invalidation returned from onSettled settles.
+- Without cancelQueries, a background refetch started before the write (40 ms vs an
+  80 ms write, via the fake API's mutable latencyMs) erased the optimistic row until
+  the invalidation refetch; with cancelQueries first the row stays.
+- In-place `old.push(row); return old` in setQueryData reproduces: cache 3 orders,
+  screen 2 (useQuery notifies only when a tracked result property changes by reference;
+  checked in query-core queryObserver.js), so mutate-in-place.tsx is included.
+- The plan's "note list" smallest example uses the existing fake API's placeOrder and
+  orders list instead (fake-api.ts is used as is; it has no notes).
+- Version note states only what 5.108.0 has (trailing `context` with `client`,
+  `onMutateResult`); no claim about the version that introduced it.
