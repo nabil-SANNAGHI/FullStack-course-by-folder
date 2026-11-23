@@ -1151,3 +1151,23 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   button replace "typing in one field" from the plan.
 - No React 19.3.1 behavior differed from react.dev in this section; no glossary rows
   (the plan defines no terms here).
+
+## 2026-11-23 — Section 2.5.5 choices
+
+- compound-outside-root.tsx was merged into disclosure.tsx (the plan allows it): the
+  outside-root error is thrown out of `renderToString` and printed; the same file renders
+  two `Disclosure` roots to show separate state.
+- StatusFilter's root receives its selection from the parent (`value`, `select`), like a
+  controlled input, because the parent filters the orders with it; Disclosure shows the
+  root-owns-state form. Options mark the current choice with `disabled` (no ARIA beyond
+  `aria-expanded`, per the plan).
+- Generic compound components: the writer chose the factory `createSelect<T>()`
+  (module-level call, named parts `{ Select, Option }`). examples/2.5/broken/
+  generic-select-option.tsx imports it and shows that a static `Select.Option` typed
+  `value: unknown` accepts `value={42}` while the factory's Option gives TS2322 (real
+  tsc output, one error only on the factory line).
+- children-clone.tsx clones only direct children whose type is a part (so the wrapper
+  `<div>` gets no unknown DOM props); the wrapped button stays `aria-expanded="false"`
+  after a click. react.dev/reference/react/legacy (fetched 2026-11-23) lists `Children`
+  and `cloneElement` under "Legacy React APIs" (plan section 6 item verified).
+- No React 19.3.1 behavior differed from react.dev in this section.
