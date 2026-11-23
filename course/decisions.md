@@ -1207,3 +1207,18 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   (no state needed; a throwing render surfaces as a plain exception for
   `assert.throws`). Test tenant id is "t-1" so the existing storage-key test is unchanged.
 - money.ts is unchanged; `formatMoney` is now called only through `useFormatMoney`.
+
+## 2026-11-23 — Section 2.5.8 choices
+
+- Case 1 (two copies of a context) uses two module-level `createContext` calls in one
+  file, standing in for two modules; the "created inside a component body" variant from
+  the plan is not shown or claimed, because no example ran it.
+- Case 2 shows both copy forms the plan names: a `useState` copy (stale forever) and an
+  effect that syncs on change (correct only after an extra render with the stale value),
+  next to a direct read; the per-render values are logged.
+- Case 3: the mutating provider passes the same object to its setter, so React 19.3.1
+  skips the update (screen stays en-US); the replacing provider shows ja-JP.
+- Declined: the lab's tenant-switch `RangeError` (fixed with `key={tenant.id}`) as a
+  clinic case. Section 2.5.7 already explains it with App.test.tsx, the plan limits the
+  clinic to new material, and the 350-word ceiling has no room for a fourth case.
+- No React 19.3.1 behavior differed from react.dev in this section; no glossary rows.
