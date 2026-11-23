@@ -1171,3 +1171,17 @@ questions; 2.5.11 Self-check quiz; 2.5.12 Summary, cheat sheet and further readi
   after a click. react.dev/reference/react/legacy (fetched 2026-11-23) lists `Children`
   and `cloneElement` under "Legacy React APIs" (plan section 6 item verified).
 - No React 19.3.1 behavior differed from react.dev in this section.
+
+## 2026-11-23 — Section 2.5.6 choices
+
+- hoc-collision.tsx was merged into with-tenant.tsx (the plan allows it): a preview passes
+  `tenant` inside a spread object, which TypeScript 6.0.3 accepts although the HOC's
+  props type is `Omit<P, "tenant">`, and the injected tenant (spread last) silently wins
+  (real output: acme-us instead of acme-jp).
+- hoc-in-render.tsx defines its own short `withTenant` instead of importing
+  with-tenant.tsx, because importing would run that file's top-level output. The broken
+  page loses the typed note after a parent re-render; the module-level HOC keeps it.
+- The HOC injects with `{ ...props, tenant } as P` (one cast; named in the text as a
+  reason generic HOC typing is awkward).
+- No React 19.3.1 behavior differed from react.dev in this section; no compiler errors
+  quoted, so no new file in examples/2.5/broken/.
