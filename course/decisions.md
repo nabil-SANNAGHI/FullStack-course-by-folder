@@ -1795,3 +1795,33 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
 - Glossary: added a "code splitting" row (plan allowed it); "bundle" and "chunk" are
   glossed inline only. The video caveat names "an effect cleanup" only (react.dev uses
   a layout effect, not yet taught).
+
+## 2026-11-24 — Section 2.7.7 choices
+
+- Example: view-transition.tsx (single runnable file; smallest example, realistic flow
+  and the wrapper-`<div>` mistake). Output stable over 3 runs. Section prose was
+  generated from a template that inserts files and real runs.
+- Verified in react-dom 19.3.1 (react-dom-client.development.js, `startViewTransition`):
+  React calls `ownerDocument.startViewTransition({ update, types })` inside try/catch;
+  when the call throws (happy-dom has no such method), React applies the mutation and
+  layout work directly, so the update commits unanimated. No load-time feature
+  detection: a method assigned after react-dom loaded was called.
+- To show headlessly which updates reach the API, the example installs a recording
+  stand-in for `document.startViewTransition` (runs `update()`, returns resolved
+  `ready`/`finished`/`updateCallbackDone`) plus a `document.fonts` stub, because
+  React's update callback reads `document.fonts.status` and happy-dom has no
+  `document.fonts` (without it the callback threw and the run stopped). Real output:
+  transition opens/closes called the API with types `open`/`close`, and during
+  `update()` the panel carried `view-transition-name: _t_1_; view-transition-class:
+  slide-in;`; a plain setState and a ViewTransition below a `<div>` made no call. The
+  text calls it a stand-in; no animation output is claimed.
+- Browser support from MDN (fetched 2026-11-24, Document.startViewTransition() page
+  data): Baseline "low" (newly available) since 2025-10-14. The View Transition API
+  overview page has no single Baseline status. Only the Baseline wording is stated; no
+  support table.
+- view-transition.css saved under examples/2.7/ (not run) instead of the lab CSS file,
+  so the 2.7.8 writer still chooses the lab's CSS location; it uses the
+  `::view-transition-new(.slide-in)` class form from react.dev and a
+  `prefers-reduced-motion` block.
+- Glossary: two rows (ViewTransition; addTransitionType). Steps 7-9 merged into one
+  `###` as the plan allows. Budget: 300 of 300 prose words.
