@@ -2282,3 +2282,41 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   2.7.14), since per-test and total durations vary per run.
 - Prose 732 words; chapter total 6,581, leaving 19 words of headroom under the 6,600
   plan target for the chapter review.
+
+## 2026-11-24 — Chapter 2.8 review
+
+Findings and details: reviews/chapter-2.8.md. Decided automatically (fully automatic
+mode, 2026-11-18). Chapter total 6,972 prose words (was 6,581). All 38 node/tsc output
+commands re-run twice after the fixes and matched; the two npm install commands and the
+three lab commands re-run and matched (test names and order identical, durations
+aside); 47 file-titled blocks identical to their files, 8 excerpts found in their files.
+
+- Applied (tracked a): 2.8.2's form.submit() diagnosis now rests on fetched sources:
+  MDN submit() (no submit event, no constraint validation), MDN javascript: URLs (a
+  browser executes the script on navigation, form `action` included) and MDN
+  requestSubmit(). No browser console message is claimed; the text says happy-dom shows
+  only the attribute. submit() and javascript: URLs added to Further reading.
+- Applied (tracked b): optimistic-outside.tsx command gains `2>&1 | fold -s -w 90`;
+  re-run three times, output identical to the pasted lines.
+- Applied: react.dev's `<form>` page (fetched today) states that React runs the action
+  after onSubmit unless onSubmit calls preventDefault(). Taught in 2.8.2; 2.8.7 cites
+  it; 2.8.8's version note now names react.dev instead of the source check.
+- Applied: trailing spaces left by `fold -s` removed from pasted output (rule of
+  2026-11-19); four .ts solution blocks in 2.8.13 tagged `ts`, not `tsx`; 2.8.5's
+  127-character prose line re-wrapped and its diagnosis made concrete.
+- Applied (depth, steps 7-9): 2.8.2 trade-off (URL action with GET for search) and
+  security (hidden orderId is editable; server authorizes); 2.8.3 trade-off
+  (useTransition when no result must persist); 2.8.4 full debugging walkthrough for the
+  same-component mistake and the replay's FormData captured at the click; 2.8.5
+  debugging steps for both mistakes and a trade-off on server-reshaped values; 2.8.6
+  "not a security boundary" stated outright, async-rule cost, shipped rules.
+- Declined: changing interview answers (all at 80-84 words with mechanism, file and
+  limit; the section is at its 1,050 ceiling and the chapter at 6,972).
+- Declined: shortening 2.8.12's Further reading list (26% list lines): it is not a
+  teaching section, and the links are the sources cited in the text.
+- Declined: rewording Standard Schema's "as the spec allows": standardschema.dev says
+  implementers may copy the code block; copying the consumer types is the same code.
+- Applied: 2.8.5 stated "an updater sees only the state from the transition's start"
+  as fact, while its own run (`likes 11, shown 12`) re-applied an updater to a new
+  base. react.dev (re-fetched) does say it; the sentence is now attributed to react.dev
+  as its reason to prefer a reducer, and notes the run's re-application.
