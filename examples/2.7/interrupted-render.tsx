@@ -47,10 +47,13 @@ setTimeout(() => {
 }, 10);
 await sleep(400);
 
-// Print the log with consecutive row renders folded into one line.
+// Print the log with consecutive row renders folded into one line. Where an
+// interrupted render stops varies per run, so print "fewer than 40", not the count.
 let rows: string[] = [];
 const flush = () => {
-  if (rows.length > 0) console.log(`  ${rows[0]} .. ${rows.at(-1)}: ${rows.length} rows`);
+  if (rows.length === 0) return;
+  const count = rows.length === 40 ? "all 40 rows" : "fewer than 40 rows";
+  console.log(`  ${rows[0]} onward: ${count}`);
   rows = [];
 };
 for (const line of log) {

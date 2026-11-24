@@ -1,6 +1,7 @@
 // file: acme-orders/web/src/orders/OrderDetails.tsx
 import { useOrder } from "../api/queries.ts";
 import { useFormatMoney } from "../tenant/TenantContext.tsx";
+import "./order-details.css"; // Vite puts this CSS in the lazy chunk's stylesheet
 
 type OrderDetailsProps = { orderId: string; onClose: () => void };
 

@@ -1937,3 +1937,34 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   identical output over 3 runs.
 - Prose 766 words (budget 700-770), chapter total 6,593 (ceiling 6,600). Chapter 2.7
   stays "in progress" until its review; Next is 2.8.1.
+
+## 2026-11-24 — Chapter 2.7 review
+
+Findings and details: reviews/chapter-2.7.md. Decided automatically (fully automatic
+mode, 2026-11-18). Chapter total 6,857 prose words (was 6,593). All 36 node/tsc output
+commands re-run twice after the fixes and matched; lab commands matched after
+normalizing durations, hashes and sizes; 48 file-titled blocks identical to their files.
+
+- Applied: promise-in-render.tsx prints only run-stable facts (calls "several" and
+  still growing vs 1); counts varied 6-14 per run. Text in 2.7.2 updated.
+- Applied: lazy inside a component. react.dev's lazy Troubleshooting does say state
+  resets; React 19.3.1 keeps state when the new lazy resolves to the mounted component
+  (react-dom `resolveLazy(elementType) === current.type`), resets it when the loader
+  yields a new component. lazy-in-component.tsx gained a "new wrapper" drawer
+  (`notes 0`); 2.7.6 version note and diagnosis rewritten; the docs' rule kept.
+- Applied: lab CSS. web/tsconfig.json `"types": ["node", "vite/client"]` (vite.dev
+  Client Types, Vite 8); OrderDetails.tsx imports order-details.css; index.html link
+  removed; web/test/dom.ts registers a `registerHooks` load hook returning an empty
+  module for `.css` (Node cannot load CSS). build:web emits OrderDetails CSS beside its
+  chunk. Lab text and outputs updated.
+- Applied: interrupted-render.tsx prints "fewer than 40 rows" instead of a run-varying
+  count; 2.7.4 text updated.
+- Applied: depth in steps 7-9: 2.7.4 CPU-throttling diagnosis, 2.7.5 testing (hold the
+  response), 2.7.2 trade-off (effect fetching does not suspend), 2.7.3 (log every
+  catch).
+- Applied: 2.7.9 paragraphs re-wrapped; 2.7.8 notes that test line order varies.
+- Declined: changing interview Q9 / quiz answer 7 (still true; Q9 at 100 words, Answer
+  Key at its ceiling).
+- Declined: a Strict Mode variant of lazy-in-component.tsx (same result in a probe; the
+  book makes no Strict Mode claim).
+- Declined: updating Chapter 2.1.7's index.html/tsconfig blocks (they show 2.1's state).

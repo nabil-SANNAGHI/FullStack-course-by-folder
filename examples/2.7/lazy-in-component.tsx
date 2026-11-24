@@ -8,22 +8,31 @@ function Notes() {
   return <button id="note" onClick={() => setCount(count + 1)}>notes {count}</button>;
 }
 
+type Loader = () => Promise<{ default: ComponentType }>;
 let loads = 0;
-const loadNotes = (): Promise<{ default: ComponentType }> => {
+// Stands in for import(): like a module, it resolves to the same Notes every time.
+const loadNotes: Loader = () => {
   loads += 1;
-  return sleep(50).then(() => ({ default: Notes })); // stands in for import()
+  return sleep(50).then(() => ({ default: Notes }));
+};
+// Variation: resolves to a new wrapper component on every call.
+const loadWrapped: Loader = () => {
+  loads += 1;
+  return sleep(50).then(() => ({ default: () => <Notes /> }));
 };
 
 // Broken: a new lazy component type on every render of the drawer.
-function BrokenDrawer() {
-  const [renders, setRenders] = useState(0);
-  const LazyNotes = lazy(loadNotes);
-  return (
-    <>
-      <button id="drawer" onClick={() => setRenders(renders + 1)}>drawer</button>
-      <Suspense fallback={<i>loading</i>}><LazyNotes /></Suspense>
-    </>
-  );
+function brokenDrawer(load: Loader) {
+  return function BrokenDrawer() {
+    const [renders, setRenders] = useState(0);
+    const LazyNotes = lazy(load);
+    return (
+      <>
+        <button id="drawer" onClick={() => setRenders(renders + 1)}>drawer</button>
+        <Suspense fallback={<i>loading</i>}><LazyNotes /></Suspense>
+      </>
+    );
+  };
 }
 
 // Fixed: declared once, at module top level.
@@ -38,8 +47,13 @@ function FixedDrawer() {
   );
 }
 
-for (const Drawer of [BrokenDrawer, FixedDrawer]) {
-  console.log(`${Drawer.name}:`);
+const drawers = [
+  ["broken, same component", brokenDrawer(loadNotes)],
+  ["broken, new wrapper", brokenDrawer(loadWrapped)],
+  ["fixed", FixedDrawer],
+] as const;
+for (const [label, Drawer] of drawers) {
+  console.log(`${label}:`);
   loads = 0;
   const container = document.createElement("div");
   const root = createRoot(container);
