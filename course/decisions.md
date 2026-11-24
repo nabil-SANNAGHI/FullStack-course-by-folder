@@ -1771,3 +1771,27 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   for React's `display: none`) so output lines stay under 90 characters.
 - The 19.3 stuck-value fix is stated as the changelog words only; not reproduced.
 
+
+## 2026-11-24 — Section 2.7.6 choices
+
+- Examples: lazy-basic.tsx (smallest; what-if a), activity-tabs.tsx (realistic;
+  what-if b), lazy-in-component.tsx (mistake). Loaders stand in for `import()` with
+  `sleep(50)` and a module-shaped `{ default: Component }`. Section prose was generated
+  from a template that inserts files and real runs.
+- Verified by a run: a rejected lazy loader stays cached in React 19.3.1. Resetting the
+  error boundary rethrew the same error with no new loader call (loads 1); only a new
+  `lazy(...)` called the loader again and rendered.
+- Real behavior differs from react.dev's lazy troubleshooting ("This will cause all
+  state to be reset on re-renders"): with `lazy` declared inside a component, React
+  19.3.1 kept the child's state (`notes 2` survived two parent re-renders). The
+  reconciler (react-dom-client development build, reconcileChildFibers: a new lazy
+  element whose `resolveLazy(elementType) === current.type` reuses the fiber) keeps the
+  mounted component when the new lazy resolves to the same component, as `import()` of
+  one module does. Observed symptom instead: the content hidden behind the fallback and
+  one more loader call per parent render. Taught with a `::: version` note.
+- Activity pre-rendering verified: with Orders hidden at first render, its `use`
+  request started before the tab was shown (requests: 1) and the tab showed data at
+  once; under conditional rendering it showed the fallback.
+- Glossary: added a "code splitting" row (plan allowed it); "bundle" and "chunk" are
+  glossed inline only. The video caveat names "an effect cleanup" only (react.dev uses
+  a layout effect, not yet taught).
