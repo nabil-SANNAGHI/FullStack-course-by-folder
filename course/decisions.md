@@ -1729,3 +1729,29 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
 - Broken file: examples/2.7/broken/boundary-state.tsx (state typed `{ error: Error }`
   initialised with null: TS2322), with examples/2.7/broken/tsconfig.json copied from
   2.6/broken.
+
+## 2026-11-24 — Section 2.7.4 choices
+
+- Examples: tabs-transition.tsx (smallest), tenant-transition.tsx (realistic: a filter
+  change in a transition keeps old rows; `<Suspense key={tenantId}>` shows the fallback
+  even inside a transition, which is what-if c), interrupted-render.tsx (what-if a),
+  timeout-in-transition.tsx (what-if b), transition-input.tsx (mistake). Section prose
+  was generated from a template that inserts files and real runs.
+- Interrupted render shown headlessly: interrupted-render.tsx runs without `act`
+  (`IS_REACT_ACT_ENVIRONMENT` false) with 40 rows of 2 ms CPU work and a real DOM click
+  dispatched from a 10 ms timer. Output: a few rows rendered for the transition, the
+  click render committed with the old filter, then the transition restarted from row 0
+  and committed. The number of rows before the click varied between runs (5 or 6
+  observed); the text says so and does not state a number. A probe (deleted, not
+  quoted) showed that a state update made directly in a timer callback did not
+  interrupt the transition, so the example uses a click; the book makes no claim about
+  timer-update priority.
+- transition-input.tsx reproduced the controlled-input symptom without `act`: two
+  keystrokes before the transition renders left the field "" after each and finally "i"
+  (the "l" lost); the fix (urgent field state, transition for results) kept "li".
+- Version note: the React 19.3 changelog (fetched 2026-11-24) says transitions render
+  independently instead of being entangled into one render, while the react.dev
+  useTransition caveats (fetched the same day) still say ongoing transitions are
+  batched. The section states both and does not demonstrate either.
+- React DevTools Profiler priority labels not named (not verified); diagnosis uses a
+  render log. The after-`await` caveat is prose only (Chapter 2.8 owns Actions).
