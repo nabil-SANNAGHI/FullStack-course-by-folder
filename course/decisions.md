@@ -2199,3 +2199,27 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
 - Cart.test.tsx: the two place-order tests are replaced by one wiring test; the failure
   case moved to CheckoutForm.test.tsx. Suite: 75 tests (67 - 2 + 10), six runs, all
   pass; build:web main chunk 356.47 kB (was 275.23 kB).
+
+## 2026-11-24 — Section 2.8.8: clinic cases and verified behavior
+
+- Case 1 (double submit): examples/2.8/clinic-double-submit.tsx compares a
+  useFormStatus-disabled button alone, a ref guard inside the useActionState action,
+  and the lab's onSubmit ref guard with preventDefault (React 19.3.1, happy-dom 21.0.4).
+  Two `button.click()` calls in one task: two placeOrder calls, two, and one. The
+  in-action guard fails because the queued second call starts after the first call's
+  `finally` reset the ref (both calls log `ref false`). The queued previous state was
+  already ruled out in Section 2.8.3. The lab keeps the onSubmit guard. A version note
+  says the skipped action of a prevented submit is shown on react-dom 19.3.1 (source
+  check in Section 2.8.7), with no react.dev sentence claimed.
+- Case 2: the plan's after-await case is already shown in Section 2.8.5
+  (optimistic-like.tsx), so the plan's replacement is used: an action that catches every
+  error (clinic-catch-all.tsx). A TypeError after a successful placeOrder shows "Try
+  again." while A-1003 exists on the server; catching only `ApiError` (a class local to
+  the example, wrapping fake API rejections) sends the TypeError to the boundary.
+  examples/2.8 has no shared error boundary, so the example defines a small class
+  Boundary (as order-action.tsx does); onCaughtError reduces the report to one line.
+- Case 3: clinic-error-keys.tsx uses checkout-schema.ts; messages keyed by issue index
+  put the e-mail message next to the customer field once the name is valid; keyed by
+  `issue.path.join(".")` they stay put.
+- All three examples ran three times with identical output. React DevTools is not named
+  (not verified). acme-orders/ unchanged.
