@@ -958,3 +958,67 @@ its warning to stderr, so its output matches only with `2>&1 | fold -s -w 90`, w
 10. State holds only values returned by finished calls, never "in flight": in
     order-action.tsx (a) the queued second call saw `placed A-1004` (2.8.3), so there
     is no `placing` status to test.
+
+### Quiz answer notes (2.8.11 writer, 2026-11-24)
+
+Code questions were run from the repository root with Node 26.13.1, React 19.3.1 and
+happy-dom 21.0.4 (three runs each, identical); the output below is real (2.8.13 re-runs
+them and pastes it with the command line). Each container is appended to
+`document.body`: a probe with a detached container ran no Action on `button.click()`.
+
+1. Code: examples/2.8/quiz/q1-reset.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.8/quiz/q1-reset.tsx
+   saved: Grace x 3
+   after: customer "Grace", qty "1"
+   ```
+   Intended answer: the Action got both edited values, then the controlled field kept
+   "Grace" and the uncontrolled field went back to its `defaultValue` "1".
+   Explanation: the automatic reset after an Action that does not throw touches only
+   uncontrolled fields; React state still says "Grace" (2.8.2, first-action.tsx).
+2. Save draft runs `saveDraft`; the other button runs the form's `action`, because
+   `formAction` overrides it only for its own button. One function tells buttons apart
+   by giving them `name`/`value`: FormData includes the submitter's pair (2.8.2,
+   note-form.tsx).
+3. Code: examples/2.8/quiz/q3-queue.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.8/quiz/q3-queue.tsx
+   action: previous idle, customer "A"
+   action: previous invalid, customer "Ada"
+   screen: placed A-1003
+   ```
+   Intended answer: the second submission waits for the first and receives its
+   returned state `invalid` as `previous`, with "Ada" (FormData is built at submit).
+   Explanation: useActionState queues dispatches and runs them in order, each getting
+   the previous call's result; the error is just state, so the queue continues and the
+   final state is the second result (2.8.3, order-action.tsx (a)).
+4. useFormStatus reads the nearest parent `<form>`; the component that renders the form
+   is not inside it, so it always gets `pending: false`. Fix: move the hook into a child
+   rendered inside the form, such as a SubmitButton (2.8.4, submit-button.tsx).
+5. Code: examples/2.8/quiz/q5-optimistic.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.8/quiz/q5-optimistic.tsx
+   render: shown placed, status placed
+   render: shown shipped, status placed
+   render: shown placed, status placed, not shipped
+   ```
+   Intended answer: three renders: placed, then optimistic "shipped" while the Action
+   runs, then "placed" again together with the error in one render.
+   Explanation: the optimistic value shows only while the Action is pending; when it
+   ends, `shown` falls back to `status`, which never changed, and the error update set
+   in `startTransition` commits in the same render (2.8.5, optimistic-notes.tsx).
+6. `form.submit()` fires no submit event, so React never sees the submission; the
+   browser follows React's guard `javascript:` action, which throws. Call
+   `form.requestSubmit(button)` (2.8.2, form-submit-mistake.tsx).
+7. Every FormData value is a string (or a File), so `z.number()` reports "expected
+   number, received string". `z.coerce.number()` runs `Number("")`, which is 0, so an
+   empty field passes unless a rule such as `min(1)` rejects it (2.8.6,
+   number-mistake.ts).
+8. Any schema from any library that implements the `"~standard"` interface (Zod 4.6.7
+   among them), so the code does not depend on one library. `validate` may return a
+   promise (an async rule), so the result must be awaited (2.8.6, validate-form.ts,
+   async-refine.ts).
+9. React's inline script queues the submission and hydration replays it, so the Action
+   runs once React loads (2.8.4, form-replay.tsx). Without JavaScript the form's
+   `javascript:` placeholder posts nowhere, so nothing reaches a server; Server
+   Functions (Chapter 3.6) give the form a real target.

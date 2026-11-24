@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.8.11
+Next: 2.8.12
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -110,6 +110,7 @@ Update this file at the end of every writing session.
 | 2026-11-24 | 2.8.8 | book/02-react/2.8.08-debugging-clinic.md | Clinic: three new cases with broken code, real output, symptom, diagnosis, fix: clinic-double-submit.tsx (useFormStatus-disabled button and a ref guard inside the action both let a double click place two orders, because useActionState queues the second call after `finally` reset the ref; onSubmit ref guard with preventDefault places one; version note: shown on react-dom 19.3.1), clinic-catch-all.tsx (catch-all turns a TypeError after a successful order into "Try again."; fix: rethrow non-ApiError to the boundary), clinic-error-keys.tsx (messages keyed by issue index move to the wrong field; fix: key by issue.path); debugging method (log FormData and previousState, distinct phase texts, Network panel POST count); 349 prose words (ceiling 350); chapter running total 4,278; all examples run three times with identical output; typecheck:examples passes; acme-orders unchanged; no terms |
 | 2026-11-24 | 2.8.9 | book/02-react/2.8.09-exercises.md | Six exercises in `::: exercise` callouts, two per tier (newsletter action, useFormStatus button; address form with useActionState, Zod schema table test; optimistic per-row ship, Standard Schema validateForm with a hand-written async schema); solutions in 2.8.13, files planned in examples/2.8/solutions/, all six probed with throwaway runs (deleted) and notes added to the chapter plan; 186 prose words (ceiling 200); chapter running total 4,464; no terms |
 | 2026-11-24 | 2.8.10 | book/02-react/2.8.10-interview.md | Interview: 10 questions in `::: interview` callouts (Actions and the form action prop, controlled vs uncontrolled and the automatic reset, useActionState and queued submissions, returned vs thrown errors, useFormStatus placement, progressive enhancement, useOptimistic convergence and revert, useOptimistic vs TanStack Query optimistic updates, shared schema and Standard Schema with server re-validation, double-submit layers), model answers 80-84 words (average 81) citing the chapter's example files, each with a follow-up; 1,050 prose words (ceiling 1,050); chapter running total 5,514; no new examples (22 example runs of 2.8.2-2.8.8 repeated, outputs unchanged); no terms; follow-up notes for 2.8.13 in chapter plan |
+| 2026-11-24 | 2.8.11 | book/02-react/2.8.11-quiz.md | Quiz: 9 questions, no answers; 3 "what does this print" files in examples/2.8/quiz/ (q1-reset.tsx: controlled vs uncontrolled field after a successful Action; q3-queue.tsx: two queued useActionState submissions, the first invalid; q5-optimistic.tsx: useOptimistic render log when the Action fails), each run 3 times with identical output; 149 prose words (ceiling 150); chapter running total 5,663; no terms; answer notes for 2.8.13 in chapter plan |
 
 ## Chapters
 

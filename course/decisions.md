@@ -2243,3 +2243,17 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
 - Re-running the cited examples found that 2.8.5's optimistic-outside.tsx command line
   lacks `2>&1 | fold -s -w 90` although its output shows the stderr warning folded;
   not changed here (one section per session), recorded for the chapter review.
+
+## 2026-11-24 — Section 2.8.11 quiz
+
+- Nine questions (plan count), three "what does this print" files in examples/2.8/quiz/
+  that vary the chapter's examples: q1-reset.tsx puts a controlled and an uncontrolled
+  field in one form; q3-queue.tsx changes the field between two clicks in one task, so
+  it also tests that FormData is captured at submit; q5-optimistic.tsx uses the
+  value form of useOptimistic with a caught failure, so the revert and the error land
+  in one render. Each was run three times with identical output.
+- Quiz containers are appended to `document.body`: a first run with detached
+  containers ran no Action on `button.click()` (output not quoted; files fixed).
+- Not quizzed, to stay at 149 prose words (ceiling 150): requestFormReset, returned vs
+  thrown errors and the double-submit guard (interview Q1, Q4, Q10 cover them). No
+  glossary rows (no new terms). Answer notes in the chapter plan.
