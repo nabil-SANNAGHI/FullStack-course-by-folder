@@ -2124,3 +2124,40 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   `[Gift wrap]`).
 - The realistic example keeps notes in useState and uses useActionState only for the
   error message, so the after-await caveat is visible; failure is returned as state.
+
+## 2026-11-24 — Section 2.8.6 choices
+
+- Installed zod 4.6.7 exactly in the root devDependencies (`npm install -E -D
+  zod@4.6.7`); package.json and package-lock.json committed. npm 2026-11-24 still lists
+  4.6.7 as latest. The book shows the install output through `grep -v audited` (that
+  line carries a varying duration) and `fold -s -w 90`; the npm `install-scripts`
+  warning names esbuild and fsevents, not Zod. versions.md Zod row updated.
+- Standard Schema: zod 4.6.7 declares `StandardSchemaV1` in v4/core/standard-schema.d.ts
+  (namespace form, path segments `PropertyKey | { key }`) and exports it from no public
+  entry point (package exports checked). examples/2.8/standard-schema.ts copies the
+  consumer subset as plain interfaces (no namespace). Verified: `validateForm(
+  checkoutSchema, formData)` with `schema: StandardSchemaV1<unknown, T>` passes
+  `npm run typecheck:examples`, so a Zod 4.6.7 schema is assignable to the copy.
+  standardschema.dev (fetched 2026-11-24) allows copying and lists no implementers or
+  consumers on its page, so no other library (Valibot, ArkType, form libraries) is
+  named.
+- Verified with saved examples (Zod 4.6.7, happy-dom 21.0.4): an empty optional field
+  sends `""`, and `z.email().optional()` rejects it ("Invalid email address"); chosen
+  fix `z.email().or(z.literal(""))`; `z.string().trim().max(100)` accepts `""` for the
+  note. `z.coerce.number()` turns `""` into 0, caught by `min(1)`. `z.number()` on a
+  FormData value: "Invalid input: expected number, received string". An async
+  `.refine` makes `"~standard".validate` return a Promise and `safeParse` throw
+  "Encountered Promise during synchronous parse. Use .parseAsync() instead."
+- happy-dom 21.0.4 enforces constraint validation: `required` and `type="email"` block
+  `requestSubmit(button)` (and click), so the action does not run until the field is
+  valid. Extra example constraint-layer.tsx records this (not in the plan's list).
+  `form.requestSubmit()` without a submitter made React's FormData construction throw
+  in happy-dom ("The specified element is not owned by this form element"); examples
+  pass the button, as the plan's toolchain rule says.
+- zod.dev: `z.formatError` is deprecated in the docs (error-formatting page), but the
+  4.6.7 typings carry no @deprecated tag on it; `ZodString.email()` is tagged
+  "@deprecated Use `z.email()` instead". zod.dev's pages fetched name no zod/mini size;
+  the section only says zod/mini is smaller and defers measuring to Chapter 2.10.
+- Examples: the plan's parse-formdata is .ts (no JSX). The schema unit test is
+  described in one sentence, not shown (budget).
+
