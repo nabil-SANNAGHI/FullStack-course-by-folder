@@ -1544,3 +1544,12 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
 - Follow-up 7 relies on mutation `scope` (5.108.0 typings: same `scope.id` runs
   serially); the overlapping-rollback race in Q7 is stated as reasoning from the
   snapshot pattern, not shown by a run.
+
+## 2026-11-24 — Section 2.6.11 choices
+
+- Quiz code files: q1-readers.tsx adds a third reader with another tenant (two acme-us
+  readers plus one acme-jp: 2 calls) so the question also tests that the key decides
+  sharing; q5-prefix.tsx uses a list key, a detail key under it and a products key,
+  invalidating ["tenants", "acme-us", "orders"], so the prefix rule is tested one
+  level deeper than invalidate-orders.tsx. Each was run three times with identical
+  output. 130 prose words (ceiling 150).

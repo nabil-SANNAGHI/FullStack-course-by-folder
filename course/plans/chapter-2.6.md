@@ -848,3 +848,58 @@ files are needed.
 10. The lab's `render` uses `<StrictMode>`, which mounts, unmounts and mounts again in
     development; the unmount aborts the first request through its signal, so a fresh
     page logs two GETs; production makes one (2.6.7).
+
+### Quiz answer notes (2.6.11 writer, 2026-11-24)
+
+Code questions were run from the repository root with Node 26.13.1, React 19.3.1,
+@tanstack/react-query 5.108.0 and happy-dom 21.0.4 (three runs each, identical); the
+output below is real (2.6.13 re-runs them and pastes it with the command line).
+
+1. Code: examples/2.6/quiz/q1-readers.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.6/quiz/q1-readers.tsx
+   calls: 2 (getOrders acme-us, getOrders acme-jp)
+   ```
+   Explanation: one cache entry per key; the two acme-us readers mounted together share
+   one fetch (deduplication), acme-jp's key differs, so it gets its own (2.6.3,
+   order-queries.tsx).
+2. Cached data stays on screen (`status` success means data exists) while a background
+   refetch runs (`fetchStatus` fetching), for example because stale data got a new
+   reader, focus or reconnect (2.6.4, stale-time.tsx).
+3. Code: examples/2.6/quiz/q3-remount.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.6/quiz/q3-remount.tsx
+   staleTime 0: calls 2
+   staleTime 10000: calls 1
+   ```
+   Explanation: with staleTime 0 the data is stale on arrival, so the remount refetches;
+   with 10_000 it is still fresh after ~60 ms and is served from the cache without a
+   request (2.6.4, stale-time.tsx; the template literal prints 10000).
+4. How long an entry with no mounted reader (inactive) stays cached before garbage
+   collection removes it; default 5 minutes (300,000 ms); a reader mounting in time sees
+   the cached data at once (2.6.4, gc-time.tsx; named `cacheTime` before v5).
+5. Code: examples/2.6/quiz/q5-prefix.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.6/quiz/q5-prefix.tsx
+   refetched: getOrders acme-us, getOrder acme-us A-1001
+   ```
+   Explanation: invalidateQueries matches keys by prefix, so the list key and the
+   detail key that starts with it are marked stale and, being active, refetch despite
+   staleTime 30_000; the products key does not start with the filter (2.6.4,
+   invalidate-orders.tsx; `exact: true` would refetch only the list).
+6. The new tenant's screen shows the previous tenant's orders, with no new request:
+   both tenants map to one key, so one cache entry (2.6.3, key-missing-tenant.tsx:
+   acme-jp shows A-1001 A-1002, calls stay 1). It is a tenant data leak; fix: the tenant
+   id in every key (key factory).
+7. A background refetch already in flight would land after the optimistic write and
+   replace the cache with the old list; cancelQueries aborts it, and the aborted fetch
+   leaves the cache as it was (2.6.5, optimistic-no-cancel.tsx).
+8. Client: `disabled={isPending}` (mutation-basic.tsx: placeOrder 2 calls without it,
+   1 with it); server: an idempotency key the server checks, so retries and other tabs
+   cannot duplicate (Part 07). Mutations are not retried by default for this reason
+   (2.6.5).
+9. Hoist the queries into a parent that knows every input (useQueries named), or
+   prefetch (`queryClient.query(options).catch(() => {})` on hover, sharing staleTime);
+   neither helps a truly dependent query whose input comes from an earlier response:
+   that needs an API change (Part 07) or server-side fetching (Part 03) (2.6.6,
+   waterfall.tsx, dependent-query.tsx).

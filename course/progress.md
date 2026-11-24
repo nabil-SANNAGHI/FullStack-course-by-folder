@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.6.11
+Next: 2.6.12
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -83,6 +83,7 @@ Update this file at the end of every writing session.
 | 2026-11-24 | 2.6.8 | book/02-react/2.6.08-debugging-clinic.md | Clinic: three new mistakes with broken code, real output, symptom, diagnosis, fix: QueryClient created in render (a parent re-render provides a new empty cache; the drawer that mounts after it refetches, pending/fetching, 2 calls vs 1 with a module-level client and staleTime 30_000; the already mounted table keeps its first cache; fix module level or useState(() => new QueryClient())); default retries in a test (error after 7 s, 4 calls, still pending after 1 s, vs 0 s, 1 call with retry: false; times rounded); a function in a query key (hashed as null, Ada and Linus share one entry, 1 call; fix plain { customer }); debugging method: status/fetchStatus log per render, getQueryCache().findAll() with queryHash, state.dataUpdatedAt, isStale(), Devtools named; 328 prose words (ceiling 350); chapter running total 4,180; examples: clinic-client-in-render.tsx, clinic-test-retries.tsx, clinic-key-values.tsx, all run; typecheck:examples passes; terms: none |
 | 2026-11-24 | 2.6.9 | book/02-react/2.6.09-exercises.md | Exercises: six in `::: exercise` callouts, two per tier (guided: order query with key factory, staleTime remount; independent: mark shipped with setQueryData + invalidate, Retry button with node:test; challenge: optimistic note with rollback test, three-level waterfall fix with hover prefetch); 200 prose words (ceiling 200); chapter running total 4,380; all six solutions probed with throwaway runs (deleted); solution notes in course/plans/chapter-2.6.md section 7; terms: none |
 | 2026-11-24 | 2.6.10 | book/02-react/2.6.10-interview.md | Interview: 10 questions in `::: interview` callouts (server vs client state, effect fetching at scale, query key design and the tenant leak, staleTime vs gcTime and refetch triggers, deduplication and when a second reader still fetches, invalidate vs setQueryData, optimistic update races, when not to be optimistic, waterfalls, testing), model answers 80-82 words (average 80) citing the chapter's example files, each with a follow-up; 1,045 prose words (ceiling 1,050); chapter running total 5,425; no examples (20 cited examples re-run, outputs unchanged); no terms; follow-up notes for 2.6.13 in chapter plan |
+| 2026-11-24 | 2.6.11 | book/02-react/2.6.11-quiz.md | Quiz: 9 short-answer questions, no answers (3 code questions shown without output: two acme-us readers plus one acme-jp reader mounted together, request count; staleTime 0 vs 10_000 remount request counts; prefix invalidation of [tenants, acme-us, orders] over list, detail and products keys); 130 prose words (ceiling 150); chapter running total 5,555; examples: quiz/q1-readers.tsx, quiz/q3-remount.tsx, quiz/q5-prefix.tsx, all run (3 times, identical); typecheck:examples passes; answer notes in chapter plan section 7; terms: none |
 
 ## Chapters
 
