@@ -2223,3 +2223,11 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   `issue.path.join(".")` they stay put.
 - All three examples ran three times with identical output. React DevTools is not named
   (not verified). acme-orders/ unchanged.
+
+## 2026-11-24 — Section 2.8.9: exercise choices
+
+- Challenge 1 (ex-optimistic-ship.tsx) uses a local `shipOrder(id)` in the solution file
+  (sleep 50, fails for A-1002) because fake-api.ts has no shipping call and later
+  sections use it as is; initial orders come from `api.getOrders`.
+- The address schema exercise keeps `z.coerce.number()` on an empty field (gives 0 and
+  passes `min(0)`) as a test case, so the Answer Key can explain the pitfall.

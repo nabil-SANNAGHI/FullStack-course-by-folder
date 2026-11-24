@@ -886,3 +886,30 @@ Not verified yet (writers must check before relying on them):
 
 (Exercise solution notes, interview follow-up notes and quiz answer notes are added
 here by the 2.8.9, 2.8.10 and 2.8.11 writers.)
+
+### Exercise solution notes (2.8.9; each probed with a throwaway run, 2026-11-24)
+
+- ex-newsletter.tsx: `<form action={subscribe}>`, subscribe reads `formData.get("email")`
+  after `sleep(20)`; set `input.value`, click inside act; probe printed
+  "subscribed: ada@example.com", then `field afterwards: ""` (automatic reset).
+- ex-submit-button.tsx: SubmitButton child of the form, `useFormStatus().pending`, logs
+  label and disabled per render; probe: "Save false", "Saving... true", "Save false".
+- ex-address-form.tsx: useActionState with state `{ values, errors, saved }`, Zod
+  schema inline (street, city, postalCode `/^\d{5}$/`), `z.flattenError(...).fieldErrors`,
+  inputs `defaultValue={state.values[n] ?? ""}`; probe: invalid submit kept "Main St 1"
+  and "123" with "Enter the city. | Use five digits."; valid submit cleared and "Saved.".
+- ex-address-schema.ts + .test.ts: street min 1, line2 `trim().max(60)`, postalCode
+  regex, floor `z.coerce.number().int().min(0).max(200)`; table of 6 cases (empty line2
+  ok, "3" -> 3, "abc" fails, "" -> 0 passes (teach the coercion pitfall), short postal
+  code and blank street fail); probe: 6 pass.
+- ex-optimistic-ship.tsx: orders from `api.getOrders("acme-us")` passed as props;
+  `useOptimistic(orders, (current, id) => map to shipped)`; one form per row with a
+  hidden id; local `shipOrder(id)` (sleep 50, throws for A-1002); success and error
+  states set in `startTransition` after the await; errors keyed by id. Probe, both
+  clicked together: "placed, placed" -> "shipped, shipped" -> "A-1001 shipped, A-1002
+  placed (Not shipped: carrier unavailable)". Solution must also render the error text.
+- ex-standard-validate.ts + .test.ts: `validateForm(schema: StandardSchemaV1<unknown,T>,
+  formData)` awaits `validate`, maps the first path segment (key or `{ key }`, else
+  "_form") to messages; test uses a hand-written async schema (vendor "hand-written",
+  "ada" taken, issue path `[{ key: "name" }]`); probe: 2 pass. typecheck:examples
+  passed with all probe files present.
