@@ -1662,3 +1662,11 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   ViewTransition committing without animation in happy-dom, the useDeferredValue
   two-render log, and useSuspenseQuery error, reset and transition key change.
   Unverified items are listed in the plan, section 6.
+
+## 2026-11-24 — Section 2.7.1 choices
+
+- Prerequisite glosses shortened to fit the 350-word ceiling: 2.1.6 is cited as "pure
+  rendering" (Strict Mode not named) and Chapter 1.6 as "promises" (microtasks not
+  named); the section numbers are those in the chapter plan. The "testing suspending
+  components headlessly" objective points to 2.7.8 (the lab's tests), the only place
+  the plan puts suspense tests as a step.

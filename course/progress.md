@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.7.1
+Next: 2.7.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -86,6 +86,7 @@ Update this file at the end of every writing session.
 | 2026-11-24 | 2.6.11 | book/02-react/2.6.11-quiz.md | Quiz: 9 short-answer questions, no answers (3 code questions shown without output: two acme-us readers plus one acme-jp reader mounted together, request count; staleTime 0 vs 10_000 remount request counts; prefix invalidation of [tenants, acme-us, orders] over list, detail and products keys); 130 prose words (ceiling 150); chapter running total 5,555; examples: quiz/q1-readers.tsx, quiz/q3-remount.tsx, quiz/q5-prefix.tsx, all run (3 times, identical); typecheck:examples passes; answer notes in chapter plan section 7; terms: none |
 | 2026-11-24 | 2.6.12 | book/02-react/2.6.12-summary.md | Summary of 2.6.2-2.6.7, cheat sheet (examples/2.6/cheat-sheet.tsx: module-level QueryClient with retry false, tenant key factory, queryOptions with staleTime per data type, two readers sharing one request, sibling queries starting together, status narrowing, optimistic usePlaceOrder (cancel, snapshot, new array, rollback, prefix invalidation in onSettled), disabled while pending, hover prefetch with query().catch, dependent detail with enabled, clear() at the end; run 3 times, identical output; typecheck:examples passes), further reading (11 TanStack Query v5 pages: 8 guides, 3 references; each fetched 2026-11-24) in 5 bullets; 193 prose words (ceiling 200); chapter running total 5,748; no terms |
 | 2026-11-24 | 2.6.13 | book/02-react/2.6.13-answer-key.md | Answer key: 9 quiz answers (quiz files re-run, outputs match the plan notes), 6 exercise solutions in examples/2.6/solutions/ (ex-order-query.tsx: 2 requests for 3 readers; ex-stale-time.tsx: calls 2 vs 1; ex-mark-shipped.tsx: in-file server, setQueryData then exact list invalidation, detail shipped one render before the list; ex-retry-button.tsx + .test.tsx: 1 test pass; ex-optimistic-note.tsx + .test.tsx: 2 tests pass; ex-waterfall-fix.tsx: nested starts 150/250/350 shown 450 vs hoisted+prefetch 0/0/100 shown 200, times rounded down to 50 ms), each run at least 3 times with stable output, real output inserted by script; typecheck:examples passes; 10 interview follow-up notes; 734 prose words (floor 700, ceiling 770); chapter total 6,482 prose words; no terms; chapter 2.6 stays in progress for review |
+| 2026-11-24 | 2.7.1 | book/02-react/2.7.01-why-this-matters.md | Chapter heading, version box (plan section 5), scenario (staff order-history page after 2.6: four uncoordinated spinners; a 503 in the detail drawer thrown during render blanked the app for a tenant; search box froze on a slow laptop and each keystroke replaced the list with a spinner; drawer's chart library shipped in the first download; tab switch lost a half-typed filter), 7 one-line objectives (2.7.2-2.7.8), prerequisites (2.1.5, 2.1.6, 2.2.5, 2.3.3, 2.4.2, 2.4.3, 2.5.3, 2.6.3, 2.6.6; Chapters 1.3, 1.6, 1.7, 1.8); 350 prose words (ceiling 350); no terms, no examples |
 
 ## Chapters
 
@@ -119,7 +120,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.4 | Effects, Refs & Synchronizing with External Systems | complete |
 | 2.5 | Context, Composition & Component Patterns | complete |
 | 2.6 | Server State & Data Fetching | complete |
-| 2.7 | Suspense, Transitions & Concurrent Rendering | planned |
+| 2.7 | Suspense, Transitions & Concurrent Rendering | in progress |
 | 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | not started |
 | 2.9 | Client State Management at Scale | not started |
 | 2.10 | Performance: React Compiler, Memoization & Profiling | not started |
