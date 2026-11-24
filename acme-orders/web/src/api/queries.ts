@@ -93,14 +93,15 @@ export function usePlaceOrder() {
   const queryClient = useQueryClient();
   const { queryKey } = ordersQuery(api, tenantId);
   return useMutation({
-    mutationFn: ({ lines }: PlaceOrderVariables) => api.placeOrder(tenantId, { lines }),
+    mutationFn: ({ lines, customer, email, note }: PlaceOrderVariables) =>
+      api.placeOrder(tenantId, { lines, customer, email, note }),
     // retry stays at its default for mutations, 0: a blind retry can place it twice.
-    onMutate: async ({ estimatedTotal }) => {
+    onMutate: async ({ customer, estimatedTotal }) => {
       await queryClient.cancelQueries({ queryKey }); // a refetch must not erase the row
       const previous = queryClient.getQueryData(queryKey);
       const saving: Order = {
         id: `saving-${crypto.randomUUID()}`, // a key only; the server assigns the id
-        customer: "Counter sale",
+        customer, // as typed; the server's answer replaces this row
         placedAt: utcToday(),
         status: "pending",
         total: estimatedTotal,

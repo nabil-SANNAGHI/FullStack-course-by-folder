@@ -2161,3 +2161,41 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
 - Examples: the plan's parse-formdata is .ts (no JSX). The schema unit test is
   described in one sentence, not shown (budget).
 
+
+## 2026-11-24 — Section 2.8.7: lab choices
+
+- zod 4.6.7 installed exactly in acme-orders dependencies (`npm install -E zod@4.6.7`
+  from acme-orders/); package.json and package-lock.json committed. Shown through
+  `grep -v audited | fold -s -w 90` (the dropped line carries a duration).
+- Schema: customer `z.string().trim().min(2).max(80)`, `z.email()` (required), note
+  `z.string().trim().max(200)` (empty string accepted, as decided in 2.8.6). No number
+  fields, so no coercion in the lab schema.
+- OrderInput = CheckoutInput & { lines }: the POST body carries customer, email and
+  note. The fake server checks them with checkoutSchema after the lines/product checks
+  (so the existing 400 tests keep their messages) and answers 400 `{ error: <first
+  issue message> }`; no field errors in the body. It stores only the trimmed customer
+  (Order has no e-mail or note field); COUNTER_CUSTOMER removed. Existing tests send
+  the fields: the pricing test expects "Kiln Studio"; queries.test sends "Counter sale"
+  so its assertions are unchanged; client.test passes the three fields.
+- Double submit: verified with the lab's own test. A ref guard inside the action
+  cannot work, because useActionState queues the second call and runs it after the
+  first settled (when the ref is already reset); react-dom 19.3.1 skips the function
+  action when the submit event was default-prevented (checked in
+  react-dom-client.development.js, extractEvents for form actions), so CheckoutForm's
+  `onSubmit` guard calls preventDefault while a submission is in flight and `finally`
+  resets it. With the preventDefault line disabled the double-click test failed with two
+  POSTs; with it, one. The 2.8.8 clinic case 1 can cite this.
+- setOptimistic called after `await validateForm(...)` inside the useActionState action
+  worked without startTransition and printed no warning (React 19.3.1, happy-dom
+  21.0.4); the lab calls it plainly. onPlaced (the cart's setState) is wrapped in
+  startTransition, per Section 2.8.5's verified early commit of unwrapped updates after
+  an await; tests pass either way, so the same-commit claim rests on 2.8.5.
+- CheckoutForm stays mounted with an empty cart (`estimatedTotal: Money | null`; no form
+  when null) so "Order <id> placed." stays visible after the cart clears. Cart wraps it
+  in an ErrorBoundary ("Checkout is unavailable. Reload the page.") for rethrown errors.
+  No HTML constraint attributes, so every message comes from the schema.
+- test/query.tsx holdWrites gains `held()` (POSTs waiting): holdWrites holds before the
+  fake server logs a request, so tests cannot wait on `server.requests`.
+- Cart.test.tsx: the two place-order tests are replaced by one wiring test; the failure
+  case moved to CheckoutForm.test.tsx. Suite: 75 tests (67 - 2 + 10), six runs, all
+  pass; build:web main chunk 356.47 kB (was 275.23 kB).

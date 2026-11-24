@@ -41,14 +41,15 @@ export async function waitFor(done: () => boolean, maxTicks = 50): Promise<void>
 }
 
 // A fetch that holds every POST until release(), so a test can look at the screen
-// while a write is in flight. Reads pass straight through.
-export function holdWrites(fetch: FetchFn): { fetch: FetchFn; release: () => void } {
+// while a write is in flight. Reads pass straight through. held() counts the waiting.
+export function holdWrites(fetch: FetchFn) {
   const waiting: (() => void)[] = [];
   return {
-    fetch: async (path, init) => {
+    held: () => waiting.length,
+    fetch: (async (path, init) => {
       if (init?.method === "POST") await new Promise<void>((go) => waiting.push(go));
       return fetch(path, init);
-    },
+    }) satisfies FetchFn,
     release: () => waiting.splice(0).forEach((go) => go()),
   };
 }

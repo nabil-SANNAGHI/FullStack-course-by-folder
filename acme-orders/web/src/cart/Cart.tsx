@@ -2,11 +2,12 @@
 import { useRef } from "react";
 import type { RefCallback } from "react";
 import { flushSync } from "react-dom";
-import { usePlaceOrder } from "../api/queries.ts";
 import type { Product } from "../catalog/ProductCard.tsx";
 import { ProductList } from "../catalog/ProductList.tsx";
+import { CheckoutForm } from "../checkout/CheckoutForm.tsx";
 import { useLocalStorageState } from "../hooks/useLocalStorageState.ts";
 import { useFormatMoney, useTenant } from "../tenant/TenantContext.tsx";
+import { ErrorBoundary } from "../ui/ErrorBoundary.tsx";
 import { CartLines } from "./CartLines.tsx";
 import { cartReducer, cartTotals, initialCart, isCartState } from "./cartReducer.ts";
 import type { CartAction } from "./cartReducer.ts";
@@ -30,7 +31,6 @@ export function Cart({ taxRateBps }: CartProps) {
   const dispatch = (action: CartAction) =>
     setCart((current) => cartReducer(current, action));
   const totals = cartTotals(cart.lines, taxRateBps); // derived during render
-  const placeOrder = usePlaceOrder();
 
   // Quantity inputs by product id, kept up to date by ref callbacks (Section 2.4.4).
   const quantityInputs = useRef(new Map<string, HTMLInputElement>());
@@ -44,15 +44,6 @@ export function Cart({ taxRateBps }: CartProps) {
   function add(product: Product) {
     flushSync(() => dispatch({ type: "added", product })); // the line's input exists now
     quantityInputs.current.get(product.id)?.focus();
-  }
-
-  function place() {
-    if (totals === null) return;
-    const lines = cart.lines.map(({ productId, quantity }) => ({ productId, quantity }));
-    placeOrder.mutate(
-      { lines, estimatedTotal: totals.total },
-      { onSuccess: () => dispatch({ type: "cleared" }) }, // only once the server agrees
-    );
   }
 
   return (
@@ -77,15 +68,14 @@ export function Cart({ taxRateBps }: CartProps) {
             <dd className="total">{formatMoney(totals.total)}</dd>
           </dl>
         )}
-        {totals !== null && (
-          // Disabled while pending: a second click would place a second order.
-          <button type="button" onClick={place} disabled={placeOrder.isPending}>
-            Place order
-          </button>
-        )}
-        {placeOrder.isError && (
-          <p role="alert">Could not place the order: {placeOrder.error.message}</p>
-        )}
+        {/* Mounted with an empty cart too, so "Order ... placed." stays on screen */}
+        <ErrorBoundary fallback={() => <p>Checkout is unavailable. Reload the page.</p>}>
+          <CheckoutForm
+            lines={cart.lines}
+            estimatedTotal={totals?.total ?? null}
+            onPlaced={() => dispatch({ type: "cleared" })} // only once the server agrees
+          />
+        </ErrorBoundary>
       </section>
     </>
   );

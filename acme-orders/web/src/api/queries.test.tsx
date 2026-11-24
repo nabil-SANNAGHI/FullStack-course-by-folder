@@ -19,14 +19,18 @@ function ProductNames() {
   return <p className="names">{data?.map((product) => product.name).join(", ")}</p>;
 }
 
+// The checkout fields an order now needs (Section 2.8.7).
+const buyer = { customer: "Counter sale", email: "counter@example.com", note: "" };
+
 // One mug, with the cart's estimate of its total: $14.99 + $1.24 tax.
 function PlaceMug() {
   const placeOrder = usePlaceOrder();
   const lines = [{ productId: "p-100", quantity: 1 }];
   const estimatedTotal = { amountMinor: 1623, currency: "USD" };
+  const order = { ...buyer, lines, estimatedTotal };
   return (
     <>
-      <button type="button" onClick={() => placeOrder.mutate({ lines, estimatedTotal })}>
+      <button type="button" onClick={() => placeOrder.mutate(order)}>
         Place
       </button>
       {placeOrder.isError && <p role="alert">{placeOrder.error.message}</p>}

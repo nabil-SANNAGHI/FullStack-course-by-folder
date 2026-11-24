@@ -110,32 +110,27 @@ test("adding a product moves the focus to its quantity input", async () => {
   await unmount();
 });
 
-test("placing an order clears the cart once the server agrees", async () => {
+// Placing and failing are tested in CheckoutForm.test.tsx; here, only the wiring.
+test("a placed order clears the cart and its message stays", async () => {
   const server = newServer();
   const writes = holdWrites(server.fetch);
   const { container, unmount } = await renderCart("t-1", { ...server, ...writes });
   await click(byName(container, "button", "Add Mug to cart"));
-  const place = byName<HTMLButtonElement>(container, "button", "Place order");
-  await click(place);
-  assert.equal(place.disabled, true); // pending: a second click cannot place it twice
+  const typed = { customer: "Ada Lovelace", email: "ada@example.com" };
+  for (const [name, value] of Object.entries(typed)) {
+    const input = container.querySelector<HTMLInputElement>(`input[name=${name}]`);
+    if (input === null) throw new Error(`no input ${name}`);
+    input.value = value;
+  }
+  await click(byName(container, "button", "Place order"));
+  await waitFor(() => writes.held() === 1);
   assert.deepEqual(text(container, ".line-total"), ["$14.99"]); // not cleared yet
   await act(() => writes.release());
-  await waitFor(() => text(container, ".cart p").length > 0);
-  assert.deepEqual(text(container, ".cart p"), ["Your cart is empty."]);
-  assert.deepEqual(server.requests.slice(-1), ["POST /api/tenants/t-1/orders"]);
-  await unmount();
-});
-
-test("a failed order keeps the cart and shows the error", async () => {
-  const server = newServer();
-  const { container, unmount } = await renderCart("t-1", server);
-  await click(byName(container, "button", "Add Mug to cart"));
-  server.failNext(1);
-  await click(byName(container, "button", "Place order"));
-  await waitFor(() => container.querySelector("[role=alert]") !== null);
-  assert.deepEqual(text(container, "[role=alert]"), [
-    "Could not place the order: service unavailable (simulated)",
+  await waitFor(() => text(container, ".placed").length > 0);
+  assert.deepEqual(text(container, ".cart p"), [
+    "Your cart is empty.",
+    "Order T-1 placed.",
   ]);
-  assert.deepEqual(text(container, ".line-total"), ["$14.99"]);
+  assert.deepEqual(server.requests.slice(-1), ["POST /api/tenants/t-1/orders"]);
   await unmount();
 });

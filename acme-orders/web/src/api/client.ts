@@ -1,13 +1,15 @@
 // file: acme-orders/web/src/api/client.ts
 import type { Product } from "../catalog/ProductCard.tsx";
+import type { CheckoutInput } from "../checkout/schema.ts";
 import type { Money } from "../domain/money.ts";
 import type { Order } from "../orders/OrderTable.tsx";
 
 // fetch's shape: the browser's fetch, or the fake server's, fits here.
 export type FetchFn = (path: string, init?: RequestInit) => Promise<Response>;
 
-// What the client sends: product ids and quantities. No prices, no totals.
-export type OrderInput = {
+// What the client sends: the checkout fields, product ids and quantities. No prices,
+// no totals.
+export type OrderInput = CheckoutInput & {
   readonly lines: readonly { readonly productId: string; readonly quantity: number }[];
 };
 

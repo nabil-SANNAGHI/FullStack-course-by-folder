@@ -5,6 +5,7 @@
 import { cartTotals, MAX_QUANTITY } from "../cart/cartReducer.ts";
 import type { CartLine } from "../cart/CartLines.tsx";
 import type { Product } from "../catalog/ProductCard.tsx";
+import { checkoutSchema } from "../checkout/schema.ts";
 import type { Order } from "../orders/OrderTable.tsx";
 
 export type TenantSeed = {
@@ -68,7 +69,6 @@ export type FakeServer = {
 };
 
 export const TAX_RATE_BPS = 825; // the server's rate; the client's figure is a preview
-const COUNTER_CUSTOMER = "Counter sale"; // orders placed by staff at the counter
 
 // The UTC calendar date of this instant, in the ISO form the order table sorts by.
 const utcToday = () => new Date().toISOString().slice(0, 10);
@@ -142,9 +142,14 @@ export function createFakeServer(options: FakeServerOptions = {}): FakeServer {
     }
     const totals = cartTotals(lines, TAX_RATE_BPS);
     if (totals === null) return failure(400, "an order needs at least one line");
+    // The form's own schema, checked again: a script can skip the form entirely.
+    const checkout = checkoutSchema.safeParse(body);
+    if (!checkout.success) {
+      return failure(400, checkout.error.issues[0]?.message ?? "invalid checkout");
+    }
     const order: Order = {
       id: `${seed.orderPrefix}-${tenant.nextNumber}`,
-      customer: COUNTER_CUSTOMER,
+      customer: checkout.data.customer, // trimmed; e-mail and note: checked, not kept
       placedAt: today(),
       status: "pending",
       total: totals.total,

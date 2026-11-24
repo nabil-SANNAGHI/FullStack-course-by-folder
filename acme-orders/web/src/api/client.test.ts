@@ -9,6 +9,9 @@ test("reads products and places an order through the fake server", async () => {
   const products = await api.getProducts("acme-jp");
   assert.deepEqual(products.map((product) => product.name), ["Tea bowl"]);
   const order = await api.placeOrder("acme-jp", {
+    customer: "Hikari Bakery",
+    email: "orders@hikari.example",
+    note: "",
     lines: [{ productId: "p-500", quantity: 1 }],
   });
   assert.equal(order.id, "J-2003");

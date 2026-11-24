@@ -4,6 +4,8 @@ import { test } from "node:test";
 import { createFakeServer } from "./fake-server.ts";
 
 const post = (body: unknown) => ({ method: "POST", body: JSON.stringify(body) });
+// The checkout fields every order now carries (Section 2.8.7).
+const buyer = { customer: " Kiln Studio ", email: "kiln@example.com", note: "" };
 
 test("each tenant gets its own products and orders", async () => {
   const server = createFakeServer();
@@ -20,12 +22,12 @@ test("the server prices the order itself and ignores a total in the body", async
   const lines = [{ productId: "p-100", quantity: 2 }];
   const response = await server.fetch(
     "/api/tenants/acme-demo/orders",
-    post({ lines, total: { amountMinor: 1, currency: "USD" } }),
+    post({ ...buyer, lines, total: { amountMinor: 1, currency: "USD" } }),
   );
   assert.equal(response.status, 201);
   assert.deepEqual(await response.json(), {
     id: "A-1004",
-    customer: "Counter sale",
+    customer: "Kiln Studio",
     placedAt: "2026-11-23",
     status: "pending",
     total: { amountMinor: 3245, currency: "USD" }, // 2 x 1499 + 247 tax at 8.25%
@@ -91,4 +93,17 @@ test("orders can be searched and read one by one", async () => {
   // Another tenant's order is not found under this tenant.
   assert.equal((await server.fetch("/api/tenants/acme-jp/orders/A-1002")).status, 404);
   assert.deepEqual(server.requests.slice(0, 1), [`GET ${base}?q=BAY`]);
+});
+
+test("the server checks the checkout fields even when the form is skipped", async () => {
+  const server = createFakeServer();
+  const lines = [{ productId: "p-100", quantity: 1 }];
+  const response = await server.fetch(
+    "/api/tenants/acme-demo/orders",
+    post({ ...buyer, email: "kiln@", lines }), // as a script would send it
+  );
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { error: "Enter a valid e-mail address." });
+  const list = await (await server.fetch("/api/tenants/acme-demo/orders")).json();
+  assert.equal(list.length, 3); // nothing written
 });
