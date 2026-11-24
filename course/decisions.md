@@ -1506,3 +1506,21 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   aborted by the simulated unmount (signal consumed), so a fresh page logs two GETs;
   three readers log the same two as one reader. Tests assert relative to that and the
   text explains it. Full suite ran 6 times: 57/57 each time.
+
+## 2026-11-24 — Section 2.6.8: clinic cases and verified behavior
+
+- Cases follow the chapter plan (QueryClient in render, default retries in a test, a
+  function in a key, debugging method). Double submit in the same tick (2.6.5 note) is
+  not a case: it was observed only with back-to-back act() calls and 2.6.5 already
+  covers double submit; the plan does not list it.
+- Verified by runs (5.108.0, React 19.3.1, happy-dom 21.0.4): a QueryClient created in
+  the component body does not make an already mounted reader refetch (useBaseQuery
+  keeps the observer, bound to the first client, in useState), so the example shows the
+  real symptom instead: a reader mounted after the parent re-render starts
+  pending/fetching in the new empty cache (2 calls vs 1 with a module-level client;
+  staleTime 30_000 so the fixed drawer makes no background refetch). Default retries:
+  error after 7 s (rounded), 4 calls, still pending at 1 s; retry: false 0 s, 1 call
+  (identical across 2 runs; under 10 s, so the real time is shown). A function in a key
+  hashes to `null` (hashKey uses JSON.stringify with a plain-object replacer, checked in
+  query-core utils.js), so two readers collide; Map/class instances and per-render
+  Dates were not run and are not claimed.
