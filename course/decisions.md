@@ -2270,3 +2270,15 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   concept, so it is listed beside `<form>` and requestFormReset without that claim.
   MDN pages added: FormData, requestSubmit() (Section 2.8.2's fix) and the Progressive
   enhancement glossary entry (Section 2.8.4).
+
+## 2026-11-24 — Section 2.8.13 Answer Key
+
+- Solutions live in examples/2.8/solutions/ and import only ../dom.ts, ../fake-api.ts
+  and ../standard-schema.ts; ex-standard-validate.ts is written out in full (it is the
+  exercise) rather than re-exporting validate-form.ts.
+- ex-optimistic-ship.tsx uses one `shipped(list, id)` function as both the useOptimistic
+  reducer and the real state update, which keeps code lines within 90 characters.
+- Test output is shown through `sed -E 's/ \([0-9.]+ms\)$//; /duration_ms/d'` (as in
+  2.7.14), since per-test and total durations vary per run.
+- Prose 732 words; chapter total 6,581, leaving 19 words of headroom under the 6,600
+  plan target for the chapter review.
