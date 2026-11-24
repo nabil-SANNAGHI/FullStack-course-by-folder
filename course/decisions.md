@@ -1602,3 +1602,63 @@ re-run twice and matched; 51 file-titled blocks identical to their files.
 - Declined: cheat-sheet.tsx change (its one-mutation rules remain correct).
 - Declined: idempotency-key example (Part 07; fake API has no such parameter).
 - Declined: deepening other interview answers and the clinic (complete; no headroom).
+
+## 2026-11-24 — Chapter 2.7 plan (approved automatically)
+
+Plan: course/plans/chapter-2.7.md. Sections (book/02-react/): 2.7.1 Why this matters,
+objectives and prerequisites; 2.7.2 Suspense and use: suspending and fallbacks; 2.7.3
+Error boundaries and suspense queries; 2.7.4 Transitions and concurrent rendering;
+2.7.5 Deferred values with useDeferredValue; 2.7.6 Code splitting with lazy, and
+Activity; 2.7.7 View transitions: ViewTransition and addTransitionType; 2.7.8 Guided
+lab: order history with Suspense, error boundaries and deferred search; 2.7.9 Common
+mistakes and debugging clinic; 2.7.10 Exercises; 2.7.11 Interview questions; 2.7.12
+Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections); six instead of five is
+  a placement choice within the default ("one section per core concept"), because the
+  chapter owns ten term groups. Placement: Suspense, fallback, suspending and
+  use(promise) share 2.7.2; error boundary shares 2.7.3 with useSuspenseQuery and
+  QueryErrorResetBoundary (extra API glossary rows); transition, startTransition,
+  useTransition, concurrent rendering and tearing (term only, no demo; Chapter 2.9 shows
+  it) share 2.7.4; lazy and Activity share 2.7.6; ViewTransition and addTransitionType
+  share a brief 2.7.7 with merged steps 7-9.
+- Budget 6,600 prose words, section budgets as ceilings: core 3,000, interview 1,050
+  (10 questions, 80-100-word answers), Answer Key 700-770. The Part plan's 6,800 target
+  is not used; 6,600 is within 10% of it, so not a deviation.
+- No deviation from course/plans/part-02.md. Actions only named with Chapter 2.8;
+  useDeferredValue's CPU case (needs memo) only named with Chapter 2.10; tearing fix
+  (useSyncExternalStore) only named with Chapter 2.9. ViewTransition animations get no
+  pasted output (Part plan section 5): the text says how to see them in
+  `npm run dev:web`; the headless example shows only the committed DOM.
+- Examples: examples/2.7/dom.ts and fake-api.ts copied from 2.6 (fake API may gain one
+  search call), examples/2.7/promise-cache.ts (teaching promise cache for `use`),
+  examples/2.7/error-boundary.tsx (shared class boundary). Solutions in
+  examples/2.7/solutions/, compiler errors from examples/2.7/broken/. No installs.
+- Lab additions (additive, decided in automatic mode): fake server `GET .../orders?q=`
+  and `GET .../orders/:orderId`; client `getOrder` and search; queries
+  `orderSearchQuery`/`orderQuery` with keys under `queryKeys.orders(tenantId)` (empty
+  search uses that exact key so the optimistic row still shows);
+  web/src/orders/OrderDetails.tsx (lazy, useSuspenseQuery, inside ViewTransition, with
+  CSS including prefers-reduced-motion); the history boundary keyed by tenant id so a
+  tenant switch shows a fallback, never the old tenant's orders; App renders
+  OrderHistory in place of RecentOrders, and RecentOrders.tsx is deleted.
+- Verification 2026-11-24: react.dev blog React 19.3 (ViewTransition "in 19.3 it's
+  stable"; addTransitionType new; transitions render independently; useDeferredValue
+  stuck-value fix) and the references for Suspense, use, useTransition,
+  startTransition, useDeferredValue, lazy, Activity, ViewTransition, addTransitionType
+  and Component (URLs in the plan, section 6). Error boundaries: react.dev says "There
+  is currently no way to write an Error Boundary as a function component"; react 19.3.1
+  exports no error-boundary component or hook (checked the export list), so the
+  chapter writes a class. @types/react 19.3.0 index.d.ts (stable, not canary) types
+  ViewTransition, addTransitionType and Activity (`mode`, `name`); SuspenseProps has no
+  `defer` (experimental, not taught). TanStack Query 5.108.0 typings and source:
+  useSuspenseQuery drops enabled/throwOnError/placeholderData, `data` always defined,
+  throws only without cached data, clamps staleTime/gcTime to >= 1000 ms, cancellation
+  does not work, serial suspension in one component; QueryErrorResetBoundary `reset`
+  needed for retry (retryOnMount off until reset). A throwaway probe (deleted)
+  confirmed fallback then content under act, transitions keeping old UI with
+  isPending, plain updates hiding old content with `display: none !important`, a class
+  boundary catching a rejected `use`, lazy, Activity state kept with effects cleaned up,
+  ViewTransition committing without animation in happy-dom, the useDeferredValue
+  two-render log, and useSuspenseQuery error, reset and transition key change.
+  Unverified items are listed in the plan, section 6.

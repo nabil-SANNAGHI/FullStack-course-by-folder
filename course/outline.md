@@ -106,6 +106,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.6.12 Summary, cheat sheet and further reading (summary) -> 2.6.12-summary.md
   - 2.6.13 Answer Key (answer key) -> 2.6.13-answer-key.md
 - 2.7 Suspense, Transitions & Concurrent Rendering
+  - 2.7.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.7.01-why-this-matters.md
+  - 2.7.2 Suspense and use: suspending and fallbacks (core) -> 2.7.02-suspense-and-use.md
+  - 2.7.3 Error boundaries and suspense queries (core) -> 2.7.03-error-boundaries.md
+  - 2.7.4 Transitions and concurrent rendering (core) -> 2.7.04-transitions-concurrent.md
+  - 2.7.5 Deferred values with useDeferredValue (core) -> 2.7.05-use-deferred-value.md
+  - 2.7.6 Code splitting with lazy, and Activity (core) -> 2.7.06-lazy-and-activity.md
+  - 2.7.7 View transitions: ViewTransition and addTransitionType (core) -> 2.7.07-view-transitions.md
+  - 2.7.8 Guided lab: order history with Suspense, error boundaries and deferred search (guided lab) -> 2.7.08-lab-order-history.md
+  - 2.7.9 Common mistakes and debugging clinic (debugging clinic) -> 2.7.09-debugging-clinic.md
+  - 2.7.10 Exercises (exercises) -> 2.7.10-exercises.md
+  - 2.7.11 Interview questions (interview) -> 2.7.11-interview.md
+  - 2.7.12 Self-check quiz (quiz) -> 2.7.12-quiz.md
+  - 2.7.13 Summary, cheat sheet and further reading (summary) -> 2.7.13-summary.md
+  - 2.7.14 Answer Key (answer key) -> 2.7.14-answer-key.md
 - 2.8 Forms & Actions: useActionState, useOptimistic & Validation
 - 2.9 Client State Management at Scale
 - 2.10 Performance: React Compiler, Memoization & Profiling
