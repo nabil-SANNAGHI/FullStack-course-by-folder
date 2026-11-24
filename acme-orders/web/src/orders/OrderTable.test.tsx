@@ -105,3 +105,14 @@ test("a part outside its OrderTable throws a clear error", () => {
     message: "<OrderTable.Rows> must be used inside <OrderTable>",
   });
 });
+
+test("an optimistic order shows as Saving... and is marked busy", async () => {
+  const base = order("x", "Counter sale", "2026-11-23", 1_624); // newest, so row 1
+  const saving: Order = { ...base, optimistic: true };
+  const { container, unmount } = await render(table([...orders, saving]));
+  const row = container.querySelector("tbody tr");
+  assert.equal(row?.getAttribute("aria-busy"), "true");
+  assert.equal(row?.firstChild?.textContent, "Saving...");
+  assert.equal(container.querySelectorAll("tr[aria-busy]").length, 1);
+  await unmount();
+});

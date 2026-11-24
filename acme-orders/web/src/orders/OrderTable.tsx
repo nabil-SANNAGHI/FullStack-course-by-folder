@@ -10,6 +10,8 @@ export type Order = {
   readonly placedAt: string; // a calendar date, always in the ISO form "2026-11-20"
   readonly status: "pending" | "paid" | "shipped";
   readonly total: Money;
+  // Client-only: set on the row shown before the server confirms it (Section 2.6.5).
+  readonly optimistic?: true;
 };
 
 export type SortColumn = "placedAt" | "total" | "customer";
@@ -70,9 +72,10 @@ function SortHeader({ column, children }: SortHeaderProps) {
 
 function DefaultRow({ order }: { order: Order }) {
   const formatMoney = useFormatMoney();
+  // An optimistic row has no real id yet, and aria-busy says it is still changing.
   return (
-    <tr>
-      <td>{order.id}</td>
+    <tr aria-busy={order.optimistic}>
+      <td>{order.optimistic ? "Saving..." : order.id}</td>
       <td>{order.customer}</td>
       <td>{order.placedAt}</td>
       <td>{order.status}</td>

@@ -1476,3 +1476,33 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   mistake lives in early-return.tsx. The deprecation of prefetchQuery, fetchQuery and
   ensureQueryData is given as a version note (typings checked in
   hydration-Bwo9mbMU.d.ts).
+
+## 2026-11-24 — Section 2.6.7: lab choices
+
+- Fake server: `createFakeServer({ seed?, latencyMs = 0, failureRate = 0, random,
+  today })` returns `{ fetch, failNext, requests }`. Seed per tenant (`TenantSeed`:
+  orderPrefix, nextOrderNumber, products, orders; `demoSeed` holds the former App.tsx
+  products and demoOrders.ts orders, so new ids continue at A-1004 and J-2003). POST
+  body is `{ lines: [{ productId, quantity }] }`; the server prices lines from its own
+  catalog with `cartTotals` at 825 bps; the customer of a placed order is the fixed
+  "Counter sale" (the cart has no customer field). placedAt is the UTC date
+  (`toISOString().slice(0, 10)`), injectable as `today` for tests.
+- client.ts throws `ApiError(status, message)` for non-2xx and `TypeError` for a
+  response that fails the type guards. `OrderInput` lives in client.ts; the server
+  imports it as a type only.
+- Optimistic marker: `Order.optimistic?: true` (not `pending`, which is a status);
+  the row shows "Saving..." in the id cell with `aria-busy`. Mutation variables carry
+  `estimatedTotal` (the cart's total) for the optimistic row only; it is not sent.
+- staleTime: products 5 minutes, orders 10 seconds. main.tsx: latency 400 ms,
+  failureRate 0.1 (queries retry 3 times, so read errors are rare; place-order errors
+  are visible since mutations do not retry).
+- Test helpers in web/test/query.tsx (imports dom.ts first): `createTestQueryClient`
+  (retry false for queries and mutations), `withQuery(ui, { fetch?, client? })`,
+  `waitFor(done, maxTicks = 50)` (counts setTimeout(0) ticks inside act, no wall-clock
+  waits), `holdWrites(fetch)` (holds POSTs until `release()`; needed because with
+  latency 0 a whole mutation, including the invalidation refetch, completed inside one
+  `act(click)`, so the pending state was not observable otherwise).
+- Observed (real runs): under the test `render`'s StrictMode, the first query request is
+  aborted by the simulated unmount (signal consumed), so a fresh page logs two GETs;
+  three readers log the same two as one reader. Tests assert relative to that and the
+  text explains it. Full suite ran 6 times: 57/57 each time.
