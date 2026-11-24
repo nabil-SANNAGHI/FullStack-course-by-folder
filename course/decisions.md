@@ -2075,3 +2075,27 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   ("form state" -> "action state" in error messages). @types/react 19.3.0 overloads
   match `useActionState<OrderState, FormData>`.
 
+
+## 2026-11-24 — Section 2.8.4 choices
+
+- Examples as planned (submit-button.tsx with what-if a, pending-summary.tsx,
+  onsubmit-status.tsx, server-form-html.tsx) plus one extra, form-replay.tsx, so the
+  pre-hydration replay claim rests on a real run, not on reading react-dom's source.
+  No compiler-error example was needed.
+- react.dev useFormStatus reference fetched 2026-11-24: `pending` is true for an Action
+  or "a Transition from onSubmit"; caveats (parent form only; not the form rendered in
+  the same component); no mention of progressive enhancement or versions.
+  @types/react-dom 19.3.0: `FormStatusPending | FormStatusNotPending` (method typed
+  `string`, not "get" | "post").
+- Verified 2026-11-24 (React 19.3.1, happy-dom 21.0.4): `pending` true and `data` set
+  for an onSubmit + startTransition submission, and the field is not reset; a hook in
+  the form's own component never re-renders on submit; only status readers re-render.
+- renderToString (react-dom/server 19.3.1): a URL action prints the URL; a function
+  action prints `action="javascript:throw new Error('React form unexpectedly
+  submitted.')"` (server wording; the client DOM guard seen in 2.8.2 reads "A React form
+  was unexpectedly submitted...") plus an inline script that queues submissions in
+  `document.$$reactFormReplay` (form, submitter, FormData). Running that script in
+  happy-dom, clicking before hydrateRoot, then hydrating ran the action (react-dom's
+  client replays the queue; not documented on react.dev, so the section calls it
+  19.3.1 internals in a version note). Browser behavior with JavaScript disabled is not
+  claimed beyond "nothing reaches a server" (the action has no URL).
