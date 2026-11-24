@@ -1670,3 +1670,32 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   named); the section numbers are those in the chapter plan. The "testing suspending
   components headlessly" objective points to 2.7.8 (the lab's tests), the only place
   the plan puts suspense tests as a step.
+
+## 2026-11-24 — Section 2.7.2 choices
+
+- examples/2.7/fake-api.ts = examples/2.6/fake-api.ts plus
+  `searchOrders(tenantId, text, signal?)`: case-insensitive match of `text` against
+  `"<id> <customer>"`, logged as `searchOrders <tenant> "<text>"`. Later sections use it
+  as is.
+- examples/2.7/promise-cache.ts exports `cached<T>(key, load): Promise<T>` (one promise
+  per string key; `load` called once per key; rejections stay cached) and
+  `clearCache()`.
+- promise-in-render.tsx runs without `act` (sets `IS_REACT_ACT_ENVIRONMENT` to false):
+  inside `act`, the uncached-promise component stopped after 3 renders and 3 calls
+  (probe, not quoted), while without `act` React kept retrying (a new request every
+  ~50 ms) as an app would. Without `act` the fixed component still showed its fallback
+  at 200 ms and the data at 400 ms although the data arrived at 50 ms; the text
+  attributes this to reveal throttling (react.dev Suspense, one reveal per 300 ms). Render/call counts vary by about one per run; the text says so.
+- React 19.3.1 printed no "suspended by an uncached promise" warning in that run: the
+  development warning in react-dom fires only when a component is replayed within one
+  render attempt with a different promise (trackUsedThenable), which this example does
+  not trigger. The text states only that no warning was printed.
+- `use` inside try/catch reproduced headlessly: added examples/2.7/use-in-try-catch.tsx
+  (not in the plan's example list); its output is the caught "Suspense Exception"
+  message plus React's console.error, captured with `2>&1 | fold -s -w 90`.
+- Reveal throttling is stated only through the no-`act` run; `act` flushed the nested
+  reveals 100 ms apart in nested-boundaries.tsx, so no timing claim is made there.
+- React DevTools Suspense inspection not named (not verified); the diagnosis uses the
+  Network panel and a render log. examples/2.7/broken/ not created yet (no compiler
+  error in 2.7.2).
+
