@@ -121,6 +121,19 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.7.13 Summary, cheat sheet and further reading (summary) -> 2.7.13-summary.md
   - 2.7.14 Answer Key (answer key) -> 2.7.14-answer-key.md
 - 2.8 Forms & Actions: useActionState, useOptimistic & Validation
+  - 2.8.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.8.01-why-this-matters.md
+  - 2.8.2 Actions and the form action prop (core) -> 2.8.02-actions-and-forms.md
+  - 2.8.3 useActionState: results, errors and pending state (core) -> 2.8.03-use-action-state.md
+  - 2.8.4 useFormStatus and progressive enhancement (core) -> 2.8.04-form-status-progressive.md
+  - 2.8.5 Optimistic UI with useOptimistic (core) -> 2.8.05-use-optimistic.md
+  - 2.8.6 Schema validation with Zod and Standard Schema (core) -> 2.8.06-schema-validation.md
+  - 2.8.7 Guided lab: a validated checkout form with optimistic feedback (guided lab) -> 2.8.07-lab-checkout-form.md
+  - 2.8.8 Common mistakes and debugging clinic (debugging clinic) -> 2.8.08-debugging-clinic.md
+  - 2.8.9 Exercises (exercises) -> 2.8.09-exercises.md
+  - 2.8.10 Interview questions (interview) -> 2.8.10-interview.md
+  - 2.8.11 Self-check quiz (quiz) -> 2.8.11-quiz.md
+  - 2.8.12 Summary, cheat sheet and further reading (summary) -> 2.8.12-summary.md
+  - 2.8.13 Answer Key (answer key) -> 2.8.13-answer-key.md
 - 2.9 Client State Management at Scale
 - 2.10 Performance: React Compiler, Memoization & Profiling
 - 2.11 Accessibility, Styling & Design Systems

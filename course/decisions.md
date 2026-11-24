@@ -1968,3 +1968,59 @@ normalizing durations, hashes and sizes; 48 file-titled blocks identical to thei
 - Declined: a Strict Mode variant of lazy-in-component.tsx (same result in a probe; the
   book makes no Strict Mode claim).
 - Declined: updating Chapter 2.1.7's index.html/tsconfig blocks (they show 2.1's state).
+
+## 2026-11-24 — Chapter 2.8 plan (approved automatically)
+
+Plan: course/plans/chapter-2.8.md. Sections (book/02-react/): 2.8.1 Why this matters,
+objectives and prerequisites; 2.8.2 Actions and the form action prop; 2.8.3
+useActionState: results, errors and pending state; 2.8.4 useFormStatus and progressive
+enhancement; 2.8.5 Optimistic UI with useOptimistic; 2.8.6 Schema validation with Zod
+and Standard Schema; 2.8.7 Guided lab: a validated checkout form with optimistic
+feedback; 2.8.8 Common mistakes and debugging clinic; 2.8.9 Exercises; 2.8.10 Interview
+questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further reading;
+2.8.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections). Placement: Action,
+  form action prop, formAction, automatic reset and requestFormReset share 2.8.2;
+  useFormStatus and progressive enhancement share 2.8.4; schema validation in forms
+  and Standard Schema (two glossary rows) share 2.8.6.
+- Budget 6,600 prose words, section budgets as ceilings: core 3,000, interview 1,050
+  (10 questions, 80-100-word answers), Answer Key 700-770. Part plan target 6,500;
+  6,600 is within 10%, so not a deviation.
+- No deviation from course/plans/part-02.md. Server Actions/"use server": Chapter 3.6
+  forward reference only, no code (`permalink` named once). Zod basics: one-paragraph
+  refresher with "see Chapter 1.12". Error accessibility: Chapter 2.11 (labels only).
+  Controlled/uncontrolled cited from 2.3.5 and extended. useOptimistic is compared with
+  Section 2.6.5's cache and variables ways without re-teaching them; the 2.6 double-
+  submit ref guard is cited and applied to form Actions (clinic case 1, lab).
+- Standard Schema types: zod 4.6.7 declares StandardSchemaV1 but does not export it
+  publicly, so examples/2.8/standard-schema.ts and the lab's web/src/checkout/
+  validate.ts copy the consumer subset of the spec (allowed by standardschema.dev) as
+  plain types; @standard-schema/spec is not installed.
+- Install plan (exact pins): zod 4.6.7 (no dependencies). Section 2.8.6: root
+  devDependencies, `npm install -E -D zod@4.6.7`; Section 2.8.7: acme-orders
+  dependencies, `npm install -E zod@4.6.7` from acme-orders/. 2.8.6 updates the Zod row
+  in course/versions.md.
+- Lab additions (additive, decided in automatic mode): web/src/checkout/validate.ts;
+  OrderInput and PlaceOrderVariables gain the customer; the fake server validates the
+  customer fields with the shared checkoutSchema and stores the customer; Cart.tsx
+  renders CheckoutForm in place of its "Place order" button (Cart's place-order tests
+  move or adapt); CheckoutForm calls usePlaceOrder().mutateAsync inside its
+  useActionState action, so the shared cache's optimistic row stays alongside the
+  form's useOptimistic summary.
+- Verification 2026-11-24: react.dev useActionState (3-value return with isPending,
+  permalink, queued calls, must run in an Action/transition), useOptimistic,
+  useFormStatus, `<form>` (function action in a transition; reset also after a returned
+  validation error; formAction; submitter in FormData), requestFormReset, and the 19.3
+  changelog (onReset after automatic reset, `submitter` in submit events, "action
+  state" error wording, form-status reset fix); URLs in the plan, section 6. Typings in
+  @types/react(-dom) 19.3.0 match. npm: zod 4.6.7 exists (2026-10-12, latest),
+  @standard-schema/spec latest 1.1.0 (2025-12-15, defines StandardJSONSchemaV1). The
+  zod 4.6.7 tarball implements StandardSchemaV1 and StandardJSONSchemaV1 (`"~standard"`
+  keys validate, vendor "zod", version 1, jsonSchema; validate returns issues with
+  path). A throwaway probe (deleted) confirmed requestSubmit/click submit, FormData with
+  the submitter, isPending, useFormStatus pending/data, automatic reset of uncontrolled
+  fields (also after a returned error) with onReset firing for a client action,
+  controlled fields kept, two same-task submissions queued and run in order,
+  useOptimistic revert on a thrown error, and the outside-transition warnings for
+  setOptimistic and dispatchAction. Unverified items are listed in the plan, section 6.
