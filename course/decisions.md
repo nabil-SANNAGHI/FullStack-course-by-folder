@@ -1564,3 +1564,15 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   without `<StrictMode>`; the call log drops the tenant (one tenant) to keep output
   lines under 90 characters. The lab's fake server is named in the summary only.
 - No glossary rows (no new terms).
+
+## 2026-11-24 — Section 2.6.13 choices
+
+- ex-waterfall-fix.tsx rounds times down (Math.floor) to 50 ms instead of to the
+  nearest 50: raw times sit 3-27 ms above each 50 ms step (for example 476 ms), so
+  nearest rounding flipped between runs; rounding down is stable (3 runs identical).
+  Nested shows at 450 ms (plan note's probe said 500 with nearest rounding).
+- ex-mark-shipped.tsx and ex-optimistic-note.tsx use small in-file servers (fake-api.ts
+  has no ship or notes endpoint), as the 2.6.9 notes planned; the other solutions
+  import ../fake-api.ts. Test outputs include node:test durations, which vary per run.
+- Prose kept to 734 words so the chapter ends at 6,482, under the 6,550 limit set to
+  leave review headroom. No glossary rows.
