@@ -1899,3 +1899,15 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   book, 6/10 on this run), so Q2 states the growth without numbers.
 - Q7 (tearing) and follow-up 7 (context cannot tear) are reasoning from the 2.7.4
   definition, not shown by a run, as the plan allows (term only; fix in Chapter 2.9).
+
+## 2026-11-24 — Section 2.7.12 quiz
+
+- Nine questions (plan count), three "what does this print" files in examples/2.7/quiz/
+  that vary the chapter's examples instead of repeating them: q1-nested.tsx reverses
+  nested-boundaries.tsx (slow outer sibling, fast nested list) so the question tests
+  that a nested boundary cannot reveal inside a suspended parent; q3-heading.tsx adds a
+  heading outside the boundary so plain update vs transition also tests that a
+  transition holds parts that do not suspend; q5-deferred.tsx combines initialValue
+  with one typed update. Each was run three times with identical output.
+- Not quizzed, to stay at 146 prose words (ceiling 150): tearing and concurrent
+  rendering purity (interview Q6-Q7 cover them). Answer notes in the chapter plan.

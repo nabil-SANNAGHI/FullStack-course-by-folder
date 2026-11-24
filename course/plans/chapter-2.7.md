@@ -950,3 +950,57 @@ no new example files are needed.
 10. CSS hiding keeps the subtree mounted with its effects running (2.7.6 trade-offs), so
     it suits a hidden part that must keep a subscription or timer live and is cheap to
     keep; Activity stops effects, and unmounting frees the most memory but loses state.
+
+### Quiz answer notes (2.7.12 writer, 2026-11-24)
+
+Code questions were run from the repository root with Node 26.13.1, React 19.3.1 and
+happy-dom 21.0.4 (three runs each, identical); the output below is real (2.7.14 re-runs
+them and pastes it with the command line).
+
+1. Code: examples/2.7/quiz/q1-nested.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.7/quiz/q1-nested.tsx
+   100 ms: <p>loading page</p>
+   ```
+   Intended answer: only the outer fallback. Explanation: the nested boundary sits
+   inside the outer one, whose Header is still suspended (150 ms), so the settled
+   orders cannot show until the outer boundary reveals (2.7.2, nested-boundaries.tsx).
+2. React compares promises by identity: a new promise each render is a new pending
+   read, so the component suspends again on every retry, showing the fallback forever
+   and starting a request per render (2.7.2, promise-in-render.tsx); cache it (outside
+   render, promise-cache.ts, or TanStack Query).
+3. Code: examples/2.7/quiz/q3-heading.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.7/quiz/q3-heading.tsx
+   plain: <h2>A-1002</h2><p style="display: none !important;">Ada</p><i>loading</i>
+   transition: <h2>A-1001</h2><p>Ada</p>
+   ```
+   Intended answer: the plain update commits the new heading at once and hides the old
+   content beside the fallback; the transition keeps the whole old screen, heading
+   included, until the new data is ready. Explanation: a transition is held as one
+   update; parts that do not suspend wait too (2.7.2 suspend-again.tsx, 2.7.4
+   tabs-transition.tsx).
+4. Errors in event handlers, async code outside render (setTimeout, a rejected
+   promise not read in render), and errors in the boundary itself. For a handler
+   error: store it in state and throw it during render (2.7.3, handler-error.tsx).
+5. Code: examples/2.7/quiz/q5-deferred.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.7/quiz/q5-deferred.tsx
+   q=mug d= | q=mug d=mug | q=mugs d=mug | q=mugs d=mugs
+   ```
+   Intended answer: four renders. Explanation: the first render uses initialValue "",
+   then a background render uses "mug"; the typed update renders first with the old
+   deferred value, then a background render catches up (2.7.5, deferred-log.tsx).
+6. The boundary's Try again is not connected to QueryErrorResetBoundary's `reset`, so
+   the query's error is not cleared and the next render throws the cached error again
+   without fetching (2.7.3, suspense-query.tsx; fix: `onReset={reset}`).
+7. `lazy` returns a new component type each call; called inside a component, every
+   parent render makes a new type, so React shows the fallback again and calls the
+   loader again (2.7.6, lazy-in-component.tsx; state was kept in 19.3.1, see the
+   version note there).
+8. State (and DOM) is kept; effects are cleaned up while hidden and set up again when
+   shown (2.7.6, activity-tabs.tsx); conditional rendering loses the state.
+9. Only updates React runs as transitions (startTransition, useDeferredValue, Suspense
+   reveals); plain setState makes no `startViewTransition` call. `addTransitionType`
+   inside `startTransition` tags the transition so CSS (`:active-view-transition-type`)
+   or a type-to-class map picks the animation (2.7.7, view-transition.tsx).
