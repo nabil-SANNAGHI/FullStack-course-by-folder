@@ -778,3 +778,30 @@ Not verified yet (writers must check before relying on them):
 
 (Exercise solution notes, interview follow-up notes and quiz answer notes are added
 here by the 2.6.9, 2.6.10 and 2.6.11 writers.)
+
+### Exercise solution notes (2.6.9 writer, 2026-11-24; each probed with a throwaway run)
+
+- Guided 1 (examples/2.6/solutions/ex-order-query.tsx): `orderKeys.all/detail` factory
+  and `orderQuery(tenantId, orderId)` with `queryOptions`, queryFn `api.getOrder`;
+  three readers (A-1001, A-1002, A-1001) mounted together log 2 requests.
+- Guided 2 (ex-stale-time.tsx): Products with `staleTime: 30_000`; mount, unmount,
+  remount on one client: staleTime 0 makes 2 calls, 30_000 makes 1.
+- Independent 1 (ex-mark-shipped.tsx): fake-api.ts has no ship endpoint, so the file
+  holds a tiny in-file server (getOrders, getOrder, shipOrder); useMutation onSuccess
+  `client.setQueryData(detailKey(order.id), order)` then returns
+  `client.invalidateQueries({ queryKey: listKey, exact: true })`; log: getOrders,
+  getOrder, shipOrder, getOrders; detail shows shipped before the list does.
+- Independent 2 (ex-retry-button.tsx, ex-retry-button.test.tsx): `isError` renders the
+  message and a Retry button calling `refetch`; test with `createFakeApi({ failures: 1 })`
+  and `retry: false`: error text, click Retry, "2 products", `api.calls === 2`.
+- Challenge 1 (ex-optimistic-note.tsx, ex-optimistic-note.test.tsx): in-file notes API
+  with failNext; onMutate cancelQueries, snapshot, append; onError restore; onSettled
+  invalidate. Test needs `await act(() => sleep(2))` after the click before asserting
+  the optimistic item (onMutate does not run within the click's act); then success
+  keeps ["first", "second"], failure restores ["first"] (passed 3 of 3 runs).
+- Challenge 2 (ex-waterfall-fix.tsx): in-file `get(name, value)` with 100 ms latency
+  logging start times (rounded to 50); nested customer -> lines -> shipment (shipment id
+  from lines) vs hoisted customer + lines with shipment `enabled` on lines, plus hover
+  prefetch `query(customer)`, `query(lines).then(l => query(shipQ(l.shipmentId)))`,
+  staleTime 30_000; hover, 150 ms, click. Observed: nested starts 150/250/400, shown
+  500; fixed starts 0/0/100, shown 200 (50 ms after the click).

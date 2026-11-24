@@ -1524,3 +1524,11 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   hashes to `null` (hashKey uses JSON.stringify with a plain-object replacer, checked in
   query-core utils.js), so two readers collide; Map/class instances and per-render
   Dates were not run and are not claimed.
+
+## 2026-11-24 — Section 2.6.9: exercise solution files
+
+- Independent 1, Challenge 1 and Challenge 2 need endpoints fake-api.ts lacks (ship an
+  order, notes, customer/lines/shipment), so their solutions define a tiny in-file fake
+  server instead of changing fake-api.ts (the plan allows copying a small fake API).
+  Guided 1, Guided 2 and Independent 2 import `../fake-api.ts`.
+
