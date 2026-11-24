@@ -2099,3 +2099,28 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   client replays the queue; not documented on react.dev, so the section calls it
   19.3.1 internals in a version note). Browser behavior with JavaScript disabled is not
   claimed beyond "nothing reaches a server" (the action has no URL).
+
+## 2026-11-24 — Section 2.8.5 choices
+
+- Examples as planned: optimistic-like.tsx (what-if b), optimistic-notes.tsx (what-if
+  c), optimistic-outside.tsx (what-if a), optimistic-vanish.tsx (mistake). No
+  compiler-error example was needed. Each ran three times with identical output.
+- react.dev useOptimistic reference re-fetched 2026-11-24: signature, value/updater/
+  reducer, setter inside an Action (Action props need no startTransition), same-render
+  convergence, thrown error ends the transition and shows `value`, reducer re-run when
+  `value` changes while pending, updater sees only the transition-start state. The
+  page quotes the warning as "...outside a Transition or Action..."; react 19.3.1
+  prints it lower-case ("outside a transition or action. To fix, move the update to an
+  action, or wrap with startTransition."). The section quotes the real output and
+  notes the case difference in a version note.
+- Verified 2026-11-24 (React 19.3.1, happy-dom 21.0.4), answering the plan's open
+  items: real state set after an `await` inside a form Action without its own
+  startTransition is committed early, and the still-pending optimistic updater is
+  re-applied on the new base (render `likes 11, shown 12`, then `11, 11`); wrapped in
+  startTransition it converges in one render (`likes 11, shown 11`). The reducer form
+  re-ran when the base list changed from an urgent update while pending (colleague's
+  note appeared under the pending note). Never updating the real state makes the
+  optimistic item vanish at the Action's end (`shown [Gift wrap, Fragile]` then
+  `[Gift wrap]`).
+- The realistic example keeps notes in useState and uses useActionState only for the
+  error message, so the after-await caveat is visible; failure is returned as state.
