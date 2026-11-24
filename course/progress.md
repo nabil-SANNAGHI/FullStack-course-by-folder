@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.8.1
+Next: 2.8.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -100,6 +100,7 @@ Update this file at the end of every writing session.
 | 2026-11-24 | 2.7.12 | book/02-react/2.7.12-quiz.md | Quiz: 9 numbered questions, no answers (answers in 2.7.14); 3 "what does this print" files in examples/2.7/quiz/ shown without output: q1-nested.tsx (slow outer sibling holds a fast nested boundary: "loading page" at 100 ms), q3-heading.tsx (plain update vs startTransition with a heading outside the boundary), q5-deferred.tsx (useDeferredValue with initialValue, one update: 4-entry render log); each run 3 times, identical; 6 short-answer questions (promise identity for use, what boundaries miss, suspense-query reset, lazy at module level, Activity hidden state/effects, ViewTransition and addTransitionType); 146 prose words (ceiling 150); chapter running total 5,646; typecheck:examples passes; no terms; answer notes in chapter plan |
 | 2026-11-24 | 2.7.13 | book/02-react/2.7.13-summary.md | Summary of 2.7.2-2.7.8, cheat sheet (examples/2.7/cheat-sheet.tsx: use with a cached promise, Boundaries = QueryErrorResetBoundary + ErrorBoundary(onReset) + Suspense, useSuspenseQuery with tenant and text in the key, useDeferredValue search with Updating..., useTransition open into a mounted boundary with addTransitionType and ViewTransition, module-level lazy, Activity hiding the field, TenantPage keyed by tenant, failed request then Try again; run 3 times, identical output; typecheck:examples passes), further reading (15 pages: 11 react.dev, 3 TanStack Query v5, 1 MDN; each fetched 2026-11-24) in 5 bullets; 181 prose words (ceiling 200); chapter running total 5,827; no terms |
 | 2026-11-24 | 2.7.14 | book/02-react/2.7.14-answer-key.md | Answer Key: 9 quiz answers (quiz files q1, q3, q5 re-run 3 times, output matches the plan notes), six solutions in examples/2.7/solutions/ (ex-use-product, ex-try-again, ex-pending-tabs, ex-deferred-search + .test, ex-lazy-retry, ex-orders-dashboard; each run 3 times, identical output; test durations stripped with sed), 10 interview follow-up notes; code and output inserted by script from the files and real runs; typecheck:examples passes; 766 prose words (budget 700-770); chapter total 6,593 (ceiling 6,600); no terms. Chapter left in progress for review |
+| 2026-11-24 | 2.8.1 | book/02-react/2.8.01-why-this-matters.md | Chapter heading, version box (plan section 5, incl. Zod 4.6.7 and Standard Schema spec 1.1.0 types copied, not installed), scenario (counter checkout after 2.7: double-click on a slow connection placed two orders; e-mail typo caught only by the server's generic 400 and the form cleared every field; no pending sign for two seconds; per-form hand-written isSubmitting/error/useEffect bookkeeping; client rules drifted from the server's, 120-character note accepted then rejected), 6 one-line objectives (2.8.2-2.8.7), prerequisites (2.3.4, 2.3.5, 2.4.4, 2.6.5, 2.7.3, 2.7.4; Chapters 1.6, 1.7, 1.12); 346 prose words (ceiling 350); no terms, no examples |
 
 ## Chapters
 
@@ -134,7 +135,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.5 | Context, Composition & Component Patterns | complete |
 | 2.6 | Server State & Data Fetching | complete |
 | 2.7 | Suspense, Transitions & Concurrent Rendering | complete |
-| 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | planned |
+| 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | in progress |
 | 2.9 | Client State Management at Scale | not started |
 | 2.10 | Performance: React Compiler, Memoization & Profiling | not started |
 | 2.11 | Accessibility, Styling & Design Systems | not started |
