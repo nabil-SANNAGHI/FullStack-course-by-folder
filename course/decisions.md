@@ -1911,3 +1911,12 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   with one typed update. Each was run three times with identical output.
 - Not quizzed, to stay at 146 prose words (ceiling 150): tearing and concurrent
   rendering purity (interview Q6-Q7 cover them). Answer notes in the chapter plan.
+
+## 2026-11-24 — Section 2.7.13 cheat sheet
+
+- examples/2.7/cheat-sheet.tsx waits with one `act` per network step when a transition
+  suspends twice (the lazy chunk, then the order query): a probe with a single
+  `act(() => sleep(150))` left "Opening order..." on screen, because act renders the
+  retry after the chunk only when the act call ends. The comment in the file says so;
+  this is a test-environment detail, not app behavior. Probes were temporary copies,
+  deleted and not quoted.

@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.7.13
+Next: 2.7.14
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -98,6 +98,7 @@ Update this file at the end of every writing session.
 | 2026-11-24 | 2.7.10 | book/02-react/2.7.10-exercises.md | Six exercises (2 guided, 2 independent, 2 challenge) in prose callouts; all six solutions probed with throwaway runs in examples/2.7/solutions/ (deleted), notes in the chapter plan; 198 prose words (ceiling 200); chapter running total 4,450; no terms |
 | 2026-11-24 | 2.7.11 | book/02-react/2.7.11-interview.md | Interview: 10 questions in `::: interview` callouts (Suspense and what suspends, caching the promise for `use`, what error boundaries catch and why classes, suspense queries with reset boundaries and retries, transitions with Suspense, concurrent rendering and purity, tearing, useTransition vs useDeferredValue vs debouncing, lazy and its costs, Activity vs conditional rendering), model answers 80-83 words (average 82) citing the chapter's example files, each with a follow-up; 1,050 prose words (ceiling 1,050); chapter running total 5,500; no new examples (all 26 example runs of 2.7.2-2.7.9 repeated; outputs unchanged except promise-in-render.tsx's run-varying counts, not quoted); no terms; follow-up notes for 2.7.14 in chapter plan |
 | 2026-11-24 | 2.7.12 | book/02-react/2.7.12-quiz.md | Quiz: 9 numbered questions, no answers (answers in 2.7.14); 3 "what does this print" files in examples/2.7/quiz/ shown without output: q1-nested.tsx (slow outer sibling holds a fast nested boundary: "loading page" at 100 ms), q3-heading.tsx (plain update vs startTransition with a heading outside the boundary), q5-deferred.tsx (useDeferredValue with initialValue, one update: 4-entry render log); each run 3 times, identical; 6 short-answer questions (promise identity for use, what boundaries miss, suspense-query reset, lazy at module level, Activity hidden state/effects, ViewTransition and addTransitionType); 146 prose words (ceiling 150); chapter running total 5,646; typecheck:examples passes; no terms; answer notes in chapter plan |
+| 2026-11-24 | 2.7.13 | book/02-react/2.7.13-summary.md | Summary of 2.7.2-2.7.8, cheat sheet (examples/2.7/cheat-sheet.tsx: use with a cached promise, Boundaries = QueryErrorResetBoundary + ErrorBoundary(onReset) + Suspense, useSuspenseQuery with tenant and text in the key, useDeferredValue search with Updating..., useTransition open into a mounted boundary with addTransitionType and ViewTransition, module-level lazy, Activity hiding the field, TenantPage keyed by tenant, failed request then Try again; run 3 times, identical output; typecheck:examples passes), further reading (15 pages: 11 react.dev, 3 TanStack Query v5, 1 MDN; each fetched 2026-11-24) in 5 bullets; 181 prose words (ceiling 200); chapter running total 5,827; no terms |
 
 ## Chapters
 
