@@ -1699,3 +1699,33 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   Network panel and a render log. examples/2.7/broken/ not created yet (no compiler
   error in 2.7.2).
 
+
+## 2026-11-24 — Section 2.7.3 choices
+
+- examples/2.7/error-boundary.tsx (shared by later 2.7 examples and solutions): class
+  `ErrorBoundary` with props `fallback: (error: Error, reset: () => void) => ReactNode`,
+  optional `onReset` (called before clearing the error; used for TanStack Query's
+  `reset`), optional `onError(error, info)` called from `componentDidCatch`, and
+  `children`; state `{ error: Error | null }`; non-Error thrown values are wrapped in an
+  Error. Resetting from outside uses a `key` on the boundary (no `resetKeys` prop).
+- render-error.tsx runs without `act` (`IS_REACT_ACT_ENVIRONMENT` false, sleeps instead):
+  inside `act`, React 19.3.1 rethrew the uncaught render error into the script (the
+  `onUncaughtError` root option was not called), which is not what an app sees. Without
+  `act`, `onUncaughtError` and `onCaughtError` logged one line each and the uncaught case
+  left the container empty.
+- Console output of caught errors: suspense-query.tsx and handler-error.tsx replace
+  React's default report with one line via `onCaughtError` (said in the text);
+  root-boundary-only.tsx keeps the default report and the book quotes the real
+  "The above error occurred in the <OrderDrawer> component." line, filtered with
+  `2>&1 | grep -E '^(root|per|The)'` (stack lines omitted).
+- Handler errors: React 19.3.1 calls `reportError` for a throwing event listener
+  (react-dom executeDispatch -> reportGlobalError, checked in the development build);
+  handler-error.tsx captures it with a window "error" listener that calls
+  `preventDefault()` so happy-dom does not print the stack.
+- What-if a (Try again without QueryErrorResetBoundary's reset) lives in
+  suspense-query.tsx: observed error again, no new request (calls 1). So clinic case 3
+  in 2.7.9 uses the plan's replacement (a boundary without a reset key that stays in
+  error after the tenant changes; fix `key={tenant.id}`).
+- Broken file: examples/2.7/broken/boundary-state.tsx (state typed `{ error: Error }`
+  initialised with null: TS2322), with examples/2.7/broken/tsconfig.json copied from
+  2.6/broken.
