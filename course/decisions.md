@@ -1755,3 +1755,19 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   batched. The section states both and does not demonstrate either.
 - React DevTools Profiler priority labels not named (not verified); diagnosis uses a
   render log. The after-`await` caveat is prose only (Chapter 2.8 owns Actions).
+
+## 2026-11-24 — Section 2.7.5 choices
+
+- Examples: deferred-log.tsx (smallest; what-if b), deferred-search.tsx (realistic;
+  what-ifs a and c), deferred-object.tsx (mistake: 3 unrelated clicks gave 6 renders
+  with `useDeferredValue({ text })`, 3 with the primitive). Section prose was generated
+  from a template that inserts files and real runs.
+- What-if c (two quick keystrokes) wraps each keystroke in its own `act` with a 10 ms
+  sleep. With both keystrokes inside one `act`, React rendered only the last value and
+  requested only "li" (act defers the background render to the end of its scope),
+  which is not what a browser does between keystrokes; that variant is not quoted.
+  With one `act` per keystroke the requests were "", "l", "li", stable over 3 runs.
+- deferred-search.tsx prints the result region as text (opacity, children, "(hidden)"
+  for React's `display: none`) so output lines stay under 90 characters.
+- The 19.3 stuck-value fix is stated as the changelog words only; not reproduced.
+
