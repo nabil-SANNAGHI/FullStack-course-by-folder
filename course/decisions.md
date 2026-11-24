@@ -1532,3 +1532,15 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   server instead of changing fake-api.ts (the plan allows copying a small fake API).
   Guided 1, Guided 2 and Independent 2 import `../fake-api.ts`.
 
+
+## 2026-11-24 — Section 2.6.10 choices
+
+- Interview answers are 80-82 words (average 80), the low end of the plan's 80-100, so
+  the section fits its 1,050-word ceiling (1,045). Answers cite example files under
+  examples/2.6/ with outputs re-run on 2026-11-24 (unchanged); no new example files.
+  Lab facts (`withQuery`, the "Saving..." row, StrictMode's two GETs) are cited in prose
+  only.
+- Plan questions 1, 3, 5, 6 and 9 were shortened in wording (same topics) to save words.
+- Follow-up 7 relies on mutation `scope` (5.108.0 typings: same `scope.id` runs
+  serially); the overlapping-rollback race in Q7 is stated as reasoning from the
+  snapshot pattern, not shown by a run.

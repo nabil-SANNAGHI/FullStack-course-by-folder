@@ -805,3 +805,46 @@ here by the 2.6.9, 2.6.10 and 2.6.11 writers.)
   prefetch `query(customer)`, `query(lines).then(l => query(shipQ(l.shipmentId)))`,
   staleTime 30_000; hover, 150 ms, click. Observed: nested starts 150/250/400, shown
   500; fixed starts 0/0/100, shown 200 (50 ms after the click).
+
+### Interview follow-up notes (2.6.10 writer, 2026-11-24)
+
+Every example cited in 2.6.10 was re-run with Node 26.13.1 on 2026-11-24 and its output
+matched the book sections. 2.6.13 writes each answer in 2-3 sentences; no new example
+files are needed.
+
+1. Tenants a user may open: server state (2.6.2 table), because the server decides
+   access; the selected tenant among them is client state. The server re-checks access
+   on every request (Part 08), so the client list is only a display copy.
+2. An effect fetch that stays needs cleanup: an ignore flag or an AbortController abort,
+   so a late answer for an old input is never shown (Section 2.4.3); `<StrictMode>`
+   mounts twice in development (Section 2.4.2), which exposes missing cleanup. Fine for
+   one read in a small app (2.6.2 trade-offs).
+3. Object property order does not matter: hashKey sorts plain-object keys before
+   `JSON.stringify` (query-core 5.108.0 utils.js; Query Keys guide), so `{ a, b }` and
+   `{ b, a }` hash the same. Array order matters: `["a", "b"]` and `["b", "a"]` are two
+   entries.
+4. `staleTime: Infinity`: data never goes stale by time, so mount, focus and reconnect
+   do not refetch (stale-time.tsx at 30_000 already showed 1 call); `invalidateQueries`
+   still marks it stale and refetches active readers (2.6.4). gcTime still removes it
+   once unused.
+5. Count requests in the fake API: order-queries.tsx printed calls: 1 for two readers;
+   the lab test "three readers of one key make the same requests as one reader"
+   compares the request log of three readers with that of one.
+6. A promise returned from a mutation callback is awaited, so the mutation stays
+   `pending` until the refetch settles and `isPending` covers the window in which the
+   list is still old; optimistic-order.tsx showed `error` only after the refetch
+   settled (2.6.5).
+7. Overlapping optimistic writes: give them the same `scope.id` so they run one after
+   another (5.108.0 typings: "Mutations sharing the same `scope.id` run serially"), or
+   roll back by removing only your own optimistic row instead of restoring a whole
+   snapshot, and let `onSettled` invalidation bring the server's truth.
+8. `disabled={isPending}` stops a second click on this client (mutation-basic.tsx:
+   placeOrder 2 without the guard, 1 with it); other tabs and network retries need an
+   idempotency key checked by the server (Part 07).
+9. Prefetching is wasteful for every rendered row (bandwidth for unused data) and when
+   its staleTime differs from the reader's: prefetch-on-hover.tsx with staleTime 0 made
+   2 requests, with 30_000 one. It uses the same tenant-scoped keys: it changes when
+   data loads, never who sees it.
+10. The lab's `render` uses `<StrictMode>`, which mounts, unmounts and mounts again in
+    development; the unmount aborts the first request through its signal, so a fresh
+    page logs two GETs; production makes one (2.6.7).
