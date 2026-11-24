@@ -904,3 +904,49 @@ here by the 2.7.10, 2.7.11 and 2.7.12 writers.)
   old list with "pending", tenant showed "loading"; log: searchOrders acme-us "",
   getProducts acme-us, searchOrders acme-us "linus", searchOrders acme-jp "",
   getProducts acme-jp.
+
+### Interview follow-up notes (2.7.11 writer, 2026-11-24)
+
+Every example cited in 2.7.11 was re-run with Node 26.13.1 on 2026-11-24; outputs
+matched the book sections except promise-in-render.tsx, whose counts vary per run (as
+2.7.2 says), so the answer gives no counts. 2.7.14 writes each answer in 2-3 sentences;
+no new example files are needed.
+
+1. Visible content suspending again on a plain update: React hides the old DOM with
+   `display: none` and shows the nearest fallback again (suspend-again.tsx); inside a
+   transition the old content stays beside a pending marker (tabs-transition.tsx).
+2. Proving a new promise per render: log `Object.is(last, promise)` in render with a
+   module-level debug variable (2.7.9 method; not in an effect, since a suspended render
+   never commits); `false` every time means nothing caches it. The Network panel shows
+   the same request repeating, and a render log keeps growing.
+3. Resetting a boundary: call the `reset` the fallback receives (connected to
+   QueryErrorResetBoundary's `reset` for suspense queries, suspense-query.tsx), or give
+   it a new `key` (Section 2.2.5) when an input such as the tenant changes
+   (clinic-reset-key.tsx: unkeyed stayed in error with calls 1; keyed loaded J-2001).
+4. Keying by tenant: a new key means new boundaries with empty state, so an acme-us
+   error does not stick to acme-jp (clinic-reset-key.tsx), and the new Suspense shows
+   its fallback instead of a frame of the previous tenant's rows even inside a
+   transition (tenant-transition.tsx; lab test "a tenant switch shows the fallback,
+   never the previous tenant's rows").
+5. ViewTransition animates only updates React runs as transitions (startTransition,
+   useDeferredValue, Suspense reveals); view-transition.tsx's plain click and the
+   `<div>`-wrapped panel made no `startViewTransition` call. `addTransitionType` inside
+   `startTransition` tags the transition so CSS or class maps pick the animation.
+6. `<StrictMode>` in development calls components twice (Section 2.1.6), so a render
+   with a side effect shows it doubled (a log, a counter, a request); keep side effects
+   in effects and handlers. Concurrent rendering makes the same discipline mandatory in
+   production, because discarded renders also run the code.
+7. No: a context value is React state passed down through the tree (Section 2.5.3), so
+   one render reads one snapshot of it, like props and state. Only a value read from
+   outside React during render can tear (reasoning from the 2.7.4 definition; not shown
+   by a run, as planned).
+8. deferred-object.tsx: an object created in render is new each time, so `Object.is`
+   never matches and React schedules a background render for every update (3 clicks,
+   6 renders vs 3). Defer a primitive, or a value created outside render.
+9. The lab mounts the details boundary before any order is open and sets the selected
+   id inside `startTransition`, so React keeps the table and shows "Opening order..."
+   while the chunk and the order load (Section 2.7.8); a boundary mounted by the click
+   would show its fallback.
+10. CSS hiding keeps the subtree mounted with its effects running (2.7.6 trade-offs), so
+    it suits a hidden part that must keep a subscription or timer live and is cheap to
+    keep; Activity stops effects, and unmounting frees the most memory but loses state.

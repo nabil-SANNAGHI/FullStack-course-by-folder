@@ -1887,3 +1887,15 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   QueryErrorResetBoundary's reset; the lazy retry keeps the lazy component in state and
   replaces it in the boundary's `onReset`; the dashboard switches tenants with an urgent
   update and a keyed boundary, and filters with a transition.
+
+## 2026-11-24 — Section 2.7.11 choices
+
+- Interview answers are 80-83 words (average 82), the low end of the plan's 80-100, so
+  the section fits its 1,050-word ceiling exactly (1,050). The plan's ten questions keep
+  their topics; questions 2, 4 and 10 are shortened in wording to save words, and the
+  intro line is shorter than 2.6.10's.
+- No new example files: answers cite examples/2.7/ files, re-run on 2026-11-24 with
+  outputs matching the book. promise-in-render.tsx's counts vary per run (5/9 in the
+  book, 6/10 on this run), so Q2 states the growth without numbers.
+- Q7 (tearing) and follow-up 7 (context cannot tear) are reasoning from the 2.7.4
+  definition, not shown by a run, as the plan allows (term only; fix in Chapter 2.9).
