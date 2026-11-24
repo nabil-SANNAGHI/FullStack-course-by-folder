@@ -1860,3 +1860,22 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   App.test assertion on the fallback failed because the data had already arrived).
 - Real runs: npm test 67/67 six times; typecheck passes; build:web emits a separate
   `OrderDetails-*.js` chunk and an index CSS file.
+
+## 2026-11-24 — Section 2.7.9: clinic cases and verified behavior
+
+- Cases: boundary inside the component that suspends/throws
+  (examples/2.7/clinic-boundary-inside.tsx), two useSuspenseQuery calls in one component
+  (clinic-suspense-waterfall.tsx), and, because 2.7.3's suspense-query.tsx already shows
+  Try again without QueryErrorResetBoundary's reset, the plan's replacement case 3: a
+  boundary without a key that stays in error after the tenant changes
+  (clinic-reset-key.tsx; fix `key={tenantId}`, as the lab's `Boundaries key`).
+- Waterfall timing: with one long `act(() => sleep(150))` the second request started at
+  150 ms (act held React's retry until the scope ended), which is not what a browser
+  does; the example steps `act(() => sleep(10))` 30 times, so the second request starts
+  at 100 ms (rounded down to 50 ms; identical over 3 runs). Screen times are the total of
+  the sleeps; the text says so.
+- Caught errors are reduced to one line with `onCaughtError` (said in the code comment).
+- Debugging method: promise identity is checked with `Object.is(last, promise)` logged in
+  render with a module-level debug variable, not in an effect or ref (a suspended render
+  never commits; refs are not read in render, Section 2.4.4). React DevTools is not
+  named (not verified, as in 2.7.2).
