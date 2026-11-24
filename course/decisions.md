@@ -2257,3 +2257,16 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
 - Not quizzed, to stay at 149 prose words (ceiling 150): requestFormReset, returned vs
   thrown errors and the double-submit guard (interview Q1, Q4, Q10 cover them). No
   glossary rows (no new terms). Answer notes in the chapter plan.
+
+## 2026-11-24 — Section 2.8.12 summary and cheat sheet
+
+- examples/2.8/cheat-sheet.tsx applies the chapter's rules in one checkout form, close
+  to the lab's CheckoutForm but importing only examples/2.8 files: a local `ApiError`
+  class stands in for the lab client's, and the "server" re-validates with
+  `checkoutSchema.safeParse` and turns a fake-API failure into an `ApiError`. Three
+  runs: invalid, double click (one placeOrder call) and failNext(1); identical output.
+- Further reading: 15 pages in 5 bullets, all fetched 2026-11-24. react.dev's
+  startTransition page names its parameter "action" but does not present Actions as a
+  concept, so it is listed beside `<form>` and requestFormReset without that claim.
+  MDN pages added: FormData, requestSubmit() (Section 2.8.2's fix) and the Progressive
+  enhancement glossary entry (Section 2.8.4).

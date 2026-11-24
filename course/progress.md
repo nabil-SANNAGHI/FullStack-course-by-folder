@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.8.12
+Next: 2.8.13
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -111,6 +111,7 @@ Update this file at the end of every writing session.
 | 2026-11-24 | 2.8.9 | book/02-react/2.8.09-exercises.md | Six exercises in `::: exercise` callouts, two per tier (newsletter action, useFormStatus button; address form with useActionState, Zod schema table test; optimistic per-row ship, Standard Schema validateForm with a hand-written async schema); solutions in 2.8.13, files planned in examples/2.8/solutions/, all six probed with throwaway runs (deleted) and notes added to the chapter plan; 186 prose words (ceiling 200); chapter running total 4,464; no terms |
 | 2026-11-24 | 2.8.10 | book/02-react/2.8.10-interview.md | Interview: 10 questions in `::: interview` callouts (Actions and the form action prop, controlled vs uncontrolled and the automatic reset, useActionState and queued submissions, returned vs thrown errors, useFormStatus placement, progressive enhancement, useOptimistic convergence and revert, useOptimistic vs TanStack Query optimistic updates, shared schema and Standard Schema with server re-validation, double-submit layers), model answers 80-84 words (average 81) citing the chapter's example files, each with a follow-up; 1,050 prose words (ceiling 1,050); chapter running total 5,514; no new examples (22 example runs of 2.8.2-2.8.8 repeated, outputs unchanged); no terms; follow-up notes for 2.8.13 in chapter plan |
 | 2026-11-24 | 2.8.11 | book/02-react/2.8.11-quiz.md | Quiz: 9 questions, no answers; 3 "what does this print" files in examples/2.8/quiz/ (q1-reset.tsx: controlled vs uncontrolled field after a successful Action; q3-queue.tsx: two queued useActionState submissions, the first invalid; q5-optimistic.tsx: useOptimistic render log when the Action fails), each run 3 times with identical output; 149 prose words (ceiling 150); chapter running total 5,663; no terms; answer notes for 2.8.13 in chapter plan |
+| 2026-11-24 | 2.8.12 | book/02-react/2.8.12-summary.md | Summary paragraph of 2.8.2-2.8.7 (Actions and the form action prop, automatic reset and requestFormReset, useActionState queue and returned vs thrown errors, useFormStatus in a child, useOptimistic, one Zod schema via Standard Schema on client and server, onSubmit double-submit guard, lab); cheat sheet examples/2.8/cheat-sheet.tsx (reuses dom.ts, fake-api.ts, checkout-schema.ts, validate-form.ts; form attached to document.body; invalid submit refilled, double click places one order with Placing... and the optimistic summary, failNext(1) returned as failed state), run three times with identical output; typecheck:examples passes; further reading: 15 pages in 5 bullets (react.dev, zod.dev, standardschema.dev, MDN), each fetched 2026-11-24; 186 prose words (ceiling 200); chapter running total 5,849; no terms |
 
 ## Chapters
 
