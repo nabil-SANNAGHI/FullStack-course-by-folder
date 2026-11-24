@@ -1576,3 +1576,29 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   import ../fake-api.ts. Test outputs include node:test durations, which vary per run.
 - Prose kept to 734 words so the chapter ends at 6,482, under the 6,550 limit set to
   leave review headroom. No glossary rows.
+
+## 2026-11-24 — Chapter 2.6 review
+
+Findings and details: reviews/chapter-2.6.md. Decided automatically (fully automatic
+mode, 2026-11-18). Chapter total 6,914 prose words (was 6,482). All 41 output commands
+re-run twice and matched; 51 file-titled blocks identical to their files.
+
+- Applied: open item a (double submit in one task) confirmed by
+  examples/2.6/double-submit.tsx (2 orders with `disabled={isPending}`, 1 with a ref
+  guard; notifyManager delivers `isPending` on a zero-delay timer); added to 2.6.5.
+- Applied: open item b (interview Q7 overlapping rollback) proved by
+  examples/2.6/optimistic-overlap.tsx; added to 2.6.5 as a third mistake; Q7 cites it.
+- Applied: follow-up 7 corrected; the run showed `scope.id` does not prevent the erase
+  (onMutate runs at once) and per-row rollback needs the last-pending-only refetch
+  (`isMutating({ mutationKey }) > 1` skips it).
+- Applied: Q8, quiz answer 8 and follow-up 8 add the ref guard; summary adds both rules.
+- Applied: 2.6.8 "seven mistakes" -> "nine mistakes".
+- Applied: lab wording on a client created in render (new empty cache, Section 2.6.8)
+  and one sentence on the whole-snapshot rollback assumption.
+- Applied: step 7-9 depth in 2.6.2, 2.6.3, 2.6.4 (focus refetch opinion) and 2.6.6.
+- Applied: seven section ceilings exceeded by the review's planned headroom use.
+- Declined: ref guard and per-row rollback in the lab (one order per cart, button
+  disabled; Chapter 2.8 rebuilds checkout).
+- Declined: cheat-sheet.tsx change (its one-mutation rules remain correct).
+- Declined: idempotency-key example (Part 07; fake API has no such parameter).
+- Declined: deepening other interview answers and the clinic (complete; no headroom).
