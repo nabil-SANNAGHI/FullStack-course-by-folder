@@ -1553,3 +1553,14 @@ questions; 2.6.11 Self-check quiz; 2.6.12 Summary, cheat sheet and further readi
   invalidating ["tenants", "acme-us", "orders"], so the prefix rule is tested one
   level deeper than invalidate-orders.tsx. Each was run three times with identical
   output. 130 prose words (ceiling 150).
+
+## 2026-11-24 — Section 2.6.12 choices
+
+- Further reading lists the plan's 11 TanStack Query v5 pages (8 guides, 3 references)
+  in 5 bullets, each fetched on 2026-11-24; the prefetching guide's current title is
+  "Prefetching & Router Integration", used as the link text. No react.dev link (the
+  chapter's React APIs were covered in earlier chapters' reading).
+- The cheat sheet (examples/2.6/cheat-sheet.tsx) applies the chapter's rules once
+  without `<StrictMode>`; the call log drops the tenant (one tenant) to keep output
+  lines under 90 characters. The lab's fake server is named in the summary only.
+- No glossary rows (no new terms).
