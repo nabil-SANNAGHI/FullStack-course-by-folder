@@ -2051,3 +2051,27 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   `form.requestSubmit(button)`. Async actions are awaited inside `act` with a `sleep`
   longer than the fake API's latency.
 - The outside-transition requestFormReset warning is cited from react.dev, not run.
+
+## 2026-11-24 — Section 2.8.3 choices
+
+- Examples as planned: quantity-action.tsx, order-action.tsx (what-ifs a and b),
+  dispatch-outside.tsx (what-if c), reset-loses-input.tsx (mistake). No compiler-error
+  example was needed (no examples/2.8/broken/ file yet). The "previous.status guard"
+  mistake has no file of its own: the prose cites order-action.tsx's (a) output, where
+  the second queued call receives `placed A-1004` (state holds only returned values).
+- Verified 2026-11-24 (React 19.3.1, happy-dom 21.0.4): a changed `defaultValue` alone
+  refills an uncontrolled field after the automatic reset (an invalid attempt kept "A"
+  and "0"); no `key` is needed. Two `button.click()` calls in one task queue two
+  reducer-action calls even with `disabled={isPending}` (two orders placed). A thrown
+  error in the reducer action reaches the boundary and the queued second call never
+  runs (one fake API call, not two). `dispatchAction` from a plain click handler logs
+  react.dev's quoted development error (real output) and `isPending` stays false; the
+  state still updates.
+- react.dev useActionState reference re-fetched: signature, queuing, error/cancel,
+  Strict Mode, stable identity, permalink, AbortController pitfall, the
+  outside-transition message (matches the run). React 19 blog (2024-12-05): "React.
+  useActionState was previously called ReactDOM.useFormState in the Canary releases,
+  but we've renamed it and deprecated useFormState." React 19.3 changelog #35790
+  ("form state" -> "action state" in error messages). @types/react 19.3.0 overloads
+  match `useActionState<OrderState, FormData>`.
+
