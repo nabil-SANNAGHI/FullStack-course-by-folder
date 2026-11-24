@@ -2231,3 +2231,15 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   sections use it as is; initial orders come from `api.getOrders`.
 - The address schema exercise keeps `z.coerce.number()` on an empty field (gives 0 and
   passes `min(0)`) as a test case, so the Answer Key can explain the pitfall.
+
+## 2026-11-24 — Section 2.8.10 choices
+
+- The plan's ten questions are used as written, with shorter wording to fit the 1,050
+  ceiling (first draft 1,132 words; questions, follow-ups and answers trimmed to 80-84
+  words each, 1,050 total). Answers cite example files only; no new examples.
+- Trust boundary stated in Q4, Q9 and Q10: client checks and disabled buttons are UX;
+  the server re-validates and authorizes (Part 08) and deduplicates with an idempotency
+  key (Part 07), both as forward references.
+- Re-running the cited examples found that 2.8.5's optimistic-outside.tsx command line
+  lacks `2>&1 | fold -s -w 90` although its output shows the stderr warning folded;
+  not changed here (one section per session), recorded for the chapter review.

@@ -913,3 +913,48 @@ here by the 2.8.9, 2.8.10 and 2.8.11 writers.)
   "_form") to messages; test uses a hand-written async schema (vendor "hand-written",
   "ada" taken, issue path `[{ key: "name" }]`); probe: 2 pass. typecheck:examples
   passed with all probe files present.
+
+### Interview follow-up notes (2.8.10 writer, 2026-11-24)
+
+Every example cited in 2.8.10 was re-run with Node 26.13.1 on 2026-11-24 (22 runs of
+2.8.2-2.8.8 examples); outputs matched the book sections. optimistic-outside.tsx writes
+its warning to stderr, so its output matches only with `2>&1 | fold -s -w 90`, which
+2.8.5's command line omits (left for the chapter review). 2.8.13 writes each answer in
+2-3 sentences; no new example files are needed.
+
+1. `onSubmit` is still right when the decision must be synchronous: `preventDefault`,
+   a conditional submit, or a guard (manual-reset.tsx: the blank query started no
+   Action; the lab's double-click guard). Start the Action yourself with
+   `startTransition` and call `requestFormReset(form)` inside it; the field cleared
+   only when the Action ended. Without it nothing resets (onsubmit-status.tsx kept "3").
+2. Yes, in React 19.3.1: the reset uses the `defaultValue` of the new render, so
+   order-action.tsx's invalid attempt kept "A" and "0" and validated-action.tsx refilled
+   "0"; no `key` was needed. A `key` change (2.8.3) is the tool for a full reset.
+3. Ignore submissions while one is in flight with a ref guard in `onSubmit`, or use
+   react.dev's `AbortController` pattern so a new call aborts the previous request
+   (2.8.3 trade-offs, Chapter 1.7). Aborting does not undo a change the server already
+   made, so the server must tolerate it (Part 07).
+4. In the lab, an `ApiError` (400 or 503) becomes the `failed` state carrying the
+   server's public message, rendered in the form; the fake server answers 400 with
+   the first issue's message (2.8.7). Only public text belongs in state, because state
+   is rendered (2.8.3 security).
+5. A child of the form calls `useFormStatus()` and reads `data`: pending-summary.tsx's
+   PendingSummary showed "Placing order for Ada..." while pending. It works only below
+   that form, and `data` is null when idle.
+6. Validate and authorize everything itself, because no client code ran (Part 08), and
+   answer with a page (a result or a redirect), since there is no React to render the
+   state; with Server Functions, `permalink` names that page (Chapter 3.6).
+7. Outside an Action nothing is pending, so `optimistic` falls back to `value` at once:
+   optimistic-outside.tsx logged "An optimistic state update occurred outside a
+   transition or action..." and rendered open, closed, open: a flash. Inside an Action
+   the overlay lasts until the Action ends.
+8. A pending style from `isPending` ("Placing...") and the estimated total labelled as
+   an estimate, never an invented order id or a confirmed price (2.8.5 trade-offs, the
+   lab's summary); show "placed" only with the server's id.
+9. An async refinement makes `validate` return a promise and `safeParse` throw
+   "Encountered Promise during synchronous parse. Use .parseAsync() instead."
+   (async-refine.ts); use `safeParseAsync` or validate-form.ts, which awaits. Run it on
+   submit, and the server checks again, since the answer may change before the write.
+10. State holds only values returned by finished calls, never "in flight": in
+    order-action.tsx (a) the queued second call saw `placed A-1004` (2.8.3), so there
+    is no `placing` status to test.
