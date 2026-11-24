@@ -1879,3 +1879,11 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   render with a module-level debug variable, not in an effect or ref (a suspended render
   never commits; refs are not read in render, Section 2.4.4). React DevTools is not
   named (not verified, as in 2.7.2).
+
+## 2026-11-24 — Section 2.7.10: exercises
+
+- Six exercises follow the plan list unchanged. Solution designs (probed, then deleted)
+  are recorded in course/plans/chapter-2.7.md "Exercise solution notes". Try again uses
+  QueryErrorResetBoundary's reset; the lazy retry keeps the lazy component in state and
+  replaces it in the boundary's `onReset`; the dashboard switches tenants with an urgent
+  update and a keyed boundary, and filters with a transition.

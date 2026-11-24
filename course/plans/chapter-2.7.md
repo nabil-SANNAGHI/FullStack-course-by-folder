@@ -881,3 +881,26 @@ Not verified yet (writers must check before relying on them):
 
 (Exercise solution notes, interview follow-up notes and quiz answer notes are added
 here by the 2.7.10, 2.7.11 and 2.7.12 writers.)
+
+### Exercise solution notes (2.7.10; each probed with a throwaway run, 2026-11-24)
+
+- ex-use-product.tsx: `use(cached("products acme-us", () => api.getProducts(...)))` in
+  Suspense; probe printed "Loading products...", then "MugLamp" with 1 call.
+- ex-try-again.tsx: useSuspenseQuery (retry false, `failures: 1`) in ErrorBoundary with
+  `onReset={reset}` from QueryErrorResetBoundary, `onCaughtError` one-liner; probe:
+  error + Try again, click -> "loading", then "2 products" (2 calls).
+- ex-pending-tabs.tsx: two cached-promise tabs, `startTransition(() => setTab(...))`,
+  `{isPending && "Loading..."}` beside Suspense; probe: "Loading...2 orders", then
+  "2 products".
+- ex-deferred-search.tsx + .test.tsx: exported `OrderSearch({ api })` as
+  deferred-search.tsx (useDeferredValue, "Updating..." when text !== deferred); test
+  (latency 20, sleep 5 after typing "lin") asserts "Updating..." with A-1001 Ada, then
+  section text "A-1002 Linus"; probe passed.
+- ex-lazy-retry.tsx: `useState(() => lazy(load))`; ErrorBoundary `onReset` sets a new
+  `lazy(load)` (a rejected lazy stays cached, decisions.md 2.7.6); probe: "loading
+  code", "chunk failed Try again", "loading code", "sales report", attempts 2.
+- ex-orders-dashboard.tsx: useSuspenseQueries (search + products) in one component;
+  filter via startTransition, tenant via `Suspense key={tenantId}`; probe: filter kept
+  old list with "pending", tenant showed "loading"; log: searchOrders acme-us "",
+  getProducts acme-us, searchOrders acme-us "linus", searchOrders acme-jp "",
+  getProducts acme-jp.
