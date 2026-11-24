@@ -76,3 +76,19 @@ test("an aborted request rejects with the signal's reason", async () => {
   await assert.rejects(pending, { name: "AbortError" });
   assert.deepEqual(server.requests, ["GET /api/tenants/acme-demo/orders"]);
 });
+
+test("orders can be searched and read one by one", async () => {
+  const server = createFakeServer();
+  const ids = async (path: string) =>
+    (await (await server.fetch(path)).json()).map((order: { id: string }) => order.id);
+  const base = "/api/tenants/acme-demo/orders";
+  assert.deepEqual(await ids(`${base}?q=BAY`), ["A-1001"]); // customer, any case
+  assert.deepEqual(await ids(`${base}?q=a-100`), ["A-1001", "A-1002", "A-1003"]);
+  assert.deepEqual(await ids(`${base}?q=`), ["A-1001", "A-1002", "A-1003"]);
+  const one = await server.fetch(`${base}/A-1002`);
+  assert.equal((await one.json()).customer, "Alder Books");
+  assert.equal((await server.fetch(`${base}/A-9999`)).status, 404);
+  // Another tenant's order is not found under this tenant.
+  assert.equal((await server.fetch("/api/tenants/acme-jp/orders/A-1002")).status, 404);
+  assert.deepEqual(server.requests.slice(0, 1), [`GET ${base}?q=BAY`]);
+});

@@ -1,7 +1,7 @@
 // file: acme-orders/web/src/App.tsx
 import { useState } from "react";
 import { Cart } from "./cart/Cart.tsx";
-import { RecentOrders } from "./orders/RecentOrders.tsx";
+import { OrderHistory } from "./orders/OrderHistory.tsx";
 import { TenantProvider } from "./tenant/TenantContext.tsx";
 import type { Tenant } from "./tenant/TenantContext.tsx";
 
@@ -37,7 +37,7 @@ export function App() {
       <main>
         {/* key: another tenant gets a fresh Cart, never one render of the old cart */}
         <Cart key={tenant.id} taxRateBps={825} />
-        <RecentOrders />
+        <OrderHistory />
       </main>
     </TenantProvider>
   );

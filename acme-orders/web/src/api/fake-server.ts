@@ -163,13 +163,27 @@ export function createFakeServer(options: FakeServerOptions = {}): FakeServer {
       return failure(503, "service unavailable (simulated)");
     }
     if (random() < failureRate) return failure(503, "service unavailable (simulated)");
-    const match = /^\/api\/tenants\/([^/]+)\/(products|orders)$/.exec(path);
+    const url = new URL(path, "http://fake.invalid"); // splits the path from ?q=
+    const match = /^\/api\/tenants\/([^/]+)\/(products|orders)(?:\/([^/]+))?$/.exec(
+      url.pathname,
+    );
     const tenant = tenants.get(decodeURIComponent(match?.[1] ?? ""));
     if (match === null || tenant === undefined) return failure(404, `no ${path}`);
-    const resource = match[2];
-    if (method === "GET") {
-      return json(200, resource === "products" ? tenant.seed.products : tenant.orders);
+    const [, , resource, orderId] = match;
+    if (method === "GET" && resource === "orders" && orderId !== undefined) {
+      const order = tenant.orders.find(({ id }) => id === decodeURIComponent(orderId));
+      return order === undefined ? failure(404, `no ${path}`) : json(200, order);
     }
+    if (orderId !== undefined) return failure(404, `no ${path}`);
+    if (method === "GET" && resource === "orders") {
+      // Case-insensitive search on the id and the customer; no text means all orders.
+      const text = (url.searchParams.get("q") ?? "").toLowerCase();
+      const found = tenant.orders.filter(({ id, customer }) =>
+        `${id} ${customer}`.toLowerCase().includes(text),
+      );
+      return json(200, found);
+    }
+    if (method === "GET") return json(200, tenant.seed.products);
     if (method === "POST" && resource === "orders") {
       let body: unknown;
       try {

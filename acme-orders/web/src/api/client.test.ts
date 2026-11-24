@@ -37,3 +37,18 @@ test("a response of the wrong shape is rejected before anyone can cache it", asy
     message: "unexpected response shape from /api/tenants/acme-demo/products",
   });
 });
+
+test("searches with an encoded text and reads one order", async () => {
+  const server = createFakeServer();
+  const api = createApiClient(server.fetch);
+  const found = await api.searchOrders("acme-demo", "alder & co");
+  assert.deepEqual(found, []); // "&" stayed part of the text
+  const order = await api.getOrder("acme-jp", "J-2002");
+  assert.equal(order.customer, "Aozora Hotel");
+  await assert.rejects(api.getOrder("acme-jp", "A-1001"), { status: 404 });
+  assert.deepEqual(server.requests, [
+    "GET /api/tenants/acme-demo/orders?q=alder+%26+co",
+    "GET /api/tenants/acme-jp/orders/J-2002",
+    "GET /api/tenants/acme-jp/orders/A-1001",
+  ]);
+});

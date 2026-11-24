@@ -1825,3 +1825,38 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   `prefers-reduced-motion` block.
 - Glossary: two rows (ViewTransition; addTransitionType). Steps 7-9 merged into one
   `###` as the plan allows. Budget: 300 of 300 prose words.
+
+## 2026-11-24 — Section 2.7.8: lab choices
+
+- ErrorBoundary (web/src/ui/ErrorBoundary.tsx) = examples/2.7/error-boundary.tsx plus a
+  default `onError` that calls `console.error(error, info.componentStack)`. Tests silence
+  React's caught-error report and the default log with `t.mock.method(console, "error")`
+  (restored by node:test after each test).
+- Fake server: `GET .../orders?q=` (case-insensitive substring of `"<id> <customer>"`,
+  empty = all) and `GET .../orders/:orderId` (404 when missing; any other method or
+  resource with an id is 404). The path is parsed with `new URL(path, base)`; the
+  `requests` log keeps the full path with the query string.
+- Client: separate `searchOrders(tenantId, text, signal?)` (text via URLSearchParams)
+  and `getOrder(tenantId, orderId, signal?)` (id via encodeURIComponent).
+- Queries: keys `queryKeys.orderSearch(tenantId, text)` =
+  `[...orders, "search", text]` and `queryKeys.order(tenantId, orderId)` =
+  `[...orders, "detail", orderId]`; `orderSearchQuery` uses exactly
+  `queryKeys.orders(tenantId)` and `getOrders` for empty text; hooks `useOrderSearch`
+  and `useOrder` (useSuspenseQuery). `useOrders` kept (now unused by components).
+- OrderHistory: the details boundary is mounted before any order is open, so opening
+  one in `startTransition` keeps the table and shows "Opening order..." instead of a
+  fallback; the selection stores its tenant id and is hidden under another tenant.
+  OrderDetails is wrapped in `<ViewTransition key={orderId} enter="slide-in"
+  exit="slide-out">`; no addTransitionType in the lab.
+- CSS: web/src/orders/order-details.css (2.7.7's rules minus the `close` type rule),
+  linked from web/index.html. Importing it from main.tsx failed `tsc -p web`
+  (TS2882, no declarations for a side-effect import), so main.tsx stays unchanged.
+- Tests hold every request (local `holdRequests` in OrderHistory.test.tsx) instead of
+  relying on latency: with the zero-latency fake server, data could arrive before
+  `act` returned, so a fallback was not reliably observable.
+- Deviation from the plan: App.test.tsx is unchanged. It still passes because the
+  history's fallback uses the `loading` class its wait checks; the tenant-switch
+  fallback is asserted deterministically in OrderHistory.test.tsx instead (an added
+  App.test assertion on the fallback failed because the data had already arrived).
+- Real runs: npm test 67/67 six times; typecheck passes; build:web emits a separate
+  `OrderDetails-*.js` chunk and an index CSS file.

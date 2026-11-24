@@ -4,9 +4,9 @@ import { test } from "node:test";
 import { act } from "react";
 import { createTestQueryClient, holdWrites } from "../../test/query.tsx";
 import { waitFor, withQuery } from "../../test/query.tsx";
-import { click, render } from "../../test/render.tsx";
+import { click, render, type } from "../../test/render.tsx";
 import { withTenant } from "../../test/tenant.tsx";
-import { RecentOrders } from "../orders/RecentOrders.tsx";
+import { OrderHistory } from "../orders/OrderHistory.tsx";
 import type { Tenant } from "../tenant/TenantContext.tsx";
 import { createFakeServer } from "./fake-server.ts";
 import { queryKeys, useProducts, usePlaceOrder } from "./queries.ts";
@@ -34,8 +34,8 @@ function PlaceMug() {
   );
 }
 
-// The orders table and a button that places one mug, for the acme-demo tenant.
-const ordersPage = withTenant(<><RecentOrders /><PlaceMug /></>, demo);
+// The order history and a button that places one mug, for the acme-demo tenant.
+const ordersPage = withTenant(<><OrderHistory /><PlaceMug /></>, demo);
 
 const texts = (container: HTMLElement, selector: string) =>
   Array.from(container.querySelectorAll(selector), (element) => element.textContent);
@@ -123,5 +123,27 @@ test("a failed order rolls the Saving... row back and exposes the error", async 
   await waitFor(() => container.querySelector("[role=alert]") !== null);
   assert.deepEqual(texts(container, "[role=alert]"), ["service unavailable (simulated)"]);
   assert.deepEqual(firstCells(container), ["A-1002", "A-1003", "A-1001"]);
+  await unmount();
+});
+
+test("a placed order also refreshes an open search", async () => {
+  const server = createFakeServer({ today: () => "2026-11-23" });
+  const { container, unmount } = await render(
+    withQuery(ordersPage, { fetch: server.fetch }),
+  );
+  await waitFor(() => firstCells(container).length === 3);
+  const search = container.querySelector("input");
+  if (search === null) throw new Error("no search field");
+  await type(search, "counter");
+  await waitFor(() => texts(container, ".empty").length === 1);
+  assert.deepEqual(texts(container, ".empty"), ["No orders match."]);
+  await click(placeButton(container));
+  // The search key sits under queryKeys.orders, so the invalidation refetches it.
+  await waitFor(() => firstCells(container).length === 1);
+  assert.deepEqual(firstCells(container), ["A-1004"]);
+  assert.deepEqual(server.requests.slice(-2), [
+    "POST /api/tenants/acme-demo/orders",
+    "GET /api/tenants/acme-demo/orders?q=counter",
+  ]);
   await unmount();
 });

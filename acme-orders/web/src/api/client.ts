@@ -14,6 +14,12 @@ export type OrderInput = {
 export type ApiClient = {
   getProducts: (tenantId: string, signal?: AbortSignal) => Promise<readonly Product[]>;
   getOrders: (tenantId: string, signal?: AbortSignal) => Promise<readonly Order[]>;
+  searchOrders: (
+    tenantId: string,
+    text: string,
+    signal?: AbortSignal,
+  ) => Promise<readonly Order[]>;
+  getOrder: (tenantId: string, orderId: string, signal?: AbortSignal) => Promise<Order>;
   placeOrder: (tenantId: string, input: OrderInput) => Promise<Order>;
 };
 
@@ -82,6 +88,16 @@ export function createApiClient(fetchFn: FetchFn): ApiClient {
       call(fetchFn, `${base(tenantId)}/products`, { signal }, listOf(isProduct)),
     getOrders: (tenantId, signal) =>
       call(fetchFn, `${base(tenantId)}/orders`, { signal }, listOf(isOrder)),
+    // The text is encoded, so "&" or "#" in a search cannot change the request.
+    searchOrders: (tenantId, text, signal) => {
+      const query = new URLSearchParams({ q: text });
+      const path = `${base(tenantId)}/orders?${query}`;
+      return call(fetchFn, path, { signal }, listOf(isOrder));
+    },
+    getOrder: (tenantId, orderId, signal) => {
+      const path = `${base(tenantId)}/orders/${encodeURIComponent(orderId)}`;
+      return call(fetchFn, path, { signal }, isOrder);
+    },
     placeOrder: (tenantId, input) =>
       call(
         fetchFn,

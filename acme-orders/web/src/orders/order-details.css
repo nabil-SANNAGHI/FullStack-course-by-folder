@@ -1,0 +1,31 @@
+/* file: acme-orders/web/src/orders/order-details.css */
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The class names come from <ViewTransition enter="slide-in" exit="slide-out">. */
+::view-transition-new(.slide-in) {
+  animation: 200ms ease-out slide-from-right;
+}
+
+::view-transition-old(.slide-out) {
+  animation: 150ms ease-in fade-out;
+}
+
+/* React does not check reduced motion; the stylesheet must. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
