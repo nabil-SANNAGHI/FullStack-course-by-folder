@@ -1920,3 +1920,20 @@ Self-check quiz; 2.7.13 Summary, cheat sheet and further reading; 2.7.14 Answer 
   retry after the chunk only when the act call ends. The comment in the file says so;
   this is a test-environment detail, not app behavior. Probes were temporary copies,
   deleted and not quoted.
+
+## 2026-11-24 — Section 2.7.14 answer key
+
+- Solutions follow the plan's exercise solution notes. ex-deferred-search.tsx exports
+  `OrderSearch({ api })` (always deferred, unlike the chapter example's `defer` switch);
+  ex-lazy-retry.tsx keeps the lazy component in state (`useState(() => lazy(load))`)
+  and replaces it in the boundary's `onReset` with the updater form, because the lazy
+  component is itself a function; ex-orders-dashboard.tsx switches tenants with an
+  urgent update and `<Suspense key={tenantId}>`, filters in a transition, and uses
+  `useSuspenseQueries` (no transition suspends more than once, so one `act` per wait).
+  Caught errors are reduced to one line with `onCaughtError`.
+- The node:test output is pasted through
+  `sed -E 's/ \([0-9.]+ms\)$//; /duration_ms/d'` so only output identical over runs is
+  shown; the text says durations vary. Every other solution and quiz file printed
+  identical output over 3 runs.
+- Prose 766 words (budget 700-770), chapter total 6,593 (ceiling 6,600). Chapter 2.7
+  stays "in progress" until its review; Next is 2.8.1.
