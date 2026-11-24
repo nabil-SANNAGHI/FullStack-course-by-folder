@@ -2024,3 +2024,30 @@ questions; 2.8.11 Self-check quiz; 2.8.12 Summary, cheat sheet and further readi
   controlled fields kept, two same-task submissions queued and run in order,
   useOptimistic revert on a thrown error, and the outside-transition warnings for
   setOptimistic and dispatchAction. Unverified items are listed in the plan, section 6.
+
+## 2026-11-24 — Section 2.8.2 choices
+
+- examples/2.8/fake-api.ts adds one call, `addNote(tenantId, { orderId, text, draft },
+  signal?)` (notes stored per tenant; unknown order rejects; log entry
+  `addNote <tenant> <order> note|draft "<text>"`), for the realistic note form. Later
+  sections use the file as is.
+- missing-name.tsx kept as its own file (not merged into note-form.tsx). One extra
+  example, manual-reset.tsx (onSubmit + startTransition + requestFormReset), added to
+  show requestFormReset with real output. Glossary row added for requestFormReset.
+- Verified 2026-11-24 (React 19.3.1, happy-dom 21.0.4): the synthetic `onSubmit` event's
+  `e.submitter` is set at run time (19.3); `onReset` fires after the automatic reset of
+  a client function action; requestFormReset inside an async transition leaves the field
+  untouched during the Action and resets it when the Action ends; a thrown async action
+  reaches the error boundary and the (removed) input keeps its text.
+- `form.submit()` headlessly: the committed `action` attribute is React's
+  `javascript:throw new Error('A React form was unexpectedly submitted...')` guard;
+  happy-dom does not run `javascript:` URLs, so the action never runs and nothing is
+  thrown. The section shows the attribute and the action count, and states the browser
+  behavior (the guard's error in the console) without claiming a headless symptom.
+- Headless submission notes: `button.click()` submits only when the form is attached to
+  the document (a detached container did not submit); `form.requestSubmit()` with no
+  argument failed in happy-dom ("The specified element is not owned by this form
+  element", reported as a window error), so examples pass the button:
+  `form.requestSubmit(button)`. Async actions are awaited inside `act` with a `sleep`
+  longer than the fake API's latency.
+- The outside-transition requestFormReset warning is cited from react.dev, not run.
