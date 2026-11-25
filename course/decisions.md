@@ -2386,3 +2386,22 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   code imports them). No terms defined and no examples, as planned. The scenario names
   "a plain global object" rather than "store", because the term external store is
   defined only in Section 2.9.3.
+
+## 2026-11-25 — Section 2.9.2
+
+- MDN checked that day: History.pushState (adds an entry, no load, never `hashchange`,
+  same-origin URL), History.replaceState (rewrites the current entry), Window popstate
+  (fires on history traversal, not on pushState/replaceState), URLSearchParams (strips a
+  leading `?`, `get` returns null, spaces as `+`). happy-dom 21.0.4 with
+  `url: "https://acme.test/"` matched them in examples/2.9/url-filter.tsx (pushState
+  grows `history.length`; `history.back()` fires `popstate`); no difference found, so no
+  version note.
+- React DevTools "Highlight updates when components render" could not be verified on
+  react.dev (react.dev/learn/react-developer-tools names only the Components and
+  Profiler panels), so the section names a render log and the Profiler (Chapter 2.10)
+  instead.
+- Mistake 2 (shared state for a value one component reads) is printed by the `context`
+  variant of examples/2.9/colocation.tsx: page-level state provided through a context
+  re-renders the page and the history like lifting does. The effect-sync mistake's fix
+  re-renders with a version counter in `useState` and reads the URL during render; the
+  comment points to Section 2.9.3, which replaces it with useSyncExternalStore.
