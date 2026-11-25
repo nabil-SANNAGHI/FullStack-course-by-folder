@@ -970,3 +970,37 @@ Not verified yet (writers must check before relying on them):
 
 (Exercise solution notes, interview follow-up notes and quiz answer notes are added here
 by the 2.10.10, 2.10.11 and 2.10.12 writers.)
+
+### Exercise solution notes (2.10.10)
+
+Each solution was probed on 2026-11-25 with a throwaway file under
+examples/2.10/solutions/ (deleted afterwards); the 2.10.14 writer recreates and reruns.
+
+- Guided 1, ex-profiler-log.tsx: `Counter` (useState button) and `Footer` each wrap
+  their output in their own `<Profiler>` sharing `createRenderLog()`; mount, two clicks;
+  probe printed `counter:mount footer:mount counter:update counter:update`.
+- Guided 2, ex-memo-props.tsx: three memo components (inline `{ cents, currency }`
+  object prop; primitive `cents`/`currency` props; module constant `PRICE`), Profiler
+  inside each; `log.clear()` after mount, three parent clicks; probe `{ object: 3 }`
+  (primitive and constant 0, absent from counts).
+- Independent 1, ex-sort-memo.tsx: 200 generated orders, `useMemo` sort (module `sorts`
+  counter, fine uncompiled), memo `Row` with Profiler inside, `useCallback` onOpen
+  setting `open` state, an unrelated note input typed via `type()` three times; probe
+  `sorts mount 1, typing 0; row renders {}`.
+- Independent 2, ex-compiler-fix.tsx: the given broken panel is compiler-bailouts.tsx's
+  pattern (module counter + `ref.current` in render); fix: delete both, count with a
+  Profiler inside `Panel` and `Badge`. show-compiled: `CompileSuccess Badge`,
+  `CompileSuccess Panel`; three clicks uncompiled `{ badge: 3, panel: 3 }`, compiled via
+  react-compiler.mts `{ panel: 3 }`.
+- Challenge 1, ex-scroll-to-index.tsx + .test.tsx: export pure
+  `scrollTopFor(i, count) = clamp(i * ROW_HEIGHT, 0, count * ROW_HEIGHT - VIEWPORT)`;
+  `scrollToIndex` sets the container ref's `scrollTop` and dispatches `scroll` (happy-dom
+  does no layout); a button calls `scrollToIndex(500)`; tests: clamp (-5 -> 0, 99 of 100
+  -> 2880) and, after the click in 10,000 items, the 4th rendered item (overscan 3) is
+  `Item 500`; 2 tests pass.
+- Challenge 2, ex-variable-range.ts + .test.ts (replaces the plan's fixed-height
+  windowRange challenge, already built and tested in 2.10.7): `offsets(heights)` prefix
+  sums and `variableRange({ offs, scrollTop, viewportHeight, overscan })` using a binary
+  search for the last offset <= y; heights [40,20,100,20,20,300,20], viewport 100:
+  top -> {0,3}; scrollTop 170 overscan 1 -> {2,7}; empty -> {0,0}; -50 -> {0,3};
+  9999 -> {6,7}; 5 tests pass.

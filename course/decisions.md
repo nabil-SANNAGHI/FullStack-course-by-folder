@@ -2940,3 +2940,14 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   `Intl.NumberFormat` per call. The book does not mention it; candidate for an exercise or
   a later lab fix (windowing already limits it to about 17 rows per render).
 - No tsc errors quoted, so examples/2.10/broken/ is still not created.
+
+## 2026-11-25 — Section 2.10.10 Exercises
+
+- Challenge 2 changed from the plan's fixed-height `windowRange` with edge-case tests
+  (already written and tested in Section 2.10.7: window-range.ts, window-range.test.ts) to
+  a known-heights window range (`ex-variable-range.ts`: prefix offsets plus a halving
+  search) with edge-case tests. Still pure, no ResizeObserver, no library; extends the
+  2.10.7 sentence that variable heights need more work. "Binary search" is not a glossary
+  term, so the exercise describes it ("halve the search range") instead of naming it.
+- Independent 2 cites Section 2.10.5 only (the compile check needs no 2.10.6 option).
+- All six solutions probed with throwaway files; notes in the chapter plan.
