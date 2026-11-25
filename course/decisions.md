@@ -2846,3 +2846,33 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   1, compiled with `"use no memo"` 3, fixed (handler reloads, primitive deps) 3.
 - Glossary rows added (plan allowed): compilationMode; `"use memo"` / `"use no memo"`
   directives.
+
+## 2026-11-25 — Section 2.10.7 Virtualization
+
+- The windowing arithmetic is a separate pure module, examples/2.10/window-range.ts
+  (`windowRange({ scrollTop, rowHeight, viewportHeight, count, overscan })` returning
+  `[first, last)`; negative scrollTop clamped to 0, for Safari's overscroll bounce per
+  MDN), with a node:test file examples/2.10/window-range.test.ts (added beyond the plan's
+  example list, because headless runs cannot exercise real layout).
+- Table ARIA verified on MDN (aria-rowindex, aria-rowcount): 1-based, header row counted,
+  so the table uses `aria-rowcount={count + 1}`, header `aria-rowindex={1}`, data row i
+  `i + 2`. The plan's probe numbers (rows 123-138) counted without the header; the book
+  prints 124-139. MDN scrollTop and scroll event pages checked (settable, double, events
+  can fire at a high rate).
+- What-if (c) index keys is NOT in 2.10.7; it stays in the 2.10.9 clinic (plan item 1),
+  forward-referenced from 2.10.7.
+- In windowed-orders.tsx the full table gets no onScroll handler (otherwise each scroll
+  re-rendered all 5,000 rows, a distraction). `windowed mount cheaper: true` held in 8
+  runs, so the boolean is printed.
+- Height-mismatch mistake: happy-dom does no layout, so the example adds up inline style
+  heights (spacer + rows) to show the blank band (CSS 24 px vs ROW_HEIGHT 32 -> 32 px).
+  Verified in a throwaway headless Chrome probe (Chrome.app --headless --dump-dom, plain
+  JS with the same arithmetic; scratchpad, deleted): 32 px blank band at scrollTop
+  4000/8000; at maximum scroll the last rendered row was 4998 (row 4999 unreachable);
+  CSS 40 px showed no band but scrollHeight changed while scrolling. Container without a
+  height: clientHeight 160000, setting scrollTop left it 0, 0 scroll events on it, the
+  window scrolled. The plan's "last rows unreachable" holds for rows shorter than the
+  constant only; the book states only the measured case.
+- Library peers re-checked on npm the same day: @tanstack/react-virtual 3.14.28 (react
+  ^16.8 || ^17 || ^18 || ^19), react-window 2.5.4 (react ^18 || ^19; exports List and
+  Grid per its README). Not installed.
