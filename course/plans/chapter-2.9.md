@@ -972,3 +972,38 @@ Not verified yet (writers must check before relying on them):
 
 (Exercise solution notes, interview follow-up notes and quiz answer notes are added
 here by the 2.9.9, 2.9.10 and 2.9.11 writers.)
+
+### Exercise solution notes (2.9.9; each probed with a throwaway run, 2026-11-25)
+
+- ex-online-store.tsx: subscribe adds/removes `online` and `offline` listeners,
+  getSnapshot `() => navigator.onLine` (probe overrode it with `Object.defineProperty`
+  on a mutable flag); Banner and SaveButton (`disabled={!online}`); probe printed
+  "online false", then "offline true", then "online false" after the two events.
+- ex-theme-store.tsx: `create` with `theme`, `count`, `toggle`, `bump`; Label selects
+  `s.theme`, Counter selects `s.count`, module-level render counter; after two toggles
+  probe printed screen "light0" and `{ label: 3, counter: 1 }`.
+- ex-search-param.tsx: listeners Set plus `popstate`; `setSearchParam(name, value,
+  replace = false)` builds `pathname?params`, calls replaceState or pushState, notifies;
+  `useSearchParam(name, fallback)` returns `get(name) ?? fallback`; probe from /orders:
+  "all -" (length 1), push status=open (length 2), two replaces q=a, q=ad (length stays
+  2), Back -> "all -" (the replaced entries did not stack).
+- ex-notes-store.ts + .test.ts: `createNotesStore(getStorage)` with vanilla
+  `createStore` + persist, `partialize` keeps `notes` (not `draft`), `merge` uses an
+  `isSavedNotes` guard; Map-backed fake StateStorage; tests: "{" -> [], notes `[{ id: 1
+  }]` -> [], add + setState draft then exact saved JSON `{"state":{"notes":[...]},
+  "version":0}` and a second store reads the note; probe: 3 pass.
+- ex-selector-equality.tsx: `useStoreSelector(store, selector, isEqual)` imports
+  ../external-store.ts; a `useRef<{ value: S } | null>` cache read inside getSnapshot
+  returns the cached value while `isEqual(cached, next)` (the same pattern as
+  useShallow); hand-written `shallowEqual` (keys + Object.is); Summary selects
+  `{ count, note }`; probe: changing `other` -> renders 1, changing count -> renders 2,
+  screen "2 gift", no warning or loop.
+- ex-cart-migration.ts + .test.ts: self-contained `Line`/`CartState`/`isCartState`
+  (2.4.7 shape, quantity 1-99); `migratingStorage(tenantId, s)` where `s` is
+  `Pick<Storage, "getItem" | "setItem" | "removeItem">` (StateStorage's getItem may
+  return a promise, which failed tsc); getItem returns v2 if present, else reads and
+  removes v1, parses in try/catch, guards, writes and returns the v2 envelope
+  `{ state: { lines }, version: 0 }`; store via `createJSONStorage(() =>
+  migratingStorage(...))` plus guarded `merge`; tests: v1 present -> lines loaded and
+  only the :v2 key remains; v1 corrupt -> [] and no keys; v2 present -> v2 lines win
+  and both keys untouched; probe: 3 pass, typecheck:examples clean.

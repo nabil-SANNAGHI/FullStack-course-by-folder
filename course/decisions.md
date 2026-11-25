@@ -2582,3 +2582,16 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
 - Debugging method: the devtools middleware and Redux DevTools are named only by
   reference to Section 2.9.4 (no new UI claims); no `::: version` note needed (no new
   version-sensitive behavior).
+
+## 2026-11-25 — Section 2.9.9
+
+- Independent 1 (URL hook): the setter takes a `replace` flag (pushState by default,
+  replaceState when set) instead of always using replaceState, because the plan's "Back
+  restores the old value" only holds for a pushed entry; matches Section 2.9.2's rule
+  (replace while typing, push for deliberate steps).
+- Challenge 2 (cart migration): solved with a custom storage `getItem` that falls back
+  to the `:v1` key once (removes it, validates it, writes the `:v2` envelope), not with
+  persist's `migrate` (different key, no version to compare). The wrapped storage is
+  typed as `Pick<Storage, ...>` because `StateStorage.getItem` may return a promise.
+- Challenge 1 caches the last selection in a `useRef` read inside getSnapshot (as
+  useShallow does); no useMemo.
