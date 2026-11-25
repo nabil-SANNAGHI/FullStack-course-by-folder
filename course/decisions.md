@@ -2979,3 +2979,15 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   memoized context values and selectors, the DevTools Profiler UI, overscan choice,
   index keys in windowed rows (interview and exercises cover them). No glossary rows
   (no new terms). Answer notes in the chapter plan.
+
+## 2026-11-25 — Section 2.10.13 summary and cheat sheet
+
+- The cheat sheet is shown with both runs (uncompiled and compiled) because the counts
+  differ usefully: compiled, the parent caches child elements, so ScrollInfo's Hint
+  never re-renders while the `"use no memo"` LegacyScrollInfo still re-renders its Hint
+  on scroll; memo rows and the useMemo filter count the same in both runs.
+- Further reading: eight-bullet limit kept by grouping links into four bullets (react.dev
+  hooks and Profiler; react.dev compiler pages and eslint-plugin-react-hooks; plugin-react
+  README and @babel/core; MDN scrollTop and aria-rowindex). The eslint-plugin-react-hooks
+  page now says its `recommended` preset has 18 rules (the plan noted 17); the book
+  states no count, so nothing changes.
