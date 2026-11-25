@@ -2320,3 +2320,62 @@ aside); 47 file-titled blocks identical to their files, 8 excerpts found in thei
   as fact, while its own run (`likes 11, shown 12`) re-applied an updater to a new
   base. react.dev (re-fetched) does say it; the sentence is now attributed to react.dev
   as its reason to prefer a reducer, and notes the run's re-application.
+
+## 2026-11-25 — Chapter 2.9 plan (approved automatically)
+
+Plan: course/plans/chapter-2.9.md. Sections (book/02-react/): 2.9.1 Why this matters,
+objectives and prerequisites; 2.9.2 Where client state lives: colocation and the URL;
+2.9.3 External stores and useSyncExternalStore; 2.9.4 Zustand: stores, selectors and
+useShallow; 2.9.5 Persisted and scoped stores; 2.9.6 Redux Toolkit, react-redux and
+Immer; 2.9.7 Guided lab: the cart and preferences in Zustand stores; 2.9.8 Common
+mistakes and debugging clinic; 2.9.9 Exercises; 2.9.10 Interview questions; 2.9.11
+Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections). Placement: state
+  colocation and URL as state share 2.9.2; external store, useSyncExternalStore,
+  selector and the first real tearing demo (term cross-referenced to Section 2.7.4)
+  share 2.9.3; Zustand gets 2.9.4; persist middleware and per-tenant scoped stores get
+  2.9.5 (no new Part-plan term); Redux Toolkit and Immer share 2.9.6 (comparison only).
+- Budget 6,600 prose words, section budgets as ceilings: core 3,000, interview 1,050
+  (10 questions, 80-100-word answers), Answer Key 700-770. Part plan target 6,200;
+  6,600 is within 10%, so not a deviation.
+- No deviation from course/plans/part-02.md. Memoization (memo, useMemo, useCallback,
+  Reselect createSelector) is Chapter 2.10 only; react-redux's "memoized" warning is
+  quoted as output with a forward reference. Server data stays in TanStack Query.
+  Immer is reached through `createNextState` from @reduxjs/toolkit; `immer` and
+  `use-sync-external-store` are never imported directly (transitive dependencies only).
+- examples/2.9/dom.ts registers happy-dom with `url: "https://acme.test/"` (needed for
+  `history.pushState`/`location`); otherwise a copy of examples/2.8/dom.ts. No fake API.
+- Install plan (exact pins, `-E`): Section 2.9.4 `npm install -E -D zustand@5.1.0`
+  (root); Section 2.9.6 `npm install -E -D @reduxjs/toolkit@2.14.0 react-redux@9.3.1`
+  (root only, comparison examples); Section 2.9.7 `npm install -E zustand@5.1.0` from
+  acme-orders/ (dependencies). 2.9.4 and 2.9.6 update the versions.md rows.
+- Lab additions (additive, decided in automatic mode): web/src/store/storage.ts
+  (`safeLocalStorage`, because a throwing `setItem` escapes from a persist action),
+  CartStoreProvider.tsx (one store per tenant in `useState`, passed by context, keyed by
+  tenant id in App), preferencesStore.ts + test (global, device-wide `compactLines` and
+  `showTaxBreakdown`), cart/CartBadge.tsx in App's header. The cart store's `dispatch`
+  runs `cartReducer` (the pure core); persist key `acme-orders:cart:<tenantId>:v2`
+  (persist's `{ state, version }` envelope), `partialize` to lines, `merge` guarded by
+  `isCartState`; v1 carts are not migrated (dev data; Challenge 2 migrates them). The
+  `key` moves from `<Cart>` to the provider. useLocalStorageState.ts and its test stay
+  unchanged but unused by Cart. No hand-written store and no Redux in acme-orders; the
+  hand-written vs Zustand comparison is examples/2.9/cart-store-contract.test.ts plus
+  one table in the lab.
+- Verification 2026-11-24/25: npm: zustand latest 5.1.0 (2026-11-06), optional peers
+  react, @types/react, immer, use-sync-external-store; @reduxjs/toolkit 2.14.0 exists,
+  latest 2.15.0 (2026-11-18), pin kept; react-redux 9.3.1 latest. Docs fetched:
+  react.dev useSyncExternalStore (snapshot caching, resubscribe on new `subscribe`,
+  blocking restart for store changes during transitions, getServerSnapshot); Zustand v5
+  migration (selectors returning new references loop; useShallow; persist no longer
+  writes at creation; stricter replace types), persist, scoped vanilla store pattern,
+  useShallow, TypeScript curried `create<T>()(...)`; redux.js.org createSlice,
+  configureStore, react-redux hooks (stabilityCheck/identityFunctionCheck "once").
+  Typings checked after a throwaway scratch install (deleted). Probes (deleted)
+  confirmed: tearing headlessly (direct reads `0,1`, useSyncExternalStore `1`, three
+  runs); the uncached-getSnapshot message and "Maximum update depth exceeded" for a
+  Zustand object selector; selector render counts; sync persist hydration, corrupt
+  JSON, version-mismatch message, throwing setItem; per-tenant scoped stores under
+  StrictMode never render another tenant's lines; RTK/Immer errors and the react-redux
+  stability warning; "Missing getServerSnapshot..." from renderToString; happy-dom
+  popstate on `history.back()`. Unverified items are listed in the plan, section 6.

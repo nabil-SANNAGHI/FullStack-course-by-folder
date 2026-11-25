@@ -135,6 +135,19 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.8.12 Summary, cheat sheet and further reading (summary) -> 2.8.12-summary.md
   - 2.8.13 Answer Key (answer key) -> 2.8.13-answer-key.md
 - 2.9 Client State Management at Scale
+  - 2.9.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.9.01-why-this-matters.md
+  - 2.9.2 Where client state lives: colocation and the URL (core) -> 2.9.02-colocation-url-state.md
+  - 2.9.3 External stores and useSyncExternalStore (core) -> 2.9.03-external-stores.md
+  - 2.9.4 Zustand: stores, selectors and useShallow (core) -> 2.9.04-zustand.md
+  - 2.9.5 Persisted and scoped stores (core) -> 2.9.05-persist-scoped-stores.md
+  - 2.9.6 Redux Toolkit, react-redux and Immer (core) -> 2.9.06-redux-toolkit-immer.md
+  - 2.9.7 Guided lab: the cart and preferences in Zustand stores (guided lab) -> 2.9.07-lab-zustand-cart.md
+  - 2.9.8 Common mistakes and debugging clinic (debugging clinic) -> 2.9.08-debugging-clinic.md
+  - 2.9.9 Exercises (exercises) -> 2.9.09-exercises.md
+  - 2.9.10 Interview questions (interview) -> 2.9.10-interview.md
+  - 2.9.11 Self-check quiz (quiz) -> 2.9.11-quiz.md
+  - 2.9.12 Summary, cheat sheet and further reading (summary) -> 2.9.12-summary.md
+  - 2.9.13 Answer Key (answer key) -> 2.9.13-answer-key.md
 - 2.10 Performance: React Compiler, Memoization & Profiling
 - 2.11 Accessibility, Styling & Design Systems
 
