@@ -2738,3 +2738,20 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   supports scrollTop and scroll events for windowing. Unverified items are listed in
   the plan, section 6 (DevTools Profiler UI details, panicThreshold values, production
   headless Profiler run, memoization-for-correctness repro, real lab build sizes).
+
+## 2026-11-25 — Section 2.10.2 profiling
+
+- examples/2.10/dom.ts created as a copy of examples/2.9/dom.ts (Chapter 2.10 header).
+- examples/2.10/render-log.ts `createRenderLog()` returns `onRender`, `entries`, `lines()`
+  ("id:phase"), `counts()` and `clear()`; later 2.10 examples take render counts from it.
+- The plan's optional `actual <= base` comparison was dropped: in three probe runs of
+  order-search-profiled.tsx `actualDuration` was slightly above `baseDuration` for every
+  update, which would need an explanation the docs do not give; durations are not printed.
+- Verified 2026-11-25: `NODE_ENV=production` headless run (profiler-production.tsx): React's
+  `act` is undefined, onRender is called 0 times (4 in development); the example sets
+  `IS_REACT_ACT_ENVIRONMENT` to false, waits with `sleep`, and sleeps after unmount (without
+  it the development scheduler threw "window is not defined" after cleanup).
+- DevTools Profiler UI: react.dev's developer-tools page names only the Components and
+  Profiler panels; record/stop, a bar per commit and gray components that did not render
+  come from the React blog post "Introducing the React Profiler" (2018,
+  legacy.reactjs.org), stated as such with a "labels may differ" hedge.
