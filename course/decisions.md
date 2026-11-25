@@ -2784,3 +2784,29 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   store and derives with useMemo; the inline `filter` selector loop is cross-referenced
   to Section 2.9.4, not re-run. Reselect is named once, no code.
 - react.dev useMemo and useCallback pages re-fetched 2026-11-25; facts as in the plan.
+
+## 2026-11-25 — Section 2.10.5 React Compiler
+
+- Installed in root devDependencies (exact pins, versions re-checked on npm the same day):
+  babel-plugin-react-compiler 1.0.0, @babel/core 7.29.13, @types/babel__core 7.20.5,
+  @babel/plugin-transform-typescript 7.29.15, @babel/plugin-transform-react-jsx 7.29.7.
+  The book shows npm's output with the install-scripts warnings (esbuild, fsevents, from
+  earlier packages) removed by `grep -v`. versions.md rows updated.
+- The compile hook keeps the plan's name, examples/2.10/react-compiler.mts (not
+  compiler-hook.mts); it passes `configFile: false, babelrc: false` so only its plugins
+  run. show-compiled.mts prints each logger event with the function's start line and
+  removes duplicates (the ref-in-render function reported the same CompileError three
+  times); its output keeps JSX but the compiler rewrites parameters (`Label(t0)`), so
+  parameter type annotations disappear in the printed code.
+- Verified 2026-11-25: a hook that compiles tsx's output (registered after tsx) leaves
+  render counts unchanged (JSX already gone); `node --import ./examples/2.10/react-
+  compiler.mts --import tsx` still compiles (tsx's async `module.register` hook prints a
+  DEP0205 deprecation warning in that order; the book uses the hook alone).
+- Realistic example finding (not in the book, words): with an inline arrow written inside
+  `.map()` (`onOpen={(id) => setOpenId(id)}` per row), the compiled rows still re-render
+  (1,200 per keystroke): the compiler caches the map callback but each call creates a new
+  arrow per row. compiler-order-rows.tsx therefore defines `onOpen` once in the component
+  body (as 2.10.3 did); compiled row renders are then 0. Candidate for the 2.10.9 clinic.
+- react.dev re-fetched (introduction, installation, debugging, compilationMode, target,
+  rules): facts as in the plan; react.dev's debugging page says only "the ✨ badge", the
+  installation page "Memo ✨"; the book writes "Memo" sparkle badge.
