@@ -3129,3 +3129,34 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   2026) re-fetched for the version box. No legal or statistical claims made.
 - Version box lists the plan's packages plus the three standards as documents used.
   Prose 348 words (ceiling 350). No terms, no examples.
+
+## 2026-11-25 — Section 2.11.2 semantics and roles
+
+- Installed dom-accessibility-api 0.7.1 (`npm install -E -D`) in the root
+  devDependencies; package.json and package-lock.json committed; the versions.md row
+  notes the install and the GitHub README source.
+- examples/2.11/a11y.ts adds two things beyond the plan's helper list, both additive:
+  an exported `describe(el)` that prints `role "name"` plus a few states (`expanded`,
+  `pressed`, `sort`, `rowcount`, `rowindex`, `disabled` via `isDisabled`) and
+  `(description)`; `accessibilityTree` uses it. Roles `presentation`/`none` are treated
+  as no role when listing. 2.11.3 and the lab copy the file as is.
+- Library vs spec, shown with real output and a `::: version` note: dom-accessibility-api
+  0.7.1 maps every `section` to `region` (HTML-AAM Working Draft 2026-10-26: unnamed
+  section -> generic), a `header` inside `article` to `banner` (HTML-AAM: sectionheader),
+  and keeps `row`/`cell` (and `rowgroup`) under a `table role="presentation"` (WAI-ARIA
+  1.2: required owned elements inherit presentation). The section teaches the helper as
+  an approximation; examples name every section they rely on.
+- W3C "Using ARIA" fetched 2026-11-25: it is now a Discontinued Draft (24 February 2026)
+  that asks to be cited only as abandoned work, so the "first rule of ARIA" is not
+  cited; the text states native-first as an opinion backed by the APG naming rule
+  "prefer native techniques" (fetched).
+- Browser inspector named from the Chrome DevTools accessibility reference (fetched
+  2026-11-25): Elements panel, Accessibility tab, "Show accessibility tree". Firefox not
+  named (not verified).
+- Accessibility tree gets a glossary row (allowed by the plan). Pages fetched 2026-11-25:
+  WAI-ARIA 1.2 (Recommendation 2023-06-06; tree, landmark, presentation inheritance,
+  ARIA does not change native behavior), HTML-AAM (section, header, aside, div, a,
+  fieldset, table mappings), APG button pattern, APG names and descriptions, MDN button
+  element (default type submit, disabled not focusable), MDN ARIA button role (tabindex
+  0 plus Enter/Space handlers), MDN aria-rowcount, Chrome DevTools accessibility
+  reference.
