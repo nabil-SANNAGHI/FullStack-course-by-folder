@@ -1007,3 +1007,47 @@ here by the 2.9.9, 2.9.10 and 2.9.11 writers.)
   migratingStorage(...))` plus guarded `merge`; tests: v1 present -> lines loaded and
   only the :v2 key remains; v1 corrupt -> [] and no keys; v2 present -> v2 lines win
   and both keys untouched; probe: 3 pass, typecheck:examples clean.
+
+### Interview follow-up notes (2.9.10 writer, 2026-11-25)
+
+Every example cited in 2.9.10 was re-run with Node 26.13.1 on 2026-11-25 (24 runs of
+2.9.2-2.9.8 examples); outputs matched the book sections. 2.9.13 writes each answer in
+2-3 sentences; no new example files are needed.
+
+1. A store is global state to maintain: a dependency, a module singleton that keeps
+   state between tests (reset with `setState(getInitialState(), true)`, Section 2.9.4),
+   one instance per server process (Part 03) and tenant scoping by hand (Section 2.9.5).
+   react.dev prefers built-in state when it is enough; move state only when render logs
+   show the cost.
+2. Keep the last snapshot and return it until the source changes (react.dev's rule,
+   Section 2.9.3), for example with a version number bumped by the store's own writes;
+   or select a primitive. ex-selector-equality.tsx (Section 2.9.9) caches the last
+   selection the same way.
+3. Before committing a transition render, React calls `getSnapshot` again; if the value
+   moved, it restarts the render as blocking (react.dev, Section 2.9.3), so store
+   updates are never transitions. Keep the store update small and render less, or keep
+   transition-friendly values in React state.
+4. The store object never changes identity, so the context value never changes and no
+   reader re-renders through context; each reader subscribes with `useStore(store,
+   selector)` and re-renders only when its slice changes (Section 2.9.5).
+5. `createWithEqualityFn` from `zustand/traditional` restores v4's equality-function
+   argument; it needs the `use-sync-external-store` package. Use it to migrate a v4
+   codebase with many custom equality functions; for new code, useShallow or primitive
+   selectors are enough.
+6. Strict Mode runs the `useState` initializer twice, and the keyed provider mounted
+   three times (us, jp, us again), so six stores; the spare store never calls `set`, so
+   it never writes (Section 2.9.5, tenant-cart.tsx).
+7. Seed storage with the old envelope (or old key), create a fresh store from the
+   factory, and assert both the state and the saved JSON; persist-rehydrate.ts showed
+   `migrate` carrying `version` to 2, and ex-cart-migration.test.ts (Section 2.9.9)
+   covers present, corrupt and already-migrated data.
+8. Not without a measured reason: a working Redux Toolkit codebase is fine. First move
+   server data to TanStack Query (or RTK Query), which removes most Redux state; then,
+   if the rest is small, migrate one domain at a time behind the same selectors and
+   contract tests (cart-store-contract.test.ts style, Section 2.9.4).
+9. The same state object: when no draft was touched, Immer returns the original, so
+   `===` selectors skip every reader; rtk-cart.tsx printed "rejected change kept the
+   same state: true".
+10. `pushState`: a page change is a deliberate step users expect Back to undo.
+    `replaceState` suits typing, where url-filter.tsx's pushState per keystroke left
+    `history.length` at 5 and Back stepped through partial words.

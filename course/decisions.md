@@ -2595,3 +2595,15 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   typed as `Pick<Storage, ...>` because `StateStorage.getItem` may return a promise.
 - Challenge 1 caches the last selection in a `useRef` read inside getSnapshot (as
   useShallow does); no useMemo.
+
+## 2026-11-25 — Section 2.9.10 choices
+
+- The plan's ten questions are used with shorter wording to fit the 1,050 ceiling
+  (first draft 1,213 words; trimmed to 1,047, answers 80-87 words). Follow-up 3 asks why
+  `startTransition` cannot defer a store write (docs-backed in Section 2.9.3) instead of
+  a performance remedy that no example shows.
+- Senior angles: Q6 (tenant isolation; keys isolate display, authorization is the
+  server's, Part 08), Q7 (corrupt, tampered, old and unwritable saved data; migrations),
+  Q8 (remove server and local state first, then Zustand vs Redux Toolkit). Answers cite
+  example files only; memoization (Chapter 2.10) and server rendering (Part 03) appear
+  only as references, never needed to answer.
