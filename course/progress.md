@@ -176,7 +176,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.7 | Suspense, Transitions & Concurrent Rendering | complete |
 | 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | complete |
 | 2.9 | Client State Management at Scale | complete |
-| 2.10 | Performance: React Compiler, Memoization & Profiling | in progress |
+| 2.10 | Performance: React Compiler, Memoization & Profiling | complete |
 | 2.11 | Accessibility, Styling & Design Systems | not started |
 
 ### Part 03 — Next.js

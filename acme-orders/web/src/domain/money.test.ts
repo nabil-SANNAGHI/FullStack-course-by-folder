@@ -23,6 +23,16 @@ test("rejects amounts that are not integers", () => {
   });
 });
 
+test("builds one formatter per locale and currency, then reuses it", (t) => {
+  // Counts constructor calls, the cost Section 2.10.9 measures; restored after the test.
+  const built = t.mock.method(Intl, "NumberFormat").mock;
+  const eur = (amountMinor: number) => ({ amountMinor, currency: "EUR" });
+  for (const amountMinor of [100, 250, 999]) formatMoney(eur(amountMinor), "de-DE");
+  assert.equal(built.callCount(), 1);
+  formatMoney(eur(100), "fr-FR"); // another locale: its own formatter
+  assert.equal(built.callCount(), 2);
+});
+
 test("rounds exact ties to the even neighbour", () => {
   assert.equal(roundHalfEven(825, 10), 82); // 82.5: 82 is even
   assert.equal(roundHalfEven(835, 10), 84); // 83.5: 84 is even

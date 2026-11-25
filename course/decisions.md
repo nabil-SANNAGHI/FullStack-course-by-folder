@@ -3003,3 +3003,34 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   search returns the last row ({6,7}), matching the 2.10.10 probe notes.
 - Section text is generated from a template by a scratch script that inserts solution
   files and real command output; generated three times with byte-identical results.
+
+## 2026-11-25 — Chapter 2.10 review
+
+Findings and details: reviews/chapter-2.10.md. Decided automatically (fully automatic
+mode, 2026-11-18). Chapter total 6,995 prose words (was 6,551). 55 node/tsc/test output
+commands re-run twice after the fixes and matched; lab builds identical apart from
+durations; 56 file-titled blocks identical to their files, every excerpt line found.
+react.dev (Profiler, memo, useMemo, compiler introduction, installation, target,
+compilationMode, panicThreshold) and the @vitejs/plugin-react README re-fetched today.
+
+- Applied (kept output): the CompileSkip `[object Object]` is compiler 1.0.0's own
+  text (dist/index.js line 107245 interpolates the Directive node's `value`, itself a
+  DirectiveLiteral node); our scripts print `event.reason` unchanged. 2.10.6 says so.
+- Applied: acme-orders `formatMoney` reuses one `Intl.NumberFormat` per locale and
+  currency (module Map); new money.test.ts test counts constructions with
+  `t.mock.method`; lab Step 5 shows both excerpts; outputs re-pasted (96 tests; compiler
+  adds 8.84 kB). Chapter 2.1's money.ts block stays a snapshot.
+- Applied: lab test outputs strip per-test durations and duration_ms (sed/grep).
+- Applied: 2.10.6 and interview Q8: keep useMemo/useCallback or test removal; react.dev
+  says `memo` itself can be removed safely with the compiler.
+- Applied: 2.10.14 note 8 emoji removed; compiler-runtime import cited from
+  show-compiled.mts, not the bundle.
+- Applied: five over-long prose lines re-wrapped (2.10.3, 2.10.4, 2.10.6).
+- Applied (depth, steps 7-9): 2.10.2 actual vs base duration; 2.10.3 deep
+  arePropsEqual; 2.10.4 suspend drops the cache, useCallback stale closure, test the
+  result; 2.10.5 debugging walkthrough and security; 2.10.6 panicThreshold in
+  production; 2.10.7 data still fetched, not access control.
+- Declined: longer interview answers (section at its 1,050 ceiling).
+- Declined: stripping build durations (text says they vary).
+- Declined: rewriting Chapter 2.1's money.ts block (chapter snapshot).
+- Declined: a first-index state variation in 2.10.7 (no measured example, no budget).
