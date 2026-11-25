@@ -2810,3 +2810,39 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
 - react.dev re-fetched (introduction, installation, debugging, compilationMode, target,
   rules): facts as in the plan; react.dev's debugging page says only "the ✨ badge", the
   installation page "Memo ✨"; the book writes "Memo" sparkle badge.
+
+## 2026-11-25 — Section 2.10.6 Adopting the compiler
+
+- Vite config shown as a `// snippet:` block (Vite is not a root dependency): `react()` plus
+  `babel({ presets: [reactCompilerPreset({ compilationMode: "infer", panicThreshold:
+  "none", logger })] })`. The exact text was built (`vite build`) and type-checked (`tsc`,
+  skipLibCheck false; needs zod present, as in acme-orders) in a scratch app with Vite
+  8.3.8, @vitejs/plugin-react 6.3.0, @rolldown/plugin-babel 0.3.1, @babel/core 7.29.13,
+  @types/babel__core 7.20.5, babel-plugin-react-compiler 1.0.0; the logger printed the
+  CheckoutForm skip during the build. Scratch deleted. `reactCompilerPreset` passes every
+  babel-plugin-react-compiler PluginOptions field through (typings: `ReactCompilerBabel
+  PluginOptions = PluginOptions`); its default filter is a code regex, and in annotation
+  mode it only lets through files containing a `"use memo"` string.
+- panicThreshold values verified on react.dev and in the 1.0.0 typings: `"none"` (default,
+  recommended for production), `"critical_errors"`, `"all_errors"` (resolves the plan's
+  open item).
+- eslint-plugin-react-hooks NOT installed (Part 10 owns ESLint): the section names the
+  rules from react.dev and shows the flat-config snippet copied in meaning from the 7.1.1
+  README (read from the npm tarball, deleted); no lint output is shown.
+- Verified behavior (1.0.0): CompileSkip for `"use no memo"` prints the reason
+  "Skipped due to '[object Object]' directive." (shown as is, noted in the text); a late
+  `"use no memo"` is ignored (react.dev agrees); `"use memo"` on a lowercase function
+  compiles in annotation and infer mode (what-if c resolved); `compilationMode: "all"`
+  compiles a plain helper with `_c(5)`, and calling it outside a render threw "Invalid
+  hook call" (throwaway probe, not quoted as output).
+- Audit findings: `try`/`finally` without catch -> "(BuildHIR::lowerStatement) Handle
+  TryStatement without a catch clause" (with catch: "...with a finalizer ('finally')
+  clause"); rewriting to `await submit().finally(() => setBusy(false))` compiles (probe).
+  Prop mutation through a method (`statuses.sort()`, `.push()`, `.reverse()` via alias) is
+  NOT detected (CompileSuccess); direct assignment `statuses[0] = ...` is detected
+  ("Modifying component props or hook arguments is not allowed"). Candidate for 2.10.9.
+- Mistake reproduced headlessly (resolves the plan's open item): an effect with a
+  per-render object in its deps used as an implicit refresh: uncompiled 3 fetches, compiled
+  1, compiled with `"use no memo"` 3, fixed (handler reloads, primitive deps) 3.
+- Glossary rows added (plan allowed): compilationMode; `"use memo"` / `"use no memo"`
+  directives.
