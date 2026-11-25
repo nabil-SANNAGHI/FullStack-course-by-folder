@@ -2876,3 +2876,44 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
 - Library peers re-checked on npm the same day: @tanstack/react-virtual 3.14.28 (react
   ^16.8 || ^17 || ^18 || ^19), react-window 2.5.4 (react ^18 || ^19; exports List and
   Grid per its README). Not installed.
+
+## 2026-11-25 — Section 2.10.8 Guided lab: windowed and compiled order table
+
+- Tests with the compiler: `npm test` stays uncompiled (as in every earlier chapter) and a
+  new `npm run test:compiled` runs the same suite through web/test/react-compiler.mts (a
+  copy of examples/2.10/react-compiler.mts). Reason: the uncompiled run still fails a
+  component that only works when memoized; the compiled run matches what Vite ships. The
+  book recommends running both in CI. Both pass 95/95 (two runs each).
+- VirtualOrderTable owns each row's `<tr>` (key, `aria-rowindex`, `aria-busy`, fixed
+  height, `white-space: nowrap`) and its render prop returns the cells, because the row
+  height is the windowing contract; OrderHistory's `Row` became `Cells` (a fragment of
+  `<td>`s). The thead moved into VirtualOrderTable. Deviation from the plan's sketch
+  (`<Row>` as the render prop result); OrderHistory.test.tsx and App.test.tsx unchanged.
+- `scrollTop` state lives in a `Viewport` part inside `<OrderTable>`, so a scroll does
+  not re-render (and re-sort) the root. The container uses `maxHeight` (a short list
+  shrinks the box) and `tabIndex={0}`.
+- windowRange lives in web/src/perf/windowRange.ts: Section 2.10.7's function plus one
+  clamp of scrollTop to `count * rowHeight - viewportHeight`, so a list that shrinks
+  under a deep scroll position (a new search) shows its last rows instead of none (the
+  browser's clamping scroll event was not verified, so the code does not rely on it).
+- Baseline (plan step 4) measures one sort click on the full OrderTable with a Profiler
+  inside each row (web/src/perf/fullTable.test.tsx: 5,000 row mounts, then 5,000 row
+  updates in one commit), instead of commits per search keystroke: it stays valid after
+  OrderHistory switches to the windowed table. Kept as a permanent reference test.
+- Bulk tenant: `acme-bulk`, ids B-10001..B-15000 (nextOrderNumber 15001), two USD
+  products; generateOrders uses seven customers, dates 2026-01..11 days 1-28, totals
+  `1_000 + (i * 7_919) % 90_000` minor units.
+- Compiler health test also treats CompileSkip as a skip and de-duplicates reasons; the
+  only skip in web/src is CheckoutForm "(BuildHIR::lowerStatement) Handle TryStatement
+  with a finalizer ('finally') clause"; VirtualOrderTable compiles VirtualOrderTable,
+  Viewport and Spacer.
+- Real builds (Vite 8.3.8; sizes and hashes identical across repeated builds): after the
+  windowed table, without the compiler, main chunk 362.50 kB (gzip 111.60), OrderDetails
+  0.66 kB; with the compiler 371.33 kB (gzip 114.90), OrderDetails 1.59 kB; profiling
+  mode 388.86 kB (gzip 120.29), contains `actualDuration` (normal bundle: 0); the normal
+  bundle contains 19 `memo_cache_sentinel` occurrences.
+- Not verified in a browser (no browser run in this session): Elements panel row
+  replacement, DevTools Profiler recording, the "Memo" badge; the section says so.
+- `measure.tsx` is not wrapped around OrderHistory in development (the plan made it
+  optional). The scripts are described in prose, not shown as a JSON block, because the
+  `test:compiled` line exceeds 90 characters.

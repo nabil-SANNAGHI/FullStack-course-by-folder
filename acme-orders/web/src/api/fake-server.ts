@@ -7,6 +7,7 @@ import type { CartLine } from "../cart/CartLines.tsx";
 import type { Product } from "../catalog/ProductCard.tsx";
 import { checkoutSchema } from "../checkout/schema.ts";
 import type { Order } from "../orders/OrderTable.tsx";
+import { generateOrders } from "../perf/generateOrders.ts";
 
 export type TenantSeed = {
   readonly orderPrefix: string; // "A": new orders get ids such as "A-1004"
@@ -51,6 +52,19 @@ export const demoSeed: Readonly<Record<string, TenantSeed>> = {
       { id: "J-2002", customer: "Aozora Hotel", placedAt: "2026-11-17",
         status: "shipped", total: jpy(214_500) },
     ],
+  },
+  // A big tenant for measuring the order table (Section 2.10.8): generated, the same
+  // 5,000 orders on every load.
+  "acme-bulk": {
+    orderPrefix: "B",
+    nextOrderNumber: 15001,
+    products: [
+      { id: "p-800", name: "Paper cups", description: "Box of 500, compostable.",
+        price: usd(3900) },
+      { id: "p-810", name: "Napkins", description: "Box of 2,000, recycled.",
+        price: usd(2450) },
+    ],
+    orders: generateOrders(5000, { prefix: "B", currency: "USD", startNumber: 10001 }),
   },
 };
 

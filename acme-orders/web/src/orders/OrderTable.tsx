@@ -30,6 +30,11 @@ function useTable(part: string): TableState {
   return table;
 }
 
+// The sorted rows, for a body this file does not define (a windowed one, Section 2.10.8).
+export function useOrderTableRows(): readonly Order[] {
+  return useTable("OrderTable body").rows;
+}
+
 // Totals compare in minor units: one currency per tenant, which useFormatMoney checks.
 function compare(a: Order, b: Order, column: SortColumn): number {
   if (column === "total") return a.total.amountMinor - b.total.amountMinor;

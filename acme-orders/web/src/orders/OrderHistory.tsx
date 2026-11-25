@@ -6,8 +6,8 @@ import type { ReactNode } from "react";
 import { useOrderSearch } from "../api/queries.ts";
 import { useFormatMoney, useTenant } from "../tenant/TenantContext.tsx";
 import { ErrorBoundary } from "../ui/ErrorBoundary.tsx";
-import { OrderTable } from "./OrderTable.tsx";
 import type { Order } from "./OrderTable.tsx";
+import { VirtualOrderTable } from "./VirtualOrderTable.tsx";
 
 // Top level, so React loads the chunk once and keeps the result (Section 2.7.6).
 const OrderDetails = lazy(() => import("./OrderDetails.tsx"));
@@ -37,12 +37,13 @@ function Boundaries({ what, children }: { what: string; children: ReactNode }) {
   );
 }
 
-type RowProps = { order: Order; onOpen: (orderId: string) => void };
+type CellsProps = { order: Order; onOpen: (orderId: string) => void };
 
-function Row({ order, onOpen }: RowProps) {
+// One order's cells; VirtualOrderTable owns the <tr> (its key, height and ARIA).
+function Cells({ order, onOpen }: CellsProps) {
   const formatMoney = useFormatMoney();
   return (
-    <tr aria-busy={order.optimistic}>
+    <>
       <td>
         {order.optimistic ? "Saving..." : (
           <button type="button" onClick={() => onOpen(order.id)}>{order.id}</button>
@@ -52,7 +53,7 @@ function Row({ order, onOpen }: RowProps) {
       <td>{order.placedAt}</td>
       <td>{order.status}</td>
       <td className="total">{formatMoney(order.total)}</td>
-    </tr>
+    </>
   );
 }
 
@@ -60,26 +61,12 @@ type ResultsProps = { text: string; onOpen: (orderId: string) => void };
 
 function Results({ text, onOpen }: ResultsProps) {
   const { data } = useOrderSearch(text); // suspends while this text has no data
+  const empty = text === "" ? "No orders yet." : "No orders match.";
+  // Windowed: 5,000 orders put about 17 rows in the DOM (Section 2.10.8).
   return (
-    <OrderTable orders={data}>
-      <table>
-        <thead>
-          <tr>
-            <th>Order</th>
-            <OrderTable.SortHeader column="customer">Customer</OrderTable.SortHeader>
-            <OrderTable.SortHeader column="placedAt">Placed</OrderTable.SortHeader>
-            <th>Status</th>
-            <OrderTable.SortHeader column="total">Total</OrderTable.SortHeader>
-          </tr>
-        </thead>
-        <OrderTable.Rows>
-          {(order) => <Row order={order} onOpen={onOpen} />}
-        </OrderTable.Rows>
-      </table>
-      <OrderTable.Empty>
-        {text === "" ? "No orders yet." : "No orders match."}
-      </OrderTable.Empty>
-    </OrderTable>
+    <VirtualOrderTable orders={data} empty={empty}>
+      {(order) => <Cells order={order} onOpen={onOpen} />}
+    </VirtualOrderTable>
   );
 }
 

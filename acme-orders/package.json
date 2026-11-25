@@ -9,16 +9,24 @@
   },
   "scripts": {
     "test": "tsx --tsconfig web/tsconfig.json --test \"{src,web}/**/*.test.*\"",
+    "test:compiled": "tsx --tsconfig web/tsconfig.json --import ./web/test/react-compiler.mts --test \"{src,web}/**/*.test.*\"",
     "typecheck": "tsc && tsc -p web",
     "dev:web": "vite web",
-    "build:web": "vite build web"
+    "build:web": "vite build web",
+    "build:web:profiling": "vite build web --mode profiling"
   },
   "devDependencies": {
+    "@babel/core": "7.29.13",
+    "@babel/plugin-transform-react-jsx": "7.29.7",
+    "@babel/plugin-transform-typescript": "7.29.15",
     "@happy-dom/global-registrator": "21.0.4",
+    "@rolldown/plugin-babel": "0.3.1",
+    "@types/babel__core": "7.20.5",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "vite": "8.3.8"

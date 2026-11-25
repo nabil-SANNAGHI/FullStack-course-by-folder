@@ -12,6 +12,7 @@ import type { Tenant } from "./tenant/TenantContext.tsx";
 const tenants: readonly Tenant[] = [
   { id: "acme-demo", currency: "USD", locale: "en-US" },
   { id: "acme-jp", currency: "JPY", locale: "ja-JP" },
+  { id: "acme-bulk", currency: "USD", locale: "en-US" }, // 5,000 orders (Section 2.10.8)
 ];
 
 function tenantById(id: string): Tenant {
