@@ -78,3 +78,12 @@ export function accessibilityTree(root: Element): string {
   for (const child of root.children) walk(child, 0);
   return lines.join("\n");
 }
+
+// Section 2.11.3: a form field as assistive technology gets it, with aria-invalid.
+export function describeField(el: Element): string {
+  const invalid = el.getAttribute("aria-invalid");
+  const state = invalid === null ? "" : ` invalid=${invalid}`;
+  const description = descriptionOf(el);
+  const tail = description === "" ? "" : ` (${description})`;
+  return `${roleOf(el)} "${nameOf(el)}"${state}${tail}`;
+}

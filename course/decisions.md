@@ -3160,3 +3160,38 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   element (default type submit, disabled not focusable), MDN ARIA button role (tabindex
   0 plus Enter/Space handlers), MDN aria-rowcount, Chrome DevTools accessibility
   reference.
+
+## 2026-11-25 — Section 2.11.3 names and errors
+
+- examples/2.11/a11y.ts is extended by appending `describeField(el)` (role, name,
+  `invalid=` from `aria-invalid`, description) instead of changing `describe`, so the
+  full listing in Section 2.11.2 stays a correct prefix of the file and the 2.11.2
+  example outputs are unchanged (re-run and compared byte for byte). The lab copies the
+  file with this function.
+- Library/DOM vs spec, shown with real output and a `::: version` note: happy-dom
+  21.0.4's `HTMLInputElement.labels` collects every `label[for=id]` by id string, so
+  with a duplicated id both inputs get both labels in dom-accessibility-api 0.7.1
+  ("Billing e-mail Shipping e-mail"); HTML (WHATWG forms, MDN `<label>`, fetched
+  2026-11-25) makes `for` label only the first element with that id. The example also
+  prints `label.control` (happy-dom uses getElementById, spec-correct), which the text
+  tells the reader to trust.
+- Plan's mistake items split: the colour-only error is the mistake example
+  (names-broken-error.tsx); the unlinked error `<span>` is what-if (c) in
+  names-what-ifs.tsx and the mistake text points to it (no duplicate example).
+- Live regions: both `role="alert"` and `role="status"` are rendered empty on the first
+  render and only their text changes (MDN ARIA live regions: establish the region
+  before updating). No announcement is claimed; the text says wording and timing vary
+  (MDN). Implicit values cited from WAI-ARIA 1.2 (alert: assertive, atomic true; status:
+  polite).
+- aria-errormessage: WAI-ARIA 1.2 and MDN fetched; neither states support, so the text
+  recommends `aria-describedby` as an opinion with a reason. MDN aria-invalid also says
+  not to mark empty required fields before a submit attempt (WAI-ARIA 1.2 agrees).
+- WCAG 2.5.3 Label in Name (A) fetched on the day, so what-if (a) cites it. Also
+  fetched 2026-11-25: accname 1.2 (Working Draft 2026-11-04; 4.3.2 order and 4.2
+  description order), WAI-ARIA 1.2 (aria-describedby, aria-invalid, aria-errormessage,
+  alert, status), WCAG 2.2 Understanding 3.3.1, 3.3.2, 4.1.2, 4.1.3 (lists overused
+  alerts as a failure), APG names and descriptions, react.dev useId and common
+  components (htmlFor, aria-*, id with useId), MDN live regions, aria-invalid,
+  aria-errormessage, `<label>`.
+- Glossary rows added beyond the owned term (allowed by the plan): accessible
+  description, live region, useId. Prose 544 words (ceiling 550).
