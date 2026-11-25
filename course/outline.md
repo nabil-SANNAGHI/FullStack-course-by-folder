@@ -149,6 +149,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.9.12 Summary, cheat sheet and further reading (summary) -> 2.9.12-summary.md
   - 2.9.13 Answer Key (answer key) -> 2.9.13-answer-key.md
 - 2.10 Performance: React Compiler, Memoization & Profiling
+  - 2.10.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.10.01-why-this-matters.md
+  - 2.10.2 Measuring renders: the Profiler API and React DevTools (core) -> 2.10.02-profiling.md
+  - 2.10.3 Skipping re-renders with memo (core) -> 2.10.03-memo.md
+  - 2.10.4 useMemo and useCallback (core) -> 2.10.04-usememo-usecallback.md
+  - 2.10.5 React Compiler: automatic memoization (core) -> 2.10.05-react-compiler.md
+  - 2.10.6 Adopting the compiler: setup, directives and bail-outs (core) -> 2.10.06-adopting-the-compiler.md
+  - 2.10.7 Virtualization: rendering only the visible rows (core) -> 2.10.07-virtualization.md
+  - 2.10.8 Guided lab: a 5,000-row order table, measured, windowed and compiled (guided lab) -> 2.10.08-lab-virtual-order-table.md
+  - 2.10.9 Common mistakes and debugging clinic (debugging clinic) -> 2.10.09-debugging-clinic.md
+  - 2.10.10 Exercises (exercises) -> 2.10.10-exercises.md
+  - 2.10.11 Interview questions (interview) -> 2.10.11-interview.md
+  - 2.10.12 Self-check quiz (quiz) -> 2.10.12-quiz.md
+  - 2.10.13 Summary, cheat sheet and further reading (summary) -> 2.10.13-summary.md
+  - 2.10.14 Answer Key (answer key) -> 2.10.14-answer-key.md
 - 2.11 Accessibility, Styling & Design Systems
 
 ## Part 03 — Next.js (book/03-nextjs/)

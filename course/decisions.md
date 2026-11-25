@@ -2670,3 +2670,71 @@ react.dev useSyncExternalStore re-fetched today; facts unchanged.
 - Declined: longer interview answers (80-87 words each; section at its ceiling).
 - Declined: wrapping table rows and a link line over 90 characters (cannot wrap).
 - Declined: naming `useCallback` for `subscribe` (memoization is Chapter 2.10).
+
+## 2026-11-25 — Chapter 2.10 plan (approved automatically)
+
+Plan: course/plans/chapter-2.10.md. Sections (book/02-react/): 2.10.1 Why this matters,
+objectives and prerequisites; 2.10.2 Measuring renders: the Profiler API and React
+DevTools; 2.10.3 Skipping re-renders with memo; 2.10.4 useMemo and useCallback; 2.10.5
+React Compiler: automatic memoization; 2.10.6 Adopting the compiler: setup, directives
+and bail-outs; 2.10.7 Virtualization: rendering only the visible rows; 2.10.8 Guided lab:
+a 5,000-row order table, measured, windowed and compiled; 2.10.9 Common mistakes and
+debugging clinic; 2.10.10 Exercises; 2.10.11 Interview questions; 2.10.12 Self-check
+quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections, as in Chapter 2.7):
+  profiling first (every later claim is measured), memo and useMemo/useCallback by hand
+  before the compiler, the compiler in two sections (how it works; adopting it),
+  virtualization last. No deviation from course/plans/part-02.md: term owners as
+  planned; lazy/code splitting stays Section 2.7.6's (2.10 only measures the chunk in
+  the lab); Core Web Vitals only as a forward reference to Chapter 3.10.
+- Budget 6,600 prose words (Part target 6,500, within 10%), section budgets as
+  ceilings: core 3,000, interview 1,050 (10 questions, 80-100-word answers), Answer Key
+  700-770.
+- Render counts from 2.10.2 on come from `<Profiler onRender>`, not module counters:
+  mutating a module variable during render makes React Compiler skip the component
+  (probe: CompileError "This value cannot be modified"), which 2.10.5 shows as a
+  what-if. Timings are never pasted; only counts, phases, DOM row counts and comparisons
+  stable across three runs.
+- Compiled examples run headlessly through examples/2.10/react-compiler.mts, a
+  synchronous `registerHooks` load hook that compiles each .tsx with Babel
+  (babel-plugin-react-compiler first, then @babel/plugin-transform-typescript and
+  @babel/plugin-transform-react-jsx automatic) and short-circuits; the same file runs
+  uncompiled with `node --import tsx`. A hook placed after tsx's sees JSX already
+  compiled away and does nothing, so the hook reads the source itself.
+  examples/2.10/show-compiled.mts prints compiler output and logger events.
+- Virtualization is hand-written (no dependency); TanStack Virtual 3.14.28 and
+  react-window 2.5.4 are named in a comparison only. ESLint is not installed
+  (Part 10); the compiler lint rules are named, and the lab's compiler health test
+  covers the same ground headlessly.
+- Install plan (exact pins, `-E`): Section 2.10.5, root devDependencies:
+  babel-plugin-react-compiler@1.0.0 @babel/core@7.29.13 @types/babel__core@7.20.5
+  @babel/plugin-transform-typescript@7.29.15 @babel/plugin-transform-react-jsx@7.29.7.
+  Section 2.10.8, acme-orders devDependencies: the same plus @rolldown/plugin-babel@0.3.1.
+  Babel 7 rather than npm-latest Babel 8, because the compiler's typings (built on
+  @babel/types 7) fail tsc with Babel 8 under skipLibCheck false; builds were identical.
+  versions.md rows added/updated.
+- Lab (Part plan files plus additive changes, decided in automatic mode):
+  VirtualOrderTable.tsx + test, perf/measure.tsx, vite.config.ts (compiler via
+  `babel({ presets: [reactCompilerPreset()] })` and a `profiling` mode alias to
+  react-dom/profiling, array alias form for tsc); additions: perf/generateOrders.ts, an
+  `acme-bulk` tenant with 5,000 generated orders (fake-server seed and App tenant list),
+  `useOrderTableRows()` exported from OrderTable.tsx, OrderHistory's Results rendering
+  VirtualOrderTable, web/test/react-compiler.mts, perf/compiler.test.ts (every component
+  compiles except CheckoutForm's documented try/finally skip; CheckoutForm unchanged),
+  scripts `test:compiled` and `build:web:profiling`. No manual memoization in the lab.
+- Verification 2026-11-25: npm versions (babel-plugin-react-compiler latest 1.0.0;
+  @vitejs/plugin-react 6.3.0 optional peers @rolldown/plugin-babel,
+  babel-plugin-react-compiler, oxc-transform-react; @rolldown/plugin-babel 0.3.1; Vite
+  8.3.8 latest). Docs fetched: react.dev compiler introduction, installation (Vite via
+  `reactCompilerPreset` + @rolldown/plugin-babel; plugin-react 6 removed the inline babel
+  option), configuration, compilationMode, "use no memo", debugging,
+  eslint-plugin-react-hooks; Profiler, Performance tracks, memo, useMemo, useCallback;
+  the @vitejs/plugin-react 6.3.0 README. Scratch probes (deleted): Babel compile shows
+  `_c` from react/compiler-runtime and `$[i] !== dep` caches; headless compiled run
+  skips the child (Profiler log, three runs identical); Vite 8 builds a tiny app and a
+  copy of acme-orders/web with the compiler; tsc passes with Babel 7; profiling-mode
+  build works; the existing 85 web tests pass compiled and uncompiled; happy-dom
+  supports scrollTop and scroll events for windowing. Unverified items are listed in
+  the plan, section 6 (DevTools Profiler UI details, panicThreshold values, production
+  headless Profiler run, memoization-for-correctness repro, real lab build sizes).
