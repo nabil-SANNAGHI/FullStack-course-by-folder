@@ -1004,3 +1004,45 @@ examples/2.10/solutions/ (deleted afterwards); the 2.10.14 writer recreates and 
   search for the last offset <= y; heights [40,20,100,20,20,300,20], viewport 100:
   top -> {0,3}; scrollTop 170 overscan 1 -> {2,7}; empty -> {0,0}; -50 -> {0,3};
   9999 -> {6,7}; 5 tests pass.
+
+### Interview follow-up notes (2.10.11 writer, 2026-11-25)
+
+Every example cited in 2.10.11 was re-run with Node 26.13.1 on 2026-11-25 (all 37
+`node` runs pasted in 2.10.2-2.10.9, compared line by line); outputs matched the book.
+2.10.14 writes each answer in 2-3 sentences; no new example files are needed.
+
+1. A profiling build is larger and slower (the lab's profiling bundle is 17.53 kB
+   larger and contains `actualDuration`), and each Profiler costs CPU and memory
+   (Section 2.10.2). Serve it to staging or a small opt-in group, never everyone.
+2. Strict Mode runs component bodies twice in development, but React commits once, and
+   onRender runs once per commit; profiler-basics.tsx printed "same log under
+   StrictMode: true".
+3. When the state only one subtree uses moves into that subtree (Section 2.9.2), or the
+   owner passes children (Section 2.5.2), the parent's update no longer reaches the
+   expensive siblings at all: no comparison, no custom `arePropsEqual`, nothing to
+   keep stable (Section 2.10.3 trade-offs).
+4. Measure first, then render less: move state down, derive less, keep the input
+   responsive with useDeferredValue (Section 2.7.5) or window the result
+   (Section 2.10.7); useMemo comes after a measurement shows the calculation itself is
+   the cost (Section 2.10.4 trade-offs).
+5. With `setRecent((r) => [id, ...r].slice(0, 3))`, the handler reads the latest list
+   from React instead of closing over `recent`, so `recent` is not a dependency and the
+   function keeps its identity across updates; listing `recent` would give a new
+   `onOpen` after each open and re-render every memo row (memoized-order-history.tsx).
+6. The compiler finds components by their JSX and hooks in the source; once the JSX
+   transform (or tsx's loader) has turned JSX into `jsx()` calls, it finds nothing to
+   compile, so react.dev requires it to run first (Section 2.10.5: compiling tsx's
+   output changed no counts).
+7. `annotation` compiles only functions marked `"use memo"` (compiler-directives.tsx:
+   only OrderBadge and totalCell), so a team opts in one audited component at a time
+   and rolls back by deleting a line; `infer` suits new apps (Section 2.10.6).
+8. React DevTools shows the "Memo ✨" badge on compiled components (react.dev); in the
+   bundle, compiled modules import `c` from "react/compiler-runtime". Headlessly,
+   show-compiled.mts or the logger reports `CompileSuccess <name>`.
+9. In the parent, keyed by order id (lifting state up, Section 2.3.5):
+   clinic-window-index-keys.tsx's lifted variant kept A-0005 expanded "far and back",
+   while id keys alone lost it ("none") when the row unmounted.
+10. Durations vary between runs and machines (timing-noise.tsx: three timings differed
+    while commit logs matched), so a time threshold makes CI flaky or too loose to
+    catch anything; counts are deterministic. Timing belongs in profiling sessions on
+    staging, repeated (Section 2.10.9).

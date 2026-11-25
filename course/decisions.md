@@ -2951,3 +2951,16 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   term, so the exercise describes it ("halve the search range") instead of naming it.
 - Independent 2 cites Section 2.10.5 only (the compile check needs no 2.10.6 option).
 - All six solutions probed with throwaway files; notes in the chapter plan.
+
+## 2026-11-25 — Section 2.10.11 choices
+
+- The plan's ten questions are kept in substance with shorter wording to fit the 1,050
+  ceiling (first draft 1,205 words; trimmed to 1,050, answers 81-83 words). Q1 is framed
+  as a slow screen in production (profiling build, DevTools Profiler, then counts);
+  Q2 drops "why are development timings misleading" from the question but answers it;
+  Q9 asks only about costs (the mechanism is the answer's first sentence).
+- Every number in an answer comes from an examples/2.10/ file's real output (all 37
+  example runs of 2.10.2-2.10.9 repeated on 2026-11-25, unchanged); lab results (row
+  counts, compiler test, compiled test run) are named without numbers. No timings.
+- Core Web Vitals (Chapter 3.10) and accessibility of windowed tables (Chapter 2.11)
+  appear only as forward references, never needed to answer.
