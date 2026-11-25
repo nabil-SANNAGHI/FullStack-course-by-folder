@@ -2462,3 +2462,38 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   duration line dropped by `grep`, so it is identical across runs.
 - Glossary rows: Zustand (Part-plan term) and useShallow (API row, as the plan allowed).
 
+
+## 2026-11-25 — Section 2.9.5
+
+- Docs checked that day: zustand.docs.pmnd.rs persist reference (default storage
+  `createJSONStorage(() => localStorage)`, options name/storage/partialize/version/
+  migrate/merge (shallow by default)/onRehydrateStorage/skipHydration; it says nothing
+  about a throwing `setItem` or about synchronous hydration) and useStore reference
+  ("Using scoped (non-global) vanilla store in React": factory + `useState` + context +
+  a hook that throws outside the provider). Installed 5.1.0 source and typings agree.
+- Verified by real runs (zustand 5.1.0, happy-dom 21.0.4), not contradicting the docs
+  (undocumented, so taught from output, no extra version note): a throwing `setItem`
+  escapes from the action that called `set`, after the state changed
+  (examples/2.9/persist-failing-storage.ts); a throwing storage getter makes
+  `createJSONStorage` return undefined and persist warn "[zustand persist middleware]
+  Unable to update item ..." on each `set`; corrupt JSON gives `hasHydrated()` false
+  and the error in `onRehydrateStorage`'s callback; nothing is written at creation
+  (the planned version note). Fix taught: examples/2.9/safe-storage.ts
+  (`safeStorage(getStorage)`, `safeLocalStorage`), the shape of the lab's storage.ts.
+- The global-store mistake (`persist.setOptions({ name })` + `rehydrate()` in an
+  effect), previously unverified, shows a real leak: tenant jp's first render shows us's
+  lamp, and because nothing was saved for jp, the default path keeps the current lines
+  and the next `set` saves us's lamp under jp's key.
+- Example layout differs from the plan's file list: the factory and guard live in
+  examples/2.9/tenant-cart-store.ts (no JSX; reused by persist-rehydrate.ts,
+  persist-failing-storage.ts and the mistake), the provider and render log in
+  examples/2.9/tenant-cart.tsx. The factory takes an injectable `getStorage` (not a
+  `PersistStorage` default parameter: passing `undefined` to a default parameter
+  silently fell back to localStorage in a first run). The cart reuses Section 2.9.4's
+  `cartReducer` from zustand-cart-store.ts. The tenant-cart example renders under
+  StrictMode on purpose (6 stores for 3 mounts is part of the lesson). Output lines over
+  90 characters are avoided by printing saved skus (helper `savedSkus`) and, for the
+  persist warning, `2>&1 | fold -s -w 90`.
+- localStorage size limit not stated as a number (MDN not checked); IndexedDB named
+  only. Middleware and rehydration glossed inline; glossary rows added for persist
+  middleware and scoped store (API rows the plan allowed).
