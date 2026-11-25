@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.9.1
+Next: 2.9.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -113,6 +113,7 @@ Update this file at the end of every writing session.
 | 2026-11-24 | 2.8.11 | book/02-react/2.8.11-quiz.md | Quiz: 9 questions, no answers; 3 "what does this print" files in examples/2.8/quiz/ (q1-reset.tsx: controlled vs uncontrolled field after a successful Action; q3-queue.tsx: two queued useActionState submissions, the first invalid; q5-optimistic.tsx: useOptimistic render log when the Action fails), each run 3 times with identical output; 149 prose words (ceiling 150); chapter running total 5,663; no terms; answer notes for 2.8.13 in chapter plan |
 | 2026-11-24 | 2.8.12 | book/02-react/2.8.12-summary.md | Summary paragraph of 2.8.2-2.8.7 (Actions and the form action prop, automatic reset and requestFormReset, useActionState queue and returned vs thrown errors, useFormStatus in a child, useOptimistic, one Zod schema via Standard Schema on client and server, onSubmit double-submit guard, lab); cheat sheet examples/2.8/cheat-sheet.tsx (reuses dom.ts, fake-api.ts, checkout-schema.ts, validate-form.ts; form attached to document.body; invalid submit refilled, double click places one order with Placing... and the optimistic summary, failNext(1) returned as failed state), run three times with identical output; typecheck:examples passes; further reading: 15 pages in 5 bullets (react.dev, zod.dev, standardschema.dev, MDN), each fetched 2026-11-24; 186 prose words (ceiling 200); chapter running total 5,849; no terms |
 | 2026-11-24 | 2.8.13 | book/02-react/2.8.13-answer-key.md | Answer Key: 9 quiz answers with explanations (q1-reset, q3-queue, q5-optimistic re-run three times, output identical and matching the plan notes); six exercise solutions in examples/2.8/solutions/ (ex-newsletter.tsx, ex-submit-button.tsx, ex-address-form.tsx, ex-address-schema.ts + .test.ts (6 tests), ex-optimistic-ship.tsx, ex-standard-validate.ts + .test.ts (2 tests, hand-written async schema)), each run three times with identical output (test durations stripped with sed and explained); 10 interview follow-up answers; code and output inserted by script; typecheck:examples passes; 732 prose words (700-770); chapter running total 6,581; no terms; chapter 2.8 stays in progress (review next) |
+| 2026-11-25 | 2.9.1 | book/02-react/2.9.01-why-this-matters.md | Chapter heading, version box (plan section 5: Zustand 5.1.0, Redux Toolkit 2.14.0 and react-redux 9.3.1 for comparison, Immer 11.2.10 as RTK's dependency, not pinned), scenario (cart lifted into App re-renders the whole page per keystroke; context re-renders every reader; a global object read during render tears during a tenant switch in a transition; one global cart with a swapped storage key shows tenant A's lines under tenant B's header (privacy incident); order-history filter in useState lost on reload or share), 6 one-line objectives (2.9.2-2.9.7), prerequisites (2.3.3, 2.3.4, 2.3.5, 2.4.6, 2.4.7, 2.5.4, 2.6.2, 2.7.4; Chapters 1.1, 1.3, 1.4); 349 prose words (ceiling 350); no terms, no examples |
 
 ## Chapters
 
@@ -148,7 +149,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.6 | Server State & Data Fetching | complete |
 | 2.7 | Suspense, Transitions & Concurrent Rendering | complete |
 | 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | complete |
-| 2.9 | Client State Management at Scale | planned |
+| 2.9 | Client State Management at Scale | in progress |
 | 2.10 | Performance: React Compiler, Memoization & Profiling | not started |
 | 2.11 | Accessibility, Styling & Design Systems | not started |
 

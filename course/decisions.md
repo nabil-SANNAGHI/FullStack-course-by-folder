@@ -2379,3 +2379,10 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   StrictMode never render another tenant's lines; RTK/Immer errors and the react-redux
   stability warning; "Missing getServerSnapshot..." from renderToString; happy-dom
   popstate on `history.back()`. Unverified items are listed in the plan, section 6.
+
+## 2026-11-25 — Section 2.9.1
+
+- Version box follows plan section 5 and omits TanStack Query and Zod (no Chapter 2.9
+  code imports them). No terms defined and no examples, as planned. The scenario names
+  "a plain global object" rather than "store", because the term external store is
+  defined only in Section 2.9.3.
