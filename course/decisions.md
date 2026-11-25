@@ -2767,3 +2767,20 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   an inline arrow (the plan's "stable dispatcher" option); useCallback is left to 2.10.4.
 - The "JSX children defeat memo" what-if is shown by real output only; react.dev's memo
   page has no dedicated pitfall for it, so the text does not attribute it to react.dev.
+
+## 2026-11-25 — Section 2.10.4 useMemo and useCallback
+
+- What-if (b), the omitted dependency, became the section's step-7 mistake in its own file,
+  examples/2.10/usememo-stale-deps.tsx (the plan allowed splitting usememo-pitfalls.tsx);
+  usememo-pitfalls.tsx keeps what-ifs (a) and (c).
+- The realistic example compares a Plain and a Memoized OrderHistory sharing one view, and
+  useCallback's dependency list uses an updater (`setRecent((r) => ...)`) to show the
+  Section 2.3.3 technique; row renders are counted with a Profiler inside `memo(OrderRow)`
+  (the 2.10.3 rule).
+- Verified (React 19.3.1, uncompiled): under `<StrictMode>`, useMemo's calculation ran
+  twice on mount and twice per dependency change, 0 times when no dependency changed,
+  matching react.dev; no version note needed.
+- The memoized-selector example selects the source array and primitives from a Zustand
+  store and derives with useMemo; the inline `filter` selector loop is cross-referenced
+  to Section 2.9.4, not re-run. Reselect is named once, no code.
+- react.dev useMemo and useCallback pages re-fetched 2026-11-25; facts as in the plan.
