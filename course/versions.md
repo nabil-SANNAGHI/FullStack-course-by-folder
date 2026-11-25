@@ -23,7 +23,7 @@ rows from this file.
 | Tool | Pinned | Notes | Source |
 | --- | --- | --- | --- |
 | @types/react / @types/react-dom | 19.3.0 | Matches React 19.3 | https://www.npmjs.com/package/@types/react |
-| Vite | 8.3.8 | engines: node ^20.19.0 or >=22.12.0 | https://www.npmjs.com/package/vite |
+| Vite | 8.3.8 | engines: node ^20.19.0 or >=22.12.0. Latest re-checked 2026-11-25 (8.4.0-beta.2 exists); also installed in root devDependencies in Section 2.11.6 (CSS Modules build example and `vite/client` types for examples/2.11) | https://www.npmjs.com/package/vite |
 | @vitejs/plugin-react | 6.3.0 | Peer: vite ^8.0.0 | https://www.npmjs.com/package/@vitejs/plugin-react |
 | tsx | 4.23.15 | Runs .tsx examples and tests (Node cannot strip JSX) | https://www.npmjs.com/package/tsx |
 | @happy-dom/global-registrator | 21.0.4 | DOM for headless examples and node:test | https://www.npmjs.com/package/@happy-dom/global-registrator |
@@ -35,10 +35,19 @@ rows from this file.
 | @rolldown/plugin-babel | 0.3.1 | Latest (2026-11-09); peers @babel/core ^7.29.0 or ^8.0.0-rc.1, rolldown ^1.0.0-rc.5 (from Vite 8); optional peer of @vitejs/plugin-react 6.3.0. acme-orders devDependencies (Section 2.10.8) | https://www.npmjs.com/package/@rolldown/plugin-babel |
 | @babel/core / @types/babel__core | 7.29.13 / 7.20.5 | Babel 7 (v7 tag, 2026-11-04) chosen over npm latest 8.1.3: the compiler's typings fail tsc with Babel 8 under skipLibCheck false (probe 2026-11-25); builds identical. @types/babel__core 7.20.5 is latest (README: needed for TypeScript with Babel 7). Installed in root devDependencies 2026-11-25 (Section 2.10.5); acme-orders (2.10.8) devDependencies | https://www.npmjs.com/package/@babel/core |
 | @babel/plugin-transform-typescript / @babel/plugin-transform-react-jsx | 7.29.15 / 7.29.7 | Latest 7.x (2026-11-20 / 2026-05-25); installed in root devDependencies 2026-11-25 (Section 2.10.5); used only by the load hook that runs compiled .tsx headlessly (examples/2.10/react-compiler.mts, acme-orders/web/test/react-compiler.mts) | https://www.npmjs.com/package/@babel/plugin-transform-typescript |
+| dom-accessibility-api | 0.7.1 | Latest (published 2025-11-27; 0.7.0 2024-07-24), MIT, verified 2026-11-25 (npm registry). Computes roles (`getRole`), accessible names and descriptions (W3C accname) and `isInaccessible`/`isDisabled` for headless accessibility tests in Chapter 2.11 (Testing Library, which builds on it, is Chapter 10.5). Ignores `inert` (probe). Root devDependencies in Section 2.11.2; acme-orders devDependencies in Section 2.11.8 | https://www.npmjs.com/package/dom-accessibility-api |
 | @tanstack/react-virtual / react-window | 3.14.28 / 2.5.4 | Named in Section 2.10.7 only; not installed (npm, 2026-11-25) | https://www.npmjs.com/package/@tanstack/react-virtual, https://www.npmjs.com/package/react-window |
 
 React 19.3.0 was released 2026-09-09 and 19.3.1 on 2026-10-14 (npm publish times).
 Node.js does not run .tsx files: https://nodejs.org/api/typescript.html
+
+## Standards used in Chapter 2.11 (checked 2026-11-25)
+
+| Document | Status | Source |
+| --- | --- | --- |
+| WCAG 2.2 | W3C Recommendation, 12 December 2024 | https://www.w3.org/TR/WCAG22/ |
+| Accessible Name and Description Computation 1.2 | W3C Working Draft, 4 November 2026 (will supersede 1.1) | https://www.w3.org/TR/accname-1.2/ |
+| WAI-ARIA Authoring Practices Guide (APG) | W3C WAI note, living document | https://www.w3.org/WAI/ARIA/apg/ |
 
 ## TypeScript 6.0 vs 7.x
 

@@ -3034,3 +3034,86 @@ compilationMode, panicThreshold) and the @vitejs/plugin-react README re-fetched 
 - Declined: stripping build durations (text says they vary).
 - Declined: rewriting Chapter 2.1's money.ts block (chapter snapshot).
 - Declined: a first-index state variation in 2.10.7 (no measured example, no budget).
+
+## 2026-11-25 — Chapter 2.11 plan (approved automatically)
+
+Plan: course/plans/chapter-2.11.md. Sections (book/02-react/): 2.11.1 Why this matters,
+objectives and prerequisites; 2.11.2 Semantic HTML, ARIA roles and the accessibility
+tree; 2.11.3 Accessible names, descriptions and error messages; 2.11.4 Focus management
+and keyboard navigation; 2.11.5 Accessible modal dialogs with `<dialog>`; 2.11.6 Styling
+with CSS Modules; 2.11.7 Design tokens and design-system primitives; 2.11.8 Guided lab:
+Button, Field and Dialog for Acme Orders; 2.11.9 Common mistakes and debugging clinic;
+2.11.10 Exercises; 2.11.11 Interview questions; 2.11.12 Self-check quiz; 2.11.13
+Summary, cheat sheet and further reading; 2.11.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections, as in 2.7 and 2.10):
+  accessibility first (roles, names/errors, focus/keyboard, dialog), then CSS Modules,
+  then tokens and primitives. No deviation from course/plans/part-02.md: term owners as
+  planned (accessible name 2.11.3; ARIA roles and semantic HTML 2.11.2; focus management
+  and keyboard navigation 2.11.4; CSS Modules 2.11.6; design tokens and design system
+  2.11.7); focus() via refs cross-referenced to 2.4.4; design systems at scale forward to
+  9.10; Testing Library forward to 10.5, Playwright to 10.6. Earlier forward references
+  honored: 2.4.4 focus, 2.5.5/2.5.9 tabs and disclosure, 2.5.7 table/aria-sort, 2.8.4
+  design-system submit button, 2.8.6 accessible errors, 2.10.7/2.10.11 aria-rowcount.
+- Budget 6,600 prose words (Part target 6,500, within 10%); section budgets are
+  ceilings: core 3,000, interview 1,050 (10 questions, 80-100-word answers), Answer Key
+  700-770.
+- Accessibility assertions without Testing Library: dom-accessibility-api 0.7.1
+  (`getRole`, `computeAccessibleName`, `computeAccessibleDescription`,
+  `isInaccessible`, `isDisabled`) behind a small helper (examples/2.11/a11y.ts, copied to
+  acme-orders/web/test/a11y.ts): `queryAllByRole`/`getByRole(root, role, { name })`,
+  `accessibilityTree(root)`, an `inert` check the library lacks. happy-dom 21.0.4 has no
+  role or accessible-name API. Testing Library 10.4.2 builds on the same library, so
+  Chapter 10.5 replaces the helper.
+- happy-dom limits stated once and respected: no default actions for synthetic keys
+  (Enter/Space do not click, Tab does not move focus); `<dialog>` showModal/show only
+  set `open` (no top layer, inertness, initial focus, Escape, requestClose); close()
+  fires `close` synchronously. Examples test the component's own behavior (key
+  handlers, showModal/close calls, initial focus via a ref, focus return, onClose);
+  browser behavior is cited from MDN/APG and a Chrome 158 headless probe (focus in a
+  closed dialog fails; showModal focuses first focusable or [autofocus]; close returns
+  focus to the opener). React 19.3.1's client renderer does not write `autofocus`, so the
+  Dialog focuses an `initialFocus` ref after showModal().
+- CSS Modules in Node: the Chapter 2.7 empty-module hook breaks `import styles from
+  "*.module.css"` (SyntaxError: no default export), and a hook registered from the
+  first imported module is too late for static imports (ERR_UNKNOWN_FILE_EXTENSION).
+  Extends the 2.7 decision: `.module.css` loads as a default export mapping each class
+  name in the file to itself; other `.css` stays empty; the hook is registered with
+  `--import` (examples/2.11/css-modules-hook.mts; acme-orders/web/test/css-modules.mts,
+  added to the `test` and `test:compiled` scripts; web/test/dom.ts loses its CSS hook).
+  Examples that import CSS run as `node --import tsx --import
+  ./examples/2.11/css-modules-hook.mts <file>`. examples/2.11/css-modules.d.ts
+  references `vite/client` (Vite's documented triple-slash alternative).
+- Install plan (exact pins, `-E`): Section 2.11.2, root devDependencies
+  `dom-accessibility-api@0.7.1`; Section 2.11.6, root devDependencies `vite@8.3.8`
+  (CSS Modules build example, vite/client types); Section 2.11.8, acme-orders
+  devDependencies `dom-accessibility-api@0.7.1`. versions.md: new dom-accessibility-api
+  row, Vite row note, a "Standards used in Chapter 2.11" table (WCAG 2.2, accname 1.2,
+  APG).
+- Lab (Part plan files plus additive changes): ui/tokens.css (imported by main.tsx),
+  ui/Button, ui/Field (render prop with useId ids, aria-invalid, aria-describedby),
+  ui/Dialog (on `<dialog>`), each with a .module.css and a test; additions:
+  ui/contrast.ts + tokens.test.ts (WCAG contrast of declared token pairs, light and
+  dark), test/a11y.ts, test/css-modules.mts. Refactor: ProductCard/ProductList/CartLines
+  buttons -> Button (names unchanged); Cart gets a heading and a "Clear cart" Dialog
+  (focus to the heading after clearing); CheckoutForm fields -> Field, SubmitButton ->
+  Button (the 2.8.4 promise). One existing assertion changes: CheckoutForm.test's
+  `.field-error` text check reads the fields' accessible descriptions instead (same
+  messages). CheckoutForm stays compiler-skipped; compiler.test.ts unchanged.
+- Verification 2026-11-25: fetched APG button, dialog-modal, tabs, keyboard interface
+  and names-and-descriptions; accname 1.2 (Working Draft 2026-11-04); MDN dialog,
+  inert, :focus-visible, aria-errormessage; react.dev common components and useId (the
+  legacy accessibility page is "no longer updated", not cited); Vite features (CSS
+  Modules, Client Types) and shared options (css.modules via postcss-modules,
+  css.transformer default "postcss"); WCAG 2.2 Recommendation (2024-12-12) and the
+  Understanding pages for 2.4.7, 1.4.3 (luminance formula, 0.04045), 3.3.1, 4.1.2, plus
+  levels of 1.3.1, 1.4.11, 2.1.1, 2.1.2, 2.4.11, 2.4.13, 2.5.8, 3.3.2, 4.1.3. Scratch
+  probes (session scratchpad, deleted): roles/names of ~30 elements; hiding (aria-hidden,
+  hidden, inert); happy-dom dialog and keyboard limits; React autoFocus attribute;
+  Chrome 158 dialog focus; Vite 8.3.8 CSS Modules build (`._button_1v8wv_1`, identical
+  across builds) and vite/client typing (misspelled key type-checks); Node CSS hook
+  variants. Unverified items are listed in the plan, section 6 (live-region insertion
+  timing, Using ARIA first-rule wording, WCAG 2.5.3, aria-errormessage support, Vite
+  `build({ write: false })` shape, element selectors in modules, `composes:`,
+  inspector names, closedby/requestClose support, compiler on the new components, lab
+  build output, further-reading URLs).

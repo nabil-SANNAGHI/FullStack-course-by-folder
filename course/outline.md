@@ -164,6 +164,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 2.10.13 Summary, cheat sheet and further reading (summary) -> 2.10.13-summary.md
   - 2.10.14 Answer Key (answer key) -> 2.10.14-answer-key.md
 - 2.11 Accessibility, Styling & Design Systems
+  - 2.11.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 2.11.01-why-this-matters.md
+  - 2.11.2 Semantic HTML, ARIA roles and the accessibility tree (core) -> 2.11.02-semantics-and-roles.md
+  - 2.11.3 Accessible names, descriptions and error messages (core) -> 2.11.03-names-and-errors.md
+  - 2.11.4 Focus management and keyboard navigation (core) -> 2.11.04-focus-and-keyboard.md
+  - 2.11.5 Accessible modal dialogs with `<dialog>` (core) -> 2.11.05-dialogs.md
+  - 2.11.6 Styling with CSS Modules (core) -> 2.11.06-css-modules.md
+  - 2.11.7 Design tokens and design-system primitives (core) -> 2.11.07-tokens-and-primitives.md
+  - 2.11.8 Guided lab: Button, Field and Dialog for Acme Orders (guided lab) -> 2.11.08-lab-design-system.md
+  - 2.11.9 Common mistakes and debugging clinic (debugging clinic) -> 2.11.09-debugging-clinic.md
+  - 2.11.10 Exercises (exercises) -> 2.11.10-exercises.md
+  - 2.11.11 Interview questions (interview) -> 2.11.11-interview.md
+  - 2.11.12 Self-check quiz (quiz) -> 2.11.12-quiz.md
+  - 2.11.13 Summary, cheat sheet and further reading (summary) -> 2.11.13-summary.md
+  - 2.11.14 Answer Key (answer key) -> 2.11.14-answer-key.md
 
 ## Part 03 — Next.js (book/03-nextjs/)
 
