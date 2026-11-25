@@ -2647,3 +2647,26 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
 - Test output is pasted through `sed` to strip per-test durations and `duration_ms`
   (the only varying lines), as in 2.8.13. Prose trimmed to the 770 ceiling (chapter
   6,596); interview notes are 1-2 sentences where the plan notes allowed.
+
+## 2026-11-25 — Chapter 2.9 review
+
+Findings and details: reviews/chapter-2.9.md. Decided automatically (fully automatic
+mode, 2026-11-18). Chapter total 6,951 prose words (was 6,596). All 43 node/tsc output
+commands re-run twice after the fixes and matched; the three lab commands re-run and
+matched (test names and order identical, durations aside); npm installs re-run as
+no-ops; 58 file-titled blocks identical to their files, 8 excerpts found in their files.
+react.dev useSyncExternalStore re-fetched today; facts unchanged.
+
+- Applied: 2.9.4's broken/ tsc command now filters to replace-partial.ts (2.9.6 had
+  added a second broken file, so the old command printed both).
+- Applied: 2.9.6 table, react-redux has 2 dependencies, not 1.
+- Applied: cheat sheet `merge` copies only the guarded `lines`, not the whole saved
+  object; re-run, output unchanged.
+- Applied: three over-long prose lines in 2.9.2 re-wrapped.
+- Applied (depth, steps 7-9): 2.9.2 diagnosis, when not to use the URL, escaping vs
+  `href`; 2.9.3 resubscribe symptom and store-level tests; 2.9.4 when not to use
+  Zustand, devtools `enabled` in production; 2.9.5 derived-value diagnosis, cross-tab
+  staleness and the storage-event fix; 2.9.6 Immer diagnosis wording, proxy cost.
+- Declined: longer interview answers (80-87 words each; section at its ceiling).
+- Declined: wrapping table rows and a link line over 90 characters (cannot wrap).
+- Declined: naming `useCallback` for `subscribe` (memoization is Chapter 2.10).
