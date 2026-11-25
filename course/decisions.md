@@ -2917,3 +2917,26 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
 - `measure.tsx` is not wrapped around OrderHistory in development (the plan made it
   optional). The scripts are described in prose, not shown as a JSON block, because the
   `test:compiled` line exceeds 90 characters.
+
+## 2026-11-25 — Section 2.10.9 Debugging clinic
+
+- Case list: plan items 1 (index keys in a windowed list) and 3 (optimizing the wrong
+  thing) kept; plan item 2 (context churn) replaced by the handler-inside-`.map()` case
+  logged in 2.10.5. Reason: memoized-context-value.tsx run compiled gives 0 badge renders
+  for both the object literal and the useMemo value (the compiler memoizes the inline
+  provider value), so the plan's "memo and the compiler cannot help" premise does not hold
+  for the simple case, and 2.10.4 already shows the uncompiled churn.
+- Index-keys example adds an "id keys" vs "lifted state" comparison: with id keys a row's
+  local state is lost once the row scrolls out of the window and unmounts (output "far and
+  back none"); state lifted to the parent survives. Windowing makes row-local state
+  short-lived; stated in the text.
+- Wrong-target example: a timing boolean (sort click faster with a shared formatter) held
+  in six runs but flipped when the two variants ran in the other order (JIT warm-up), so
+  it was dropped; the text says timing proved nothing and the evidence is call counts.
+  Compiled run: rows skip the sort click (0 formatters per click) but mount still builds
+  1,000 formatters.
+- Plan text "create the formatter once per tenant (as useFormatMoney does)" is not true of
+  acme-orders: `formatMoney` (web/src/domain/money.ts) constructs a new
+  `Intl.NumberFormat` per call. The book does not mention it; candidate for an exercise or
+  a later lab fix (windowing already limits it to about 17 rows per render).
+- No tsc errors quoted, so examples/2.10/broken/ is still not created.
