@@ -2755,3 +2755,15 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   Profiler panels; record/stop, a bar per commit and gray components that did not render
   come from the React blog post "Introducing the React Profiler" (2018,
   legacy.reactjs.org), stated as such with a "labels may differ" hedge.
+
+## 2026-11-25 — Section 2.10.3 memo
+
+- Verified (uncompiled, React 19.3.1; resolves the plan's open item): a `<Profiler>` placed
+  around a memo component still calls onRender with "update" when the parent re-renders,
+  even though the memo component was skipped (the Profiler itself re-rendered). Section
+  2.10.3 therefore counts renders with the Profiler inside the memoized component's body
+  and says so; later 2.10 examples should do the same.
+- Realistic example stabilizes `onOpen` by passing the state setter (`setOpenId`) instead of
+  an inline arrow (the plan's "stable dispatcher" option); useCallback is left to 2.10.4.
+- The "JSX children defeat memo" what-if is shown by real output only; react.dev's memo
+  page has no dedicated pitfall for it, so the text does not attribute it to react.dev.
