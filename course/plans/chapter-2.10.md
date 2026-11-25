@@ -1046,3 +1046,73 @@ Every example cited in 2.10.11 was re-run with Node 26.13.1 on 2026-11-25 (all 3
     while commit logs matched), so a time threshold makes CI flaky or too loose to
     catch anything; counts are deterministic. Timing belongs in profiling sessions on
     staging, repeated (Section 2.10.9).
+
+### Quiz answer notes (2.10.12 writer, 2026-11-25)
+
+Code questions were run from the repository root with Node 26.13.1, React 19.3.1,
+happy-dom 21.0.4 and babel-plugin-react-compiler 1.0.0 (three runs each, identical,
+nothing on stderr); the output below is real (2.10.14 re-runs them and pastes it with
+the command line). The quiz files import only ../dom.ts, ../render-log.ts and
+../window-range.ts.
+
+1. Code: examples/2.10/quiz/q1-inline-handler.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.10/quiz/q1-inline-handler.tsx
+   refresh:update panel:update
+   $ node --import ./examples/2.10/react-compiler.mts examples/2.10/quiz/q1-inline-handler.tsx
+   panel:update
+   ```
+   Intended answer: uncompiled, Title is skipped and Refresh re-renders; compiled, only
+   Panel renders.
+   Explanation: memo compares props with `Object.is`; the inline arrow is a new function
+   each render, so Refresh's comparison fails while Title's string matches (2.10.3,
+   memo-defeated.tsx). The compiler caches the arrow (it reads nothing that changes) and
+   the elements, so Refresh gets the same prop and is skipped (2.10.5);
+   show-compiled.mts reports `CompileSuccess` for Title, Refresh and Panel. The inner
+   Profiler reports before the outer one.
+2. Durations vary between runs and machines (timing-noise.tsx, 2.10.2), so a timing
+   assertion is flaky or too loose; phases and counts are deterministic. Production
+   builds disable profiling, so onRender is never called (profiler-production.tsx: 0
+   calls); profile production with a profiling build (`react-dom/profiling`, 2.10.2,
+   lab 2.10.8).
+3. Code: examples/2.10/quiz/q2-memo-deps.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.10/quiz/q2-memo-deps.tsx
+   mount: calculations 1, shown 2
+   a: calculations 1, shown 2
+   b: calculations 2, shown 2
+   c: calculations 3, shown 0
+   ```
+   Intended answer: the calculation runs at mount, not for (a), again for (b) and (c).
+   Explanation: useMemo compares each dependency with `Object.is` (2.10.4): (a) passes
+   the same `paid` object and string; (b) passes a new object with the same contents,
+   which is not `Object.is`-equal; (c) changes `query`. "Mei" matches only Mei Chen,
+   whose order is open, so 0 is shown.
+4. No. memo compares props only; a context value change re-renders every reader,
+   memo or not (memo-defeated.tsx: "context renders in 3 clicks: 3", 2.10.3).
+5. Code: examples/2.10/quiz/q3-window.ts. Real output:
+   ```text
+   $ node --import tsx examples/2.10/quiz/q3-window.ts
+   scrollTop 1000: first 22, last 38
+   scrollTop 39990: first 996, last 1000
+   ```
+   Intended answer: rows 22-37, then 996-999 (last is excluded).
+   Explanation: first = floor(scrollTop / 40) - 3 = 25 - 3; last = ceil((1000 + 400) /
+   40) + 3 = 38. Near the end, floor(999.75) - 3 = 996 and ceil(40390 / 40) + 3 = 1013 is
+   clamped to count, 1000 (2.10.7, window-range.ts).
+6. It bails out: that component is not compiled (logger `CompileError ... This value
+   cannot be modified`) and runs as written, with no automatic memoization; the rest of
+   the file is still compiled (compiler-bailouts.tsx, 2.10.5). Fix: move the side
+   effect into an effect or handler; count renders with Profiler.
+7. `"use no memo"` opts one component or hook out of compilation: a temporary escape
+   hatch with a TODO while a bug is fixed (memo-for-correctness.tsx, 2.10.6).
+   `annotation` compiles only functions marked `"use memo"` (compiler-directives.tsx),
+   for opting a large legacy app in one audited component at a time; `infer` suits new
+   apps (2.10.6).
+8. No. Keep them: removing them can change compiled output (react.dev, 2.10.6); the
+   compiler keeps them as escape hatches (2.10.5 trade-offs). Remove one only with a
+   measurement and tests that show nothing changes.
+9. The row height constant used by the arithmetic disagrees with the CSS row height
+   (window-height-mismatch.tsx: CSS 24 px vs ROW_HEIGHT 32 left a 32 px blank band).
+   Fix: one constant for CSS and arithmetic, or measure rows (ResizeObserver) as
+   libraries do for variable heights (2.10.7).

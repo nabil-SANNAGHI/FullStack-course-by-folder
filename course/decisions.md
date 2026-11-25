@@ -2964,3 +2964,18 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   counts, compiler test, compiled test run) are named without numbers. No timings.
 - Core Web Vitals (Chapter 3.10) and accessibility of windowed tables (Chapter 2.11)
   appear only as forward references, never needed to answer.
+
+## 2026-11-25 — Section 2.10.12 quiz
+
+- Nine questions (plan count), three "what does this print" files in examples/2.10/quiz/:
+  q1-inline-handler.tsx (Profiler `id:phase` log for a parent update with a memo Title
+  and a memo Refresh given an inline arrow) is also asked compiled via
+  react-compiler.mts, because the compiled log differs (`panel:update` only) and
+  connects memo (2.10.3) with the compiler (2.10.5); q2-memo-deps.tsx (useMemo
+  calculation count; the unchanged-dependency update plus a same-contents object);
+  q3-window.ts (windowRange at scrollTop 1000 and near the end, where `last` clamps).
+  Each was run three times with identical output; no timings.
+- Not quizzed, to stay at 147 prose words (ceiling 150): useCallback's stale closure,
+  memoized context values and selectors, the DevTools Profiler UI, overscan choice,
+  index keys in windowed rows (interview and exercises cover them). No glossary rows
+  (no new terms). Answer notes in the chapter plan.
