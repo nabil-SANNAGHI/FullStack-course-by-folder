@@ -2991,3 +2991,15 @@ quiz; 2.10.13 Summary, cheat sheet and further reading; 2.10.14 Answer Key.
   README and @babel/core; MDN scrollTop and aria-rowindex). The eslint-plugin-react-hooks
   page now says its `recommended` preset has 18 rules (the plan noted 17); the book
   states no count, so nothing changes.
+
+## 2026-11-25 — Section 2.10.14 answer key
+
+- Challenge 1 (ex-scroll-to-index.tsx): `scrollToIndex` sets the container's
+  `scrollTop` and then stores the value read back with `setScrollTop`, instead of
+  dispatching a synthetic `scroll` event as the 2.10.10 probe did. A browser's own scroll
+  event then sets the same value (React skips it), and no test-only code ships in the
+  component. The .tsx file is a module (no top-level render); the test renders it.
+- Challenge 2: an overshooting `scrollTop` is not clamped to the list height; the binary
+  search returns the last row ({6,7}), matching the 2.10.10 probe notes.
+- Section text is generated from a template by a scratch script that inserts solution
+  files and real command output; generated three times with byte-identical results.
