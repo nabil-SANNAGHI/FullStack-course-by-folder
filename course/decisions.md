@@ -2607,3 +2607,14 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   Q8 (remove server and local state first, then Zustand vs Redux Toolkit). Answers cite
   example files only; memoization (Chapter 2.10) and server rendering (Part 03) appear
   only as references, never needed to answer.
+
+## 2026-11-25 — Section 2.9.11 quiz
+
+- Nine questions (plan count), three "what does this print" files in examples/2.9/quiz/
+  that vary the chapter's examples: q1-readers.tsx adds a same-value `setState({ count:
+  0 })`, so only the selector-less reader re-renders for it; q3-persist.ts also prints
+  the first write over the corrupt key; q5-same-value.ts imports ../external-store.ts
+  and adds a mutate-then-set case. Each was run three times with identical output.
+- Not quizzed, to stay at 149 prose words (ceiling 150): getServerSnapshot, tearing
+  output, migrate/version, Redux `useSelector` warnings (interview Q2, Q3, Q7, Q8 cover
+  them). No glossary rows (no new terms). Answer notes in the chapter plan.

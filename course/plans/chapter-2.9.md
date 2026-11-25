@@ -1051,3 +1051,71 @@ Every example cited in 2.9.10 was re-run with Node 26.13.1 on 2026-11-25 (24 run
 10. `pushState`: a page change is a deliberate step users expect Back to undo.
     `replaceState` suits typing, where url-filter.tsx's pushState per keystroke left
     `history.length` at 5 and Back stepped through partial words.
+
+### Quiz answer notes (2.9.11 writer, 2026-11-25)
+
+Code questions were run from the repository root with Node 26.13.1, React 19.3.1,
+zustand 5.1.0 and happy-dom 21.0.4 (three runs each, identical, nothing on stderr); the
+output below is real (2.9.13 re-runs them and pastes it with the command line).
+
+1. Code: examples/2.9/quiz/q1-readers.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.9/quiz/q1-readers.tsx
+   {"count":1,"note":2,"whole":3}
+   ```
+   Intended answer: CountReader rendered only at mount, NoteReader once more for the
+   note, WholeReader after both updates.
+   Explanation: `setState(partial)` merges into a new state object, so both updates
+   notify; selected primitives compare by `Object.is` (`count` stayed 0), but the
+   selector-less reader gets the whole, new state object each time (2.9.4,
+   zustand-selectors.tsx).
+2. React compares snapshots with `Object.is` to decide whether the store changed; a
+   new object on every call looks like a change on every render, so React warns "The
+   result of getSnapshot should be cached", re-renders until "Maximum update depth
+   exceeded" and the screen stays blank (2.9.3, uncached-snapshot.tsx). Return the
+   cached value or select a primitive.
+3. Code: examples/2.9/quiz/q3-persist.ts. Real output:
+   ```text
+   $ node --import tsx examples/2.9/quiz/q3-persist.ts
+   corrupt: 0, false
+   saved:   {"state":{"skus":["lamp"]},"version":0}
+   valid:   1, true
+   ```
+   Intended answer: the corrupt value leaves the initial state and `hasHydrated()`
+   false; the first `set` overwrites the key with only `skus` (partialize) and version
+   0; a new store hydrates synchronously during creation with one sku.
+   Explanation: JSON.parse fails, so rehydration ends with an error and never merges
+   (2.9.5, persist-rehydrate.ts); persist writes on `set`, not at creation (2.9.5
+   version note); localStorage is synchronous, so the second store is hydrated
+   before any read (persist-preferences.ts).
+4. `pushState` changes the URL but fires no `popstate` (only Back, Forward or
+   `history.back()` do), so the store must notify its own listeners after pushing
+   (2.9.2/2.9.3, url-store.tsx). Replace while typing: url-filter.tsx's pushState per
+   keystroke stacked history entries that Back stepped through.
+5. Code: examples/2.9/quiz/q5-same-value.ts. Real output:
+   ```text
+   $ node --import tsx examples/2.9/quiz/q5-same-value.ts
+   a: calls 0
+   b: calls 1
+   c: calls 1, count 5
+   ```
+   Intended answer: the same object notifies nobody; a copy notifies once; the
+   mutated same object notifies nobody although the count is now 5.
+   Explanation: `setState` skips when `Object.is(next, state)`; identity, not
+   contents, decides, so mutation is invisible to listeners and to React (2.9.3
+   external-store.ts; the same trap as 2.9.4 zustand-mutation.tsx).
+6. The selector returns a new object on every call, so useSyncExternalStore sees a
+   change each time: v5 loops with "Maximum update depth exceeded" (2.9.4,
+   zustand-object-selector.tsx). Fixes: wrap it in `useShallow`, or use one selector
+   per primitive (`(s) => s.count`, `(s) => s.note`).
+7. The context value is the store object, which never changes identity, so no reader
+   re-renders through context; each reader subscribes with `useStore(store, selector)`.
+   Keying the provider by tenant id remounts it, so `useState` creates a new store
+   for the new tenant instead of showing the old tenant's lines (2.9.5,
+   tenant-cart.tsx; global-store-tenant-leak.tsx shows the leak).
+8. Dispatch throws Immer's error "An immer producer returned a new value *and*
+   modified its draft" and the state stays unchanged; change the draft or return a new
+   value, never both (2.9.6, immer-mutate-and-return.ts).
+9. In TanStack Query, which owns server state (Section 2.6.2), not in a client store:
+   a store copy is not refetched or invalidated, so it goes stale
+   (2.9.8, clinic-server-data-in-store.tsx).
