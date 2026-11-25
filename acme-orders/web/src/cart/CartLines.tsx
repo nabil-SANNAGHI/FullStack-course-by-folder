@@ -1,6 +1,7 @@
 // file: acme-orders/web/src/cart/CartLines.tsx
 import type { RefCallback } from "react";
 import type { Money } from "../domain/money.ts";
+import { usePreferences } from "../store/preferencesStore.ts";
 import { useFormatMoney } from "../tenant/TenantContext.tsx";
 import { MAX_QUANTITY } from "./cartReducer.ts";
 
@@ -30,7 +31,8 @@ function lineTotal(line: CartLine): Money {
 
 export function CartLines(props: CartLinesProps) {
   const { lines, onQuantityChange, onRemove, quantityRef } = props;
-  const formatMoney = useFormatMoney(); // before the early return: a hook
+  const formatMoney = useFormatMoney(); // before the early return: hooks
+  const compactLines = usePreferences((s) => s.compactLines); // a device preference
   if (lines.length === 0) {
     return <p className="empty">Your cart is empty.</p>;
   }
@@ -55,7 +57,9 @@ export function CartLines(props: CartLinesProps) {
               }
             />
           )}
-          <span className="unit-price">{formatMoney(line.unitPrice)}</span>
+          {!compactLines && (
+            <span className="unit-price">{formatMoney(line.unitPrice)}</span>
+          )}
           <span className="line-total">{formatMoney(lineTotal(line))}</span>
           <input className="note" aria-label={`Packer note for ${line.name}`} />
           {onRemove !== undefined && (

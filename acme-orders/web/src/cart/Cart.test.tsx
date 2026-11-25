@@ -8,7 +8,10 @@ import { testTenant, withTenant } from "../../test/tenant.tsx";
 import { createFakeServer } from "../api/fake-server.ts";
 import type { FakeServer, TenantSeed } from "../api/fake-server.ts";
 import type { Product } from "../catalog/ProductCard.tsx";
+import { CartStoreProvider } from "../store/CartStoreProvider.tsx";
+import { usePreferences } from "../store/preferencesStore.ts";
 import { Cart } from "./Cart.tsx";
+import type { CartLine } from "./CartLines.tsx";
 
 const usd = (amountMinor: number) => ({ amountMinor, currency: "USD" });
 const products: readonly Product[] = [
@@ -28,16 +31,27 @@ function byName<T extends HTMLElement>(root: HTMLElement, css: string, name: str
 const text = (container: HTMLElement, selector: string) =>
   Array.from(container.querySelectorAll(selector), (el) => el.textContent);
 
-beforeEach(() => localStorage.clear()); // every test starts with no saved cart
+// Every test starts with no saved cart. The tax tests below need the breakdown on, so
+// the global preferences store starts there (the View toggles are tested at the end).
+beforeEach(() => {
+  usePreferences.setState({ compactLines: false, showTaxBreakdown: true });
+  localStorage.clear();
+});
 
 // The catalog now comes from the API: tenants t-1 and t-2 both sell the products.
 const seed: TenantSeed = { orderPrefix: "T", nextOrderNumber: 1, products, orders: [] };
 const newServer = () => createFakeServer({ seed: { "t-1": seed, "t-2": seed } });
 
-// The same UI under another tenant id: only the id differs from testTenant. It waits
-// until the products are on screen, as a user would before clicking.
+// The same UI under another tenant id: only the id differs from testTenant. Cart
+// reads that tenant's store, as in App. It waits until the products are on screen,
+// as a user would before clicking.
 async function renderCart(tenantId: string, server: FakeServer = newServer()) {
-  const ui = withTenant(<Cart taxRateBps={825} />, { ...testTenant, id: tenantId });
+  const cart = (
+    <CartStoreProvider tenantId={tenantId}>
+      <Cart taxRateBps={825} />
+    </CartStoreProvider>
+  );
+  const ui = withTenant(cart, { ...testTenant, id: tenantId });
   const rendered = await render(withQuery(ui, { fetch: server.fetch }));
   await waitFor(() => rendered.container.querySelector(".loading") === null);
   return rendered;
@@ -90,13 +104,16 @@ test("the saved cart comes back after a remount, for the same tenant only", asyn
   const quantity = byName<HTMLInputElement>(again.container, "input", "Quantity of Mug");
   assert.equal(quantity.value, "2");
   await again.unmount();
+  const saved = JSON.parse(localStorage.getItem("acme-orders:cart:t-1:v2") ?? "null");
+  assert.deepEqual(saved.state.lines.map(({ quantity }: CartLine) => quantity), [2]);
+  assert.equal(localStorage.getItem("acme-orders:cart:t-2:v2"), null);
   const other = await renderCart("t-2");
   assert.deepEqual(text(other.container, ".cart p"), ["Your cart is empty."]);
   await other.unmount();
 });
 
 test("corrupt saved data gives an empty cart instead of a crash", async () => {
-  localStorage.setItem("acme-orders:cart:t-1:v1", '{"lines":[{"productId":');
+  localStorage.setItem("acme-orders:cart:t-1:v2", '{"state":{"lines":[{"productId":');
   const { container, unmount } = await renderCart("t-1");
   assert.deepEqual(text(container, ".cart p"), ["Your cart is empty."]);
   await unmount();
@@ -132,5 +149,16 @@ test("a placed order clears the cart and its message stays", async () => {
     "Order T-1 placed.",
   ]);
   assert.deepEqual(server.requests.slice(-1), ["POST /api/tenants/t-1/orders"]);
+  await unmount();
+});
+
+test("the View toggles hide the unit prices and the tax rows", async () => {
+  const { container, unmount } = await renderCart("t-1");
+  await click(byName(container, "button", "Add Tin to cart"));
+  assert.deepEqual(text(container, ".unit-price"), ["$10.00"]);
+  await click(byName(container, "label", "Compact lines"));
+  await click(byName(container, "label", "Show tax breakdown"));
+  assert.deepEqual(text(container, ".unit-price"), []);
+  assert.deepEqual(text(container, ".totals dd"), ["$10.82"]); // the total stays
   await unmount();
 });

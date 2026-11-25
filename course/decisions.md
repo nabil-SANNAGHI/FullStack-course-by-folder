@@ -2536,3 +2536,33 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   paragraph below it. Immer is said to freeze its result without "in development only"
   (only the development run was shown). Glossary: Immer, Redux Toolkit, and the API row
   "react-redux hooks (useSelector, useDispatch)".
+
+## 2026-11-25 — Section 2.9.7
+
+- Installed from acme-orders/ `npm install -E zustand@5.1.0` (dependencies: runtime code
+  in the web app). The book shows the real output folded at 90 columns, trailing space
+  stripped; the install time varies. versions.md Zustand row updated.
+- Lab layout as planned: web/src/store/storage.ts (`safeStorage` + `safeLocalStorage`,
+  the same code as examples/2.9/safe-storage.ts, copied, not imported), cartStore.ts,
+  CartStoreProvider.tsx, preferencesStore.ts, their tests, cart/CartBadge.tsx. The
+  persist options set no `version`, so the envelope carries persist's default
+  `version: 0`; the key's `:v2` marks the format change. cartStore.test.ts uses an
+  in-memory `StateStorage` (no DOM); the throwing-storage test wraps a storage whose
+  `setItem` throws in `safeStorage`, since `createCartStore` uses the storage it is given.
+- Verified (previously unverified in the plan): `flushSync(() => dispatch(...))` on the
+  Zustand store commits before `focus()` under StrictMode; the existing focus test
+  passes unchanged.
+- No test helper for the cart provider: Cart.test.tsx's `renderCart` wraps Cart in
+  `<CartStoreProvider>` inline (its only caller). Because subtotal and tax now render
+  only with `showTaxBreakdown` on (default off), Cart.test.tsx's `beforeEach` turns the
+  breakdown on; a new test covers both View toggles through their labels. Preferences
+  across a tenant switch are tested in App.test.tsx, not in preferencesStore.test.ts
+  (the store has no tenant); preferencesStore.test.ts covers defaults, a saved toggle
+  restored by `persist.rehydrate()`, and a wrong-shape value ignored.
+- The keyed provider wraps the header (for the badge), so the header remounts on a
+  tenant switch; App.test.tsx re-queries the `<select>` after each switch (stated in
+  the book). CartLines.test.tsx's existing tests are unchanged (the preferences store is
+  global; CartLines needs no provider) and gain one compact-lines test.
+- `useLocalStorageState` and its tests are kept unchanged (no longer used by Cart), as
+  the plan says; the book states it in one sentence.
+- acme-orders tests: 75 -> 86 (cart store 6, preferences 3, Cart 1, CartLines 1).

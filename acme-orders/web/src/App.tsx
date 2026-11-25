@@ -1,7 +1,9 @@
 // file: acme-orders/web/src/App.tsx
 import { useState } from "react";
 import { Cart } from "./cart/Cart.tsx";
+import { CartBadge } from "./cart/CartBadge.tsx";
 import { OrderHistory } from "./orders/OrderHistory.tsx";
+import { CartStoreProvider } from "./store/CartStoreProvider.tsx";
 import { TenantProvider } from "./tenant/TenantContext.tsx";
 import type { Tenant } from "./tenant/TenantContext.tsx";
 
@@ -23,22 +25,29 @@ export function App() {
   const tenant = tenantById(tenantId);
   return (
     <TenantProvider tenant={tenant}>
-      <header>
-        <h1>Acme Orders</h1>
-        <label>
-          Tenant{" "}
-          <select value={tenantId} onChange={(event) => setTenantId(event.target.value)}>
-            {tenants.map(({ id }) => (
-              <option key={id} value={id}>{id}</option>
-            ))}
-          </select>
-        </label>
-      </header>
-      <main>
-        {/* key: another tenant gets a fresh Cart, never one render of the old cart */}
-        <Cart key={tenant.id} taxRateBps={825} />
-        <OrderHistory />
-      </main>
+      {/* key: another tenant gets a fresh store and fresh components below it, so
+          no render ever shows the previous tenant's cart (Section 2.2.5) */}
+      <CartStoreProvider key={tenant.id} tenantId={tenant.id}>
+        <header>
+          <h1>Acme Orders</h1>
+          <label>
+            Tenant{" "}
+            <select
+              value={tenantId}
+              onChange={(event) => setTenantId(event.target.value)}
+            >
+              {tenants.map(({ id }) => (
+                <option key={id} value={id}>{id}</option>
+              ))}
+            </select>
+          </label>
+          <CartBadge />
+        </header>
+        <main>
+          <Cart taxRateBps={825} />
+          <OrderHistory />
+        </main>
+      </CartStoreProvider>
     </TenantProvider>
   );
 }

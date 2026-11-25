@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { render } from "../../test/render.tsx";
 import { withTenant } from "../../test/tenant.tsx";
+import { usePreferences } from "../store/preferencesStore.ts";
 import { CartLines } from "./CartLines.tsx";
 import type { CartLine } from "./CartLines.tsx";
 
@@ -57,4 +58,15 @@ test("shows a message instead of an empty list", async () => {
   const { container, unmount } = await render(withTenant(<CartLines lines={[]} />));
   assert.equal(container.innerHTML, '<p class="empty">Your cart is empty.</p>');
   await unmount();
+});
+
+test("compact lines leave out the unit price", async () => {
+  usePreferences.setState({ compactLines: true }); // the global preferences store
+  const { container, unmount } = await render(withTenant(<CartLines lines={[mug]} />));
+  assert.deepEqual(
+    Array.from(container.querySelectorAll("li > span"), (el) => el.className),
+    ["name", "quantity", "line-total"],
+  );
+  await unmount();
+  usePreferences.setState(usePreferences.getInitialState(), true);
 });
