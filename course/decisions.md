@@ -2405,3 +2405,23 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   re-renders the page and the history like lifting does. The effect-sync mistake's fix
   re-renders with a version counter in `useState` and reads the URL during render; the
   comment points to Section 2.9.3, which replaces it with useSyncExternalStore.
+
+## 2026-11-25 — Section 2.9.3
+
+- The reusable store lives in examples/2.9/external-store.ts (no JSX, so .ts):
+  `createExternalStore<T>` (skips `Object.is`-equal writes) and
+  `useStoreSelector(store, selector)`. Later 2.9 examples may import it.
+- examples/2.9/uncached-snapshot.tsx: in React 19.3.1 under `act`, "Maximum update depth
+  exceeded" is thrown out of `act` (not delivered to `onUncaughtError`), so the example
+  catches it and prints its first sentence; the "The result of getSnapshot should be
+  cached to avoid an infinite loop" line is React's own console.error output. Matches
+  react.dev's troubleshooting entry; no version note needed.
+- examples/2.9/server-snapshot.tsx does not import dom.ts (server rendering needs no
+  DOM). Its long error line is folded with `fold -s -w 90`; trailing spaces left by fold
+  are stripped when pasted.
+- Tearing (examples/2.9/tearing.tsx) uses the plan's timings (40 cells, 3 ms, store
+  change at 30 ms) and reuses `createExternalStore`; five runs and three later runs all
+  printed `direct ... 0,1` and `synced ... 1`.
+- Glossed inline, no rows: listener, subscription, middleware. React DevTools not used
+  in the diagnosis (not verified); the diagnosis counts store calls and logs
+  `Object.is` of two `getSnapshot` calls instead.
