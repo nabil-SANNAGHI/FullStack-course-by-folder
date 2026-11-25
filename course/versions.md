@@ -28,7 +28,7 @@ rows from this file.
 | tsx | 4.23.15 | Runs .tsx examples and tests (Node cannot strip JSX) | https://www.npmjs.com/package/tsx |
 | @happy-dom/global-registrator | 21.0.4 | DOM for headless examples and node:test | https://www.npmjs.com/package/@happy-dom/global-registrator |
 | @tanstack/react-query | 5.108.0 | Peer: react ^18 or ^19; installed in root devDependencies 2026-11-23 (latest 5.108.4, pin kept) | https://www.npmjs.com/package/@tanstack/react-query |
-| Zustand | 5.1.0 | Peer: react >=18 | https://www.npmjs.com/package/zustand |
+| Zustand | 5.1.0 | Peer: react >=18; latest 5.1.0, published 2026-11-06, re-checked 2026-11-25 (npm registry); installed in root devDependencies 2026-11-25 (Section 2.9.4); acme-orders in 2.9.7 | https://www.npmjs.com/package/zustand |
 | Redux Toolkit / react-redux | 2.14.0 / 9.3.1 | Comparison in Chapter 2.9 only | https://www.npmjs.com/package/@reduxjs/toolkit |
 | Zod | 4.6.7 | Standard Schema V1 and Standard JSON Schema implemented in 4.6.7, verified 2026-11-24 (typings and a run; latest still 4.6.7); installed in root devDependencies 2026-11-24 (Section 2.8.6); acme-orders in 2.8.7 | https://www.npmjs.com/package/zod |
 | babel-plugin-react-compiler | 1.0.0 | Vite 8 integration: verify before 2.10 | https://www.npmjs.com/package/babel-plugin-react-compiler |

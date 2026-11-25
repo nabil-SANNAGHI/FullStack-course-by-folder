@@ -2425,3 +2425,40 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
 - Glossed inline, no rows: listener, subscription, middleware. React DevTools not used
   in the diagnosis (not verified); the diagnosis counts store calls and logs
   `Object.is` of two `getSnapshot` calls instead.
+
+## 2026-11-25 — Section 2.9.4
+
+- Installed zustand 5.1.0 in the repository root devDependencies with
+  `npm install -E -D zustand@5.1.0` (npm registry re-checked that day: latest 5.1.0,
+  published 2026-11-06; peers react, @types/react, immer, use-sync-external-store, no
+  dependencies). The output shown comes from a reinstall piped through
+  `fold -s -w 90` (the first run's npm warning line was longer than 90 characters);
+  npm's install-scripts warnings concern esbuild and fsevents from tsx. acme-orders is
+  untouched (Section 2.9.7).
+- Docs checked that day: zustand.docs.pmnd.rs migrating-to-v5 (new-reference selectors
+  may loop, "Maximum update depth exceeded"; useShallow; `createWithEqualityFn` in
+  `zustand/traditional`; use-sync-external-store a peer; complete state required with
+  `replace: true`), testing guide (resets with `getInitialState()` and
+  `setState(initialState, true)` in Jest/Vitest mocks), devtools middleware (from
+  `zustand/middleware`, connects to the Redux DevTools browser extension). The migration
+  page imports useShallow from `zustand/shallow`; 5.1.0's `zustand/shallow` re-exports it
+  from `zustand/react/shallow`, which the examples use. Installed source checked:
+  `react.mjs` calls `React.useSyncExternalStore`; `setState` skips `Object.is`-equal
+  results and notifies listeners otherwise. No difference between docs and behavior, so
+  no extra version note beyond the planned one.
+- Broken file: examples/2.9/broken/replace-partial.ts (`setState({ count: 1 }, true)`
+  on a two-field state) gives a real TS2769 whose last line says `note` is missing; the
+  curried-create alternative was not needed. examples/2.9/broken/tsconfig.json copies
+  Chapter 2.8's.
+- What-if (b) and the v4-upgrade mistake share one file,
+  examples/2.9/zustand-object-selector.tsx (broken, useShallow and split variants,
+  error caught out of `act` as in 2.9.3); zustand-selectors.tsx holds what-ifs (a) and
+  (c). The mutation mistake shows that listeners do run (the returned `{ lines }` is a
+  new object, so `set` merges and notifies) but the `lines` selector returns the same
+  array, so the reader stays "(empty)".
+- The contract test (examples/2.9/cart-store-contract.test.ts) resets the module-level
+  Zustand store in `beforeEach` with `setState(getInitialState(), true)` and builds a new
+  hand-written store per test; its output is shown with timings removed by `sed` and the
+  duration line dropped by `grep`, so it is identical across runs.
+- Glossary rows: Zustand (Part-plan term) and useShallow (API row, as the plan allowed).
+
