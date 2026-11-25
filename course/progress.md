@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.9.13
+Next: 2.10.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -125,6 +125,7 @@ Update this file at the end of every writing session.
 | 2026-11-25 | 2.9.10 | book/02-react/2.9.10-interview.md | Interview: 10 questions in `::: interview` callouts (where client state lives, the useSyncExternalStore contract, tearing, context vs store re-renders, Zustand selectors and v5, global vs scoped stores and tenant isolation, persistence failures and migrations, Redux Toolkit vs Zustand vs context vs TanStack Query, Immer rules and costs, URL state sync), model answers 80-87 words (average 83) citing the chapter's example files, each with a follow-up; 1,047 prose words (ceiling 1,050); chapter running total 5,477; no new examples (24 example runs of 2.9.2-2.9.8 repeated, outputs unchanged); no terms; follow-up notes for 2.9.13 in chapter plan |
 | 2026-11-25 | 2.9.11 | book/02-react/2.9.11-quiz.md | Self-check quiz: 9 questions, answers not shown (Zustand reader render counts with a selector-less reader and a same-value update, getSnapshot stability, persist over corrupt then valid storage, pushState and popstate, a hand-written store's Object.is skip and mutation, v5 object selectors, scoped stores and keyed providers, Immer mutate-and-return, server data in a store); 3 code questions in examples/2.9/quiz/ (q1-readers.tsx, q3-persist.ts, q5-same-value.ts), each run 3 times with identical output; 149 prose words (ceiling 150); chapter running total 5,626; no terms; answer notes in chapter plan |
 | 2026-11-25 | 2.9.12 | book/02-react/2.9.12-summary.md | Summary of 2.9.2-2.9.7 (colocation, URL state, useSyncExternalStore, Zustand selectors and useShallow, persist and scoped stores, Immer rule, server data in TanStack Query, the lab); cheat sheet examples/2.9/cheat-sheet.tsx (URL store, persisted preferences, per-tenant scoped cart with merge guard, primitive and useShallow selectors, RTK slice), run 3 times with identical output; further reading 15 pages in 5 bullets, all fetched 2026-11-25; 200 prose words (ceiling 200); chapter running total 5,826; no terms |
+| 2026-11-25 | 2.9.13 | book/02-react/2.9.13-answer-key.md | Answer key: 9 quiz answers (quiz files re-run 3 times, outputs match the plan notes), 6 exercise solutions in examples/2.9/solutions/ (ex-online-store.tsx, ex-theme-store.tsx, ex-search-param.tsx, ex-notes-store.ts + test: 3 pass, ex-selector-equality.tsx, ex-cart-migration.ts + test: 3 pass) plus ex-cart-why-not-migrate.ts (persist's `migrate` never called for the v1 cart, under either key); each run 3 times, identical apart from stripped test durations; 10 interview follow-up notes; 770 prose words (floor 700, ceiling 770); chapter total 6,596; no terms |
 
 ## Chapters
 

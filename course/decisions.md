@@ -2633,3 +2633,17 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
   original addresses are listed (the allowed domains) and the redirect targets were
   fetched and match. MDN's pushState page does not itself say no popstate fires; the
   popstate page does, so both are listed.
+
+## 2026-11-25 — Section 2.9.13 answer key
+
+- Solutions in examples/2.9/solutions/ as the 2.9.9 notes planned; one extra file,
+  ex-cart-why-not-migrate.ts, backs the answer key's claim that persist's `migrate`
+  cannot move the 2.4.7 cart: with `name` set to the `:v2` key persist never reads
+  `:v1`; with `name` set to the `:v1` key the bare `CartState` has no envelope
+  `version`, so `migrate` is not called (real run: 0 calls, 0 lines both ways).
+- ex-cart-migration.ts types the wrapped storage as `Pick<Storage, ...>` and its test
+  uses an in-memory storage (no DOM); ex-notes-store.test.ts likewise. The online
+  store fakes `navigator.onLine` with `Object.defineProperty` and a flag (demo only).
+- Test output is pasted through `sed` to strip per-test durations and `duration_ms`
+  (the only varying lines), as in 2.8.13. Prose trimmed to the 770 ceiling (chapter
+  6,596); interview notes are 1-2 sentences where the plan notes allowed.
