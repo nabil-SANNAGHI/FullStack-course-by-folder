@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.9.12
+Next: 2.9.13
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -124,6 +124,7 @@ Update this file at the end of every writing session.
 | 2026-11-25 | 2.9.9 | book/02-react/2.9.09-exercises.md | Six exercises in `::: exercise` callouts, two per tier (online-status hand-written store, Zustand theme store with render counts; useSearchParam/setSearchParam with push or replace, persisted notes store with guarded merge and node:test; useStoreSelector with isEqual, v1-to-v2 cart migration through a custom storage getItem with tests); solutions in 2.9.13, files planned in examples/2.9/solutions/, all six probed with throwaway runs (deleted) and notes added to the chapter plan; 199 prose words (ceiling 200); chapter running total 4,430; no terms |
 | 2026-11-25 | 2.9.10 | book/02-react/2.9.10-interview.md | Interview: 10 questions in `::: interview` callouts (where client state lives, the useSyncExternalStore contract, tearing, context vs store re-renders, Zustand selectors and v5, global vs scoped stores and tenant isolation, persistence failures and migrations, Redux Toolkit vs Zustand vs context vs TanStack Query, Immer rules and costs, URL state sync), model answers 80-87 words (average 83) citing the chapter's example files, each with a follow-up; 1,047 prose words (ceiling 1,050); chapter running total 5,477; no new examples (24 example runs of 2.9.2-2.9.8 repeated, outputs unchanged); no terms; follow-up notes for 2.9.13 in chapter plan |
 | 2026-11-25 | 2.9.11 | book/02-react/2.9.11-quiz.md | Self-check quiz: 9 questions, answers not shown (Zustand reader render counts with a selector-less reader and a same-value update, getSnapshot stability, persist over corrupt then valid storage, pushState and popstate, a hand-written store's Object.is skip and mutation, v5 object selectors, scoped stores and keyed providers, Immer mutate-and-return, server data in a store); 3 code questions in examples/2.9/quiz/ (q1-readers.tsx, q3-persist.ts, q5-same-value.ts), each run 3 times with identical output; 149 prose words (ceiling 150); chapter running total 5,626; no terms; answer notes in chapter plan |
+| 2026-11-25 | 2.9.12 | book/02-react/2.9.12-summary.md | Summary of 2.9.2-2.9.7 (colocation, URL state, useSyncExternalStore, Zustand selectors and useShallow, persist and scoped stores, Immer rule, server data in TanStack Query, the lab); cheat sheet examples/2.9/cheat-sheet.tsx (URL store, persisted preferences, per-tenant scoped cart with merge guard, primitive and useShallow selectors, RTK slice), run 3 times with identical output; further reading 15 pages in 5 bullets, all fetched 2026-11-25; 200 prose words (ceiling 200); chapter running total 5,826; no terms |
 
 ## Chapters
 

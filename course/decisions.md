@@ -2618,3 +2618,18 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
 - Not quizzed, to stay at 149 prose words (ceiling 150): getServerSnapshot, tearing
   output, migrate/version, Redux `useSelector` warnings (interview Q2, Q3, Q7, Q8 cover
   them). No glossary rows (no new terms). Answer notes in the chapter plan.
+
+## 2026-11-25 — Section 2.9.12 summary and cheat sheet
+
+- examples/2.9/cheat-sheet.tsx is self-contained except for ./dom.ts and
+  ./safe-storage.ts: a URL store (popstate plus self-notify), a persisted global
+  preferences store, a per-tenant scoped cart store (createStore + persist, partialize,
+  guarded merge, keyed provider), a primitive selector and a useShallow selector, and
+  a tiny RTK slice. Output shows render counts, a malformed jp save ignored, and the
+  saved JSON. Three runs identical, nothing on stderr.
+- Further reading limited to react.dev, the Zustand docs, redux-toolkit.js.org,
+  react-redux.js.org, immerjs.github.io and MDN (15 pages, fetched 2026-11-25). The
+  redux-toolkit.js.org and react-redux.js.org URLs 301-redirect to redux.js.org; the
+  original addresses are listed (the allowed domains) and the redirect targets were
+  fetched and match. MDN's pushState page does not itself say no popstate fires; the
+  popstate page does, so both are listed.
