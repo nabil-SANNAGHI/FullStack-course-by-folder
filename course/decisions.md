@@ -2566,3 +2566,19 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
 - `useLocalStorageState` and its tests are kept unchanged (no longer used by Cart), as
   the plan says; the book states it in one sentence.
 - acme-orders tests: 75 -> 86 (cart store 6, preferences 3, Cart 1, CartLines 1).
+
+## 2026-11-25 — Section 2.9.8
+
+- Clinic case 3 is the plan's replacement: a stored `itemCount` drifting from `lines`
+  (examples/2.9/clinic-stored-derived.ts, vanilla `createStore`, no DOM needed).
+- Case 2 (clinic-server-data-in-store.tsx) copies server data with a store action that
+  calls `queryClient.fetchQuery` once; a header reads the same query with useQuery, so
+  the invalidation refetches the cache while the copy stays at 2. The fixed variant has
+  no copy (its output line omits the store count) and a store holding only `selectedId`.
+  In-file fake fetch (10 ms), no fake-api copy, as the plan says.
+- Case 1 reuses examples/2.9/zustand-cart-store.ts (same chapter folder). The claim that
+  a getState() reader updates when something else re-renders it was not shown, so it is
+  not made.
+- Debugging method: the devtools middleware and Redux DevTools are named only by
+  reference to Section 2.9.4 (no new UI claims); no `::: version` note needed (no new
+  version-sensitive behavior).
