@@ -2497,3 +2497,42 @@ Self-check quiz; 2.9.12 Summary, cheat sheet and further reading; 2.9.13 Answer 
 - localStorage size limit not stated as a number (MDN not checked); IndexedDB named
   only. Middleware and rehydration glossed inline; glossary rows added for persist
   middleware and scoped store (API rows the plan allowed).
+
+## 2026-11-25 — Section 2.9.6
+
+- Installed from the repository root `npm install -E -D @reduxjs/toolkit@2.14.0
+  react-redux@9.3.1` (root devDependencies only; acme-orders untouched). `npm ls`:
+  immer 11.2.10 and redux 5.0.1 via RTK, use-sync-external-store 1.7.0 via react-redux.
+  npm registry 2026-11-25: RTK latest 2.15.0 (2026-11-18); 2.14.0 kept for the
+  comparison as the plan decided; react-redux 9.3.1 is latest. versions.md row updated.
+- Docs checked 2026-11-25: redux.js.org configureStore (thunk, dev checks, devTools
+  true), getDefaultMiddleware (development: actionCreatorInvariant,
+  immutableStateInvariant, thunk, serializableStateInvariant; production: thunk only),
+  createSlice (Immer case reducers, `<name>/<key>` types, `selectors`), react-redux
+  hooks (`===` default, `shallowEqual`, stabilityCheck/identityFunctionCheck "once",
+  since 8.1.0), "Usage with TypeScript" (`.withTypes()` hooks, react-redux 9.1.0+;
+  RootState/AppDispatch inferred from the store), immerjs.github.io/immer/return
+  (mutate or return, implicit arrow returns count; `void` or braces). Installed typings
+  agree (`withTypes` on useSelector/useDispatch/useStore; `produce as createNextState`).
+- Verified by real runs, not contradicting the docs: the arrow case reducer
+  `(state, action) => state.skus.push(...)` is rejected by tsc (TS2322: returns
+  `number`, not a CaseReducer), so the trap is shown as a broken/ file; run untyped it
+  throws the same Immer error. The mutate-and-return error's stack trace ends in Immer
+  and RTK internals, not in the user's case reducer (the check runs after the reducer
+  returns); the diagnosis says so instead of the planned "stack runs through your case
+  reducer". The react-redux stability warning prints the message, then an object with
+  `state`, `selected`, `selected2` and `stack`; the book trims to the message with grep
+  and sed and says so.
+- Example layout: the realistic slice lives in examples/2.9/rtk-cart-slice.ts (no JSX;
+  `makeStore` factory, RootState/AppDispatch types, slice `selectors`), used by
+  rtk-cart.tsx, rtk-selector-warning.tsx and rtk-cart-slice.test.ts (testing step).
+  What-if (c) (frozen state) is merged into rtk-counter.ts, as the plan allowed; the
+  optional immer-produce.ts was not written. rtk-counter.ts uses a `skus` list rather
+  than a number so the `{ type: 'cart/added', payload: 'p1' }` shape matches the plan.
+  The slice's update action is named `quantityChanged`, as in the plan.
+- Redux DevTools extension named only as the tool configureStore connects to (the
+  configureStore page says so); its UI is not described. The comparison table omits a
+  "typical fit" row to stay within the word ceiling; the fit is stated in the opinion
+  paragraph below it. Immer is said to freeze its result without "in development only"
+  (only the development run was shown). Glossary: Immer, Redux Toolkit, and the API row
+  "react-redux hooks (useSelector, useDispatch)".
