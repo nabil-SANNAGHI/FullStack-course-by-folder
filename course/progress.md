@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.11.1
+Next: 2.11.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -140,6 +140,7 @@ Update this file at the end of every writing session.
 | 2026-11-25 | 2.10.12 | book/02-react/2.10.12-quiz.md | Self-check quiz: 9 questions, answers not shown (Profiler log for a memo child with an inline handler, uncompiled and compiled; why tests assert counts and why production builds stay silent; useMemo calculation count with a same-contents object dependency; memo and context; windowRange at two scroll positions incl. the end clamp; compiler bail-out on render-time mutation; "use no memo" and annotation mode; keeping manual memoization under the compiler; blank band from a row-height mismatch); 3 code questions in examples/2.10/quiz/ (q1-inline-handler.tsx run uncompiled and compiled, q2-memo-deps.tsx, q3-window.ts), each run 3 times with identical output; 147 prose words (ceiling 150); chapter running total 5,605; no terms; answer notes in chapter plan |
 | 2026-11-25 | 2.10.13 | book/02-react/2.10.13-summary.md | Summary of 2.10.2-2.10.8, cheat sheet examples/2.10/cheat-sheet.tsx (Profiler counts, memo with stable props, useMemo/useCallback, compiler with a "use no memo" component, windowed 5,000-row table) run uncompiled and compiled, 3 identical runs each, no timings; further reading: 15 links (react.dev, @vitejs/plugin-react README, babeljs.io, MDN) fetched 2026-11-25; 181 prose words (ceiling 200); chapter running total 5,786; no terms |
 | 2026-11-25 | 2.10.14 | book/02-react/2.10.14-answer-key.md | Answer Key: 9 quiz answers (q1 run uncompiled and compiled, q2, q3 re-run; output matches the plan notes), six exercise solutions in examples/2.10/solutions/ (ex-profiler-log.tsx, ex-memo-props.tsx, ex-sort-memo.tsx, ex-compiler-fix.tsx with show-compiled and compiled/uncompiled runs, ex-scroll-to-index.tsx + .test.tsx 2 tests, ex-variable-range.ts + .test.ts 5 tests), test durations stripped with sed/grep; 10 interview follow-up answers; section generated 3 times byte-identical; 765 prose words (budget 700-770); chapter running total 6,551; typecheck:examples passes; no terms; chapter stays in progress for review |
+| 2026-11-25 | 2.11.1 | book/02-react/2.11.01-why-this-matters.md | Chapter heading, version box (plan section 5 packages plus the standards WCAG 2.2 Recommendation 2024-12-12, APG, accname 1.2 Working Draft 2026-11-04, both dates re-fetched), scenario (wholesale customer's WCAG 2.2 review fails Acme: clickable div unreachable by keyboard, unlinked red checkout errors, div "Clear cart?" confirmation losing focus to the page top, global `outline: none`, two global `.button` rules where the later wins), facts cited from MDN tabindex, :focus-visible and Specificity pages fetched 2026-11-25; 7 objectives, prerequisites; 348 prose words (ceiling 350); chapter running total 348; no terms, no examples |
 
 ## Chapters
 
@@ -177,7 +178,7 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.8 | Forms & Actions: useActionState, useOptimistic & Validation | complete |
 | 2.9 | Client State Management at Scale | complete |
 | 2.10 | Performance: React Compiler, Memoization & Profiling | complete |
-| 2.11 | Accessibility, Styling & Design Systems | planned |
+| 2.11 | Accessibility, Styling & Design Systems | in progress |
 
 ### Part 03 — Next.js
 

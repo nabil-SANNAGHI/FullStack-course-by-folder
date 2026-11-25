@@ -3117,3 +3117,15 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   `build({ write: false })` shape, element selectors in modules, `composes:`,
   inspector names, closedby/requestClose support, compiler on the new components, lab
   build output, further-reading URLs).
+
+## 2026-11-25 — Section 2.11.1 why this matters
+
+- Scenario facts are cited to official pages fetched 2026-11-25 instead of stated bare:
+  a `div` is not focusable by default (MDN `tabindex`: not in the default-focusable
+  list; its example marks a plain div "not tabbable"); removing focus styles makes
+  keyboard navigation inaccessible for sighted users (MDN `:focus-visible`); equal
+  specificity means the later declaration wins (MDN Specificity). WCAG 2.2 status and
+  date (Recommendation, 12 December 2024) and accname 1.2 (Working Draft, 04 November
+  2026) re-fetched for the version box. No legal or statistical claims made.
+- Version box lists the plan's packages plus the three standards as documents used.
+  Prose 348 words (ceiling 350). No terms, no examples.
