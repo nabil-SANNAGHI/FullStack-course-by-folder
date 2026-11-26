@@ -16,6 +16,9 @@
 # (npm install --global mermaid-filter) and run:
 #   MERMAID_FILTER=mermaid-filter bash scripts/build-pdf.sh
 #
+# Code colors: scripts/pandoc/code-languages.lua maps the book's ts/tsx/js fence tags
+# to Pandoc highlighter names. HIGHLIGHT_STYLE picks the color theme.
+#
 # Callouts (::: tip, ::: warning, ...) are Pandoc fenced divs. Without a custom Lua
 # filter or LaTeX template they render as plain paragraphs in the PDF.
 set -euo pipefail
@@ -65,6 +68,8 @@ pandoc "${files[@]}" \
   --toc \
   --toc-depth=2 \
   --pdf-engine="$PDF_ENGINE" \
+  --lua-filter scripts/pandoc/code-languages.lua \
+  --syntax-highlighting "${HIGHLIGHT_STYLE:-pygments}" \
   ${filters[@]+"${filters[@]}"} \
   --metadata title="Senior Full-Stack Developer: The Complete Course" \
   --variable documentclass=book \

@@ -9,6 +9,8 @@
 //
 // Requirements: Pandoc, and Google Chrome, Chromium or Microsoft Edge.
 // KEEP_HTML=1 also keeps the intermediate HTML next to the PDF.
+// Code colors: HIGHLIGHT_STYLE (pygments, tango, kate, ...) and TSX_LANG (see
+// scripts/pandoc/code-languages.lua).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync, renameSync }
   from "node:fs";
@@ -102,7 +104,9 @@ try {
   writeFileSync(cssPath, css);
 
   const today = new Date().toISOString().slice(0, 10);
-  const subtitle = bookDir === "book" ? `Built ${today}` : `${defaultName}, built ${today}`;
+  const subtitle = bookDir === "book"
+    ? `Built ${today}`
+    : `${defaultName}, built ${today}`;
   execFileSync("pandoc", [
     ...files,
     "--from", "markdown",
@@ -110,6 +114,8 @@ try {
     "--toc",
     "--toc-depth=2",
     "--embed-resources",
+    "--lua-filter", "scripts/pandoc/code-languages.lua",
+    "--syntax-highlighting", process.env.HIGHLIGHT_STYLE ?? "pygments",
     "--css", cssPath,
     "--metadata", "title=Senior Full-Stack Developer: The Complete Course",
     "--metadata", `subtitle=${subtitle}`,

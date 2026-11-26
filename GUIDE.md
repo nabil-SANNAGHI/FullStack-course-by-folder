@@ -39,6 +39,15 @@ Options, set as environment variables:
 - `OUT_FILE`: where to write the PDF (default `build/<folder name>.pdf`).
 - `CHROME`: path to the browser, if it is not found automatically.
 - `KEEP_HTML=1`: also keep the HTML file next to the PDF (handy to read in a browser).
+- `HIGHLIGHT_STYLE`: code color theme (default `pygments`; also `tango`, `kate`,
+  `espresso`, `zenburn`, `monochrome`, ...; list them with
+  `pandoc --list-highlight-styles`). Works for Option B too.
+- `TSX_LANG`: highlighter for `tsx` blocks. The default `javascriptreact` colors JSX
+  tags; `typescript` colors type annotations instead (Pandoc has no full TSX one).
+
+Code colors come from `scripts/pandoc/code-languages.lua`: the book tags fences `ts`,
+`tsx` and `js`, names Pandoc's highlighter does not know, so the filter renames them
+during the build. The Markdown files are not changed.
 
 ### Option B: Pandoc + LaTeX
 
