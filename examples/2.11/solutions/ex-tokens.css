@@ -1,0 +1,14 @@
+/* file: examples/2.11/solutions/ex-tokens.css */
+/* Raw values. */
+:root {
+  --white: #ffffff;
+  --gray-400: #9ca3af;
+  --gray-900: #111827;
+}
+
+/* Semantic tokens: muted text uses gray-400, too light on white. */
+:root {
+  --color-surface: var(--white);
+  --color-text: var(--gray-900);
+  --color-muted-text: var(--gray-400);
+}

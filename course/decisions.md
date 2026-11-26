@@ -3458,3 +3458,23 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   (all taught in the chapter): Understanding 1.4.3, WAI-ARIA 1.2, APG keyboard-interface,
   MDN inert, MDN live regions, MDN custom properties. All fetched with WebFetch on
   2026-11-26. No glossary rows (no new terms).
+
+## 2026-11-26 — Section 2.11.14 answer key
+
+- The vertical-tabs solution sets `aria-orientation="vertical"` on the tablist, and its
+  test asserts it. Section 2.11.10 (decision of the same date) left the attribute out
+  because it is not taught; the WAI-ARIA APG tabs pattern
+  (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/, fetched 2026-11-26) says a vertically
+  oriented tablist "has the property aria-orientation set to vertical" (default
+  horizontal), so the model solution follows the pattern and the Answer Key explains it
+  in one sentence with the link. The exercise text is unchanged.
+- Solutions are self-contained files in examples/2.11/solutions/ importing only
+  ../dom.ts, ../a11y.ts and ../contrast.ts (no CSS, so no hook flag). ex-token-gate.mts
+  reads every declaration of the given file into one map (a later declaration wins), so
+  it is meant for a single-theme file such as ex-tokens.css; only that run is shown.
+- Code and output were inserted by a generator script from the files and real runs;
+  three generations were byte-identical. Test-runner durations are stripped with the
+  same `sed`/`grep` pipeline as Section 2.10.14.
+- Last section of Part 02: progress.md "Next:" holds only a section number, so it is set
+  to 1.1.1; the section log notes that the chapter 2.11 review and the Part 02 review
+  come first. Chapter 2.11 stays "in progress". No glossary rows (no new terms).
