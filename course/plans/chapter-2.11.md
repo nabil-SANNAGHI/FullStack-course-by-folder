@@ -1124,3 +1124,50 @@ No solution imports CSS, so none needs the hook flag.
   positive tab order`, `<button> focusable inside aria-hidden`; empty after unmount;
   1 test passed. (The button inside aria-hidden is not exposed, so it is not also
   reported as nameless.)
+
+### Interview follow-up notes (2.11.11 writer, 2026-11-26)
+
+Every example cited in 2.11.11 was re-run with Node 26 on 2026-11-26 (all 29 non-lab
+runs pasted in 2.11.2-2.11.9, compared line by line); outputs matched the book.
+2.11.14 writes each answer in 2-3 sentences; no new example files are needed.
+
+1. HTML's default `type` for a button is `submit` (MDN), so any button inside a form
+   submits it: button-type.tsx printed `TeamButton: type=null submits=1` and
+   `Button: type=button submits=0`. The Button primitive defaults `type` to "button" so
+   every screen inherits the fix (Section 2.11.7).
+2. A label's `for` targets the first element with that id, so a component rendered
+   twice gives both labels to the first input: names-what-ifs.tsx (b) printed
+   `label "Shipping e-mail" controls input 1`. `useId` gives each instance its own id;
+   with it, the second label controls input 2 (Section 2.11.3).
+3. Assistive technology generally announces changes to a live region that already
+   exists; MDN advises creating the region empty first. clinic-live-region.tsx's broken
+   version inserted region and text in one commit; the fix renders the `status` region
+   always and changes only its text (Section 2.11.9).
+4. When users must still reach the control and learn why it is unavailable:
+   clinic-disabled-submit.tsx's `aria-disabled` button stayed focusable and was
+   described by "Pick a delivery date first.", while `disabled` made it unfocusable.
+   ARIA changes no behavior, so the handler must refuse the action; validating on submit
+   is often better (Section 2.11.9).
+5. Under Strict Mode React runs mount effects, cleanup and effects again in
+   development; a cleanup calling `close()` would fire a stray `close`, so `onClose`
+   reports a close nobody asked for (Section 2.11.5). The lab's Dialog test showed the
+   failure when such a cleanup was added (Section 2.11.8); after an unmount the parent
+   places focus.
+6. For non-blocking content: `show()` opens a non-modal dialog and the `popover`
+   attribute shows content above the page (MDN), leaving the page interactive, with no
+   inert background. Use `showModal()` only when the user must answer before continuing
+   (Section 2.11.5).
+7. `aria-activedescendant` keeps focus on the container and points at the active child
+   by id (APG); it suits a combobox, where typing must stay in the input. The cost: you
+   draw the active item and scroll it into view yourself, which roving tabindex gets
+   from the browser (Section 2.11.4).
+8. ES modules load the whole static import graph before any module runs (Chapter 1.8),
+   so a hook registered by the first module is too late for static `.css` imports:
+   late-hook.tsx printed `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension
+   ".css"`. `--import` registers it before the graph loads (Section 2.11.6).
+9. The contrast check reads only tokens, so a hex code in a component is never checked
+   and ignores themes: dark mode cannot change it. The grep in Section 2.11.7 found
+   three hard-coded backgrounds in StatusBadge.module.css, which predates tokens.
+10. Class names are styling details that CSS Modules rename in builds, while the
+   accessible description is what assistive technology receives; asserting it tests
+   the link users depend on, with the same expected messages (Section 2.11.8, step 9).

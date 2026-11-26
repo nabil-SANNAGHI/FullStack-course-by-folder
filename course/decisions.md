@@ -3416,3 +3416,17 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   so the exercise does not require it.
 - ex-token-gate.mts takes the tokens file as an argument and checks one `:root` block
   (no dark theme), so the failing pair comes from the given file only.
+
+## 2026-11-26 — Section 2.11.11 interview
+
+- The plan's ten questions, in order. Two emphases folded in without new questions: Q5
+  opens with SPA focus placement (content changes without page loads, so code decides
+  where focus goes), and Q9 ends with design-system governance and versioning (tokens as
+  a public API; forward reference to Chapter 9.10). "Semantic versioning" is not in the
+  glossary, so the answer says "versioned releases" instead.
+- No audit tool is named (its official page was not verified); Q10 forward-references
+  Testing Library (Chapter 10.5) and browser tests (Chapter 10.6), neither needed to
+  answer.
+- All 29 non-lab example runs of 2.11.2-2.11.9 were repeated; outputs matched. Answers
+  are 80-83 words (average 81) to fit the 1,050 ceiling (1,046 prose words). Follow-up
+  notes are in course/plans/chapter-2.11.md.
