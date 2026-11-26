@@ -3195,3 +3195,31 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   aria-errormessage, `<label>`.
 - Glossary rows added beyond the owned term (allowed by the plan): accessible
   description, live region, useId. Prose 544 words (ceiling 550).
+
+## 2026-11-26 — Section 2.11.4 focus and keyboard
+
+- Pages fetched 2026-11-25/26: APG keyboard interface practice (roving tabindex steps,
+  aria-activedescendant, "always a component that is active", focus to body otherwise,
+  avoid positive tabindex, visible focus), APG tabs pattern, MDN tabindex, MDN
+  `:focus-visible`, MDN `HTMLElement.focus()`, react.dev common components (tabIndex),
+  WCAG 2.2 Recommendation (2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11 marked New, 1.4.11) and
+  Understanding 2.4.3 (failure F44: tabindex order that does not preserve meaning) and
+  2.4.11 (sticky headers, scroll-padding technique C43). The 2.4.3 pages were fetched
+  with curl after WebFetch hit a usage limit.
+- happy-dom 21.0.4 moved `document.activeElement` to `body` when the focused button was
+  removed (focus-after-remove what-if (a)), matching the APG's description of browsers.
+  The section does not claim where the next Tab goes in a browser (browsers keep a
+  sequential navigation starting point; not verified), only that focus is lost.
+- Section 2.11.3 promised focusing the first invalid field: added as what-if (d) in
+  focus-what-ifs.tsx (flushSync, then focus `[aria-invalid="true"]`), beyond the plan's
+  (b) and (c); additive.
+- What-if (a) lives in focus-after-remove.tsx (a `manageFocus` prop) as the plan's
+  smallest-example entry says; focus-what-ifs.tsx holds (b)-(d). (b) prints DOM order and
+  tabIndex only; the browser order is stated from MDN, no Tab output claimed.
+- The tabs example uses automatic activation and needs no flushSync: the tab buttons
+  already exist, so the handler calls `focus()` directly after `setSelected`.
+- focus-visible.css (not run) shows the broken `*:focus { outline: none }` in a comment
+  and the `:focus-visible` fix; no headless output is claimed for CSS.
+- Glossary: roving tabindex gets a row (allowed by the plan) besides the two owned terms.
+- The 2.10.7 virtualization forward reference was honored in 2.11.2 as the plan assigns;
+  nothing added here. Prose 497 words (ceiling 500).

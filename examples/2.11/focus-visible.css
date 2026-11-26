@@ -1,0 +1,10 @@
+/* file: examples/2.11/focus-visible.css */
+/* Broken (do not ship): this hides every focus ring on the page.
+   *:focus { outline: none; } */
+
+/* Fixed: keep the browser's ring and draw a stronger one wherever the browser
+   decides focus should be visible (keyboard use, text fields). */
+:focus-visible {
+  outline: 3px solid #1d4ed8; /* 3:1 or more against the background (WCAG 1.4.11) */
+  outline-offset: 2px;
+}
