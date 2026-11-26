@@ -3478,3 +3478,30 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
 - Last section of Part 02: progress.md "Next:" holds only a section number, so it is set
   to 1.1.1; the section log notes that the chapter 2.11 review and the Part 02 review
   come first. Chapter 2.11 stays "in progress". No glossary rows (no new terms).
+
+## 2026-11-26 — Chapter 2.11 review
+
+Findings and details: reviews/chapter-2.11.md. Decided automatically (fully automatic
+mode, 2026-11-18). Chapter total 6,988 prose words (was 6,582). All run commands re-run
+twice after the fixes; differences only for build duration and the lab's earlier-state
+test counts (96, 111), both reproduced. 83 file and excerpt blocks match their files.
+MDN dialog, :focus-visible, custom properties, APG tabs and vite.dev features re-fetched.
+
+- Applied: acme-orders/web/test/a11y.ts gains `checkIdRefs` (equal to the examples file
+  below its header; 2.11.8 excerpt unchanged) and web/src/a11y.test.tsx checks the app
+  loaded, after a failed checkout and with the dialog open; no real broken reference
+  found, mutation probe fails as expected; shown in 2.11.9; 112 tests.
+- Applied: 2.11.10 vertical-tabs exercise asks for the list to be marked vertical per
+  the APG tabs pattern (consistent with the Answer Key's aria-orientation).
+- Applied: 2.11.4 tabpanel tabIndex 0 qualified per the APG (first content not
+  focusable).
+- Applied: 2.11.6 over-long, unclear Legacy.module.css line reworded and wrapped.
+- Applied (depth, steps 7-9): 2.11.2 ARIA upkeep and role queries; 2.11.3 error id
+  replacing the hint, status vs alert; 2.11.4 positive tabIndex mistake, test stops
+  per key; 2.11.5 closed-dialog cost, test each close path; 2.11.6 no shared values,
+  class map ships, hook for variant tests; 2.11.7 misspelled var() falls back silently
+  (MDN). Interview Q10 names a11y.test.tsx.
+- Declined: re-pasting 2.11.8 Step 10 with 112 tests (lab end-state snapshot).
+- Declined: renaming the lab copy's header (breaks the 2.11.8 excerpt).
+- Declined: longer interview answers (no budget left).
+- Declined: wrapping 2.11.13 URL lines (single URLs).
