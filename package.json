@@ -11,6 +11,7 @@
     "refs": "node scripts/check-refs.mjs",
     "words": "node scripts/word-count.mjs",
     "pdf": "bash scripts/build-pdf.sh",
+    "pdf:html": "node scripts/build-pdf-html.mjs",
     "typecheck:examples": "node scripts/typecheck-examples.mjs"
   },
   "devDependencies": {

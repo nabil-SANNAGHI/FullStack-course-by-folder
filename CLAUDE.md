@@ -40,6 +40,8 @@ other resource and then pass senior-level interviews.
 - scripts/word-count.mjs: prose and code words per chapter vs 5,500-7,000.
 - scripts/check-refs.mjs: every Section/Chapter/Figure reference resolves.
 - scripts/build-pdf.sh: builds build/book.pdf with Pandoc (BOOK_DIR for one Part).
+- scripts/build-pdf-html.mjs: same PDF without LaTeX (Pandoc HTML + headless Chrome).
+- GUIDE.md: reader's guide: setup, building the PDF, running examples and acme-orders.
 - .claude/skills/: project commands /write-section, /review-section, /write-chapter,
   /write-part (the last two run one subagent per section).
 
@@ -71,4 +73,5 @@ End:
 
 - Node.js 26 (see .nvmrc; `nvm use`). TypeScript 6.0.3. Run .mts files with
   `node file.mts`.
-- Pandoc builds the PDF; a LaTeX engine (XeLaTeX) is needed for PDF output.
+- Pandoc builds the PDF; scripts/build-pdf.sh needs XeLaTeX, scripts/build-pdf-html.mjs
+  needs Chrome instead (see GUIDE.md).

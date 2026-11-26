@@ -1,0 +1,130 @@
+# Reader's Guide
+
+How to set up this repository, build the PDF, and run the code from the book.
+All commands are run from the repository root unless a step says otherwise.
+
+## 1. One-time setup
+
+You need Node.js 26 (pinned in `.nvmrc`), npm, Git, and Pandoc for the PDF.
+
+```bash
+nvm install          # reads .nvmrc and installs Node.js 26
+nvm use              # run this in every new terminal
+node --version       # must print v26.x
+npm install          # root dependencies: React, tsx, TypeScript, ...
+cd acme-orders && npm install && cd ..
+```
+
+If `node --version` prints an older version, the examples fail in confusing ways
+(for example `globSync is not a function`). Run `nvm use` again.
+
+## 2. Build the PDF
+
+There are two ways. Both read the Markdown files under `book/` in reading order.
+
+### Option A: HTML + Chrome (no LaTeX needed, recommended)
+
+Needs Pandoc (`brew install pandoc`) and Google Chrome, Chromium or Microsoft Edge.
+
+```bash
+node scripts/build-pdf-html.mjs                          # whole book -> build/book.pdf
+BOOK_DIR=book/02-react node scripts/build-pdf-html.mjs   # one Part -> build/02-react.pdf
+npm run pdf:html                                         # same as the first line
+```
+
+Callouts (tip, warning, version note, interview, exercise) are drawn as colored boxes.
+Options, set as environment variables:
+
+- `BOOK_DIR`: the folder to include (default `book`).
+- `OUT_FILE`: where to write the PDF (default `build/<folder name>.pdf`).
+- `CHROME`: path to the browser, if it is not found automatically.
+- `KEEP_HTML=1`: also keep the HTML file next to the PDF (handy to read in a browser).
+
+### Option B: Pandoc + LaTeX
+
+Produces a LaTeX-typeset book. Needs a LaTeX engine; on macOS install BasicTeX in a
+normal Terminal (it asks for your password), then open a new terminal:
+
+```bash
+brew install --cask basictex
+bash scripts/build-pdf.sh                               # whole book -> build/book.pdf
+BOOK_DIR=book/02-react OUT_FILE=build/02-react-latex.pdf bash scripts/build-pdf.sh
+```
+
+If it prints `PDF engine 'xelatex' is not installed`, use Option A.
+
+The `build/` folder is ignored by Git, so PDFs are never committed.
+
+## 3. Run the code examples
+
+Every code block in the book starts with a title comment that names its file, for
+example `// file: examples/2.1/first-component.tsx`. Below it the book shows the exact
+command and its real output; running that command yourself prints the same thing.
+
+### Small examples (`examples/X.Y/`)
+
+One folder per chapter. React examples (Part 02) are `.tsx` files run through tsx:
+
+```bash
+node --import tsx examples/2.1/first-component.tsx
+```
+
+Run them from the repository root, so the command matches the one printed in the
+book. tsx and React are installed in the root `node_modules/` and the JSX setting lives
+in the root `tsconfig.json`, so running from outside the repository fails.
+Plain TypeScript
+examples (`.mts`, Part 01) run directly: `node examples/1.1/closures.mts`.
+
+Inside each chapter folder:
+
+- `solutions/`: worked solutions to the chapter's exercises (the Answer Key explains
+  them). Test files run with the Node test runner:
+  `node --import tsx --test examples/2.1/solutions/ex-pure.test.tsx`
+- `quiz/`: small programs used by the self-check quiz answers.
+- `broken/`: code that fails to compile on purpose, to show a real compiler error.
+  Check it with `npx tsc -p examples/2.1/broken` (errors are expected).
+
+Type-check all examples (except `broken/`):
+
+```bash
+npm run typecheck:examples
+```
+
+### The Acme Orders project (`acme-orders/`)
+
+The app built across the chapter labs. Run its commands from inside `acme-orders/`:
+
+```bash
+cd acme-orders
+npm test                    # all tests (node:test through tsx)
+npm run test:compiled       # the same tests with the React Compiler enabled
+npm run typecheck           # tsc for src/ and web/
+npm run dev:web             # start the web app; open the URL Vite prints
+npm run build:web           # production build into web/dist/
+npm run build:web:profiling # production build with the React Profiler enabled
+```
+
+Each lab in the book says which files it changes; `git log` shows the commit that
+added each chapter, so `git diff <commit>~1 <commit> -- acme-orders` shows exactly what
+a chapter's lab changed.
+
+## 4. Book checks (for authors)
+
+```bash
+npm run check    # format: code fences, 90-character lines, callouts, figures
+npm run refs     # every "see Section / Chapter / Figure" reference resolves
+npm run words    # prose and code words per chapter
+```
+
+## 5. Troubleshooting
+
+| Symptom | Cause and fix |
+| --- | --- |
+| `Cannot find package 'tsx'` | You are outside the repo; `cd` to the repo root |
+| `Unknown file extension ".tsx"` | Add `--import tsx`; Node runs `.mts`, not `.tsx` |
+| `globSync is not a function` or odd syntax errors | Wrong Node version; run `nvm use` |
+| `Cannot find package 'react'` | Run `npm install` (root, and in `acme-orders/`) |
+| `pandoc is not installed` | `brew install pandoc` |
+| `no Chrome, Chromium or Edge found` | Install one, or set `CHROME=/path/to/browser` |
+| `PDF engine 'xelatex' is not installed` | Install BasicTeX, or use Option A |
+| Timings differ from the book | Expected; the book only prints counts that never vary |
