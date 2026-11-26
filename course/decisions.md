@@ -3328,3 +3328,55 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   (happy-dom 21.0.4 submits the form on `click()` of a button with no type: submits=1).
 - No glossary rows for CSS custom property, contrast ratio or relative luminance (glossed
   inline as the plan says). Prose 483 words (ceiling 500).
+
+## 2026-11-26 — Section 2.11.8 lab: design-system primitives
+
+- Installed `dom-accessibility-api@0.7.1` (`npm install -E -D`) in acme-orders;
+  package.json and package-lock.json committed. The output's folded line had a trailing
+  space after `npm install-scripts`, removed in the book (whitespace only).
+- CSS hook moved to acme-orders/web/test/css-modules.mts (copy of
+  examples/2.11/css-modules-hook.mts); `test` and `test:compiled` load it with
+  `--import` before their other flags (`test:compiled`: css-modules first, then
+  react-compiler; disjoint extensions, verified). dom.ts keeps only happy-dom setup.
+  OrderDetails' lazy CSS still loads as an empty module. Extends the Chapter 2.7 CSS
+  decision as the plan says.
+- Open item from 2.11.5 resolved: the Dialog primitive keeps NO effect cleanup.
+  Dialog.test.tsx counts `HTMLDialogElement.prototype.showModal`/`close` (t.mock.method,
+  calls through) and onClose under StrictMode (render() always wraps in StrictMode):
+  open on update {1,0,0}; close() {1,1,1}; close via prop {1,1,1} (onClose also runs
+  then, documented); mounted open then unmounted {1,0,0} with no dialog in the document.
+  Probe (not pasted): adding a cleanup `if (dialog.open) dialog.close()` failed only the
+  mounted-open test with {showModal 2, close 2, onClose 1}; the other three passed
+  because Strict Mode re-runs effects on mount only. Headless Chrome 158.0.8127.38 probe
+  (scratchpad, Vite dev-mode build of React 19.3.1 + StrictMode, vite preview,
+  --dump-dom): the real Dialog mounted open stayed open with onClose 0; the cleanup
+  variant ended closed with one stray onClose; after unmount `:modal` matched nothing
+  and an outside button took focus. Stated in the text as a probe outside the lab.
+  The text does not quote the failing numbers (no saved file); it describes the result.
+- Confirm button named "Yes, clear cart" (as in Sections 2.11.5 and 2.11.7), not the
+  plan's "Clear cart", so the opener and the confirm button have distinct names.
+- The clear-cart Dialog is rendered after the Cart `<section>`, not inside it: a modal
+  dialog shows in the top layer wherever it sits, and keeping its `<p>` out of `.cart`
+  leaves the existing `.cart p` assertions (Cart.test, App.test) unchanged.
+- Cart: `<section aria-labelledby>` + `<h2 tabIndex={-1}>` named "Cart" via useId;
+  confirm uses flushSync (setConfirming(false) + cleared) then focuses the heading.
+- Field API: `children(control)` with `{ id, "aria-describedby", "aria-invalid" }`;
+  hint rendered before the control, error after; description order hint then error.
+  Checkout uses no hints. CheckoutForm's local type `Field` renamed `FieldName`.
+- Tokens: added --gray-500, --space-1, --font-size-sm, --focus-ring-width,
+  --color-border, --color-error-text, --color-backdrop, `color-scheme: light dark` and a
+  body rule; tokens.test.ts checks 7 pairs per theme (text, muted, error, action,
+  danger at 4.5; focus ring and border at 3). A probe with --color-border on gray-400
+  failed (2.54 < 3); the book only says a failing pair names itself and its ratio.
+- Button.module.css: min-height 2.25rem with a comment citing WCAG 2.5.8 (24 px,
+  verified in the plan). Field.module.css says "never colour alone" without citing
+  1.4.1 (not verified).
+- Changed earlier assertion: CheckoutForm.test's first test reads accessible
+  descriptions (helper `errors()`) instead of `.field-error` text; same messages. New
+  tests: Button 3, Field 3, Dialog 4, tokens 2, Cart 2, CheckoutForm 1 (111 total).
+  compiler.test.ts unchanged and passing (Button, Field, Dialog compile).
+- The 2.10 virtualized table was not touched (its accessibility reference was honored in
+  2.11.2). The failure `role="alert"` and placed message in CheckoutForm unchanged.
+- Book code verified byte for byte with a script (14 full files, 11 excerpts, and the
+  two copied files' bodies equal the examples from line 4). Build outputs identical
+  across two runs except "built in" duration. Prose 593 words (ceiling 600).

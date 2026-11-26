@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { act } from "react";
+import { describe, getByRole, queryAllByRole } from "../../test/a11y.ts";
 import { holdWrites, waitFor, withQuery } from "../../test/query.tsx";
 import { click, render, type } from "../../test/render.tsx";
 import { testTenant, withTenant } from "../../test/tenant.tsx";
@@ -160,5 +161,41 @@ test("the View toggles hide the unit prices and the tax rows", async () => {
   await click(byName(container, "label", "Show tax breakdown"));
   assert.deepEqual(text(container, ".unit-price"), []);
   assert.deepEqual(text(container, ".totals dd"), ["$10.82"]); // the total stays
+  await unmount();
+});
+
+test("a heading names the cart region; add buttons name their product", async () => {
+  const { container, unmount } = await renderCart("t-1");
+  const region = getByRole(container, "region", { name: "Cart" });
+  assert.equal(describe(region), 'region "Cart"');
+  const adds = queryAllByRole(container, "button", { name: /^Add .* to cart$/ });
+  assert.deepEqual(adds.map(describe), [
+    'button "Add Mug to cart"',
+    'button "Add Lamp to cart"',
+    'button "Add Tin to cart"',
+  ]);
+  await unmount();
+});
+
+test("Clear cart asks first; confirming clears and focuses the heading", async () => {
+  const { container, unmount } = await renderCart("t-1");
+  const press = async (name: string, root: Element = container) => {
+    const button = getByRole(root, "button", { name }) as HTMLElement;
+    button.focus(); // a keyboard user is on the button
+    await click(button);
+  };
+  await press("Add Mug to cart");
+  await press("Clear cart");
+  const dialog = getByRole(container, "dialog", { name: "Clear the cart?" });
+  assert.equal(describe(document.activeElement!), 'button "Keep items"');
+  await press("Keep items", dialog); // the least destructive action: nothing changes
+  assert.deepEqual(text(container, ".line-total"), ["$14.99"]);
+  assert.equal(describe(document.activeElement!), 'button "Clear cart"'); // back
+  await press("Clear cart");
+  await press("Yes, clear cart", dialog);
+  assert.deepEqual(text(container, ".cart p"), ["Your cart is empty."]);
+  assert.equal(queryAllByRole(container, "dialog").length, 0);
+  // The opener left with the lines, so the cart's heading has the focus.
+  assert.equal(describe(document.activeElement!), 'heading "Cart"');
   await unmount();
 });

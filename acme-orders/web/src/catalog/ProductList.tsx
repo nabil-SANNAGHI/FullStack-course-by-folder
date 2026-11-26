@@ -1,5 +1,6 @@
 // file: acme-orders/web/src/catalog/ProductList.tsx
 import { useProducts } from "../api/queries.ts";
+import { Button } from "../ui/Button.tsx";
 import { ProductCard } from "./ProductCard.tsx";
 import type { Product } from "./ProductCard.tsx";
 
@@ -17,9 +18,7 @@ export function ProductList({ onAdd }: ProductListProps) {
     return (
       <p role="alert">
         Could not load products: {products.error.message}{" "}
-        <button type="button" onClick={() => void products.refetch()}>
-          Retry
-        </button>
+        <Button onClick={() => void products.refetch()}>Retry</Button>
       </p>
     );
   }

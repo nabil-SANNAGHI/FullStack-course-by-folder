@@ -6,13 +6,15 @@ import { ApiError } from "../api/client.ts";
 import { usePlaceOrder } from "../api/queries.ts";
 import type { CartLine } from "../cart/CartLines.tsx";
 import type { Money } from "../domain/money.ts";
+import { Button } from "../ui/Button.tsx";
+import { Field } from "../ui/Field.tsx";
 import { checkoutSchema } from "./schema.ts";
 import { validateForm } from "./validate.ts";
 import type { FieldErrors } from "./validate.ts";
 
 const fields = ["customer", "email", "note"] as const;
-type Field = (typeof fields)[number];
-type Values = Record<Field, string>; // what the user typed, to refill after the reset
+type FieldName = (typeof fields)[number];
+type Values = Record<FieldName, string>; // what the user typed, to refill after the reset
 const labels: Values = { customer: "Customer", email: "E-mail", note: "Note" };
 const blank: Values = { customer: "", email: "", note: "" };
 
@@ -22,7 +24,7 @@ export type CheckoutState =
   | { status: "failed"; values: Values; message: string }
   | { status: "placed"; values: Values; orderId: string };
 
-const read = (formData: FormData, name: Field) => {
+const read = (formData: FormData, name: FieldName) => {
   const value = formData.get(name);
   return typeof value === "string" ? value : "";
 };
@@ -34,9 +36,14 @@ type CheckoutFormProps = {
 };
 
 // A child of the form, so useFormStatus sees the form's submission (Section 2.8.4).
+// The design system's Button: type="submit" is explicit, its default is "button".
 function SubmitButton() {
   const { pending } = useFormStatus();
-  return <button disabled={pending}>{pending ? "Placing..." : "Place order"}</button>;
+  return (
+    <Button type="submit" variant="primary" disabled={pending}>
+      {pending ? "Placing..." : "Place order"}
+    </Button>
+  );
 }
 
 export function CheckoutForm({ lines, estimatedTotal, onPlaced }: CheckoutFormProps) {
@@ -95,14 +102,12 @@ export function CheckoutForm({ lines, estimatedTotal, onPlaced }: CheckoutFormPr
       {estimatedTotal !== null && (
         <form action={dispatchAction} onSubmit={guard}>
           {fields.map((name) => (
-            <p key={name}>
-              <label>
-                {labels[name]} <input name={name} defaultValue={state.values[name]} />
-              </label>
-              {errors[name] && (
-                <span className="field-error">{errors[name].join(" ")}</span>
+            // Field ties the label and the error to the input (Section 2.11.3).
+            <Field key={name} label={labels[name]} error={errors[name]?.join(" ")}>
+              {(control) => (
+                <input {...control} name={name} defaultValue={state.values[name]} />
               )}
-            </p>
+            </Field>
           ))}
           <SubmitButton />
         </form>

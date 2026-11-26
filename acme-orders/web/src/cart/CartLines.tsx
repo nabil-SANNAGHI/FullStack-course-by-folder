@@ -3,6 +3,7 @@ import type { RefCallback } from "react";
 import type { Money } from "../domain/money.ts";
 import { usePreferences } from "../store/preferencesStore.ts";
 import { useFormatMoney } from "../tenant/TenantContext.tsx";
+import { Button } from "../ui/Button.tsx";
 import { MAX_QUANTITY } from "./cartReducer.ts";
 
 export type CartLine = {
@@ -63,9 +64,9 @@ export function CartLines(props: CartLinesProps) {
           <span className="line-total">{formatMoney(lineTotal(line))}</span>
           <input className="note" aria-label={`Packer note for ${line.name}`} />
           {onRemove !== undefined && (
-            <button type="button" onClick={() => onRemove(line.productId)}>
+            <Button variant="secondary" onClick={() => onRemove(line.productId)}>
               Remove {line.name}
-            </button>
+            </Button>
           )}
         </li>
       ))}

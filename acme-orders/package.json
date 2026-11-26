@@ -8,8 +8,8 @@
     "node": ">=26"
   },
   "scripts": {
-    "test": "tsx --tsconfig web/tsconfig.json --test \"{src,web}/**/*.test.*\"",
-    "test:compiled": "tsx --tsconfig web/tsconfig.json --import ./web/test/react-compiler.mts --test \"{src,web}/**/*.test.*\"",
+    "test": "tsx --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --test \"{src,web}/**/*.test.*\"",
+    "test:compiled": "tsx --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --import ./web/test/react-compiler.mts --test \"{src,web}/**/*.test.*\"",
     "typecheck": "tsc && tsc -p web",
     "dev:web": "vite web",
     "build:web": "vite build web",
@@ -27,6 +27,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
     "babel-plugin-react-compiler": "1.0.0",
+    "dom-accessibility-api": "0.7.1",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "vite": "8.3.8"

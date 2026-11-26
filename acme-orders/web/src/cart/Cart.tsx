@@ -1,5 +1,5 @@
 // file: acme-orders/web/src/cart/Cart.tsx
-import { useRef } from "react";
+import { useId, useRef, useState } from "react";
 import type { RefCallback } from "react";
 import { flushSync } from "react-dom";
 import type { Product } from "../catalog/ProductCard.tsx";
@@ -9,6 +9,8 @@ import { useCartDispatch, useCartStore } from "../store/CartStoreProvider.tsx";
 import { selectLines } from "../store/cartStore.ts";
 import { usePreferences } from "../store/preferencesStore.ts";
 import { useFormatMoney } from "../tenant/TenantContext.tsx";
+import { Button } from "../ui/Button.tsx";
+import { Dialog } from "../ui/Dialog.tsx";
 import { ErrorBoundary } from "../ui/ErrorBoundary.tsx";
 import { CartLines } from "./CartLines.tsx";
 import { cartTotals } from "./cartReducer.ts";
@@ -44,10 +46,28 @@ export function Cart({ taxRateBps }: CartProps) {
     quantityInputs.current.get(product.id)?.focus();
   }
 
+  // Clearing asks first (Section 2.11.5). "Keep items", the least destructive
+  // action, gets the focus when the dialog opens (APG).
+  const [confirming, setConfirming] = useState(false);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingId = useId();
+
+  function clear() {
+    // Commit now: the lines, the opener and the dialog go; then move the focus. The
+    // opener is gone, so the dialog cannot return focus to it: the heading takes it.
+    flushSync(() => {
+      setConfirming(false);
+      dispatch({ type: "cleared" });
+    });
+    headingRef.current?.focus();
+  }
+
   return (
     <>
       <ProductList onAdd={add} />
-      <section className="cart" aria-label="Cart">
+      <section className="cart" aria-labelledby={headingId}>
+        <h2 id={headingId} tabIndex={-1} ref={headingRef}>Cart</h2>
         <fieldset className="view">
           <legend>View</legend>
           <label>
@@ -85,6 +105,9 @@ export function Cart({ taxRateBps }: CartProps) {
             <dd className="total">{formatMoney(totals.total)}</dd>
           </dl>
         )}
+        {lines.length > 0 && (
+          <Button variant="danger" onClick={() => setConfirming(true)}>Clear cart</Button>
+        )}
         {/* Mounted with an empty cart too, so "Order ... placed." stays on screen */}
         <ErrorBoundary fallback={() => <p>Checkout is unavailable. Reload the page.</p>}>
           <CheckoutForm
@@ -94,6 +117,19 @@ export function Cart({ taxRateBps }: CartProps) {
           />
         </ErrorBoundary>
       </section>
+      {/* A modal dialog shows in the top layer wherever it sits in the DOM. */}
+      <Dialog
+        open={confirming}
+        title="Clear the cart?"
+        initialFocusRef={keepRef}
+        onClose={() => setConfirming(false)}
+      >
+        <p>This removes every line from the cart. You cannot undo it.</p>
+        <Button ref={keepRef} onClick={() => setConfirming(false)}>
+          Keep items
+        </Button>{" "}
+        <Button variant="danger" onClick={clear}>Yes, clear cart</Button>
+      </Dialog>
     </>
   );
 }

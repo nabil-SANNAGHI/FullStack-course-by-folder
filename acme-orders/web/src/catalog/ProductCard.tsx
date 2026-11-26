@@ -1,6 +1,7 @@
 // file: acme-orders/web/src/catalog/ProductCard.tsx
 import type { Money } from "../domain/money.ts";
 import { useFormatMoney } from "../tenant/TenantContext.tsx";
+import { Button } from "../ui/Button.tsx";
 
 export type Product = {
   readonly id: string;
@@ -22,9 +23,9 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       <p>{product.description}</p>
       <p className="price">{formatMoney(product.price)}</p>
       {onAdd !== undefined && (
-        <button type="button" onClick={() => onAdd(product)}>
+        <Button variant="primary" onClick={() => onAdd(product)}>
           Add {product.name} to cart
-        </button>
+        </Button>
       )}
     </article>
   );

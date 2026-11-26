@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { act } from "react";
+import { describeField, descriptionOf, queryAllByRole } from "../../test/a11y.ts";
 import { holdWrites, waitFor, withQuery } from "../../test/query.tsx";
 import { render } from "../../test/render.tsx";
 import { withTenant } from "../../test/tenant.tsx";
@@ -47,7 +48,12 @@ async function renderCheckout() {
   const text = (selector: string) =>
     Array.from(container.querySelectorAll(selector), (el) => el.textContent);
   const posts = () => server.requests.filter((line) => line.startsWith("POST"));
-  return { ...rendered, server, writes, placed, input, fill, button, text, posts };
+  // The error messages as assistive technology gets them: the fields' descriptions.
+  const errors = () =>
+    queryAllByRole(container, "textbox").map(descriptionOf).filter((d) => d !== "");
+  return {
+    ...rendered, server, writes, placed, input, fill, button, text, posts, errors,
+  };
 }
 
 const ada = { customer: "Ada Lovelace", email: "ada@example.com", note: "" };
@@ -56,8 +62,8 @@ test("invalid input shows messages by its fields and keeps what was typed", asyn
   const form = await renderCheckout();
   form.fill({ ...ada, customer: "A", email: "ada@" });
   await act(() => form.button().click());
-  await waitFor(() => form.text(".field-error").length > 0);
-  assert.deepEqual(form.text(".field-error"), [
+  await waitFor(() => form.errors().length > 0);
+  assert.deepEqual(form.errors(), [
     "Enter the customer's name (2 to 80 characters).",
     "Enter a valid e-mail address.",
   ]);
@@ -115,5 +121,21 @@ test("a double click in one task places one order", async () => {
   });
   assert.deepEqual(form.posts(), ["POST /api/tenants/acme-demo/orders"]);
   assert.deepEqual(form.placed, ["cleared"]);
+  await form.unmount();
+});
+
+test("each field is named by its label; an error describes it and marks it", async () => {
+  const form = await renderCheckout();
+  const fields = () => queryAllByRole(form.container, "textbox").map(describeField);
+  const named = ['textbox "Customer"', 'textbox "E-mail"', 'textbox "Note"'];
+  assert.deepEqual(fields(), named); // no description, no invalid state yet
+  form.fill({ ...ada, email: "ada@" });
+  await act(() => form.button().click());
+  await waitFor(() => form.errors().length > 0);
+  assert.deepEqual(fields(), [
+    'textbox "Customer"',
+    'textbox "E-mail" invalid=true (Enter a valid e-mail address.)',
+    'textbox "Note"',
+  ]);
   await form.unmount();
 });
