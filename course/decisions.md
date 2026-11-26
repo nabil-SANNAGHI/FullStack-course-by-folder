@@ -3539,3 +3539,19 @@ target as the 2026-11-18 budget decision allows.
   no Part 01 files under acme-orders/web/, and a refactor note if Part 01 adds shared
   money/order modules in acme-orders/src/.
 - No other item was logged "for the Part 02 review".
+
+## 2026-11-26 — Part 02 complete
+
+- All 11 chapters complete; Part 02 review in reviews/part-02.md (no open items).
+- Final checks: check-book (book/02-react, 144 files) clean; check-refs 0 broken
+  (94 forward references to unwritten Parts); typecheck:examples passes; acme-orders
+  npm test and test:compiled 112/112, typecheck and build:web pass.
+- Prose 76,602 words (each chapter 6,860-7,000), above the 70,600 target as allowed
+  by the 2026-11-18 budget decision.
+- scripts/build-pdf.sh could not build the PDF: XeLaTeX is not installed (BasicTeX
+  needs the author's admin password). The Part 02 PDF (build/part-02.pdf, 804 pages,
+  not committed; build/ is gitignored) was produced instead with Pandoc to HTML and
+  headless Chrome from the committed book files.
+- Next: Part 01 (write-part 01). Its plan must honour the ownership notes logged in
+  this file ("side effect", "bundle", "chunk", "schema") and the constraint that
+  Part 01 labs create no files under acme-orders/web/.

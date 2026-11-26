@@ -177,6 +177,8 @@ Update this file at the end of every writing session.
 
 ### Part 02 — React
 
+Part status: complete (2026-11-26) — 11 chapters, 144 sections, 76,602 prose words; review in reviews/part-02.md
+
 Chapter plans: approved automatically (2026-11-18, author: "I approve all chapters")
 
 | Chapter | Title | Status |
