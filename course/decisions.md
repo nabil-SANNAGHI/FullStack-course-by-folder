@@ -3223,3 +3223,37 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
 - Glossary: roving tabindex gets a row (allowed by the plan) besides the two owned terms.
 - The 2.10.7 virtualization forward reference was honored in 2.11.2 as the plan assigns;
   nothing added here. Prose 497 words (ceiling 500).
+
+## 2026-11-26 — Section 2.11.5 dialogs
+
+- The dialog component lives in its own module, examples/2.11/confirm-dialog.tsx (no
+  output), imported by dialog-basics.tsx and clear-cart-dialog.tsx; additive to the
+  plan's file list. dialog-what-ifs.tsx defines its own variants.
+- ConfirmDialog's effect has no cleanup: it calls `showModal()` when `open` is true and
+  the element is closed, `close()` when `open` is false and the element is open, and
+  restores focus to the remembered opener only if it is still connected (otherwise the
+  parent chooses, e.g. the cart heading). Reason: the HTML standard queues the `close`
+  event as a task, so a cleanup that calls `close()` during Strict Mode's re-run would
+  deliver a stray `close` (and `onClose`) after the dialog reopened; without cleanup the
+  re-run sees the dialog open and does nothing. Not verified in a browser; the lab
+  (2.11.8) should probe it under Strict Mode in the dev server.
+- HTML standard (interactive-elements, fetched 2026-11-26): showModal records the
+  previously focused element, runs the dialog focusing steps and honours `autofocus`;
+  close() restores focus to that element and queues `close` as a task; cancel is fired
+  with cancelable set to canPreventClose. This documents focus return, which the plan
+  said MDN does not; the section cites the standard and still restores focus in code
+  (portable, testable, allows a fallback). happy-dom 21.0.4 dispatches `close`
+  synchronously (differs from the standard), stated in the text.
+- `requestClose()`/`closedby` support from MDN browser-compat-data (bcd API, fetched
+  2026-11-26): requestClose Chrome/Edge 134, Firefox 139, Safari 18.4; closedby
+  Chrome/Edge 134, Firefox 141, Safari 27.3 (beta). Named only in a version note.
+- The second mistake (no focus fallback after the opener unmounts) is shown as
+  `focusHeading false` in clear-cart-dialog.tsx: happy-dom leaves focus on the hidden
+  "Yes, clear cart" button (printed with "(hidden)"); the text does not claim where a
+  browser puts focus.
+- react.dev common components (fetched 2026-11-26) lists `onCancel`/`onClose` for
+  `<dialog>` and does not mention `autoFocus`; the autoFocus claim rests on the plan's
+  probe and what-if (a)'s real output (no attribute written). Pages also fetched: MDN
+  `<dialog>`, APG dialog (modal) pattern.
+- Glossary rows (allowed by the plan): modal dialog, inert. Prose 499 words (ceiling
+  500).
