@@ -1082,3 +1082,45 @@ Not verified yet (writers must check before relying on them):
 
 (Exercise solution notes, interview follow-up notes and quiz answer notes are added here
 by the 2.11.10, 2.11.11 and 2.11.12 writers.)
+
+### Exercise solution notes (2.11.10)
+
+Each solution was probed on 2026-11-26 with throwaway files under
+examples/2.11/solutions/ (deleted afterwards); the 2.11.14 writer recreates and reruns.
+No solution imports CSS, so none needs the hook flag.
+
+- Guided 1, ex-names.tsx: `<label>Search orders <input type="search" /></label>` and
+  `<button type="button" aria-label="Delete order A-1">` around an `aria-hidden` svg;
+  `describe(getByRole(...))` printed `button "Delete order A-1"` and
+  `searchbox "Search orders"`.
+- Guided 2, ex-quantity-field.tsx: `useId`; label `Quantity`, hint `Up to 99 per
+  order.`, error `Enter 1 to 99.` rendered only when invalid; `aria-invalid` and
+  `aria-describedby` = hint (plus error when shown); `type(input, "0")` in `act`; probe
+  printed `textbox "Quantity" invalid=false (Up to 99 per order.)` then
+  `textbox "Quantity" invalid=true (Up to 99 per order. Enter 1 to 99.)`.
+- Independent 1, ex-disclosure.tsx + ex-disclosure.test.tsx: button with
+  `aria-expanded={open}`, `aria-controls={useId()}`, region `hidden={!open}`; test gets
+  the button by role and name, resolves the region through `aria-controls`, asserts
+  `false`/not `isExposed` then, after click, `true`/exposed; 1 test passed.
+- Independent 2, ex-token-gate.mts + ex-tokens.css: reads `process.argv[2]`, the
+  check-tokens.mts regex and `var()` resolver (single `:root`, no dark block), pairs
+  text and muted text on surface at 4.5; ex-tokens.css uses `--gray-400` (#9ca3af) as
+  muted text; `node examples/2.11/solutions/ex-token-gate.mts
+  examples/2.11/solutions/ex-tokens.css` printed
+  `FAIL --color-muted-text on --color-surface 2.54:1 < 4.5`, exit code 1 (print
+  `all pairs pass` otherwise).
+- Challenge 1, ex-vertical-tabs.tsx + ex-vertical-tabs.test.tsx: order-tabs.tsx's
+  roving tabindex with ArrowDown/ArrowUp (wrapping), Home, End on a tablist
+  (`aria-orientation` not taught; may appear only with a comment); test dispatches
+  Down, Down, Down, Up, End, Home and asserts focus sequence Payment, History, Details,
+  History, History, Details and exactly one `tabIndex` 0 equal to the active element;
+  1 test passed.
+- Challenge 2, ex-audit.ts + ex-audit.test.tsx: starts from `checkIdRefs(root)`, then
+  per element: exposed control role (button, link, textbox, searchbox, checkbox,
+  combobox) with empty name; `tabindex` > 0; `aria-hidden="true"` containing
+  `a[href], button, input, select, textarea, [tabindex]` with tabIndex >= 0. Page with
+  one of each printed, in this order: `<input> aria-describedby="missing-hint": no
+  element with this id`, `<button> button has no accessible name`, `<a> tabindex="3":
+  positive tab order`, `<button> focusable inside aria-hidden`; empty after unmount;
+  1 test passed. (The button inside aria-hidden is not exposed, so it is not also
+  reported as nameless.)

@@ -3405,3 +3405,14 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   as an opinion with a reason.
 - Inspector wording reuses Section 2.11.2's (Chrome Elements, Accessibility tab). No
   audit tool named. Prose 340 words (ceiling 350). No terms.
+
+## 2026-11-26 — Section 2.11.10 exercises
+
+- Six exercises as planned (ex-names, ex-quantity-field, ex-disclosure, ex-token-gate,
+  ex-vertical-tabs, ex-audit), solutions in examples/2.11/solutions/; probe results in
+  course/plans/chapter-2.11.md under "Exercise solution notes (2.11.10)".
+- Challenge 1 is the vertical tab list (the plan allowed a listbox-style menu instead):
+  it reuses 2.11.4's roving tabindex without new roles. `aria-orientation` is not taught,
+  so the exercise does not require it.
+- ex-token-gate.mts takes the tokens file as an argument and checks one `:root` block
+  (no dark theme), so the failing pair comes from the given file only.
