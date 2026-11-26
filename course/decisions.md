@@ -3430,3 +3430,20 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
 - All 29 non-lab example runs of 2.11.2-2.11.9 were repeated; outputs matched. Answers
   are 80-83 words (average 81) to fit the 1,050 ceiling (1,046 prose words). Follow-up
   notes are in course/plans/chapter-2.11.md.
+
+## 2026-11-26 — Section 2.11.12 quiz
+
+- Nine questions (plan count), three "what does this print" files in examples/2.11/quiz/:
+  q1-names.tsx (`describe` for a button with `aria-label` over different content, a
+  textarea with both `aria-labelledby` and `aria-label`, a wrapped input with a
+  placeholder, a `div` with `role="button"`); q2-dismiss-focus.tsx (focus after
+  dismissing alerts with a handler that focuses the previous row, else the heading, and
+  without one); q3-contrast.ts (contrastRatio for gray-400 text on white and blue-600
+  focus ring on gray-900, PASS/FAIL against 4.5 and 3). Each was run three times with
+  identical output.
+- A first q1 draft used `title` instead of a placeholder: dom-accessibility-api 0.7.1
+  then also returned the title as the description (`textbox "Promo code" (Promo code)`),
+  a library detail the chapter does not teach, so the wrapped label replaced it.
+- Not quizzed, to stay at 146 prose words (ceiling 150): live regions, `aria-disabled`,
+  the CSS test hook and `--import`, the Button `type` default (interview and clinic cover
+  them). No glossary rows (no new terms). Answer notes in the chapter plan.

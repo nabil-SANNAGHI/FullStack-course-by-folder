@@ -1171,3 +1171,77 @@ runs pasted in 2.11.2-2.11.9, compared line by line); outputs matched the book.
 10. Class names are styling details that CSS Modules rename in builds, while the
    accessible description is what assistive technology receives; asserting it tests
    the link users depend on, with the same expected messages (Section 2.11.8, step 9).
+
+### Quiz answer notes (2.11.12 writer, 2026-11-26)
+
+Code questions were run from the repository root with Node 26.13.1, React 19.3.1,
+happy-dom 21.0.4 and dom-accessibility-api 0.7.1 (three runs each, identical, nothing
+on stderr); the output below is real (2.11.14 re-runs them and pastes it with the
+command line). The quiz files import only ../dom.ts, ../a11y.ts and ../contrast.ts; none
+imports CSS, so none needs the hook flag.
+
+1. A role changes only the accessibility tree: the `div` is exposed as a button named
+   by its content, but it gets no Tab stop, no Enter or Space activation and no
+   keyboard click (Section 2.11.2, clickable-div.tsx). You would add `tabIndex={0}` and
+   key handlers yourself; use `<button>` instead, which brings all of them.
+2. Code: examples/2.11/quiz/q1-names.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.11/quiz/q1-names.tsx
+   button "Close"
+   textbox "Delivery note"
+   textbox "Coupon"
+   button "Refund"
+   ```
+   Intended answer: as printed.
+   Explanation: `aria-label` beats the button's content, so the visible "Cancel order"
+   is not its name (a mismatch to avoid); `aria-labelledby` comes before `aria-label`
+   in the computation; the wrapping `<label>` names the input and the placeholder is
+   ignored; `role="button"` makes the `div` a button named by its content (accname
+   order, Section 2.11.3, names-basics.tsx).
+3. The input's `aria-describedby` points at the error element's id (after the hint's),
+   and `aria-invalid="true"` marks it while the error shows (Section 2.11.3). `useId`
+   gives each component instance its own ids; a fixed id rendered twice makes both
+   labels and descriptions point at the first copy (names-what-ifs.tsx (b)).
+4. Code: examples/2.11/quiz/q2-dismiss-focus.tsx. Real output:
+   ```text
+   $ node --import tsx examples/2.11/quiz/q2-dismiss-focus.tsx
+   true after "Dismiss Returned": button "Dismiss Unpaid"
+   true after "Dismiss Late": heading "Alerts"
+   false after "Dismiss Returned": body
+   false after "Dismiss Late": body
+   ```
+   Intended answer: as printed.
+   Explanation: with the handler, `flushSync` commits the new list, then focus goes to
+   the row before the removed one ("Returned" was index 2, so "Unpaid"); "Late" was
+   index 0, with no row before it, so the heading (`tabIndex={-1}`) takes focus.
+   Without a handler the focused button is removed and focus falls to `body`
+   (Section 2.11.4, focus-after-remove.tsx, what-if (a)). The `key` gives each run a
+   fresh list.
+5. One: the active tab has `tabIndex` 0, the others -1. Arrow keys (wrapping; Home and
+   End optional) move focus: the key handler makes the new tab the stop and calls
+   `focus()` on it (APG tabs pattern, Section 2.11.4, order-tabs.tsx). Changing
+   selection without `focus()` strands focus (focus-what-ifs.tsx (c)).
+6. `showModal()` puts the dialog in the top layer with a `::backdrop`, makes the rest of
+   the page inert, and lets Escape fire `cancel` then close it; `show()` is non-modal
+   and leaves the page interactive (MDN, Section 2.11.5). On close, focus returns to the
+   element that opened it (the browser does this; the APG asks for it), or to a sensible
+   place such as a heading if the opener is gone (the lab's Cart, Section 2.11.8).
+7. Each class is rewritten to a scoped class name unique to its file, and the import's
+   default export maps `styles.button` to it, so the two `.button` rules never meet
+   (Section 2.11.6). Scoping does not remove the cascade or specificity, and element
+   selectors and `:global(...)` stay unscoped (Legacy.module.css).
+8. Code: examples/2.11/quiz/q3-contrast.ts. Real output:
+   ```text
+   $ node --import tsx examples/2.11/quiz/q3-contrast.ts
+   muted text #9ca3af on #ffffff: 2.5:1 FAIL
+   focus ring #2563eb on #111827: 3.4:1 PASS
+   ```
+   Intended answer: as printed.
+   Explanation: unrounded ratios 2.5388 and 3.4322. Text needs 4.5:1 (SC 1.4.3, AA), so
+   gray-400 on white fails; a focus indicator needs 3:1 (SC 1.4.11, AA), so blue-600 on
+   the dark surface passes, though it would fail as text (Section 2.11.7, contrast.ts;
+   the same gray-400 pair failed in the 2.11.10 token-gate exercise).
+9. Semantic tokens are the layer themes change: the dark block overrides only them, so
+   a raw `--gray-600` in a component stays the same in dark mode. check-tokens.mts and
+   the lab's tokens.test.ts check semantic pairs, so a raw token bypasses the contrast
+   check; and a palette change happens in one place (Section 2.11.7).

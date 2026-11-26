@@ -1,6 +1,6 @@
 # Progress
 
-Next: 2.11.12
+Next: 2.11.13
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -151,6 +151,7 @@ Update this file at the end of every writing session.
 | 2026-11-26 | 2.11.9 | book/02-react/2.11.09-debugging-clinic.md | Clinic: three new cases (live region inserted with its message, verified on MDN Live regions; aria-labelledby/aria-describedby pointing at renamed ids, found by new `checkIdRefs` in examples/2.11/a11y.ts; disabled submit hiding its reason vs aria-disabled + aria-describedby, MDN disabled and APG button) and a debugging method; examples clinic-live-region.tsx, clinic-idrefs.tsx, clinic-disabled-submit.tsx (output identical across two runs); 340 prose words (ceiling 350); chapter running total 4,245; no terms |
 | 2026-11-26 | 2.11.10 | book/02-react/2.11.10-exercises.md | Six exercises in prose, two per tier (names, quantity field; disclosure, token gate; vertical tabs, accessibility audit); each solution probed with throwaway files (deleted), notes in course/plans/chapter-2.11.md; 199 prose words (ceiling 200); chapter running total 4,444; no terms |
 | 2026-11-26 | 2.11.11 | book/02-react/2.11.11-interview.md | Interview: 10 questions in `::: interview` callouts (native button vs div with role, accessible-name computation and choosing a technique, accessible validation errors, what ARIA changes and does not, dialog focus from open to close incl. SPA focus placement, `<dialog>`/showModal vs div, roving tabindex for tabs, CSS Modules and styling trade-offs, tokens for contrast/theming plus governance and versioning (forward reference to Chapter 9.10), automated accessibility testing and its limits (forward references to Chapters 10.5 and 10.6)), model answers 80-83 words (average 81) citing the chapter's example files, each with a follow-up; 1,046 prose words (ceiling 1,050); chapter running total 5,490; no new examples (29 example runs of 2.11.2-2.11.9 repeated, outputs unchanged); no terms; follow-up notes for 2.11.14 in chapter plan |
+| 2026-11-26 | 2.11.12 | book/02-react/2.11.12-quiz.md | Self-check quiz: 9 questions (div with role="button", names of four controls (code), error linking and useId, focus after dismissing an alert with and without a handler (code), roving tabindex stops, showModal vs show and focus on close, CSS Modules scoping and what it does not remove, contrast of two token pairs with PASS/FAIL (code), semantic vs raw tokens); code in examples/2.11/quiz/ (q1-names.tsx, q2-dismiss-focus.tsx, q3-contrast.ts), each run three times with identical output; 146 prose words (ceiling 150); chapter running total 5,636; no terms; answer notes for 2.11.14 in chapter plan |
 
 ## Chapters
 
