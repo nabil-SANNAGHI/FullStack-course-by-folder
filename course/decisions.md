@@ -3447,3 +3447,14 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
 - Not quizzed, to stay at 146 prose words (ceiling 150): live regions, `aria-disabled`,
   the CSS test hook and `--import`, the Button `type` default (interview and clinic cover
   them). No glossary rows (no new terms). Answer notes in the chapter plan.
+
+## 2026-11-26 — Section 2.11.13 (summary, cheat sheet, further reading)
+
+- The cheat sheet writes a small inline `Field` (render prop with one `useId`, as Section
+  2.11.7 describes) because examples/2.11/ has no Field file; it reuses Button.tsx,
+  confirm-dialog.tsx, a11y.ts, contrast.ts and tokens.css rather than copying them. It
+  imports CSS, so it runs with the css-modules-hook `--import`.
+- Further reading: 7 bullets (ceiling 8), grouping 16 pages; added beyond the plan's list
+  (all taught in the chapter): Understanding 1.4.3, WAI-ARIA 1.2, APG keyboard-interface,
+  MDN inert, MDN live regions, MDN custom properties. All fetched with WebFetch on
+  2026-11-26. No glossary rows (no new terms).
