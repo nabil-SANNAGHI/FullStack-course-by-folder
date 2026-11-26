@@ -3298,3 +3298,33 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   reference phrased "Part 03 discusses styling with Server Components".
 - Only CSS Modules is bold/glossary; cascade, specificity and scoped class name are
   glossed in passing. Prose 450 words (ceiling 450).
+
+## 2026-11-26 — Section 2.11.7 tokens and primitives
+
+- Pages fetched 2026-11-26: WCAG 2.2 Understanding 1.4.3 (formula: RsRGB = R8bit/255,
+  threshold 0.04045, coefficients 0.2126/0.7152/0.0722, (L1 + 0.05) / (L2 + 0.05), 1 to
+  21, do not round, 0.03928 before May 2021 with no practical effect) and 1.4.11 (3:1
+  for UI components and focus indicators; boundaries needed only when nothing else
+  identifies the control); MDN Using CSS custom properties, `var()` (Baseline widely
+  available since April 2017), `prefers-color-scheme` (widely available since January
+  2020), `<button>` (type defaults to submit for form-associated buttons); react.dev
+  forwardRef (not needed in React 19), React 19 blog "ref as a prop", Passing Props
+  ("use spread syntax with restraint").
+- The realistic token check passes as shipped; the failing pair is produced by what-if
+  (a) through a command-line override (`--color-muted-text=#7c7c7c`) instead of a
+  failing pair in tokens.css that a later what-if fixes (plan said both; one mechanism
+  keeps the file correct for the lab to copy).
+- check-tokens.mts resolves `var(--x)` chains (semantic tokens reference raw ones) rather
+  than reading only literal `--name: #hex` pairs; dark = light map, then the dark block,
+  then command-line overrides.
+- The section adds a small examples Button (Button.tsx + Button.module.css, semantic
+  tokens only, `ComponentProps<"button">` so `ref` passes through by spread) because the
+  helper must prove roles, names and focus survive the primitive; primitives.tsx renders
+  it inside 2.11.5's ConfirmDialog. Field and Dialog are described only (lab builds them).
+  Field API choice: render prop (children function), compound components named as the
+  alternative.
+- What-if (b) is a real `grep` of `*.module.css` for hex literals (finds 2.11.6's
+  StatusBadge colours). The mistake (step 7) is what-if (c) of the plan: button-type.tsx
+  (happy-dom 21.0.4 submits the form on `click()` of a button with no type: submits=1).
+- No glossary rows for CSS custom property, contrast ratio or relative luminance (glossed
+  inline as the plan says). Prose 483 words (ceiling 500).

@@ -1,0 +1,29 @@
+/* file: examples/2.11/Button.module.css */
+/* Only semantic tokens: a theme or a palette change never touches this file. */
+.button {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--color-action-bg);
+  color: var(--color-action-text);
+}
+
+.secondary {
+  background: var(--color-surface);
+}
+
+.danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}

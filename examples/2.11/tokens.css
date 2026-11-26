@@ -1,0 +1,43 @@
+/* file: examples/2.11/tokens.css */
+/* Layer 1, raw values: the palette and scales. Components never use these directly. */
+:root {
+  --white: #ffffff;
+  --gray-100: #f3f4f6;
+  --gray-400: #9ca3af;
+  --gray-600: #4b5563;
+  --gray-900: #111827;
+  --blue-300: #93c5fd;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --red-300: #fca5a5;
+  --red-700: #b91c1c;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --radius-md: 6px;
+  --font-size-md: 1rem;
+}
+
+/* Layer 2, semantic tokens: what components use. Themes change only this layer. */
+:root {
+  --color-surface: var(--white);
+  --color-text: var(--gray-900);
+  --color-muted-text: var(--gray-600);
+  --color-action-bg: var(--blue-700);
+  --color-action-text: var(--white);
+  --color-danger-bg: var(--red-700);
+  --color-danger-text: var(--white);
+  --color-focus-ring: var(--blue-600);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: var(--gray-900);
+    --color-text: var(--gray-100);
+    --color-muted-text: var(--gray-400);
+    --color-action-bg: var(--blue-300);
+    --color-action-text: var(--gray-900);
+    --color-danger-bg: var(--red-300);
+    --color-danger-text: var(--gray-900);
+    --color-focus-ring: var(--blue-300);
+  }
+}
