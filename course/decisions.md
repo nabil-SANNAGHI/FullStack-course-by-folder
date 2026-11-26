@@ -3505,3 +3505,37 @@ MDN dialog, :focus-visible, custom properties, APG tabs and vite.dev features re
 - Declined: renaming the lab copy's header (breaks the 2.11.8 excerpt).
 - Declined: longer interview answers (no budget left).
 - Declined: wrapping 2.11.13 URL lines (single URLs).
+
+## 2026-11-26 — Part 02 review
+
+Findings: reviews/part-02.md. Decided automatically (fully automatic mode, 2026-11-18).
+All checks pass after the fixes: check-book, check-refs (0 broken, 94 forward),
+typecheck:examples; in acme-orders npm test and test:compiled (112 pass), typecheck,
+build:web. Prose total 76,602 words (each chapter 5,500-7,000), above the 70,600
+target as the 2026-11-18 budget decision allows.
+
+- Applied: glossary rows for 13 terms the book defines but the glossary lacked (tsx,
+  bundle, chunk, FormData, submitter, schema, coercion, issue (Zod), shallow comparison,
+  memoization, Rules of React, focus ring, top layer); glossary re-sorted
+  alphabetically, no row text changed.
+- Applied: forward references for "event handlers" in 2.1.6 and the 2.1.13 Answer Key
+  (Section 2.3.2); `aria-label` explained in one sentence in 2.2.2 (Chapter 2.11),
+  words traded in the same paragraph (2.2 stays at 7,000); 2.7.6 bundle definition
+  marked as a refresher of Chapter 1.8.
+- Applied (leftover from the 2.2 review): examples/2.1/solutions/ex-order-summary.tsx
+  and ex-pure.test.tsx no longer import acme-orders/; they carry the same Money and
+  formatMoney copy as examples/2.2/solutions/ex-order-summary-dl.tsx. Re-run; 2.1.13
+  code and output replaced with the files and real runs (ex-order-summary output
+  unchanged; test durations differ). 2.1.9 exercise text says to copy the definitions.
+- Declined: forward reference for "mounted" in 2.2.2 (defined next section, plain
+  English, chapter at cap); change to 2.8.6's schema refresher (already cites 1.12).
+- For the Part 01 plan (binding): Chapter 1.2 owns "side effect". It moves the glossary
+  row from 2.1.6 to its own section, keeps a definition compatible with 2.1.6 (a change
+  visible outside the function: module-level variable, received object, DOM, logging,
+  requests), and the Part 01 review adds "(see Section 1.2.x)" to 2.1.6, which stays a
+  refresher. Likewise Chapter 1.8 owns bundle and chunk (glossary rows now at 2.7.6)
+  and Chapter 1.12 owns schema (row at 2.8.6): move the rows and add section
+  references in 2.7.6 and 2.8.6. The Part plan 02 section 1 constraints also stand:
+  no Part 01 files under acme-orders/web/, and a refactor note if Part 01 adds shared
+  money/order modules in acme-orders/src/.
+- No other item was logged "for the Part 02 review".

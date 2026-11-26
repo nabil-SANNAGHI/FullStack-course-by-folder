@@ -1,7 +1,28 @@
 // file: examples/2.1/solutions/ex-order-summary.tsx
 import { renderToStaticMarkup } from "react-dom/server";
-import { formatMoney } from "../../../acme-orders/web/src/domain/money.ts";
-import type { Money } from "../../../acme-orders/web/src/domain/money.ts";
+
+// Money and formatMoney copied from Section 2.1.7 (examples never import acme-orders/).
+type Money = {
+  readonly amountMinor: number; // integer minor units: cents for USD
+  readonly currency: string; // ISO 4217 code
+};
+
+function formatMoney(money: Money, locale: string): string {
+  const { amountMinor, currency } = money;
+  if (!Number.isSafeInteger(amountMinor)) {
+    throw new RangeError(`amountMinor must be a safe integer, got ${amountMinor}`);
+  }
+  const format = new Intl.NumberFormat(locale, { style: "currency", currency });
+  const scale = format.resolvedOptions().maximumFractionDigits;
+  if (scale === undefined) {
+    throw new RangeError(`no minor-unit digits known for ${currency}`);
+  }
+  const digits = String(Math.abs(amountMinor)).padStart(scale + 1, "0");
+  const point = digits.length - scale;
+  const sign = amountMinor < 0 ? "-" : "";
+  const decimal = `${sign}${digits.slice(0, point)}.${digits.slice(point) || "0"}`;
+  return format.format(decimal as Intl.StringNumericLiteral);
+}
 
 type OrderSummaryProps = Readonly<{
   subtotal: Money;

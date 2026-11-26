@@ -193,6 +193,8 @@ Chapter plans: approved automatically (2026-11-18, author: "I approve all chapte
 | 2.10 | Performance: React Compiler, Memoization & Profiling | complete |
 | 2.11 | Accessibility, Styling & Design Systems | complete |
 
+Part review: complete (2026-11-26), reviews/part-02.md.
+
 ### Part 03 — Next.js
 
 | Chapter | Title | Status |
