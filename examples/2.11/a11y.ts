@@ -87,3 +87,19 @@ export function describeField(el: Element): string {
   const tail = description === "" ? "" : ` (${description})`;
   return `${roleOf(el)} "${nameOf(el)}"${state}${tail}`;
 }
+
+// Section 2.11.9: every id in aria-labelledby or aria-describedby must exist in the
+// document. A missing one is skipped silently by the name computation, so list them.
+const ID_REFS = ["aria-labelledby", "aria-describedby"];
+export function checkIdRefs(root: Element): string[] {
+  const problems: string[] = [];
+  for (const el of [root, ...root.querySelectorAll("*")]) {
+    for (const attr of ID_REFS) {
+      for (const id of el.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
+        if (el.ownerDocument.getElementById(id) !== null) continue;
+        problems.push(`<${el.localName}> ${attr}="${id}": no element with this id`);
+      }
+    }
+  }
+  return problems;
+}

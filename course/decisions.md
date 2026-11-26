@@ -3380,3 +3380,28 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
 - Book code verified byte for byte with a script (14 full files, 11 excerpts, and the
   two copied files' bodies equal the examples from line 4). Build outputs identical
   across two runs except "built in" duration. Prose 593 words (ceiling 600).
+
+## 2026-11-26 — Section 2.11.9 clinic
+
+- Item 1 verified on MDN "ARIA live regions" (fetched 2026-11-26): "Establish the live
+  region before updating its content ... The most reliable way to ensure that live
+  regions are registered is to include them in the initial markup", and a note that
+  `role="alert"` is usually announced even when injected with its message (not in the
+  specification). So the clinic case uses `role="status"`; the example reports, per
+  update, whether a status region was inserted with its text or an existing one changed
+  (a structural check, not a screen-reader simulation; the text says so).
+- `checkIdRefs(root)` added to examples/2.11/a11y.ts (aria-labelledby and
+  aria-describedby only; returns one line per id with no element in the document). The
+  lab copy acme-orders/web/test/a11y.ts (Section 2.11.8, already written) is NOT updated:
+  acme-orders unchanged in this section.
+- The id-refs case shows the logged library deviation again (unnamed `section` listed as
+  `region ""`); the text says a browser exposes no landmark there (HTML-AAM, Section
+  2.11.2).
+- Disabled case: dom-accessibility-api 0.7.1 `isDisabled` also reports `aria-disabled`
+  ("disabled" in both lines); happy-dom 21.0.4 does not focus a disabled button
+  (focusable false), matching MDN `disabled` ("cannot receive focus"). APG button
+  pattern fetched 2026-11-26: "When the action associated with a button is unavailable,
+  the button has aria-disabled set to true." Preferring validation on submit is stated
+  as an opinion with a reason.
+- Inspector wording reuses Section 2.11.2's (Chrome Elements, Accessibility tab). No
+  audit tool named. Prose 340 words (ceiling 350). No terms.
