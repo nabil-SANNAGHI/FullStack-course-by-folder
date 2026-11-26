@@ -1,0 +1,9 @@
+/* file: examples/2.11/css-modules/Legacy.module.css */
+/* Two selectors that are NOT scoped: an element selector and :global. */
+button {
+  font-weight: bold;
+}
+
+:global(.badge) {
+  color: red;
+}

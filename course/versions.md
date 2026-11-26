@@ -23,7 +23,7 @@ rows from this file.
 | Tool | Pinned | Notes | Source |
 | --- | --- | --- | --- |
 | @types/react / @types/react-dom | 19.3.0 | Matches React 19.3 | https://www.npmjs.com/package/@types/react |
-| Vite | 8.3.8 | engines: node ^20.19.0 or >=22.12.0. Latest re-checked 2026-11-25 (8.4.0-beta.2 exists); also installed in root devDependencies in Section 2.11.6 (CSS Modules build example and `vite/client` types for examples/2.11) | https://www.npmjs.com/package/vite |
+| Vite | 8.3.8 | engines: node ^20.19.0 or >=22.12.0. Latest re-checked 2026-11-25 (8.4.0-beta.2 exists); installed in root devDependencies 2026-11-26 (Section 2.11.6: CSS Modules build example and `vite/client` types for examples/2.11) | https://www.npmjs.com/package/vite |
 | @vitejs/plugin-react | 6.3.0 | Peer: vite ^8.0.0 | https://www.npmjs.com/package/@vitejs/plugin-react |
 | tsx | 4.23.15 | Runs .tsx examples and tests (Node cannot strip JSX) | https://www.npmjs.com/package/tsx |
 | @happy-dom/global-registrator | 21.0.4 | DOM for headless examples and node:test | https://www.npmjs.com/package/@happy-dom/global-registrator |

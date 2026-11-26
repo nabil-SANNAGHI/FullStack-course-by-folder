@@ -1,0 +1,9 @@
+/* file: examples/2.11/css-modules/Badge.module.css */
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.shipped {
+  background: #d1fae5;
+}

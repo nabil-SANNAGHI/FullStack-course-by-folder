@@ -3257,3 +3257,44 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
   `<dialog>`, APG dialog (modal) pattern.
 - Glossary rows (allowed by the plan): modal dialog, inert. Prose 499 words (ceiling
   500).
+
+## 2026-11-26 — Section 2.11.6 CSS Modules
+
+- Installed `vite@8.3.8` (`npm install -E -D`) in root devDependencies; package.json,
+  package-lock.json and the versions.md Vite row (dated) updated. No plugin needed.
+- Pages fetched 2026-11-26: Vite features (CSS Modules, Lightning CSS, Client Types, CSS
+  code splitting), shared options (css.modules passed to postcss-modules, sub-option
+  types only, no documented generateScopedName default; css.transformer default
+  "postcss", experimental; css.lightningcss.cssModules), build options (build.write
+  default true, "false" disables writing; cssMinify default 'lightningcss'), JavaScript
+  API (`build(inlineConfig)` returns `Promise<RolldownOutput | RolldownOutput[] |
+  RolldownWatcher>`; `configFile: false` disables config resolution); css-modules
+  README and docs (local by default, composition.md, naming.md recommends camelCase);
+  postcss-modules README (`:global`, scopeBehaviour). Not taught (budget): `composes`,
+  localsConvention.
+- Discrepancy logged: the css-modules get-started page says "Vite supports CSS Modules
+  through Lightning CSS"; Vite's own docs and the real 8.3.8 build use PostCSS by
+  default (Lightning CSS only minifies: `bold` became `700`). The section follows Vite's
+  docs and the real output.
+- build-css-modules.mts uses `build({ root, configFile: false, logLevel: "silent",
+  build: { write: false } })`, narrows the union with `"output" in result`, prints the
+  CSS asset and only the class-map literal from the minified chunk (regex). Output
+  (file names and scoped names `_badge_1c3bw_2`) was identical across two builds and
+  when the folder was copied to another absolute path; Legacy.module.css (an element
+  selector and `:global(.badge)`) proves both stay unscoped in the real build.
+- The class names in examples are camelCase-safe single words (css-modules naming
+  recommendation), unlike the plan's probe `primary-variant`.
+- What-if (c) lives in badge-typo.tsx (its own variant map with `styles.canceled`); the
+  fix is an `assert.deepEqual` over variants with no class, shown failing (real
+  AssertionError). `satisfies Record<Status, string>` was not used: with
+  noUncheckedIndexedAccess every lookup is `string | undefined`, so it cannot catch a typo.
+- What-if (b) lives in late-hook.tsx (imports the hook first). Error output is trimmed
+  with `sed -n` and the absolute repository path removed with `sed "s|$PWD/||"`; the
+  commands shown include those filters.
+- examples/2.11/broken/ created (tsconfig.json extends ../../tsconfig.react.json and
+  includes only its own files, so css-modules.d.ts is absent): css-no-types.ts -> TS2307.
+- Comparison table: claims limited to definitions and react.dev (`style` for dynamic
+  values); runtime CSS-in-JS cost stated as opinion; Server Components forward
+  reference phrased "Part 03 discusses styling with Server Components".
+- Only CSS Modules is bold/glossary; cascade, specificity and scoped class name are
+  glossed in passing. Prose 450 words (ceiling 450).

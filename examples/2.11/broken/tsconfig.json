@@ -1,0 +1,6 @@
+{
+  "//": "Type-checks the deliberately broken examples of Chapter 2.11 (tsc -p examples/2.11/broken). Not part of npm run typecheck:examples. It does not include ../css-modules.d.ts, so Vite's client types are missing here.",
+  "extends": "../../tsconfig.react.json",
+  "include": ["*.ts", "*.tsx"],
+  "exclude": []
+}
