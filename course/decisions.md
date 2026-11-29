@@ -3555,3 +3555,17 @@ target as the 2026-11-18 budget decision allows.
 - Next: Part 01 (write-part 01). Its plan must honour the ownership notes logged in
   this file ("side effect", "bundle", "chunk", "schema") and the constraint that
   Part 01 labs create no files under acme-orders/web/.
+
+## 2026-11-29 — Book website (site/)
+
+- Added site/: a Next.js 16.4.6 static export that renders book/ (React 19.3.1,
+  TypeScript 6.0.3, Shiki 4.6.0, Pagefind 1.6.0). Architecture and trade-offs:
+  site/ARCHITECTURE.md. It reads book/, course/outline.md and course/glossary.md at
+  build time and never changes them.
+- URLs: one page per section, /book/2-1/04-props-and-children/; chapter segments use
+  dashes because next/link drops the trailing slash from "/book/2.1".
+- Book fix found by the site's tests: Section 2.5.10 had `<TenantProvider>` and
+  `<Disclosure>` in prose outside code spans; Pandoc and browsers read them as HTML
+  tags, so they vanished from the PDF. Both error messages are now code spans.
+- Rule for authors: angle-bracket component names in prose always go in code spans.
+- .github/workflows/site.yml deploys to GitHub Pages, manual trigger only.

@@ -42,6 +42,8 @@ other resource and then pass senior-level interviews.
 - scripts/build-pdf.sh: builds build/book.pdf with Pandoc (BOOK_DIR for one Part).
 - scripts/build-pdf-html.mjs: same PDF without LaTeX (Pandoc HTML + headless Chrome).
 - GUIDE.md: reader's guide: setup, building the PDF, running examples and acme-orders.
+- site/: Next.js static website that renders book/ (see site/ARCHITECTURE.md); its
+  `npm test` renders every section, so run it after changing book conventions.
 - .claude/skills/: project commands /write-section, /review-section, /write-chapter,
   /write-part (the last two run one subagent per section).
 

@@ -1,0 +1,45 @@
+{
+  "name": "acme-book-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static Next.js website that renders the course book from ../book",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && pagefind --site out --output-subdir pagefind",
+    "start": "node scripts/serve.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test \"lib/**/*.test.ts\"",
+    "check:links": "node scripts/check-links.mjs",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check:links"
+  },
+  "dependencies": {
+    "hast-util-to-jsx-runtime": "2.3.7",
+    "hast-util-to-string": "3.0.1",
+    "hastscript": "9.0.3",
+    "mdast-util-to-string": "4.0.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-slug": "6.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "shiki": "4.6.0",
+    "unified": "11.0.5",
+    "unist-util-visit": "5.2.0"
+  },
+  "devDependencies": {
+    "@types/hast": "3.0.5",
+    "@types/mdast": "4.0.4",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "pagefind": "1.6.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}

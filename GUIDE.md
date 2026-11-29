@@ -117,7 +117,24 @@ Each lab in the book says which files it changes; `git log` shows the commit tha
 added each chapter, so `git diff <commit>~1 <commit> -- acme-orders` shows exactly what
 a chapter's lab changed.
 
-## 4. Book checks (for authors)
+## 4. Read the book as a website
+
+`site/` is a Next.js website that renders `book/`: navigation, search, glossary, dark
+mode, copy buttons, and clickable "see Section X.Y.Z" links. It is rebuilt from the
+Markdown files, so it always shows the current book.
+
+```bash
+cd site
+npm install
+npm run build          # builds out/ and the search index (about 10 seconds)
+npm start              # open http://localhost:3000
+```
+
+`npm run dev` also works and shows book edits on reload, but search only works after a
+build. To publish it, copy `site/out/` to any static host, or use the GitHub Pages
+workflow; see `site/README.md` and `site/ARCHITECTURE.md`.
+
+## 5. Book checks (for authors)
 
 ```bash
 npm run check    # format: code fences, 90-character lines, callouts, figures
@@ -125,7 +142,7 @@ npm run refs     # every "see Section / Chapter / Figure" reference resolves
 npm run words    # prose and code words per chapter
 ```
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 | Symptom | Cause and fix |
 | --- | --- |
@@ -136,4 +153,6 @@ npm run words    # prose and code words per chapter
 | `pandoc is not installed` | `brew install pandoc` |
 | `no Chrome, Chromium or Edge found` | Install one, or set `CHROME=/path/to/browser` |
 | `PDF engine 'xelatex' is not installed` | Install BasicTeX, or use Option A |
+| Website: "search index is created by npm run build" | Search needs `npm run build && npm start` |
+| Website build fails with a file path and message | The book breaks a format rule; fix that file |
 | Timings differ from the book | Expected; the book only prints counts that never vary |
