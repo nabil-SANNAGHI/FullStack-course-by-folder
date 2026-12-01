@@ -3971,3 +3971,27 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   mistake, with the `tap` step the plan allowed), and pricing-pipeline.test.mts (the
   "pin it with a test" fix: each step alone, plus the order case 7800 -> 7799).
 - `compose` uses `reduceRight`, glossed in a code comment at first use.
+
+## 2026-12-01 — Section 1.2.7 probes and examples
+
+- Debounce and throttle are typed concretely (`(query: string) => void` and
+  `(value: number) => void`), since generics wait for Chapter 1.11. Throttle starts
+  `lastRunMs` at `-Infinity` (glossed in prose and a comment) so the first call runs.
+- Tests use the top-level `mock.timers` from node:test with `reset()` at the end of
+  each test (no `t.mock`, no `afterEach`), matching the plan's `enable`/`tick`/`reset`
+  gloss. Verified on nodejs.org/api/test.html (2026-12-01): MockTimers added in
+  v20.4.0, stable since v23.1.0, `apis` values include `setTimeout` and `Date`.
+  Node.js 22 (the default PATH) still prints an ExperimentalWarning for MockTimers;
+  every output in the section was captured on Node.js 26.14.0, which prints none.
+- Extra file beyond the plan's list: examples/1.2/debounce-what-ifs.mts runs the
+  what-ifs (tick 1 ms short of the wait; a 5 ms wait shorter than the 10 ms keystroke
+  gap) with `mock.timers` in a plain script, so their output is deterministic instead
+  of depending on real-timer margins. The real-time throttle demo (optional) is not
+  shown.
+- The mistake's diagnosis counts wrappers in debounce-per-call.mts (a counter in the
+  handler) instead of logging inside `debounce`, so debounce.mts stays the clean,
+  exported version; the fix points back to debounce-demo.mts.
+- Test output is captured with `--test-reporter=spec` (the default reporter in a
+  terminal; piped output would be TAP) and shown under the command `node --test`.
+- Idempotency is cross-referenced as Chapter 7.3 (its title names idempotency) rather
+  than "Part 07".
