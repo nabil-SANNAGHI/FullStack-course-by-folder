@@ -407,7 +407,7 @@ Rules learned from the Part 02 reviews, binding here:
   change: shows it is about bindings and references, 1.1.2); passing the rate per call.
 - Mistakes: debugging walkthrough: symptom (old rate after reload), diagnosis (log the
   captured value and the current value at call time; ask "which binding does this
-  function read, and when was it created?"), fix (getter).
+  function read, and when was it created?"), fix (function returning the current value; the book does not say "getter" before Chapter 1.3).
 - Trade-offs: capturing on purpose is right when a value must stay fixed for the
   lifetime of a unit of work (an order priced at the rate in force when it was placed:
   opinion with reason; the domain decides); reading live is right for configuration.
