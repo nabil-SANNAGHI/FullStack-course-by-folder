@@ -1,6 +1,6 @@
 # Chapter 1.3 Plan — Objects, Prototypes, Classes & Proxies
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-01)
 
 Written 2026-12-01. Binding for sections 1.3.1-1.3.14. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3, allowed-before-taught section 4, example
