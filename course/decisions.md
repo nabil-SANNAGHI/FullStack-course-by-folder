@@ -3789,3 +3789,15 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
   development), `--test-name-pattern` stable; strict-mode `assert.equal` is an alias of
   `assert.strictEqual` (`Object.is`), legacy mode uses `==`. The order-change what-if
   uses `--test-random-seed=1`, which reverses the two tests on Node 26.14.0.
+
+## 2026-12-01 — Section 1.1.8 writing choices
+
+- The lab keeps the plan's API names unchanged. `prefix` is copied into a `const` at
+  creation and the text calls it a deliberate snapshot (contrast with Section 1.1.6).
+- Steps 2 and 3 show real output with `node --input-type=module -e '...'` run from
+  acme-orders/, importing src/orders/order-number.mts, instead of a demo script: the
+  plan lets the lab create only the module and its test, and examples/ may not import
+  acme-orders code. `--input-type` checked on nodejs.org/docs/latest-v26.x/api/cli.html.
+- Five lab tests (112 -> 117 in `npm test`); the RangeError cases share one test with a
+  `for...of` over `[0, -1, 1.5]`.
+- acme-orders/README.md stays unchanged (plan section 3 left it to the writer).
