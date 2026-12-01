@@ -3995,3 +3995,24 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   terminal; piped output would be TAP) and shown under the command `node --test`.
 - Idempotency is cross-referenced as Chapter 7.3 (its title names idempotency) rather
   than "Part 07".
+
+## 2026-12-01 — Section 1.2.8 lab design
+
+- Eligibility of a promotion is decided once, on the subtotal (`isActive` and
+  `subtotalMinor >= minSubtotalMinor`), and each eligible promotion becomes the step
+  `amountOff(amountOffMinor)(0)`. Building the step with the promotion's minimum would
+  re-check it against the already discounted amount, so with two stacked promotions the
+  second could skip itself while `applied` still listed it. The policy comment in
+  pricing.mts states: minimums on the subtotal, discounts in policy order, then shipping
+  on the discounted amount.
+- Names refined from the plan: the deps interface is exported as `PricerDeps`; input
+  validation is a private `checkAmount(label, value)` used by `subtotalOf` for both
+  quantity and unit price (non-negative integers; 0 allowed). The log line is
+  `priced N line(s): total T [CODES]` (codes joined with ",").
+- pricing.mts is shown in two excerpts (pure part in Step 3, the edge in Step 4) that
+  together are the whole file; pipe.mts and both test files are shown in full.
+- Production wiring is run (not only shown) with `node --input-type=module -e` and the
+  real clock; its output (6499, no promotion) is stable for any run after 2026-11-30,
+  which the text says.
+- Tests: 2 in pipe.test.mts, 6 in pricing.test.mts; `npm test` 117 -> 125.
+  acme-orders/README.md unchanged.
