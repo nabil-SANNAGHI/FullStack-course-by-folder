@@ -854,3 +854,62 @@ throwaway `node -e` run (factory parameter `[ 0, 1, 2 ]`; `for (const t of ...)`
     from the `Map`, its binding reassigned), its environment becomes unreachable and
     garbage collection may free it; when that happens is the engine's choice (Chapter
     1.9).
+
+### Quiz answer notes (1.1.12)
+
+Recorded 2026-12-01 for the 1.1.14 writer. Code questions run from the repository root
+with Node.js 26.14.0, each twice with identical output; `npm run typecheck:examples`
+passes with examples/1.1/quiz/. Paste the output below with its command line.
+
+1. Code: examples/1.1/quiz/q1-aliases.mts. Real output:
+   ```text
+   $ node examples/1.1/quiz/q1-aliases.mts
+   3 2 10
+   true false
+   ```
+   `alias` holds the same reference as `line`, so `alias.qty = 3` changes the one
+   object; the spread made a separate object (copied when `qty` was 1, so 2); `qty`
+   copied the primitive 1, and reassigning it leaves the object alone. `===` on objects
+   compares identity: same object `true`, copy `false` (1.1.2).
+2. `const` fixes the binding, not the object: mutating a property changes the object
+   the binding refers to; assigning a new object rebinds, which throws
+   `TypeError: Assignment to constant variable.` at run time (tsc reports TS2588 first)
+   (1.1.3).
+3. The binding exists from the start of its scope but is uninitialized until its
+   declaration runs; a read inside a function written above the declaration is fine if
+   the function is called after the declaration ran, and throws if called before
+   (checkout-config.mts, clinic-switch-tdz.mts) (1.1.3).
+4. Code: examples/1.1/quiz/q4-hoisting.mts. Real output:
+   ```text
+   $ node examples/1.1/quiz/q4-hoisting.mts
+   order A-1001
+   undefined
+   ReferenceError: Cannot access 'currency' before initialization
+   order A-1001
+   eu
+   EUR
+   ```
+   First call: the function declaration is initialized with its function at the start
+   of the scope; `var region` exists and holds `undefined`; `let currency` is in its
+   TDZ, so the read throws and `catch` prints `String(error)`. Second call: all three
+   declarations have run (1.1.3).
+5. 2000: lexical scope; `vatFor` resolves `rate` from where it is written (its own
+   scope, then module scope), never from its caller (lexical-scope.mts) (1.1.4).
+6. It keeps the binding (the variable itself), not a copy of its value: later
+   assignments to that binding are visible to the closure (closure-binding.mts); a new
+   binding per call or per `let` loop iteration gives each closure its own (1.1.5).
+7. Code: examples/1.1/quiz/q7-shared-binding.mts. Real output:
+   ```text
+   $ node examples/1.1/quiz/q7-shared-binding.mts
+   A-1 B-2
+   ```
+   Each call of `makeTickets` creates a new `last` binding; `next` and `reset` from
+   the same call share it. `a.reset()` sets `a`'s `last` to 0, so `a.next()` gives
+   `A-1`; `b`'s `last` was 1, so `b.next()` gives `B-2` (1.1.5).
+8. The old value: the `const` copied the number once, and replacing `config` does not
+   change it (stale-vat.mts: `changed: 2000 2100`). Fixes (1.1.6): read the current
+   value at call time, pass it as an argument, or recreate the closure when the data
+   changes; any two.
+9. Module-level state shared by both tests: the first test advanced the counter to
+   1002. Fix: create fresh state per test, by calling the factory inside each test
+   (shared-state-fixed.test.mts) (1.1.7).
