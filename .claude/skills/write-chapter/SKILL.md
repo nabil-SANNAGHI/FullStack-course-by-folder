@@ -103,5 +103,18 @@ the section log of course/progress.md:
    course/progress.md to "complete"; otherwise set it to "drafted" and STOP after the
    commit.
 5. Commit: `Chapter X.Y complete` (or `Chapter X.Y review` when it stays "drafted").
-6. Report: sections written, total prose words versus budget, review findings, open
+6. Push and notify (the author asked for this on 2026-12-01, see course/decisions.md):
+   - `git push origin HEAD`. Never force-push. If the push is rejected (for example a
+     cloud session that may only push `claude/` branches), say so in the report and
+     continue; the commit is safe locally.
+   - Send one notification with the PushNotification tool (it reaches the author's
+     Claude mobile app), one line under 200 characters:
+     `Chapter X.Y done: <title>. <N> words, pushed <short sha>. Read: <url>`
+     where <url> is
+     `https://nabil-sannaghi.github.io/FullStack-course-by-folder/book/X-Y/` (the site
+     redeploys on every push to main that changes book/; give the URL only when the
+     push went to main). If the push failed, say that instead of "pushed". If the tool
+     is unavailable, put the same line at the top of the report: cloud sessions show
+     it in the mobile app.
+7. Report: sections written, total prose words versus budget, review findings, open
    items, and the next chapter.

@@ -1,11 +1,21 @@
 # file: .github/workflows/site.yml
 # Builds the book website (site/), verifies it, and deploys it to GitHub Pages.
-# Runs only when started by hand: Actions tab > "Book website" > Run workflow.
+# Runs on every push to main that changes the book or the site (each finished chapter
+# is pushed, so it appears online a few minutes later), or by hand: Actions tab >
+# "Book website" > Run workflow.
 # One-time setup: Settings > Pages > Source: "GitHub Actions".
 name: Book website
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "book/**"
+      - "course/outline.md"
+      - "course/glossary.md"
+      - "site/**"
+      - ".github/workflows/site.yml"
 
 permissions:
   contents: read

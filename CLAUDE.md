@@ -69,7 +69,8 @@ End:
 6. Update course/progress.md (section log, chapter status, "Next:"),
    course/glossary.md (terms defined in this section), and course/decisions.md (if
    anything was decided).
-7. Commit with the message "Section X.Y.Z: title".
+7. Commit with the message "Section X.Y.Z: title". Push after each finished chapter
+   (not each section) and notify the author; see write-chapter section 4, step 6.
 
 ## Environment
 

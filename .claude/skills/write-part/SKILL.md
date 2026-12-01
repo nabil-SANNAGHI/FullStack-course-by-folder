@@ -103,6 +103,10 @@ After the last chapter is complete:
    `BOOK_DIR=book/<NN>-<part-slug> OUT_FILE=build/part-<NN>.pdf bash scripts/build-pdf.sh`.
    If it fails only because the LaTeX engine is missing, say so in the report; do not
    install anything.
-3. Commit: `Part NN complete`.
+3. Commit: `Part NN complete`, then `git push origin HEAD` and send one notification,
+   as in write-chapter's push-and-notify step:
+   `Part NN complete: <chapters> chapters, <words> words, pushed <short sha>. Read:
+   https://nabil-sannaghi.github.io/FullStack-course-by-folder/#part-NN`
+   (Each chapter already pushed and notified when write-chapter finished it.)
 4. Report: chapters written, words per chapter and total versus budget, the review's
    open items, the PDF result, and the next Part.

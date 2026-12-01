@@ -3569,3 +3569,15 @@ target as the 2026-11-18 budget decision allows.
   tags, so they vanished from the PDF. Both error messages are now code spans.
 - Rule for authors: angle-bracket component names in prose always go in code spans.
 - .github/workflows/site.yml deploys to GitHub Pages, manual trigger only.
+
+## 2026-12-01 — Push and notify after every chapter
+
+- The author asked to receive every finished chapter, committed and pushed to GitHub,
+  in the Claude mobile app. write-chapter now pushes (`git push origin HEAD`, never
+  forced) after the chapter commit and sends one PushNotification with the chapter,
+  word count, commit and the website link; write-part does the same for the Part.
+- .github/workflows/site.yml now also runs on pushes to main that change book/,
+  course/outline.md, course/glossary.md or site/, so each pushed chapter is readable
+  at https://nabil-sannaghi.github.io/FullStack-course-by-folder/ a few minutes later.
+- Long Parts can run as cloud sessions (`claude --cloud`) so work continues while the
+  author's Mac is off; all state is in committed files, so any session can resume.
