@@ -4016,3 +4016,12 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   which the text says.
 - Tests: 2 in pipe.test.mts, 6 in pricing.test.mts; `npm test` 117 -> 125.
   acme-orders/README.md unchanged.
+
+## 2026-12-01 — Section 1.2.11 word budget
+
+- The plan's 80-100-word model answers, ten question texts and ten follow-ups do not
+  fit together under the 1,000-word ceiling. The ceiling wins (decisions 2026-11-19):
+  every answer is held at 80 words, question texts are shortened without changing what
+  they ask, and each follow-up is a short phrase. The section counts exactly 1,000.
+  Later chapter plans should budget interview sections at about 1,050 words, or ask
+  for 75-90-word answers.

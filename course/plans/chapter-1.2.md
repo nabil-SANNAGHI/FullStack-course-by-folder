@@ -949,3 +949,50 @@ probed: `search.cancel()` gives `TS2339: Property 'cancel' does not exist on typ
   `sum * rateBps / 10000`; vat 2000 bps, zero 0 bps; `mine = bindThis(taxOf, vat,
   1000)` vs `taxOf.bind(vat, 1000)`: equal for `()`, `(4000)` and `.call(zero, 4000)`,
   and the last is 1000. 1 test (four assertions) passed.
+
+### Interview follow-up notes (1.2.11)
+
+Recorded 2026-12-01 for the 1.2.14 writer (2-3 sentences each there). Every example
+cited in 1.2.11 was re-run with Node.js 26.14.0 on 2026-12-01, output unchanged; no new
+examples. Budget note: the plan's 80-100-word answers plus the ten question texts left
+too little room under the 1,000-word ceiling, so the questions were shortened slightly
+(same content) and each follow-up is a short phrase; every model answer is 80 words
+and the section counts 1,000.
+
+1. `map(parseInt)`: `map` calls its callback with the value, the index and the array,
+   and `parseInt` reads the index as the radix, so clinic-map-parseint.mts printed
+   `[ 1, NaN, NaN ]`; wrap it, `(text) => parseInt(text, 10)`, to pass exactly the
+   arguments you mean (Section 1.2.9).
+2. Top-level `this` in modules: `undefined` (this-rules.mts printed
+   `module this: undefined`), which is why the arrow method in arrow-method.mts threw;
+   in a non-module script without strict mode it is `globalThis` (MDN's `this` page;
+   not shown in an `.mts` file).
+3. Removable listener: bind once and keep the reference (or store an arrow in a
+   `const`), then pass that same function to add and remove; clinic-unsubscribe.mts
+   showed `same function: false` for two `bind` calls and `removed: true 0` with one
+   kept reference.
+4. Re-binding: no; bind-rules.mts printed `rebind: 20 20` (a second `bind` and a
+   `call` both ignored), and clinic-bound-twice.mts showed `map`'s `thisArg` ignored
+   too; only `new` overrides a bound `this` (new-function.mts `Line { sku: 'CUP' }`).
+5. `arguments` inside an arrow: the enclosing regular function's arguments, since the
+   arrow has none of its own; arrow-what-ifs.mts printed `arguments: 32` (10 + 20 + 2).
+   Prefer rest parameters in new code.
+6. Idempotent vs pure: no; saving an order under a fixed id has the same effect twice
+   as once, but it is a side effect (Section 1.2.5); a pure function is idempotent,
+   not the reverse.
+7. Avoid currying: when a function has many or optional parameters, when point-free
+   chains hide what flows through, and because deep currying lengthens stack traces
+   (Section 1.2.6 trade-offs); typing a generic `curry` needs generics (Chapter 1.11).
+   A plain function plus partial application with an arrow is often clearer.
+8. Finding the wrong step: insert a `tap` step that logs and returns the amount
+   (pipeline-order.mts showed `shipped: 7800`), and test each step alone
+   (pricing-pipeline.test.mts "each step alone").
+9. Wrapper per keystroke: each call of `debounce` makes a new closure with its own
+   timer, so no call cancels another; debounce-per-call.mts printed three searches
+   and `wrappers created: 3`. Create the wrapper once, outside the handler
+   (debounce-demo.mts).
+10. Inject a clock: when code reads the time but schedules nothing, pass the time in
+    (`isPromoActive(promo, nowMs)`) or a `now` dependency (`createPricer` in the lab
+    test "createPricer reads the injected clock and logs exactly one line"); fake the
+    timers when the code itself calls `setTimeout`, as debounce does. Injection needs
+    no test-runner feature at all.
