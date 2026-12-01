@@ -3758,3 +3758,15 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
   examples/1.1/var-loop.mts in Section 1.1.3 instead of re-pasting it (chapter plan).
 - The interview callout holds only the question; its answer is the prose paragraph
   right after it, as the plan requires.
+
+## 2026-12-01 — Section 1.1.6 writing choices
+
+- The word "getter" is not used: getter/setter is owned by Chapter 1.3 (part-01.md
+  section 3), so the live-read fix is described as "a function returning the current
+  value" (`() => currentRates`).
+- Two example files beyond the plan's stale-vat.mts and price-quoter.mts:
+  stale-whatif.mts (mutating the captured object; the rate as an argument) and
+  stale-debug.mts (the step 7 debugging walkthrough, logging the captured value next to
+  the current one), so each step has its own real output.
+- The testing implication refers to price-quoter.mts (configuration changed between two
+  calls, plain output) and to Section 1.1.7 for node:test; no test file here.
