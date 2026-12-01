@@ -3642,3 +3642,42 @@ Plan: course/plans/part-01.md. Key decisions:
   reference. Reason: Part 02 already teaches and relies on that definition; moving it
   would rewrite a complete Part for no reader benefit.
 - nvm lives at /opt/nvm/nvm.sh in cloud sessions: `source /opt/nvm/nvm.sh && nvm use 26`.
+
+## 2026-12-01 — Chapter 1.1 plan (approved automatically)
+
+Plan: course/plans/chapter-1.1.md. Sections (book/01-javascript-typescript/): 1.1.1 Why
+this matters, objectives and prerequisites; 1.1.2 Values: primitives and references;
+1.1.3 Bindings: let, const, var, hoisting and the temporal dead zone; 1.1.4 Scope,
+lexical scope and the scope chain; 1.1.5 Closures; 1.1.6 Stale closures; 1.1.7 Testing
+with node:test and node:assert/strict; 1.1.8 Guided lab: per-tenant order numbers;
+1.1.9 Common mistakes and debugging clinic; 1.1.10 Exercises; 1.1.11 Interview
+questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further reading;
+1.1.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). No deviation from
+  course/plans/part-01.md. Placement choices: node:test and node:assert/strict (owned by
+  1.1) get their own short core section (1.1.7) before the lab, because the lab and the
+  exercises need them; stale closure gets its own section (1.1.6) because Part 02 cites
+  "closures and stale captured values" and its definition must make Sections 2.1.1,
+  2.3.3 and 2.4.3 true (a closure keeps bindings; each render's `const` is a new
+  binding). The "TypeScript you will see" box is a `::: tip` in 1.1.1 (about 180 words
+  of its 500).
+- Terms owned exactly as in part-01.md section 3: primitive value, object value
+  (reference), copy by value vs copy of a reference (1.1.2); binding (`let`, `const`,
+  `var`), hoisting, temporal dead zone (1.1.3); scope, lexical scope, scope chain
+  (1.1.4); closure (1.1.5); stale closure (1.1.6); node:test, node:assert/strict
+  (1.1.7). Optional rows (writer decides and logs): shadowing, strict mode, environment
+  record.
+- Budget 6,600 prose words: 1.1.1 500, core 3,000 (550, 550, 500, 600, 450, 350), lab
+  500, clinic 350, exercises 200, interview 1,000, quiz 150, summary 200, Answer Key
+  700 (ceiling 770). Section budgets are ceilings.
+- Lab: creates acme-orders/src/orders/order-number.mts (`createOrderNumberSource`,
+  `createTenantOrderNumbers`, closure-held counters, a `Map` of sources per tenant, no
+  module-level mutable state, `RangeError` for a bad `start`) and its test; no
+  package.json, tsconfig or web/ change. Prototype probed 2026-12-01 and deleted:
+  `npm test` 115 tests (baseline 112) and `npm run typecheck` pass.
+- Toolchain: compile errors from examples/1.1/broken/ (tsconfig extends
+  ../../tsconfig.json; a config outside the repository cannot find `node` types,
+  TS2688). Probes recorded in the plan, section 6: TDZ and const messages, `var` loop
+  `[ 3, 3, 3 ]`, module `var` not on globalThis, TS2448/TS2454/TS2588, the `switch`
+  TDZ that tsc accepts (clinic), node:test failure output for shared module state.

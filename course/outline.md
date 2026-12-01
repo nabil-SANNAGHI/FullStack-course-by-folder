@@ -9,6 +9,20 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 01 — JavaScript & TypeScript (book/01-javascript-typescript/)
 
 - 1.1 Values, Scope & Closures
+  - 1.1.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.1.01-why-this-matters.md
+  - 1.1.2 Values: primitives and references (core) -> 1.1.02-values-primitives-references.md
+  - 1.1.3 Bindings: let, const, var, hoisting and the temporal dead zone (core) -> 1.1.03-bindings-hoisting-tdz.md
+  - 1.1.4 Scope, lexical scope and the scope chain (core) -> 1.1.04-scope-and-scope-chain.md
+  - 1.1.5 Closures (core) -> 1.1.05-closures.md
+  - 1.1.6 Stale closures (core) -> 1.1.06-stale-closures.md
+  - 1.1.7 Testing with node:test and node:assert/strict (core) -> 1.1.07-node-test.md
+  - 1.1.8 Guided lab: per-tenant order numbers (guided lab) -> 1.1.08-lab-order-numbers.md
+  - 1.1.9 Common mistakes and debugging clinic (debugging clinic) -> 1.1.09-debugging-clinic.md
+  - 1.1.10 Exercises (exercises) -> 1.1.10-exercises.md
+  - 1.1.11 Interview questions (interview) -> 1.1.11-interview.md
+  - 1.1.12 Self-check quiz (quiz) -> 1.1.12-quiz.md
+  - 1.1.13 Summary, cheat sheet and further reading (summary) -> 1.1.13-summary.md
+  - 1.1.14 Answer Key (answer key) -> 1.1.14-answer-key.md
 - 1.2 Functions, "this" & Functional Techniques
 - 1.3 Objects, Prototypes, Classes & Proxies
 - 1.4 Types, Coercion, Numbers, Strings & Dates
