@@ -896,3 +896,56 @@ unverified or drop it):
 
 (Exercise solution notes (1.2.10), interview follow-up notes (1.2.11) and quiz answer
 notes (1.2.12) are added here by their writers.)
+
+### Exercise solution notes (1.2.10)
+
+Each solution was probed on 2026-12-01 with Node.js 26.14.0 using throwaway files under
+examples/1.2/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the three starters in place. The 1.2.14 writer recreates and reruns them.
+Starters (kept, type-checked, run twice, identical): ex-lost-this.mts prints
+`TypeError: Cannot read properties of undefined (reading 'totalMinor')` then
+`total: 0`; ex-impure-coupon.mts prints `log: SAVE5 applied to A-1001`,
+`input: 4500 result: 4500`, `same object: true` (expiresAtMs 4102444800000 is
+2100-01-01 UTC, checked with `new Date(...).toISOString()` outside the book);
+ex-debounce-plus.mts (copy of 1.2.7's debounce, calls at 0 and 10 ms, 50 ms wait)
+prints `search mug` (three runs identical). Its comment "does not compile yet" was
+probed: `search.cancel()` gives `TS2339: Property 'cancel' does not exist on type
+'(query: string) => void'.`
+
+- Guided 1, ex-lost-this.mts: same `Cart` interface with `this: Cart` parameters;
+  `createCart(fix: "arrow" | "bind")` returns the object literal; `addAll` uses
+  `pricesMinor.forEach((priceMinor) => this.add(priceMinor))` or
+  `pricesMinor.forEach(this.add.bind(this))`; loop over `["arrow", "bind"] as const`
+  with `addAll([1200, 800])` printed `arrow: total 2000`, `bind: total 2000`.
+- Guided 2, ex-impure-coupon.mts: `readonly` fields on `Order`; exported
+  `applyCoupon(order, coupon, nowMs)` returns `order` if `nowMs >= expiresAtMs`, else
+  `{ ...order, totalMinor: Math.max(0, order.totalMinor - coupon.discountMinor) }`;
+  the caller passes `Date.now()` and logs. Printed `log: SAVE5 applied to A-1001`,
+  `input: 5000 result: 4500`, `same object: false`, `expired: 5000` (nowMs equal to
+  expiresAtMs).
+- Independent 1, ex-sku-pipeline.mts + test: `type TextStep = (text: string) =>
+  string`; `pipe` with `reduce` as in pipe.mts; `trim`, `toUpper`,
+  `withPrefix(tenantCode)` returning `${tenantCode}-${text}`; `normalizeSku = pipe(trim,
+  toUpper, withPrefix("ACME"))`; the file prints `"ACME-MUG-01"` for `"  mug-01 "`
+  (via `JSON.stringify`). Tests: normalize; order (`pipe(withPrefix("acme"),
+  toUpper)("mug")` is "ACME-MUG", reversed is "acme-MUG"); `pipe()(" mug ")` returns
+  " mug ". 3 passed.
+- Independent 2, ex-once.mts + test: `once(fn: (orderId: string) => void)` with
+  `let called = false`. Tests: three calls record `["A-1001"]`; two wrappers keep
+  separate state (`["first A-1001", "second A-1002"]`). 2 passed.
+- Challenge 1, ex-debounce-plus.mts + test: shape chosen: `interface Debounced {
+  call(query: string): void; cancel(): void; flush(): void }` returned as an object
+  literal (no `as` needed; a function with properties was not used). State: `timer`,
+  `pending` boolean, `lastQuery`; inner `run()` clears `pending` and calls `fn`;
+  `cancel` clears the timer and `pending`; `flush` clears the timer and runs if
+  pending. The solution file only exports. Tests with `mock.timers.enable({ apis:
+  ["setTimeout"] })`, 300 ms: call debounces (`["mug"]`); cancel then tick gives `[]`;
+  flush runs at once (`["mug"]`) and not again after tick or a second flush. 3 passed.
+- Challenge 2, ex-bind-this.mts + test: `interface Rate { readonly rateBps }`,
+  `type RateFn = (this: Rate, ...amountsMinor: number[]) => number`;
+  `bindThis(fn, thisArg, ...preset)` returns
+  `(...amountsMinor) => fn.apply(thisArg, [...preset, ...amountsMinor])` (an arrow, so
+  a later `call` cannot change `this`). Test: `taxOf(this: Rate, ...amounts)` returns
+  `sum * rateBps / 10000`; vat 2000 bps, zero 0 bps; `mine = bindThis(taxOf, vat,
+  1000)` vs `taxOf.bind(vat, 1000)`: equal for `()`, `(4000)` and `.call(zero, 4000)`,
+  and the last is 1000. 1 test (four assertions) passed.
