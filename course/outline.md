@@ -24,6 +24,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.1.13 Summary, cheat sheet and further reading (summary) -> 1.1.13-summary.md
   - 1.1.14 Answer Key (answer key) -> 1.1.14-answer-key.md
 - 1.2 Functions, "this" & Functional Techniques
+  - 1.2.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.2.01-why-this-matters.md
+  - 1.2.2 Functions as values: first-class functions, higher-order functions and callbacks (core) -> 1.2.02-functions-as-values.md
+  - 1.2.3 How "this" is decided: the binding rules, call, apply and bind (core) -> 1.2.03-this-binding-rules.md
+  - 1.2.4 Arrow functions and lexical "this" (core) -> 1.2.04-arrow-functions-lexical-this.md
+  - 1.2.5 Pure functions and side effects (core) -> 1.2.05-pure-functions-side-effects.md
+  - 1.2.6 Composition, currying and partial application (core) -> 1.2.06-composition-currying.md
+  - 1.2.7 Debounce and throttle (core) -> 1.2.07-debounce-throttle.md
+  - 1.2.8 Guided lab: pure pricing rules (guided lab) -> 1.2.08-lab-pricing-rules.md
+  - 1.2.9 Common mistakes and debugging clinic (debugging clinic) -> 1.2.09-debugging-clinic.md
+  - 1.2.10 Exercises (exercises) -> 1.2.10-exercises.md
+  - 1.2.11 Interview questions (interview) -> 1.2.11-interview.md
+  - 1.2.12 Self-check quiz (quiz) -> 1.2.12-quiz.md
+  - 1.2.13 Summary, cheat sheet and further reading (summary) -> 1.2.13-summary.md
+  - 1.2.14 Answer Key (answer key) -> 1.2.14-answer-key.md
 - 1.3 Objects, Prototypes, Classes & Proxies
 - 1.4 Types, Coercion, Numbers, Strings & Dates
 - 1.5 Collections, Iterators & Generators

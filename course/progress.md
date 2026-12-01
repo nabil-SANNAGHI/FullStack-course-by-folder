@@ -180,7 +180,7 @@ Chapter plans: approved automatically (2026-12-01)
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 1.1 | Values, Scope & Closures | complete |
-| 1.2 | Functions, "this" & Functional Techniques | not started |
+| 1.2 | Functions, "this" & Functional Techniques | planned |
 | 1.3 | Objects, Prototypes, Classes & Proxies | not started |
 | 1.4 | Types, Coercion, Numbers, Strings & Dates | not started |
 | 1.5 | Collections, Iterators & Generators | not started |

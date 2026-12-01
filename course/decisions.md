@@ -3842,3 +3842,50 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
   1.1.7), `label.name` (comment in clinic-switch-tdz.mts, 1.1.9), "regular expression
   (a text pattern)" (1.1.7); 1.1.14 follow-up 8 re-wrapped. Comment-only file changes;
   outputs re-run and unchanged apart from test durations.
+
+## 2026-12-01 — Chapter 1.2 plan (approved automatically)
+
+Plan: course/plans/chapter-1.2.md. Sections (book/01-javascript-typescript/): 1.2.1 Why
+this matters, objectives and prerequisites; 1.2.2 Functions as values: first-class
+functions, higher-order functions and callbacks; 1.2.3 How "this" is decided: the
+binding rules, call, apply and bind; 1.2.4 Arrow functions and lexical "this"; 1.2.5
+Pure functions and side effects; 1.2.6 Composition, currying and partial application;
+1.2.7 Debounce and throttle; 1.2.8 Guided lab: pure pricing rules; 1.2.9 Common
+mistakes and debugging clinic; 1.2.10 Exercises; 1.2.11 Interview questions; 1.2.12
+Self-check quiz; 1.2.13 Summary, cheat sheet and further reading; 1.2.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). No deviation from
+  course/plans/part-01.md. Placement choices: `call`, `apply` and `bind` share 1.2.3
+  with the `this` rules (they are the explicit rule); arrow functions get their own
+  section after the rules; debounce and throttle come last (the only core section that
+  needs `setTimeout`, allowed with a one-line explanation by part-01.md section 4).
+- Terms owned exactly as in part-01.md section 3: first-class function, higher-order
+  function, callback (1.2.2); `this` binding rules, `call`/`apply`/`bind` (1.2.3);
+  arrow functions and lexical `this` (1.2.4); pure function, side effect (row moved
+  from 2.1.6 with a compatible definition) (1.2.5); function composition (`pipe`),
+  currying, partial application (1.2.6); debounce, throttle (1.2.7). Memoization stays
+  with Section 2.10.3 (cross-reference only, no `memoize` helper). Dependency injection
+  (Chapter 5.3) and test doubles (Chapter 10.2) are named with forward references only.
+- Lessons of the Chapter 1.1 review applied in the plan: every exercise that fixes or
+  extends code names a starter file in examples/1.2/exercises/ (ex-lost-this.mts,
+  ex-impure-coupon.mts, ex-debounce-plus.mts); a table of inline explanations for every
+  syntax form and API at first use; later-owned terms (prototype, getter, class, minor
+  units, event loop) only with an inline explanation and forward reference; the first
+  broken/ command explains broken/, grep and fold.
+- TypeScript additions within part-01.md section 4 ("function type annotations"): the
+  `this` parameter (`this: Product`) and reading `NodeJS.Timeout`, each with a one-line
+  explanation. `new` on a plain function appears only in broken/ (tsc TS7009), because
+  TypeScript expects classes (Chapter 1.3).
+- Timing: real-timer demos print event order only with wide margins; tests use
+  node:test `mock.timers` (stable since Node.js v23.1.0, checked 2026-12-01), with a
+  version note in 1.2.7.
+- Lab: creates acme-orders/src/lib/pipe.mts (`AmountStep`, `pipe`), src/orders/
+  pricing.mts (`subtotalOf`, curried `amountOff`, `shipping`, `isActive`, pure
+  `priceOrder`, and `createPricer` with injected `now` and `log`) and both tests; no
+  package.json, tsconfig or web/ change. `pipe` is typed on numbers because generics
+  are not declared before 1.11; noted for the 1.11 planner, part-01.md unchanged.
+  Prototype probed 2026-12-01 and deleted: `npm test` 119 tests (baseline 117) and
+  `npm run typecheck` pass.
+- Budget 6,620 prose words: 1.2.1 450, core 3,050 (550, 600, 450, 500, 500, 450), lab
+  500, clinic 350, exercises 220, interview 1,000, quiz 150, summary 200, Answer Key
+  700 (ceiling 770). Section budgets are ceilings.
