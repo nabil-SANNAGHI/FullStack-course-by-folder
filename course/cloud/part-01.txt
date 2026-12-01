@@ -1,0 +1,15 @@
+/write-part 01
+
+Run fully automatically, exactly as Part 02 was written: approve the Part plan and every chapter plan yourself, never stop to ask, and log every decision in course/decisions.md.
+
+Before writing anything:
+1. Read CLAUDE.md and course/progress.md. If Part 01 is already partly written, continue from the "Next:" line instead of starting over.
+2. Make sure Node.js 26 is the active node (node --version must print v26). If it is not, install it with nvm and use it in every shell command.
+3. Run npm install in the repository root and in acme-orders/, then check that npm run typecheck:examples, and npm test plus npm run typecheck in acme-orders/, all pass before the first section.
+4. If the /write-part command is not recognized, read .claude/skills/write-part/SKILL.md and follow it step by step (it calls .claude/skills/write-chapter/SKILL.md for each chapter).
+
+Rules for this run:
+- The Part 01 plan must honour the ownership notes in course/decisions.md: Part 01 defines "side effect" (Chapter 1.2), "bundle" and "chunk" (Chapter 1.8) and "schema" (Chapter 1.12), and Part 01 labs create no files under acme-orders/web/.
+- After every finished chapter: commit, push to GitHub, and notify me as write-chapter section 4 step 6 says. Push to main if this session is allowed to; if only a claude/ branch is allowed, push that branch and tell me its name in each chapter report.
+- Pandoc and LaTeX are not needed here: skip the PDF step and say so in the final report.
+- If you approach a usage limit, finish and commit the current section first so the next session can resume from course/progress.md.
