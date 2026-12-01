@@ -3905,3 +3905,20 @@ examples/1.2/order-filters.mts (the chapter plan allows "a clause or a code comm
 `fn.name`/`fn.length` are not shown. The `reduce` empty-array message, listed as "not
 verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
 `TypeError: Reduce of empty array with no initial value`.
+
+## 2026-12-01 — Section 1.2.3 probes and examples
+
+- "`new` beats `bind`" (chapter plan section 6, not verified yet) was probed on Node.js
+  26.14.0 in examples/1.2/broken/new-function.mts: `new` on `Line.bind({ sku:
+  "IGNORED" })` printed `Line { sku: 'CUP' }`; tsc reports TS7009 for both `new`
+  calls. The claim stays in the section.
+- The what-if probes (bound `name`/`length`, partial `bind`, re-binding, `Math.max`
+  with `apply` and spread, `map` thisArg) live in a separate examples/1.2/bind-rules.mts
+  to keep this-rules.mts short. The method-extraction mistake and the TS2684 prevention
+  share one file, examples/1.2/broken/detached-this.mts (a `Cart` with `count(this:
+  Cart)`), instead of the plan's `Product.describe` interface.
+- pricer-callback.mts names the rate `taxBps` and `price` returns the total plus tax,
+  so the outputs are `7200` and `[ 7200, 14400 ]` rather than the plan probe's tax-only
+  `[ 1200, 2400 ]`.
+- Glossary adds the optional row "`this` parameter (TypeScript)" (chapter plan
+  section 2 allows it).
