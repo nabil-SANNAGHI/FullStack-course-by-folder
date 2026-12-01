@@ -996,3 +996,73 @@ and the section counts 1,000.
     test "createPricer reads the injected clock and logs exactly one line"); fake the
     timers when the code itself calls `setTimeout`, as debounce does. Injection needs
     no test-runner feature at all.
+
+### Quiz answer notes (1.2.12)
+
+Recorded 2026-12-01 for the 1.2.14 writer. Code questions run from the repository root
+with Node.js 26.14.0, each twice with identical output; `npm run typecheck:examples`
+passes with examples/1.2/quiz/. Paste the output below with its command line.
+
+1. Code: examples/1.2/quiz/q1-this-calls.mts. Real output:
+   ```text
+   $ node examples/1.2/quiz/q1-this-calls.mts
+   cart of Ada
+   TypeError: Cannot read properties of undefined (reading 'owner')
+   cart of Linus
+   ```
+   Implicit rule: `cart` is left of the dot, so `this` is `cart`. The detached
+   `label` is a plain call: default rule, `this` is `undefined` in a module (strict,
+   Section 1.1.4), so reading `owner` throws a `TypeError` and `catch` prints it.
+   Explicit rule: `call` sets `this` to the `{ owner: "Linus" }` object (1.2.3;
+   this-rules.mts, pricer-callback.mts).
+2. `filter` is the higher-order function: it takes a function as an argument.
+   `isPaid` is the callback: the function passed in, which `filter` calls once per
+   element (synchronously) and whose `true`/`false` result decides what is kept (1.2.2;
+   order-filters.mts).
+3. The `function` callback is called by `forEach` as a plain call, so the default
+   rule gives it `this === undefined` (strict module) and `this.total` throws a
+   `TypeError`; an arrow has no `this` of its own and uses the method's `this`
+   (lexical `this`), which is the object (1.2.4; arrow-this.mts, cart-totals.mts).
+   Also accepted: `forEach`'s second argument (thisArg) or `bind(this)`.
+4. Code: examples/1.2/quiz/q4-bind-twice.mts. Real output:
+   ```text
+   $ node examples/1.2/quiz/q4-bind-twice.mts
+   200 200
+   200
+   50
+   ```
+   `bind` fixes `this` once: `reduced` re-binds `vat`, but the inner bound `this`
+   (2000 bps) wins, so both give 200; `call` on a bound function is ignored too (200);
+   only the original unbound `taxOf` takes the new `this` (500 bps: 50) (1.2.3;
+   bind-rules.mts `rebind: 20 20`, clinic-bound-twice.mts).
+5. No: it reads a hidden input, the module-level `let vatBps`, so the same `amount`
+   can give a different result after `vatBps` is reassigned (not referentially
+   transparent). It has no side effect, but purity needs both conditions. Fix: pass
+   the rate as a parameter, `withVat(amount, vatBps)` (1.2.5; pure-vs-impure.mts,
+   promo-clock.mts; stale reads of module state: 1.1.6).
+6. `amountOff(500)(6000)` is currying: a function of several arguments rewritten as
+   a chain of one-argument functions, each returning the next. `taxOf.bind({ rateBps:
+   2000 }, 1000)` is partial application: some arguments (and here `this`) fixed now,
+   returning a function that takes the rest in one call (1.2.6; partial.mts,
+   bind-rules.mts `partial:`).
+7. Code: examples/1.2/quiz/q7-pipe-order.mts. Real output:
+   ```text
+   $ node examples/1.2/quiz/q7-pipe-order.mts
+   5900
+   5850
+   5850
+   ```
+   `pipe` runs left to right: 6000 - 600 = 5400, + 500 = 5900. `compose` runs right
+   to left: 6000 + 500 = 6500, - 650 = 5850, the same as `pipe` with the steps
+   reversed. Order matters because the discount is a percentage (1.2.6; pipe.mts,
+   pipeline-order.mts).
+8. Draft autosave: debounce (run once after the input has been quiet for the wait;
+   only the last call matters). Progress bar while scrolling: throttle (run at most
+   once per 100 ms while events keep coming, so the bar keeps moving during the
+   scroll; a debounce would update only after scrolling stops) (1.2.7; comparison
+   table, debounce-demo.mts, throttle.mts).
+9. `sort` sorts in place, so `sortedSkus` reorders the caller's `lines` array, a
+   change visible outside the function (a side effect; the caller's cart shows the
+   new order). Fix: sort a copy, `[...lines].sort(bySku)` (or `toSorted`, Chapter
+   1.5); `readonly` parameter types catch it at compile time (TS2339) (1.2.5;
+   hidden-mutation.mts, broken/sort-readonly.mts).
