@@ -1,0 +1,6 @@
+{
+  "//": "Type-checks the deliberately broken examples of Chapter 1.3 (tsc -p examples/1.3/broken). Not part of npm run typecheck:examples.",
+  "extends": "../../tsconfig.json",
+  "include": ["*.mts"],
+  "exclude": []
+}

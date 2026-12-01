@@ -4126,3 +4126,17 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   the fixed run in the same process). A fifth example, prototype-what-if.mts, holds both what-ifs; it uses
   an optional `speed?` property so `delete` type-checks.
 - Glossary rows added for prototype pollution and `instanceof` (both allowed by the plan).
+
+## 2026-12-01 — Section 1.3.4 examples
+
+- `Line` in class-basics.mts uses public fields only (`#x` is Section 1.3.5's), so the instance prints
+  `Line { sku: 'MUG', quantity: 2, unitPriceMinor: 1500 }` and the prototype holds the `totalMinor` getter
+  instead of the plan probe's `quantity` accessor.
+- `FreeOver` extends `ShippingRule` directly (not `FlatShipping`), keeping the hierarchy one level deep as
+  the section's trade-off recommends; the static `MAX_FEE_MINOR` sits on the base class so its inheritance
+  by subclasses is shown. `static flat` stays on `FlatShipping`.
+- The three what-ifs share examples/1.3/broken/class-what-if.mts (calling without `new` and reading a static
+  through an instance do not type-check: TS2348 and TS2576, both shown). This is the chapter's first
+  broken/ use, so it carries the broken/grep/fold sentence; examples/1.3/broken/tsconfig.json is created
+  here. The Node `ReferenceError` line is longer than 90 characters, so its command pipes through
+  `fold -s -w 90`, shown in the title line.
