@@ -4025,3 +4025,17 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   they ask, and each follow-up is a short phrase. The section counts exactly 1,000.
   Later chapter plans should budget interview sections at about 1,050 words, or ask
   for 75-90-word answers.
+
+## 2026-12-01 — Section 1.2.14 answer key
+
+- ex-lost-this.mts shows both fixes through one `createCart(fix)` factory, so arrow and
+  `bind` run side by side (as the plan notes describe); the starter's broken line is
+  not kept beside the fix, unlike Chapter 1.1's solutions, to stay within the files'
+  purpose of showing the two fixes.
+- ex-debounce-plus.test.mts resets mock timers in `afterEach` instead of at the end of
+  each test, so a failed assertion cannot leave fake timers enabled for the next test.
+- Test output in the Answer Key uses Chapter 1.1.14's filter (`sed` drops durations,
+  `grep` keeps result and pass/fail lines); the section lands at 768 prose words
+  (ceiling 770) after trimming quiz answers 3 and 8 and the follow-ups 2 and 7.
+- No glossary rows: the section defines no terms. Chapter 1.2 status set to drafted;
+  Next is 1.3.1.
