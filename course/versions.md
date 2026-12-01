@@ -67,6 +67,20 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
 - Type stripping is on by default (process.features.typescript === "strip").
 - V8 version: 14.6.202.34-node.40.
 
+## Checked 2026-12-01 (Part 01 plan; pins unchanged)
+
+All rows Part 01 relies on were verified less than 30 days ago, so none was
+re-verified. Observed anyway:
+
+- Node.js 26.14.0 released 2026-11-30 (LTS "Lithium", V8 14.6.202.34, same as 26.13.1),
+  https://nodejs.org/dist/index.json. The cloud session's nvm runs 26.14.0. Pin kept at
+  26.13.1 pending the author's decision (course/plans/part-01.md section 8).
+- TypeScript: 6.0.3 is still the newest 6.0 release; npm latest 7.0.2, 7.1.0 beta.
+- @types/node: latest 26.x is 26.6.11 (2026-11-26); pin 26.6.6 kept.
+- Node.js 26.14.0 runtime: iterator helpers, `using` declarations, `Symbol.dispose`,
+  `Promise.try`, `RegExp.escape`, `Map.groupBy`, `Error.isError`, `Float16Array`,
+  `Uint8Array.fromBase64` and `Temporal` exist; `Math.sumPrecise` does not.
+
 ## Not confirmed
 
 - NestJS 12 support for TypeScript 7.1: no official statement found.

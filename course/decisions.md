@@ -3581,3 +3581,51 @@ target as the 2026-11-18 budget decision allows.
   at https://nabil-sannaghi.github.io/FullStack-course-by-folder/ a few minutes later.
 - Long Parts can run as cloud sessions (`claude --cloud`) so work continues while the
   author's Mac is off; all state is in committed files, so any session can resume.
+
+## 2026-12-01 — Part 01 plan (draft, awaiting approval)
+
+Plan: course/plans/part-01.md. Key decisions:
+
+- Chapter order unchanged (1.1-1.12); TypeScript chapters stay last. Chapters 1.1-1.9
+  use a small TypeScript subset with one-line explanations (annotations, object shapes
+  with `type`/`interface`, literal unions, `as const`, `import type`, type arguments to
+  built-in generics, `unknown` checked with JavaScript checks, `if (result.ok)` on the
+  1.7 Result type). They avoid declaring generics, conditional/mapped/template literal
+  types, utility types beyond reading `Record`/`ReadonlyArray`, type predicates,
+  `never` checks, `satisfies`, `as`/`!` assertions, branded types and declaration
+  files until 1.10-1.12. Enums, value namespaces, parameter properties and decorators
+  never appear in runnable code (`erasableSyntaxOnly`).
+- Ownership moves required by the Part 02 review: side effect to 1.2; bundle and chunk
+  to 1.8; schema to 1.12. Additional choices: 1.12 owns type guards (type predicates)
+  and assertion functions, because Section 2.4.7 cites "A type guard (Chapter 1.12)";
+  1.10 owns narrowing and discriminated unions. 1.4 owns "type coercion" (JavaScript
+  sense); the Part 01 review renames the 2.8.6 row "coercion (schema sense)". 1.6 owns
+  the general async "race condition"; 2.4.3 keeps its effect-specific row.
+- Not re-owned (stay with their Part 02 owner, mentioned in Part 01 with a forward
+  reference): memoization and shallow comparison (2.10.3), immutable update and
+  structural sharing (2.3.4), code splitting (2.7.6), Vite (2.1.7), tsx (2.1.2),
+  Standard Schema, issue (Zod), coercion (schema sense) (2.8.6), Immer (2.9.6).
+  Moving memoization to 1.2 (as was done for side effect) is open for the author.
+- Part 01 must teach every topic Part 02 cites at chapter level (list in the plan,
+  section 1); the Part 01 review turns those references into section references and
+  marks Part 02's refreshers (2.1.6, 2.7.6, 2.8.6) with "see Section 1.x.y".
+- Lab arc: the framework-free domain core in acme-orders/src/ (`.mts`), no files under
+  web/. Milestones: order numbers (1.1), pure pricing (1.2), Order class and read-only
+  Proxy view (1.3), shared money and business dates (1.4), order index and generator
+  pagination (1.5), async batch import (1.6), errors, retry, cancellation and
+  `await using` lock (1.7), public API, exports/imports and `build:core` bundle (1.8),
+  LRU and WeakMap caches plus a benchmark (1.9), branded ids and the order state union
+  (1.10), Result, typed event bus and generic utilities (1.11), Zod input validation,
+  a declaration file and declaration emit (1.12). Part 01 review adds a refactor note
+  pointing web/src/domain/ at src/domain/money.mts.
+- tsconfig `lib` changes: es2024 to es2025 in the 1.5 lab, esnext.disposable added in
+  1.7 (esnext.error if `Error.isError` is used). Probed 2026-12-01 with both applied:
+  `npm run typecheck` (web/tsconfig.json sets its own lib) and typecheck:examples pass;
+  reverted after the probe.
+- Word budget 78,600 prose words: 6,600 per chapter, 6,300 for 1.5 and 1.9, following
+  the 2026-11-19 planning rules (about 6,600 target, section budgets as ceilings,
+  10-question interviews).
+- Versions: every row Part 01 relies on was verified under 30 days ago, so none was
+  re-verified or changed. Observed: Node.js 26.14.0 (2026-11-30) is newer than the
+  26.13.1 pin and is what the cloud session runs; pin kept pending the author's
+  decision (bump, or run Part 01 on 26.13.1). Note added to course/versions.md.
