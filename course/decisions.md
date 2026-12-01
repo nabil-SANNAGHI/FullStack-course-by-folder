@@ -3937,3 +3937,22 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   explanation).
 - The what-ifs and the `arguments` gloss share one extra file,
   examples/1.2/arrow-what-ifs.mts (not in the plan's example list).
+
+## 2026-12-01 — Section 1.2.5 glossary move and examples
+
+- The "side effect" glossary row moved from 2.1.6 to 1.2.5 (chapter plan section 2):
+  the definition keeps the 2.1.6 meaning (module-level variable, received object,
+  page/DOM, logging, requests) and adds writing a file and the local-mutation
+  exception; "forbidden during render" became the cross-reference "(rendering: Section
+  2.1.6)". Book text of 2.1.6 is unchanged; the Part 01 review adds "see Section 1.2.5".
+- The section text says "changing the page on screen" instead of "touching the DOM",
+  because Part 01 has not defined the DOM (the glossary row keeps "(DOM)").
+- promo-clock.mts prints the impure, clock-reading result (`today:`, `real clock:`)
+  next to the fixed-time results; the promotion ended on 2026-11-30, so those two lines
+  print `false` on every later run and the text says they depend on the day.
+- Extra files beyond the plan's list: examples/1.2/broken/sort-readonly.mts (a
+  `readonly Line[]` parameter rejects `sort`, TS2339) and pricing-edge.test.mts (the
+  fix for the impure counter: pure `priceOrder` plus `createPricer` with an injected
+  recording logger). The impure counter is a node:test file under broken/ so that the
+  failing test is never part of a passing example run; its output is trimmed with
+  `grep` in the shown command.
