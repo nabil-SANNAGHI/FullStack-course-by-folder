@@ -3629,3 +3629,16 @@ Plan: course/plans/part-01.md. Key decisions:
   re-verified or changed. Observed: Node.js 26.14.0 (2026-11-30) is newer than the
   26.13.1 pin and is what the cloud session runs; pin kept pending the author's
   decision (bump, or run Part 01 on 26.13.1). Note added to course/versions.md.
+
+## 2026-12-01 — Part 01 plan approved; fully automatic mode for Part 01
+
+- The author wrote in this session: "You don't need my approved just continue i will
+  check everythink well you progress". The Part 01 plan is approved and every Part 01
+  chapter plan is approved automatically (recorded in course/progress.md).
+- Node.js pin moved from 26.13.1 to 26.14.0 (released 2026-11-30, LTS "Lithium", same
+  V8 14.6.202.34; https://nodejs.org/dist/index.json checked 2026-12-01), because the
+  sessions writing Part 01 run 26.14.0 and examples must print real output.
+- Memoization stays owned by Section 2.10.3; Chapter 1.2 may mention it with a forward
+  reference. Reason: Part 02 already teaches and relies on that definition; moving it
+  would rewrite a complete Part for no reader benefit.
+- nvm lives at /opt/nvm/nvm.sh in cloud sessions: `source /opt/nvm/nvm.sh && nvm use 26`.

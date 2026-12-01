@@ -6,7 +6,7 @@ rows from this file.
 
 | Tool | Pinned | Status on 2026-11-17 | Source |
 | --- | --- | --- | --- |
-| Node.js | 26.13.1 | Active LTS "Lithium" since 2026-10-28; maintenance from 2027-10-20; end of life 2029-04-30 | https://nodejs.org/dist/index.json, https://github.com/nodejs/Release |
+| Node.js | 26.14.0 | Released 2026-11-30 (verified 2026-12-01). Active LTS "Lithium" since 2026-10-28; maintenance from 2027-10-20; end of life 2029-04-30 | https://nodejs.org/dist/index.json, https://github.com/nodejs/Release |
 | TypeScript | 6.0.3 | Latest 6.0 patch (2026-04-16). npm "latest" is 7.0.2; 7.1.0 is beta only | https://www.npmjs.com/package/typescript |
 | @types/node | 26.6.6 | Latest 26.x | https://www.npmjs.com/package/@types/node |
 | React / react-dom | 19.3.1 | 19.3 is the latest minor (19.3.0 released 2026-09-09) | https://react.dev/versions, https://www.npmjs.com/package/react |
@@ -61,11 +61,11 @@ typescript-eslint's peer range includes it.
 Sources: https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/,
 npm metadata for typescript-eslint and @nestjs/cli (above).
 
-## Runtime facts checked locally (Node.js 26.13.1)
+## Runtime facts checked locally (Node.js 26.13.1; re-checked on 26.14.0 2026-12-01)
 
 - `Temporal` is a global (typeof Temporal === "object").
 - Type stripping is on by default (process.features.typescript === "strip").
-- V8 version: 14.6.202.34-node.40.
+- V8 version: 14.6.202.34-node.40 (26.13.1); 14.6.202.34-node.58 (26.14.0).
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 
@@ -73,8 +73,8 @@ All rows Part 01 relies on were verified less than 30 days ago, so none was
 re-verified. Observed anyway:
 
 - Node.js 26.14.0 released 2026-11-30 (LTS "Lithium", V8 14.6.202.34, same as 26.13.1),
-  https://nodejs.org/dist/index.json. The cloud session's nvm runs 26.14.0. Pin kept at
-  26.13.1 pending the author's decision (course/plans/part-01.md section 8).
+  https://nodejs.org/dist/index.json. The cloud session's nvm runs 26.14.0. Pin moved to
+  26.14.0 on 2026-12-01 (author delegated decisions; see course/decisions.md).
 - TypeScript: 6.0.3 is still the newest 6.0 release; npm latest 7.0.2, 7.1.0 beta.
 - @types/node: latest 26.x is 26.6.11 (2026-11-26); pin 26.6.6 kept.
 - Node.js 26.14.0 runtime: iterator helpers, `using` declarations, `Symbol.dispose`,

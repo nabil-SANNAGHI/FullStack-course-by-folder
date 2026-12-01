@@ -160,6 +160,8 @@ Update this file at the end of every writing session.
 
 ### Part 01 — JavaScript & TypeScript
 
+Chapter plans: approved automatically (2026-12-01)
+
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 1.1 | Values, Scope & Closures | not started |

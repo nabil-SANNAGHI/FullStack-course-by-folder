@@ -1,6 +1,6 @@
 # Part 01 Plan — JavaScript & TypeScript
 
-Status: draft (awaiting approval)
+Status: approved (2026-12-01; author delegated approval, see course/decisions.md)
 
 Written 2026-12-01. Binding for every chapter plan in Part 01 once approved. A chapter
 plan that needs to deviate stops for the author.
@@ -307,7 +307,7 @@ Each chapter must land within 5,500-7,000 and within 10% of its budget.
 
 ## 8. Versions
 
-Rows Part 01 relies on, from course/versions.md: Node.js 26.13.1, TypeScript 6.0.3,
+Rows Part 01 relies on, from course/versions.md: Node.js 26.14.0 (pin moved 2026-12-01), TypeScript 6.0.3,
 @types/node 26.6.6 (verified 2026-11-17), tsx 4.23.15 (2026-11-18, npm test only),
 Vite 8.3.8 (re-checked 2026-11-25; 1.8 bundling), Zod 4.6.7 (2026-11-24; 1.12). Every
 row is under 30 days old on 2026-12-01, so step a.2 required no re-verification and no
@@ -317,10 +317,9 @@ Checked anyway on 2026-12-01 (recorded in course/versions.md, pins unchanged):
 
 - Node.js 26.14.0 was released on 2026-11-30 (LTS "Lithium", same V8 14.6.202.34 as
   26.13.1; https://nodejs.org/dist/index.json). The cloud session runs 26.14.0, so
-  pasted output would come from a newer patch than the pin. Needs author decision:
-  bump the pin to 26.14.0 (Part 02 version boxes then differ from Part 01's) or run
-  Part 01 on 26.13.1 (`nvm install 26.13.1`). Until decided, examples do not print
-  `process.version`.
+  pasted output would come from a newer patch than the pin. Decided 2026-12-01 (author
+  delegated decisions): the pin moves to 26.14.0 and Part 01 version boxes say 26.14.0.
+  Part 02 boxes keep 26.13.1, the version their output was produced with.
 - TypeScript: npm `latest` is 7.0.2 and 7.1.0 is still beta; 6.0.3 is the newest 6.0
   release (npm registry). Pin stands.
 - @types/node: latest 26.x is 26.6.11 (2026-11-26); pin 26.6.6 kept (no Part 01 need
