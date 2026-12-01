@@ -1,6 +1,6 @@
 # Chapter 1.2 Plan — Functions, "this" & Functional Techniques
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-01)
 
 Written 2026-12-01. Binding for sections 1.2.1-1.2.14. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3, allowed-before-taught section 4, example
