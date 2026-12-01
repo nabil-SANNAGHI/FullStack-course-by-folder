@@ -4114,3 +4114,15 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   readonly property flow into a mutable type), so the file type-checks without `as` and the runtime
   TypeError is real. No examples/1.3/broken/ file was needed in 1.3.2; the broken/grep/fold sentence
   falls to Section 1.3.4 as the plan's toolchain rules allow.
+
+## 2026-12-01 — Section 1.3.3 examples
+
+- The pollution merge copies a nested value with `Object.assign(existing, value)` instead of calling itself
+  recursively: a recursive call needs the narrowed `object` value as `Record<string, unknown>`, which tsc
+  rejects (TS2322, probed) without `as`, `any`, a type guard or `Reflect`, all later chapters' tools. The
+  vulnerability is the same (`target["__proto__"]` hands `Object.prototype` to the copy), output
+  `isAdmin true`; recursion is still first glossed in Section 1.3.6.
+- The fix is a separate file, examples/1.3/pollution-fixed.mts (a polluted `Object.prototype` would leak into
+  the fixed run in the same process). A fifth example, prototype-what-if.mts, holds both what-ifs; it uses
+  an optional `speed?` property so `delete` type-checks.
+- Glossary rows added for prototype pollution and `instanceof` (both allowed by the plan).
