@@ -3706,3 +3706,22 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
 - "binding" is used before Section 1.1.3 defines it, glossed at first use as a name's
   slot with a cross-reference to Section 1.1.3. No optional glossary rows added
   (value, mutation, identity glossed inline, per the chapter plan).
+
+## 2026-12-01 — Section 1.1.3 writing choices
+
+- examples/1.1/hoisting.mts reads each binding early through a small `show(label, read)`
+  helper (arrow functions, one-phrase forward reference to Chapter 1.7 for try/catch)
+  instead of direct top-level reads, because tsc 6.0.3 rejects direct early reads in
+  the type-checked examples folder (TS2448/TS2454 for `let`/`const`, and TS2454 even
+  for the early `var` read). The direct top-level read is shown as a compile error
+  from examples/1.1/broken/tdz-read.mts, as the plan's what-if requires. The file also
+  prints `"legacyRate" in globalThis` (`false`) to back the module half of the
+  `var`/global-object claim; the classic-script half is stated from MDN's `var` page
+  and was probed with `vm.Script(...).runInThisContext()` (`var` -> `true`, `let` ->
+  `false`), not shown in the book.
+- The runtime `const` reassignment (TypeError) lives in
+  examples/1.1/broken/const-reassign.mts, run with `node` (type stripping does not type
+  check), so one file gives both the run-time TypeError and the TS2588 compile error
+  without a `@ts-expect-error` comment in the typed examples. checkout-config.mts
+  therefore shows only the time-not-position point.
+- No optional glossary rows added; global object / `globalThis` glossed inline.
