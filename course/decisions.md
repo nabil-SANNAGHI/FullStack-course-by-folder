@@ -3743,3 +3743,18 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
 - Optional glossary rows added: shadowing, and "strict mode (JavaScript)" (qualified to
   keep it apart from the existing React "Strict Mode" row, Section 2.1.6). No
   environment record row.
+
+## 2026-12-01 — Section 1.1.5 writing choices
+
+- tc39.es was reachable in this session, so the spec model is named once in plain
+  words: "Environment Records" (the section title), the function object's
+  `[[Environment]]` internal slot ("the Environment Record that the function was closed
+  over") and CreatePerIterationEnvironment for `for (let ...)`, all checked on
+  https://tc39.es/ecma262/ on 2026-12-01. Section numbers are not quoted because they
+  change between editions.
+- No environment record glossary row: the term is used once, in the closure
+  definition; factory function and encapsulation are glossed inline without rows.
+- The loop what-if and the interview answer refer back to the output of
+  examples/1.1/var-loop.mts in Section 1.1.3 instead of re-pasting it (chapter plan).
+- The interview callout holds only the question; its answer is the prose paragraph
+  right after it, as the plan requires.
