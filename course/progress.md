@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.1.13
+Next: 1.1.14
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -166,6 +166,7 @@ Update this file at the end of every writing session.
 | 2026-12-01 | 1.1.10 | book/01-javascript-typescript/1.1.10-exercises.md | Six exercises in prose, two per tier (copy a cart, loop remove functions; id generator, promotions getter; tenant numbers with restore/reset, scope-chain simulator); each solution probed with throwaway files in examples/1.1/solutions/ (deleted; typecheck:examples passed with them), notes in course/plans/chapter-1.1.md; site npm test 14 pass; 199 prose words (ceiling 200); chapter running total 4,441; no terms |
 | 2026-12-01 | 1.1.11 | book/01-javascript-typescript/1.1.11-interview.md | Interview: 10 questions in `::: interview` callouts (primitives vs objects and pass-by-reference, `const`/`let`/`var`, hoisting and TDZ, lexical scope and resolution, closure with a production use, the `var` loop puzzle, stale closures, closure privacy vs `#private` (Chapter 1.3), module-level state in a multi-tenant server, what a closure keeps alive (leaks Chapter 1.9)), model answers 80-81 words citing the chapter's example files and the lab, each with a follow-up; one-line intro to keep within the ceiling; 1,000 prose words (ceiling 1,000); no new examples (cited examples, shared-state tests and the lab test re-run, outputs unchanged); typecheck:examples ok; site npm test 14 pass; follow-up notes for 1.1.14 in chapter plan; no terms; chapter running total 5,442 |
 | 2026-12-01 | 1.1.12 | book/01-javascript-typescript/1.1.12-quiz.md | Quiz: 9 questions, no answers (answers in 1.1.14); 3 "what does this print" questions run from examples/1.1/quiz/ (q1-aliases.mts, q4-hoisting.mts, q7-shared-binding.mts; each run twice, identical); real output and answer notes for all 9 in chapter plan under "Quiz answer notes (1.1.12)"; typecheck:examples ok; check-refs 0 broken; site npm test 14 pass; 148 prose words (ceiling 150); no terms; chapter running total 5,590 |
+| 2026-12-01 | 1.1.13 | book/01-javascript-typescript/1.1.13-summary.md | Summary of 1.1.2-1.1.8, cheat sheet (examples/1.1/cheat-sheet.mts: primitives vs references, === identity, shallow spread, const by default, TDZ is about time, lexical scope with shadowing, closures keep bindings, stale vs live read and fixes, fresh state per test; run twice, identical; typecheck:examples ok), further reading in 5 bullets (spec Environment Records and let/const declarations, MDN Closures, let, const, var, Hoisting and Scope glossary, Node.js Test runner and Assert; all fetched 2026-12-01, HTTP 200); check-book ok; check-refs 0 broken; site npm test passes; 188 prose words (ceiling 200); no terms; chapter running total 5,778 |
 
 ## Chapters
 
