@@ -3770,3 +3770,22 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
   the current one), so each step has its own real output.
 - The testing implication refers to price-quoter.mts (configuration changed between two
   calls, plain output) and to Section 1.1.7 for node:test; no test file here.
+
+## 2026-12-01 — Section 1.1.7 writing choices
+
+- counter.mts prints on import, so examples/1.1/counter-lib.mts exports a copy of its
+  `makeCounter` factory without output; counter.test.mts imports it.
+- Three separate test files instead of one with a flag: shared-state.test.mts and
+  equal-objects.test.mts fail on purpose (each says so in a comment); no npm script runs
+  examples/ tests (the root package.json has no `test` script).
+- Failing runs are trimmed with `grep` in the shown command (test lines plus the
+  comparison or error line), so the pasted output is exactly what the command prints;
+  `| head` was rejected because it makes node:test die with EPIPE.
+- Checked on nodejs.org/docs/latest-v26.x/api (test.md, cli.md, assert.md) on
+  2026-12-01: process isolation is the default (`--test-isolation=process`), tests in one
+  file run in one process, default patterns include `**/*.test.{cts,mts,ts}` unless
+  `--no-strip-types`, `--test-concurrency` defaults to `os.availableParallelism() - 1`,
+  `--test-randomize`/`--test-random-seed` added in v26.1.0 (Stability 1.0, early
+  development), `--test-name-pattern` stable; strict-mode `assert.equal` is an alias of
+  `assert.strictEqual` (`Object.is`), legacy mode uses `==`. The order-change what-if
+  uses `--test-random-seed=1`, which reverses the two tests on Node 26.14.0.
