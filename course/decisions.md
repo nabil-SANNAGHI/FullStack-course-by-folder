@@ -3691,3 +3691,18 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
 - The version box drops the optional "ECMAScript 2015" sentence (chapter plan section
   5 allows dropping it when not cited) and keeps one version fact: type stripping is on
   by default in Node.js 26 (`process.features.typescript` printed `strip` on 26.14.0).
+
+## 2026-12-01 — Section 1.1.2 writing choices
+
+- examples/1.1/tenant-defaults.mts uses two functions, `sharedSettingsFor` (the bug:
+  returns the one defaults object) and `copiedSettingsFor` (the fix: spread), instead of
+  editing one `settingsFor`, so bug, fix and shallow-copy limit run in one file with one
+  output; the bug half undoes its edit before the fix half runs.
+- examples/1.1/same-contents.mts shows the "same contents" mistake with both
+  `Array.prototype.includes` and `===` (a cart duplicate check, the realistic form of the
+  bug); the fix compares `sku` with `some` and an arrow function (one-phrase forward
+  reference to Chapter 1.2). The text says only that `includes` "also compares objects by
+  identity"; its exact algorithm (SameValueZero) is left to Chapter 1.4.
+- "binding" is used before Section 1.1.3 defines it, glossed at first use as a name's
+  slot with a cross-reference to Section 1.1.3. No optional glossary rows added
+  (value, mutation, identity glossed inline, per the chapter plan).
