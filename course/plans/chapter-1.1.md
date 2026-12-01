@@ -764,5 +764,49 @@ unverified or drop it):
 
 ## 7. Notes recorded by section writers
 
-(Empty. Exercise solution notes (1.1.10), interview follow-up notes (1.1.11) and quiz
-answer notes (1.1.12) go here.)
+(Interview follow-up notes (1.1.11) and quiz answer notes (1.1.12) are added here by
+their writers.)
+
+### Exercise solution notes (1.1.10)
+
+Each solution was probed on 2026-12-01 with Node.js 26.14.0 using throwaway files under
+examples/1.1/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them in place. The 1.1.14 writer recreates and reruns them. Stay inside the chapter's
+TypeScript subset: no discriminated unions, no `@ts-expect-error`.
+
+- Guided 1, ex-copy-cart.mts: `interface Line { sku; quantity }`, `interface Cart { id;
+  lines: Line[] }`; broken `{ ...cart, id }`, fixed `{ ...cart, id, lines:
+  [...cart.lines] }`. Printed `broken: 2 2`, `before: 1 1`, `after: 1 2`,
+  `same array: false`.
+- Guided 2, ex-loop-handlers.mts: lines `["MUG", "TEA", "PEN"]`; broken version uses
+  `let i;` declared before `for (i = 0; ...)` (the 1.1.9 clinic case, so the exercise
+  points to 1.1.9); fixed version declares `let i` in the `for` head. Printed
+  `[ 'remove line 3', 'remove line 3', 'remove line 3' ]` then
+  `[ 'remove line 0 (MUG)', 'remove line 1 (TEA)', 'remove line 2 (PEN)' ]`.
+- Independent 1, ex-id-generator.mts + test: `let count = 0` inside the factory;
+  `next()` returns `${prefix}-${count}` after incrementing; `reset()` sets 0. Tests:
+  counts up "CUS-1", "CUS-2"; two generators independent (INV-1 after two CUS ids, then
+  CUS-3); reset affects only its own (CUS-1 again, INV-2). 3 tests passed.
+- Independent 2, ex-promo.mts + test: `interface Promo { readonly discountMinor }`;
+  `createStaleDiscounter(promo)` copies `const discount = promo.discountMinor`;
+  `createDiscounter(getPromo: () => Promo)` reads at call time; both return
+  `Math.max(0, totalMinor - discount)`. Tests with `let promo` replaced 500 -> 1500:
+  getter 9500 then 8500; stale stays 9500; floor at 0 (1000 - 1500 -> 0). 3 passed.
+- Challenge 1, ex-tenant-numbers.mts + test: `createTenantNumbers(prefixFor)` returns
+  `{ next, restore, reset }` closing over `new Map<string, number>()` (tenant -> next
+  number, default 1001); `restore` sets `lastIssued + 1` and throws `RangeError` unless
+  a positive integer (`Number.isInteger`); `reset` deletes the tenant's entry. Tests:
+  restore 2000 -> "A-2001" while "beta" gets "B-1001"; reset of acme-demo gives
+  "A-1001" while beta continues "B-1002"; `assert.throws` for 0 and 1.5;
+  `Object.keys(...)` deepEqual `["next", "restore", "reset"]`. 4 passed.
+- Challenge 2, ex-scope-sim.mts + test: `interface Slot { readonly initialized:
+  boolean; readonly value: unknown }`, `type Scope = Map<string, Slot>`;
+  `resolve(name, chain: readonly Scope[])` loops innermost first, skips scopes without
+  the name, throws `new ReferenceError(`Cannot access '${name}' before
+  initialization`)` for an uninitialized slot, else returns its value; after the loop
+  throws `${name} is not defined`. Tests (assert.throws with `{ name, message }`):
+  inner `rate` 2100 shadows module 2000 and `tenant` resolves outward; an inner TDZ
+  slot throws even though an outer `rate` exists; missing name throws
+  "missing is not defined". 3 passed, identical across two runs. The messages match
+  Node's own (`ReferenceError: x is not defined` checked with `node -e`; the TDZ
+  message is the one shown in Section 1.1.3).

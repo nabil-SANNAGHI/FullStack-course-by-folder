@@ -3801,3 +3801,16 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
 - Five lab tests (112 -> 117 in `npm test`); the RangeError cases share one test with a
   `for...of` over `[0, -1, 1.5]`.
 - acme-orders/README.md stays unchanged (plan section 3 left it to the writer).
+
+## 2026-12-01 — Section 1.1.10 exercises
+
+- Six exercises as planned (ex-copy-cart, ex-loop-handlers, ex-id-generator, ex-promo,
+  ex-tenant-numbers, ex-scope-sim), solutions in examples/1.1/solutions/; probe results
+  in course/plans/chapter-1.1.md under "Exercise solution notes (1.1.10)".
+- ex-loop-handlers uses a `let` declared before the loop (the Section 1.1.9 case), so
+  the bug is not the `var` puzzle already solved in 1.1.3 and 1.1.5.
+- The scope simulator's `Slot` is an interface with an `initialized` boolean, not a
+  discriminated union, to stay inside the chapter's TypeScript subset.
+- Challenge 1 is a new `createTenantNumbers(prefixFor)` returning `{ next, restore,
+  reset }` with a private `Map<string, number>`, not an extension of the lab file
+  (examples never import acme-orders).
