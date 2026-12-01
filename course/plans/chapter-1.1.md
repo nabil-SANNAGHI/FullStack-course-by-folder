@@ -71,15 +71,17 @@ closures just taught.
 | 1.1.7 | Testing with node:test and node:assert/strict | 1.1.07-node-test.md | 3 (core) | 350 |
 | 1.1.8 | Guided lab: per-tenant order numbers | 1.1.08-lab-order-numbers.md | 4 | 500 |
 | 1.1.9 | Common mistakes and debugging clinic | 1.1.09-debugging-clinic.md | 5 | 350 |
-| 1.1.10 | Exercises | 1.1.10-exercises.md | 6 | 200 |
+| 1.1.10 | Exercises | 1.1.10-exercises.md | 6 | 220 |
 | 1.1.11 | Interview questions | 1.1.11-interview.md | 7 | 1,000 |
 | 1.1.12 | Self-check quiz | 1.1.12-quiz.md | 8 | 150 |
 | 1.1.13 | Summary, cheat sheet and further reading | 1.1.13-summary.md | 9 | 200 |
 | 1.1.14 | Answer Key | 1.1.14-answer-key.md | 10 | 700 |
-| | Total | | | 6,600 |
+| | Total | | | 6,620 |
 
 Budgets are ceilings (course/decisions.md 2026-11-19): aim for 90-100% of each; do not
-use a +10% allowance. The Answer Key is a floor of 700 and a ceiling of 770.
+use a +10% allowance. The Answer Key is a floor of 700 and a ceiling of 770. The 1.1.10
+ceiling rose from 200 to 220 on 2026-12-01 (chapter review item 10: starter files in
+examples/1.1/exercises/; course/decisions.md).
 
 Rules learned from the Part 02 reviews, binding here:
 

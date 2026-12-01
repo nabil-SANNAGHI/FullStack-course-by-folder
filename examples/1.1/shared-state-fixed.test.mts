@@ -5,7 +5,7 @@ import { test } from "node:test";
 type NextNumber = () => string;
 
 function createOrderNumbers(tenantId: string, start: number): NextNumber {
-  if (!Number.isInteger(start) || start < 1) {
+  if (!Number.isInteger(start) || start < 1) { // isInteger: true for whole numbers
     throw new RangeError(`start must be a positive integer, got ${start}`);
   }
   let next = start; // one binding per call: each test gets its own

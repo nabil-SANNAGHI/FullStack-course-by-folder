@@ -2,6 +2,7 @@
 const rate = 2000; // module scope: VAT in basis points (2000 = 20%)
 
 function vatFor(netMinor: number): number {
+  // 10_000 is 10000; `_` is a numeric separator that only makes digits easier to read.
   return (netMinor * rate) / 10_000; // the rate visible where vatFor is written
 }
 

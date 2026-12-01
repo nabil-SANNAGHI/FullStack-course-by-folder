@@ -3823,3 +3823,22 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
   lands at exactly 1,000 prose words.
 - Follow-up notes for 1.1.14 are in course/plans/chapter-1.1.md under "Interview
   follow-up notes (1.1.11)".
+
+## 2026-12-01 — Chapter 1.1 review: author decisions (delegated to the orchestrator)
+
+- Item 9, minor units: the phrase is explained in prose at its first use in the chapter
+  (Section 1.1.6, "A quoter that survives a reload": "minor units, the smallest unit of
+  a currency such as cents (Chapter 1.4)"); the later use in the Answer Key's
+  ex-promo.mts comment stays as is. part-01.md term ownership is unchanged.
+- Item 10, exercises that "fix" code the reader does not have: starter files with the
+  broken code are added under examples/1.1/exercises/ (ex-copy-cart.mts,
+  ex-loop-handlers.mts, ex-promo.mts; type-checked by typecheck:examples, each runs and
+  prints the buggy behavior the Answer Key shows). Section 1.1.10 names each file and
+  says to copy it into solutions/; the Answer Key says the three solutions start from
+  them and that the starter's `createDiscounter` becomes `createStaleDiscounter`. The
+  1.1.10 ceiling rises from 200 to 220 prose words (course/plans/chapter-1.1.md).
+- Item 11, minor glosses added at first use: `10_000` numeric separator (comment in
+  lexical-scope.mts, 1.1.4), `Number.isInteger` (comment in shared-state-fixed.test.mts,
+  1.1.7), `label.name` (comment in clinic-switch-tdz.mts, 1.1.9), "regular expression
+  (a text pattern)" (1.1.7); 1.1.14 follow-up 8 re-wrapped. Comment-only file changes;
+  outputs re-run and unchanged apart from test durations.
