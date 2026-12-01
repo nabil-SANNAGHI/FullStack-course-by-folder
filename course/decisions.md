@@ -3922,3 +3922,18 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   `[ 1200, 2400 ]`.
 - Glossary adds the optional row "`this` parameter (TypeScript)" (chapter plan
   section 2 allows it).
+
+## 2026-12-01 — Section 1.2.4 probes and examples
+
+- Probed on Node.js 26.14.0: `new` on an arrow prints `TypeError: Line is not a
+  constructor` (examples/1.2/broken/arrow-new.mts; tsc TS7009); `call`, `apply` and
+  `bind` on an arrow all keep the original `this` (examples/1.2/arrow-what-ifs.mts);
+  MDN's Arrow functions page states the same.
+- The arrow's lack of `this` is cited from the specification (arrows are created with
+  a lexical `this` mode, OrdinaryFunctionCreate with lexical-this), not shown further.
+- The ECMAScript 2015 edition of arrows could not be confirmed from an allowed source
+  (MDN compat data not reachable), so the section says "before arrow functions
+  existed" and names no edition. `new.target` is not named (it would need its own
+  explanation).
+- The what-ifs and the `arguments` gloss share one extra file,
+  examples/1.2/arrow-what-ifs.mts (not in the plan's example list).
