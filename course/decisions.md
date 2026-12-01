@@ -3814,3 +3814,12 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
 - Challenge 1 is a new `createTenantNumbers(prefixFor)` returning `{ next, restore,
   reset }` with a private `Map<string, number>`, not an extension of the lab file
   (examples never import acme-orders).
+
+## 2026-12-01 — Section 1.1.11 interview
+
+- The ten planned questions fit the 1,000-word ceiling only with 80-81-word answers
+  (counted with scripts/word-count.mjs's rule: tokens containing a letter or digit), a
+  one-line intro ("Follow-up notes: Section 1.1.14.") and short follow-ups. The section
+  lands at exactly 1,000 prose words.
+- Follow-up notes for 1.1.14 are in course/plans/chapter-1.1.md under "Interview
+  follow-up notes (1.1.11)".

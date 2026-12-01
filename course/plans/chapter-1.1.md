@@ -810,3 +810,47 @@ TypeScript subset: no discriminated unions, no `@ts-expect-error`.
   "missing is not defined". 3 passed, identical across two runs. The messages match
   Node's own (`ReferenceError: x is not defined` checked with `node -e`; the TDZ
   message is the one shown in Section 1.1.3).
+
+### Interview follow-up notes (1.1.11)
+
+Recorded 2026-12-01 for the 1.1.14 writer (2-3 sentences each there). Cited example
+outputs re-run with Node.js 26.14.0 on 2026-12-01, unchanged; item 6 checked with a
+throwaway `node -e` run (factory parameter `[ 0, 1, 2 ]`; `for (const t of ...)` gives
+`[ 'x', 'y', 'z' ]`; `map` index parameter `[ 0, 1, 2 ]`).
+
+1. Change a copy safely: copy before changing, `{ ...obj }` gives a new outer object,
+   but nested arrays and objects are still shared (tenant-defaults.mts: `default
+   channels [ 'email', 'sms' ]`), so copy each level you change; deep copies are
+   Chapter 1.3's. Or never mutate an input (clinic-shared-default.mts).
+2. Top-level `var` in a module: it stays in module scope, so hoisting.mts printed
+   `on globalThis: false`; only at the top of a classic script does it become a
+   property of the global object.
+3. tsc and the TDZ: a direct top-level read is reported (broken/tdz-read.mts: TS2448
+   and TS2454), but a read inside a function depends on when the function is called,
+   which tsc does not track; checkout-config.mts passes typecheck:examples and throws
+   at run time.
+4. Assigning an undeclared name: modules run in strict mode, so it throws
+   `ReferenceError: undeclared is not defined` (broken/out-of-scope.mts) and tsc reports
+   TS2304; outside strict mode it would create a global property (not run in this
+   chapter).
+5. Every function a closure: yes in the specification's sense, since every function
+   object stores the environment it was created in; the word matters when the function
+   outlives that scope, as when a factory returns it.
+6. Other ways to give each function its own index: pass the index as an argument to a
+   function that returns the closure (each call creates a new parameter binding), or
+   use the index parameter of a `map` callback (Chapter 1.2); `for (const x of ...)`
+   also gets a binding per iteration.
+7. Capturing on purpose: when a value must stay fixed for a unit of work, such as
+   pricing a placed order at the rate in force when it was placed (Section 1.1.6), or
+   the lab's `prefix` read once as a deliberate snapshot (Section 1.1.8); name it and
+   comment it so the choice is visible.
+8. Testing private state: test through the public functions (`next` and `peek` in the
+   lab tests; counter.test.mts checks `current()` after increments); do not export the
+   internals for tests, because the test then pins the implementation.
+9. Two processes: no; each process has its own closures and `Map`, so two processes
+   issue the same numbers and a restart starts again at 1001 unless restored (`start`);
+   durable unique numbers need a database sequence (Part 06).
+10. What releases the memory: once nothing reachable refers to the closure (removed
+    from the `Map`, its binding reassigned), its environment becomes unreachable and
+    garbage collection may free it; when that happens is the engine's choice (Chapter
+    1.9).
