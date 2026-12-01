@@ -3725,3 +3725,21 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
   without a `@ts-expect-error` comment in the typed examples. checkout-config.mts
   therefore shows only the time-not-position point.
 - No optional glossary rows added; global object / `globalThis` glossed inline.
+
+## 2026-12-01 — Section 1.1.4 writing choices
+
+- Module-state demonstration uses three files: examples/1.1/module-state-counter.mts
+  (the module-level `let`), module-state-reports.mts (a second importer) and
+  module-state.mts (entry point, importing both), so two importers visibly share one
+  counter in one run.
+- The block-scope and implicit-global what-ifs live in
+  examples/1.1/broken/out-of-scope.mts, run with `node` (runtime `ReferenceError`s) and
+  captured with tsc (TS2304), because the typed examples folder rejects both reads. The
+  "top-level `var` in a module is not on `globalThis`" what-if refers back to the
+  `false` printed by hoisting.mts in Section 1.1.3 instead of a new run.
+- The ECMAScript term "Environment Records" is not named: tc39.es (and MDN) were not
+  reachable from this session, and the chapter plan allows naming spec terms only as
+  verified. The scope chain is taught in plain words only.
+- Optional glossary rows added: shadowing, and "strict mode (JavaScript)" (qualified to
+  keep it apart from the existing React "Strict Mode" row, Section 2.1.6). No
+  environment record row.
