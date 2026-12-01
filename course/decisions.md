@@ -3681,3 +3681,13 @@ questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further readi
   TS2688). Probes recorded in the plan, section 6: TDZ and const messages, `var` loop
   `[ 3, 3, 3 ]`, module `var` not on globalThis, TS2448/TS2454/TS2588, the `switch`
   TDZ that tsc accepts (clinic), node:test failure output for shared module state.
+
+## 2026-12-01 — Section 1.1.1 writing choices
+
+- The "TypeScript you will see" box is written as two prose paragraphs inside the
+  `::: tip`, one sentence per feature, instead of a bulleted list: with the seven
+  objective bullets, a list would have pushed the section past the 25% bullet limit.
+  Content matches course/plans/chapter-1.1.md section 1 and part-01.md section 4.
+- The version box drops the optional "ECMAScript 2015" sentence (chapter plan section
+  5 allows dropping it when not cited) and keeps one version fact: type stripping is on
+  by default in Node.js 26 (`process.features.typescript` printed `strip` on 26.14.0).
