@@ -6,6 +6,7 @@ import { bindThis } from "./ex-bind-this.mts";
 
 function taxOf(this: Rate, ...amountsMinor: number[]): number {
   const sum = amountsMinor.reduce((total, amount) => total + amount, 0);
+  // Inputs chosen to divide evenly; rounding money is taught in Chapter 1.4.
   return (sum * this.rateBps) / 10000;
 }
 

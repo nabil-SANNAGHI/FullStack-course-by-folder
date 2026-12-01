@@ -13,7 +13,8 @@ const lines: readonly Line[] = [
 ];
 
 const lineTotal = (line: Line): number => line.quantity * line.unitPriceMinor;
-const isBackordered = (line: Line): boolean => line.backordered; // a predicate
+// a predicate: answers true or false
+const isBackordered = (line: Line): boolean => line.backordered;
 
 function costsAtLeast(minMinor: number): (line: Line) => boolean {
   return (line) => lineTotal(line) >= minMinor; // a new predicate per threshold

@@ -4039,3 +4039,15 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   (ceiling 770) after trimming quiz answers 3 and 8 and the follow-ups 2 and 7.
 - No glossary rows: the section defines no terms. Chapter 1.2 status set to drafted;
   Next is 1.3.1.
+
+## 2026-12-01 — Chapter 1.2 review: author decision (delegated to the orchestrator)
+
+- Item 9, percentages of minor-unit amounts under the fixed-amount rule: keep the
+  examples (pricer tax in 1.2.3, quiz Q4 and Q7, the ex-bind-this test). Each place that
+  computes a percentage of a cent amount gets a code comment, not prose (to protect the
+  word ceilings): "Inputs chosen to divide evenly; rounding money is taught in Chapter
+  1.4." Quiz Q5 is a prose question with no run, so it has none. Outputs unchanged.
+- Item 6: `### What if we change it?` in 1.2.6 is placed after the base explanation of
+  pricing-pipeline.mts, so the save10 rule and partial.mts sit under it. word-count.mjs
+  counts heading words, so 1.2.6 was trimmed by six words elsewhere.
+

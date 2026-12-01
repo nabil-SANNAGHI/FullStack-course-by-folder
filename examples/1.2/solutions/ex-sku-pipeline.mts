@@ -17,4 +17,5 @@ export function withPrefix(tenantCode: string): TextStep {
 
 export const normalizeSku = pipe(trim, toUpper, withPrefix("ACME"));
 
-console.log(JSON.stringify(normalizeSku("  mug-01 "))); // quotes show the spaces
+// JSON.stringify turns the string into JSON text, so quotes show the spaces.
+console.log(JSON.stringify(normalizeSku("  mug-01 ")));

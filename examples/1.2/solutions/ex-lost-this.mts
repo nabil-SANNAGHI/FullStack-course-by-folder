@@ -19,7 +19,7 @@ function createCart(fix: "arrow" | "bind"): Cart {
         // The arrow has no `this` of its own: it uses addAll's `this`, the cart.
         pricesMinor.forEach((priceMinor) => this.add(priceMinor));
       } else {
-        // bind returns a copy of add whose `this` is fixed to the cart.
+        // bind returns a new function that calls add with `this` fixed to the cart.
         pricesMinor.forEach(this.add.bind(this));
       }
     },

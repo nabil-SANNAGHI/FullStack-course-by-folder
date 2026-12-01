@@ -1,5 +1,6 @@
 // file: examples/1.2/quiz/q4-bind-twice.mts
 function taxOf(this: { rateBps: number }, amount: number): number {
+  // Inputs chosen to divide evenly; rounding money is taught in Chapter 1.4.
   return (amount * this.rateBps) / 10000; // basis points: 2000 bps is 20%
 }
 

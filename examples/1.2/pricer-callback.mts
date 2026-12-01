@@ -8,6 +8,7 @@ interface Pricer {
 const pricer: Pricer = {
   taxBps: 2000,
   price(totalMinor) {
+    // Inputs chosen to divide evenly; rounding money is taught in Chapter 1.4.
     return totalMinor + (totalMinor * this.taxBps) / 10000; // minor units
   },
 };

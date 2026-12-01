@@ -29,6 +29,6 @@ test("throttle runs the first call, then at most one per interval", () => {
     onScroll(index); // calls at 0, 30, 60, 90, 120 ms
     mock.timers.tick(30);
   }
-  assert.deepEqual(seen, [0, 4]); // 30-90 dropped; 120 is 100 ms after 0
+  assert.deepEqual(seen, [0, 4]); // 30-90 dropped; 120 is at least 100 ms after 0
   mock.timers.reset();
 });

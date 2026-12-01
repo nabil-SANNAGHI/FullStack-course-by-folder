@@ -10,6 +10,7 @@ function compose(...steps: readonly AmountStep[]): AmountStep {
     steps.reduceRight((value, step) => step(value), amountMinor);
 }
 
+// Inputs chosen to divide evenly; rounding money is taught in Chapter 1.4.
 const tenPercentOff: AmountStep = (n) => n - n / 10;
 const addShipping: AmountStep = (n) => n + 500;
 

@@ -1,5 +1,6 @@
 // file: examples/1.2/clinic-map-parseint.mts
-// Quantities arrive as text from a CSV import and must become numbers.
+// Quantities arrive as text from a CSV import (comma-separated text) and must
+// become numbers.
 const quantities = ["1", "2", "3"];
 
 // parseInt(text, radix) parses text as an integer written in base `radix`
