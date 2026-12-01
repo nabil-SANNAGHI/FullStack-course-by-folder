@@ -3896,3 +3896,12 @@ The chapter 1.2 version box lists only the pinned versions; the optional sentenc
 language editions (arrow functions ECMAScript 2015, `bind` ECMAScript 5) was dropped
 because the editions were not verified in the session (chapter plan section 5 allows
 dropping it).
+
+## 2026-12-01 — Section 1.2.2 array-method glosses in code comments
+
+To stay within the 550-word ceiling, the inline explanations of `map`, `filter`,
+`reduce` (accumulator, initial value), `forEach` and "predicate" are code comments in
+examples/1.2/order-filters.mts (the chapter plan allows "a clause or a code comment").
+`fn.name`/`fn.length` are not shown. The `reduce` empty-array message, listed as "not
+verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
+`TypeError: Reduce of empty array with no initial value`.
