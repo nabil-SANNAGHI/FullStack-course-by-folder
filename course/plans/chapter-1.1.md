@@ -1,6 +1,6 @@
 # Chapter 1.1 Plan — Values, Scope & Closures
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-01)
 
 Written 2026-12-01. Binding for sections 1.1.1-1.1.14. First chapter of Part 01 and of
 the book in reading order. Follows course/plans/part-01.md (approved, binding: term
