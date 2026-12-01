@@ -39,6 +39,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.2.13 Summary, cheat sheet and further reading (summary) -> 1.2.13-summary.md
   - 1.2.14 Answer Key (answer key) -> 1.2.14-answer-key.md
 - 1.3 Objects, Prototypes, Classes & Proxies
+  - 1.3.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.3.01-why-this-matters.md
+  - 1.3.2 Properties in depth: descriptors, getters and setters (core) -> 1.3.02-properties-descriptors-accessors.md
+  - 1.3.3 Prototypes and the prototype chain (core) -> 1.3.03-prototypes.md
+  - 1.3.4 Classes: constructors, inheritance and static members (core) -> 1.3.04-classes.md
+  - 1.3.5 Private state: #private fields and TypeScript modifiers (core) -> 1.3.05-private-state.md
+  - 1.3.6 Immutability: Object.freeze, shallow and deep copies (core) -> 1.3.06-immutability-copies.md
+  - 1.3.7 Proxies, Reflect and traps (core) -> 1.3.07-proxies-reflect.md
+  - 1.3.8 Guided lab: the Order class and a read-only view for plugins (guided lab) -> 1.3.08-lab-order-class.md
+  - 1.3.9 Common mistakes and debugging clinic (debugging clinic) -> 1.3.09-debugging-clinic.md
+  - 1.3.10 Exercises (exercises) -> 1.3.10-exercises.md
+  - 1.3.11 Interview questions (interview) -> 1.3.11-interview.md
+  - 1.3.12 Self-check quiz (quiz) -> 1.3.12-quiz.md
+  - 1.3.13 Summary, cheat sheet and further reading (summary) -> 1.3.13-summary.md
+  - 1.3.14 Answer Key (answer key) -> 1.3.14-answer-key.md
 - 1.4 Types, Coercion, Numbers, Strings & Dates
 - 1.5 Collections, Iterators & Generators
 - 1.6 Asynchronous JavaScript: Event Loop, Promises & Async/Await

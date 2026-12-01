@@ -4051,3 +4051,56 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   pricing-pipeline.mts, so the save10 rule and partial.mts sit under it. word-count.mjs
   counts heading words, so 1.2.6 was trimmed by six words elsewhere.
 
+
+## 2026-12-01 — Chapter 1.3 plan (approved automatically)
+
+Plan: course/plans/chapter-1.3.md. Sections (book/01-javascript-typescript/): 1.3.1 Why
+this matters, objectives and prerequisites; 1.3.2 Properties in depth: descriptors,
+getters and setters; 1.3.3 Prototypes and the prototype chain; 1.3.4 Classes:
+constructors, inheritance and static members; 1.3.5 Private state: #private fields and
+TypeScript modifiers; 1.3.6 Immutability: Object.freeze, shallow and deep copies; 1.3.7
+Proxies, Reflect and traps; 1.3.8 Guided lab: the Order class and a read-only view for
+plugins; 1.3.9 Common mistakes and debugging clinic; 1.3.10 Exercises; 1.3.11 Interview
+questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further reading;
+1.3.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). No deviation from
+  course/plans/part-01.md. Placement: properties and descriptors first (everything
+  later acts on them), then prototypes, classes, private state, immutability and
+  copies, and proxies last (they intercept every operation taught before and break on
+  `#x` fields).
+- Terms owned exactly as in part-01.md section 3 (property descriptor, getter/setter,
+  `Object.defineProperty` in 1.3.2; prototype, prototype chain, `Object.create` in
+  1.3.3; class, `extends`/`super`, static members in 1.3.4; `#x` and the TS modifiers
+  in 1.3.5; immutability, `Object.freeze`, shallow vs deep copy, `structuredClone` in
+  1.3.6; Proxy, trap, Reflect in 1.3.7). "method" is also defined in 1.3.2, because
+  Section 1.2.1 forward-referenced it to Chapter 1.3. Prototype pollution is taught as
+  the security step of 1.3.3. Immutable update and structural sharing stay with
+  Section 2.3.4, Immer with Section 2.9.6.
+- Lessons of the Chapter 1.1 and 1.2 reviews applied: four starter files in
+  examples/1.3/exercises/ for the four fix/extend exercises (1.3.10 ceiling 240); an
+  inline-explanation table that also covers plain words ("handler", "plugin",
+  "snapshot"); later-owned terms (minor units, rounding, `Symbol`, `typeof null`,
+  `any`, generics, `WeakMap`) only glossed with a forward reference; `### What if we
+  change it?` required in every core section; writers leave 10-20 words under each
+  ceiling because headings count; interview planned at 72-78-word answers with
+  questions of at most 12 words and follow-ups of at most 6, about 960-980 words;
+  money examples use integer cents and fixed amounts, no percentages.
+- TypeScript within part-01.md section 4: classes and `private`/`protected`/`readonly`
+  are owned here; type arguments to built-in generics `Record<string, unknown>`,
+  `ProxyHandler<object>` and `new Proxy<OrderSnapshot>(...)`; `Object.create`'s `any`
+  glossed with Chapter 1.10. Parameter properties appear only in broken/ (TS1294 and
+  Node's ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX, both probed).
+- Lab: creates acme-orders/src/orders/order.mts (`Order` class with `#status`,
+  `#lines`, getters, `addLine`/`place`/`cancel`, static `MAX_LINES`, private
+  `#assertDraft`, `snapshot()`, `runPlugin`) and src/lib/read-only-view.mts (deep
+  read-only `readOnlyHandler`) with tests; reuses `subtotalOf` from Section 1.2.8; no
+  package.json, tsconfig or web/ change. Plugins get a proxy of a plain snapshot, not
+  of the instance (private fields fail through a proxy; plugins must not reach
+  `place()`). Clarifications: `TypeError` and `Error` are thrown besides `RangeError`
+  (one-line glosses; Chapter 1.7 replaces them); a generic `readOnlyView<T>` is noted
+  for the Chapter 1.11 planner. Prototype probed 2026-12-01 and deleted: `npm test`
+  133 tests (baseline 125), `npm run typecheck` and `npm run typecheck:examples` pass.
+- Budget 6,630 prose words: 1.3.1 450, core 3,050 (480, 520, 600, 450, 480, 520), lab
+  500, clinic 350, exercises 240, interview 1,000, quiz 140, summary 200, Answer Key
+  700 (ceiling 770). Section budgets are ceilings.
