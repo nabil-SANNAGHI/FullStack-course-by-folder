@@ -3889,3 +3889,10 @@ Self-check quiz; 1.2.13 Summary, cheat sheet and further reading; 1.2.14 Answer 
 - Budget 6,620 prose words: 1.2.1 450, core 3,050 (550, 600, 450, 500, 500, 450), lab
   500, clinic 350, exercises 220, interview 1,000, quiz 150, summary 200, Answer Key
   700 (ceiling 770). Section budgets are ceilings.
+
+## 2026-12-01 — Section 1.2.1 version box
+
+The chapter 1.2 version box lists only the pinned versions; the optional sentence on
+language editions (arrow functions ECMAScript 2015, `bind` ECMAScript 5) was dropped
+because the editions were not verified in the session (chapter plan section 5 allows
+dropping it).
