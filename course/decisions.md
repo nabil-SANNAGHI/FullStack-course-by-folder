@@ -3956,3 +3956,18 @@ verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
   recording logger). The impure counter is a node:test file under broken/ so that the
   failing test is never part of a passing example run; its output is trimmed with
   `grep` in the shown command.
+
+## 2026-12-01 — Section 1.2.6 probes and examples
+
+- Probed: `pipe(double, addOne)(5)` prints 11 and `compose(double, addOne)(5)` 12;
+  `pipe()(5)` 5. The plan's "reversed pricing pipeline" probe: for subtotal 6000 both
+  orders give 5999 (shipping-first adds 499 to 6499, then SAVE5 takes 500), so the
+  order bug only shows between the threshold and threshold + discount. The section
+  therefore shows the wrong order on 7800 (wrong 7300, free shipping; right 7799) and
+  prints the 6000 case to make the point that typical carts hide the bug.
+- Examples: pipe.mts, pricing-pipeline.mts (6000 -> 5999, 9000 -> 8500, plus the
+  "one more rule" what-if: save10 then save5 on 12000 -> 10500), partial.mts (the
+  `bind(null, ...)` vs arrow what-if, kept in its own file), pipeline-order.mts (the
+  mistake, with the `tap` step the plan allowed), and pricing-pipeline.test.mts (the
+  "pin it with a test" fix: each step alone, plus the order case 7800 -> 7799).
+- `compose` uses `reduceRight`, glossed in a code comment at first use.
