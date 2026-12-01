@@ -4104,3 +4104,13 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
 - Budget 6,630 prose words: 1.3.1 450, core 3,050 (480, 520, 600, 450, 480, 520), lab
   500, clinic 350, exercises 240, interview 1,000, quiz 140, summary 200, Answer Key
   700 (ceiling 770). Section budgets are ceilings.
+
+## 2026-12-01 — Section 1.3.2 examples
+
+- define-hidden.mts is kept as its own file (plan allowed merging into descriptors.mts) and a fourth example,
+  examples/1.3/missing-field.mts, holds the step-7 mistakes (missing JSON field; getter-only write), so the
+  what-if and the debugging walkthrough each have real output.
+- The getter-only write is reached through a parameter typed `{ totalMinor: number }` (TypeScript lets a
+  readonly property flow into a mutable type), so the file type-checks without `as` and the runtime
+  TypeError is real. No examples/1.3/broken/ file was needed in 1.3.2; the broken/grep/fold sentence
+  falls to Section 1.3.4 as the plan's toolchain rules allow.
