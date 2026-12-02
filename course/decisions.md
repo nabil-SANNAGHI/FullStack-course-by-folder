@@ -4431,3 +4431,15 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   pasted); `deepEqual` expectations are not type-checked, so the two deep-equal tests
   fail at run time until updated (probe: 4 of 6 old pricing tests fail).
 - acme-orders/README.md unchanged.
+
+## 2026-12-02 — Section 1.4.9 choices
+
+- Clinic item 3 (DST due date) kept: on Node.js 26.14.0 with `TZ=America/New_York`,
+  `new Date(2026, 9, 30)` plus 3 x 24 hours prints `Sun Nov 01 2026 23:00:00 GMT-0500`,
+  so the replacement ("offset instead of a zone id") was not needed. Temporal's
+  `add({ hours: 72 })` shown as the same mistake.
+- The no-break-space failure is shown through node:test output piped through
+  `sed 's/\xc2\xa0/~/g'` (the `~` marker of Section 1.4.5) and `grep` (counts and diff
+  only; durations dropped), on a continued command line as in Section 1.1.14.
+- The CSV fix copies a compact `parseQuantity` that allows 0 (stock can be 0), unlike
+  Section 1.4.3's version (quantities from 1).
