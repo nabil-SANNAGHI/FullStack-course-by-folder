@@ -1367,3 +1367,253 @@ unverified or drop it):
 
 (Exercise solution notes (1.4.10), interview follow-up notes (1.4.11) and quiz answer
 notes (1.4.12) are added here by their writers.)
+
+### Exercise solution notes (1.4.10)
+
+Each solution was probed on 2026-12-02 with Node.js 26.14.0 using throwaway files under
+examples/1.4/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the four starters in place. The 1.4.14 writer recreates and reruns them
+(each file starts with `// file: examples/1.4/solutions/<name>`; every solution module
+only exports, demos live in `*-demo.mts`, tests never import a demo). Write every
+non-ASCII character in source as an escape (`"\u2026"`, `"\u200D"`, `"\u0308"`) and
+check the file on disk with `LC_ALL=C grep -P '[^\x00-\x7F]'` (a heredoc turned the
+escapes into raw characters during the probe). Starters (kept, type-checked, run twice
+with identical output; each starts with a "Starter for the exercise ..." comment; no
+output depends on `TZ`, checked with `TZ=Asia/Tokyo`):
+
+```text
+$ node examples/1.4/exercises/ex-quantity.mts
+qty=2    ordering 21 mugs
+qty=2.5  ordering 2.51 mugs
+qty=     ordering 1 mugs
+$ node examples/1.4/exercises/ex-float-total.mts
+subtotal 50.00 tax 4.13
+total 54.13
+$ node examples/1.4/exercises/ex-delivery-window.mts
+2026-03-05T15:00:00Z -> Mar 10, 2026, 6:00 PM
+2026-10-29T15:00:00Z -> Nov 3, 2026, 5:00 PM
+$ node examples/1.4/exercises/ex-allocate-discount.mts
+order discount 524
+line discounts [ 200, 200, 125 ] sum 525
+```
+
+Starter shapes: ex-quantity.mts has `BONUS = 1`, `parseQuantity(text: string):
+string` returning `text.trim()`, a loop over `["qty=2", "qty=2.5", "qty="]` with
+`URLSearchParams` and `${quantity + BONUS}` (string concatenation). ex-float-total.mts
+has `TAX_RATE = 0.0825`, prices `["24.95", "24.95", "0.10"]` summed with
+`Number.parseFloat`, `tax = Math.round(subtotal * TAX_RATE * 100) / 100`, a comment
+"finance's report says 54.12" (exact tax 412.5 cents: a tie). ex-delivery-window.mts
+has `DAY_MS`, `NEW_YORK_OFFSET = "-05:00"`, `deliveryDeadline(placedAt: Date): Date`
+(adds `DAY_MS` until three weekdays by `getUTCDay`, then `new
+Date(`${date}T17:00:00${NEW_YORK_OFFSET}`)`), printed through an en-US
+`Intl.DateTimeFormat` with `timeZone: "America/New_York"` (output is plain ASCII on
+Node.js 26.14.0: an ordinary space before PM, checked). ex-allocate-discount.mts has a
+copy of `roundHalfEven` (Section 1.4.5), `sum`, lines `[1995, 1995, 1250]`, `rateBps =
+1000`; per-line half-even 199.5 rounds to 200 twice, order 524.0.
+
+- Guided 1, ex-quantity.mts + ex-quantity.test.mts + ex-quantity-demo.mts: exported
+  `parseQuantity(text: string): number`: trim; `""` throws `RangeError("quantity is
+  missing")`; `Number(trimmed)`; unless `Number.isSafeInteger(value) && value >= 1`
+  throws `` RangeError(`not a positive whole quantity: "${text}"`) `` (isSafeInteger
+  also rejects NaN). Demo (same loop as the starter, try/catch, `String(error)`):
+  ```text
+  qty=2    ordering 3 mugs
+  qty=2.5  RangeError: not a positive whole quantity: "2.5"
+  qty=     RangeError: quantity is missing
+  ```
+  Tests: `"2"` gives 2, `" 3 "` gives 3, `parseQuantity("2") + 1` is 3; each of `""`,
+  `"  "`, `"2.5"`, `"0"`, `"-1"`, `"12px"`, `"1e3x"` throws `RangeError` (message
+  argument `JSON.stringify(text)`). 2 passed. Known gap: `"1e3"` and `"0x10"` pass
+  (`Number` reads them); the Answer Key may name it in one clause.
+- Guided 2, ex-float-total.mts + test + demo: `TAX_BPS = 825`; exported
+  `parseCents(text)` with `/^(\d+)(?:\.(\d{1,2}))?$/`, `[, whole = "", fraction = ""]`,
+  `Number(whole + fraction.padEnd(2, "0"))`, safe-integer check, `RangeError(`not a
+  price: "${text}"`)`; private copy of `roundHalfEven`; exported `interface Totals {
+  readonly subtotal; readonly tax; readonly total }` (numbers, cents) and
+  `checkoutTotals(prices: readonly string[]): Totals` (tax `roundHalfEven(subtotal *
+  TAX_BPS, 10_000)`). Demo prints with an en-US USD `Intl.NumberFormat` of `cents /
+  100`:
+  ```text
+  subtotal $50.00 tax $4.12
+  total $54.12
+  ```
+  Tests: `parseCents` of "24.95" 2495, "0.1" 10, "19.99" 1999 (comment: `parseFloat *
+  100` gives 1998.99...; `Number.parseFloat("19.99") * 100` printed
+  `1998.9999999999998`); `""`, `"1.999"`, `"-1.00"`, `"1,50"`, `"$5"` throw;
+  `checkoutTotals(["24.95", "24.95", "0.10"])` deep-equals `{ subtotal: 5000, tax:
+  412, total: 5412 }`. 2 passed.
+- Independent 1, ex-truncate-label.mts + test + demo: a module-level
+  `Intl.Segmenter("en", { granularity: "grapheme" })`, `ELLIPSIS = "\u2026"`; exported
+  `truncateLabel(text, maxGraphemes)`: `RangeError(`bad maximum: ...`)` unless a safe
+  integer >= 1; collect segments with `for...of` (iterable gloss, Chapter 1.5); return
+  `text` if it fits, else the first `maxGraphemes - 1` graphemes joined plus the
+  ellipsis (the ellipsis counts toward the maximum). Also exports a copy of
+  `codePoints` (Section 1.4.6). Demo: label `` `Gift ${family} set` `` (family =
+  `"\u{1F468}\u200D\u{1F469}\u200D\u{1F467}"`), `truncateLabel(label, 7)`, prints
+  `label.length, cut.length, codePoints(cut.slice(5))`, then `truncateLabel("Mug", 7)`:
+  ```text
+  17 14 U+1F468 U+200D U+1F469 U+200D U+1F467 U+2026
+  Mug
+  ```
+  Tests (max 3, compared through `codePoints`, plus `isWellFormed()`): `ab` + gift
+  (`"\u{1F381}"`) + `cd` gives `ab\u2026`; `a` + gift + `cd` gives `a${gift}\u2026`;
+  `a` + family + `bc` keeps the whole family; two flags (`"\u{1F1E9}\u{1F1EA}"` each)
+  + `xy` keeps both flags; `"Ze\u0308ra Mug"` gives `"Ze\u0308\u2026"` (a code-point
+  cut would drop the mark); `"Mug"` and `"Zoe\u0308"` at 3 come back unchanged; max 0
+  throws `RangeError`. 3 passed.
+- Independent 2, ex-same-value-zero.mts + test (no demo): exported
+  `sameValueZero(a: unknown, b: unknown): boolean`: if both `typeof` "number" and both
+  `Number.isNaN`, `true`; else `a === b`. Test table typed `readonly (readonly
+  [unknown, unknown, boolean])[]`: NaN/NaN true, 0/-0 true, "1"/1 false,
+  null/undefined false, two `{ id: "A-1" }` literals false, one object with itself
+  true, `0n`/`-0n` true; each row checks both `sameValueZero(a, b)` and
+  `[a].includes(b)`. Second test: `const nan: number = Number.NaN` (avoids TS2845);
+  `nan === nan` false, `sameValueZero(nan, nan)` true, `Object.is(0, -0)` false,
+  `sameValueZero(0, -0)` true. 2 passed.
+- Challenge 1, ex-delivery-window.mts + test + demo: `BUSINESS_DAYS = 3`, `DEADLINE =
+  Temporal.PlainTime.from("17:00")`; `addBusinessDays(date: Temporal.PlainDate, days)`
+  loops `next.add({ days: 1 })` and counts `dayOfWeek <= 5`; exported
+  `deliveryDeadline(placedAt: Temporal.Instant, timeZone: string): string` takes
+  `placedAt.toZonedDateTimeISO(timeZone).toPlainDate()`, adds the days and returns
+  `day.toZonedDateTime({ timeZone, plainTime: DEADLINE }).toString()` (TypeScript
+  6.0.3's lib accepts this options form). Demo:
+  ```text
+  2026-03-05T15:00:00Z -> 2026-03-10T17:00:00-04:00[America/New_York]
+  2026-10-29T15:00:00Z -> 2026-11-03T17:00:00-05:00[America/New_York]
+  ```
+  Tests: the two lines above; `"2026-03-07T02:00:00Z"` (Friday 21:00 in New York)
+  gives `2026-03-11T17:00:00-04:00[America/New_York]`; zone `"Mars/Base"` throws
+  `RangeError`. 3 passed. Weekdays only (no holiday list), as the exercise says; the
+  lab's `nextBusinessDay` adds holidays.
+- Challenge 2, ex-allocate-discount.mts + test + demo: the starter's `roundHalfEven`
+  (exported), `allocate(total, weights)` copied verbatim from
+  examples/1.4/money-round.mts (largest remainder, ties to the earlier line, negative
+  totals by flipping signs with `0 - share`, no `sort`), and exported
+  `lineDiscounts(lines, rateBps)` = `allocate(roundHalfEven(sum * rateBps, 10_000),
+  lines)`. Demo:
+  ```text
+  order discount 524
+  line discounts [ 200, 199, 125 ] sum 524
+  refund [ -200, -199, -125 ]
+  ```
+  Tests: `lineDiscounts([1995, 1995, 1250], 1000)` deep-equals `[200, 199, 125]` and
+  sums to 524; for totals -1000 to 1000 step 7, `allocate(total, [3, 1, 1])` sums to
+  `total`; `allocate(-524, lines)` is `[-200, -199, -125]`; weights `[0, 0]` throw
+  `RangeError`. 3 passed.
+
+### Interview follow-up notes (1.4.11)
+
+Recorded 2026-12-02 for the 1.4.14 writer (2-3 sentences each there). Every example
+cited in 1.4.11 was re-run with Node.js 26.14.0 on 2026-12-02, output unchanged
+(primitives, typeof-null, equality, negative-zero, coercion, query-quantity, doubles,
+float-compare, order-ids, bigint, minor-units, float-parse, rounding, promo-split,
+string-units, label-truncate, temporal-basics, warehouse-cutoff, dst-what-ifs, and
+date-only under `TZ=America/New_York` and `TZ=Asia/Tokyo`), plus intl-what-ifs.mts and
+search-normalize.mts for follow-ups 6 and 8, and acme-orders
+`node --test src/domain/business-date.test.mts src/domain/money.test.mts` (8 passed);
+no new examples. Model answers are 73-78 words, questions at most 11 words, follow-ups
+at most 6; the section counts 937 prose words (ceiling 1,000).
+
+1. Why `typeof null` was never fixed: MDN "typeof" says a fix was proposed for
+   ECMAScript as an opt-in and rejected; it would have made `typeof null === "null"`.
+   Changing it would break code that relies on the old answer, so check `x === null`.
+2. `includes` uses SameValueZero: like `Object.is` but `0` equals `-0`;
+   equality.mts printed `true -1 true` for `[nan].includes(nan)`,
+   `[nan].indexOf(nan)` (`indexOf` uses `===`) and `[negZero].includes(zero)`.
+   `Map` keys and `Set` values use it too (`new Set([nan, nan]).size` printed `1`).
+3. `String([])` is `""`: an array's `toString` joins its elements with commas, and an
+   empty array has none; coercion.mts printed `["null","1,2","[object Object]","","0"]`
+   for `null`, `[1, 2]`, `{}`, `[]`, `-0` (so `[] == false` compares `""`, then 0).
+4. `Number.EPSILON` (`2.220446049250313e-16` in doubles.mts) is the gap between 1 and
+   the next double only; gaps grow with magnitude, so a fixed EPSILON tolerance is too
+   tight for large values. Choose a tolerance for the measurement; money uses integers.
+5. JSON and BigInt: `JSON.stringify` throws `TypeError: Do not know how to serialize a
+   BigInt`; send `id.toString()` (order-ids.mts printed `{"id":"9007199254740993"}`)
+   and read it back with `BigInt(text)`, which kept every digit (`... true`).
+6. Intl's `roundingMode` changes the displayed text only, never the stored amount:
+   intl-what-ifs.mts printed `$0.13 $0.12 $0.14` for `"0.125"` with the default
+   `halfExpand` and `"0.125"`, `"0.135"` with `halfEven`. The stored minor units still
+   need their own rounding policy (roundHalfEven).
+7. Testing an allocator: assert the invariant, shares sum to the total, over many
+   totals including negatives (exercise challenge 2: totals -1000 to 1000 step 7 with
+   weights [3, 1, 1]), plus exact cases (`[34, 33, 33]`), a refund mirror and bad
+   weights throwing `RangeError`; the lab's test "allocate gives every unit to someone,
+   largest remainders first" passed.
+8. Normalize before comparing: the same visible word can be NFC (`U+00E9`) or NFD
+   (`U+0065 U+0301`), and `===` compares code units; search-normalize.mts found `0`
+   matches, then `1` after normalizing both sides to NFC.
+9. Where `Date` belongs: only at boundaries with older APIs, converting at once through
+   epoch milliseconds; temporal-basics.mts printed `2026-03-08T06:30:00.000Z true` for
+   `new Date(placed.epochMilliseconds)` and `Temporal.Instant.fromEpochMilliseconds`
+   round-tripping. TypeScript 6.0.3's lib lacks `Date.prototype.toTemporalInstant`.
+10. Testing DST code: pass fixed instants around the transitions (2026-03-08 and
+    2026-11-01 in New York) instead of reading `Temporal.Now` (inject the time,
+    Section 1.2.5), include a zone east of UTC, and run `Date` code under a fixed `TZ`;
+    the lab's "after DST starts, 14:00 is 18:00 UTC, not 19:00" test passed.
+
+### Quiz answer notes (1.4.12)
+
+Recorded 2026-12-02 for the 1.4.14 writer. Code questions run from the repository root
+with Node.js 26.14.0, each twice with identical output; `npm run typecheck:examples`
+passes with examples/1.4/quiz/. Paste the output below with its command line. Other
+answers were probed with a throwaway file (examples/zz-probe/, deleted) whose output is
+quoted where it matters. q1 reads `qty` through `JSON.parse` (it returns any, Section
+1.3.3) instead of an `unknown` helper: tsc rejects `-` on an `unknown` operand, and an
+`as` assertion is owned by Chapter 1.10.
+
+1. Code: examples/1.4/quiz/q1-coercion.mts. Real output:
+   ```text
+   $ node examples/1.4/quiz/q1-coercion.mts
+   51 4
+   true false true
+   ```
+   `+` concatenates when either side is a string (`"51"`); `-` converts to numbers (4).
+   `[] == false`: the boolean becomes 0, the array becomes `""` through ToPrimitive,
+   then 0, so `true`. `null == 0` is `false`: `null` loosely equals only `null` and
+   `undefined` (no ToNumber). `"0"` is a non-empty string, so truthy.
+2. Symbol keys and JSON: JSON objects have only string keys, so `JSON.stringify` (like
+   `Object.keys`) visits only string-keyed own properties (Section 1.4.2). Probe:
+   `{ id: "A-1", [Symbol("internal")]: "x" }` printed `{"id":"A-1"}`, and
+   `Object.getOwnPropertySymbols(order).length` printed `1`; that method lists them.
+3. Probe printed `false true` for `Object.is(-0, 0)` and `[NaN].includes(NaN)` (and
+   `-0 === 0` is `true`). `Object.is` is SameValue: `-0` and `0` differ, `NaN` equals
+   `NaN`. `includes` uses SameValueZero: `NaN` equals `NaN`, `-0` equals `0`
+   (`indexOf` uses `===`, so `[NaN].indexOf(NaN)` is `-1`, equality.mts).
+4. Code: examples/1.4/quiz/q4-numbers.mts. Real output:
+   ```text
+   $ node examples/1.4/quiz/q4-numbers.mts
+   false 1.00
+   9007199254740992 3n
+   ```
+   0.1 and 0.2 are stored as the nearest doubles and their sum is a different double
+   from 0.3's. `1.005` is stored slightly below 1.005, so `toFixed(2)` gives `"1.00"`.
+   Above `MAX_SAFE_INTEGER` (2 ** 53 - 1) doubles are 2 apart, so `+ 2` lands on
+   2 ** 53 + 1, which is not representable and rounds to 9007199254740992 (2 ** 53).
+   BigInt division truncates toward zero: `3n`.
+5. Half-even with roundHalfEven (money-round.mts): probe printed `82 84` for
+   `roundHalfEven(825, 10)` and `roundHalfEven(835, 10)` (1.4.5 also printed `82 84`).
+   An exact tie goes to the even neighbour: 82 is even, 84 is even; half-up would give
+   83 and 84, so half-even does not push every tie the same way (no upward bias).
+6. Probe (en-US, currency style): JPY `maximumFractionDigits` 0, `1234.5` formatted
+   `¥1,235`; BHD 3, formatted `BHD 1,234.500`. ISO 4217 states the minor-unit digits
+   and CLDR supplies them to Intl (1.4.5's minorDigits printed `JPY:0 BHD:3`).
+7. Yes: probe printed `5 4 false true` for the NFD form's length (`e` plus U+0301
+   combining acute accent), the NFC form's length, NFD `===` the precomposed word, and
+   NFC `===` it. NFC composes the letter and mark into one code point (U+00E9); the
+   word looks the same either way, so normalize before comparing or counting.
+8. Code: examples/1.4/quiz/q8-temporal.mts. Real output:
+   ```text
+   $ node examples/1.4/quiz/q8-temporal.mts
+   2026-02-28
+   2026-03-08T12:00:00-04:00[America/New_York]
+   2026-03-08T13:00:00-04:00[America/New_York]
+   ```
+   Adding a month to January 31 overflows February; the default `overflow: "constrain"`
+   clamps to the month's last day. On 2026-03-08 New York skips 02:00-03:00 (DST
+   starts), so the day is 23 hours long: `{ days: 1 }` keeps the wall-clock time
+   (12:00), while `{ hours: 24 }` adds exact hours and lands at 13:00. The offset
+   changed from -05:00 to -04:00.
+9. A zone id names the rules; an offset is one moment's result. Probe: New York's
+   offset printed `-05:00` on 2026-01-15 and `-04:00` on 2026-07-15. With a stored
+   `-05:00`, summer times and date arithmetic across DST come out an hour wrong, and
+   future rule changes by law are missed; the IANA database updates the id's rules.

@@ -16,4 +16,5 @@ console.log(shown, known.length, known.includes("ABC"));
 
 const top = Number.MAX_SAFE_INTEGER; // 2 ** 53 - 1 cents
 console.log(usd.format(top / 100)); // the double nearest to the quotient
+// 9007199254740991e-2 is 9007199254740991 times 10 to the -2nd
 console.log(usd.format("9007199254740991e-2")); // the exact decimal value

@@ -70,6 +70,12 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   CLDR 48.0, Unicode 17.0, time zone data 2026e; full ICU is the default build
   (https://nodejs.org/api/intl.html). Temporal is enabled by default since Node.js 26.0.0
   (https://nodejs.org/en/blog/release/v26.0.0).
+- Collections and iterators on 26.14.0 (checked 2026-12-02, Chapter 1.5 plan): ES2025
+  Set methods and iterator helpers run; `Iterator.concat`, `Map.prototype.getOrInsert`
+  and `getOrInsertComputed` exist; `Iterator.prototype.chunks`, `windows`, `includes`,
+  `join` and `Iterator.zip` do not. TypeScript 6.0.3 types Set methods and helpers only
+  with `lib` es2025 or later, `getOrInsert*` only in esnext.collection, and has no
+  `Iterator.concat` typing (lib files in node_modules/typescript/lib).
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 

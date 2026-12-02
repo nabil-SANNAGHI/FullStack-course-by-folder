@@ -1,6 +1,7 @@
 // file: examples/1.4/bigint.mts
 const big = 9007199254740993n; // the n suffix makes a BigInt literal
 console.log(typeof big, big + 1n, 2n ** 64n);
+// % is the remainder; its sign follows the left side
 console.log(7n / 2n, -7n / 2n, -7n % 2n); // division truncates toward zero
 console.log(1n < 2, Number(2n ** 64n)); // comparing works; converting back rounds
 

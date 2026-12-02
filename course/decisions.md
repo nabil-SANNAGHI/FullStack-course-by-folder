@@ -4431,3 +4431,216 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   pasted); `deepEqual` expectations are not type-checked, so the two deep-equal tests
   fail at run time until updated (probe: 4 of 6 old pricing tests fail).
 - acme-orders/README.md unchanged.
+
+## 2026-12-02 — Section 1.4.9 choices
+
+- Clinic item 3 (DST due date) kept: on Node.js 26.14.0 with `TZ=America/New_York`,
+  `new Date(2026, 9, 30)` plus 3 x 24 hours prints `Sun Nov 01 2026 23:00:00 GMT-0500`,
+  so the replacement ("offset instead of a zone id") was not needed. Temporal's
+  `add({ hours: 72 })` shown as the same mistake.
+- The no-break-space failure is shown through node:test output piped through
+  `sed 's/\xc2\xa0/~/g'` (the `~` marker of Section 1.4.5) and `grep` (counts and diff
+  only; durations dropped), on a continued command line as in Section 1.1.14.
+- The CSV fix copies a compact `parseQuantity` that allows 0 (stock can be 0), unlike
+  Section 1.4.3's version (quantities from 1).
+
+## 2026-12-02 — Section 1.4.10 choices
+
+- Challenge 1 (delivery window) counts weekdays only, no holiday list, so the starter
+  and solution stay short; the text says "three weekdays". The lab's
+  `nextBusinessDay` remains the holiday-aware version.
+- Guided 2 uses prices 24.95, 24.95 and 0.10: the exact tax is 412.5 cents, so
+  `Math.round` gives 4.13 and half-even gives 4.12 (found by a search over sample
+  prices; no float error is needed for the one-cent gap). Challenge 2 uses lines 1995,
+  1995 and 1250 cents (per-line sum 525, order 524).
+- Starters print the bug only; the expected figure in Guided 2 is a comment.
+- Solutions were probed in throwaway files and deleted; shapes and real output are in
+  course/plans/chapter-1.4.md section 7 for the 1.4.14 writer.
+
+## 2026-12-02 — Section 1.4.12 choices
+
+- Quiz question 1 reads the quantity through `JSON.parse('{"qty":"5"}')` (typed any,
+  as Section 1.3.3 explained) instead of an `unknown`-typed helper for `"5" - 1`: tsc
+  rejects `-` on an `unknown` operand, and an `as` assertion is owned by Chapter 1.10.
+  `[] == false` and `null == 0` still go through the `loose(a: unknown, b: unknown)`
+  helper of Section 1.4.3.
+- Question order follows the chapter where the code-file numbers allow (q1, q4, q8
+  fixed): 2 is symbols and JSON (1.4.2), 3 is `Object.is`/`includes` (1.4.3).
+
+## 2026-12-02 — Section 1.4.13 choices
+
+- The cheat sheet copies `roundHalfEven` from examples/1.4/money-round.mts without its
+  input checks, and a shorter `allocate` in number math (exact while total * weight is
+  a safe integer; a comment says the Section 1.4.5 version uses BigInt), to keep the
+  page short.
+- `NaN === NaN` is shown through `const bad = Number("x")` because tsc reports TS2845
+  on the literal comparison; the NFC comparison uses a `string`-typed variable because
+  tsc reports TS2367 between two different string literals.
+- Further reading merges the plan's eight links into seven bullets (MDN `String` and
+  `Intl.Segmenter` share one); `Number.isSafeInteger` was not added (the BigInt page was
+  chosen).
+
+## 2026-12-02 — Section 1.4.14 answer key
+
+- All six solution modules in examples/1.4/solutions/ export only; demos live in
+  `*-demo.mts` files (ex-same-value-zero has none), so `node --test` output shows no
+  demo lines. Code and output are inserted by script: `// excerpt:` blocks are verbatim
+  line ranges, outputs come from the commands shown, run twice on Node.js 26.14.0.
+- Quiz answers 2, 3, 5, 6, 7 and 9 quote a throwaway run (examples/zz-probe/, deleted)
+  as "a quick run printed" instead of "probe", to avoid an unexplained word. BHD's
+  formatted amount is quoted without its currency code because Intl puts a no-break
+  space after `BHD`, which the output-character rules keep out of print.
+- The guided-1 solution keeps the plan's known gap (`Number` reads `"1e3"` and
+  `"0x10"`); the Answer Key names it in one sentence.
+
+## 2026-12-02 — Chapter 1.4 review resolutions
+
+- Correction to the Section 1.4.4 entry ("listed under Stage 2"): re-checked
+  2026-12-02, the TC39 Decimal proposal is at Stage 1. tc39/proposals lists it in
+  stage-1-proposals.md (meeting notes up to 2026-07), not in the README's later-stage
+  tables, and the proposal's README says "Stage: Stage 1". The 1.4.4 version note now
+  says "Stage 1 of 4" and cites github.com/tc39/proposal-decimal.
+- Correction to the Section 1.4.14 entry ("a quick run printed"): quiz answers 2, 6, 7
+  and 9 now cite saved files that print the same facts (cheat-sheet.mts,
+  minor-units.mts, string-units.mts and string-compare.mts, dst-what-ifs.mts), so no
+  answer quotes an unsaved run. Answer 6 no longer states ISO 4217 digits as fact.
+- All review nits applied (exponent-notation and `%` comments, "(see below)" for UTC
+  in 1.4.7, ICU/CLDR/Unicode cross-reference in 1.4.1, "an API that returns JSON").
+
+## 2026-12-02 — Chapter 1.5 plan (approved automatically)
+
+Plan: course/plans/chapter-1.5.md. Sections (book/01-javascript-typescript/): 1.5.1 Why
+this matters, objectives and prerequisites; 1.5.2 Arrays in depth: methods, sorting and
+change-by-copy; 1.5.3 Map, Set and grouping; 1.5.4 Iterables and the iterator protocol;
+1.5.5 Generators and lazy evaluation; 1.5.6 Iterator helpers: lazy pipelines; 1.5.7
+Guided lab: an in-memory order index and lazy pagination; 1.5.8 Common mistakes and
+debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check quiz;
+1.5.12 Summary, cheat sheet and further reading; 1.5.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections), one per owned topic:
+  arrays (the full method family promised by Sections 1.1.3 and 1.2.2, sorting,
+  change-by-copy, stability), `Map`/`Set`/Set methods/grouping, the iteration protocol,
+  generators and lazy evaluation, iterator helpers. No deviation from
+  course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3. Allowed extra rows: comparator,
+  set-like object. Every "Chapter 1.5" promise found in book/ (grep 2026-12-02: 1.1.1,
+  1.1.3, 1.1.8, 1.2.2, 1.2.5, 1.2.9, 1.3.6, 1.3.11, 1.4.2, 1.4.3, 1.4.6, 1.4.8, 1.4.13,
+  1.4.14, 2.2.1, 2.3.4) is picked up by a named section; the `Intl.Segmenter` glossary
+  row's "(Chapter 1.5)" becomes "(Section 1.5.4)".
+- Lessons of the Chapter 1.1-1.4 reviews applied: four starter files in
+  examples/1.5/exercises/ (ex-largest-orders, ex-sku-counts, ex-lazy-export,
+  ex-round-robin); an inline-explanation table including jargon (dictionary, hash
+  table, linear scan, set-like, one-shot, pull-based); later-owned terms (promises and
+  async generators 1.6, `finally` 1.7, `WeakMap`/GC/benchmarks 1.9, tuples 1.10,
+  generics 1.11, `lib` 1.12, API pagination 7.2) only named with a forward reference;
+  writers leave 10-20 words under each ceiling; interview answers 72-78 words; test
+  files never import demo modules; quiz and Answer Key cite saved files only; edition
+  and stage facts verified on tc39/proposals and tc39.es on the day.
+- Toolchain rules new in this chapter: no timing output (counts and the spec's
+  "sublinear" wording instead; benchmarks are Chapter 1.9's); arrays of more than six
+  numbers printed with `join` (Node.js prints them in columns); iterators printed by
+  spreading a finite copy; infinite generators always limited before consuming.
+- Clarification: examples/tsconfig.json extends acme-orders/tsconfig.json, and Sections
+  1.5.3 and 1.5.6 need lib es2025 before the lab. The 1.5.3 writer adds a temporary
+  `lib` override to examples/tsconfig.json; the lab (1.5.7) changes acme-orders as the
+  Part plan says and removes the override. Probed 2026-12-02: both configurations pass
+  typecheck:examples; earlier chapters' broken/ output is identical under es2025.
+- Lab: creates acme-orders/src/orders/order-index.mts (`OrderIndex`: `Map` by id,
+  `Map` of `Set`s by status, `refresh`, generator `[Symbol.iterator]` and `withStatus`,
+  `countByStatus`, `byTenant` with `Map.groupBy`, `reconcile` with `Set.difference`)
+  and src/lib/paginate.mts (`paginate`: eager validation plus an inner generator;
+  `pageAt` with `Iterator.from`, `drop`, `take`, `toArray`) with tests; changes
+  acme-orders/tsconfig.json `lib` to es2025. Prototype probed 2026-12-02 and deleted:
+  `npm test` 151 (baseline 146), `npm run typecheck` passes.
+- Budget 6,250 prose words (Part plan 6,300): 1.5.1 400, core 2,700 (580, 580, 520,
+  540, 480), lab 540, clinic 330, exercises 240, interview 1,000, quiz 140, summary 200,
+  Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15.
+  Editions from tc39/proposals finished-proposals.md (2026-12-02): iterator helpers and
+  Set methods 2025, grouping 2024, change-by-copy and findLast 2023, flat/flatMap 2019,
+  stable sort ES2019 (spec introduction). `Iterator.concat` and Upsert (2026) exist in
+  Node.js 26.14.0 but are not used (TypeScript 6.0.3 types Upsert only in
+  esnext.collection and does not type `concat`); iterator chunking (2027) is absent.
+  One line added to course/versions.md "Runtime facts".
+
+## 2026-12-02 — Section 1.5.2 choices
+
+- Two example files beyond the plan's list: sorting.mts (mutation through an alias,
+  default order, text order, change-by-copy on `[3, 1, 2]`, stability) and
+  array-what-ifs.mts (`with` negative and past-the-end, index assignment holes, `reduce`
+  and `every`/`some` on `[]`), so every value the definitions and what-ifs cite comes
+  from a saved run.
+- Text-order example uses ASCII words (`apple`, `Zebra`, `banana`) instead of the plan's
+  `éclair`, keeping output plain ASCII; `Zebra` before `apple` shows the code-unit order.
+- A second broken/ file, broken/readonly-sort.mts, captures the TS2339 text for `sort`
+  on a `readonly` array (plan item "writer probes"); both broken/ files are shown by one
+  command, `grep sort`, which matches exactly the two file stems.
+- `some` short-circuiting is shown by a call counter (2 calls for 5 lines), not stated.
+- The step-7 bug uses `toSorted()` without a comparator so the mistake is only the
+  string order; the mutation half stays Section 1.2.5's.
+- `push`, `pop`, `shift`, `unshift`, `fill` are listed as mutating without their own
+  examples (580-word ceiling); `splice` is explained through its row in the table.
+
+## 2026-12-02 — Section 1.5.3 choices
+
+- examples/tsconfig.json gains `"compilerOptions": { "lib": ["es2025",
+  "esnext.temporal"] }` and a `"//"` key saying it is temporary until Section 1.5.7
+  moves `lib` to acme-orders/tsconfig.json (chapter plan section 3, clarification 1).
+  Verified: `npm run typecheck:examples` passes, and `npx tsc -p` of every
+  examples/*/broken directory printed byte-identical output before and after (only
+  examples/1.5/broken gained the new set-array.mts lines).
+- A fourth example file, map-set-what-ifs.mts, holds the what-ifs (re-set order,
+  delete-then-add, array and Map arguments to `difference`, `assert.deepEqual` on Maps,
+  Sets, `Object.entries` of a grouped object, and the failing grouped-object compare),
+  so every claim in the testing paragraph comes from a saved run.
+- broken/set-array.mts is used: tsc reports TS2345 `ReadonlySetLike<unknown>`; the
+  `grep set-array` capture shows the first two lines (tsc's indented third line, naming
+  the missing `has` and `size`, has no file name and is not matched).
+- `Object.groupBy` is shown on order totals (large/small) so its printed result stays
+  short; `Map.groupBy` groups the order rows by status. The plan's catalog probe sets
+  are used with tenant names (A `{MUG, PEN, CAP}`, B `{PEN, HAT}`) and a master catalog
+  for the subset/superset checks.
+- The `Record<string, number>` row and `ReadonlyMap` are not used (ceiling);
+  `ReadonlySet` is glossed in a code comment. The `constructor` dictionary bug is left
+  to Section 1.5.9 as planned.
+
+## 2026-12-02 — Section 1.5.5 choices
+
+- csv-rows.mts prints the eager count next to the lazy one (`eager read: 200000 lines
+  built: 100000`), so the "far fewer than 200,000" claim rests on a real run.
+- The lazy-validation fix uses two named functions (`pagesChecked` checks, `pageStarts`
+  is the generator) instead of an immediately called generator expression, which
+  would need an extra syntax gloss.
+- The `Generator<T, TReturn, TNext>` reading is taught on concrete instances
+  (`Generator<string, void, undefined>`, `Generator<number, string, undefined>`,
+  `Generator<number, void, number>`); the inline table's gist is kept.
+
+## 2026-12-02 — Section 1.5.7 choices
+
+- Step order differs from the plan's list (which the plan lets the writer choose): both
+  modules and both test files come first, each test file run with `node --test`, and
+  only then does `npx tsc` fail. This shows TS2693 and the TS2339 helper errors in one
+  capture (the tests use helpers on generators) and makes the point that type stripping
+  runs code tsc rejects. The capture filters TS7006 with `grep -v` (glossed).
+- Probed fact: under lib es2024, `difference` on a `ReadonlySet<string>` gives TS2339
+  without the "change your target library" hint; on a `Set<string>` it gives TS2550
+  with the hint. The text says only the `Set` line hints at the fix.
+- `countByStatus` omits statuses whose Set is empty (after `refresh` moves the last id
+  out), so a count of 0 never appears as an entry.
+- `paginate`'s generator is a module-level, unexported `pagesOf` (as Section 1.5.5's
+  fix used a separate `pageStarts`), not a nested function.
+- Ten new tests (5 + 5), not the prototype's 5: `npm test` 156. acme-orders/README.md
+  unchanged.
+
+
+## 2026-12-02 — Section 1.5.9 choices
+
+- Guided 1's starter compares totals as text through a comparator
+  (`String(b.totalMinor).localeCompare(String(a.totalMinor))`) instead of calling
+  `sort()` with no comparator: a no-comparator sort of order objects compares
+  `"[object Object]"` strings and leaves them in place, so it cannot show the plan's
+  "$1,000.00 ranks below $250.00" symptom. The comments tie it to the default sort's
+  string comparison (Section 1.5.2).
+- Starter outputs and solution shapes are in course/plans/chapter-1.5.md, "Exercise
+  solution notes (1.5.9)"; the probe solutions were deleted and are recreated by the
+  1.5.13 writer.

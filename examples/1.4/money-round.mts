@@ -21,6 +21,7 @@ export function allocate(total: number, weights: readonly number[]): number[] {
   if (!Number.isSafeInteger(total)) throw new RangeError(`not a safe integer: ${total}`);
   if (total < 0) return allocate(-total, weights).map((share) => 0 - share); // not -0
   const sum = weights.reduce((acc, weight) => acc + weight, 0);
+  // every: true when the test passes for each weight
   if (!weights.every(Number.isSafeInteger) || sum <= 0) {
     throw new RangeError(`bad weights: ${weights.join(", ")}`);
   }
@@ -31,6 +32,7 @@ export function allocate(total: number, weights: readonly number[]): number[] {
   let left = total - shares.reduce((acc, share) => acc + share, 0); // units to give
   while (left > 0) {
     let best = 0; // index of the largest remainder; a tie keeps the earlier line
+    // tsc types an index read as possibly undefined (Chapter 1.12), so ?? gives a default
     for (let i = 1; i < rests.length; i++) {
       if ((rests[i] ?? 0n) > (rests[best] ?? 0n)) best = i;
     }

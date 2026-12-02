@@ -69,6 +69,19 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.4.13 Summary, cheat sheet and further reading (summary) -> 1.4.13-summary.md
   - 1.4.14 Answer Key (answer key) -> 1.4.14-answer-key.md
 - 1.5 Collections, Iterators & Generators
+  - 1.5.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.5.01-why-this-matters.md
+  - 1.5.2 Arrays in depth: methods, sorting and change-by-copy (core) -> 1.5.02-array-methods-sorting.md
+  - 1.5.3 Map, Set and grouping (core) -> 1.5.03-map-set-grouping.md
+  - 1.5.4 Iterables and the iterator protocol (core) -> 1.5.04-iteration-protocol.md
+  - 1.5.5 Generators and lazy evaluation (core) -> 1.5.05-generators-lazy.md
+  - 1.5.6 Iterator helpers: lazy pipelines (core) -> 1.5.06-iterator-helpers.md
+  - 1.5.7 Guided lab: an in-memory order index and lazy pagination (guided lab) -> 1.5.07-lab-order-index.md
+  - 1.5.8 Common mistakes and debugging clinic (debugging clinic) -> 1.5.08-debugging-clinic.md
+  - 1.5.9 Exercises (exercises) -> 1.5.09-exercises.md
+  - 1.5.10 Interview questions (interview) -> 1.5.10-interview.md
+  - 1.5.11 Self-check quiz (quiz) -> 1.5.11-quiz.md
+  - 1.5.12 Summary, cheat sheet and further reading (summary) -> 1.5.12-summary.md
+  - 1.5.13 Answer Key (answer key) -> 1.5.13-answer-key.md
 - 1.6 Asynchronous JavaScript: Event Loop, Promises & Async/Await
 - 1.7 Error Handling, Cancellation & Resource Management
 - 1.8 Modules: ESM, CommonJS & Bundling
