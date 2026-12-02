@@ -4375,3 +4375,21 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
 - `Intl.NumberFormat` V3 (`roundingMode`) verified in tc39/proposals
   ecma402/finished-proposals.md (publication year 2023) on 2026-12-02.
 - Basis point gets its own glossary row.
+
+## 2026-12-02 — Section 1.4.6 choices
+
+- code-points.mts holds the `codePoints` and `graphemes` helpers with no demo output
+  (side-effect free, as money-parse.mts in 1.4.5); string-units.mts is its demo, so the
+  plan's "tiny demo" lives there and importing files print nothing extra.
+- Comparison, normalization and byte counts got their own example, string-compare.mts
+  (not in the plan's list), so every value the definitions cite comes from a run; the
+  what-ifs live in string-what-ifs.mts.
+- The label service's limit is stated as 20 graphemes (what the printer shows); the
+  label "Gift for Zoe, love" (e with diaeresis) plus a gift emoji puts the emoji at code
+  units 19-20, so `slice(0, 20)` leaves a lone surrogate.
+- Source files write every non-ASCII character as an escape (U+00E9, U+0301, U+00EB
+  included), not only emoji; output shows them through `codePoints` or
+  `JSON.stringify`, except `encodeURIComponent`'s percent escapes.
+- `sort` is not used: the code-unit vs locale comparison is shown with `<`,
+  `localeCompare` and `Intl.Collator.compare` on pairs.
+
