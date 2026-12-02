@@ -1261,3 +1261,13 @@ unverified or drop it):
 (Section writers append notes here: words, probed outputs later sections may cite,
 and choices. Exercise solution notes (1.6.10), interview follow-up notes (1.6.11) and
 quiz answer notes (1.6.12) go in subsections at the end.)
+
+- 1.6.1 (2026-12-02): 396 prose words (ceiling 400). Version box keeps the editions of
+  promises (ES2015, from the specification's introduction), async functions,
+  async iteration, `allSettled`, `any`, `withResolvers` and `Promise.try`, the
+  Node.js 15.0.0 unhandled-rejection default and the `Array.fromAsync` note; dropped
+  for budget: `finally` and top-level await editions, the Stage 2/3 notes, the
+  mock-timers facts (Section 1.2.7 has them). All kept facts re-verified on the day.
+  Scenario failures point forward: (a) forEach -> 1.6.4, (b) loop -> 1.6.2, (c)
+  unbounded saves -> 1.6.5 and 1.6.7, (d) unhandled failed save -> 1.6.4, (e) last
+  mug -> 1.6.7. Glossed: synchronous/asynchronous, latency, health check.
