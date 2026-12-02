@@ -4761,3 +4761,17 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
   properly needs generics (Chapter 1.11).
 - The executor-throw and `Promise.resolve(promise)` probes: the first is shown in
   promise-basics.mts; the second is left out for budget.
+
+## 2026-12-02 — Section 1.6.6 async iteration
+
+- Glossary: the Part plan's row "async iterable; async generator; `for await...of`" is
+  split into three rows: "async generator (`async function*`)", "async iterable; async
+  iterator; `Symbol.asyncIterator`" (backpressure glossed in it, no own row) and
+  "`for await...of`".
+- The realistic example (feed-rows.mts) shows both the lazy consumer and the
+  collect-everything consumer, so the plan's "eager version" comparison is in the same
+  file; eager-pages.mts carries the step-7 mistake (eager requests inside the
+  generator) with its fix in the same file.
+- The plain `for...of` what-if moved to Common mistakes as a second slip: tsc TS2488
+  from examples/1.6/broken/ plus the runtime `TypeError` line (filtered with
+  `grep -E '^TypeError'` to avoid absolute paths).

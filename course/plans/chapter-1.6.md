@@ -1328,3 +1328,18 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   finished-proposals.md (2020, 2021, 2024, 2025) and MDN (`Promise.try` Baseline 2025;
   `race` with an empty iterable stays pending). No withResolvers test-gate example
   (budget); the gate is named in testing and used by the lab.
+- 1.6.6 (2026-12-02): 446 prose words (ceiling 460). Examples (each run five times,
+  identical, md5): async-generator-basics.mts (`Object [AsyncGenerator] {} true`,
+  `fetch page 1`, `row 1`, `break`), feed-rows.mts (lazy `requests: 2`; the
+  collect-everything consumer `requests: 4`; 7 rows, page size 2),
+  async-iteration-what-ifs.mts (manual `next()` printed `Promise { <pending> }`, then
+  `{ value: 1, done: false }`; four queued calls `1 2 3 done`; `a`, `b`; after `break`
+  `{ value: undefined, done: true }`), eager-pages.mts (`eager ... requests: 4`, `lazy
+  ... requests: 2`), broken/for-of-async.mts (TS2488 shown, plus the runtime line
+  `TypeError: ids is not a function or its return value is not iterable`). Re-checked
+  on the day: tc39/proposals finished-proposals.md (Asynchronous Iteration 2018,
+  `Array.fromAsync` 2026), README.md (Async Iterator helpers under Stage 2); Node.js
+  26.14.0 `typeof g.map` and `typeof AsyncIterator` `undefined`, `typeof
+  Array.fromAsync` `function`; TS2550 for `Array.fromAsync` under lib es2025 (probe in
+  a temporary examples/zz-probe/, deleted). No test file (budget); testing is named in
+  prose. Glossed in code comments: cursor, `do ... while`, `AsyncIterable<T>`.
