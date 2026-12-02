@@ -1107,3 +1107,69 @@ unverified or drop it):
 
 (Exercise solution notes (1.3.10), interview follow-up notes (1.3.11) and quiz answer
 notes (1.3.12) are added here by their writers.)
+
+### Exercise solution notes (1.3.10)
+
+Each solution was probed on 2026-12-02 with Node.js 26.14.0 using throwaway files under
+examples/1.3/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the four starters in place. The 1.3.14 writer recreates and reruns them
+(each solution file starts with `// file: examples/1.3/solutions/<name>`). Starters
+(kept, type-checked, run twice, identical; each starts with a "Starter for the exercise
+..." comment, as in Chapter 1.2): ex-shallow-freeze.mts prints `default fee for every
+tenant: 0` (the catch never runs); ex-private-stock.mts (TS `private onHand`,
+`private reserved = 0`, `mugs["reserved"] = -5`) prints `available: 15 of 10`;
+ex-revocable-view.mts (interfaces `ViewLine`, `OrderView`; a deep `readOnly` handler
+with `get` and a throwing `set`; `sneakyPlugin` stores the view and `view.lines` in
+module-level `let kept`/`keptLines`; `new Proxy<OrderView>`) prints `late read: A-1001
+1`; ex-clone-cart.mts (`Cart` with `#lines`, `add`, a `lines` getter returning a copy;
+`structuredClone(cart)`) prints `instanceof Cart: false` then `TypeError: copy.add is
+not a function`.
+
+- Guided 1, ex-shallow-freeze.mts: `deepFreeze(value: unknown): void` exactly as in
+  tenant-defaults.mts (Section 1.3.6); after it, the fee write and a
+  `defaults.channels.push("sms")` are each caught. Printed `TypeError: Cannot assign to
+  read only property 'feeMinor' of object '#<Object>'`, `TypeError: Cannot add property
+  1, object is not extensible`, `default fee for every tenant: 495`.
+- Guided 2, ex-private-stock.mts: `#onHand`, `#reserved = 0`; `reserve(quantity)`
+  throws `RangeError` for non-integers or `< 1` (`quantity must be a positive integer,
+  got ${quantity}`) and for more than `available()` (`only ${available} ${sku}
+  available`). Demo: `reserve(3)`, then `-5` and `8` in a try loop, then
+  `Reflect.set(mugs, "reserved", -5)` (the old script's write; adds a public property).
+  Printed `RangeError: quantity must be a positive integer, got -5`, `RangeError: only
+  7 MUG available`, `available: 7 of 10 [ 'sku', 'reserved' ]`.
+- Independent 1, ex-line-item.mts + test: exported `LineItem` with `readonly sku`,
+  `readonly unitPriceMinor`, `#quantity = 1`; the constructor assigns
+  `this.quantity = quantity` so the setter validates from the start; `static of(sku,
+  quantity, unitPriceMinor)`; getter/setter `quantity` (same RangeError message as
+  above); getter `totalMinor`. The file only exports. Tests: `of("MUG", 2, 1500)`
+  total 3000, after `quantity = 3` 4500; setter throws `RangeError` for 0, -1, 1.5 and
+  quantity stays 2; `LineItem.of("MUG", 0, 1500)` throws `{ name: "RangeError",
+  message: "quantity must be a positive integer, got 0" }`. 3 passed.
+- Independent 2, ex-record-changes.mts + test: exported `interface CartDraft { sku:
+  string; quantity: number }`, `interface Recorder { readonly proxy: CartDraft;
+  readonly changes: string[] }`; `recordChanges(draft)` builds `new
+  Proxy<CartDraft>(draft, { set(target, key, value, receiver) {
+  changes.push(`set ${String(key)} = ${String(value)}`); return Reflect.set(target,
+  key, value, receiver); } })`. The file only exports. Tests: two writes record
+  `["set quantity = 3", "set sku = CUP"]` and the draft becomes `{ sku: "CUP",
+  quantity: 3 }`; a read records nothing. 2 passed.
+- Challenge 1, ex-revocable-view.mts + test: exported `createSession()` returning `{
+  handler, revokeAll }`: a `revokers: (() => void)[]` array; the `get` trap wraps
+  nested objects with `Proxy.revocable(value, handler)`, pushes `nested.revoke`, returns
+  `nested.proxy`; `set` throws as in the starter; `revokeAll` calls each and sets
+  `revokers.length = 0`. Exported `runPlugin(order, plugin)`: `const root =
+  Proxy.revocable<OrderView>(order, handler)`, `try { plugin(root.proxy) } finally {
+  root.revoke(); revokeAll(); }` (`finally` is new: gloss it as "runs whether the
+  block returned or threw"; Chapter 1.7 for errors). Demo prints `inside: A-1001 1`,
+  then twice `TypeError: Cannot perform 'get' on a proxy that has been revoked` (late
+  reads of `kept?.id` and `keptLines?.length` in a try loop). Tests: read during the
+  call (`"A-1002 1"`); root and nested late reads throw `TypeError`; a plugin that
+  throws still gets its view revoked. 3 passed. The test file imports the demo module,
+  so its three demo lines print before the test lines (move the demo out or say so).
+- Challenge 2, ex-clone-cart.mts + test: `static fromLines(lines: readonly
+  CartLine[]): Cart` (new Cart, `add` for each line, so each line is a new object);
+  `clone()` returns `Cart.fromLines(this.#lines)`. Demo prints `instanceof Cart:
+  true`, `original: [ { sku: 'MUG', quantity: 2 } ]`, `clone: [ { sku: 'MUG',
+  quantity: 2 }, { sku: 'CUP', quantity: 1 } ]`. Tests: clone is a `Cart`,
+  `notEqual` the original, `deepEqual` lines; adding to the clone leaves the original
+  at 1 line, clone at 2. 2 passed. Same demo-output note as Challenge 1.
