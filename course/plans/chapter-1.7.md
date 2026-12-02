@@ -1403,3 +1403,9 @@ section relies on.)
   finally-what-ifs.mts, export-cleanup.mts and return-without-await.mts are the saved
   files the quiz (q1-finally) and Answer Key may cite for `finally` behavior
   (`from finally`, `Error: cleanup failed`, `n changed to 2` then `1`).
+- 2026-12-02 (1.7.4): saved files for citations: result-basics.mts (`ok 3`,
+  `error ValidationError: quantity must be a positive integer, got "-1"`),
+  csv-lines.mts (`3 ok, 2 failed:`, `AggregateError: 2 of 5 lines invalid
+  (errors.length: 2)`), ignored-result.mts (`broken: shipped: 2`, `fixed: shipped: 1`),
+  broken/result-unchecked.mts (TS2339 "Property 'quantity' does not exist on type
+  'QuantityResult'.").

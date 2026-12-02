@@ -5056,3 +5056,20 @@ Key.
 - No test file in 1.7.3: the testing paragraph points to `assert.rejects` (Section
   1.6.4) and the connection counter of export-cleanup.mts. 507 prose words (ceiling
   520).
+
+## 2026-12-02 — Section 1.7.4 (Result type)
+
+- "Operational failure" is defined in prose only (no glossary row), as the plan allows.
+- The Result types are concrete per file (`QuantityResult`, `LineResult`, `ShipResult`);
+  the `|` between object shapes and `ok: true` (exactly `true`) are glossed in a code
+  comment with a forward reference to Chapter 1.10.
+- csv-lines.mts imports `parseUnitPrice` from supplier-line.mts so the boundary
+  translation (throw -> Result with `cause`) is shown in code; line 5's price `12`
+  gives `RangeError: not a decimal amount: "12"` as the cause.
+- What-ifs "throwing instead" and "returning `undefined`" are one sentence each without
+  a separate example (budget); the TS2339 what-if has real output. The capture keeps
+  the plan's plain `grep <stem>`, so tsc's second (indented) line naming the
+  `ok: false` shape is not shown.
+- Testing claim probed (temporary file, deleted): `assert.deepEqual` from
+  node:assert/strict treats two failure Results equal when their `ValidationError`s
+  have the same message, and unequal when the messages differ.
