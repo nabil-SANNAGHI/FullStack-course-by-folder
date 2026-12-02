@@ -1283,3 +1283,18 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   (budget). Glossed beyond the list: job, I/O, libuv ("a C library"), denial of
   service (plain words). Later sections may cite "a promise holds a later value" as
   the 1.6.2 preview of promises.
+- 1.6.3 (2026-12-02): 551 prose words (ceiling 560). Examples (each run five times,
+  identical; test durations vary): promise-basics.mts (`executor runs now`, `after
+  constructor`, `Promise { 1 }`, `Promise { <pending> }`, `false Promise { <pending> }`,
+  `executor throw became: Error: inside executor`, `next fulfilled with 2`),
+  supplier-chain.mts (run 1 `imported 2450 minor units`; run 2 `import stopped: Error:
+  supplier error on page p2`), promise-what-ifs.mts (`late then: next line` before
+  `late then: callback ran`; `thenable: then called`, `thenable: adopted 42`;
+  `rethrow: logged Error: save failed`, `rethrow: still rejected Error: save failed`;
+  `no return: next step got undefined` before `no return: inner save done`),
+  lost-rejection.mts (`import (fixed) failed: Error: save failed for A-1`, `import
+  (broken) finished`, `Error: save failed for A-1`, `Node.js v26.14.0`, `exit code:
+  1`), no-return.test.mts (both tests `✔`, `after the test ended`; the file exits 1).
+  Glossed: executor, reaction, flattening, promisifying (code comment), exit code
+  (first use here; 1.6.4 may cite Section 1.6.3), `Promise<number>` type argument.
+  The states table is in. `Promise.resolve(promise)` left out (budget).

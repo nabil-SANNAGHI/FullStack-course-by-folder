@@ -4741,3 +4741,23 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
 - The optional "what goes where" table is left out to stay under the 520-word ceiling;
   Figure 1.6.1 and the prose carry the same mapping. The Part 01 review may add it if
   budget allows.
+
+## 2026-12-02 — Section 1.6.3 promises
+
+- Glossary: the Part plan's row "promise (pending, fulfilled, rejected; settled);
+  thenable" is split into two rows, "promise (pending, fulfilled, rejected; settled)"
+  and "thenable".
+- lost-rejection.mts runs the fixed chain first, then the broken one, so the fixed
+  line prints before the unhandled rejection ends the process (one file instead of a
+  broken/fixed pair). The two-command capture's `grep` pattern adds `import` to show
+  the scripts' own lines.
+- The testing paragraph uses a fifth example, examples/1.6/no-return.test.mts (not
+  in the plan's list): an un-returned promise lets a wrong expectation pass (both
+  tests `✔`; node:test notes activity "after the test ended" and the file exits 1).
+  It is a deliberate bug demo; no script runs example tests, so its exit code 1 breaks
+  nothing. The output is filtered with `grep -oE` to keep lines within 90 characters.
+- The thenable what-if types its callback's return as `unknown`: a non-generic
+  `then` method does not match `PromiseLike<T>` (tsc TS2345 in a probe), and typing it
+  properly needs generics (Chapter 1.11).
+- The executor-throw and `Promise.resolve(promise)` probes: the first is shown in
+  promise-basics.mts; the second is left out for budget.
