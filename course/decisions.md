@@ -5117,3 +5117,26 @@ Key.
 - Glossary: two rows (retry with exponential backoff (code level); jitter, allowed by
   the plan). No `::: version` box: nothing new is version-sensitive.
 
+## 2026-12-02 — Section 1.7.7 (explicit resource management)
+
+- Glossary: the Part plan's combined row is split into four rows (allowed by the
+  chapter plan): "explicit resource management; `using` / `await using`", "`Symbol.dispose`
+  / `Symbol.asyncDispose` (disposable)", "`DisposableStack` (`AsyncDisposableStack`)",
+  "`SuppressedError`". Resource, disposable and lease are glossed inline, not bold, no
+  rows (plan: "glossed inline, no rows").
+- Verified on 2026-12-02 (plan's "not verified yet" items): the run-time error for
+  `using` a value without `[Symbol.dispose]` is `TypeError: Symbol(Symbol.dispose) is
+  not a function` (Node.js 26.14.0; broken/using-not-disposable.mts catches and prints
+  it); MDN's compat data for `using` lists Chrome/Edge 134 and Firefox 141, no Safari
+  (`baseline: false`); the section's version note says only "not Baseline (Safari lacks
+  it)", matching 1.7.1's box. nodejs.org/api/fs: `filehandle[Symbol.asyncDispose]()`
+  added v20.4.0, no longer experimental v24.2.0; `fs.mkdtempDisposableSync` added
+  v24.4.0. The v24.0.0 release notes list "src: enable explicit resource management".
+  The version note leaves out `lib` esnext.disposable (a `lib` term, explained in the
+  lab, Section 1.7.8).
+- masked-error.mts wording: `brokenSave: Error: close failed`; fixed with `using`:
+  `fixedSave: SuppressedError: ...`, `error: Error: close failed`, `suppressed: Error:
+  save failed`. The step 7 fix keeps both errors; the plan's "close d failed" wording
+  is used in using-basics.mts.
+- The `_` binding convention appears first in using-basics.mts (`_c`, `_d`, with a code
+  comment) and again in lease.mts (`_lease`).

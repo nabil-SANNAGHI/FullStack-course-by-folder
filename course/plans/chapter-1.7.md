@@ -1432,4 +1432,19 @@ section relies on.)
   everything: 3 calls`, `classified: 1 call`, `retry 20, no cap: 52428800 ms = 14.6
   h`, `3600 calls per hour`), retry-duplicate.mts (`no key: charges recorded: 2`,
   `idempotency key: charges recorded: 1`).
-
+- 2026-12-02 (1.7.7): saved files for citations: using-basics.mts (`open a`, `open
+  b`, `work with a b`, `close b`, `close a`; `open c`, `close c`, `caught Error: body
+  failed`; `SuppressedError: An error was suppressed during disposal`, `error: Error:
+  close d failed | suppressed: Error: body failed`; `open e`, `stack disposed after
+  move: true`, `work with a pair, disposed: false`, `deferred cleanup`, `close e`),
+  export-file.mts (`id,total`, `A-1001,2500`, `good: temp folder exists after the
+  block: false`, `bad: ValidationError: negative total in A-1002`, `bad: temp folder
+  exists after the block: false`), lease.mts (`acquired S-1`, `importing S-1`,
+  `released S-1`, `saved 2`; S-9 released before `caught Error: feed S-9 is down`),
+  using-what-ifs.mts (`open e`, `close e`, `returning e`; `no handle, no error`; `first
+  page 1`, `generator cleanup`; `open g`, `body g`, `close g`), masked-error.mts
+  (`brokenSave: Error: close failed`; `fixedSave: SuppressedError: ...` with `error:
+  Error: close failed`, `suppressed: Error: save failed`),
+  broken/using-not-disposable.mts (TS2850; run: `TypeError: Symbol(Symbol.dispose) is
+  not a function`). Section 1.7.9's clinic item 1 (early release without `return
+  await`) is forward-referenced from the trade-offs.
