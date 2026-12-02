@@ -1183,3 +1183,11 @@ unverified or drop it):
   (broken/readonly-sort.mts). Later sections can cite examples/1.5/sorting.mts
   (stability `[ 'c', 'b', 'a' ]`) and array-what-ifs.mts; `forEach` and `reduce`
   appear in array-methods.mts. Text order shown with ASCII words, no `éclair`.
+- 1.5.3 (2026-12-02): 569 prose words. examples/tsconfig.json has the temporary `lib`
+  override (with a `"//"` note); the 1.5.7 lab removes the `compilerOptions` block and
+  the note. Probed: an array argument to `difference` gives tsc `TS2345: Argument of
+  type 'string[]' is not assignable to parameter of type 'ReadonlySetLike<unknown>'.`
+  (broken/set-array.mts). Later sections can cite map-set-basics.mts (Object.keys vs
+  Map order, JSON `{}`), catalog-sets.mts (Set methods, `Map.groupBy`, counts) and
+  map-set-what-ifs.mts (`assert.deepEqual` on Maps and Sets).
+

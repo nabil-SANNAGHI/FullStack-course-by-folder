@@ -4580,3 +4580,26 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
   string order; the mutation half stays Section 1.2.5's.
 - `push`, `pop`, `shift`, `unshift`, `fill` are listed as mutating without their own
   examples (580-word ceiling); `splice` is explained through its row in the table.
+
+## 2026-12-02 — Section 1.5.3 choices
+
+- examples/tsconfig.json gains `"compilerOptions": { "lib": ["es2025",
+  "esnext.temporal"] }` and a `"//"` key saying it is temporary until Section 1.5.7
+  moves `lib` to acme-orders/tsconfig.json (chapter plan section 3, clarification 1).
+  Verified: `npm run typecheck:examples` passes, and `npx tsc -p` of every
+  examples/*/broken directory printed byte-identical output before and after (only
+  examples/1.5/broken gained the new set-array.mts lines).
+- A fourth example file, map-set-what-ifs.mts, holds the what-ifs (re-set order,
+  delete-then-add, array and Map arguments to `difference`, `assert.deepEqual` on Maps,
+  Sets, `Object.entries` of a grouped object, and the failing grouped-object compare),
+  so every claim in the testing paragraph comes from a saved run.
+- broken/set-array.mts is used: tsc reports TS2345 `ReadonlySetLike<unknown>`; the
+  `grep set-array` capture shows the first two lines (tsc's indented third line, naming
+  the missing `has` and `size`, has no file name and is not matched).
+- `Object.groupBy` is shown on order totals (large/small) so its printed result stays
+  short; `Map.groupBy` groups the order rows by status. The plan's catalog probe sets
+  are used with tenant names (A `{MUG, PEN, CAP}`, B `{PEN, HAT}`) and a master catalog
+  for the subset/superset checks.
+- The `Record<string, number>` row and `ReadonlyMap` are not used (ceiling);
+  `ReadonlySet` is glossed in a code comment. The `constructor` dictionary bug is left
+  to Section 1.5.9 as planned.
