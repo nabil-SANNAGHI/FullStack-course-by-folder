@@ -4852,3 +4852,13 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
 - Starter outputs and solution shapes are in course/plans/chapter-1.6.md, "Exercise
   solution notes (1.6.10)"; the probe solutions were deleted and are recreated by the
   1.6.14 writer.
+
+## 2026-12-02 — Section 1.6.12 choices
+
+- No saved file showed that `Promise.all`'s other operations keep running after it
+  rejects (Section 1.6.5 states it in prose), so quiz question 3 is backed by a new
+  file, examples/1.6/quiz/all-keeps-running.mts (real timers 20 ms and 60 ms apart,
+  event order only), not shown in Section 1.6.12; the 1.6.14 writer quotes it.
+- Question 9's counterfactual (numbers taken after the `await` would follow save
+  completion order) has no saved run; the answer notes tell the 1.6.14 writer to state
+  it as reasoning or leave it out.
