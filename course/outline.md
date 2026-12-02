@@ -9,9 +9,65 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 01 — JavaScript & TypeScript (book/01-javascript-typescript/)
 
 - 1.1 Values, Scope & Closures
+  - 1.1.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.1.01-why-this-matters.md
+  - 1.1.2 Values: primitives and references (core) -> 1.1.02-values-primitives-references.md
+  - 1.1.3 Bindings: let, const, var, hoisting and the temporal dead zone (core) -> 1.1.03-bindings-hoisting-tdz.md
+  - 1.1.4 Scope, lexical scope and the scope chain (core) -> 1.1.04-scope-and-scope-chain.md
+  - 1.1.5 Closures (core) -> 1.1.05-closures.md
+  - 1.1.6 Stale closures (core) -> 1.1.06-stale-closures.md
+  - 1.1.7 Testing with node:test and node:assert/strict (core) -> 1.1.07-node-test.md
+  - 1.1.8 Guided lab: per-tenant order numbers (guided lab) -> 1.1.08-lab-order-numbers.md
+  - 1.1.9 Common mistakes and debugging clinic (debugging clinic) -> 1.1.09-debugging-clinic.md
+  - 1.1.10 Exercises (exercises) -> 1.1.10-exercises.md
+  - 1.1.11 Interview questions (interview) -> 1.1.11-interview.md
+  - 1.1.12 Self-check quiz (quiz) -> 1.1.12-quiz.md
+  - 1.1.13 Summary, cheat sheet and further reading (summary) -> 1.1.13-summary.md
+  - 1.1.14 Answer Key (answer key) -> 1.1.14-answer-key.md
 - 1.2 Functions, "this" & Functional Techniques
+  - 1.2.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.2.01-why-this-matters.md
+  - 1.2.2 Functions as values: first-class functions, higher-order functions and callbacks (core) -> 1.2.02-functions-as-values.md
+  - 1.2.3 How "this" is decided: the binding rules, call, apply and bind (core) -> 1.2.03-this-binding-rules.md
+  - 1.2.4 Arrow functions and lexical "this" (core) -> 1.2.04-arrow-functions-lexical-this.md
+  - 1.2.5 Pure functions and side effects (core) -> 1.2.05-pure-functions-side-effects.md
+  - 1.2.6 Composition, currying and partial application (core) -> 1.2.06-composition-currying.md
+  - 1.2.7 Debounce and throttle (core) -> 1.2.07-debounce-throttle.md
+  - 1.2.8 Guided lab: pure pricing rules (guided lab) -> 1.2.08-lab-pricing-rules.md
+  - 1.2.9 Common mistakes and debugging clinic (debugging clinic) -> 1.2.09-debugging-clinic.md
+  - 1.2.10 Exercises (exercises) -> 1.2.10-exercises.md
+  - 1.2.11 Interview questions (interview) -> 1.2.11-interview.md
+  - 1.2.12 Self-check quiz (quiz) -> 1.2.12-quiz.md
+  - 1.2.13 Summary, cheat sheet and further reading (summary) -> 1.2.13-summary.md
+  - 1.2.14 Answer Key (answer key) -> 1.2.14-answer-key.md
 - 1.3 Objects, Prototypes, Classes & Proxies
+  - 1.3.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.3.01-why-this-matters.md
+  - 1.3.2 Properties in depth: descriptors, getters and setters (core) -> 1.3.02-properties-descriptors-accessors.md
+  - 1.3.3 Prototypes and the prototype chain (core) -> 1.3.03-prototypes.md
+  - 1.3.4 Classes: constructors, inheritance and static members (core) -> 1.3.04-classes.md
+  - 1.3.5 Private state: #private fields and TypeScript modifiers (core) -> 1.3.05-private-state.md
+  - 1.3.6 Immutability: Object.freeze, shallow and deep copies (core) -> 1.3.06-immutability-copies.md
+  - 1.3.7 Proxies, Reflect and traps (core) -> 1.3.07-proxies-reflect.md
+  - 1.3.8 Guided lab: the Order class and a read-only view for plugins (guided lab) -> 1.3.08-lab-order-class.md
+  - 1.3.9 Common mistakes and debugging clinic (debugging clinic) -> 1.3.09-debugging-clinic.md
+  - 1.3.10 Exercises (exercises) -> 1.3.10-exercises.md
+  - 1.3.11 Interview questions (interview) -> 1.3.11-interview.md
+  - 1.3.12 Self-check quiz (quiz) -> 1.3.12-quiz.md
+  - 1.3.13 Summary, cheat sheet and further reading (summary) -> 1.3.13-summary.md
+  - 1.3.14 Answer Key (answer key) -> 1.3.14-answer-key.md
 - 1.4 Types, Coercion, Numbers, Strings & Dates
+  - 1.4.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.4.01-why-this-matters.md
+  - 1.4.2 Primitive types, typeof and symbols (core) -> 1.4.02-primitives-typeof-symbols.md
+  - 1.4.3 Type coercion and equality (core) -> 1.4.03-coercion-equality.md
+  - 1.4.4 Numbers: IEEE 754 doubles, safe integers and BigInt (core) -> 1.4.04-numbers-bigint.md
+  - 1.4.5 Money: minor units, rounding policies and Intl.NumberFormat (core) -> 1.4.05-money-rounding.md
+  - 1.4.6 Strings: code units, code points and graphemes (core) -> 1.4.06-strings-unicode.md
+  - 1.4.7 Dates and time: Temporal, time zones and Intl.DateTimeFormat (core) -> 1.4.07-dates-temporal.md
+  - 1.4.8 Guided lab: a shared money module and business dates (guided lab) -> 1.4.08-lab-money-dates.md
+  - 1.4.9 Common mistakes and debugging clinic (debugging clinic) -> 1.4.09-debugging-clinic.md
+  - 1.4.10 Exercises (exercises) -> 1.4.10-exercises.md
+  - 1.4.11 Interview questions (interview) -> 1.4.11-interview.md
+  - 1.4.12 Self-check quiz (quiz) -> 1.4.12-quiz.md
+  - 1.4.13 Summary, cheat sheet and further reading (summary) -> 1.4.13-summary.md
+  - 1.4.14 Answer Key (answer key) -> 1.4.14-answer-key.md
 - 1.5 Collections, Iterators & Generators
 - 1.6 Asynchronous JavaScript: Event Loop, Promises & Async/Await
 - 1.7 Error Handling, Cancellation & Resource Management

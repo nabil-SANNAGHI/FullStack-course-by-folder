@@ -3581,3 +3581,853 @@ target as the 2026-11-18 budget decision allows.
   at https://nabil-sannaghi.github.io/FullStack-course-by-folder/ a few minutes later.
 - Long Parts can run as cloud sessions (`claude --cloud`) so work continues while the
   author's Mac is off; all state is in committed files, so any session can resume.
+
+## 2026-12-01 — Part 01 plan (draft, awaiting approval)
+
+Plan: course/plans/part-01.md. Key decisions:
+
+- Chapter order unchanged (1.1-1.12); TypeScript chapters stay last. Chapters 1.1-1.9
+  use a small TypeScript subset with one-line explanations (annotations, object shapes
+  with `type`/`interface`, literal unions, `as const`, `import type`, type arguments to
+  built-in generics, `unknown` checked with JavaScript checks, `if (result.ok)` on the
+  1.7 Result type). They avoid declaring generics, conditional/mapped/template literal
+  types, utility types beyond reading `Record`/`ReadonlyArray`, type predicates,
+  `never` checks, `satisfies`, `as`/`!` assertions, branded types and declaration
+  files until 1.10-1.12. Enums, value namespaces, parameter properties and decorators
+  never appear in runnable code (`erasableSyntaxOnly`).
+- Ownership moves required by the Part 02 review: side effect to 1.2; bundle and chunk
+  to 1.8; schema to 1.12. Additional choices: 1.12 owns type guards (type predicates)
+  and assertion functions, because Section 2.4.7 cites "A type guard (Chapter 1.12)";
+  1.10 owns narrowing and discriminated unions. 1.4 owns "type coercion" (JavaScript
+  sense); the Part 01 review renames the 2.8.6 row "coercion (schema sense)". 1.6 owns
+  the general async "race condition"; 2.4.3 keeps its effect-specific row.
+- Not re-owned (stay with their Part 02 owner, mentioned in Part 01 with a forward
+  reference): memoization and shallow comparison (2.10.3), immutable update and
+  structural sharing (2.3.4), code splitting (2.7.6), Vite (2.1.7), tsx (2.1.2),
+  Standard Schema, issue (Zod), coercion (schema sense) (2.8.6), Immer (2.9.6).
+  Moving memoization to 1.2 (as was done for side effect) is open for the author.
+- Part 01 must teach every topic Part 02 cites at chapter level (list in the plan,
+  section 1); the Part 01 review turns those references into section references and
+  marks Part 02's refreshers (2.1.6, 2.7.6, 2.8.6) with "see Section 1.x.y".
+- Lab arc: the framework-free domain core in acme-orders/src/ (`.mts`), no files under
+  web/. Milestones: order numbers (1.1), pure pricing (1.2), Order class and read-only
+  Proxy view (1.3), shared money and business dates (1.4), order index and generator
+  pagination (1.5), async batch import (1.6), errors, retry, cancellation and
+  `await using` lock (1.7), public API, exports/imports and `build:core` bundle (1.8),
+  LRU and WeakMap caches plus a benchmark (1.9), branded ids and the order state union
+  (1.10), Result, typed event bus and generic utilities (1.11), Zod input validation,
+  a declaration file and declaration emit (1.12). Part 01 review adds a refactor note
+  pointing web/src/domain/ at src/domain/money.mts.
+- tsconfig `lib` changes: es2024 to es2025 in the 1.5 lab, esnext.disposable added in
+  1.7 (esnext.error if `Error.isError` is used). Probed 2026-12-01 with both applied:
+  `npm run typecheck` (web/tsconfig.json sets its own lib) and typecheck:examples pass;
+  reverted after the probe.
+- Word budget 78,600 prose words: 6,600 per chapter, 6,300 for 1.5 and 1.9, following
+  the 2026-11-19 planning rules (about 6,600 target, section budgets as ceilings,
+  10-question interviews).
+- Versions: every row Part 01 relies on was verified under 30 days ago, so none was
+  re-verified or changed. Observed: Node.js 26.14.0 (2026-11-30) is newer than the
+  26.13.1 pin and is what the cloud session runs; pin kept pending the author's
+  decision (bump, or run Part 01 on 26.13.1). Note added to course/versions.md.
+
+## 2026-12-01 — Part 01 plan approved; fully automatic mode for Part 01
+
+- The author wrote in this session: "You don't need my approved just continue i will
+  check everythink well you progress". The Part 01 plan is approved and every Part 01
+  chapter plan is approved automatically (recorded in course/progress.md).
+- Node.js pin moved from 26.13.1 to 26.14.0 (released 2026-11-30, LTS "Lithium", same
+  V8 14.6.202.34; https://nodejs.org/dist/index.json checked 2026-12-01), because the
+  sessions writing Part 01 run 26.14.0 and examples must print real output.
+- Memoization stays owned by Section 2.10.3; Chapter 1.2 may mention it with a forward
+  reference. Reason: Part 02 already teaches and relies on that definition; moving it
+  would rewrite a complete Part for no reader benefit.
+- nvm lives at /opt/nvm/nvm.sh in cloud sessions: `source /opt/nvm/nvm.sh && nvm use 26`.
+
+## 2026-12-01 — Chapter 1.1 plan (approved automatically)
+
+Plan: course/plans/chapter-1.1.md. Sections (book/01-javascript-typescript/): 1.1.1 Why
+this matters, objectives and prerequisites; 1.1.2 Values: primitives and references;
+1.1.3 Bindings: let, const, var, hoisting and the temporal dead zone; 1.1.4 Scope,
+lexical scope and the scope chain; 1.1.5 Closures; 1.1.6 Stale closures; 1.1.7 Testing
+with node:test and node:assert/strict; 1.1.8 Guided lab: per-tenant order numbers;
+1.1.9 Common mistakes and debugging clinic; 1.1.10 Exercises; 1.1.11 Interview
+questions; 1.1.12 Self-check quiz; 1.1.13 Summary, cheat sheet and further reading;
+1.1.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). No deviation from
+  course/plans/part-01.md. Placement choices: node:test and node:assert/strict (owned by
+  1.1) get their own short core section (1.1.7) before the lab, because the lab and the
+  exercises need them; stale closure gets its own section (1.1.6) because Part 02 cites
+  "closures and stale captured values" and its definition must make Sections 2.1.1,
+  2.3.3 and 2.4.3 true (a closure keeps bindings; each render's `const` is a new
+  binding). The "TypeScript you will see" box is a `::: tip` in 1.1.1 (about 180 words
+  of its 500).
+- Terms owned exactly as in part-01.md section 3: primitive value, object value
+  (reference), copy by value vs copy of a reference (1.1.2); binding (`let`, `const`,
+  `var`), hoisting, temporal dead zone (1.1.3); scope, lexical scope, scope chain
+  (1.1.4); closure (1.1.5); stale closure (1.1.6); node:test, node:assert/strict
+  (1.1.7). Optional rows (writer decides and logs): shadowing, strict mode, environment
+  record.
+- Budget 6,600 prose words: 1.1.1 500, core 3,000 (550, 550, 500, 600, 450, 350), lab
+  500, clinic 350, exercises 200, interview 1,000, quiz 150, summary 200, Answer Key
+  700 (ceiling 770). Section budgets are ceilings.
+- Lab: creates acme-orders/src/orders/order-number.mts (`createOrderNumberSource`,
+  `createTenantOrderNumbers`, closure-held counters, a `Map` of sources per tenant, no
+  module-level mutable state, `RangeError` for a bad `start`) and its test; no
+  package.json, tsconfig or web/ change. Prototype probed 2026-12-01 and deleted:
+  `npm test` 115 tests (baseline 112) and `npm run typecheck` pass.
+- Toolchain: compile errors from examples/1.1/broken/ (tsconfig extends
+  ../../tsconfig.json; a config outside the repository cannot find `node` types,
+  TS2688). Probes recorded in the plan, section 6: TDZ and const messages, `var` loop
+  `[ 3, 3, 3 ]`, module `var` not on globalThis, TS2448/TS2454/TS2588, the `switch`
+  TDZ that tsc accepts (clinic), node:test failure output for shared module state.
+
+## 2026-12-01 — Section 1.1.1 writing choices
+
+- The "TypeScript you will see" box is written as two prose paragraphs inside the
+  `::: tip`, one sentence per feature, instead of a bulleted list: with the seven
+  objective bullets, a list would have pushed the section past the 25% bullet limit.
+  Content matches course/plans/chapter-1.1.md section 1 and part-01.md section 4.
+- The version box drops the optional "ECMAScript 2015" sentence (chapter plan section
+  5 allows dropping it when not cited) and keeps one version fact: type stripping is on
+  by default in Node.js 26 (`process.features.typescript` printed `strip` on 26.14.0).
+
+## 2026-12-01 — Section 1.1.2 writing choices
+
+- examples/1.1/tenant-defaults.mts uses two functions, `sharedSettingsFor` (the bug:
+  returns the one defaults object) and `copiedSettingsFor` (the fix: spread), instead of
+  editing one `settingsFor`, so bug, fix and shallow-copy limit run in one file with one
+  output; the bug half undoes its edit before the fix half runs.
+- examples/1.1/same-contents.mts shows the "same contents" mistake with both
+  `Array.prototype.includes` and `===` (a cart duplicate check, the realistic form of the
+  bug); the fix compares `sku` with `some` and an arrow function (one-phrase forward
+  reference to Chapter 1.2). The text says only that `includes` "also compares objects by
+  identity"; its exact algorithm (SameValueZero) is left to Chapter 1.4.
+- "binding" is used before Section 1.1.3 defines it, glossed at first use as a name's
+  slot with a cross-reference to Section 1.1.3. No optional glossary rows added
+  (value, mutation, identity glossed inline, per the chapter plan).
+
+## 2026-12-01 — Section 1.1.3 writing choices
+
+- examples/1.1/hoisting.mts reads each binding early through a small `show(label, read)`
+  helper (arrow functions, one-phrase forward reference to Chapter 1.7 for try/catch)
+  instead of direct top-level reads, because tsc 6.0.3 rejects direct early reads in
+  the type-checked examples folder (TS2448/TS2454 for `let`/`const`, and TS2454 even
+  for the early `var` read). The direct top-level read is shown as a compile error
+  from examples/1.1/broken/tdz-read.mts, as the plan's what-if requires. The file also
+  prints `"legacyRate" in globalThis` (`false`) to back the module half of the
+  `var`/global-object claim; the classic-script half is stated from MDN's `var` page
+  and was probed with `vm.Script(...).runInThisContext()` (`var` -> `true`, `let` ->
+  `false`), not shown in the book.
+- The runtime `const` reassignment (TypeError) lives in
+  examples/1.1/broken/const-reassign.mts, run with `node` (type stripping does not type
+  check), so one file gives both the run-time TypeError and the TS2588 compile error
+  without a `@ts-expect-error` comment in the typed examples. checkout-config.mts
+  therefore shows only the time-not-position point.
+- No optional glossary rows added; global object / `globalThis` glossed inline.
+
+## 2026-12-01 — Section 1.1.4 writing choices
+
+- Module-state demonstration uses three files: examples/1.1/module-state-counter.mts
+  (the module-level `let`), module-state-reports.mts (a second importer) and
+  module-state.mts (entry point, importing both), so two importers visibly share one
+  counter in one run.
+- The block-scope and implicit-global what-ifs live in
+  examples/1.1/broken/out-of-scope.mts, run with `node` (runtime `ReferenceError`s) and
+  captured with tsc (TS2304), because the typed examples folder rejects both reads. The
+  "top-level `var` in a module is not on `globalThis`" what-if refers back to the
+  `false` printed by hoisting.mts in Section 1.1.3 instead of a new run.
+- The ECMAScript term "Environment Records" is not named: tc39.es (and MDN) were not
+  reachable from this session, and the chapter plan allows naming spec terms only as
+  verified. The scope chain is taught in plain words only.
+- Optional glossary rows added: shadowing, and "strict mode (JavaScript)" (qualified to
+  keep it apart from the existing React "Strict Mode" row, Section 2.1.6). No
+  environment record row.
+
+## 2026-12-01 — Section 1.1.5 writing choices
+
+- tc39.es was reachable in this session, so the spec model is named once in plain
+  words: "Environment Records" (the section title), the function object's
+  `[[Environment]]` internal slot ("the Environment Record that the function was closed
+  over") and CreatePerIterationEnvironment for `for (let ...)`, all checked on
+  https://tc39.es/ecma262/ on 2026-12-01. Section numbers are not quoted because they
+  change between editions.
+- No environment record glossary row: the term is used once, in the closure
+  definition; factory function and encapsulation are glossed inline without rows.
+- The loop what-if and the interview answer refer back to the output of
+  examples/1.1/var-loop.mts in Section 1.1.3 instead of re-pasting it (chapter plan).
+- The interview callout holds only the question; its answer is the prose paragraph
+  right after it, as the plan requires.
+
+## 2026-12-01 — Section 1.1.6 writing choices
+
+- The word "getter" is not used: getter/setter is owned by Chapter 1.3 (part-01.md
+  section 3), so the live-read fix is described as "a function returning the current
+  value" (`() => currentRates`).
+- Two example files beyond the plan's stale-vat.mts and price-quoter.mts:
+  stale-whatif.mts (mutating the captured object; the rate as an argument) and
+  stale-debug.mts (the step 7 debugging walkthrough, logging the captured value next to
+  the current one), so each step has its own real output.
+- The testing implication refers to price-quoter.mts (configuration changed between two
+  calls, plain output) and to Section 1.1.7 for node:test; no test file here.
+
+## 2026-12-01 — Section 1.1.7 writing choices
+
+- counter.mts prints on import, so examples/1.1/counter-lib.mts exports a copy of its
+  `makeCounter` factory without output; counter.test.mts imports it.
+- Three separate test files instead of one with a flag: shared-state.test.mts and
+  equal-objects.test.mts fail on purpose (each says so in a comment); no npm script runs
+  examples/ tests (the root package.json has no `test` script).
+- Failing runs are trimmed with `grep` in the shown command (test lines plus the
+  comparison or error line), so the pasted output is exactly what the command prints;
+  `| head` was rejected because it makes node:test die with EPIPE.
+- Checked on nodejs.org/docs/latest-v26.x/api (test.md, cli.md, assert.md) on
+  2026-12-01: process isolation is the default (`--test-isolation=process`), tests in one
+  file run in one process, default patterns include `**/*.test.{cts,mts,ts}` unless
+  `--no-strip-types`, `--test-concurrency` defaults to `os.availableParallelism() - 1`,
+  `--test-randomize`/`--test-random-seed` added in v26.1.0 (Stability 1.0, early
+  development), `--test-name-pattern` stable; strict-mode `assert.equal` is an alias of
+  `assert.strictEqual` (`Object.is`), legacy mode uses `==`. The order-change what-if
+  uses `--test-random-seed=1`, which reverses the two tests on Node 26.14.0.
+
+## 2026-12-01 — Section 1.1.8 writing choices
+
+- The lab keeps the plan's API names unchanged. `prefix` is copied into a `const` at
+  creation and the text calls it a deliberate snapshot (contrast with Section 1.1.6).
+- Steps 2 and 3 show real output with `node --input-type=module -e '...'` run from
+  acme-orders/, importing src/orders/order-number.mts, instead of a demo script: the
+  plan lets the lab create only the module and its test, and examples/ may not import
+  acme-orders code. `--input-type` checked on nodejs.org/docs/latest-v26.x/api/cli.html.
+- Five lab tests (112 -> 117 in `npm test`); the RangeError cases share one test with a
+  `for...of` over `[0, -1, 1.5]`.
+- acme-orders/README.md stays unchanged (plan section 3 left it to the writer).
+
+## 2026-12-01 — Section 1.1.10 exercises
+
+- Six exercises as planned (ex-copy-cart, ex-loop-handlers, ex-id-generator, ex-promo,
+  ex-tenant-numbers, ex-scope-sim), solutions in examples/1.1/solutions/; probe results
+  in course/plans/chapter-1.1.md under "Exercise solution notes (1.1.10)".
+- ex-loop-handlers uses a `let` declared before the loop (the Section 1.1.9 case), so
+  the bug is not the `var` puzzle already solved in 1.1.3 and 1.1.5.
+- The scope simulator's `Slot` is an interface with an `initialized` boolean, not a
+  discriminated union, to stay inside the chapter's TypeScript subset.
+- Challenge 1 is a new `createTenantNumbers(prefixFor)` returning `{ next, restore,
+  reset }` with a private `Map<string, number>`, not an extension of the lab file
+  (examples never import acme-orders).
+
+## 2026-12-01 — Section 1.1.11 interview
+
+- The ten planned questions fit the 1,000-word ceiling only with 80-81-word answers
+  (counted with scripts/word-count.mjs's rule: tokens containing a letter or digit), a
+  one-line intro ("Follow-up notes: Section 1.1.14.") and short follow-ups. The section
+  lands at exactly 1,000 prose words.
+- Follow-up notes for 1.1.14 are in course/plans/chapter-1.1.md under "Interview
+  follow-up notes (1.1.11)".
+
+## 2026-12-01 — Chapter 1.1 review: author decisions (delegated to the orchestrator)
+
+- Item 9, minor units: the phrase is explained in prose at its first use in the chapter
+  (Section 1.1.6, "A quoter that survives a reload": "minor units, the smallest unit of
+  a currency such as cents (Chapter 1.4)"); the later use in the Answer Key's
+  ex-promo.mts comment stays as is. part-01.md term ownership is unchanged.
+- Item 10, exercises that "fix" code the reader does not have: starter files with the
+  broken code are added under examples/1.1/exercises/ (ex-copy-cart.mts,
+  ex-loop-handlers.mts, ex-promo.mts; type-checked by typecheck:examples, each runs and
+  prints the buggy behavior the Answer Key shows). Section 1.1.10 names each file and
+  says to copy it into solutions/; the Answer Key says the three solutions start from
+  them and that the starter's `createDiscounter` becomes `createStaleDiscounter`. The
+  1.1.10 ceiling rises from 200 to 220 prose words (course/plans/chapter-1.1.md).
+- Item 11, minor glosses added at first use: `10_000` numeric separator (comment in
+  lexical-scope.mts, 1.1.4), `Number.isInteger` (comment in shared-state-fixed.test.mts,
+  1.1.7), `label.name` (comment in clinic-switch-tdz.mts, 1.1.9), "regular expression
+  (a text pattern)" (1.1.7); 1.1.14 follow-up 8 re-wrapped. Comment-only file changes;
+  outputs re-run and unchanged apart from test durations.
+
+## 2026-12-01 — Chapter 1.2 plan (approved automatically)
+
+Plan: course/plans/chapter-1.2.md. Sections (book/01-javascript-typescript/): 1.2.1 Why
+this matters, objectives and prerequisites; 1.2.2 Functions as values: first-class
+functions, higher-order functions and callbacks; 1.2.3 How "this" is decided: the
+binding rules, call, apply and bind; 1.2.4 Arrow functions and lexical "this"; 1.2.5
+Pure functions and side effects; 1.2.6 Composition, currying and partial application;
+1.2.7 Debounce and throttle; 1.2.8 Guided lab: pure pricing rules; 1.2.9 Common
+mistakes and debugging clinic; 1.2.10 Exercises; 1.2.11 Interview questions; 1.2.12
+Self-check quiz; 1.2.13 Summary, cheat sheet and further reading; 1.2.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). No deviation from
+  course/plans/part-01.md. Placement choices: `call`, `apply` and `bind` share 1.2.3
+  with the `this` rules (they are the explicit rule); arrow functions get their own
+  section after the rules; debounce and throttle come last (the only core section that
+  needs `setTimeout`, allowed with a one-line explanation by part-01.md section 4).
+- Terms owned exactly as in part-01.md section 3: first-class function, higher-order
+  function, callback (1.2.2); `this` binding rules, `call`/`apply`/`bind` (1.2.3);
+  arrow functions and lexical `this` (1.2.4); pure function, side effect (row moved
+  from 2.1.6 with a compatible definition) (1.2.5); function composition (`pipe`),
+  currying, partial application (1.2.6); debounce, throttle (1.2.7). Memoization stays
+  with Section 2.10.3 (cross-reference only, no `memoize` helper). Dependency injection
+  (Chapter 5.3) and test doubles (Chapter 10.2) are named with forward references only.
+- Lessons of the Chapter 1.1 review applied in the plan: every exercise that fixes or
+  extends code names a starter file in examples/1.2/exercises/ (ex-lost-this.mts,
+  ex-impure-coupon.mts, ex-debounce-plus.mts); a table of inline explanations for every
+  syntax form and API at first use; later-owned terms (prototype, getter, class, minor
+  units, event loop) only with an inline explanation and forward reference; the first
+  broken/ command explains broken/, grep and fold.
+- TypeScript additions within part-01.md section 4 ("function type annotations"): the
+  `this` parameter (`this: Product`) and reading `NodeJS.Timeout`, each with a one-line
+  explanation. `new` on a plain function appears only in broken/ (tsc TS7009), because
+  TypeScript expects classes (Chapter 1.3).
+- Timing: real-timer demos print event order only with wide margins; tests use
+  node:test `mock.timers` (stable since Node.js v23.1.0, checked 2026-12-01), with a
+  version note in 1.2.7.
+- Lab: creates acme-orders/src/lib/pipe.mts (`AmountStep`, `pipe`), src/orders/
+  pricing.mts (`subtotalOf`, curried `amountOff`, `shipping`, `isActive`, pure
+  `priceOrder`, and `createPricer` with injected `now` and `log`) and both tests; no
+  package.json, tsconfig or web/ change. `pipe` is typed on numbers because generics
+  are not declared before 1.11; noted for the 1.11 planner, part-01.md unchanged.
+  Prototype probed 2026-12-01 and deleted: `npm test` 119 tests (baseline 117) and
+  `npm run typecheck` pass.
+- Budget 6,620 prose words: 1.2.1 450, core 3,050 (550, 600, 450, 500, 500, 450), lab
+  500, clinic 350, exercises 220, interview 1,000, quiz 150, summary 200, Answer Key
+  700 (ceiling 770). Section budgets are ceilings.
+
+## 2026-12-01 — Section 1.2.1 version box
+
+The chapter 1.2 version box lists only the pinned versions; the optional sentence on
+language editions (arrow functions ECMAScript 2015, `bind` ECMAScript 5) was dropped
+because the editions were not verified in the session (chapter plan section 5 allows
+dropping it).
+
+## 2026-12-01 — Section 1.2.2 array-method glosses in code comments
+
+To stay within the 550-word ceiling, the inline explanations of `map`, `filter`,
+`reduce` (accumulator, initial value), `forEach` and "predicate" are code comments in
+examples/1.2/order-filters.mts (the chapter plan allows "a clause or a code comment").
+`fn.name`/`fn.length` are not shown. The `reduce` empty-array message, listed as "not
+verified yet" in the chapter plan section 6, was probed on Node.js 26.14.0:
+`TypeError: Reduce of empty array with no initial value`.
+
+## 2026-12-01 — Section 1.2.3 probes and examples
+
+- "`new` beats `bind`" (chapter plan section 6, not verified yet) was probed on Node.js
+  26.14.0 in examples/1.2/broken/new-function.mts: `new` on `Line.bind({ sku:
+  "IGNORED" })` printed `Line { sku: 'CUP' }`; tsc reports TS7009 for both `new`
+  calls. The claim stays in the section.
+- The what-if probes (bound `name`/`length`, partial `bind`, re-binding, `Math.max`
+  with `apply` and spread, `map` thisArg) live in a separate examples/1.2/bind-rules.mts
+  to keep this-rules.mts short. The method-extraction mistake and the TS2684 prevention
+  share one file, examples/1.2/broken/detached-this.mts (a `Cart` with `count(this:
+  Cart)`), instead of the plan's `Product.describe` interface.
+- pricer-callback.mts names the rate `taxBps` and `price` returns the total plus tax,
+  so the outputs are `7200` and `[ 7200, 14400 ]` rather than the plan probe's tax-only
+  `[ 1200, 2400 ]`.
+- Glossary adds the optional row "`this` parameter (TypeScript)" (chapter plan
+  section 2 allows it).
+
+## 2026-12-01 — Section 1.2.4 probes and examples
+
+- Probed on Node.js 26.14.0: `new` on an arrow prints `TypeError: Line is not a
+  constructor` (examples/1.2/broken/arrow-new.mts; tsc TS7009); `call`, `apply` and
+  `bind` on an arrow all keep the original `this` (examples/1.2/arrow-what-ifs.mts);
+  MDN's Arrow functions page states the same.
+- The arrow's lack of `this` is cited from the specification (arrows are created with
+  a lexical `this` mode, OrdinaryFunctionCreate with lexical-this), not shown further.
+- The ECMAScript 2015 edition of arrows could not be confirmed from an allowed source
+  (MDN compat data not reachable), so the section says "before arrow functions
+  existed" and names no edition. `new.target` is not named (it would need its own
+  explanation).
+- The what-ifs and the `arguments` gloss share one extra file,
+  examples/1.2/arrow-what-ifs.mts (not in the plan's example list).
+
+## 2026-12-01 — Section 1.2.5 glossary move and examples
+
+- The "side effect" glossary row moved from 2.1.6 to 1.2.5 (chapter plan section 2):
+  the definition keeps the 2.1.6 meaning (module-level variable, received object,
+  page/DOM, logging, requests) and adds writing a file and the local-mutation
+  exception; "forbidden during render" became the cross-reference "(rendering: Section
+  2.1.6)". Book text of 2.1.6 is unchanged; the Part 01 review adds "see Section 1.2.5".
+- The section text says "changing the page on screen" instead of "touching the DOM",
+  because Part 01 has not defined the DOM (the glossary row keeps "(DOM)").
+- promo-clock.mts prints the impure, clock-reading result (`today:`, `real clock:`)
+  next to the fixed-time results; the promotion ended on 2026-11-30, so those two lines
+  print `false` on every later run and the text says they depend on the day.
+- Extra files beyond the plan's list: examples/1.2/broken/sort-readonly.mts (a
+  `readonly Line[]` parameter rejects `sort`, TS2339) and pricing-edge.test.mts (the
+  fix for the impure counter: pure `priceOrder` plus `createPricer` with an injected
+  recording logger). The impure counter is a node:test file under broken/ so that the
+  failing test is never part of a passing example run; its output is trimmed with
+  `grep` in the shown command.
+
+## 2026-12-01 — Section 1.2.6 probes and examples
+
+- Probed: `pipe(double, addOne)(5)` prints 11 and `compose(double, addOne)(5)` 12;
+  `pipe()(5)` 5. The plan's "reversed pricing pipeline" probe: for subtotal 6000 both
+  orders give 5999 (shipping-first adds 499 to 6499, then SAVE5 takes 500), so the
+  order bug only shows between the threshold and threshold + discount. The section
+  therefore shows the wrong order on 7800 (wrong 7300, free shipping; right 7799) and
+  prints the 6000 case to make the point that typical carts hide the bug.
+- Examples: pipe.mts, pricing-pipeline.mts (6000 -> 5999, 9000 -> 8500, plus the
+  "one more rule" what-if: save10 then save5 on 12000 -> 10500), partial.mts (the
+  `bind(null, ...)` vs arrow what-if, kept in its own file), pipeline-order.mts (the
+  mistake, with the `tap` step the plan allowed), and pricing-pipeline.test.mts (the
+  "pin it with a test" fix: each step alone, plus the order case 7800 -> 7799).
+- `compose` uses `reduceRight`, glossed in a code comment at first use.
+
+## 2026-12-01 — Section 1.2.7 probes and examples
+
+- Debounce and throttle are typed concretely (`(query: string) => void` and
+  `(value: number) => void`), since generics wait for Chapter 1.11. Throttle starts
+  `lastRunMs` at `-Infinity` (glossed in prose and a comment) so the first call runs.
+- Tests use the top-level `mock.timers` from node:test with `reset()` at the end of
+  each test (no `t.mock`, no `afterEach`), matching the plan's `enable`/`tick`/`reset`
+  gloss. Verified on nodejs.org/api/test.html (2026-12-01): MockTimers added in
+  v20.4.0, stable since v23.1.0, `apis` values include `setTimeout` and `Date`.
+  Node.js 22 (the default PATH) still prints an ExperimentalWarning for MockTimers;
+  every output in the section was captured on Node.js 26.14.0, which prints none.
+- Extra file beyond the plan's list: examples/1.2/debounce-what-ifs.mts runs the
+  what-ifs (tick 1 ms short of the wait; a 5 ms wait shorter than the 10 ms keystroke
+  gap) with `mock.timers` in a plain script, so their output is deterministic instead
+  of depending on real-timer margins. The real-time throttle demo (optional) is not
+  shown.
+- The mistake's diagnosis counts wrappers in debounce-per-call.mts (a counter in the
+  handler) instead of logging inside `debounce`, so debounce.mts stays the clean,
+  exported version; the fix points back to debounce-demo.mts.
+- Test output is captured with `--test-reporter=spec` (the default reporter in a
+  terminal; piped output would be TAP) and shown under the command `node --test`.
+- Idempotency is cross-referenced as Chapter 7.3 (its title names idempotency) rather
+  than "Part 07".
+
+## 2026-12-01 — Section 1.2.8 lab design
+
+- Eligibility of a promotion is decided once, on the subtotal (`isActive` and
+  `subtotalMinor >= minSubtotalMinor`), and each eligible promotion becomes the step
+  `amountOff(amountOffMinor)(0)`. Building the step with the promotion's minimum would
+  re-check it against the already discounted amount, so with two stacked promotions the
+  second could skip itself while `applied` still listed it. The policy comment in
+  pricing.mts states: minimums on the subtotal, discounts in policy order, then shipping
+  on the discounted amount.
+- Names refined from the plan: the deps interface is exported as `PricerDeps`; input
+  validation is a private `checkAmount(label, value)` used by `subtotalOf` for both
+  quantity and unit price (non-negative integers; 0 allowed). The log line is
+  `priced N line(s): total T [CODES]` (codes joined with ",").
+- pricing.mts is shown in two excerpts (pure part in Step 3, the edge in Step 4) that
+  together are the whole file; pipe.mts and both test files are shown in full.
+- Production wiring is run (not only shown) with `node --input-type=module -e` and the
+  real clock; its output (6499, no promotion) is stable for any run after 2026-11-30,
+  which the text says.
+- Tests: 2 in pipe.test.mts, 6 in pricing.test.mts; `npm test` 117 -> 125.
+  acme-orders/README.md unchanged.
+
+## 2026-12-01 — Section 1.2.11 word budget
+
+- The plan's 80-100-word model answers, ten question texts and ten follow-ups do not
+  fit together under the 1,000-word ceiling. The ceiling wins (decisions 2026-11-19):
+  every answer is held at 80 words, question texts are shortened without changing what
+  they ask, and each follow-up is a short phrase. The section counts exactly 1,000.
+  Later chapter plans should budget interview sections at about 1,050 words, or ask
+  for 75-90-word answers.
+
+## 2026-12-01 — Section 1.2.14 answer key
+
+- ex-lost-this.mts shows both fixes through one `createCart(fix)` factory, so arrow and
+  `bind` run side by side (as the plan notes describe); the starter's broken line is
+  not kept beside the fix, unlike Chapter 1.1's solutions, to stay within the files'
+  purpose of showing the two fixes.
+- ex-debounce-plus.test.mts resets mock timers in `afterEach` instead of at the end of
+  each test, so a failed assertion cannot leave fake timers enabled for the next test.
+- Test output in the Answer Key uses Chapter 1.1.14's filter (`sed` drops durations,
+  `grep` keeps result and pass/fail lines); the section lands at 768 prose words
+  (ceiling 770) after trimming quiz answers 3 and 8 and the follow-ups 2 and 7.
+- No glossary rows: the section defines no terms. Chapter 1.2 status set to drafted;
+  Next is 1.3.1.
+
+## 2026-12-01 — Chapter 1.2 review: author decision (delegated to the orchestrator)
+
+- Item 9, percentages of minor-unit amounts under the fixed-amount rule: keep the
+  examples (pricer tax in 1.2.3, quiz Q4 and Q7, the ex-bind-this test). Each place that
+  computes a percentage of a cent amount gets a code comment, not prose (to protect the
+  word ceilings): "Inputs chosen to divide evenly; rounding money is taught in Chapter
+  1.4." Quiz Q5 is a prose question with no run, so it has none. Outputs unchanged.
+- Item 6: `### What if we change it?` in 1.2.6 is placed after the base explanation of
+  pricing-pipeline.mts, so the save10 rule and partial.mts sit under it. word-count.mjs
+  counts heading words, so 1.2.6 was trimmed by six words elsewhere.
+
+
+## 2026-12-01 — Chapter 1.3 plan (approved automatically)
+
+Plan: course/plans/chapter-1.3.md. Sections (book/01-javascript-typescript/): 1.3.1 Why
+this matters, objectives and prerequisites; 1.3.2 Properties in depth: descriptors,
+getters and setters; 1.3.3 Prototypes and the prototype chain; 1.3.4 Classes:
+constructors, inheritance and static members; 1.3.5 Private state: #private fields and
+TypeScript modifiers; 1.3.6 Immutability: Object.freeze, shallow and deep copies; 1.3.7
+Proxies, Reflect and traps; 1.3.8 Guided lab: the Order class and a read-only view for
+plugins; 1.3.9 Common mistakes and debugging clinic; 1.3.10 Exercises; 1.3.11 Interview
+questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further reading;
+1.3.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). No deviation from
+  course/plans/part-01.md. Placement: properties and descriptors first (everything
+  later acts on them), then prototypes, classes, private state, immutability and
+  copies, and proxies last (they intercept every operation taught before and break on
+  `#x` fields).
+- Terms owned exactly as in part-01.md section 3 (property descriptor, getter/setter,
+  `Object.defineProperty` in 1.3.2; prototype, prototype chain, `Object.create` in
+  1.3.3; class, `extends`/`super`, static members in 1.3.4; `#x` and the TS modifiers
+  in 1.3.5; immutability, `Object.freeze`, shallow vs deep copy, `structuredClone` in
+  1.3.6; Proxy, trap, Reflect in 1.3.7). "method" is also defined in 1.3.2, because
+  Section 1.2.1 forward-referenced it to Chapter 1.3. Prototype pollution is taught as
+  the security step of 1.3.3. Immutable update and structural sharing stay with
+  Section 2.3.4, Immer with Section 2.9.6.
+- Lessons of the Chapter 1.1 and 1.2 reviews applied: four starter files in
+  examples/1.3/exercises/ for the four fix/extend exercises (1.3.10 ceiling 240); an
+  inline-explanation table that also covers plain words ("handler", "plugin",
+  "snapshot"); later-owned terms (minor units, rounding, `Symbol`, `typeof null`,
+  `any`, generics, `WeakMap`) only glossed with a forward reference; `### What if we
+  change it?` required in every core section; writers leave 10-20 words under each
+  ceiling because headings count; interview planned at 72-78-word answers with
+  questions of at most 12 words and follow-ups of at most 6, about 960-980 words;
+  money examples use integer cents and fixed amounts, no percentages.
+- TypeScript within part-01.md section 4: classes and `private`/`protected`/`readonly`
+  are owned here; type arguments to built-in generics `Record<string, unknown>`,
+  `ProxyHandler<object>` and `new Proxy<OrderSnapshot>(...)`; `Object.create`'s `any`
+  glossed with Chapter 1.10. Parameter properties appear only in broken/ (TS1294 and
+  Node's ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX, both probed).
+- Lab: creates acme-orders/src/orders/order.mts (`Order` class with `#status`,
+  `#lines`, getters, `addLine`/`place`/`cancel`, static `MAX_LINES`, private
+  `#assertDraft`, `snapshot()`, `runPlugin`) and src/lib/read-only-view.mts (deep
+  read-only `readOnlyHandler`) with tests; reuses `subtotalOf` from Section 1.2.8; no
+  package.json, tsconfig or web/ change. Plugins get a proxy of a plain snapshot, not
+  of the instance (private fields fail through a proxy; plugins must not reach
+  `place()`). Clarifications: `TypeError` and `Error` are thrown besides `RangeError`
+  (one-line glosses; Chapter 1.7 replaces them); a generic `readOnlyView<T>` is noted
+  for the Chapter 1.11 planner. Prototype probed 2026-12-01 and deleted: `npm test`
+  133 tests (baseline 125), `npm run typecheck` and `npm run typecheck:examples` pass.
+- Budget 6,630 prose words: 1.3.1 450, core 3,050 (480, 520, 600, 450, 480, 520), lab
+  500, clinic 350, exercises 240, interview 1,000, quiz 140, summary 200, Answer Key
+  700 (ceiling 770). Section budgets are ceilings.
+
+## 2026-12-01 — Section 1.3.2 examples
+
+- define-hidden.mts is kept as its own file (plan allowed merging into descriptors.mts) and a fourth example,
+  examples/1.3/missing-field.mts, holds the step-7 mistakes (missing JSON field; getter-only write), so the
+  what-if and the debugging walkthrough each have real output.
+- The getter-only write is reached through a parameter typed `{ totalMinor: number }` (TypeScript lets a
+  readonly property flow into a mutable type), so the file type-checks without `as` and the runtime
+  TypeError is real. No examples/1.3/broken/ file was needed in 1.3.2; the broken/grep/fold sentence
+  falls to Section 1.3.4 as the plan's toolchain rules allow.
+
+## 2026-12-01 — Section 1.3.3 examples
+
+- The pollution merge copies a nested value with `Object.assign(existing, value)` instead of calling itself
+  recursively: a recursive call needs the narrowed `object` value as `Record<string, unknown>`, which tsc
+  rejects (TS2322, probed) without `as`, `any`, a type guard or `Reflect`, all later chapters' tools. The
+  vulnerability is the same (`target["__proto__"]` hands `Object.prototype` to the copy), output
+  `isAdmin true`; recursion is still first glossed in Section 1.3.6.
+- The fix is a separate file, examples/1.3/pollution-fixed.mts (a polluted `Object.prototype` would leak into
+  the fixed run in the same process). A fifth example, prototype-what-if.mts, holds both what-ifs; it uses
+  an optional `speed?` property so `delete` type-checks.
+- Glossary rows added for prototype pollution and `instanceof` (both allowed by the plan).
+
+## 2026-12-01 — Section 1.3.4 examples
+
+- `Line` in class-basics.mts uses public fields only (`#x` is Section 1.3.5's), so the instance prints
+  `Line { sku: 'MUG', quantity: 2, unitPriceMinor: 1500 }` and the prototype holds the `totalMinor` getter
+  instead of the plan probe's `quantity` accessor.
+- `FreeOver` extends `ShippingRule` directly (not `FlatShipping`), keeping the hierarchy one level deep as
+  the section's trade-off recommends; the static `MAX_FEE_MINOR` sits on the base class so its inheritance
+  by subclasses is shown. `static flat` stays on `FlatShipping`.
+- The three what-ifs share examples/1.3/broken/class-what-if.mts (calling without `new` and reading a static
+  through an instance do not type-check: TS2348 and TS2576, both shown). This is the chapter's first
+  broken/ use, so it carries the broken/grep/fold sentence; examples/1.3/broken/tsconfig.json is created
+  here. The Node `ReferenceError` line is longer than 90 characters, so its command pipes through
+  `fold -s -w 90`, shown in the title line.
+
+## 2026-12-02 — Section 1.3.5 examples
+
+- The two parse-time error demos stay in separate files (examples/1.3/broken/hash-outside.mts and
+  param-properties.mts): each makes Node reject the whole file, so one merged file would show only
+  the first error. The `protected` what-if is folded into broken/ts-private-bypass.mts (TS2445),
+  next to TS2341 and TS2540.
+- Uncaught Node traces are trimmed by the shown command itself (`2>&1 | grep SyntaxError`, plus
+  `fold -s -w 90` for the long ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX line), so the pasted output is
+  exactly what the command prints.
+- Probed 2026-12-02: TypeScript 6.0.3 still reports TS2540 for a bracket write to a `readonly`
+  property, but not for bracket writes to `private` or `protected` ones; the comparison table says so.
+
+## 2026-12-02 — Section 1.3.6 examples
+
+- freeze-shallow.mts calls `Object.freeze(settings)` without using its result, so the binding keeps its
+  mutable type and the top-level write compiles; the run-time TypeError is shown in examples/ (which must
+  type-check), and tsc's TS2540 for `const x = Object.freeze(...)` is shown in broken/shallow-freeze.mts.
+- `deepFreeze(value: unknown)` walks `Object.values(value)` after a `typeof`/`!== null` check (no `as`);
+  it does not guard against cycles (the defaults have none).
+- copy-compare.mts backs every table row: spread of a class instance (`instanceof` false) and
+  `JSON.stringify` of a function-valued property (`{}`) were added to the plan's probes. The method call on a
+  cloned instance prints `TypeError: line.describe is not a function` (plan item "not verified yet", now
+  verified). No `::: version` callout: the `structuredClone` Node.js history was not verified, so it is not
+  stated.
+
+## 2026-12-02 — Section 1.3.7 examples
+
+- The step 7 run (examples/1.3/proxy-private.mts) prints a 92-character engine message, so its command is
+  `node examples/1.3/proxy-private.mts | fold -s -w 90` (precedent: 1.3.4 this-before-super), trailing
+  spaces removed. Its fix puts the snapshot behind a small read-only `set` trap that throws `TypeError`
+  (the lab's full handler stays in 1.3.8).
+- Receiver probe re-run without `as keyof`: `Reflect.get(target, key)` without the receiver printed `4`,
+  with it `20`. MDN's "Proxy" page section "No private field forwarding" verified on 2026-12-02 and cited
+  in the text (plan item "not verified yet", now verified).
+- Glosses for `ProxyHandler<object>`, the `new Proxy<Settings>` type argument, `throw`/error classes and
+  `TypeError` live as code comments to stay under the 520-word ceiling (508 prose words).
+- "Isolation needs a separate process" cites Chapter 4.9 (Child Processes, course/outline.md).
+- `::: version` callout: Node.js 26 prints a proxy as `Proxy({ ... })`; no claim about when it changed.
+
+## 2026-12-02 — Section 1.3.8 lab
+
+- Plugin tests live in a separate file, src/orders/run-plugin.test.mts (plan allowed either), so Step 3's
+  `node --test src/orders/order.test.mts` output is the same before and after runPlugin is added; the
+  optional src/lib/read-only-view.test.mts was written (3 tests). Total 11 new tests: 125 -> 136.
+- `readOnlyHandler` adds a `preventExtensions` trap (not in the plan's API): without it, `Object.freeze(view)`
+  forwards preventExtensions to the target, making the snapshot non-extensible before the `defineProperty`
+  trap throws. `Object.freeze(view)` now throws `read-only view: cannot prevent extensions` (the plan's
+  probe expected `cannot define status`); a test checks the target stays extensible.
+- Order's Step 2 excerpt omits the `readOnlyHandler` import, which Step 5 tells the reader to add, so each
+  step runs in order. `addLine` validates quantity itself (positive integer) and the price through
+  `subtotalOf([line])`; `cancel()` has no state guard (idempotent, as planned).
+- Verified on the day: `order["status"] = "placed"` on an `Order` throws `TypeError: Cannot set property
+  status of #<Order> which has only a getter` (stated in the text, not shown as output).
+
+## 2026-12-02 — Section 1.3.9 clinic
+
+- Item 3 is new material against 1.3.6 (which already showed `line.describe is not a function` after
+  `structuredClone`): the clinic uses a JSON round trip of a saved cart annotated `Line[]` (accepted by tsc
+  because `JSON.parse` returns `any`) and teaches the fix, a `static fromData(data: LineData)` factory;
+  `clone()` is named in prose.
+- Item 1's fix in code is the unfrozen snapshot; "return the real value for frozen properties" is named in
+  prose only. The example prints the descriptor of `lines` as the diagnosis step.
+- A fourth example, examples/1.3/clinic-inspect.mts, backs the debugging method (plan item 4): prototype
+  walk printing `constructor.name` and `Object.hasOwn(level, "label")`, an accessor's descriptor,
+  `Object.isFrozen` per level, and `types.isProxy` from node:util. `util.types.isProxy(value)` verified on
+  https://nodejs.org/api/util.html on 2026-12-02 (Added in v10.0.0; returns true for a Proxy instance);
+  no `::: version` callout needed.
+- The setter-recursion message `RangeError: Maximum call stack size exceeded` verified on Node.js 26.14.0
+  (plan item "not verified yet"). "Call stack" is glossed inline with Chapter 1.6 (its owner); no row.
+
+
+## 2026-12-02 — Section 1.3.14 answer key
+
+- The two challenge solutions whose tests import the solution module
+  (ex-revocable-view.mts, ex-clone-cart.mts) export only; their demos live in
+  ex-revocable-view-demo.mts and ex-clone-cart-demo.mts, so `node --test` output shows
+  no demo lines. The answer key says why in one sentence.
+- Solution code in the answer key is shown as `// excerpt:` blocks cut from the files by
+  script (verbatim line ranges); tests are represented by their filtered `node --test`
+  output, as planned in course/plans/chapter-1.3.md section 1 (1.3.14).
+- `finally` is glossed inline in the revocable-view solution ("runs after its `try`
+  block whether that finished or threw") with a forward reference to Chapter 1.7; no
+  glossary row.
+- Interview note 10 states the startup-freeze advice as a caution without quoting the
+  throwaway probe's output.
+
+## 2026-12-02 — Chapter 1.3 review: further-reading lists
+
+- Further-reading link lists in summary sections are exempt from the 25% bullet/table
+  line rule (style guide section 4): the links wrap across several lines, so the list
+  share of 1.3.13 is 57% (review finding 10, option a; decided by the orchestrator, to
+  whom the author delegated decisions). The rule still applies to everything else.
+  scripts/check-book.mjs does not measure the ratio, so no script change.
+
+## 2026-12-02 — Chapter 1.4 plan (approved automatically)
+
+Plan: course/plans/chapter-1.4.md. Sections (book/01-javascript-typescript/): 1.4.1 Why
+this matters, objectives and prerequisites; 1.4.2 Primitive types, typeof and symbols;
+1.4.3 Type coercion and equality; 1.4.4 Numbers: IEEE 754 doubles, safe integers and
+BigInt; 1.4.5 Money: minor units, rounding policies and Intl.NumberFormat; 1.4.6
+Strings: code units, code points and graphemes; 1.4.7 Dates and time: Temporal, time
+zones and Intl.DateTimeFormat; 1.4.8 Guided lab: a shared money module and business
+dates; 1.4.9 Common mistakes and debugging clinic; 1.4.10 Exercises; 1.4.11 Interview
+questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further reading;
+1.4.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). The Part plan's five
+  topics become six core sections: types and coercion split into primitives/`typeof`/
+  symbol (1.4.2) and coercion/equality (1.4.3); numbers and money one each; strings
+  and dates one each, as part-01.md section 7 requires. No deviation from
+  course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3, plus "symbol" (1.4.2), which
+  part-01.md lets Chapter 1.5 mention as "1.4 (`Symbol` itself)". The JavaScript sense
+  of coercion gets its own row, "type coercion"; the 2.8.6 "coercion" row is left for
+  the Part 01 review to rename. Allowed extra rows: truthy/falsy, largest-remainder
+  allocation, basis point, well-known symbol.
+- Lessons of the Chapter 1.1-1.3 reviews applied: four starter files in
+  examples/1.4/exercises/ (ex-quantity, ex-float-total, ex-delivery-window,
+  ex-allocate-discount); an inline-explanation table that includes jargon (locale,
+  ICU, CLDR, IANA, ISO 8601/4217, epoch, UTC, DST, surrogate); later-owned terms
+  (iterables, spread over strings, `sort`, `Map`/`Set`, `finally`, `any`, narrowing,
+  template literal types, validation) only glossed with a forward reference; writers
+  leave 10-20 words under each ceiling; interview at 72-78-word answers (1.3.11 landed
+  at 944/1,000 this way); test files never import modules that print demo output.
+- Toolchain rules new in this chapter: no example depends on the machine's time zone
+  (`TZ=America/New_York node ...` in the command for `Date` examples; Temporal always
+  names its zone; no `Temporal.Now` output); emoji, no-break spaces, combining marks
+  and lone surrogates are printed as code points through a `codePoints` helper, never
+  raw; Temporal values are printed with `toString()` because `console.log` shows
+  `Temporal.Instant {}` on Node.js 26.14.0; coercion that tsc rejects is run through
+  `unknown`-typed helpers, with the compile errors shown once from broken/.
+- Lab: creates acme-orders/src/domain/money.mts (Money, minorDigits, money,
+  parseMoney, addMoney, roundHalfEven, BASIS_POINTS_PER_UNIT, percentOf, taxOf,
+  allocate, formatMoney) and src/domain/business-date.mts (BusinessCalendar,
+  isBusinessDay, nextBusinessDay, shipDate in the tenant's zone with a local cut-off)
+  with tests; changes pricing.mts (`percentOffBps`, `percentOff`, policy currency,
+  `Quote` with Money) and order.mts (required currency, `subtotal` getter) and their
+  tests. No package.json, tsconfig or web/ change: tsconfig `lib` already has
+  `esnext.temporal`. Prototype probed 2026-12-02 and deleted: `npm test` 143 tests
+  (baseline 136), `npm run typecheck` passes.
+- Clarification: `formatMoney` keeps web/'s results for every safe integer without the
+  `as Intl.StringNumericLiteral` assertion web/ uses (part-01.md section 4 forbids `as`
+  before Chapter 1.10; TypeScript 6.0.3 rejects plain and computed strings for that
+  parameter). It formats the whole part as a BigInt and splices in the fraction digits
+  with `formatToParts`; Number division was rejected because it is wrong above about
+  2^51 minor units (probe).
+- Budget 6,650 prose words: 1.4.1 420, core 3,070 (460, 560, 480, 540, 470, 560), lab
+  540, clinic 340, exercises 240, interview 1,000, quiz 140, summary 200, Answer Key 700
+  (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15, plus
+  ICU 78.3, CLDR 48.0, Unicode 17.0 and tz data 2026e (recorded in course/versions.md
+  "Runtime facts"). Temporal is on by default in Node.js 26 (release notes), Stage 4
+  since March 2026 with expected publication in ECMAScript 2027, and "Limited
+  availability" on MDN (checked 2026-12-02).
+
+## 2026-12-02 — Section 1.4.1 wording
+
+- The plan's ticket (b) says the 10% promotion on $10.05 "charged one cent more" than the
+  finance spreadsheet. The direction depends on which rounding each side used
+  (`10.05 * 0.1` is `1.0050000000000001` on Node.js 26.14.0; half-up of 100.5 cents is
+  101, half-even is 100), so the text says the discount was "one cent off" the
+  spreadsheet without a direction. 1.4.5 may pick the direction when it shows the run.
+- The version box drops the "full ICU by default" sentence (budget); 1.4.5 glosses ICU
+  and can cite nodejs.org/api/intl.html there.
+
+## 2026-12-02 — Section 1.4.2 choices
+
+- The broken/ sentence (files fail tsc on purpose; `grep` keeps one file's errors,
+  `fold` wraps lines; Section 1.1.3) appears in 1.4.2, the chapter's first tsc command,
+  not in 1.4.3 as the plan said; 1.4.3 cross-references Section 1.4.2 instead.
+- tsc reports TS2731 for `` `${sym}` `` and TS2469 (not TS2731) for `sym + ""` on
+  TypeScript 6.0.3; the what-if shows both lines.
+- Dropped for the 460-word ceiling: the `structuredClone` what-if (probe: a symbol key
+  is not copied, `Object.getOwnPropertySymbols` of the clone printed `[]`; 1.4.11 or the
+  answer key may use it), `Object.prototype.toString.call`, and printing the
+  symbol-keyed object with `console.log`.
+- Well-known symbols live inside the glossary row "symbol (`Symbol`; well-known
+  symbols)"; no separate row.
+
+## 2026-12-02 — Section 1.4.3 choices
+
+- Kept equality.mts separate from coercion.mts (the plan allowed merging); added
+  negative-zero.mts for the `-0` what-if (`Math.round(-0.4)`, `1 / -0`, `Object.is`).
+- The broken/ sentence is not repeated; the what-if cross-references Section 1.4.2.
+- The `==` probe row was trimmed to eight pairs plus `NaN`/`NaN` and `0`/`-0`, so every
+  table cell for `==`, `Object.is` and SameValueZero is backed by equality.mts output;
+  `===` cells rest on the same run (`nan === nan`, `zero === negZero`) and the spec
+  (IsStrictlyEqual). `Map` with a `-0` key was dropped for budget (named in prose only).
+- `parseQuantity` checks `Number.isNaN` before `Number.isInteger` so `"12px"` gets its
+  own message; the global `isNaN` is glossed in a code comment, not run.
+- The discount example (`if (!promo.discountCents)`, integer cents) is the step-7
+  mistake; glossary adds the allowed row truthy / falsy. The 2.8.6 "coercion" row is not
+  edited.
+
+
+## 2026-12-02 — Section 1.4.4 choices
+
+- Examples: doubles.mts, bigint.mts (added for the BigInt definition and its errors),
+  order-ids.mts, number-what-ifs.mts (kept separate) and float-compare.mts.
+- BigInt/number mixing is shown at run time through `JSON.parse("2")`, whose result
+  tsc does not check (Chapter 1.10), instead of `any`, which Part 01 reserves for
+  Chapter 1.10; the text says tsc rejects `bigint * number`.
+- Verified 2026-12-02: the TC39 Decimal proposal is listed under Stage 2 in the
+  tc39/proposals README (named in a version note). MDN's BigInt page warns that BigInt
+  operations are not constant-time (timing attacks, cryptography) but makes no speed
+  claim, so the section states no performance comparison.
+- `Number.MAX_VALUE` and `Number.MIN_VALUE` not named (not printed, budget).
+
+## 2026-12-02 — Section 1.4.5 choices
+
+- Examples split into two side-effect-free modules shown in full (money-parse.mts:
+  `minorDigits`, `parseMinor`; money-round.mts: `roundHalfEven`, `allocate`) and demo
+  files that import them (minor-units.mts, rounding.mts, promo-split.mts,
+  float-parse.mts), so the step-7 fix reuses `parseMinor`. The plan's intl-number.mts
+  was split: locales, accounting, `formatToParts` and the invalid code stay there; the
+  what-ifs (`roundingMode`, `"ABC"`, `supportedValuesOf`, 2^53 - 1) are in
+  intl-what-ifs.mts. The float parse (1998) appears only in float-parse.mts (step 7),
+  not also in minor-units.mts.
+- The rounding-modes table is printed by rounding.mts (aligned with `padEnd`/
+  `padStart`) instead of a Markdown table, so every cell comes from the run and costs
+  no prose words.
+- No ja-JP output (U+FFE5 is not in the chapter's allowed output characters); JPY is
+  shown with en-US (`¥`). No-break spaces are printed as `~` through `replaceAll`,
+  since `codePoints` belongs to 1.4.6.
+- ISO 4217 digits are not stated (source unreachable); the text gives Intl's digits as
+  Node.js 26.14.0 reports them (HUF 0) and says to store with the payment provider's
+  digits. The 20,000-amount loop over 2^51-2^53 was not rerun, so the text states only
+  the shown 2^53 - 1 case.
+- Promotion lines 336, 336, 333 cents: per-line half-even sums to 101 while the order's
+  discount is 100. Display in examples divides cents by 100 (exact at that size, said in
+  a comment); Section 1.4.8 formats exactly.
+- `Intl.NumberFormat` V3 (`roundingMode`) verified in tc39/proposals
+  ecma402/finished-proposals.md (publication year 2023) on 2026-12-02.
+- Basis point gets its own glossary row.
+
+## 2026-12-02 — Section 1.4.6 choices
+
+- code-points.mts holds the `codePoints` and `graphemes` helpers with no demo output
+  (side-effect free, as money-parse.mts in 1.4.5); string-units.mts is its demo, so the
+  plan's "tiny demo" lives there and importing files print nothing extra.
+- Comparison, normalization and byte counts got their own example, string-compare.mts
+  (not in the plan's list), so every value the definitions cite comes from a run; the
+  what-ifs live in string-what-ifs.mts.
+- The label service's limit is stated as 20 graphemes (what the printer shows); the
+  label "Gift for Zoe, love" (e with diaeresis) plus a gift emoji puts the emoji at code
+  units 19-20, so `slice(0, 20)` leaves a lone surrogate.
+- Source files write every non-ASCII character as an escape (U+00E9, U+0301, U+00EB
+  included), not only emoji; output shows them through `codePoints` or
+  `JSON.stringify`, except `encodeURIComponent`'s percent escapes.
+- `sort` is not used: the code-unit vs locale comparison is shown with `<`,
+  `localeCompare` and `Intl.Collator.compare` on pairs.
+
+
+## 2026-12-02 — Section 1.4.7 choices
+
+- The Tokyo ticket ("a day late every afternoon") is modelled as a cut-off of 14:00
+  read on the server's UTC clock: afternoon orders after Tokyo's real 14:00 cut-off
+  were promised same-day shipping and shipped a day later (plan's "dated yesterday"
+  wording did not fit the arithmetic: Tokyo is UTC+9, so a UTC date is behind only
+  before 09:00). New York keeps the plan's stored 19:00 UTC cut-off (wrong from DST).
+  The ship-date rule is today or tomorrow; business days stay in the lab (1.4.8).
+- New York's pre-DST example uses Thursday 2026-03-05 so "tomorrow" is not a Saturday.
+- Invalid zone example uses "Mars/Olympus", which Node.js 26.14.0 rejects with
+  `RangeError: Temporal error: Not a valid time zone string` (the plan's "Unknown time
+  zone identifier" text is not shown).
+- Intl what-ifs use `dateStyle`/`timeStyle` "short" in en-GB, de-DE and ja-JP, whose
+  output is plain ASCII (ja-JP "short" has no CJK characters); en-GB gives 24-hour
+  times. (Probe: en-US `timeStyle: "short"` printed `6:30 AM` with a plain U+0020
+  space on Node.js 26.14.0.)
+- Temporal `<`/`==` comparison probes were not shown (word budget); `===` vs `equals`
+  vs `compare` is shown instead.
+
+## 2026-12-02 — Section 1.4.8 choices
+
+- `money(amountMinor, currency)` is the one checked constructor: it validates the code
+  through Intl (keeps the given spelling; no upper-casing) and the safe range; every
+  other function returns through it. `allocate` returns `Money[]` (tests compare the
+  `amountMinor` values).
+- `formatMoney` formats the whole units as a BigInt (`-0` below one unit) and replaces
+  the `fraction` part with the remainder formatted as a number below 1, so localized
+  digits survive; no `as`. Compared with web/'s decimal-string version: 0 differences.
+- `percentOff` rejects rates outside 0-10,000 bps with `RangeError`; a promotion takes
+  its fixed amount off first, then its percentage.
+- Lab tests: money 5, business-date 3 (split by topic instead of one 8-assertion test),
+  pricing +1, order +1: `npm test` 146 (plan prototype 143).
+- tsc after the pricing type change reports the promotion's missing `percentOffBps`
+  first and the policy's missing `currency` only after that fix (shown in prose, not
+  pasted); `deepEqual` expectations are not type-checked, so the two deep-equal tests
+  fail at run time until updated (probe: 4 of 6 old pricing tests fail).
+- acme-orders/README.md unchanged.
