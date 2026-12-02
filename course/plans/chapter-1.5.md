@@ -1220,4 +1220,8 @@ unverified or drop it):
   `refresh` (index does not see `place()`, order-index.test.mts test 2) and
   paginate.test.mts (first page pulls 2, `pageAt` pulls 4). examples/tsconfig.json is
   back to its pre-1.5.3 content.
-
+- 1.5.8 (2026-12-02): 310 prose words. Example names as planned. Items cite Sections
+  1.5.2-1.5.7 and 1.1.6. Quotable results: clinic-live-iteration.mts `set: [ 1, 2, 3, 4,
+  5, 6 ]`, `array: [ 1, 2, 3, 10, 20 ]`, `snapshot: [ 1, 2, 3 ] 6`; clinic-map-json.mts
+  `{"counts":{}}`; clinic-stale-index.mts `index: 0 recount: 1`; clinic-inspect.mts
+  `[ 0, 2, 4 ] []`, `pulled 0` then `[ 0 ]`.
