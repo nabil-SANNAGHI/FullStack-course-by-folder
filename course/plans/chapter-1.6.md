@@ -1343,3 +1343,15 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   Array.fromAsync` `function`; TS2550 for `Array.fromAsync` under lib es2025 (probe in
   a temporary examples/zz-probe/, deleted). No test file (budget); testing is named in
   prose. Glossed in code comments: cursor, `do ... while`, `AsyncIterable<T>`.
+- 1.6.7 (2026-12-02): 508 prose words (ceiling 520). Examples (each run five times,
+  identical, md5): lost-update.mts (`reserve read 5` twice, `after two reserves: 4`,
+  `fixed: 3`), map-limited.mts (output-free helper module: worker pool sharing one
+  `items.entries()` iterator, results stored by index, `RangeError` for a bad limit),
+  limited-lookups.mts (real timers, latencies 20 ms steps chosen so completion times
+  differ by at least 20 ms; `finished: P3 P1 P5 P2 P6 P7 P4 P8 P10 P9`, results in
+  input order, `peak in flight: 3`), race-what-ifs.mts (`limit 1, peak: 1`, `limit 20,
+  peak: 5`, `by index: P1 P2 P3 P4 P5 | pushed: P5 P4 P3 P2 P1` with gates released in
+  reverse, `unguarded shows: results for mu`, `latest-only shows: results for mug`),
+  oversell.mts (`Ben bought, stock -1`; fixed `Ben: sold out`). Probe (scratchpad,
+  not kept): every call rejecting and limit 0 both gave only caught errors, exit code
+  0, no unhandled rejection. No test file (budget); testing named in prose.

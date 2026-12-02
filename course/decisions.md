@@ -4775,3 +4775,25 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
 - The plain `for...of` what-if moved to Common mistakes as a second slip: tsc TS2488
   from examples/1.6/broken/ plus the runtime `TypeError` line (filtered with
   `grep -E '^TypeError'` to avoid absolute paths).
+
+## 2026-12-02 — Section 1.6.7 race conditions and concurrency limits
+
+- Glossary: the Part plan's row "concurrency limit (bounded parallelism); race
+  condition (async, out-of-order completion)" is split into two rows, "race condition"
+  (general, naming Section 2.4.3's row as the React case) and "concurrency limit
+  (bounded parallelism)". Lost update, read-modify-write, check-then-act, critical
+  section, in flight and worker pool are glossed in those rows, without own rows. The
+  2.4.3 row is unchanged.
+- The worker-pool helper lives in its own output-free module, examples/1.6/map-limited.mts
+  (strings in and out, no generics), imported by limited-lookups.mts and
+  race-what-ifs.mts, so the what-ifs reuse it without running another demo. Workers
+  share one `items.entries()` iterator (Section 1.5.4's one-shot iterators) instead of
+  a shared index, which also avoids `T | undefined` reads under
+  noUncheckedIndexedAccess. A rejected worker is handled by `Promise.all` over the
+  workers (probe: every call rejecting, or limit 0, printed only the caught errors, exit
+  code 0, no unhandled-rejection report).
+- limited-lookups.mts uses real timers with latencies chosen so every completion time
+  differs by at least 20 ms (simulated before writing: finish order P3 P1 P5 P2 P6 P7
+  P4 P8 P10 P9); it prints order and counts only. The what-ifs use microtask-only work
+  and `Promise.withResolvers` gates (deterministic by specification).
+- No test file (budget, as in 1.6.6); testing is named in prose.
