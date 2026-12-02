@@ -1500,3 +1500,53 @@ copy of `roundHalfEven` (Section 1.4.5), `sum`, lines `[1995, 1995, 1250]`, `rat
   sums to 524; for totals -1000 to 1000 step 7, `allocate(total, [3, 1, 1])` sums to
   `total`; `allocate(-524, lines)` is `[-200, -199, -125]`; weights `[0, 0]` throw
   `RangeError`. 3 passed.
+
+### Interview follow-up notes (1.4.11)
+
+Recorded 2026-12-02 for the 1.4.14 writer (2-3 sentences each there). Every example
+cited in 1.4.11 was re-run with Node.js 26.14.0 on 2026-12-02, output unchanged
+(primitives, typeof-null, equality, negative-zero, coercion, query-quantity, doubles,
+float-compare, order-ids, bigint, minor-units, float-parse, rounding, promo-split,
+string-units, label-truncate, temporal-basics, warehouse-cutoff, dst-what-ifs, and
+date-only under `TZ=America/New_York` and `TZ=Asia/Tokyo`), plus intl-what-ifs.mts and
+search-normalize.mts for follow-ups 6 and 8, and acme-orders
+`node --test src/domain/business-date.test.mts src/domain/money.test.mts` (8 passed);
+no new examples. Model answers are 73-78 words, questions at most 11 words, follow-ups
+at most 6; the section counts 937 prose words (ceiling 1,000).
+
+1. Why `typeof null` was never fixed: MDN "typeof" says a fix was proposed for
+   ECMAScript as an opt-in and rejected; it would have made `typeof null === "null"`.
+   Changing it would break code that relies on the old answer, so check `x === null`.
+2. `includes` uses SameValueZero: like `Object.is` but `0` equals `-0`;
+   equality.mts printed `true -1 true` for `[nan].includes(nan)`,
+   `[nan].indexOf(nan)` (`indexOf` uses `===`) and `[negZero].includes(zero)`.
+   `Map` keys and `Set` values use it too (`new Set([nan, nan]).size` printed `1`).
+3. `String([])` is `""`: an array's `toString` joins its elements with commas, and an
+   empty array has none; coercion.mts printed `["null","1,2","[object Object]","","0"]`
+   for `null`, `[1, 2]`, `{}`, `[]`, `-0` (so `[] == false` compares `""`, then 0).
+4. `Number.EPSILON` (`2.220446049250313e-16` in doubles.mts) is the gap between 1 and
+   the next double only; gaps grow with magnitude, so a fixed EPSILON tolerance is too
+   tight for large values. Choose a tolerance for the measurement; money uses integers.
+5. JSON and BigInt: `JSON.stringify` throws `TypeError: Do not know how to serialize a
+   BigInt`; send `id.toString()` (order-ids.mts printed `{"id":"9007199254740993"}`)
+   and read it back with `BigInt(text)`, which kept every digit (`... true`).
+6. Intl's `roundingMode` changes the displayed text only, never the stored amount:
+   intl-what-ifs.mts printed `$0.13 $0.12 $0.14` for `"0.125"` with the default
+   `halfExpand` and `"0.125"`, `"0.135"` with `halfEven`. The stored minor units still
+   need their own rounding policy (roundHalfEven).
+7. Testing an allocator: assert the invariant, shares sum to the total, over many
+   totals including negatives (exercise challenge 2: totals -1000 to 1000 step 7 with
+   weights [3, 1, 1]), plus exact cases (`[34, 33, 33]`), a refund mirror and bad
+   weights throwing `RangeError`; the lab's test "allocate gives every unit to someone,
+   largest remainders first" passed.
+8. Normalize before comparing: the same visible word can be NFC (`U+00E9`) or NFD
+   (`U+0065 U+0301`), and `===` compares code units; search-normalize.mts found `0`
+   matches, then `1` after normalizing both sides to NFC.
+9. Where `Date` belongs: only at boundaries with older APIs, converting at once through
+   epoch milliseconds; temporal-basics.mts printed `2026-03-08T06:30:00.000Z true` for
+   `new Date(placed.epochMilliseconds)` and `Temporal.Instant.fromEpochMilliseconds`
+   round-tripping. TypeScript 6.0.3's lib lacks `Date.prototype.toTemporalInstant`.
+10. Testing DST code: pass fixed instants around the transitions (2026-03-08 and
+    2026-11-01 in New York) instead of reading `Temporal.Now` (inject the time,
+    Section 1.2.5), include a zone east of UTC, and run `Date` code under a fixed `TZ`;
+    the lab's "after DST starts, 14:00 is 18:00 UTC, not 19:00" test passed.
