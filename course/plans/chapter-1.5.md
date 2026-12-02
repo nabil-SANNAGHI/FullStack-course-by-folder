@@ -1228,6 +1228,8 @@ unverified or drop it):
 - 1.5.9 (2026-12-02): 229 prose words. Four starters kept in examples/1.5/exercises/;
   solutions probed and deleted (notes below). Cross-references per exercise: 1.5.2,
   1.5.3, 1.4.7 and 1.5.5, 1.5.3, 1.5.6, 1.5.5.
+- 1.5.10 (2026-12-02): 955 prose words. Questions as planned; follow-up notes in
+  "Interview follow-up notes (1.5.10)" at the end of this plan.
 
 ### Exercise solution notes (1.5.9)
 
@@ -1338,3 +1340,50 @@ jobs), B (1), C (2); `drain` loops `values()` and then each job.
   give `["A1", "C1", "A2", "A3"]`, and an empty Map gives `[]`;
   `jobs.take(3).toArray()` gives `["A1", "B1", "A2"]`, then `jobs.next()` deep-equals
   `{ value: undefined, done: true }` (take closed the generator). 3 passed.
+
+### Interview follow-up notes (1.5.10)
+
+Probed on 2026-12-02 with Node.js 26.14.0 in a throwaway scratch file (not in the
+repository). The 1.5.13 writer answers each follow-up in 2-3 sentences and may cite
+these results; anything else it states must be probed again.
+
+1. Is a spread copy deep? No: spread, `toSorted` and the other copy methods are
+   shallow. Probe: after `copy = rows.toSorted(...)`, `copy === rows` false but
+   `copy[1] === rows[0]` true, and setting `copy[1].qty = 99` made `rows[0].qty` 99;
+   `[...rows][0] === rows[0]` true. Deep copies: `structuredClone` (Section 1.3.6).
+2. How should you sort people's names? With `localeCompare(b, "en")` or, for many
+   comparisons, one `Intl.Collator` reused as the comparator (Section 1.4.6). Probe:
+   `["b", "a", "Z", "\u00e9"].toSorted(new Intl.Collator("en").compare)` printed
+   `[ 'a', 'b', 'é', 'Z' ]` (default sort puts "Z" first: sorting.mts).
+3. How do you sort by two keys? One comparator, first key then `||` second key (a 0
+   result is falsy, Section 1.4.3), as order-report.mts; probe:
+   `(x, y) => x.d - y.d || x.n.localeCompare(y.n)` gave `[ 'c', 'a', 'b' ]`.
+   Alternatively sort by the minor key, then stably by the major key (stability).
+4. When is `WeakMap` the better choice? When the key is an object and the entry should
+   not keep it alive (metadata attached to objects owned elsewhere); keys must be
+   objects (or non-registered symbols) and it is not iterable and has no `size`.
+   Memory is Chapter 1.9; not probed here, so name MDN "WeakMap" and keep to these
+   documented facts, or probe.
+5. How do you key by two fields? Build one primitive key, such as
+   `` `${tenantId}:${id}` `` with a separator that cannot occur in either part, or nest
+   Maps (`Map<string, Map<string, V>>`). Probe: a Map keyed `"acme:A-1"` returned 5
+   for the template key. Arrays as keys fail for the same reason objects do
+   (reference).
+6. How does a class become iterable? Give it a `[Symbol.iterator]()` method returning a
+   fresh iterator per call, best written as a generator method `*[Symbol.iterator]()`
+   (order-batch.mts in 1.5.4, rewritten in 1.5.5; OrderIndex in the lab).
+7. What if `return()` is missing? Nothing is called; the loop simply stops and the
+   iterator stays where it was. Probe: `it = [1, 2, 3, 4].values()`, `for (const n of
+   it) { if (n === 2) break; }`, then `[...it]` printed `[ 3, 4 ]` (array iterators
+   have no `return()`); the same with a generator printed `[]` (closed).
+8. What does `yield*` do? Hands out every item of another iterable, then evaluates to
+   that iterable's return value (generator-what-ifs.mts: `inner returned r`, `[ 1, 2,
+   3 ]`); probe: `const r = yield* inner(); yield r;` spread to `[ 1, 'r' ]`.
+9. When would you choose eager evaluation? When the data is small and finite, is used
+   more than once, needs sorting, length or random access, or must be validated whole
+   before any effect (one pass up front, errors at a known time); e.g. topOrders in
+   order-report.mts.
+10. How do you use helpers on arrays? Get an iterator with `.values()` (or `.entries()`,
+    `.keys()`) or `Iterator.from(array)`. Probe: `[1, 2, 3].values().map((x) => x *
+    2).toArray()` printed `[ 2, 4, 6 ]`; `Iterator.from([1, 2, 3]).filter((x) => x >
+    1).toArray()` `[ 2, 3 ]`. Only worth it when laziness helps (take/early stop).
