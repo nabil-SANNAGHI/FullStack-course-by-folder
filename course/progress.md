@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.4.14
+Next: 1.5.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -212,6 +212,7 @@ Update this file at the end of every writing session.
 | 2026-12-02 | 1.4.11 | book/01-javascript-typescript/1.4.11-interview.md | Ten questions in `::: interview` callouts as planned (`typeof null`, `==`/`===`/`Object.is`, ToPrimitive, 0.1 + 0.2, BigInt, storing and rounding money, largest-remainder splits, UTF-16 length, storing instants/dates/local times, DST arithmetic); answers 73-78 words, follow-ups at most 6 words. No new examples; every cited example re-run with Node.js 26.14.0, output unchanged; MDN "typeof" checked for the type-tag history and the rejected fix. Follow-up notes recorded in the chapter plan section 7. Glossed inline: type tag, null pointer. No terms. 937 prose words (ceiling 1,000); chapter running total 5,416; check-book ok; check-refs 0 broken; typecheck:examples ok |
 | 2026-12-02 | 1.4.12 | book/01-javascript-typescript/1.4.12-quiz.md | Nine short-answer questions as planned, no answers; three code questions in examples/1.4/quiz/ (q1-coercion, q4-numbers, q8-temporal), each run twice with Node.js 26.14.0, identical output; q1 reads `qty` through `JSON.parse` (any, Section 1.3.3) because tsc rejects `-` on `unknown`. Other answers probed in a throwaway file (deleted). Real output and answer notes recorded in the chapter plan section 7. No terms. 123 prose words (ceiling 140); chapter running total 5,539; check-book ok; check-refs 0 broken; typecheck:examples ok |
 | 2026-12-02 | 1.4.13 | book/01-javascript-typescript/1.4.13-summary.md | Summary of 1.4.2-1.4.8; cheat sheet examples/1.4/cheat-sheet.mts (seven commented rule groups: typeof null and symbol keys in JSON, === / == null / Object.is / includes, explicit conversion, safe integers and BigInt, minor units with roundHalfEven and allocate copied from 1.4.5 (allocate in number math, noted in a comment), code units vs graphemes and NFC, Temporal instant/plain date/zoned days vs hours with fixed instants and explicit zones), real output on Node.js 26.14.0 (identical across two runs, no fold needed); typecheck:examples ok. Further reading: 7 bullets (8 links from the plan), all HTTP 200 on 2026-12-02; String anchor utf-16_characters_unicode_code_points_and_grapheme_clusters and NumberFormat roundingMode anchor checked. 186 prose words (ceiling 200); chapter 5,725. No new glossary terms. |
+| 2026-12-02 | 1.4.14 | book/01-javascript-typescript/1.4.14-answer-key.md | Answer Key, 768 prose words (floor 700, ceiling 770): 9 quiz answers (q1, q4, q8 re-run on Node.js 26.14.0 twice, output matches the plan notes; q2, q3, q5, q6, q7, q9 and interview claims re-probed in a throwaway examples/zz-probe/ file, deleted, quoted inline); six exercise solutions in examples/1.4/solutions/ (four start from the starters ex-quantity, ex-float-total, ex-delivery-window, ex-allocate-discount; ex-truncate-label and ex-same-value-zero written new), each module exports only with demos in *-demo.mts (no demo for ex-same-value-zero), shown as verbatim `// excerpt:` blocks inserted by script with real demo output and filtered node --test output (2+2+3+2+3+3 tests pass); escapes checked on disk (a heredoc turned \u escapes into raw characters; restored); delivery demo identical under TZ=Asia/Tokyo; 10 interview follow-up answers of 2-3 sentences (cited examples re-run, output unchanged). No new glossary rows. typecheck:examples, check-book and check-refs pass. Chapter 1.4 total 6,493 prose words; chapter drafted. |
 
 ## Chapters
 
@@ -225,7 +226,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.1 | Values, Scope & Closures | complete |
 | 1.2 | Functions, "this" & Functional Techniques | complete |
 | 1.3 | Objects, Prototypes, Classes & Proxies | complete |
-| 1.4 | Types, Coercion, Numbers, Strings & Dates | in progress |
+| 1.4 | Types, Coercion, Numbers, Strings & Dates | drafted |
 | 1.5 | Collections, Iterators & Generators | not started |
 | 1.6 | Asynchronous JavaScript: Event Loop, Promises & Async/Await | not started |
 | 1.7 | Error Handling, Cancellation & Resource Management | not started |

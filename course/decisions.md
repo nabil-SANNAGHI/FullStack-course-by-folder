@@ -4479,3 +4479,16 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
 - Further reading merges the plan's eight links into seven bullets (MDN `String` and
   `Intl.Segmenter` share one); `Number.isSafeInteger` was not added (the BigInt page was
   chosen).
+
+## 2026-12-02 — Section 1.4.14 answer key
+
+- All six solution modules in examples/1.4/solutions/ export only; demos live in
+  `*-demo.mts` files (ex-same-value-zero has none), so `node --test` output shows no
+  demo lines. Code and output are inserted by script: `// excerpt:` blocks are verbatim
+  line ranges, outputs come from the commands shown, run twice on Node.js 26.14.0.
+- Quiz answers 2, 3, 5, 6, 7 and 9 quote a throwaway run (examples/zz-probe/, deleted)
+  as "a quick run printed" instead of "probe", to avoid an unexplained word. BHD's
+  formatted amount is quoted without its currency code because Intl puts a no-break
+  space after `BHD`, which the output-character rules keep out of print.
+- The guided-1 solution keeps the plan's known gap (`Number` reads `"1e3"` and
+  `"0x10"`); the Answer Key names it in one sentence.
