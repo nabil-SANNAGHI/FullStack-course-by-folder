@@ -4393,3 +4393,22 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
 - `sort` is not used: the code-unit vs locale comparison is shown with `<`,
   `localeCompare` and `Intl.Collator.compare` on pairs.
 
+
+## 2026-12-02 — Section 1.4.7 choices
+
+- The Tokyo ticket ("a day late every afternoon") is modelled as a cut-off of 14:00
+  read on the server's UTC clock: afternoon orders after Tokyo's real 14:00 cut-off
+  were promised same-day shipping and shipped a day later (plan's "dated yesterday"
+  wording did not fit the arithmetic: Tokyo is UTC+9, so a UTC date is behind only
+  before 09:00). New York keeps the plan's stored 19:00 UTC cut-off (wrong from DST).
+  The ship-date rule is today or tomorrow; business days stay in the lab (1.4.8).
+- New York's pre-DST example uses Thursday 2026-03-05 so "tomorrow" is not a Saturday.
+- Invalid zone example uses "Mars/Olympus", which Node.js 26.14.0 rejects with
+  `RangeError: Temporal error: Not a valid time zone string` (the plan's "Unknown time
+  zone identifier" text is not shown).
+- Intl what-ifs use `dateStyle`/`timeStyle` "short" in en-GB, de-DE and ja-JP, whose
+  output is plain ASCII (ja-JP "short" has no CJK characters); en-GB gives 24-hour
+  times. (Probe: en-US `timeStyle: "short"` printed `6:30 AM` with a plain U+0020
+  space on Node.js 26.14.0.)
+- Temporal `<`/`==` comparison probes were not shown (word budget); `===` vs `equals`
+  vs `compare` is shown instead.
