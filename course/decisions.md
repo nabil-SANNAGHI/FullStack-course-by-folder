@@ -4492,3 +4492,17 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   space after `BHD`, which the output-character rules keep out of print.
 - The guided-1 solution keeps the plan's known gap (`Number` reads `"1e3"` and
   `"0x10"`); the Answer Key names it in one sentence.
+
+## 2026-12-02 — Chapter 1.4 review resolutions
+
+- Correction to the Section 1.4.4 entry ("listed under Stage 2"): re-checked
+  2026-12-02, the TC39 Decimal proposal is at Stage 1. tc39/proposals lists it in
+  stage-1-proposals.md (meeting notes up to 2026-07), not in the README's later-stage
+  tables, and the proposal's README says "Stage: Stage 1". The 1.4.4 version note now
+  says "Stage 1 of 4" and cites github.com/tc39/proposal-decimal.
+- Correction to the Section 1.4.14 entry ("a quick run printed"): quiz answers 2, 6, 7
+  and 9 now cite saved files that print the same facts (cheat-sheet.mts,
+  minor-units.mts, string-units.mts and string-compare.mts, dst-what-ifs.mts), so no
+  answer quotes an unsaved run. Answer 6 no longer states ISO 4217 digits as fact.
+- All review nits applied (exponent-notation and `%` comments, "(see below)" for UTC
+  in 1.4.7, ICU/CLDR/Unicode cross-reference in 1.4.1, "an API that returns JSON").

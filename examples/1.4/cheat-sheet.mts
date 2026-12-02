@@ -63,6 +63,7 @@ const gift = "Zo\u00EB \u{1F381}"; // U+00EB e with diaeresis, U+1F381 gift
 const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
 let graphemeCount = 0;
 // segment() returns an iterable, a value for...of can loop over (Chapter 1.5)
+// _ names a value we do not use
 for (const _ of segmenter.segment(gift)) graphemeCount += 1;
 const composed: string = "Zo\u00EB"; // typed string, so tsc allows the compare
 const decomposed = "Zoe\u0308"; // e plus U+0308 combining diaeresis

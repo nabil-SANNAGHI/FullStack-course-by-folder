@@ -1,5 +1,6 @@
 // file: examples/1.4/money-parse.mts
-// Digits after the point for a currency, as Intl reports them (CLDR data).
+// Digits after the point for a currency, as Intl reports them (CLDR, Unicode's
+// locale data).
 export function minorDigits(currency: string): number {
   const format = new Intl.NumberFormat("en-US", { style: "currency", currency });
   const digits = format.resolvedOptions().maximumFractionDigits; // settings it chose

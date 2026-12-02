@@ -2,6 +2,7 @@
 // toFixed(20) prints the stored double rounded to 20 decimals, as a string
 console.log(0.1 + 0.2, 0.1 + 0.2 === 0.3, (0.1).toFixed(20));
 console.log(Number.EPSILON); // the gap between 1 and the next larger double
+// 1e308 is 1 times 10 to the 308th
 console.log(1e308 * 10, -1e308 * 10, 0 / 0); // overflow, and an undefined result
 
 // ** is the exponent operator: 2 ** 53 is 2 to the power 53
