@@ -4412,3 +4412,22 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   space on Node.js 26.14.0.)
 - Temporal `<`/`==` comparison probes were not shown (word budget); `===` vs `equals`
   vs `compare` is shown instead.
+
+## 2026-12-02 — Section 1.4.8 choices
+
+- `money(amountMinor, currency)` is the one checked constructor: it validates the code
+  through Intl (keeps the given spelling; no upper-casing) and the safe range; every
+  other function returns through it. `allocate` returns `Money[]` (tests compare the
+  `amountMinor` values).
+- `formatMoney` formats the whole units as a BigInt (`-0` below one unit) and replaces
+  the `fraction` part with the remainder formatted as a number below 1, so localized
+  digits survive; no `as`. Compared with web/'s decimal-string version: 0 differences.
+- `percentOff` rejects rates outside 0-10,000 bps with `RangeError`; a promotion takes
+  its fixed amount off first, then its percentage.
+- Lab tests: money 5, business-date 3 (split by topic instead of one 8-assertion test),
+  pricing +1, order +1: `npm test` 146 (plan prototype 143).
+- tsc after the pricing type change reports the promotion's missing `percentOffBps`
+  first and the policy's missing `currency` only after that fix (shown in prose, not
+  pasted); `deepEqual` expectations are not type-checked, so the two deep-equal tests
+  fail at run time until updated (probe: 4 of 6 old pricing tests fail).
+- acme-orders/README.md unchanged.

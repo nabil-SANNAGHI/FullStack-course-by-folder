@@ -114,7 +114,8 @@ export function createPricer(policy: PricingPolicy, deps: PricerDeps): Pricer {
   return (lines) => {
     const quote = priceOrder(lines, policy, deps.now());
     const codes = quote.applied.join(","); // join: one string, codes separated by ","
-    deps.log(`priced ${lines.length} line(s): total ${quote.total.amountMinor} [${codes}]`);
+    const total = quote.total.amountMinor;
+    deps.log(`priced ${lines.length} line(s): total ${total} [${codes}]`);
     return quote;
   };
 }

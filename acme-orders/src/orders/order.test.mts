@@ -6,15 +6,15 @@ import { Order } from "./order.mts";
 const mugs = { sku: "MUG", quantity: 3, unitPriceMinor: 2000 };
 
 function draftWithMugs(): Order {
-  const order = new Order("A-1001", "acme");
+  const order = new Order("A-1001", "acme", "USD");
   order.addLine(mugs);
   return order;
 }
 
-test("a new order is a draft whose only own keys are id and tenantId", () => {
-  const order = new Order("A-1001", "acme");
+test("a new order is a draft whose only own keys are id, tenantId and currency", () => {
+  const order = new Order("A-1001", "acme", "USD");
   assert.equal(order.status, "draft");
-  assert.deepEqual(Object.keys(order), ["id", "tenantId"]);
+  assert.deepEqual(Object.keys(order), ["id", "tenantId", "currency"]);
 });
 
 test("3 x 2000 gives 6000; lines returns a new array on every read", () => {
@@ -39,7 +39,7 @@ test("a placed order takes no lines; an empty order cannot be placed", () => {
   assert.throws(() => order.addLine(mugs), {
     message: "cannot add a line: order A-1001 is placed",
   });
-  assert.throws(() => new Order("A-1002", "acme").place(), {
+  assert.throws(() => new Order("A-1002", "acme", "USD").place(), {
     message: "order A-1002 has no lines",
   });
 });
@@ -55,10 +55,18 @@ test("cancel twice is the same as once; a cancelled order cannot be placed", () 
 });
 
 test("line number MAX_LINES + 1 throws RangeError", () => {
-  const order = new Order("A-1001", "acme");
+  const order = new Order("A-1001", "acme", "USD");
   for (let i = 0; i < Order.MAX_LINES; i += 1) {
     order.addLine({ sku: `SKU-${i}`, quantity: 1, unitPriceMinor: 100 });
   }
   assert.throws(() => order.addLine(mugs), RangeError);
   assert.equal(order.lines.length, 50);
+});
+
+test("subtotal is Money in the order's currency; a bad code throws", () => {
+  const order = new Order("A-1003", "acme", "JPY");
+  order.addLine({ sku: "MUG", quantity: 2, unitPriceMinor: 1500 }); // 1,500 yen each
+  assert.deepEqual(order.subtotal, { amountMinor: 3000, currency: "JPY" });
+  assert.equal(order.snapshot().currency, "JPY");
+  assert.throws(() => new Order("A-1004", "acme", "US"), RangeError);
 });

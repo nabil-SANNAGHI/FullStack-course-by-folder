@@ -1,15 +1,18 @@
 // file: acme-orders/src/orders/pricing.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { money } from "../domain/money.mts";
 import { createPricer, priceOrder } from "./pricing.mts";
 import type { PricingPolicy } from "./pricing.mts";
 
 const policy: PricingPolicy = {
+  currency: "USD",
   promotions: [
     {
       code: "SAVE5",
       minSubtotalMinor: 5000,
       amountOffMinor: 500,
+      percentOffBps: 0,
       startsAtMs: 1795737600000, // 2026-11-27T00:00:00Z
       endsAtMs: 1795996800000, // 2026-11-30T00:00:00Z
     },
@@ -31,24 +34,24 @@ test("same input, same output, and the input lines are unchanged", () => {
 
 test("3 x 2000 with SAVE5 active: discount, then shipping", () => {
   assert.deepEqual(priceOrder(mugs(3), policy, DURING), {
-    subtotalMinor: 6000,
-    totalMinor: 5999, // 6000 - 500 + 499
+    subtotal: money(6000, "USD"),
+    total: money(5999, "USD"), // 6000 - 500 + 499
     applied: ["SAVE5"],
   });
 });
 
 test("an expired promotion is not applied", () => {
   assert.deepEqual(priceOrder(mugs(3), policy, AFTER), {
-    subtotalMinor: 6000,
-    totalMinor: 6499,
+    subtotal: money(6000, "USD"),
+    total: money(6499, "USD"),
     applied: [],
   });
 });
 
 test("free shipping is judged on the discounted amount", () => {
-  assert.equal(priceOrder(mugs(4), policy, DURING).totalMinor, 7500); // 8000 - 500
+  assert.equal(priceOrder(mugs(4), policy, DURING).total.amountMinor, 7500); // 8000 - 500
   const lines = [{ sku: "TEAPOT", quantity: 3, unitPriceMinor: 2600 }]; // 7800
-  assert.equal(priceOrder(lines, policy, DURING).totalMinor, 7799); // 7300 + 499
+  assert.equal(priceOrder(lines, policy, DURING).total.amountMinor, 7799); // 7300 + 499
 });
 
 test("a quantity that is not a non-negative integer throws RangeError", () => {
@@ -65,6 +68,26 @@ test("createPricer reads the injected clock and logs exactly one line", () => {
       messages.push(message); // a recording logger
     },
   });
-  assert.equal(price(mugs(3)).totalMinor, 5999);
+  assert.equal(price(mugs(3)).total.amountMinor, 5999);
   assert.deepEqual(messages, ["priced 1 line(s): total 5999 [SAVE5]"]);
+});
+
+test("10% off rounds half to even, then shipping", () => {
+  const tenOff: PricingPolicy = {
+    ...policy,
+    promotions: [
+      {
+        code: "TEN",
+        minSubtotalMinor: 0,
+        amountOffMinor: 0,
+        percentOffBps: 1000, // 10%
+        startsAtMs: 1795737600000, // 2026-11-27T00:00:00Z
+        endsAtMs: 1795996800000, // 2026-11-30T00:00:00Z
+      },
+    ],
+  };
+  const one = (unitPriceMinor: number) => [{ sku: "MUG", quantity: 1, unitPriceMinor }];
+  assert.equal(priceOrder(one(1999), tenOff, DURING).total.amountMinor, 2298); // -200
+  // 10% of 1005 is 100.5: half to even gives 100 (half-up would give 101)
+  assert.equal(priceOrder(one(1005), tenOff, DURING).total.amountMinor, 1404);
 });

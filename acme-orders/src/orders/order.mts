@@ -1,8 +1,10 @@
 // file: acme-orders/src/orders/order.mts
 // The Order class: private state, invariants enforced by its methods, and runPlugin,
 // which shows tenant plugins a read-only view of a snapshot. Amounts are integer
-// cents (Section 1.2.2; Chapter 1.4). Plain Error and RangeError become coded error
-// classes in Chapter 1.7.
+// minor units in the order's currency (Section 1.4.5). Plain Error and RangeError
+// become coded error classes in Chapter 1.7.
+import { money } from "../domain/money.mts";
+import type { Money } from "../domain/money.mts";
 import { readOnlyHandler } from "../lib/read-only-view.mts";
 import { subtotalOf } from "./pricing.mts";
 import type { PricedLine } from "./pricing.mts";
@@ -14,6 +16,7 @@ export type OrderStatus = "draft" | "placed" | "cancelled";
 export interface OrderSnapshot {
   readonly id: string;
   readonly tenantId: string;
+  readonly currency: string;
   readonly status: OrderStatus;
   readonly lines: readonly PricedLine[];
   readonly subtotalMinor: number;
@@ -24,12 +27,14 @@ export class Order {
 
   readonly id: string;
   readonly tenantId: string;
+  readonly currency: string; // every line is priced in it
   #status: OrderStatus = "draft";
   #lines: PricedLine[] = [];
 
-  constructor(id: string, tenantId: string) {
+  constructor(id: string, tenantId: string, currency: string) {
     this.id = id;
     this.tenantId = tenantId;
+    this.currency = money(0, currency).currency; // RangeError for a malformed code
   }
 
   get status(): OrderStatus {
@@ -43,6 +48,10 @@ export class Order {
 
   get subtotalMinor(): number {
     return subtotalOf(this.#lines);
+  }
+
+  get subtotal(): Money {
+    return money(this.subtotalMinor, this.currency);
   }
 
   addLine(line: PricedLine): void {
@@ -74,6 +83,7 @@ export class Order {
     return {
       id: this.id,
       tenantId: this.tenantId,
+      currency: this.currency,
       status: this.#status,
       lines: this.lines, // already copies
       subtotalMinor: this.subtotalMinor,

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { Order, runPlugin } from "./order.mts";
 
 function draftWithMugs(): Order {
-  const order = new Order("A-1001", "acme");
+  const order = new Order("A-1001", "acme", "USD");
   order.addLine({ sku: "MUG", quantity: 3, unitPriceMinor: 2000 });
   return order;
 }
