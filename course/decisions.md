@@ -4644,3 +4644,211 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
 - Starter outputs and solution shapes are in course/plans/chapter-1.5.md, "Exercise
   solution notes (1.5.9)"; the probe solutions were deleted and are recreated by the
   1.5.13 writer.
+
+
+## 2026-12-02 — Section 1.5.13 answer key
+
+- Solutions recreated from the 1.5.9 notes. The four that start from starters (largest
+  orders, SKU counts, lazy export, fair queue) keep their demos in `-demo.mts` files;
+  date range and tag changes have tests only. Excerpts and outputs
+  are inserted by script from the files and real runs.
+- Interview follow-ups state probed behavior without quoting probe output (no saved
+  file holds it); quoted output comes only from saved files. Follow-up 4 (WeakMap) was
+  probed on Node.js 26.14.0 (object and non-registered symbol keys work, a string or
+  registered-symbol key throws `TypeError: Invalid value used as weak map key`, `size`
+  is `undefined`, `for...of` throws "not iterable") and checked against MDN "WeakMap";
+  garbage collection is glossed inline with a forward reference to Chapter 1.9. No
+  WeakMap glossary row (Chapter 1.9 owns it).
+
+## 2026-12-02 — Chapter 1.5 review resolutions
+
+Decided by the orchestrator for the author (reviews/chapter-1.5.md, "Resolved").
+
+- A: the interview answers and follow-ups slightly outside plan 1.5.10's lengths (q1 68,
+  q5 80, q9 82, q10 79 words; follow-ups 3, 5, 10 at 7 words) are accepted as is; the
+  plan's range is a budgeting device and the section is within its ceiling (955/1,000).
+- B: `pop`, `shift`, `unshift` and `fill` get a short gloss at 1.5.2 ("add or remove at
+  either end", "overwrite slots"); 1.5.2 is 578/580.
+- C: scripts/check-book.mjs now flags a prose line that starts with `1. ` or `1) ` (up
+  to three leading spaces) while it continues a paragraph (previous line non-blank
+  prose, not a list item, heading, callout marker, table row or block quote):
+  CommonMark lets an ordered list interrupt a paragraph only when it starts at 1. Rule
+  added to course/style-guide.md section 4. Over all 213 book files it flagged only
+  1.5.8:145 before the fix and nothing after.
+
+## 2026-12-02 — Chapter 1.6 plan (approved automatically)
+
+Plan: course/plans/chapter-1.6.md. Sections (book/01-javascript-typescript/): 1.6.1 Why
+this matters, objectives and prerequisites; 1.6.2 The call stack, the event loop and
+the task queues; 1.6.3 Promises: states, then and chaining; 1.6.4 async/await and
+unhandled rejections; 1.6.5 Combining promises: all, allSettled, race and any; 1.6.6
+Async iteration: async generators and for await; 1.6.7 Race conditions and
+concurrency limits; 1.6.8 Guided lab: batch order import with bounded concurrency;
+1.6.9 Common mistakes and debugging clinic; 1.6.10 Exercises; 1.6.11 Interview
+questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further reading;
+1.6.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections), one per owned topic.
+  No deviation from course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3 (1.6 owns the general "race
+  condition"; 2.4.3 keeps the effect case). Every "Chapter 1.6" promise found in book/
+  (grep 2026-12-02: 1.2.2, 1.2.7, 1.3.9, 1.5.5, 2.4.1, 2.6.1, 2.6.5, 2.7.1, 2.8.1) is
+  picked up by a named section; the glossary row "callback" gets "Section 1.6.2".
+- Lessons of the Chapter 1.1-1.5 reviews applied: four starter files in
+  examples/1.6/exercises/ (ex-send-all, ex-promisify, ex-reserve-stock,
+  ex-latest-search); an inline-explanation table including jargon; later-owned terms
+  (`finally`, error classes, `AggregateError`, cancellation, `using` 1.7; top-level
+  await 1.8; memory 1.9; `never`/narrowing 1.10; generics 1.11; Node.js loop phases
+  4.1) only named with a forward reference; no `as`; writers leave 10-20 words under
+  each ceiling; interview answers 72-78 words; test files never import demo modules;
+  quiz and Answer Key cite saved files only.
+- Toolchain rules new in this chapter: every printed ordering comes from a real run
+  on Node.js 26.14.0, run at least five times; duration-dependent orderings use
+  node:test `mock.timers` or `Promise.withResolvers` gates, real-timer demos print
+  order only with delays at least 20 ms apart; no `setImmediate`/`nextTick` ordering;
+  unhandled rejections shown through `grep -E '^(Error|Node\.js)'` and the exit code
+  (no stack paths); entry points use `main();` (no top-level await before 1.8);
+  rejection callbacks annotated `(reason: unknown)`; simulated latency uses the
+  global `setTimeout` because mock timers do not replace a destructured import
+  (nodejs.org/api/test.html; probed).
+- Lab: creates acme-orders/src/orders/supplier-feed.mts (paged fake supplier with
+  mockable latency and a request counter), src/lib/concurrency.mts (`mapWithLimit`:
+  `for await` source, at most `limit` in flight via `Promise.race`, results by index,
+  fail fast after in-flight tasks finish, async validation rejects) and
+  src/orders/import-orders.mts (`supplierOrders` async generator, `toOrder`,
+  `importOrders` taking the order number before the first `await`) with tests.
+  Prototype probed 2026-12-02 and deleted: `npm test` 161 (baseline 156), typecheck
+  passes. The prototype's first `mapWithLimit` left a rejected task without a handler
+  (Node.js reported it unhandled, then PromiseRejectionHandledWarning); the fix
+  (both `then` callbacks at creation) is the lab's design and clinic item 1.
+- Budget 6,650 prose words (Part plan 6,600): 1.6.1 400, core 3,100 (520, 560, 500,
+  540, 460, 520), lab 540, clinic 330, exercises 240, interview 1,000, quiz 140,
+  summary 200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15.
+  Editions from tc39/proposals finished-proposals.md (2026-12-02): async functions
+  2017, async iteration and `finally` 2018, `allSettled` 2020, `any` 2021, top-level
+  await 2022, `withResolvers` 2024, `Promise.try` 2025, `Array.fromAsync` 2026
+  (runs on Node.js 26.14.0, typed only in lib esnext, not used). Async iterator
+  helpers are Stage 2. One line added to course/versions.md "Runtime facts".
+
+## 2026-12-02 — Section 1.6.2 event loop
+
+- Glossary: the Part plan's combined row "call stack; event loop; task (macrotask)
+  queue; microtask queue" is split into four rows (call stack; event loop; task
+  (macrotask); task queue; microtask; microtask queue), plus the two optional rows the
+  chapter plan allows (run-to-completion; blocking the event loop). The "callback" row
+  (1.2.2) now cites Section 1.6.2 instead of Chapter 1.6 (reference fix only).
+- The optional "what goes where" table is left out to stay under the 520-word ceiling;
+  Figure 1.6.1 and the prose carry the same mapping. The Part 01 review may add it if
+  budget allows.
+
+## 2026-12-02 — Section 1.6.3 promises
+
+- Glossary: the Part plan's row "promise (pending, fulfilled, rejected; settled);
+  thenable" is split into two rows, "promise (pending, fulfilled, rejected; settled)"
+  and "thenable".
+- lost-rejection.mts runs the fixed chain first, then the broken one, so the fixed
+  line prints before the unhandled rejection ends the process (one file instead of a
+  broken/fixed pair). The two-command capture's `grep` pattern adds `import` to show
+  the scripts' own lines.
+- The testing paragraph uses a fifth example, examples/1.6/no-return.test.mts (not
+  in the plan's list): an un-returned promise lets a wrong expectation pass (both
+  tests `✔`; node:test notes activity "after the test ended" and the file exits 1).
+  It is a deliberate bug demo; no script runs example tests, so its exit code 1 breaks
+  nothing. The output is filtered with `grep -oE` to keep lines within 90 characters.
+- The thenable what-if types its callback's return as `unknown`: a non-generic
+  `then` method does not match `PromiseLike<T>` (tsc TS2345 in a probe), and typing it
+  properly needs generics (Chapter 1.11).
+- The executor-throw and `Promise.resolve(promise)` probes: the first is shown in
+  promise-basics.mts; the second is left out for budget.
+
+## 2026-12-02 — Section 1.6.6 async iteration
+
+- Glossary: the Part plan's row "async iterable; async generator; `for await...of`" is
+  split into three rows: "async generator (`async function*`)", "async iterable; async
+  iterator; `Symbol.asyncIterator`" (backpressure glossed in it, no own row) and
+  "`for await...of`".
+- The realistic example (feed-rows.mts) shows both the lazy consumer and the
+  collect-everything consumer, so the plan's "eager version" comparison is in the same
+  file; eager-pages.mts carries the step-7 mistake (eager requests inside the
+  generator) with its fix in the same file.
+- The plain `for...of` what-if moved to Common mistakes as a second slip: tsc TS2488
+  from examples/1.6/broken/ plus the runtime `TypeError` line (filtered with
+  `grep -E '^TypeError'` to avoid absolute paths).
+
+## 2026-12-02 — Section 1.6.7 race conditions and concurrency limits
+
+- Glossary: the Part plan's row "concurrency limit (bounded parallelism); race
+  condition (async, out-of-order completion)" is split into two rows, "race condition"
+  (general, naming Section 2.4.3's row as the React case) and "concurrency limit
+  (bounded parallelism)". Lost update, read-modify-write, check-then-act, critical
+  section, in flight and worker pool are glossed in those rows, without own rows. The
+  2.4.3 row is unchanged.
+- The worker-pool helper lives in its own output-free module, examples/1.6/map-limited.mts
+  (strings in and out, no generics), imported by limited-lookups.mts and
+  race-what-ifs.mts, so the what-ifs reuse it without running another demo. Workers
+  share one `items.entries()` iterator (Section 1.5.4's one-shot iterators) instead of
+  a shared index, which also avoids `T | undefined` reads under
+  noUncheckedIndexedAccess. A rejected worker is handled by `Promise.all` over the
+  workers (probe: every call rejecting, or limit 0, printed only the caught errors, exit
+  code 0, no unhandled-rejection report).
+- limited-lookups.mts uses real timers with latencies chosen so every completion time
+  differs by at least 20 ms (simulated before writing: finish order P3 P1 P5 P2 P6 P7
+  P4 P8 P10 P9); it prints order and counts only. The what-ifs use microtask-only work
+  and `Promise.withResolvers` gates (deterministic by specification).
+- No test file (budget, as in 1.6.6); testing is named in prose.
+
+## 2026-12-02 — Section 1.6.8 guided lab: batch order import
+
+- API refinements against the plan's prototype shape (the plan allows them): the
+  `mapWithLimit` worker takes `(item)` only, not `(item, index)`, because no caller
+  uses the index (results are stored by position inside the helper); the worker is
+  called through `Promise.try(worker, item)` (Section 1.6.5) so a worker that throws
+  synchronously still becomes a handled rejection. supplier-feed.mts adds a small
+  exported `FeedOptions` interface for `{ pageSize, latencyMs }`.
+- Failure policy as planned: the `if (failed) break` check sits at the top of the
+  `for await` body, so the item pulled when the failure is noticed is dropped unstarted
+  (shown by the tests: `pulled` 3 with limit 1; `requests` 2 in the import test).
+- Tests split by module, 8 in all (156 -> 164): supplier-feed 2 (pages/cursors/requests;
+  latency under `mock.timers` with a `settlesSoon` helper that drains 20 microtask
+  rounds after `tick(99)` and again after `tick(1)`, so the `false` and `true` checks
+  are symmetric; verified by changing the latency to 50, which failed the test),
+  concurrency 3 (bad limit rejects and pulls nothing; peak 2 and input order with two
+  `Promise.withResolvers` gate maps; first failure rejects and stops pulling),
+  import-orders 3 (lazy pages; ids in feed order with placed status and parsed
+  subtotal; failed save). The import tests use `latencyMs: 0` with real timers (order
+  and counts only, no waiting) because pages are pulled at points a test cannot
+  `tick` to without polling.
+- acme-orders/README.md unchanged.
+
+## 2026-12-02 — Section 1.6.9 debugging clinic
+
+- Clinic item 1 shows the first, broken version of the lab's `mapWithLimit` (a copy
+  for string items in examples/1.6/clinic-late-handler.mts, its `then` with a success
+  callback only), not the plan's smaller two-promise copy, because Section 1.6.8
+  Step 4 promises that version here. Examples do not import acme-orders code.
+- `PromiseRejectionHandledWarning` is shown by running the same script with
+  `--unhandled-rejections=warn` (warn-only mode), filtered with `grep -oE` so no PID,
+  path or over-long line is pasted; the default run is shown with the grep capture
+  and exit code (toolchain rules of the chapter plan).
+- Item 2's test file holds both the broken and the fixed `rateOf`, so one
+  `--test-timeout=200` run shows the broken test cancelled and the fix passing.
+- Item 3 (microtask starvation) uses an async retry loop polling a flag that a
+  zero-delay timer sets, since Section 1.6.2 already showed a self-requeuing
+  `queueMicrotask`.
+
+## 2026-12-02 — Section 1.6.10 choices
+
+- Challenge 1 (reserve stock) uses a class `Inventory` with an injected audit writer,
+  so the starter can show the out-of-order audit with real timers (order only) while
+  the solution's tests use a microtask-only audit and need no timers. The fix is "a
+  promise chain per SKU"; the text does not call it a lock (Chapter 1.7's lab owns
+  the per-key lock).
+- Guided 1's solution tests end each fake send in a zero-delay timer: the ordering is
+  fixed by the queues (every microtask before the next task), so the test catches the
+  `forEach` version without mock timers (a microtask-only fake did not catch it).
+- Independent 1's tests cannot detect a missing `clearTimeout`; the demo (the script
+  ends at once despite a 60,000 ms limit) carries that point in 1.6.14.
+- Starter outputs and solution shapes are in course/plans/chapter-1.6.md, "Exercise
+  solution notes (1.6.10)"; the probe solutions were deleted and are recreated by the
+  1.6.14 writer.

@@ -23,4 +23,5 @@ console.log(logged(evens()).take(1).toArray());
 // "x is not iterable"? Ask whether the value has the method (Section 1.5.4)
 const parsed: unknown = JSON.parse('{"items":[1]}');
 const isObject = typeof parsed === "object" && parsed !== null;
+// tsc allows in parsed after this check (narrowing, Chapter 1.10)
 console.log(isObject && Symbol.iterator in parsed);

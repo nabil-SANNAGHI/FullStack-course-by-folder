@@ -14,6 +14,11 @@ const CALLOUT_TYPES = new Set(["tip", "warning", "version", "interview", "exerci
 const FIGURE_LANGS = new Set(["diagram", "mermaid"]);
 const CAPTION = /^[*_]?Figure (\d+)\.(\d+)\.(\d+): \S/;
 const IMAGE = /!\[([^\]]*)\]\(/g;
+// CommonMark lets an ordered list interrupt a paragraph only when it starts at 1, so a
+// wrapped prose line starting "1. " or "1) " silently becomes a list.
+const STARTS_LIST_AT_ONE = /^ {0,3}1[.)] /;
+const LIST_ITEM = /^ *([-*+]|\d{1,9}[.)])( |$)/;
+const NOT_PARAGRAPH = /^ *(#|:::|\||>)/;
 
 const bookDir = path.resolve(process.argv[2] ?? "book");
 const problems = [];
@@ -21,6 +26,15 @@ const figureSeen = new Map(); // "1.1.3" -> "file:line"
 
 function report(file, lineNo, message) {
   problems.push({ file, lineNo, message });
+}
+
+// True when a prose line would turn the paragraph it continues into an ordered list.
+function interruptsParagraph(records, index) {
+  const record = records[index];
+  if (!STARTS_LIST_AT_ONE.test(record.text) || index === 0) return false;
+  const previous = records[index - 1];
+  if (previous.kind !== "prose" || previous.text.trim() === "") return false;
+  return !LIST_ITEM.test(previous.text) && !NOT_PARAGRAPH.test(previous.text);
 }
 
 // The caption must be on the next line after a figure, or after one blank line.
@@ -138,6 +152,9 @@ async function checkFile(absolutePath) {
         break;
       case "prose":
         checkCallout(file, record, calloutStack);
+        if (interruptsParagraph(records, index)) {
+          report(file, record.lineNo, 'prose line starts with "1." and becomes a list');
+        }
         for (const image of record.text.matchAll(IMAGE)) {
           const alt = image[1] ?? "";
           if (!CAPTION.test(alt)) {

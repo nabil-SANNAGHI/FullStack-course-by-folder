@@ -83,6 +83,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.5.12 Summary, cheat sheet and further reading (summary) -> 1.5.12-summary.md
   - 1.5.13 Answer Key (answer key) -> 1.5.13-answer-key.md
 - 1.6 Asynchronous JavaScript: Event Loop, Promises & Async/Await
+  - 1.6.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.6.01-why-this-matters.md
+  - 1.6.2 The call stack, the event loop and the task queues (core) -> 1.6.02-event-loop.md
+  - 1.6.3 Promises: states, then and chaining (core) -> 1.6.03-promises.md
+  - 1.6.4 async/await and unhandled rejections (core) -> 1.6.04-async-await.md
+  - 1.6.5 Combining promises: all, allSettled, race and any (core) -> 1.6.05-combinators.md
+  - 1.6.6 Async iteration: async generators and for await (core) -> 1.6.06-async-iteration.md
+  - 1.6.7 Race conditions and concurrency limits (core) -> 1.6.07-races-concurrency.md
+  - 1.6.8 Guided lab: batch order import with bounded concurrency (guided lab) -> 1.6.08-lab-batch-import.md
+  - 1.6.9 Common mistakes and debugging clinic (debugging clinic) -> 1.6.09-debugging-clinic.md
+  - 1.6.10 Exercises (exercises) -> 1.6.10-exercises.md
+  - 1.6.11 Interview questions (interview) -> 1.6.11-interview.md
+  - 1.6.12 Self-check quiz (quiz) -> 1.6.12-quiz.md
+  - 1.6.13 Summary, cheat sheet and further reading (summary) -> 1.6.13-summary.md
+  - 1.6.14 Answer Key (answer key) -> 1.6.14-answer-key.md
 - 1.7 Error Handling, Cancellation & Resource Management
 - 1.8 Modules: ESM, CommonJS & Bundling
 - 1.9 Memory, Garbage Collection & Runtime Performance

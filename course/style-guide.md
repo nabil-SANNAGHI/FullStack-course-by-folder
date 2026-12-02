@@ -48,6 +48,10 @@ step does not apply, say so in one sentence.
 - Tables only for comparisons.
 - Paragraphs carry the explanation; a list may summarize what the paragraphs taught,
   never replace them.
+- No wrapped prose line may start with `1. ` or `1) ` while it continues a paragraph:
+  CommonMark lets an ordered list starting at 1 interrupt a paragraph, so the line
+  silently becomes a list. Re-wrap so another word starts the line. check-book.mjs
+  flags such a line (decision 2026-12-02, Chapter 1.5 review).
 
 ## 5. Chapter anatomy
 
