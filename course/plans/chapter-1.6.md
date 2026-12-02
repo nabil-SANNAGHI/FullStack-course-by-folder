@@ -1369,3 +1369,10 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   each gave one caught `Error`, exit code 0, no unhandled-rejection report. Worker
   signature `(item)` and `Promise.try` logged in decisions.md. The clinic (1.6.9) owns
   the unhandled-rejection first version that Step 4 forward-references.
+- 1.6.9 (2026-12-02): 322 prose words (ceiling 330). Item 1 shows the lab helper's
+  first version itself (copied for strings, success-only `then`), as Section 1.6.8
+  Step 4 promises, instead of the two-promise copy; the late handler is shown with
+  `--unhandled-rejections=warn` (the `catch` runs, then `PromiseRejectionHandledWarning`).
+  Item 2's test file holds the broken and the fixed `rateOf`; item 3 is an async
+  retry loop (`gave up after 1000 tries` vs `ready after 2 tries`). Plain
+  `node --test` on the never-settling test was still running after 20 s (probe).

@@ -4820,3 +4820,19 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
   and counts only, no waiting) because pages are pulled at points a test cannot
   `tick` to without polling.
 - acme-orders/README.md unchanged.
+
+## 2026-12-02 — Section 1.6.9 debugging clinic
+
+- Clinic item 1 shows the first, broken version of the lab's `mapWithLimit` (a copy
+  for string items in examples/1.6/clinic-late-handler.mts, its `then` with a success
+  callback only), not the plan's smaller two-promise copy, because Section 1.6.8
+  Step 4 promises that version here. Examples do not import acme-orders code.
+- `PromiseRejectionHandledWarning` is shown by running the same script with
+  `--unhandled-rejections=warn` (warn-only mode), filtered with `grep -oE` so no PID,
+  path or over-long line is pasted; the default run is shown with the grep capture
+  and exit code (toolchain rules of the chapter plan).
+- Item 2's test file holds both the broken and the fixed `rateOf`, so one
+  `--test-timeout=200` run shows the broken test cancelled and the fix passing.
+- Item 3 (microtask starvation) uses an async retry loop polling a flag that a
+  zero-delay timer sets, since Section 1.6.2 already showed a self-requeuing
+  `queueMicrotask`.
