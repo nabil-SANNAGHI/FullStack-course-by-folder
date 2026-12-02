@@ -4165,3 +4165,17 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   cloned instance prints `TypeError: line.describe is not a function` (plan item "not verified yet", now
   verified). No `::: version` callout: the `structuredClone` Node.js history was not verified, so it is not
   stated.
+
+## 2026-12-02 — Section 1.3.7 examples
+
+- The step 7 run (examples/1.3/proxy-private.mts) prints a 92-character engine message, so its command is
+  `node examples/1.3/proxy-private.mts | fold -s -w 90` (precedent: 1.3.4 this-before-super), trailing
+  spaces removed. Its fix puts the snapshot behind a small read-only `set` trap that throws `TypeError`
+  (the lab's full handler stays in 1.3.8).
+- Receiver probe re-run without `as keyof`: `Reflect.get(target, key)` without the receiver printed `4`,
+  with it `20`. MDN's "Proxy" page section "No private field forwarding" verified on 2026-12-02 and cited
+  in the text (plan item "not verified yet", now verified).
+- Glosses for `ProxyHandler<object>`, the `new Proxy<Settings>` type argument, `throw`/error classes and
+  `TypeError` live as code comments to stay under the 520-word ceiling (508 prose words).
+- "Isolation needs a separate process" cites Chapter 4.9 (Child Processes, course/outline.md).
+- `::: version` callout: Node.js 26 prints a proxy as `Proxy({ ... })`; no claim about when it changed.
