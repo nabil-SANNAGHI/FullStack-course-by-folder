@@ -4659,3 +4659,20 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
   is `undefined`, `for...of` throws "not iterable") and checked against MDN "WeakMap";
   garbage collection is glossed inline with a forward reference to Chapter 1.9. No
   WeakMap glossary row (Chapter 1.9 owns it).
+
+## 2026-12-02 — Chapter 1.5 review resolutions
+
+Decided by the orchestrator for the author (reviews/chapter-1.5.md, "Resolved").
+
+- A: the interview answers and follow-ups slightly outside plan 1.5.10's lengths (q1 68,
+  q5 80, q9 82, q10 79 words; follow-ups 3, 5, 10 at 7 words) are accepted as is; the
+  plan's range is a budgeting device and the section is within its ceiling (955/1,000).
+- B: `pop`, `shift`, `unshift` and `fill` get a short gloss at 1.5.2 ("add or remove at
+  either end", "overwrite slots"); 1.5.2 is 578/580.
+- C: scripts/check-book.mjs now flags a prose line that starts with `1. ` or `1) ` (up
+  to three leading spaces) while it continues a paragraph (previous line non-blank
+  prose, not a list item, heading, callout marker, table row or block quote):
+  CommonMark lets an ordered list interrupt a paragraph only when it starts at 1. Rule
+  added to course/style-guide.md section 4. Over all 213 book files it flagged only
+  1.5.8:145 before the fix and nothing after.
+

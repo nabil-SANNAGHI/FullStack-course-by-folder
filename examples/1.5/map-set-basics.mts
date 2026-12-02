@@ -19,3 +19,5 @@ console.log(JSON.stringify(tickets), JSON.stringify(unique));
 console.log(JSON.stringify(Object.fromEntries(tickets)), JSON.stringify([...unique]));
 // the object inherits constructor from its prototype; the Map has only its own keys
 console.log(typeof drawers.constructor, tickets.has("constructor"));
+stock.clear(); // clear removes every entry
+console.log(stock.size);

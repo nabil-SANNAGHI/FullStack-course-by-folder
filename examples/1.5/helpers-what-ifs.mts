@@ -18,6 +18,11 @@ try {
 } catch (error) {
   console.log(String(error));
 }
+try {
+  [1, 2, 3].values().take(NaN); // so is NaN
+} catch (error) {
+  console.log(String(error));
+}
 
 function* fibonacci(): Generator<number, void, undefined> {
   let [a, b] = [0, 1];

@@ -1,6 +1,7 @@
 // file: examples/1.5/manual-iteration.mts
 const prices = [1, 2, 3];
-const it = prices[Symbol.iterator](); // a fresh iterator; tsc: ArrayIterator<number>
+// a fresh iterator; tsc: ArrayIterator<number> (lib names, see below)
+const it = prices[Symbol.iterator]();
 console.log(it.next()); // each call returns an iterator result { value, done }
 console.log(it.next());
 console.log(it.next());
