@@ -1173,3 +1173,53 @@ not a function`.
   quantity: 2 }, { sku: 'CUP', quantity: 1 } ]`. Tests: clone is a `Cart`,
   `notEqual` the original, `deepEqual` lines; adding to the clone leaves the original
   at 1 line, clone at 2. 2 passed. Same demo-output note as Challenge 1.
+
+### Interview follow-up notes (1.3.11)
+
+Recorded 2026-12-02 for the 1.3.14 writer (2-3 sentences each there). Every example
+cited in 1.3.11 was re-run with Node.js 26.14.0 on 2026-12-02, output unchanged
+(including broken/class-what-if.mts, broken/ts-private-bypass.mts `15 [ 'sku',
+'onHand', 'reserved', 'note' ]` and broken/hash-outside.mts); no new examples. Model
+answers are 72-79 words, questions at most 12 words, follow-ups at most 6; the section
+counts 940 prose words (ceiling 1,000).
+
+1. Share methods, not arrays: an array on the prototype is one array for every object,
+   because `this.lines.push` reads it through the chain and mutates it;
+   shared-state-proto.mts printed `symptom: [ 'MUG' ]` for the second cart and
+   `diagnosis: false` (`Object.hasOwn`); the factory fix printed `fixed: [ 'MUG' ] []`.
+2. Static members and instances: statics live on the class, not on instances;
+   class-what-if.mts printed `undefined 1` for `gift.created, Line.created` and tsc
+   reported TS2576; subclasses inherit statics because `extends` links the classes
+   (shipping-rules.mts `true 5000`).
+3. `structuredClone` and `#x`: private fields are not copied and the clone is a plain
+   object, so copy-compare.mts printed `{ sku: 'MUG' } false false` and `TypeError:
+   line.describe is not a function`; give the class a `clone()` method (Exercise
+   Challenge 2, `Cart.fromLines`).
+4. Non-enumerable is not secret: it only hides the key from `Object.keys` and JSON;
+   define-hidden.mts printed `vip [ 'id' ] {"id":"A-1"}`, so anyone who knows the name
+   reads it; real privacy is `#x` (Section 1.3.5), and secrets belong on the server.
+5. Freezing test fixtures: a test that mutates shared prepared data then throws at the
+   write (freeze-shallow.mts `TypeError: Cannot assign to read only property
+   'currency'`) instead of breaking a later test silently (Section 2.3.6).
+6. Large state: deep copies cost time and memory in proportion to size (Chapter 1.9);
+   prefer immutable updates with structural sharing, copying only the changed path
+   (Section 2.3.4).
+7. Testing subclasses: through public methods, not the hierarchy; a subclass should
+   pass the base class's tests (Section 1.3.4 performance, security and testing), e.g.
+   every `ShippingRule` returns a non-negative `quote`.
+8. Proxy invariants: rules the engine enforces on traps, such as not misreporting a
+   non-writable, non-configurable target property; clinic-freeze-proxy.mts printed
+   `TypeError: 'get' on proxy: property 'lines' is a read-only and non-configurable
+   data property ...`, and a `set` trap returning `false` threw `'set' on proxy: trap
+   returned falsish` (proxy-what-ifs.mts).
+9. Detecting a proxy: `types.isProxy` from node:util (clinic-inspect.mts printed
+   `true false`); `console.log` shows `Proxy({ ... })` (logging-proxy.mts); a
+   private-member `TypeError` is itself a hint (Section 1.3.9).
+10. Freezing `Object.prototype`: yes, as a hardening step (Section 1.3.6); probed on
+    2026-12-02 with a throwaway copy of pollution.mts (scratchpad, not kept) that
+    froze `Object.prototype` first: the merge threw `TypeError: Cannot add property
+    isAdmin, object is not extensible` and a fresh object printed `isAdmin undefined`.
+    It does not replace the key guard and `Object.create(null)`, and code that adds to
+    built-in prototypes then fails, so freeze at startup, after such code loads (the
+    last point is general advice; the 1.3.14 writer states it as a caution, not a fact
+    shown by an example).
