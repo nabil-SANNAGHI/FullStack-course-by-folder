@@ -4676,3 +4676,57 @@ Decided by the orchestrator for the author (reviews/chapter-1.5.md, "Resolved").
   added to course/style-guide.md section 4. Over all 213 book files it flagged only
   1.5.8:145 before the fix and nothing after.
 
+## 2026-12-02 — Chapter 1.6 plan (approved automatically)
+
+Plan: course/plans/chapter-1.6.md. Sections (book/01-javascript-typescript/): 1.6.1 Why
+this matters, objectives and prerequisites; 1.6.2 The call stack, the event loop and
+the task queues; 1.6.3 Promises: states, then and chaining; 1.6.4 async/await and
+unhandled rejections; 1.6.5 Combining promises: all, allSettled, race and any; 1.6.6
+Async iteration: async generators and for await; 1.6.7 Race conditions and
+concurrency limits; 1.6.8 Guided lab: batch order import with bounded concurrency;
+1.6.9 Common mistakes and debugging clinic; 1.6.10 Exercises; 1.6.11 Interview
+questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further reading;
+1.6.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections), one per owned topic.
+  No deviation from course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3 (1.6 owns the general "race
+  condition"; 2.4.3 keeps the effect case). Every "Chapter 1.6" promise found in book/
+  (grep 2026-12-02: 1.2.2, 1.2.7, 1.3.9, 1.5.5, 2.4.1, 2.6.1, 2.6.5, 2.7.1, 2.8.1) is
+  picked up by a named section; the glossary row "callback" gets "Section 1.6.2".
+- Lessons of the Chapter 1.1-1.5 reviews applied: four starter files in
+  examples/1.6/exercises/ (ex-send-all, ex-promisify, ex-reserve-stock,
+  ex-latest-search); an inline-explanation table including jargon; later-owned terms
+  (`finally`, error classes, `AggregateError`, cancellation, `using` 1.7; top-level
+  await 1.8; memory 1.9; `never`/narrowing 1.10; generics 1.11; Node.js loop phases
+  4.1) only named with a forward reference; no `as`; writers leave 10-20 words under
+  each ceiling; interview answers 72-78 words; test files never import demo modules;
+  quiz and Answer Key cite saved files only.
+- Toolchain rules new in this chapter: every printed ordering comes from a real run
+  on Node.js 26.14.0, run at least five times; duration-dependent orderings use
+  node:test `mock.timers` or `Promise.withResolvers` gates, real-timer demos print
+  order only with delays at least 20 ms apart; no `setImmediate`/`nextTick` ordering;
+  unhandled rejections shown through `grep -E '^(Error|Node\.js)'` and the exit code
+  (no stack paths); entry points use `main();` (no top-level await before 1.8);
+  rejection callbacks annotated `(reason: unknown)`; simulated latency uses the
+  global `setTimeout` because mock timers do not replace a destructured import
+  (nodejs.org/api/test.html; probed).
+- Lab: creates acme-orders/src/orders/supplier-feed.mts (paged fake supplier with
+  mockable latency and a request counter), src/lib/concurrency.mts (`mapWithLimit`:
+  `for await` source, at most `limit` in flight via `Promise.race`, results by index,
+  fail fast after in-flight tasks finish, async validation rejects) and
+  src/orders/import-orders.mts (`supplierOrders` async generator, `toOrder`,
+  `importOrders` taking the order number before the first `await`) with tests.
+  Prototype probed 2026-12-02 and deleted: `npm test` 161 (baseline 156), typecheck
+  passes. The prototype's first `mapWithLimit` left a rejected task without a handler
+  (Node.js reported it unhandled, then PromiseRejectionHandledWarning); the fix
+  (both `then` callbacks at creation) is the lab's design and clinic item 1.
+- Budget 6,650 prose words (Part plan 6,600): 1.6.1 400, core 3,100 (520, 560, 500,
+  540, 460, 520), lab 540, clinic 330, exercises 240, interview 1,000, quiz 140,
+  summary 200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15.
+  Editions from tc39/proposals finished-proposals.md (2026-12-02): async functions
+  2017, async iteration and `finally` 2018, `allSettled` 2020, `any` 2021, top-level
+  await 2022, `withResolvers` 2024, `Promise.try` 2025, `Array.fromAsync` 2026
+  (runs on Node.js 26.14.0, typed only in lib esnext, not used). Async iterator
+  helpers are Stage 2. One line added to course/versions.md "Runtime facts".

@@ -76,6 +76,11 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   `join` and `Iterator.zip` do not. TypeScript 6.0.3 types Set methods and helpers only
   with `lib` es2025 or later, `getOrInsert*` only in esnext.collection, and has no
   `Iterator.concat` typing (lib files in node_modules/typescript/lib).
+- Async features on 26.14.0 (checked 2026-12-02, Chapter 1.6 plan): `Promise.try`,
+  `Promise.withResolvers` and `Array.fromAsync` exist; no global `AsyncIterator`.
+  TypeScript 6.0.3 types `withResolvers` in lib es2024, `try` in es2025, and
+  `Array.fromAsync` only in esnext.array (TS2550 under es2025). Unhandled rejections
+  exit with code 1 (default mode `throw` since v15.0.0, nodejs.org/api/cli.html).
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 
