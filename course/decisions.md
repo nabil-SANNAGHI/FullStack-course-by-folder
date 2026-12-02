@@ -4195,3 +4195,19 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
 - Verified on the day: `order["status"] = "placed"` on an `Order` throws `TypeError: Cannot set property
   status of #<Order> which has only a getter` (stated in the text, not shown as output).
 
+## 2026-12-02 — Section 1.3.9 clinic
+
+- Item 3 is new material against 1.3.6 (which already showed `line.describe is not a function` after
+  `structuredClone`): the clinic uses a JSON round trip of a saved cart annotated `Line[]` (accepted by tsc
+  because `JSON.parse` returns `any`) and teaches the fix, a `static fromData(data: LineData)` factory;
+  `clone()` is named in prose.
+- Item 1's fix in code is the unfrozen snapshot; "return the real value for frozen properties" is named in
+  prose only. The example prints the descriptor of `lines` as the diagnosis step.
+- A fourth example, examples/1.3/clinic-inspect.mts, backs the debugging method (plan item 4): prototype
+  walk printing `constructor.name` and `Object.hasOwn(level, "label")`, an accessor's descriptor,
+  `Object.isFrozen` per level, and `types.isProxy` from node:util. `util.types.isProxy(value)` verified on
+  https://nodejs.org/api/util.html on 2026-12-02 (Added in v10.0.0; returns true for a Proxy instance);
+  no `::: version` callout needed.
+- The setter-recursion message `RangeError: Maximum call stack size exceeded` verified on Node.js 26.14.0
+  (plan item "not verified yet"). "Call stack" is glossed inline with Chapter 1.6 (its owner); no row.
+
