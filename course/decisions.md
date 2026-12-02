@@ -4632,3 +4632,15 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
 - Ten new tests (5 + 5), not the prototype's 5: `npm test` 156. acme-orders/README.md
   unchanged.
 
+
+## 2026-12-02 — Section 1.5.9 choices
+
+- Guided 1's starter compares totals as text through a comparator
+  (`String(b.totalMinor).localeCompare(String(a.totalMinor))`) instead of calling
+  `sort()` with no comparator: a no-comparator sort of order objects compares
+  `"[object Object]"` strings and leaves them in place, so it cannot show the plan's
+  "$1,000.00 ranks below $250.00" symptom. The comments tie it to the default sort's
+  string comparison (Section 1.5.2).
+- Starter outputs and solution shapes are in course/plans/chapter-1.5.md, "Exercise
+  solution notes (1.5.9)"; the probe solutions were deleted and are recreated by the
+  1.5.13 writer.

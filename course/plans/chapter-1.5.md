@@ -1225,3 +1225,116 @@ unverified or drop it):
   5, 6 ]`, `array: [ 1, 2, 3, 10, 20 ]`, `snapshot: [ 1, 2, 3 ] 6`; clinic-map-json.mts
   `{"counts":{}}`; clinic-stale-index.mts `index: 0 recount: 1`; clinic-inspect.mts
   `[ 0, 2, 4 ] []`, `pulled 0` then `[ 0 ]`.
+- 1.5.9 (2026-12-02): 229 prose words. Four starters kept in examples/1.5/exercises/;
+  solutions probed and deleted (notes below). Cross-references per exercise: 1.5.2,
+  1.5.3, 1.4.7 and 1.5.5, 1.5.3, 1.5.6, 1.5.5.
+
+### Exercise solution notes (1.5.9)
+
+Each solution was probed on 2026-12-02 with Node.js 26.14.0 using throwaway files under
+examples/1.5/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the four starters in place, every line at most 90 characters, no
+non-ASCII characters (checked with `LC_ALL=C grep -P '[^\x00-\x7F]'`). The 1.5.13
+writer recreates and reruns them (each file starts with `// file:
+examples/1.5/solutions/<name>`; solution modules only export, demos live in
+`*-demo.mts`, tests never import a demo). `node --test *.test.mts` in solutions/: 18
+pass, 0 fail (durations vary). Starters (kept, type-checked, each starts with a
+"Starter for the exercise ..." comment; run twice with identical output):
+
+```text
+$ node examples/1.5/exercises/ex-largest-orders.mts
+top 2: A-2 $49.99, A-1 $250.00
+caller's list now: A-2 A-1 A-4 A-3
+$ node examples/1.5/exercises/ex-sku-counts.mts
+{ MUG: 2, constructor: 'function Object() { [native code] }1' }
+SKUs counted: 2 of 3
+$ node examples/1.5/exercises/ex-lazy-export.mts
+lines: 20 last: A-57,1057 orders read: 100000
+$ node examples/1.5/exercises/ex-round-robin.mts
+first 4 sent: A1 A2 A3 A4
+all: A1 A2 A3 A4 B1 C1 C2
+```
+
+Starter shapes. ex-largest-orders.mts: `interface Order { readonly id; readonly
+totalMinor }`; `largestOrders(orders: Order[], count)` calls `orders.sort((a, b) =>
+String(b.totalMinor).localeCompare(String(a.totalMinor)))` and returns `slice(0,
+count)` (deviation from the plan's "without a comparator": the comparator compares the
+totals as text, the way the default sort does; its comments say so);
+`dollars(cents)` is `` `$${(cents / 100).toFixed(2)}` `` (no thousands separator, so
+the fixed demo prints `$1000.00`); orders A-1 25000, A-2 4999, A-3 100000, A-4 25000.
+ex-sku-counts.mts: `countSkus(skus: readonly string[]): Record<string, number>` with
+`counts[sku] = (counts[sku] ?? 0) + 1`; input `["MUG", "constructor", "MUG",
+"__proto__"]`; prints the object and `Object.keys(counts).length` "of 3" (the
+`__proto__` count is lost: the assignment goes to the inherited `__proto__` setter,
+which ignores a string; MDN `Object.prototype.__proto__`). ex-lazy-export.mts:
+`OrderRow { id, status: "draft" | "placed", totalMinor }`, a module-level `read`
+counter, `loadOrders(count): OrderRow[]` (every third order placed, `totalMinor: 1000 +
+i`), `exportFirst(limit)` = `loadOrders(100000).filter(placed).map(line).slice(0,
+limit)`. ex-round-robin.mts: `queues: ReadonlyMap<string, readonly string[]>` A (4
+jobs), B (1), C (2); `drain` loops `values()` and then each job.
+
+- Guided 1, ex-largest-orders.mts + test + demo: exported `Order` and
+  `largestOrders(orders: readonly Order[], count): Order[]` = `orders.toSorted((a, b)
+  => b.totalMinor - a.totalMinor || a.id.localeCompare(b.id)).slice(0, count)`. Demo
+  (starter's data and prints):
+  ```text
+  top 2: A-3 $1000.00, A-1 $250.00
+  caller's list now: A-1 A-2 A-3 A-4
+  ```
+  Tests (input A-4, A-2, A-3, A-1 as `readonly Order[]`): top 3 ids `["A-3", "A-1",
+  "A-4"]` and input ids unchanged; `largestOrders(orders.toReversed(), 4)` deep-equals
+  `largestOrders(orders, 4)`. 2 passed.
+- Guided 2, ex-sku-counts.mts + test + demo: `countSkus(skus): Map<string, number>`
+  with `counts.set(sku, (counts.get(sku) ?? 0) + 1)`; `skusByCount(skus): [string,
+  number][]` = `[...countSkus(skus)].toSorted(([skuA, a], [skuB, b]) => b - a ||
+  skuA.localeCompare(skuB))`. Demo:
+  ```text
+  Map(3) { 'MUG' => 2, 'constructor' => 1, '__proto__' => 1 }
+  [ [ 'MUG', 2 ], [ '__proto__', 1 ], [ 'constructor', 1 ] ]
+  ```
+  Tests: `["constructor", "__proto__", "constructor", "MUG"]` gives constructor 2,
+  `__proto__` 1, size 3; `skusByCount(["TEE", "MUG", "constructor", "MUG", "CAP"])`
+  deep-equals `[["MUG", 2], ["CAP", 1], ["constructor", 1], ["TEE", 1]]`, and `[]`
+  gives `[]`. 2 passed.
+- Independent 1, ex-date-range.mts + test (no demo): `class DateRange` with `readonly
+  #start` and `#end` (`Temporal.PlainDate`) and `*[Symbol.iterator]():
+  Generator<Temporal.PlainDate, void, undefined>` looping `while
+  (Temporal.PlainDate.compare(day, this.#end) <= 0) { yield day; day = day.add({ days:
+  1 }); }`. Tests use `texts = (dates: Iterable<Temporal.PlainDate>) =>
+  Array.from(dates, (d) => d.toString())`: 2026-11-29 to 2026-12-02 gives four dates
+  across the month end; two `texts(range)` calls are equal and `[...range].length` is
+  3; an end before the start gives `[]`; `Iterator.from(range).filter((d) =>
+  d.dayOfWeek <= 5).take(3)` from 2026-12-04 (a Friday) to 2026-12-31 gives
+  `["2026-12-04", "2026-12-07", "2026-12-08"]`. 4 passed.
+- Independent 2, ex-diff-tags.mts + test (no demo): `interface TagDiff { readonly
+  added, removed, kept: ReadonlySet<string> }`; `diffTags(before, after)` returns
+  `after.difference(before)`, `before.difference(after)`, `before.intersection(after)`
+  (tsc accepts these on `ReadonlySet` with lib es2025). Table test: four cases (one
+  added and one removed; no change; all new; all gone), each a `test(c.name, ...)`
+  inside a `for...of`, comparing with `assert.deepEqual(diff.added, new Set(c.added))`
+  etc. and checking that `before` is unchanged. 4 passed.
+- Challenge 1, ex-lazy-export.mts + test + demo: `function* readOrders(count):
+  Generator<OrderRow, void, undefined>` (the starter's rows, no counter);
+  `exportFirst(source: Iterable<OrderRow>, limit): string[]` =
+  `Iterator.from(source).filter(placed).map(line).take(limit).toArray()`. The demo
+  wraps the source in a counting generator `counted` (module-level `read`):
+  ```text
+  lines: 20 last: A-57,1057 orders read: 58
+  ```
+  Tests: a `counting(source)` helper returning `{ rows, pulls }` (interface `Counted`)
+  gives 20 lines, first `"A-0,1000"`, 58 pulls (placed orders A-0, A-3, ..., A-57); the
+  eager array version over `readOrders(300)` gives the same 20 lines;
+  `exportFirst(readOrders(4), 20)` is `["A-0,1000", "A-3,1003"]`. 3 passed.
+- Challenge 2, ex-round-robin.mts + test + demo: `function* roundRobin(queues:
+  ReadonlyMap<string, readonly string[]>): Generator<string, void, undefined>`: `lists
+  = [...queues.values()]`, `rounds = Math.max(0, ...lists.map((jobs) =>
+  jobs.length))`, then for each round and each list `const job = jobs[round]; if (job
+  !== undefined) yield job;`. Demo (starter's queues):
+  ```text
+  first 4 sent: A1 B1 C1 A2
+  all: A1 B1 C1 A2 C2 A3 A4
+  ```
+  Tests: A and B with 3 jobs each give `A1 B1 A2 B2 A3 B3`; A (3), B (empty) and C (1)
+  give `["A1", "C1", "A2", "A3"]`, and an empty Map gives `[]`;
+  `jobs.take(3).toArray()` gives `["A1", "B1", "A2"]`, then `jobs.next()` deep-equals
+  `{ value: undefined, done: true }` (take closed the generator). 3 passed.
