@@ -4348,3 +4348,30 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   operations are not constant-time (timing attacks, cryptography) but makes no speed
   claim, so the section states no performance comparison.
 - `Number.MAX_VALUE` and `Number.MIN_VALUE` not named (not printed, budget).
+
+## 2026-12-02 — Section 1.4.5 choices
+
+- Examples split into two side-effect-free modules shown in full (money-parse.mts:
+  `minorDigits`, `parseMinor`; money-round.mts: `roundHalfEven`, `allocate`) and demo
+  files that import them (minor-units.mts, rounding.mts, promo-split.mts,
+  float-parse.mts), so the step-7 fix reuses `parseMinor`. The plan's intl-number.mts
+  was split: locales, accounting, `formatToParts` and the invalid code stay there; the
+  what-ifs (`roundingMode`, `"ABC"`, `supportedValuesOf`, 2^53 - 1) are in
+  intl-what-ifs.mts. The float parse (1998) appears only in float-parse.mts (step 7),
+  not also in minor-units.mts.
+- The rounding-modes table is printed by rounding.mts (aligned with `padEnd`/
+  `padStart`) instead of a Markdown table, so every cell comes from the run and costs
+  no prose words.
+- No ja-JP output (U+FFE5 is not in the chapter's allowed output characters); JPY is
+  shown with en-US (`¥`). No-break spaces are printed as `~` through `replaceAll`,
+  since `codePoints` belongs to 1.4.6.
+- ISO 4217 digits are not stated (source unreachable); the text gives Intl's digits as
+  Node.js 26.14.0 reports them (HUF 0) and says to store with the payment provider's
+  digits. The 20,000-amount loop over 2^51-2^53 was not rerun, so the text states only
+  the shown 2^53 - 1 case.
+- Promotion lines 336, 336, 333 cents: per-line half-even sums to 101 while the order's
+  discount is 100. Display in examples divides cents by 100 (exact at that size, said in
+  a comment); Section 1.4.8 formats exactly.
+- `Intl.NumberFormat` V3 (`roundingMode`) verified in tc39/proposals
+  ecma402/finished-proposals.md (publication year 2023) on 2026-12-02.
+- Basis point gets its own glossary row.
