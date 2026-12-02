@@ -1171,3 +1171,10 @@ unverified or drop it):
   instance (only if the writer prints the instance).
 
 ## 7. Notes recorded by section writers
+
+- 1.5.1 (2026-12-02): the version box names `Iterator.concat` and
+  `Map.prototype.getOrInsertComputed` as finished for 2026, running on Node.js 26.14.0
+  and "untyped under the book's `lib`, so the book does not use them"; the 1.5.6 and
+  1.5.7 writers can point to it for why `#file` does get-or-create by hand. Dropped for
+  the 400-word ceiling: the `flat`/`findLast` editions and the chunking sentence
+  (chunking is absent from Node.js 26.14.0 if a later section needs it).
