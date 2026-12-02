@@ -1230,6 +1230,9 @@ unverified or drop it):
   1.5.3, 1.4.7 and 1.5.5, 1.5.3, 1.5.6, 1.5.5.
 - 1.5.10 (2026-12-02): 955 prose words. Questions as planned; follow-up notes in
   "Interview follow-up notes (1.5.10)" at the end of this plan.
+- 1.5.11 (2026-12-02): 127 prose words. Nine questions as planned; three code files in
+  examples/1.5/quiz/; answer notes in "Quiz answer notes (1.5.11)" at the end of this
+  plan. No new terms.
 
 ### Exercise solution notes (1.5.9)
 
@@ -1387,3 +1390,74 @@ these results; anything else it states must be probed again.
     `.keys()`) or `Iterator.from(array)`. Probe: `[1, 2, 3].values().map((x) => x *
     2).toArray()` printed `[ 2, 4, 6 ]`; `Iterator.from([1, 2, 3]).filter((x) => x >
     1).toArray()` `[ 2, 3 ]`. Only worth it when laziness helps (take/early stop).
+
+### Quiz answer notes (1.5.11)
+
+Recorded 2026-12-02 for the 1.5.13 writer. Code questions run from the repository root
+with Node.js 26.14.0, each twice with identical output; `npm run typecheck:examples`
+passes with examples/1.5/quiz/. Every other answer cites a saved file whose real run
+(re-run 2026-12-02, output unchanged) shows it; no probes. Re-run all before quoting.
+
+1. Code: examples/1.5/quiz/q1-arrays.mts. Real output:
+   ```text
+   $ node examples/1.5/quiz/q1-arrays.mts
+   true [ 5, 40, 300 ] [ 5, 0, 300 ]
+   [ 300, 40, 5 ]
+   ```
+   `sort()` with no comparator compares as strings ("300" < "40" < "5"), sorts in place
+   and returns the same array (`true`), so the original is reordered. `toSorted` with a
+   numeric comparator copies; `with(1, 0)` copies again with index 1 replaced.
+2. `every` asks "is there an item that fails?"; an empty array has none, so `true`
+   (vacuous truth), while `some` is `false`. Saved file: examples/1.5/array-what-ifs.mts
+   prints `0 true` then `false` (`empty.every(...)`, `empty.some(...)`).
+3. `Object.groupBy` returns a null-prototype object (no `Object.prototype`); strict
+   `deepEqual` also compares prototypes, so it fails against `{ a: [1] }`. Saved file:
+   examples/1.5/map-set-what-ifs.mts prints `passed: Map, Set, entries` (comparing
+   `Object.entries(...)` passes) and then `AssertionError [ERR_ASSERTION]: Expected
+   values to be strictly deep-equal:` for the literal. Fix: compare entries, or use
+   `Map.groupBy`.
+4. Code: examples/1.5/quiz/q4-map-set.mts. Real output:
+   ```text
+   $ node examples/1.5/quiz/q4-map-set.mts
+   [ 'MUG', 'PEN' ] [ 'sale', 'new' ]
+   2
+   undefined
+   ```
+   Setting an existing key keeps its place; a deleted then re-added value goes last.
+   `1` and `"1"` differ under SameValueZero (no conversion), the second `1` is a
+   duplicate: size 2. Object keys match by identity, so a rebuilt `{ id: "C-1" }` is a
+   different key: `undefined`.
+5. `values()` returns an iterator, which is one-shot: the first spread runs it to the
+   end, and its `[Symbol.iterator]()` returns itself, so the second spread starts at the
+   end. The array itself is iterable and makes a fresh iterator per spread. Saved file:
+   examples/1.5/iteration-what-ifs.mts prints `true` (iterator returns itself),
+   `[ 1, 2, 3 ] []` and `[ 1, 2, 3 ] [ 1, 2, 3 ]`.
+6. The string iterator yields code points; `length` counts UTF-16 code units, and
+   U+1F44D (thumbs-up) needs two (a surrogate pair, Section 1.4.6). Saved file:
+   examples/1.5/manual-iteration.mts prints `2 3`.
+7. Code: examples/1.5/quiz/q7-generator.mts. Real output:
+   ```text
+   $ node examples/1.5/quiz/q7-generator.mts
+   start
+   [ 'a' ]
+   start
+   after a
+   [ 'a', 'b' ] []
+   ```
+   The generator body runs only on demand: `take(1)` pulls one item ("start", `'a'`),
+   then closes the generator (calls `return()`), so "after a" never prints in the first
+   line's run. Spread runs a fresh generator to the end; it ignores the `return` value
+   (`"done"` appears nowhere), and the second spread of the same, now finished,
+   generator is `[]`.
+8. Nothing: helpers are lazy, so no callback runs until a terminal method (`toArray`,
+   `forEach`, `reduce`, a `for...of` loop or spread) pulls items; the pipeline is just
+   an iterator object. Saved file: examples/1.5/no-consumer.mts prints `sent: 0 Object
+   [Iterator Helper] {}` for the unconsumed pipeline, then `sent: 2` after `forEach`.
+9. A generator function's body does not run at the call, only at the first `next()`,
+   so a check inside it would throw late, far from the bad argument. A plain function
+   checks at once, then returns the inner generator. Saved files:
+   examples/1.5/lazy-validation.mts prints `created object`, then `RangeError: bad
+   size 0` only at `next()`, and `at the call: RangeError: bad size 0` for the plain
+   wrapper; acme-orders/src/lib/paginate.mts (`paginate` calls `checkAtLeastOne` then
+   returns `pagesOf`), with the passing test "a bad page size throws at the call, not at
+   the first next()" in acme-orders/src/lib/paginate.test.mts.
