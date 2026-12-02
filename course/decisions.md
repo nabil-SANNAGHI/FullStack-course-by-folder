@@ -4234,3 +4234,64 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   share of 1.3.13 is 57% (review finding 10, option a; decided by the orchestrator, to
   whom the author delegated decisions). The rule still applies to everything else.
   scripts/check-book.mjs does not measure the ratio, so no script change.
+
+## 2026-12-02 — Chapter 1.4 plan (approved automatically)
+
+Plan: course/plans/chapter-1.4.md. Sections (book/01-javascript-typescript/): 1.4.1 Why
+this matters, objectives and prerequisites; 1.4.2 Primitive types, typeof and symbols;
+1.4.3 Type coercion and equality; 1.4.4 Numbers: IEEE 754 doubles, safe integers and
+BigInt; 1.4.5 Money: minor units, rounding policies and Intl.NumberFormat; 1.4.6
+Strings: code units, code points and graphemes; 1.4.7 Dates and time: Temporal, time
+zones and Intl.DateTimeFormat; 1.4.8 Guided lab: a shared money module and business
+dates; 1.4.9 Common mistakes and debugging clinic; 1.4.10 Exercises; 1.4.11 Interview
+questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further reading;
+1.4.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections). The Part plan's five
+  topics become six core sections: types and coercion split into primitives/`typeof`/
+  symbol (1.4.2) and coercion/equality (1.4.3); numbers and money one each; strings
+  and dates one each, as part-01.md section 7 requires. No deviation from
+  course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3, plus "symbol" (1.4.2), which
+  part-01.md lets Chapter 1.5 mention as "1.4 (`Symbol` itself)". The JavaScript sense
+  of coercion gets its own row, "type coercion"; the 2.8.6 "coercion" row is left for
+  the Part 01 review to rename. Allowed extra rows: truthy/falsy, largest-remainder
+  allocation, basis point, well-known symbol.
+- Lessons of the Chapter 1.1-1.3 reviews applied: four starter files in
+  examples/1.4/exercises/ (ex-quantity, ex-float-total, ex-delivery-window,
+  ex-allocate-discount); an inline-explanation table that includes jargon (locale,
+  ICU, CLDR, IANA, ISO 8601/4217, epoch, UTC, DST, surrogate); later-owned terms
+  (iterables, spread over strings, `sort`, `Map`/`Set`, `finally`, `any`, narrowing,
+  template literal types, validation) only glossed with a forward reference; writers
+  leave 10-20 words under each ceiling; interview at 72-78-word answers (1.3.11 landed
+  at 944/1,000 this way); test files never import modules that print demo output.
+- Toolchain rules new in this chapter: no example depends on the machine's time zone
+  (`TZ=America/New_York node ...` in the command for `Date` examples; Temporal always
+  names its zone; no `Temporal.Now` output); emoji, no-break spaces, combining marks
+  and lone surrogates are printed as code points through a `codePoints` helper, never
+  raw; Temporal values are printed with `toString()` because `console.log` shows
+  `Temporal.Instant {}` on Node.js 26.14.0; coercion that tsc rejects is run through
+  `unknown`-typed helpers, with the compile errors shown once from broken/.
+- Lab: creates acme-orders/src/domain/money.mts (Money, minorDigits, money,
+  parseMoney, addMoney, roundHalfEven, BASIS_POINTS_PER_UNIT, percentOf, taxOf,
+  allocate, formatMoney) and src/domain/business-date.mts (BusinessCalendar,
+  isBusinessDay, nextBusinessDay, shipDate in the tenant's zone with a local cut-off)
+  with tests; changes pricing.mts (`percentOffBps`, `percentOff`, policy currency,
+  `Quote` with Money) and order.mts (required currency, `subtotal` getter) and their
+  tests. No package.json, tsconfig or web/ change: tsconfig `lib` already has
+  `esnext.temporal`. Prototype probed 2026-12-02 and deleted: `npm test` 143 tests
+  (baseline 136), `npm run typecheck` passes.
+- Clarification: `formatMoney` keeps web/'s results for every safe integer without the
+  `as Intl.StringNumericLiteral` assertion web/ uses (part-01.md section 4 forbids `as`
+  before Chapter 1.10; TypeScript 6.0.3 rejects plain and computed strings for that
+  parameter). It formats the whole part as a BigInt and splices in the fraction digits
+  with `formatToParts`; Number division was rejected because it is wrong above about
+  2^51 minor units (probe).
+- Budget 6,650 prose words: 1.4.1 420, core 3,070 (460, 560, 480, 540, 470, 560), lab
+  540, clinic 340, exercises 240, interview 1,000, quiz 140, summary 200, Answer Key 700
+  (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15, plus
+  ICU 78.3, CLDR 48.0, Unicode 17.0 and tz data 2026e (recorded in course/versions.md
+  "Runtime facts"). Temporal is on by default in Node.js 26 (release notes), Stage 4
+  since March 2026 with expected publication in ECMAScript 2027, and "Limited
+  availability" on MDN (checked 2026-12-02).

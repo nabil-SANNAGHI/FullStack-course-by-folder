@@ -66,6 +66,10 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
 - `Temporal` is a global (typeof Temporal === "object").
 - Type stripping is on by default (process.features.typescript === "strip").
 - V8 version: 14.6.202.34-node.40 (26.13.1); 14.6.202.34-node.58 (26.14.0).
+- Intl and Temporal data on 26.14.0 (`process.versions`, checked 2026-12-02): ICU 78.3,
+  CLDR 48.0, Unicode 17.0, time zone data 2026e; full ICU is the default build
+  (https://nodejs.org/api/intl.html). Temporal is enabled by default since Node.js 26.0.0
+  (https://nodejs.org/en/blog/release/v26.0.0).
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 

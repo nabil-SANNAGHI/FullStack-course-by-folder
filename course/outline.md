@@ -54,6 +54,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.3.13 Summary, cheat sheet and further reading (summary) -> 1.3.13-summary.md
   - 1.3.14 Answer Key (answer key) -> 1.3.14-answer-key.md
 - 1.4 Types, Coercion, Numbers, Strings & Dates
+  - 1.4.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.4.01-why-this-matters.md
+  - 1.4.2 Primitive types, typeof and symbols (core) -> 1.4.02-primitives-typeof-symbols.md
+  - 1.4.3 Type coercion and equality (core) -> 1.4.03-coercion-equality.md
+  - 1.4.4 Numbers: IEEE 754 doubles, safe integers and BigInt (core) -> 1.4.04-numbers-bigint.md
+  - 1.4.5 Money: minor units, rounding policies and Intl.NumberFormat (core) -> 1.4.05-money-rounding.md
+  - 1.4.6 Strings: code units, code points and graphemes (core) -> 1.4.06-strings-unicode.md
+  - 1.4.7 Dates and time: Temporal, time zones and Intl.DateTimeFormat (core) -> 1.4.07-dates-temporal.md
+  - 1.4.8 Guided lab: a shared money module and business dates (guided lab) -> 1.4.08-lab-money-dates.md
+  - 1.4.9 Common mistakes and debugging clinic (debugging clinic) -> 1.4.09-debugging-clinic.md
+  - 1.4.10 Exercises (exercises) -> 1.4.10-exercises.md
+  - 1.4.11 Interview questions (interview) -> 1.4.11-interview.md
+  - 1.4.12 Self-check quiz (quiz) -> 1.4.12-quiz.md
+  - 1.4.13 Summary, cheat sheet and further reading (summary) -> 1.4.13-summary.md
+  - 1.4.14 Answer Key (answer key) -> 1.4.14-answer-key.md
 - 1.5 Collections, Iterators & Generators
 - 1.6 Asynchronous JavaScript: Event Loop, Promises & Async/Await
 - 1.7 Error Handling, Cancellation & Resource Management
