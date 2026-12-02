@@ -1,6 +1,5 @@
 // file: examples/1.3/pollution.mts
-// Record<string, unknown>: an object with any string keys whose values are not
-// checked yet (Chapter 1.11).
+// Record<string, unknown>: as in prototype-chain.mts, values not checked yet.
 function merge(target: Record<string, unknown>, source: Record<string, unknown>): void {
   for (const key of Object.keys(source)) {
     const value = source[key];

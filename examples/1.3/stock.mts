@@ -28,7 +28,8 @@ class Stock {
   }
 
   reserve(quantity: number): void {
-    this.#check(quantity); // the invariant: 0 <= reserved <= onHand
+    // the invariant (a rule that must always hold): 0 <= reserved <= onHand
+    this.#check(quantity);
     this.#reserved += quantity;
   }
 

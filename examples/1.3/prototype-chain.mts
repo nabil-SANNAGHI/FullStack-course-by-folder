@@ -27,6 +27,8 @@ console.log(Object.getPrototypeOf(Object.prototype)); // the end of every chain
 for (const key in mug) console.log("for...in:", key); // inherited keys too
 console.log(Object.keys(mug)); // own keys only
 
+// Record<string, string>: an object with any string keys and string values
+// (generics: Chapter 1.11)
 const dictionary: Record<string, string> = Object.create(null); // no prototype
 console.log("toString" in mug, "toString" in dictionary);
 console.log(mug instanceof Object, dictionary instanceof Object);

@@ -44,6 +44,7 @@ step does not apply, say so in one sentence.
 
 - Prose first. At most 25% of any teaching section may be bullets or tables (measured
   in lines of the section, excluding code blocks).
+  Exempt: further-reading link lists in summary sections (decision 2026-12-02).
 - Tables only for comparisons.
 - Paragraphs carry the explanation; a list may summarize what the paragraphs taught,
   never replace them.

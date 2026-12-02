@@ -4226,3 +4226,11 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   glossary row.
 - Interview note 10 states the startup-freeze advice as a caution without quoting the
   throwaway probe's output.
+
+## 2026-12-02 — Chapter 1.3 review: further-reading lists
+
+- Further-reading link lists in summary sections are exempt from the 25% bullet/table
+  line rule (style guide section 4): the links wrap across several lines, so the list
+  share of 1.3.13 is 57% (review finding 10, option a; decided by the orchestrator, to
+  whom the author delegated decisions). The rule still applies to everything else.
+  scripts/check-book.mjs does not measure the ratio, so no script change.

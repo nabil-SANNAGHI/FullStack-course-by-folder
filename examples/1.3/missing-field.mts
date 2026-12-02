@@ -22,7 +22,8 @@ function toResponseFixed(id: string, totalMinor: number): OrderResponse {
 }
 console.log("fixed:", JSON.stringify(toResponseFixed("A-1", 3000)));
 
-// Second mistake: writing to a getter-only property through a wider type.
+// Second mistake: writing to a getter-only property through a parameter type
+// without readonly.
 function resetTotal(target: { totalMinor: number }): void {
   target.totalMinor = 0; // TypeScript allows it: the parameter type is not readonly
 }

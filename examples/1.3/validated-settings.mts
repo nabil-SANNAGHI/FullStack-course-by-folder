@@ -11,6 +11,7 @@ const validated: ProxyHandler<object> = {
   set(target, key, value: unknown, receiver): boolean {
     const name = String(key);
     const isCents = typeof value === "number" && Number.isInteger(value) && value >= 0;
+    // endsWith: true when the string ends with this text
     if (name.endsWith("Minor") && !isCents) {
       // throw stops the function; error classes are Chapter 1.7
       throw new RangeError(`${name} must be non-negative integer cents`);

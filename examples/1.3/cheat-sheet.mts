@@ -21,7 +21,7 @@ console.log("getter:", line.totalMinor);
 // 2. Lookup walks the prototype chain; a write creates an own property.
 //    Use Object.create(null) for a dictionary: it inherits nothing.
 const defaults = { label: "standard" };
-const express: { label: string } = Object.create(defaults); // type is any (1.10)
+const express: { label: string } = Object.create(defaults); // type is any (Chapter 1.10)
 console.log("lookup:", express.label, Object.hasOwn(express, "label"));
 express.label = "express";
 console.log("write is own:", defaults.label, Object.keys(express));
