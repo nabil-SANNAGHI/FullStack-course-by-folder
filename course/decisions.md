@@ -4179,3 +4179,19 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   `TypeError` live as code comments to stay under the 520-word ceiling (508 prose words).
 - "Isolation needs a separate process" cites Chapter 4.9 (Child Processes, course/outline.md).
 - `::: version` callout: Node.js 26 prints a proxy as `Proxy({ ... })`; no claim about when it changed.
+
+## 2026-12-02 — Section 1.3.8 lab
+
+- Plugin tests live in a separate file, src/orders/run-plugin.test.mts (plan allowed either), so Step 3's
+  `node --test src/orders/order.test.mts` output is the same before and after runPlugin is added; the
+  optional src/lib/read-only-view.test.mts was written (3 tests). Total 11 new tests: 125 -> 136.
+- `readOnlyHandler` adds a `preventExtensions` trap (not in the plan's API): without it, `Object.freeze(view)`
+  forwards preventExtensions to the target, making the snapshot non-extensible before the `defineProperty`
+  trap throws. `Object.freeze(view)` now throws `read-only view: cannot prevent extensions` (the plan's
+  probe expected `cannot define status`); a test checks the target stays extensible.
+- Order's Step 2 excerpt omits the `readOnlyHandler` import, which Step 5 tells the reader to add, so each
+  step runs in order. `addLine` validates quantity itself (positive integer) and the price through
+  `subtotalOf([line])`; `cancel()` has no state guard (idempotent, as planned).
+- Verified on the day: `order["status"] = "placed"` on an `Order` throws `TypeError: Cannot set property
+  status of #<Order> which has only a getter` (stated in the text, not shown as output).
+

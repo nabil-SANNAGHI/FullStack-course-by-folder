@@ -1,0 +1,64 @@
+// file: acme-orders/src/orders/order.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { Order } from "./order.mts";
+
+const mugs = { sku: "MUG", quantity: 3, unitPriceMinor: 2000 };
+
+function draftWithMugs(): Order {
+  const order = new Order("A-1001", "acme");
+  order.addLine(mugs);
+  return order;
+}
+
+test("a new order is a draft whose only own keys are id and tenantId", () => {
+  const order = new Order("A-1001", "acme");
+  assert.equal(order.status, "draft");
+  assert.deepEqual(Object.keys(order), ["id", "tenantId"]);
+});
+
+test("3 x 2000 gives 6000; lines returns a new array on every read", () => {
+  const order = draftWithMugs();
+  assert.equal(order.subtotalMinor, 6000);
+  assert.notEqual(order.lines, order.lines); // two reads, two arrays
+  assert.deepEqual(order.lines, [mugs]);
+});
+
+test("a bad quantity or price throws RangeError and changes nothing", () => {
+  const order = draftWithMugs();
+  assert.throws(() => order.addLine({ ...mugs, quantity: 0 }), RangeError);
+  assert.throws(() => order.addLine({ ...mugs, unitPriceMinor: -1 }), RangeError);
+  assert.equal(order.subtotalMinor, 6000);
+});
+
+test("a placed order takes no lines; an empty order cannot be placed", () => {
+  const order = draftWithMugs();
+  order.place();
+  assert.equal(order.status, "placed");
+  // an object as the second argument: the thrown error must have this message
+  assert.throws(() => order.addLine(mugs), {
+    message: "cannot add a line: order A-1001 is placed",
+  });
+  assert.throws(() => new Order("A-1002", "acme").place(), {
+    message: "order A-1002 has no lines",
+  });
+});
+
+test("cancel twice is the same as once; a cancelled order cannot be placed", () => {
+  const order = draftWithMugs();
+  order.cancel();
+  order.cancel();
+  assert.equal(order.status, "cancelled");
+  assert.throws(() => order.place(), {
+    message: "cannot place: order A-1001 is cancelled",
+  });
+});
+
+test("line number MAX_LINES + 1 throws RangeError", () => {
+  const order = new Order("A-1001", "acme");
+  for (let i = 0; i < Order.MAX_LINES; i += 1) {
+    order.addLine({ sku: `SKU-${i}`, quantity: 1, unitPriceMinor: 100 });
+  }
+  assert.throws(() => order.addLine(mugs), RangeError);
+  assert.equal(order.lines.length, 50);
+});
