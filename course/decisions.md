@@ -4319,3 +4319,19 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   symbol-keyed object with `console.log`.
 - Well-known symbols live inside the glossary row "symbol (`Symbol`; well-known
   symbols)"; no separate row.
+
+## 2026-12-02 — Section 1.4.3 choices
+
+- Kept equality.mts separate from coercion.mts (the plan allowed merging); added
+  negative-zero.mts for the `-0` what-if (`Math.round(-0.4)`, `1 / -0`, `Object.is`).
+- The broken/ sentence is not repeated; the what-if cross-references Section 1.4.2.
+- The `==` probe row was trimmed to eight pairs plus `NaN`/`NaN` and `0`/`-0`, so every
+  table cell for `==`, `Object.is` and SameValueZero is backed by equality.mts output;
+  `===` cells rest on the same run (`nan === nan`, `zero === negZero`) and the spec
+  (IsStrictlyEqual). `Map` with a `-0` key was dropped for budget (named in prose only).
+- `parseQuantity` checks `Number.isNaN` before `Number.isInteger` so `"12px"` gets its
+  own message; the global `isNaN` is glossed in a code comment, not run.
+- The discount example (`if (!promo.discountCents)`, integer cents) is the step-7
+  mistake; glossary adds the allowed row truthy / falsy. The 2.8.6 "coercion" row is not
+  edited.
+
