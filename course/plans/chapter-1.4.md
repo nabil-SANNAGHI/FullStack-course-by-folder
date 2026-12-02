@@ -1550,3 +1550,70 @@ at most 6; the section counts 937 prose words (ceiling 1,000).
     2026-11-01 in New York) instead of reading `Temporal.Now` (inject the time,
     Section 1.2.5), include a zone east of UTC, and run `Date` code under a fixed `TZ`;
     the lab's "after DST starts, 14:00 is 18:00 UTC, not 19:00" test passed.
+
+### Quiz answer notes (1.4.12)
+
+Recorded 2026-12-02 for the 1.4.14 writer. Code questions run from the repository root
+with Node.js 26.14.0, each twice with identical output; `npm run typecheck:examples`
+passes with examples/1.4/quiz/. Paste the output below with its command line. Other
+answers were probed with a throwaway file (examples/zz-probe/, deleted) whose output is
+quoted where it matters. q1 reads `qty` through `JSON.parse` (it returns any, Section
+1.3.3) instead of an `unknown` helper: tsc rejects `-` on an `unknown` operand, and an
+`as` assertion is owned by Chapter 1.10.
+
+1. Code: examples/1.4/quiz/q1-coercion.mts. Real output:
+   ```text
+   $ node examples/1.4/quiz/q1-coercion.mts
+   51 4
+   true false true
+   ```
+   `+` concatenates when either side is a string (`"51"`); `-` converts to numbers (4).
+   `[] == false`: the boolean becomes 0, the array becomes `""` through ToPrimitive,
+   then 0, so `true`. `null == 0` is `false`: `null` loosely equals only `null` and
+   `undefined` (no ToNumber). `"0"` is a non-empty string, so truthy.
+2. Symbol keys and JSON: JSON objects have only string keys, so `JSON.stringify` (like
+   `Object.keys`) visits only string-keyed own properties (Section 1.4.2). Probe:
+   `{ id: "A-1", [Symbol("internal")]: "x" }` printed `{"id":"A-1"}`, and
+   `Object.getOwnPropertySymbols(order).length` printed `1`; that method lists them.
+3. Probe printed `false true` for `Object.is(-0, 0)` and `[NaN].includes(NaN)` (and
+   `-0 === 0` is `true`). `Object.is` is SameValue: `-0` and `0` differ, `NaN` equals
+   `NaN`. `includes` uses SameValueZero: `NaN` equals `NaN`, `-0` equals `0`
+   (`indexOf` uses `===`, so `[NaN].indexOf(NaN)` is `-1`, equality.mts).
+4. Code: examples/1.4/quiz/q4-numbers.mts. Real output:
+   ```text
+   $ node examples/1.4/quiz/q4-numbers.mts
+   false 1.00
+   9007199254740992 3n
+   ```
+   0.1 and 0.2 are stored as the nearest doubles and their sum is a different double
+   from 0.3's. `1.005` is stored slightly below 1.005, so `toFixed(2)` gives `"1.00"`.
+   Above `MAX_SAFE_INTEGER` (2 ** 53 - 1) doubles are 2 apart, so `+ 2` lands on
+   2 ** 53 + 1, which is not representable and rounds to 9007199254740992 (2 ** 53).
+   BigInt division truncates toward zero: `3n`.
+5. Half-even with roundHalfEven (money-round.mts): probe printed `82 84` for
+   `roundHalfEven(825, 10)` and `roundHalfEven(835, 10)` (1.4.5 also printed `82 84`).
+   An exact tie goes to the even neighbour: 82 is even, 84 is even; half-up would give
+   83 and 84, so half-even does not push every tie the same way (no upward bias).
+6. Probe (en-US, currency style): JPY `maximumFractionDigits` 0, `1234.5` formatted
+   `¥1,235`; BHD 3, formatted `BHD 1,234.500`. ISO 4217 states the minor-unit digits
+   and CLDR supplies them to Intl (1.4.5's minorDigits printed `JPY:0 BHD:3`).
+7. Yes: probe printed `5 4 false true` for the NFD form's length (`e` plus U+0301
+   combining acute accent), the NFC form's length, NFD `===` the precomposed word, and
+   NFC `===` it. NFC composes the letter and mark into one code point (U+00E9); the
+   word looks the same either way, so normalize before comparing or counting.
+8. Code: examples/1.4/quiz/q8-temporal.mts. Real output:
+   ```text
+   $ node examples/1.4/quiz/q8-temporal.mts
+   2026-02-28
+   2026-03-08T12:00:00-04:00[America/New_York]
+   2026-03-08T13:00:00-04:00[America/New_York]
+   ```
+   Adding a month to January 31 overflows February; the default `overflow: "constrain"`
+   clamps to the month's last day. On 2026-03-08 New York skips 02:00-03:00 (DST
+   starts), so the day is 23 hours long: `{ days: 1 }` keeps the wall-clock time
+   (12:00), while `{ hours: 24 }` adds exact hours and lands at 13:00. The offset
+   changed from -05:00 to -04:00.
+9. A zone id names the rules; an offset is one moment's result. Probe: New York's
+   offset printed `-05:00` on 2026-01-15 and `-04:00` on 2026-07-15. With a stored
+   `-05:00`, summer times and date arithmetic across DST come out an hour wrong, and
+   future rule changes by law are missed; the IANA database updates the id's rules.

@@ -4456,3 +4456,13 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
 - Starters print the bug only; the expected figure in Guided 2 is a comment.
 - Solutions were probed in throwaway files and deleted; shapes and real output are in
   course/plans/chapter-1.4.md section 7 for the 1.4.14 writer.
+
+## 2026-12-02 — Section 1.4.12 choices
+
+- Quiz question 1 reads the quantity through `JSON.parse('{"qty":"5"}')` (typed any,
+  as Section 1.3.3 explained) instead of an `unknown`-typed helper for `"5" - 1`: tsc
+  rejects `-` on an `unknown` operand, and an `as` assertion is owned by Chapter 1.10.
+  `[] == false` and `null == 0` still go through the `loose(a: unknown, b: unknown)`
+  helper of Section 1.4.3.
+- Question order follows the chapter where the code-file numbers allow (q1, q4, q8
+  fixed): 2 is symbols and JSON (1.4.2), 3 is `Object.is`/`includes` (1.4.3).
