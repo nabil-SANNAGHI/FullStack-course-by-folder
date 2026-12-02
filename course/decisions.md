@@ -4140,3 +4140,15 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   broken/ use, so it carries the broken/grep/fold sentence; examples/1.3/broken/tsconfig.json is created
   here. The Node `ReferenceError` line is longer than 90 characters, so its command pipes through
   `fold -s -w 90`, shown in the title line.
+
+## 2026-12-02 — Section 1.3.5 examples
+
+- The two parse-time error demos stay in separate files (examples/1.3/broken/hash-outside.mts and
+  param-properties.mts): each makes Node reject the whole file, so one merged file would show only
+  the first error. The `protected` what-if is folded into broken/ts-private-bypass.mts (TS2445),
+  next to TS2341 and TS2540.
+- Uncaught Node traces are trimmed by the shown command itself (`2>&1 | grep SyntaxError`, plus
+  `fold -s -w 90` for the long ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX line), so the pasted output is
+  exactly what the command prints.
+- Probed 2026-12-02: TypeScript 6.0.3 still reports TS2540 for a bracket write to a `readonly`
+  property, but not for bracket writes to `private` or `protected` ones; the comparison table says so.
