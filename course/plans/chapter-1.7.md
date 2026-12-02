@@ -1391,3 +1391,10 @@ unverified or drop it):
 (Empty. Section writers append dated notes here: exercise solution notes (1.7.10),
 interview follow-up notes (1.7.11), quiz answer notes (1.7.12), and any choice a later
 section relies on.)
+
+- 2026-12-02 (1.7.2): examples/1.7/app-error.mts is the shared, silent module for
+  `ErrorCode`, `AppError(message, code, retryable, options?)` and
+  `ValidationError(message, options?)` (code `INVALID_INPUT`); later sections import
+  it. examples/1.7/supplier-line.mts holds `parseUnitPrice` and `parseSupplierLine`
+  (silent). The temporary `lib` override is in examples/tsconfig.json (removed in
+  1.7.8).

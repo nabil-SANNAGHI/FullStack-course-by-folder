@@ -4999,3 +4999,37 @@ Key.
 - Scenario (b)'s "on-call log" is written "the night's error log" to avoid glossing
   "on-call"; "bug" and "operational failure", and "transient failure", are glossed in
   plain words as planned.
+
+## 2026-12-02 — Section 1.7.2 choices
+
+- Shared error classes: examples/1.7/app-error.mts exports `ErrorCode`
+  (`"INVALID_INPUT" | "SUPPLIER_DOWN" | "IMPORT_FAILED"`), `AppError` (`name` field,
+  `readonly code`, `readonly retryable`, constructor `(message, code, retryable,
+  options?)`) and `ValidationError` (code `INVALID_INPUT`, not retryable) and prints
+  nothing; later 1.7 examples import it instead of copying. examples/1.7/supplier-line.mts
+  (`parseUnitPrice`, `parseSupplierLine`, prints nothing) was split out so that
+  error-classes.test.mts can import it without demo output (decision 2026-12-02, 1.3.14).
+  Example files: uncaught.mts, error-basics.mts, app-error.mts, supplier-line.mts,
+  error-classes.mts, error-what-ifs.mts, lost-cause.mts, error-classes.test.mts.
+- examples/tsconfig.json gains the temporary override `"lib": ["es2025",
+  "esnext.temporal", "esnext.disposable", "esnext.error"]` with a `"//"` key naming
+  Section 1.7.8 as the place that moves it to acme-orders/tsconfig.json. Verified:
+  `npm run typecheck:examples` passes and `npx tsc -p` over every examples/1.*/broken
+  folder printed byte-identical output (38 lines) before and after.
+- The realm what-if is shown with `node:vm` `runInNewContext` (glossed in a code
+  comment: "runs code with its own built-ins"); output `true false` for
+  `Error.isError` and `instanceof Error`.
+- Uncaught-error grep pattern (probed): `grep -E
+  '^(importing|quantity|\w+Error|Node\.js)'` keeps the demo's lines, the
+  `RangeError: ...` line and `Node.js v26.14.0`; the example throws a built-in
+  `RangeError` (the labs' pattern), not a custom class.
+- The built-in types table is backed by error-basics.mts's run (`reduce` on `[]`,
+  `toFixed(101)`, `JSON.parse("")`, a TDZ read, a thrown string), plus
+  `DOMException("stopped", "AbortError")` printing `AbortError: stopped true`
+  (`instanceof Error`). `Error.captureStackTrace`/`stackTraceLimit` are named only in a
+  code comment (printed `function 10`).
+- The testing paragraph shows `assert.throws` with an object matcher including `cause:
+  new RangeError(...)` (deep-equal on errors compares name and message; a probe with a
+  different cause message failed). No `::: version` callout in the section: the chapter's
+  box (1.7.1) already dates `cause` (2022), `AggregateError` (2021) and `Error.isError`
+  (2026); the prose says "ES2026" once. 530 prose words (ceiling 540).
