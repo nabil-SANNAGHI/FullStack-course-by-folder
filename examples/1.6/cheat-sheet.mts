@@ -14,7 +14,7 @@ async function loopOrder(): Promise<void> {
   setTimeout(() => log.push("task"), 0);
   Promise.resolve().then(() => log.push("microtask"));
   log.push("sync");
-  await delay(1);
+  await delay(20);
   console.log("order:", log.join(" -> "));
 }
 
@@ -22,12 +22,15 @@ async function loopOrder(): Promise<void> {
 //    every other request. Split heavy work into chunks with timers between them,
 //    or use worker threads (Chapter 4.2).
 async function blocking(): Promise<void> {
-  const started = Date.now();
-  const waited = new Promise<number>((resolve) => {
-    setTimeout(() => resolve(Date.now() - started), 0);
-  });
-  while (Date.now() - started < 50); // 50 ms of busy work: nothing else can run
-  console.log("zero-delay timer waited 50 ms or more:", (await waited) >= 50);
+  const log: string[] = [];
+  setTimeout(() => log.push("zero-delay timer"), 0);
+  let checksum = 0;
+  for (let step = 0; step < 50_000_000; step += 1) {
+    checksum = (checksum + step) % 1_000_003; // busy work: nothing else can run
+  }
+  log.push(`busy loop done ${checksum > 0}`);
+  await delay(20);
+  console.log("blocked:", log.join(" -> "));
 }
 
 // 3. A promise settles once; later resolve calls are ignored. then always returns
@@ -77,7 +80,7 @@ async function forEachDoesNotAwait(): Promise<void> {
   });
   console.log("after forEach:", done.length);
   for (const id of ["B-1", "B-2"]) {
-    await delay(1);
+    await delay(30); // 30 ms: the forEach timers (1 ms) fire first
     done.push(id);
   }
   console.log("after for...of:", done);
@@ -126,7 +129,7 @@ async function combinators(): Promise<void> {
 async function pullPages(): Promise<void> {
   let requests = 0;
   async function* rows(): AsyncGenerator<string, void, undefined> {
-    for (let page = 1; page <= 3; page++) {
+    for (let page = 1; page <= 3; page += 1) {
       requests += 1;
       await delay(1); // the page request
       yield* [`P${page}-a`, `P${page}-b`];
@@ -178,6 +181,7 @@ async function mapWithLimit(
     if (failed) break;
     const position = index;
     index += 1;
+    // the callbacks run later, after task is assigned (TDZ, Section 1.1.3)
     const task: Promise<void> = Promise.try(worker, item).then(
       (result) => {
         results[position] = result; // by index, not by finishing order
@@ -198,7 +202,7 @@ async function mapWithLimit(
 }
 
 async function boundedImport(): Promise<void> {
-  const latency = new Map([["A-1", 30], ["A-2", 10], ["A-3", 5], ["A-4", 1]]);
+  const latency = new Map([["A-1", 80], ["A-2", 20], ["A-3", 40], ["A-4", 60]]);
   const finished: string[] = [];
   let running = 0;
   let peak = 0;

@@ -2,7 +2,7 @@
 interface OrderRow {
   readonly id: string;
   readonly tenantId: string;
-  readonly totalMinor: number; // integer cents (Section 1.4.5)
+  readonly totalMinor: number; // integer minor units (Section 1.4.5)
 }
 
 // A page of rows plus the cursor (the position where the next page starts);
@@ -33,12 +33,12 @@ async function fetchPage(cursor: number): Promise<Page> {
 
 // The feed is injected, so a test can pass a counting fake.
 async function* feedRows(
-  fetch: (cursor: number) => Promise<Page>,
+  load: (cursor: number) => Promise<Page>,
 ): AsyncGenerator<OrderRow, void, undefined> {
   let cursor: number | undefined = 0;
   // do ... while: runs the body once, then repeats while the test holds
   do {
-    const page: Page = await fetch(cursor); // one page per step, only when pulled
+    const page: Page = await load(cursor); // one page per step, only when pulled
     yield* page.rows;
     cursor = page.next;
   } while (cursor !== undefined);

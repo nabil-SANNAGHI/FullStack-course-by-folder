@@ -27,7 +27,8 @@ export async function mapWithLimit(
     index += 1;
     // Promise.try (Section 1.6.5): a worker that throws synchronously still gives a
     // rejected promise. Both then callbacks handle the outcome, so `task` never
-    // rejects: no rejection can sit unhandled while it waits in the set.
+    // rejects: no rejection can sit unhandled while it waits in the set. The
+    // callbacks run later, after `task` is assigned.
     const task: Promise<void> = Promise.try(worker, item).then(
       (result) => {
         results[position] = result; // by index, so input order survives

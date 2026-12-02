@@ -1,6 +1,7 @@
 // file: examples/1.6/clinic-never-settles.mts
 // A callback API: it answers later with the rate, or with undefined for an unknown
-// currency (a real one might be a pricing SDK; here a timer stands in for the network).
+// currency (a real one might be a pricing SDK, a vendor's client library; here a timer
+// stands in for the network).
 function lookupRate(currency: string, done: (rate: number | undefined) => void): void {
   const rates = new Map([["USD", 1]]);
   setTimeout(() => done(rates.get(currency)), 10);

@@ -4888,3 +4888,24 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
   quiz/all-keeps-running.mts, which now backs the `Promise.all` case.
 - examples/1.6/quiz/all-keeps-running.mts: its comment named quiz question 2; corrected
   to question 3 (output unchanged).
+
+## 2026-12-02 — Chapter 1.6 review resolutions
+
+Decided by the orchestrator for the author (reviews/chapter-1.6.md, "Resolved").
+
+- A: examples/1.6/cheat-sheet.mts follows the plan's timing rule (order only, real-timer
+  orderings at least 20 ms apart), replacing the 1.6.13 entry's "at least 5 ms":
+  `blocking()` uses the order-only form of blocking-loop.mts (prints `blocked: busy
+  loop done true -> zero-delay timer`, no `Date.now()`); `loopOrder` waits 20 ms; the
+  `for...of` in `forEachDoesNotAwait` waits 30 ms per item (the forEach timers wait
+  1 ms); `boundedImport` latencies are 80/20/40/60 ms with limit 2 (finish order
+  `A-2 A-3 A-1 A-4`, 20 ms or more apart). The race (5 vs 30 ms) already met the rule.
+  examples/1.6/clinic-late-handler.mts pages wait 40 ms (failure at about 45 ms, next
+  page at 80 ms); its output is unchanged. Both re-run five times, identical; 1.6.13's
+  output re-pasted.
+- B: GUIDE.md section 3 gains "Shell notation used in the book" (`$ `, pipes, `grep
+  -E`/`-o`, `sed -E`, `fold -s -w 90`, `2>&1`, `> /dev/null`, `$?`, `\`). Inline
+  glosses at the first uses in Part 01: `2>&1` at Section 1.1.8 Step 5 (499/500) and
+  `> /dev/null` at Section 1.6.3's clinic (559/560, "(0 means success)" shortened to
+  "(0: success)").
+- Finding 6 nits were all applied (meaning-preserving).

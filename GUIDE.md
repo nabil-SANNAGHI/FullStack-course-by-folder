@@ -70,6 +70,24 @@ Every code block in the book starts with a title comment that names its file, fo
 example `// file: examples/2.1/first-component.tsx`. Below it the book shows the exact
 command and its real output; running that command yourself prints the same thing.
 
+### Shell notation used in the book
+
+Lines starting with `$ ` are commands (type them without the `$`); the lines below
+are their output. A few shell symbols shorten that output:
+
+- `cmd | other` (a pipe) sends `cmd`'s output into `other` instead of the screen.
+- `grep -E 'pattern'` keeps only the lines that match the pattern; `grep -o` prints
+  only the matching part of each line.
+- `sed -E 's/old/new/'` rewrites each line, for example to strip a duration that
+  changes between runs.
+- `fold -s -w 90` wraps long lines at spaces to 90 characters, to fit the page.
+- `2>&1` sends error output (stream 2, stderr) to the same place as normal output
+  (stream 1, stdout), so a pipe or `grep` sees both. Node.js prints uncaught errors
+  and warnings on stderr.
+- `> /dev/null` discards the output; `cmd > /dev/null 2>&1` discards everything.
+- `echo "exit code: $?"` prints the previous command's exit code (0 means success).
+- A `\` at the end of a line continues the command on the next line.
+
 ### Small examples (`examples/X.Y/`)
 
 One folder per chapter. React examples (Part 02) are `.tsx` files run through tsx:
