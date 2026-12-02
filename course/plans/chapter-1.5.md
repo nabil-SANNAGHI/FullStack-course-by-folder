@@ -1206,3 +1206,11 @@ unverified or drop it):
   called generator expression). Later sections can cite generator-basics.mts and
   generator-what-ifs.mts (`[ 1 ]`, `inner returned r`, Fibonacci `0 1 1 2 3 5 8 13 21
   34`, `1 10 14`).
+- 1.5.6 (2026-12-02): 461 prose words. One glossary row "iterator helpers". A fourth
+  example file, helpers-what-ifs.mts, holds the what-ifs (as 1.5.5 did). Probed:
+  export-pipeline.mts `array: 50 lines, pulled 200000` vs `helpers: 50 lines, pulled
+  99`; no-consumer.mts `sent: 0 Object [Iterator Helper] {}` then `sent: 2`. A short
+  `::: version` note points to Section 1.5.7 for TS2693/TS2339 (not shown here).
+  Re-verified: finished-proposals.md "Sync Iterator helpers" 2025; MDN
+  `Iterator.prototype.take` "Baseline 2025"; lib.es2025.iterator.d.ts types `map`,
+  `filter`, `take`, `drop` as returning `IteratorObject<T, undefined, unknown>`.
