@@ -1,5 +1,5 @@
 // file: examples/1.6/quiz/all-keeps-running.mts
-// Backs the answer to quiz question 2 (Section 1.6.14); not shown in Section 1.6.12.
+// Backs the answer to quiz question 3 (Section 1.6.14); not shown in Section 1.6.12.
 function wait(ms: number): Promise<void> {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }

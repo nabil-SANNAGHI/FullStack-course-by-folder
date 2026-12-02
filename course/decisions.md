@@ -4872,3 +4872,19 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
   import latencies 30/10/5/1 ms with limit 2); six runs gave identical output.
 - Further reading cites the Node.js learn pages at their post-redirect URLs
   (nodejs.org/learn/..., without /en/).
+
+## 2026-12-02 — Section 1.6.14 answer key
+
+- The withTimeout solution's first test detects a missing `clearTimeout`: it spies on
+  the (mocked) global with node:test `mock.method(globalThis, "clearTimeout")`, reads
+  `callCount()`, calls `mock.restoreAll()` and `mock.timers.reset()`, then asserts one
+  call, so a failure does not leave mocks behind for the next test. "Spy" is glossed
+  inline with a forward reference to Chapter 10.2; no glossary row.
+- Quiz answer 9's claim (numbers taken after the `await` follow completion order) is
+  backed by a saved run: examples/1.6/quiz/number-after-await.mts, real timers 40 ms
+  and 10 ms (30 ms apart), printing event order only.
+- Interview note 3 states that lock-in rests on the ECMAScript specification alone and
+  cites promise-basics.mts only for "resolving again has no effect"; note 7 cites
+  quiz/all-keeps-running.mts, which now backs the `Promise.all` case.
+- examples/1.6/quiz/all-keeps-running.mts: its comment named quiz question 2; corrected
+  to question 3 (output unchanged).

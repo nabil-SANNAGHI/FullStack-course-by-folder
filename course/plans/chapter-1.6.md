@@ -1397,6 +1397,16 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   one backing file not shown in the quiz (all-keeps-running.mts, question 3). Each run
   five times, identical md5; typecheck:examples passes. Answer notes in "Quiz answer
   notes (1.6.12)" at the end of this plan. No terms.
+- 1.6.14 (2026-12-02): 726 prose words (700-770). Six solutions recreated in
+  examples/1.6/solutions/ (modules export only; demos for all but ex-lines-of); 15
+  tests pass with `--test-timeout=5000`. The withTimeout first test now spies on
+  `clearTimeout` with `mock.method(globalThis, "clearTimeout")` and asserts one call
+  after restoring the mocks (probe: without `clearTimeout` it fails, actual 0; the
+  other two still pass). Quiz 9's counterfactual is backed by a new saved file,
+  examples/1.6/quiz/number-after-await.mts (real timers 40/10 ms, order only, six runs
+  identical). Interview 3 says lock-in rests on the specification alone; interview 7
+  now cites quiz/all-keeps-running.mts. Fixed that file's comment (question 3, not 2).
+  Gloss: spy (Chapter 10.2), connection pool (Chapter 6.9). No glossary terms.
 
 ### Exercise solution notes (1.6.10)
 
