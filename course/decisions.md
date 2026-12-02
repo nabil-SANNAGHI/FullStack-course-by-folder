@@ -4152,3 +4152,16 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
   exactly what the command prints.
 - Probed 2026-12-02: TypeScript 6.0.3 still reports TS2540 for a bracket write to a `readonly`
   property, but not for bracket writes to `private` or `protected` ones; the comparison table says so.
+
+## 2026-12-02 — Section 1.3.6 examples
+
+- freeze-shallow.mts calls `Object.freeze(settings)` without using its result, so the binding keeps its
+  mutable type and the top-level write compiles; the run-time TypeError is shown in examples/ (which must
+  type-check), and tsc's TS2540 for `const x = Object.freeze(...)` is shown in broken/shallow-freeze.mts.
+- `deepFreeze(value: unknown)` walks `Object.values(value)` after a `typeof`/`!== null` check (no `as`);
+  it does not guard against cycles (the defaults have none).
+- copy-compare.mts backs every table row: spread of a class instance (`instanceof` false) and
+  `JSON.stringify` of a function-valued property (`{}`) were added to the plan's probes. The method call on a
+  cloned instance prints `TypeError: line.describe is not a function` (plan item "not verified yet", now
+  verified). No `::: version` callout: the `structuredClone` Node.js history was not verified, so it is not
+  stated.
