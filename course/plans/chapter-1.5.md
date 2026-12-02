@@ -1233,6 +1233,9 @@ unverified or drop it):
 - 1.5.11 (2026-12-02): 127 prose words. Nine questions as planned; three code files in
   examples/1.5/quiz/; answer notes in "Quiz answer notes (1.5.11)" at the end of this
   plan. No new terms.
+- 1.5.13 (2026-12-02): 763 prose words. Solutions, demos and tests in
+  examples/1.5/solutions/ (18 tests pass); outputs match the notes below. Follow-up 4
+  probed (see decisions, "Section 1.5.13 answer key").
 
 ### Exercise solution notes (1.5.9)
 

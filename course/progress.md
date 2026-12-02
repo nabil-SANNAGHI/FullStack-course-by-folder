@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.5.13
+Next: 1.6.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -226,6 +226,7 @@ Update this file at the end of every writing session.
 | 2026-12-02 | 1.5.10 | book/01-javascript-typescript/1.5.10-interview.md | Interview questions, 955 prose words (ceiling 1,000): ten `::: interview` callouts as planned (mutation and change-by-copy, default string sort, stability, Map vs object, SameValueZero keys, iterable vs iterator, `break` and `return()`, generators, lazy evaluation costs, helpers vs array methods), each with one follow-up. No new examples; re-ran every cited file with Node.js 26.14.0 (sorting, sort-strings, order-report, map-set-basics, clinic-map-json, object-keys, not-iterable, iteration-what-ifs, generator-basics, lazy-validation, export-pipeline, no-consumer, helpers-basics) and `tsc -p examples/1.5/broken` (readonly-sort TS2339); outputs match. Follow-up notes for 1.5.13 in the chapter plan, section 7 (probed in a scratch file). No new glossary terms. Chapter 1.5 running total 5,023 prose words. |
 | 2026-12-02 | 1.5.11 | book/01-javascript-typescript/1.5.11-quiz.md | Self-check quiz, 127 prose words (ceiling 140): nine questions as planned, three code questions in examples/1.5/quiz/ (q1-arrays, q4-map-set, q7-generator), each run twice with Node.js 26.14.0 with identical output; typecheck:examples passes. Answer notes, citing saved files only (array-what-ifs, map-set-what-ifs, iteration-what-ifs, manual-iteration, no-consumer, lazy-validation, acme-orders paginate tests), recorded in course/plans/chapter-1.5.md "Quiz answer notes (1.5.11)". No new terms. |
 | 2026-12-02 | 1.5.12 | book/01-javascript-typescript/1.5.12-summary.md | Summary, 184 prose words (ceiling 200): summary paragraph of 1.5.2-1.5.7 and the lab; cheat sheet examples/1.5/cheat-sheet.mts (eight rules as planned: change-by-copy, comparator/localeCompare/stability, Map and Set with SameValueZero and identity, Set methods with set-like arguments (`difference` with a Set, `intersection` with a Map), `Map.groupBy` vs null-prototype `Object.groupBy`, fresh iterators vs one-shot, generator check outside the body (copied from 1.5.5 lazy-validation), lazy helpers with `take` on an infinite generator, pulled 0 then 3), run twice on Node.js 26.14.0 with identical output, code and output inserted by script; typecheck:examples ok; further reading: seven bullets, every URL HTTP 200 on 2026-12-02 (MDN Iteration protocols, Iterators and generators, Keyed collections, Array, Set, Iterator, Map.groupBy, Object.groupBy; tc39.es/ecma262), anchors present: `#copying_methods_and_mutating_methods`, `#set_composition`, `#set-like_objects`, `#iterator_helper_methods`, `#sec-iteration`; check-book ok; check-refs 0 broken; terms: none; chapter running total 5,334 |
+| 2026-12-02 | 1.5.13 | book/01-javascript-typescript/1.5.13-answer-key.md | Answer Key, 763 prose words (floor 700, ceiling 770): 9 quiz answers (q1, q4, q7 re-run on Node.js 26.14.0 twice, output matches the plan notes; q2, q3, q5, q6, q8, q9 cite saved files array-what-ifs.mts, map-set-what-ifs.mts, iteration-what-ifs.mts, manual-iteration.mts, no-consumer.mts, lazy-validation.mts and acme-orders/src/lib/paginate.test.mts, all re-run); six solutions in examples/1.5/solutions/ (four from the starters ex-largest-orders, ex-sku-counts, ex-lazy-export, ex-round-robin; ex-date-range and ex-diff-tags without), shown as `// excerpt:` blocks inserted by script with demo output (four `-demo.mts` files) and filtered `node --test` output; 18 tests pass; typecheck:examples passes; 10 interview notes (follow-up 4, WeakMap, probed on Node.js 26.14.0 and checked against MDN "WeakMap"; memory forward-referenced to Chapter 1.9). No new glossary terms. Chapter 1.5 drafted: 6,097 prose words. |
 
 ## Chapters
 
@@ -240,7 +241,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.2 | Functions, "this" & Functional Techniques | complete |
 | 1.3 | Objects, Prototypes, Classes & Proxies | complete |
 | 1.4 | Types, Coercion, Numbers, Strings & Dates | complete |
-| 1.5 | Collections, Iterators & Generators | in progress |
+| 1.5 | Collections, Iterators & Generators | drafted |
 | 1.6 | Asynchronous JavaScript: Event Loop, Promises & Async/Await | not started |
 | 1.7 | Error Handling, Cancellation & Resource Management | not started |
 | 1.8 | Modules: ESM, CommonJS & Bundling | not started |

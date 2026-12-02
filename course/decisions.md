@@ -4644,3 +4644,18 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
 - Starter outputs and solution shapes are in course/plans/chapter-1.5.md, "Exercise
   solution notes (1.5.9)"; the probe solutions were deleted and are recreated by the
   1.5.13 writer.
+
+
+## 2026-12-02 — Section 1.5.13 answer key
+
+- Solutions recreated from the 1.5.9 notes. The four that start from starters (largest
+  orders, SKU counts, lazy export, fair queue) keep their demos in `-demo.mts` files;
+  date range and tag changes have tests only. Excerpts and outputs
+  are inserted by script from the files and real runs.
+- Interview follow-ups state probed behavior without quoting probe output (no saved
+  file holds it); quoted output comes only from saved files. Follow-up 4 (WeakMap) was
+  probed on Node.js 26.14.0 (object and non-registered symbol keys work, a string or
+  registered-symbol key throws `TypeError: Invalid value used as weak map key`, `size`
+  is `undefined`, `for...of` throws "not iterable") and checked against MDN "WeakMap";
+  garbage collection is glossed inline with a forward reference to Chapter 1.9. No
+  WeakMap glossary row (Chapter 1.9 owns it).
