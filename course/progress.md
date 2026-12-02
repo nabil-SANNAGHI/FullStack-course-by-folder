@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.4.2
+Next: 1.4.3
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -200,6 +200,7 @@ Update this file at the end of every writing session.
 | 2026-12-02 | 1.3.14 | book/01-javascript-typescript/1.3.14-answer-key.md | Answer Key, 737 prose words (floor 700, ceiling 770): 9 quiz answers (q1, q4, q7 re-run on Node.js 26.14.0, output matches the plan notes; q2, q3, q5 and interview 10 claims re-probed in a scratchpad file, not kept, no output pasted); six exercise solutions in examples/1.3/solutions/ (four start from the starters ex-shallow-freeze, ex-private-stock, ex-revocable-view, ex-clone-cart; ex-line-item and ex-record-changes written new), shown as verbatim `// excerpt:` blocks inserted by script with real demo output and filtered node --test output (3+2+3+2 tests pass); the revocable-view and clone-cart demos moved to ex-revocable-view-demo.mts and ex-clone-cart-demo.mts so the test runs print no demo lines; `finally` glossed inline with Chapter 1.7; 10 interview follow-up notes (cited examples re-run, output unchanged). No new glossary rows. typecheck:examples, check-book and check-refs pass. Chapter 1.3 total 6,425 prose words; chapter drafted. |
 | 2026-12-02 | 1.3 review | reviews/chapter-1.3.md | Chapter review fixes applied (findings 1-9; finding 10 resolved: further-reading lists exempt from the 25% list rule, decisions.md); chapter 6,453 prose words; all checks pass; chapter complete |
 | 2026-12-02 | 1.4.1 | book/01-javascript-typescript/1.4.01-why-this-matters.md | Chapter heading, version box (Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15; ICU 78.3, CLDR 48.0, Unicode 17.0, tz 2026e re-read from process.versions on 26.14.0; full-ICU sentence dropped for budget), scenario of five tickets (query-string `qty + 1` gives 21, promotion discount one cent off the spreadsheet, id above 2^53 one digit off through JSON, cut gift label fails with "URI malformed", Tokyo a day late and New York cut-off moved by DST; behaviors probed on Node.js 26.14.0, nothing pasted), 7 objectives, prerequisites; 406 prose words (ceiling 420); chapter running total 406; examples: none; terms: none |
+| 2026-12-02 | 1.4.2 | book/01-javascript-typescript/1.4.02-primitives-typeof-symbols.md | Core, all 9 steps: motivation and parcel-label intuition; type (run-time kind) vs static type (Chapter 1.10); seven primitive types with the one allowed table; `typeof` (null quirk per MDN typeof page, checked 2026-12-02; arrays via `Array.isArray`; wrapper objects; narrowing named, Chapter 1.10); symbol, `description`, `Symbol.for`, `Object.getOwnPropertySymbols`, well-known symbols named; examples primitives.mts, plugin-metadata.mts (audit symbol key + `describe`), broken/symbol-to-string.mts (run: false true, TypeError; tsc TS2731 for the template literal, TS2469 for `+`), typeof-null.mts (TypeError: Cannot read properties of null (reading 'id'), then fix); broken/tsconfig.json created; 449 prose words (ceiling 460); chapter 855. |
 
 ## Chapters
 

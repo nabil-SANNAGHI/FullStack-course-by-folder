@@ -4305,3 +4305,17 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   spreadsheet without a direction. 1.4.5 may pick the direction when it shows the run.
 - The version box drops the "full ICU by default" sentence (budget); 1.4.5 glosses ICU
   and can cite nodejs.org/api/intl.html there.
+
+## 2026-12-02 — Section 1.4.2 choices
+
+- The broken/ sentence (files fail tsc on purpose; `grep` keeps one file's errors,
+  `fold` wraps lines; Section 1.1.3) appears in 1.4.2, the chapter's first tsc command,
+  not in 1.4.3 as the plan said; 1.4.3 cross-references Section 1.4.2 instead.
+- tsc reports TS2731 for `` `${sym}` `` and TS2469 (not TS2731) for `sym + ""` on
+  TypeScript 6.0.3; the what-if shows both lines.
+- Dropped for the 460-word ceiling: the `structuredClone` what-if (probe: a symbol key
+  is not copied, `Object.getOwnPropertySymbols` of the clone printed `[]`; 1.4.11 or the
+  answer key may use it), `Object.prototype.toString.call`, and printing the
+  symbol-keyed object with `console.log`.
+- Well-known symbols live inside the glossary row "symbol (`Symbol`; well-known
+  symbols)"; no separate row.
