@@ -1190,4 +1190,11 @@ unverified or drop it):
   (broken/set-array.mts). Later sections can cite map-set-basics.mts (Object.keys vs
   Map order, JSON `{}`), catalog-sets.mts (Set methods, `Map.groupBy`, counts) and
   map-set-what-ifs.mts (`assert.deepEqual` on Maps and Sets).
-
+- 1.5.4 (2026-12-02): 512 prose words. One glossary row "iterable; iterator; iterator
+  protocol" plus `Symbol.iterator`. `OrderBatch` (examples/1.5/order-batch.mts) holds
+  `#rows: readonly OrderRow[]` (`id`, `tenantId`, `totalMinor`) and returns a plain
+  `{ next }` object typed `Iterator<OrderRow>` (not itself iterable); 1.5.5 rewrites
+  the method as a generator. The instance itself is never printed (the symbol-key
+  question in section 6 stays open). Later sections can cite iteration-what-ifs.mts
+  (`Object [Array Iterator] {}`, `[ 1, 2, 3 ] []`, `return called`) and
+  not-iterable.mts (`TypeError: parsed is not iterable`).
