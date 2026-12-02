@@ -4987,3 +4987,15 @@ Key.
   current draft, not yet in a published edition); on in Node.js since 24.0.0; not
   Baseline in browsers (MDN); TypeScript 5.2+. One line added to course/versions.md
   "Runtime facts".
+
+## 2026-12-02 — Section 1.7.1 version box and wording
+
+- The version box omits optional catch binding (2019; verified in finished-proposals.md)
+  to stay within the 400-word ceiling; 1.7.3 states it where `catch { ... }` is taught.
+- MDN's compat data (2026-12-02) lists `using`/explicit resource management from Chrome
+  134 and Firefox 141, and `Error.isError` from Chrome 134 and Firefox 138, with no
+  Safari support for either (the plan's "Firefox 134" came from v8.dev's May 2025
+  page). The box says only "not Baseline (Safari lacks them)".
+- Scenario (b)'s "on-call log" is written "the night's error log" to avoid glossing
+  "on-call"; "bug" and "operational failure", and "transient failure", are glossed in
+  plain words as planned.
