@@ -1313,3 +1313,18 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   Verified on the day: nodejs.org/api/cli.html v15.0.0 "Changed default mode to throw.
   Previously, a warning was emitted." Left out (budget, unverified): V8 `at async`
   stack frames. `assert.throws` misses an async argument check (cited Section 1.1.7).
+- 1.6.5 (2026-12-02): 531 prose words (ceiling 540). Examples (each run five times,
+  identical): combinators.mts (`all [ 1, 2 ]`, `all rejected Error: x`, `[ 1, 'Error: y' ]`,
+  `race 7`, `any 3`, `any AggregateError: All promises were rejected`, `[ 'Error: a',
+  'Error: b' ]`, `withResolvers done`, `try Error: sync throw`, `try args 5`),
+  stock-lookups.mts (stock values changed from `[ 3, 3, 3 ]` to `[ 4, 9, 2 ]` so input
+  order is visible; ends PEN, CAP, MUG; peaks 1 and 3), race-timeout.mts (`Promise<never>`
+  helper; `race: Error: timed out after 20 ms`, `slow fetch still finished`),
+  combinator-what-ifs.mts (mock timers `race: fast`, `all: [ 'A', 'B' ]`; empty inputs
+  moved here, with `allSettled of []: []` and `race of [] at the end: Promise { <pending>
+  }` added to back the table; `Promise.try` vs direct throw, both `RangeError: not a
+  quantity: two`), all-vs-allsettled.mts (`report lost: Error: mailbox full for B-1`;
+  `sent 2`, `failed 1`). Editions re-checked on the day in tc39/proposals
+  finished-proposals.md (2020, 2021, 2024, 2025) and MDN (`Promise.try` Baseline 2025;
+  `race` with an empty iterable stays pending). No withResolvers test-gate example
+  (budget); the gate is named in testing and used by the lab.
