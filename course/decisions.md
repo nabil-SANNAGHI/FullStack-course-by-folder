@@ -4797,3 +4797,26 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
   P4 P8 P10 P9); it prints order and counts only. The what-ifs use microtask-only work
   and `Promise.withResolvers` gates (deterministic by specification).
 - No test file (budget, as in 1.6.6); testing is named in prose.
+
+## 2026-12-02 — Section 1.6.8 guided lab: batch order import
+
+- API refinements against the plan's prototype shape (the plan allows them): the
+  `mapWithLimit` worker takes `(item)` only, not `(item, index)`, because no caller
+  uses the index (results are stored by position inside the helper); the worker is
+  called through `Promise.try(worker, item)` (Section 1.6.5) so a worker that throws
+  synchronously still becomes a handled rejection. supplier-feed.mts adds a small
+  exported `FeedOptions` interface for `{ pageSize, latencyMs }`.
+- Failure policy as planned: the `if (failed) break` check sits at the top of the
+  `for await` body, so the item pulled when the failure is noticed is dropped unstarted
+  (shown by the tests: `pulled` 3 with limit 1; `requests` 2 in the import test).
+- Tests split by module, 8 in all (156 -> 164): supplier-feed 2 (pages/cursors/requests;
+  latency under `mock.timers` with a `settlesSoon` helper that drains 20 microtask
+  rounds after `tick(99)` and again after `tick(1)`, so the `false` and `true` checks
+  are symmetric; verified by changing the latency to 50, which failed the test),
+  concurrency 3 (bad limit rejects and pulls nothing; peak 2 and input order with two
+  `Promise.withResolvers` gate maps; first failure rejects and stops pulling),
+  import-orders 3 (lazy pages; ids in feed order with placed status and parsed
+  subtotal; failed save). The import tests use `latencyMs: 0` with real timers (order
+  and counts only, no waiting) because pages are pulled at points a test cannot
+  `tick` to without polling.
+- acme-orders/README.md unchanged.

@@ -1355,3 +1355,17 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   oversell.mts (`Ben bought, stock -1`; fixed `Ben: sold out`). Probe (scratchpad,
   not kept): every call rejecting and limit 0 both gave only caught errors, exit code
   0, no unhandled rejection. No test file (budget); testing named in prose.
+- 1.6.8 (2026-12-02): 517 prose words (ceiling 540). Created the six planned
+  acme-orders files; 8 new tests (supplier-feed 2, concurrency 3, import-orders 3),
+  `npm test` 156 -> 164, typecheck and typecheck:examples pass; every test file run
+  with `--test-timeout=5000` while writing and the plain `node --test` commands shown
+  re-run for the pasted output (results identical across runs, durations vary).
+  Results: release order `A-1002, A-1001, A-1004, A-1003, A-1005` finished in that
+  order, results `A-1001`..`A-1005`, peak 2; limit 1 failure at A-1002: handled
+  `A-1001, A-1002`, pulled 3; import failure: saved `["A-1001", "A-1002"]`, requests
+  2; lazy break after 2 rows: requests 1; latency: not settled after `tick(99)`,
+  settled after `tick(1)` (the latency-50 mutation failed that test). Scratchpad probe
+  (not kept): every call rejecting with limit 3, and a worker throwing synchronously,
+  each gave one caught `Error`, exit code 0, no unhandled-rejection report. Worker
+  signature `(item)` and `Promise.try` logged in decisions.md. The clinic (1.6.9) owns
+  the unhandled-rejection first version that Step 4 forward-references.
