@@ -4211,3 +4211,18 @@ questions; 1.3.12 Self-check quiz; 1.3.13 Summary, cheat sheet and further readi
 - The setter-recursion message `RangeError: Maximum call stack size exceeded` verified on Node.js 26.14.0
   (plan item "not verified yet"). "Call stack" is glossed inline with Chapter 1.6 (its owner); no row.
 
+
+## 2026-12-02 — Section 1.3.14 answer key
+
+- The two challenge solutions whose tests import the solution module
+  (ex-revocable-view.mts, ex-clone-cart.mts) export only; their demos live in
+  ex-revocable-view-demo.mts and ex-clone-cart-demo.mts, so `node --test` output shows
+  no demo lines. The answer key says why in one sentence.
+- Solution code in the answer key is shown as `// excerpt:` blocks cut from the files by
+  script (verbatim line ranges); tests are represented by their filtered `node --test`
+  output, as planned in course/plans/chapter-1.3.md section 1 (1.3.14).
+- `finally` is glossed inline in the revocable-view solution ("runs after its `try`
+  block whether that finished or threw") with a forward reference to Chapter 1.7; no
+  glossary row.
+- Interview note 10 states the startup-freeze advice as a caution without quoting the
+  throwaway probe's output.

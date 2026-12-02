@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.3.14
+Next: 1.4.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -197,6 +197,7 @@ Update this file at the end of every writing session.
 | 2026-12-02 | 1.3.11 | book/01-javascript-typescript/1.3.11-interview.md | Ten questions in `::: interview` callouts as planned (prototype lookup, class vs prototypes, `#x` vs TS `private`, descriptors and getters, shallow freeze, copies, inheritance vs composition, Proxy and Reflect, proxies and private fields, prototype pollution); answers 72-79 words, follow-ups at most 6 words. No new examples; every cited example re-run with Node.js 26.14.0, output unchanged. Follow-up 10 probed with a throwaway scratchpad copy of pollution.mts (frozen `Object.prototype`). Follow-up notes recorded in the chapter plan. Glossed inline: shadowing, composition (object sense). No terms. 940 prose words (ceiling 1,000); chapter running total 5,374; check-book ok; check-refs 0 broken |
 | 2026-12-02 | 1.3.12 | book/01-javascript-typescript/1.3.12-quiz.md | Self-check quiz: 9 short-answer questions, answers in 1.3.14; code questions q1-shadowing.mts (own property shadows the prototype's, `delete` re-exposes it; `label?` optional so tsc allows `delete`), q4-shallow-freeze.mts (frozen outer object, nested write, spread copy shares the nested object), q7-proxy-get.mts (`get` trap with an `"unset"` fallback vs `in` and `Object.keys` with no `has`/`ownKeys` trap), shown without output, each run twice with identical output; other questions: `defineProperty` defaults, class TDZ vs function hoisting, `#reserved` vs TS `private` with bracket access, `structuredClone` of a `Line` (not the exercise's `Cart`), dropped `receiver`, pollution defenses; answers probed with a throwaway examples/zz-probe/ (deleted); real output and answer notes recorded in course/plans/chapter-1.3.md "Quiz answer notes (1.3.12)"; typecheck:examples ok; check-book ok; check-refs 0 broken; 127 prose words (ceiling 140); chapter running total 5,499; no terms |
 | 2026-12-02 | 1.3.13 | book/01-javascript-typescript/1.3.13-summary.md | Summary of 1.3.2-1.3.8; cheat sheet examples/1.3/cheat-sheet.mts (six commented rule groups: descriptor defaults and getters, chain lookup vs own writes and Object.create(null), class/extends/super/static, #x vs TS private, shallow freeze and spread vs structuredClone losing the class, proxy + Reflect.get and the private-field TypeError; helpers copied, not imported), real output on Node 26.14.0 piped through fold -s -w 90 (identical across two runs); typecheck:examples ok. Further reading: 7 bullets, all HTTP 200 on 2026-12-02 (MDN prototype chain guide, Classes, Private elements, Object.defineProperty, Object.freeze, structuredClone, Proxy, Reflect; tc39.es Proxy Object Internal Methods anchor confirmed; TypeScript handbook Classes with Caveats). 189 prose words (ceiling 200); chapter 5,688. No new glossary terms. |
+| 2026-12-02 | 1.3.14 | book/01-javascript-typescript/1.3.14-answer-key.md | Answer Key, 737 prose words (floor 700, ceiling 770): 9 quiz answers (q1, q4, q7 re-run on Node.js 26.14.0, output matches the plan notes; q2, q3, q5 and interview 10 claims re-probed in a scratchpad file, not kept, no output pasted); six exercise solutions in examples/1.3/solutions/ (four start from the starters ex-shallow-freeze, ex-private-stock, ex-revocable-view, ex-clone-cart; ex-line-item and ex-record-changes written new), shown as verbatim `// excerpt:` blocks inserted by script with real demo output and filtered node --test output (3+2+3+2 tests pass); the revocable-view and clone-cart demos moved to ex-revocable-view-demo.mts and ex-clone-cart-demo.mts so the test runs print no demo lines; `finally` glossed inline with Chapter 1.7; 10 interview follow-up notes (cited examples re-run, output unchanged). No new glossary rows. typecheck:examples, check-book and check-refs pass. Chapter 1.3 total 6,425 prose words; chapter drafted. |
 
 ## Chapters
 
@@ -209,7 +210,7 @@ Chapter plans: approved automatically (2026-12-01)
 | --- | --- | --- |
 | 1.1 | Values, Scope & Closures | complete |
 | 1.2 | Functions, "this" & Functional Techniques | complete |
-| 1.3 | Objects, Prototypes, Classes & Proxies | in progress |
+| 1.3 | Objects, Prototypes, Classes & Proxies | drafted |
 | 1.4 | Types, Coercion, Numbers, Strings & Dates | not started |
 | 1.5 | Collections, Iterators & Generators | not started |
 | 1.6 | Asynchronous JavaScript: Event Loop, Promises & Async/Await | not started |
