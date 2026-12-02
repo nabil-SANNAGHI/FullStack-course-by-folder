@@ -4562,3 +4562,21 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
   Node.js 26.14.0 but are not used (TypeScript 6.0.3 types Upsert only in
   esnext.collection and does not type `concat`); iterator chunking (2027) is absent.
   One line added to course/versions.md "Runtime facts".
+
+## 2026-12-02 — Section 1.5.2 choices
+
+- Two example files beyond the plan's list: sorting.mts (mutation through an alias,
+  default order, text order, change-by-copy on `[3, 1, 2]`, stability) and
+  array-what-ifs.mts (`with` negative and past-the-end, index assignment holes, `reduce`
+  and `every`/`some` on `[]`), so every value the definitions and what-ifs cite comes
+  from a saved run.
+- Text-order example uses ASCII words (`apple`, `Zebra`, `banana`) instead of the plan's
+  `éclair`, keeping output plain ASCII; `Zebra` before `apple` shows the code-unit order.
+- A second broken/ file, broken/readonly-sort.mts, captures the TS2339 text for `sort`
+  on a `readonly` array (plan item "writer probes"); both broken/ files are shown by one
+  command, `grep sort`, which matches exactly the two file stems.
+- `some` short-circuiting is shown by a call counter (2 calls for 5 lines), not stated.
+- The step-7 bug uses `toSorted()` without a comparator so the mistake is only the
+  string order; the mutation half stays Section 1.2.5's.
+- `push`, `pop`, `shift`, `unshift`, `fill` are listed as mutating without their own
+  examples (580-word ceiling); `splice` is explained through its row in the table.

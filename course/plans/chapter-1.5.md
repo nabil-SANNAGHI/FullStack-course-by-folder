@@ -1178,3 +1178,8 @@ unverified or drop it):
   1.5.7 writers can point to it for why `#file` does get-or-create by hand. Dropped for
   the 400-word ceiling: the `flat`/`findLast` editions and the chunking sentence
   (chunking is absent from Node.js 26.14.0 if a later section needs it).
+- 1.5.2 (2026-12-02): 570 prose words. Probed: `sort` on `readonly number[]` gives
+  `TS2339: Property 'sort' does not exist on type 'readonly number[]'.`
+  (broken/readonly-sort.mts). Later sections can cite examples/1.5/sorting.mts
+  (stability `[ 'c', 'b', 'a' ]`) and array-what-ifs.mts; `forEach` and `reduce`
+  appear in array-methods.mts. Text order shown with ASCII words, no `éclair`.
