@@ -1381,6 +1381,17 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   below). Guided 2's tests use `mock.timers` (the legacy API answers through a 10 ms
   `setTimeout`). Challenge 2 uses a closure (`createSearchBox`), as planned; Challenge
   1 uses a class `Inventory` with an injected audit writer so tests need no timers.
+- 1.6.11 (2026-12-02): 928 prose words (ceiling 1,000). Ten questions as planned,
+  answers 72-78 words, follow-ups at most 6 words. No new examples; every cited file
+  re-run on Node.js 26.14.0 with the output quoted unchanged (event-loop-order,
+  blocking-loop, event-loop-what-ifs, timeout-zero, promise-basics, supplier-chain,
+  lost-rejection, await-order, foreach-await, unhandled (exit code 1), combinators,
+  all-vs-allsettled, race-timeout, stock-lookups, limited-lookups, feed-rows,
+  lost-update, oversell; also race-what-ifs, async-generator-basics,
+  async-iteration-what-ifs, eager-pages, reject-string, clinic-starvation, and
+  `node --test --test-timeout=5000` on rejects.test.mts and no-return.test.mts: 5 pass,
+  both files fail at file level as Sections 1.6.3 and 1.6.4 show). Follow-up notes
+  below. No terms.
 
 ### Exercise solution notes (1.6.10)
 
@@ -1524,3 +1535,79 @@ per query in a Map, calls `type("mu")`, `type("mug")`, resolves mug, then mu.
   mu answered gives `results for mug`; mu answered first leaves `nothing yet` (mu is
   already out of date), then mug gives `results for mug`. 2 passed. Mutation probe:
   applying every response failed both.
+
+### Interview follow-up notes (1.6.11)
+
+Probed on 2026-12-02 with Node.js 26.14.0 in a scratch file outside the repository
+(followups.mts, three runs, identical md5). The 1.6.14 writer answers each follow-up
+in 2-3 sentences and cites only saved files (named per item) or the specification in
+its own words; a scratch-only result must be saved as an example and re-run before it
+is quoted, or left unquoted.
+
+1. How do you avoid blocking it? Split CPU-heavy work into chunks with a timer
+   between them, so queued tasks run in between, or move it to worker threads
+   (Chapter 4.2). An `await null` between chunks does not help: it yields to the
+   microtask queue only. Scratch: chunks with `setTimeout(r, 0)` between them logged
+   `chunk 0, health, chunk 1, chunk 2`; with `await null`, `chunk 0, chunk 1, chunk 2`
+   (the timer only after). Saved backing: blocking-loop.mts (the problem) and
+   clinic-starvation.mts (the fixed retry waits for a timer: `fixed: ready after 2
+   tries`; broken `gave up after 1000 tries`); Section 1.6.2's trade-offs.
+2. Can microtasks starve timers? Yes: the loop drains every microtask, including newly
+   queued ones, before the next task, so a microtask that keeps queueing another one
+   delays every timer, forever if it never stops. Saved backing:
+   event-loop-what-ifs.mts (`second timer after microtasks: 1000`) and
+   clinic-starvation.mts. Scratch: a zero-delay timer queued first read a counter of
+   1000000 after a self-requeuing microtask chain of 1,000,000 runs.
+3. Is resolved the same as fulfilled? No. ECMAScript (tc39.es/ecma262, Promise
+   Objects, checked 2026-12-02): "A promise is resolved if it is settled or if it has
+   been 'locked in' to match the state of another promise. Attempting to resolve or
+   reject a resolved promise has no effect." So `resolve(otherPromise)` leaves the
+   promise pending until the other settles, and `resolve(rejectedPromise)` rejects it.
+   Scratch: resolving with a never-settling promise printed `Promise { <pending> }`;
+   `resolve(Promise.reject(new Error("no")))` gave `Error: no`; a promise resolved
+   with a gate, then `resolve(99)`, fulfilled with the gate's 7. Saved backing: only
+   the "has no effect" part (promise-basics.mts: `resolve(2)` and `reject` ignored,
+   `Promise { 1 }`); lock-in itself is from the specification.
+4. Does `catch` end the chain? No: `catch` returns a new promise like `then`;
+   returning a value from it fulfills that promise (recovery), rethrowing keeps it
+   rejected. Saved backing: promise-what-ifs.mts (`rethrow: still rejected Error: save
+   failed`), combinators.mts (`main` continued after `Promise.all(...).catch(...)`,
+   printing `all rejected Error: x` and the next lines), promise-basics.mts (`false`
+   for `ready === next`). Scratch: `Promise.reject(...).catch(() => 0)` was a new
+   promise (`false`) and the next `then` got `0`.
+5. Does awaiting a non-promise wait? Yes, one microtask: `await v` wraps `v` with
+   `Promise.resolve`, so the continuation still runs later. Saved backing:
+   await-order.mts (`await null`; `end` printed before `A: after await`).
+6. Why reject with `Error`, not strings? An `Error` carries a message and a stack trace
+   that points at the failure; a string carries neither, and Node.js reports it as
+   `UnhandledPromiseRejection` with only `the reason "feed down"`. Saved backing:
+   reject-string.mts; unhandled.mts for the `Error` case (`Error: feed down`).
+7. Does `Promise.all` cancel the others? No: it rejects at the first rejection, but
+   the other operations keep running and their results are dropped; stopping them is
+   cancellation (`AbortController`, Chapter 1.7). Scratch: `Promise.all` over a 30 ms
+   lookup and an already rejected promise printed `all rejected: Error: fast fail`,
+   then `slow lookup still finished`. Saved backing: race-timeout.mts shows the same
+   for `race` (`slow fetch still finished`); no saved file shows it for `all`
+   (Section 1.6.5 states it, Section 1.6.7's trade-offs repeat it for `mapLimited`).
+8. How do you pick the limit? From the other side's documented limits (requests per
+   second, connections) or your connection pool, then measure throughput and errors;
+   limit 1 is sequential and a limit above the item count acts like `Promise.all`.
+   Saved backing: race-what-ifs.mts (`limit 1, peak: 1`, `limit 20, peak: 5`),
+   limited-lookups.mts (`peak in flight: 3`); Section 1.6.7's trade-offs (policy:
+   Chapter 9.6).
+9. What does `break` do to it? `for await` calls the generator's `return()`, which
+   closes it: the rest of the body does not run, so no further page is fetched, and
+   later `next()` calls give `{ value: undefined, done: true }`. Saved backing:
+   async-generator-basics.mts (`fetch page 1`, `row 1`, `break`; page 2 never
+   requested), async-iteration-what-ifs.mts (`{ value: undefined, done: true }` after
+   `break`). Cleanup on `break` goes in `finally` (Chapter 1.7).
+10. How do you serialize per key? Keep a `Map` from key (SKU) to the promise of
+    the last call for that key and chain each new call onto it (`prev.then(job,
+    job)`), storing a version that cannot reject so one failure does not block the
+    key; different keys still run in parallel. A reusable lock is Chapter 1.7's lab;
+    databases use transactions (Part 06). Scratch: two buyers of a one-mug stock
+    serialized on `MUG` printed `Ana bought, stock 0`, `Ben: sold out`. Saved backing:
+    the Challenge 1 solution of Section 1.6.10 (examples/1.6/solutions/
+    ex-reserve-stock.mts, recreated by the 1.6.14 writer; notes above: MUG and PEN
+    interleave, the same SKU waits); oversell.mts shows the alternative fix (reserve
+    before the `await`).
