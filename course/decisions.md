@@ -4443,3 +4443,16 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   only; durations dropped), on a continued command line as in Section 1.1.14.
 - The CSV fix copies a compact `parseQuantity` that allows 0 (stock can be 0), unlike
   Section 1.4.3's version (quantities from 1).
+
+## 2026-12-02 — Section 1.4.10 choices
+
+- Challenge 1 (delivery window) counts weekdays only, no holiday list, so the starter
+  and solution stay short; the text says "three weekdays". The lab's
+  `nextBusinessDay` remains the holiday-aware version.
+- Guided 2 uses prices 24.95, 24.95 and 0.10: the exact tax is 412.5 cents, so
+  `Math.round` gives 4.13 and half-even gives 4.12 (found by a search over sample
+  prices; no float error is needed for the one-cent gap). Challenge 2 uses lines 1995,
+  1995 and 1250 cents (per-line sum 525, order 524).
+- Starters print the bug only; the expected figure in Guided 2 is a comment.
+- Solutions were probed in throwaway files and deleted; shapes and real output are in
+  course/plans/chapter-1.4.md section 7 for the 1.4.14 writer.

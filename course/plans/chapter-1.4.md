@@ -1367,3 +1367,136 @@ unverified or drop it):
 
 (Exercise solution notes (1.4.10), interview follow-up notes (1.4.11) and quiz answer
 notes (1.4.12) are added here by their writers.)
+
+### Exercise solution notes (1.4.10)
+
+Each solution was probed on 2026-12-02 with Node.js 26.14.0 using throwaway files under
+examples/1.4/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the four starters in place. The 1.4.14 writer recreates and reruns them
+(each file starts with `// file: examples/1.4/solutions/<name>`; every solution module
+only exports, demos live in `*-demo.mts`, tests never import a demo). Write every
+non-ASCII character in source as an escape (`"\u2026"`, `"\u200D"`, `"\u0308"`) and
+check the file on disk with `LC_ALL=C grep -P '[^\x00-\x7F]'` (a heredoc turned the
+escapes into raw characters during the probe). Starters (kept, type-checked, run twice
+with identical output; each starts with a "Starter for the exercise ..." comment; no
+output depends on `TZ`, checked with `TZ=Asia/Tokyo`):
+
+```text
+$ node examples/1.4/exercises/ex-quantity.mts
+qty=2    ordering 21 mugs
+qty=2.5  ordering 2.51 mugs
+qty=     ordering 1 mugs
+$ node examples/1.4/exercises/ex-float-total.mts
+subtotal 50.00 tax 4.13
+total 54.13
+$ node examples/1.4/exercises/ex-delivery-window.mts
+2026-03-05T15:00:00Z -> Mar 10, 2026, 6:00 PM
+2026-10-29T15:00:00Z -> Nov 3, 2026, 5:00 PM
+$ node examples/1.4/exercises/ex-allocate-discount.mts
+order discount 524
+line discounts [ 200, 200, 125 ] sum 525
+```
+
+Starter shapes: ex-quantity.mts has `BONUS = 1`, `parseQuantity(text: string):
+string` returning `text.trim()`, a loop over `["qty=2", "qty=2.5", "qty="]` with
+`URLSearchParams` and `${quantity + BONUS}` (string concatenation). ex-float-total.mts
+has `TAX_RATE = 0.0825`, prices `["24.95", "24.95", "0.10"]` summed with
+`Number.parseFloat`, `tax = Math.round(subtotal * TAX_RATE * 100) / 100`, a comment
+"finance's report says 54.12" (exact tax 412.5 cents: a tie). ex-delivery-window.mts
+has `DAY_MS`, `NEW_YORK_OFFSET = "-05:00"`, `deliveryDeadline(placedAt: Date): Date`
+(adds `DAY_MS` until three weekdays by `getUTCDay`, then `new
+Date(`${date}T17:00:00${NEW_YORK_OFFSET}`)`), printed through an en-US
+`Intl.DateTimeFormat` with `timeZone: "America/New_York"` (output is plain ASCII on
+Node.js 26.14.0: an ordinary space before PM, checked). ex-allocate-discount.mts has a
+copy of `roundHalfEven` (Section 1.4.5), `sum`, lines `[1995, 1995, 1250]`, `rateBps =
+1000`; per-line half-even 199.5 rounds to 200 twice, order 524.0.
+
+- Guided 1, ex-quantity.mts + ex-quantity.test.mts + ex-quantity-demo.mts: exported
+  `parseQuantity(text: string): number`: trim; `""` throws `RangeError("quantity is
+  missing")`; `Number(trimmed)`; unless `Number.isSafeInteger(value) && value >= 1`
+  throws `` RangeError(`not a positive whole quantity: "${text}"`) `` (isSafeInteger
+  also rejects NaN). Demo (same loop as the starter, try/catch, `String(error)`):
+  ```text
+  qty=2    ordering 3 mugs
+  qty=2.5  RangeError: not a positive whole quantity: "2.5"
+  qty=     RangeError: quantity is missing
+  ```
+  Tests: `"2"` gives 2, `" 3 "` gives 3, `parseQuantity("2") + 1` is 3; each of `""`,
+  `"  "`, `"2.5"`, `"0"`, `"-1"`, `"12px"`, `"1e3x"` throws `RangeError` (message
+  argument `JSON.stringify(text)`). 2 passed. Known gap: `"1e3"` and `"0x10"` pass
+  (`Number` reads them); the Answer Key may name it in one clause.
+- Guided 2, ex-float-total.mts + test + demo: `TAX_BPS = 825`; exported
+  `parseCents(text)` with `/^(\d+)(?:\.(\d{1,2}))?$/`, `[, whole = "", fraction = ""]`,
+  `Number(whole + fraction.padEnd(2, "0"))`, safe-integer check, `RangeError(`not a
+  price: "${text}"`)`; private copy of `roundHalfEven`; exported `interface Totals {
+  readonly subtotal; readonly tax; readonly total }` (numbers, cents) and
+  `checkoutTotals(prices: readonly string[]): Totals` (tax `roundHalfEven(subtotal *
+  TAX_BPS, 10_000)`). Demo prints with an en-US USD `Intl.NumberFormat` of `cents /
+  100`:
+  ```text
+  subtotal $50.00 tax $4.12
+  total $54.12
+  ```
+  Tests: `parseCents` of "24.95" 2495, "0.1" 10, "19.99" 1999 (comment: `parseFloat *
+  100` gives 1998.99...; `Number.parseFloat("19.99") * 100` printed
+  `1998.9999999999998`); `""`, `"1.999"`, `"-1.00"`, `"1,50"`, `"$5"` throw;
+  `checkoutTotals(["24.95", "24.95", "0.10"])` deep-equals `{ subtotal: 5000, tax:
+  412, total: 5412 }`. 2 passed.
+- Independent 1, ex-truncate-label.mts + test + demo: a module-level
+  `Intl.Segmenter("en", { granularity: "grapheme" })`, `ELLIPSIS = "\u2026"`; exported
+  `truncateLabel(text, maxGraphemes)`: `RangeError(`bad maximum: ...`)` unless a safe
+  integer >= 1; collect segments with `for...of` (iterable gloss, Chapter 1.5); return
+  `text` if it fits, else the first `maxGraphemes - 1` graphemes joined plus the
+  ellipsis (the ellipsis counts toward the maximum). Also exports a copy of
+  `codePoints` (Section 1.4.6). Demo: label `` `Gift ${family} set` `` (family =
+  `"\u{1F468}\u200D\u{1F469}\u200D\u{1F467}"`), `truncateLabel(label, 7)`, prints
+  `label.length, cut.length, codePoints(cut.slice(5))`, then `truncateLabel("Mug", 7)`:
+  ```text
+  17 14 U+1F468 U+200D U+1F469 U+200D U+1F467 U+2026
+  Mug
+  ```
+  Tests (max 3, compared through `codePoints`, plus `isWellFormed()`): `ab` + gift
+  (`"\u{1F381}"`) + `cd` gives `ab\u2026`; `a` + gift + `cd` gives `a${gift}\u2026`;
+  `a` + family + `bc` keeps the whole family; two flags (`"\u{1F1E9}\u{1F1EA}"` each)
+  + `xy` keeps both flags; `"Ze\u0308ra Mug"` gives `"Ze\u0308\u2026"` (a code-point
+  cut would drop the mark); `"Mug"` and `"Zoe\u0308"` at 3 come back unchanged; max 0
+  throws `RangeError`. 3 passed.
+- Independent 2, ex-same-value-zero.mts + test (no demo): exported
+  `sameValueZero(a: unknown, b: unknown): boolean`: if both `typeof` "number" and both
+  `Number.isNaN`, `true`; else `a === b`. Test table typed `readonly (readonly
+  [unknown, unknown, boolean])[]`: NaN/NaN true, 0/-0 true, "1"/1 false,
+  null/undefined false, two `{ id: "A-1" }` literals false, one object with itself
+  true, `0n`/`-0n` true; each row checks both `sameValueZero(a, b)` and
+  `[a].includes(b)`. Second test: `const nan: number = Number.NaN` (avoids TS2845);
+  `nan === nan` false, `sameValueZero(nan, nan)` true, `Object.is(0, -0)` false,
+  `sameValueZero(0, -0)` true. 2 passed.
+- Challenge 1, ex-delivery-window.mts + test + demo: `BUSINESS_DAYS = 3`, `DEADLINE =
+  Temporal.PlainTime.from("17:00")`; `addBusinessDays(date: Temporal.PlainDate, days)`
+  loops `next.add({ days: 1 })` and counts `dayOfWeek <= 5`; exported
+  `deliveryDeadline(placedAt: Temporal.Instant, timeZone: string): string` takes
+  `placedAt.toZonedDateTimeISO(timeZone).toPlainDate()`, adds the days and returns
+  `day.toZonedDateTime({ timeZone, plainTime: DEADLINE }).toString()` (TypeScript
+  6.0.3's lib accepts this options form). Demo:
+  ```text
+  2026-03-05T15:00:00Z -> 2026-03-10T17:00:00-04:00[America/New_York]
+  2026-10-29T15:00:00Z -> 2026-11-03T17:00:00-05:00[America/New_York]
+  ```
+  Tests: the two lines above; `"2026-03-07T02:00:00Z"` (Friday 21:00 in New York)
+  gives `2026-03-11T17:00:00-04:00[America/New_York]`; zone `"Mars/Base"` throws
+  `RangeError`. 3 passed. Weekdays only (no holiday list), as the exercise says; the
+  lab's `nextBusinessDay` adds holidays.
+- Challenge 2, ex-allocate-discount.mts + test + demo: the starter's `roundHalfEven`
+  (exported), `allocate(total, weights)` copied verbatim from
+  examples/1.4/money-round.mts (largest remainder, ties to the earlier line, negative
+  totals by flipping signs with `0 - share`, no `sort`), and exported
+  `lineDiscounts(lines, rateBps)` = `allocate(roundHalfEven(sum * rateBps, 10_000),
+  lines)`. Demo:
+  ```text
+  order discount 524
+  line discounts [ 200, 199, 125 ] sum 524
+  refund [ -200, -199, -125 ]
+  ```
+  Tests: `lineDiscounts([1995, 1995, 1250], 1000)` deep-equals `[200, 199, 125]` and
+  sums to 524; for totals -1000 to 1000 step 7, `allocate(total, [3, 1, 1])` sums to
+  `total`; `allocate(-524, lines)` is `[-200, -199, -125]`; weights `[0, 0]` throw
+  `RangeError`. 3 passed.
