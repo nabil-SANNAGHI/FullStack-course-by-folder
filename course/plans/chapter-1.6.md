@@ -1,6 +1,6 @@
 # Chapter 1.6 Plan — Asynchronous JavaScript: Event Loop, Promises & Async/Await
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-02)
 
 Written 2026-12-02. Binding for sections 1.6.1-1.6.14. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3, allowed-before-taught section 4, example
