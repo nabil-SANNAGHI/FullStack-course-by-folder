@@ -4295,3 +4295,13 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   "Runtime facts"). Temporal is on by default in Node.js 26 (release notes), Stage 4
   since March 2026 with expected publication in ECMAScript 2027, and "Limited
   availability" on MDN (checked 2026-12-02).
+
+## 2026-12-02 — Section 1.4.1 wording
+
+- The plan's ticket (b) says the 10% promotion on $10.05 "charged one cent more" than the
+  finance spreadsheet. The direction depends on which rounding each side used
+  (`10.05 * 0.1` is `1.0050000000000001` on Node.js 26.14.0; half-up of 100.5 cents is
+  101, half-even is 100), so the text says the discount was "one cent off" the
+  spreadsheet without a direction. 1.4.5 may pick the direction when it shows the run.
+- The version box drops the "full ICU by default" sentence (budget); 1.4.5 glosses ICU
+  and can cite nodejs.org/api/intl.html there.
