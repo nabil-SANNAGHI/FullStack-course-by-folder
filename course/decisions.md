@@ -4335,3 +4335,16 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   mistake; glossary adds the allowed row truthy / falsy. The 2.8.6 "coercion" row is not
   edited.
 
+
+## 2026-12-02 — Section 1.4.4 choices
+
+- Examples: doubles.mts, bigint.mts (added for the BigInt definition and its errors),
+  order-ids.mts, number-what-ifs.mts (kept separate) and float-compare.mts.
+- BigInt/number mixing is shown at run time through `JSON.parse("2")`, whose result
+  tsc does not check (Chapter 1.10), instead of `any`, which Part 01 reserves for
+  Chapter 1.10; the text says tsc rejects `bigint * number`.
+- Verified 2026-12-02: the TC39 Decimal proposal is listed under Stage 2 in the
+  tc39/proposals README (named in a version note). MDN's BigInt page warns that BigInt
+  operations are not constant-time (timing attacks, cryptography) but makes no speed
+  claim, so the section states no performance comparison.
+- `Number.MAX_VALUE` and `Number.MIN_VALUE` not named (not printed, budget).
