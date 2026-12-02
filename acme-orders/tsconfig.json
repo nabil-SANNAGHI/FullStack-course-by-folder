@@ -9,7 +9,7 @@
     "noEmit": true,
     "module": "nodenext",
     "target": "es2024",
-    "lib": ["es2024", "esnext.temporal"],
+    "lib": ["es2025", "esnext.temporal"],
     "types": ["node"]
   },
   "include": ["src/**/*.mts"]

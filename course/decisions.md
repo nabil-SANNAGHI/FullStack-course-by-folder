@@ -4614,3 +4614,21 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
 - The `Generator<T, TReturn, TNext>` reading is taught on concrete instances
   (`Generator<string, void, undefined>`, `Generator<number, string, undefined>`,
   `Generator<number, void, number>`); the inline table's gist is kept.
+
+## 2026-12-02 — Section 1.5.7 choices
+
+- Step order differs from the plan's list (which the plan lets the writer choose): both
+  modules and both test files come first, each test file run with `node --test`, and
+  only then does `npx tsc` fail. This shows TS2693 and the TS2339 helper errors in one
+  capture (the tests use helpers on generators) and makes the point that type stripping
+  runs code tsc rejects. The capture filters TS7006 with `grep -v` (glossed).
+- Probed fact: under lib es2024, `difference` on a `ReadonlySet<string>` gives TS2339
+  without the "change your target library" hint; on a `Set<string>` it gives TS2550
+  with the hint. The text says only the `Set` line hints at the fix.
+- `countByStatus` omits statuses whose Set is empty (after `refresh` moves the last id
+  out), so a count of 0 never appears as an entry.
+- `paginate`'s generator is a module-level, unexported `pagesOf` (as Section 1.5.5's
+  fix used a separate `pageStarts`), not a nested function.
+- Ten new tests (5 + 5), not the prototype's 5: `npm test` 156. acme-orders/README.md
+  unchanged.
+

@@ -1,9 +1,5 @@
 {
-  "//": "lib es2025 is temporary here: Section 1.5.7 moves it to acme-orders/tsconfig.json.",
   "extends": "../acme-orders/tsconfig.json",
-  "compilerOptions": {
-    "lib": ["es2025", "esnext.temporal"]
-  },
   "include": [
     "**/*.mts"
   ],

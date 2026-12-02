@@ -1214,3 +1214,10 @@ unverified or drop it):
   Re-verified: finished-proposals.md "Sync Iterator helpers" 2025; MDN
   `Iterator.prototype.take` "Baseline 2025"; lib.es2025.iterator.d.ts types `map`,
   `filter`, `take`, `drop` as returning `IteratorObject<T, undefined, unknown>`.
+- 1.5.7 (2026-12-02): 527 prose words. `npm test` 156 (146 + 10). Order: index, its
+  tests, paginate, its tests (both run with `node --test`), then the failing tsc
+  (TS2693, four TS2339, TS2550; TS7006 filtered) and the lib change. 1.5.8 can cite
+  `refresh` (index does not see `place()`, order-index.test.mts test 2) and
+  paginate.test.mts (first page pulls 2, `pageAt` pulls 4). examples/tsconfig.json is
+  back to its pre-1.5.3 content.
+
