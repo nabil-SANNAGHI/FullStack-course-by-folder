@@ -4862,3 +4862,13 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
 - Question 9's counterfactual (numbers taken after the `await` would follow save
   completion order) has no saved run; the answer notes tell the 1.6.14 writer to state
   it as reasoning or leave it out.
+
+## 2026-12-02 — Section 1.6.13 choices
+
+- The cheat sheet copies `mapWithLimit` from acme-orders/src/lib/concurrency.mts with
+  `string` items and results and a source typed `AsyncIterable<string> |
+  Iterable<string>` (no generics before Chapter 1.11), so it runs on `Map.keys()`.
+- Its timing rules use real timers whose gaps are at least 5 ms (race 5 vs 30 ms,
+  import latencies 30/10/5/1 ms with limit 2); six runs gave identical output.
+- Further reading cites the Node.js learn pages at their post-redirect URLs
+  (nodejs.org/learn/..., without /en/).
