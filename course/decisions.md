@@ -4836,3 +4836,19 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
 - Item 3 (microtask starvation) uses an async retry loop polling a flag that a
   zero-delay timer sets, since Section 1.6.2 already showed a self-requeuing
   `queueMicrotask`.
+
+## 2026-12-02 — Section 1.6.10 choices
+
+- Challenge 1 (reserve stock) uses a class `Inventory` with an injected audit writer,
+  so the starter can show the out-of-order audit with real timers (order only) while
+  the solution's tests use a microtask-only audit and need no timers. The fix is "a
+  promise chain per SKU"; the text does not call it a lock (Chapter 1.7's lab owns
+  the per-key lock).
+- Guided 1's solution tests end each fake send in a zero-delay timer: the ordering is
+  fixed by the queues (every microtask before the next task), so the test catches the
+  `forEach` version without mock timers (a microtask-only fake did not catch it).
+- Independent 1's tests cannot detect a missing `clearTimeout`; the demo (the script
+  ends at once despite a 60,000 ms limit) carries that point in 1.6.14.
+- Starter outputs and solution shapes are in course/plans/chapter-1.6.md, "Exercise
+  solution notes (1.6.10)"; the probe solutions were deleted and are recreated by the
+  1.6.14 writer.

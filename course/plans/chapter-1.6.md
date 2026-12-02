@@ -1376,3 +1376,151 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   Item 2's test file holds the broken and the fixed `rateOf`; item 3 is an async
   retry loop (`gave up after 1000 tries` vs `ready after 2 tries`). Plain
   `node --test` on the never-settling test was still running after 20 s (probe).
+- 1.6.10 (2026-12-02): 229 prose words (ceiling 240). Four starters kept in
+  examples/1.6/exercises/; solutions probed in throwaway files and deleted (notes
+  below). Guided 2's tests use `mock.timers` (the legacy API answers through a 10 ms
+  `setTimeout`). Challenge 2 uses a closure (`createSearchBox`), as planned; Challenge
+  1 uses a class `Inventory` with an injected audit writer so tests need no timers.
+
+### Exercise solution notes (1.6.10)
+
+Each solution was probed on 2026-12-02 with Node.js 26.14.0 in throwaway files under
+examples/1.6/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the four starters, every line at most 90 characters, no non-ASCII
+characters (`LC_ALL=C grep -P '[^\x00-\x7F]'`). The 1.6.14 writer recreates and reruns
+them (each file starts with `// file: examples/1.6/solutions/<name>`; solution modules
+only export, demos live in `*-demo.mts`, tests never import a demo; run with
+`--test-timeout=5000` while writing). `node --test --test-timeout=5000
+examples/1.6/solutions/*.test.mts`: 15 tests, 15 pass, 0 fail, three runs identical
+(durations vary). Starters (kept, type-checked, each starts with a "Starter for the
+exercise ..." comment; each run five times with identical output, md5):
+
+```text
+$ node examples/1.6/exercises/ex-send-all.mts
+sent: 0
+outbox when sendAll settled: 0
+$ node examples/1.6/exercises/ex-promisify.mts
+EUR 0.92
+failed: Error: no rate for JPY
+$ node examples/1.6/exercises/ex-reserve-stock.mts
+stock: 4
+audit: Ben reserves 1 MUG | Ann reserves 1 MUG
+$ node examples/1.6/exercises/ex-latest-search.mts
+after mug answered: results for mug
+after mu answered: results for mu
+```
+
+Starter shapes. ex-send-all.mts: `interface Confirmation { readonly orderId; readonly
+email }`, module `outbox: string[]`, `wait(ms)` (global `setTimeout`), `sendEmail`
+awaits `wait(10)` then pushes the id; `sendAll(confirmations): Promise<number>` with
+`forEach(async ...)` and `sent += 1`; three confirmations A-1001..A-1003.
+ex-promisify.mts: `type RateCallback = (error: Error | null, rate?: number) => void`;
+`rates` Map EUR 0.92, GBP 0.79; `loadRate(currency, callback)` answers in a 10 ms
+`setTimeout` with `callback(new Error(`no rate for ${currency}`))` or `callback(null,
+rate)`; nested calls EUR then JPY, each checking `error !== null`.
+ex-reserve-stock.mts: `type Audit = (line: string) => Promise<void>`; `class Inventory`
+with `#stock: Map<string, number>`, `#audit`, `constructor(stock: Iterable<[string,
+number]>, audit)`, `stockOf(sku)` (`?? 0`), and `async reserve(sku, qty, who)`: read,
+`RangeError(`not enough ${sku} for ${who}`)` if short, `await this.#audit(`${who}
+reserves ${qty} ${sku}`)`, write; the demo's `writeAudit` resolves after a delay by
+`who` (Ann 40 ms, Ben 10 ms; real timers, order only) and pushes to `auditLog`.
+ex-latest-search.mts: `type Search = (query: string) => Promise<string>`; `interface
+SearchBox { readonly type: (query) => Promise<void>; readonly shown: () => string }`;
+`createSearchBox(search)` keeps `let shown = "nothing yet"` in the closure; `type`
+awaits `search(query)` and assigns; `main` uses one `Promise.withResolvers<string>()`
+per query in a Map, calls `type("mu")`, `type("mug")`, resolves mug, then mu.
+
+- Guided 1, ex-send-all.mts + test + demo: exported `Confirmation`, `type Send =
+  (confirmation: Confirmation) => Promise<void>`, `sendAllSequential(confirmations,
+  send)` (`for...of` with `await send(...)`, `sent += 1`) and
+  `sendAllParallel(confirmations, send)` (`await Promise.all(confirmations.map((c) =>
+  send(c)))`, returns `confirmations.length`). Demo (starter's data, injected
+  `sendEmail`):
+  ```text
+  sequential sent: 3
+  outbox: 3
+  parallel sent: 3
+  outbox: 6
+  ```
+  Tests: a `recorder()` (interface `Recorder { log, peak, send }`) whose `send` logs
+  `start <id>`, awaits a zero-delay `setTimeout` (ends in a later task, after every
+  microtask: deterministic by the queues, no mock needed), logs `end <id>`, and tracks
+  the peak running count. Sequential: returns 3, log deep-equals start/end pairs in
+  order, peak 1. Parallel: returns 3, three `end` lines, peak 3. 2 passed. Mutation
+  probe: the `forEach` version failed both (log only the three `start` lines; ends 0).
+- Guided 2, ex-promisify.mts + test + demo: exports `RateCallback`, `loadRate` (copied)
+  and `loadRateAsync(currency): Promise<number>` = `new Promise<number>((resolve,
+  reject) => loadRate(currency, (error, rate) => { if (error !== null) reject(error);
+  else if (rate === undefined) reject(new Error(`empty answer for ${currency}`)); else
+  resolve(rate); }))` (the `undefined` branch exists because `rate?` is optional in the
+  type). Demo: `try { EUR, then JPY } catch` (gloss as in 1.6.4):
+  ```text
+  EUR 0.92
+  failed: Error: no rate for JPY
+  ```
+  Tests (`mock.timers.enable({ apis: ["setTimeout"] })`, `tick(10)`, `reset()`):
+  "fulfills with the rate" (0.92); "rejects with the callback's error"
+  (`assert.rejects(rate, { message: "no rate for JPY" })`). 2 passed.
+- Independent 1, ex-with-timeout.mts + test + demo: `withTimeout(work: Promise<number>,
+  ms: number): Promise<number>`: `const timeout = Promise.withResolvers<number>()`;
+  `const timer = setTimeout(() => timeout.reject(new Error(`timed out after ${ms}
+  ms`)), ms)`; `settled = work.then((value) => { clearTimeout(timer); return value; },
+  (reason: unknown) => { clearTimeout(timer); throw reason; })`; `return
+  Promise.race([settled, timeout.promise])` (no `Promise<never>` needed; the timer's
+  type is inferred, no annotation). Tests with `after(ms, value)` (global
+  `setTimeout`) under mock timers: work 50 ms vs limit 100, `tick(50)`, value 7; work
+  500 vs 100, `tick(100)`, rejects `timed out after 100 ms`; `Promise.reject(new
+  Error("rate API down"))` rejects with that message. 3 passed. The tests do not
+  detect a missing `clearTimeout` (probe: removing both calls still passed 3/3); the
+  demo shows it instead: work resolving after 20 ms (real timer) with a 60,000 ms
+  limit prints
+  ```text
+  result: 7
+  no timer left: the script ends now, not in a minute
+  ```
+  and exits at once (probe: `timeout 10 node ...` exit 0 after about 0.1 s; the
+  version without `clearTimeout` printed the same two lines and was stopped by
+  `timeout 5`, exit 124). Say this in words; do not paste a duration.
+- Independent 2, ex-lines-of.mts + test (no demo): `async function* linesOf(chunks:
+  AsyncIterable<string>): AsyncGenerator<string, void, undefined>`: `let rest = ""`;
+  `for await (const chunk of chunks) { const parts = (rest + chunk).split("\n"); rest
+  = parts.pop() ?? ""; yield* parts; }` then `if (rest !== "") yield rest;`. Tests: an
+  `upload(pieces)` helper (interface `Upload { chunks: AsyncGenerator<string, void,
+  undefined>; pulled: () => number }`) whose generator awaits `null` before each
+  piece and counts pieces handed out; `collect` gathers with `for await`.
+  `["id,total\nA-1,10", "00\nA-2,", "500\n"]` gives `["id,total", "A-1,1000",
+  "A-2,500"]`; `["A-1,5", "0\nA-2,7"]` gives `["A-1,50", "A-2,7"]` (last line
+  without newline); breaking after the first line (`id,total`) leaves `pulled()` 1 of three pieces. 3 passed.
+- Challenge 1, ex-reserve-stock.mts + test + demo: `Inventory` as in the starter plus
+  `readonly #tails = new Map<string, Promise<void>>()`; `reserve(sku, qty, who):
+  Promise<void>` (not async): `previous = this.#tails.get(sku) ?? Promise.resolve()`;
+  `run = previous.then(() => this.#reserveNow(sku, qty, who))`;
+  `this.#tails.set(sku, run.then(() => undefined, () => undefined))` (the chain goes
+  on after a failed reservation; the caller still sees the rejection through `run`);
+  `return run`. `async #reserveNow` holds the starter's read, check, audit, write.
+  Call it "a promise chain per SKU"; a reusable per-key lock is Chapter 1.7's. Demo
+  (starter's `writeAudit`, Ann 40 ms, Ben 10 ms):
+  ```text
+  stock: 3
+  audit: Ann reserves 1 MUG | Ben reserves 1 MUG
+  ```
+  Tests with an injected `auditInto(log)` audit (logs `start <line>`, awaits `null`,
+  logs `end <line>`; no timers): MUG 5, Ann 1 and Ben 2 in parallel give stock 2 and
+  log `start Ann.., end Ann.., start Ben.., end Ben..`; MUG 1, Ann 1, Ben 1, Cy 0 via
+  `Promise.allSettled` give statuses `["fulfilled", "rejected", "fulfilled"]` and
+  stock 0; MUG and PEN in parallel interleave (`start Ann reserves 1 MUG`, `start Ben
+  reserves 1 PEN`, `end Ann..`, `end Ben..`): different SKUs do not wait. 3 passed.
+  Mutation probe: without the chain, the first two tests failed.
+- Challenge 2, ex-latest-search.mts + test + demo: `createSearchBox(search)` adds `let
+  latest = 0`; `type` does `latest += 1; const mine = latest;` before the `await`,
+  then `if (mine === latest) shown = results;`. Demo (starter's main):
+  ```text
+  after mug answered: results for mug
+  after mu answered: results for mug
+  ```
+  Tests with a fake `server()` (interface `Server { search; answer(query) }`, one
+  `Promise.withResolvers<string>()` per query in a `Map<string,
+  PromiseWithResolvers<string>>`, `answer` resolves `results for <query>`): mug then
+  mu answered gives `results for mug`; mu answered first leaves `nothing yet` (mu is
+  already out of date), then mug gives `results for mug`. 2 passed. Mutation probe:
+  applying every response failed both.
