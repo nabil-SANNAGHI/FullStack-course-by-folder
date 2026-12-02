@@ -1420,3 +1420,16 @@ section relies on.)
   `any: Error: first`), abort-timeout.test.mts (mock timers vs
   `AbortSignal.timeout`), ignored-signal.mts (`broken: aborted`, then `broken: page 3
   fetched`, `broken: finished`).
+- 2026-12-02 (1.7.6): examples/1.7/retry-page.mts is silent and exports `Page`,
+  `RetryOptions` (`attempts`, `baseMs`, `maxMs`, required `signal`, required `random`,
+  optional `onRetry(attempt, error, delayMs)`), `backoffDelay`, `jittered`,
+  `isRetryable`, `retryPage`. Saved files for citations: backoff.mts (`no jitter:  100
+  200 400 800 1000`, `random 0.5: 75 150 300 600 750`, `random 0:   50 100 200 400
+  500`), retry-page-demo.mts (`attempt 1 failed: AppError: 503 from supplier; wait 20
+  ms`, `attempt 2 ... wait 40 ms`, `attempt 3 ok`), retry-page.test.mts (4 tests:
+  delays `[100, 200]`, ValidationError 1 call, abort -> AbortError 1 call,
+  `AggregateError` `failed 3 times` with 3 errors), retry-what-ifs.mts (`retry
+  everything: 3 calls`, `classified: 1 call`, `retry 20, no cap: 52428800 ms = 14.6
+  h`, `3600 calls per hour`), retry-duplicate.mts (`no key: charges recorded: 2`,
+  `idempotency key: charges recorded: 1`).
+

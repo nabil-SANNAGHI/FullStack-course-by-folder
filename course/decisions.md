@@ -5096,3 +5096,24 @@ Key.
 - 547 prose words (ceiling 560). Glossary: four rows (EventTarget and
   `addEventListener`; `AbortController`; `AbortSignal` (`timeout`, `any`);
   cancellation); `Promise.all` row "cancellation, Chapter 1.7" -> "Section 1.7.5".
+
+## 2026-12-02 — Section 1.7.6 (retry with exponential backoff)
+
+- `backoffDelay`, `jittered` and `isRetryable` live in the silent module
+  examples/1.7/retry-page.mts with `retryPage`, so retry-page.test.mts can import them
+  without demo output; backoff.mts (the smallest example) imports them and prints. The
+  section shows retry-page.mts right after the definition, before backoff.mts.
+- `RetryOptions.signal` is required (abortable.mts's `sleep` takes a required signal);
+  callers that never abort pass `new AbortController().signal`. `random` is required
+  (injected). An optional `onRetry(attempt, error, delayMs)` hook, called right before
+  each wait, serves the demo's log lines and the tests' gate.
+- Test gating: instead of loops of `await Promise.resolve()`, `onRetry` resolves a
+  `Promise.withResolvers` gate; because `sleep` (and its `setTimeout`) runs in the
+  same synchronous step right after `onRetry`, awaiting the gate guarantees the timer
+  exists before `tick`. The plan's "still 2 calls after `tick(199)`" check was
+  replaced by recording the delays (`[100, 200]`): a synchronous check right after
+  `tick(199)` cannot see a call that would start a microtask later, so it would pass
+  even with a wrong delay.
+- Glossary: two rows (retry with exponential backoff (code level); jitter, allowed by
+  the plan). No `::: version` box: nothing new is version-sensitive.
+
