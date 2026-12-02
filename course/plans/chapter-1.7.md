@@ -1,6 +1,6 @@
 # Chapter 1.7 Plan — Error Handling, Cancellation & Resource Management
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-02)
 
 Written 2026-12-02. Binding for sections 1.7.1-1.7.14. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3, allowed-before-taught section 4, example
