@@ -81,6 +81,13 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   TypeScript 6.0.3 types `withResolvers` in lib es2024, `try` in es2025, and
   `Array.fromAsync` only in esnext.array (TS2550 under es2025). Unhandled rejections
   exit with code 1 (default mode `throw` since v15.0.0, nodejs.org/api/cli.html).
+- Errors, cancellation and resources on 26.14.0 (checked 2026-12-02, Chapter 1.7 plan):
+  `Error.isError`, `using`/`await using`, `DisposableStack`, `AsyncDisposableStack`,
+  `SuppressedError` and `Symbol.dispose`/`asyncDispose` exist (on since Node.js 24.0.0,
+  V8 13.6); generators and `FileHandle` are disposable; `DOMException` is an `Error`
+  subclass; node:test `mock.timers` do not advance `AbortSignal.timeout`. TypeScript
+  6.0.3 types `Error.isError` only in lib esnext.error (TS2550 under es2025) and
+  `using` in esnext.disposable, which @types/node 26.6.6 references itself.
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 

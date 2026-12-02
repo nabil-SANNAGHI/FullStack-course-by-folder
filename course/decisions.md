@@ -4909,3 +4909,81 @@ Decided by the orchestrator for the author (reviews/chapter-1.6.md, "Resolved").
   `> /dev/null` at Section 1.6.3's clinic (559/560, "(0 means success)" shortened to
   "(0: success)").
 - Finding 6 nits were all applied (meaning-preserving).
+
+## 2026-12-02 — Chapter 1.7 plan (approved automatically)
+
+Plan: course/plans/chapter-1.7.md. Sections (book/01-javascript-typescript/): 1.7.1 Why
+this matters, objectives and prerequisites; 1.7.2 Errors: throw, Error objects and
+error classes; 1.7.3 try, catch and finally; 1.7.4 Expected failures as values: the
+Result type; 1.7.5 Cancellation: AbortController, AbortSignal and EventTarget; 1.7.6
+Retry with exponential backoff; 1.7.7 Explicit resource management: using and await
+using; 1.7.8 Guided lab: a cancellable, retrying supplier import with a lock; 1.7.9
+Common mistakes and debugging clinic; 1.7.10 Exercises; 1.7.11 Interview questions;
+1.7.12 Self-check quiz; 1.7.13 Summary, cheat sheet and further reading; 1.7.14 Answer
+Key.
+
+- Default anatomy mapping with six core sections (14 sections), one per owned topic.
+  No deviation from course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3. Every "Chapter 1.7" promise found in
+  book/ (grep 2026-12-02: 1.1.3, 1.1.7, 1.1.8, 1.2.2, 1.2.8, 1.2.9, 1.3.2, 1.3.4,
+  1.3.5, 1.3.7, 1.3.8, 1.3.14, 1.4.3, 1.4.8, 1.5.5, 1.5.10, 1.5.12, 1.6.2-1.6.5, 1.6.7,
+  1.6.8, 1.6.13, 1.6.14, 2.4.1-2.4.3, 2.6.1, 2.6.3, 2.7.1, 2.8.1, 2.8.3) is picked up
+  by a named section. Glossary reference fixes assigned to writers: `extends`/`super`
+  and `Promise.all` (1.7.2), `async`/`await` (1.7.3), `Promise.all` cancellation
+  (1.7.5), "race condition" lock (1.7.8).
+- Section 1.3.8 promised "Plain Error and RangeError become coded error classes in
+  Chapter 1.7" (order.mts header comment and closing paragraph). The Part plan does not
+  list order.mts for 1.7, so the promise is met at the boundary: the lab's `toOrder`
+  wraps those errors in a coded `ValidationError` with `cause`; order.mts keeps
+  built-in errors. For the Part 01 review: reword the order.mts comment and the 1.3.8
+  paragraph to "are wrapped in coded error classes at the import boundary (Section
+  1.7.8)".
+- Note for the Chapter 1.11 plan: the lab's src/lib/retry.mts is typed on `FeedPage`
+  (no generics before 1.11), like concurrency.mts; part-01.md row 1.11 lists paginate,
+  concurrency, lru-cache and errors, and retry.mts should join that list.
+- Lessons of the Chapter 1.1-1.6 reviews applied: four starter files in
+  examples/1.7/exercises/ (ex-swallowed-error, ex-abortable-quote, ex-retry-bugs,
+  ex-connection-leak); an inline-explanation table including jargon; later-owned terms
+  (top-level `await using` 1.8; memory 1.9; narrowing 1.10; generics 1.11; type
+  guards, assertion functions, validation, `lib` 1.12) only named with a forward
+  reference; no `as`; catch values checked with `instanceof`/`typeof`, tests narrow
+  with `if (!(error instanceof X)) return false;`; writers leave 10-20 words under
+  each ceiling; interview answers 72-78 words; prose lines at most 90 characters; test
+  files never import demo modules; quiz and Answer Key cite saved files only; shell
+  notation per GUIDE.md section 3.
+- Toolchain findings (probes 2026-12-02): node:test `mock.timers` do not advance
+  `AbortSignal.timeout` (`aborted after tick(100): false`), so tests build timeouts
+  from an `AbortController` and the global `setTimeout`; an unread `using` binding is
+  TS6133 under `noUnusedLocals`, a `_` prefix is exempt (`_lease`); `return` without
+  `await` inside an `await using` block releases the lease before the work ends
+  (clinic item 1); `JSON.stringify` of an error drops `message`, `stack` and `cause`;
+  tsx 4.23.15 runs `await using` in acme-orders tests.
+- `lib`: @types/node 26.6.6 already references esnext.disposable, so `using` types
+  check today; `Error.isError` needs esnext.error (TS2550). As in Chapter 1.5, the
+  1.7.2 writer adds a temporary `lib` override to examples/tsconfig.json and the lab
+  sets `["es2025", "esnext.temporal", "esnext.disposable", "esnext.error"]` in
+  acme-orders/tsconfig.json and removes the override. Probed: both typecheck commands
+  and typecheck:examples pass; every examples/1.*/broken/ tsc output is unchanged.
+- Lab: creates acme-orders/src/lib/errors.mts (`AppError` with codes, `retryable`,
+  `cause`; `ValidationError`; `isRetryable`; `errorMessage` with `Error.isError`),
+  src/lib/retry.mts (`backoffDelay`, abortable `sleep`, `retry` with capped jittered
+  backoff, `AggregateError` on exhaustion) and src/lib/lock.mts (`KeyedLock`, a promise
+  chain per key, `AsyncDisposable` lease, abortable waiting) with tests; changes
+  import-orders.mts (page retries, `ValidationError` wrapping in `toOrder`, own
+  `AbortController` combined with the caller's signal via `AbortSignal.any`, first
+  failure aborts in-flight saves, `ImportError` with `saved` and `cause`,
+  `importFromSupplier` holding the lock with `await using`) and its test (the 1.6
+  failed-save test now expects `ImportError` and 1 page request instead of 2);
+  mapWithLimit, supplier-feed.mts and order.mts unchanged. Prototype probed 2026-12-02
+  and deleted: `npm test` 177 (baseline 164), typecheck passes.
+- Budget 6,650 prose words (Part plan 6,600): 1.7.1 400, core 3,100 (540, 520, 440,
+  560, 480, 560), lab 540, clinic 330, exercises 240, interview 1,000, quiz 140,
+  summary 200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15.
+  Editions (tc39/proposals finished-proposals.md and the tc39.es/ecma262 introduction,
+  2026-12-02): try/catch ES3 (1999), `Promise.prototype.finally` 2018, optional catch
+  binding 2019, `AggregateError` 2021, Error `cause` 2022, `Error.isError` 2026;
+  explicit resource management is Stage 4 with expected publication year 2027 (in the
+  current draft, not yet in a published edition); on in Node.js since 24.0.0; not
+  Baseline in browsers (MDN); TypeScript 5.2+. One line added to course/versions.md
+  "Runtime facts".
