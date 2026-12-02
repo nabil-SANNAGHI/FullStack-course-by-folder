@@ -1271,3 +1271,15 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   Scenario failures point forward: (a) forEach -> 1.6.4, (b) loop -> 1.6.2, (c)
   unbounded saves -> 1.6.5 and 1.6.7, (d) unhandled failed save -> 1.6.4, (e) last
   mug -> 1.6.7. Glossed: synchronous/asynchronous, latency, health check.
+- 1.6.2 (2026-12-02): 512 prose words (ceiling 520). Examples (each run five times,
+  identical): call-stack.mts (enter/leave nesting, then `RangeError: Maximum call
+  stack size exceeded`, then `timer: outer returned long ago`), event-loop-order.mts
+  (relabelled `1 sync start`, `2 sync end`, `3 then 1`, `4 queueMicrotask`,
+  `5 then 2`, `6 timeout`), blocking-loop.mts (`report rendered true` before
+  `health check answered`), event-loop-what-ifs.mts (`script done`, `then queued
+  second`, `timer queued first`, `second timer after microtasks: 1000`),
+  timeout-zero.mts (broken: `show: saved A-1001`, `show: saving A-1001...`, final
+  screen `saving A-1001...`; fixed: saving, saved, final `saved A-1002`). No table
+  (budget). Glossed beyond the list: job, I/O, libuv ("a C library"), denial of
+  service (plain words). Later sections may cite "a promise holds a later value" as
+  the 1.6.2 preview of promises.

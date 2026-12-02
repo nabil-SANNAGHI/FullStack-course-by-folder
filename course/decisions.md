@@ -4730,3 +4730,14 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
   await 2022, `withResolvers` 2024, `Promise.try` 2025, `Array.fromAsync` 2026
   (runs on Node.js 26.14.0, typed only in lib esnext, not used). Async iterator
   helpers are Stage 2. One line added to course/versions.md "Runtime facts".
+
+## 2026-12-02 — Section 1.6.2 event loop
+
+- Glossary: the Part plan's combined row "call stack; event loop; task (macrotask)
+  queue; microtask queue" is split into four rows (call stack; event loop; task
+  (macrotask); task queue; microtask; microtask queue), plus the two optional rows the
+  chapter plan allows (run-to-completion; blocking the event loop). The "callback" row
+  (1.2.2) now cites Section 1.6.2 instead of Chapter 1.6 (reference fix only).
+- The optional "what goes where" table is left out to stay under the 520-word ceiling;
+  Figure 1.6.1 and the prose carry the same mapping. The Part 01 review may add it if
+  budget allows.
