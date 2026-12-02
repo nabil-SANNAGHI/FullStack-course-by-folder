@@ -1223,3 +1223,78 @@ counts 940 prose words (ceiling 1,000).
     built-in prototypes then fails, so freeze at startup, after such code loads (the
     last point is general advice; the 1.3.14 writer states it as a caution, not a fact
     shown by an example).
+
+### Quiz answer notes (1.3.12)
+
+Recorded 2026-12-02 for the 1.3.14 writer. Code questions run from the repository root
+with Node.js 26.14.0, each twice with identical output; `npm run typecheck:examples`
+passes with examples/1.3/quiz/. Paste the output below with its command line. Other
+answers were probed with a throwaway file (examples/zz-probe/, deleted) whose output is
+quoted where it matters.
+
+1. Code: examples/1.3/quiz/q1-shadowing.mts. Real output:
+   ```text
+   $ node examples/1.3/quiz/q1-shadowing.mts
+   standard []
+   express standard [ 'label' ]
+   standard false
+   ```
+   `express` has no own `label`, so the read walks to its prototype `defaults`
+   (`standard`, no own keys). Assignment creates an own property on `express` that
+   shadows the inherited one; `defaults` is untouched. `delete` removes only the own
+   property, so the inherited `standard` shows again and `Object.hasOwn` is `false`
+   (1.3.3; prototype-chain.mts). `label?` is optional only so TypeScript allows
+   `delete` (as in 1.3.3).
+2. No and no. `Object.defineProperty` defaults every omitted attribute to `false`:
+   `writable: false`, `enumerable: false`, `configurable: false` (a literal's defaults
+   are all `true`). A write in a module throws (probe: `TypeError: Cannot assign to
+   read only property 'status' of object '#<Object>'`) and `Object.keys` prints `[]`
+   (1.3.2; define-hidden.mts, descriptors.mts).
+3. A class declaration is hoisted but stays in the temporal dead zone until its line
+   runs, like `let`/`const` (Sections 1.1.3, 1.3.4); probe printed `ReferenceError:
+   Cannot access 'Rule' before initialization`. A function declaration is hoisted with
+   its body, so calling it earlier works (probe printed `hoisted`).
+4. Code: examples/1.3/quiz/q4-shallow-freeze.mts. Real output:
+   ```text
+   $ node examples/1.3/quiz/q4-shallow-freeze.mts
+   TypeError: Cannot assign to read only property 'id' of object '#<Object>'
+   A-1001 3 false
+   ```
+   `Object.freeze` is shallow: the `id` write throws (strict module code) but
+   `order.line.qty = 2` succeeds because `line` is not frozen. The spread copies the
+   outer object (a new, unfrozen object, so `copy.id = "A-1003"` works silently and
+   `Object.isFrozen(copy)` is `false`) but shares the same `line` object, so
+   `copy.line.qty = 3` changes the original: `order.line.qty` is 3 and `order.id` is
+   still `A-1001` (1.3.6; freeze-shallow.mts, copy-compare.mts).
+5. `held`. TypeScript `private` is checked only by tsc and erased at run time, and
+   bracket access with a string skips the check, so the write lands (probe: report
+   printed `1 9`, `Object.keys` printed `[ 'held' ]`). `#reserved` cannot be named by
+   any string key; only code inside the class reaches it, enforced by the engine
+   (1.3.5; stock.mts, the `mugs["reserved"] = -5` mistake).
+6. No and no. `structuredClone` copies own data into a plain object: the prototype,
+   methods and `#private` fields are lost, though TypeScript still types it `Line`.
+   copy-compare.mts printed `{ sku: 'MUG' } false false` and `TypeError:
+   line.describe is not a function`. Fix: rebuild with a static factory
+   (`Line.fromData`, clinic-clone-class.mts) (1.3.6, 1.3.9).
+7. Code: examples/1.3/quiz/q7-proxy-get.mts. Real output:
+   ```text
+   $ node examples/1.3/quiz/q7-proxy-get.mts
+   EUR unset
+   false true
+   [ 'currency' ]
+   ```
+   The `get` trap forwards known keys and returns `"unset"` for missing ones. `in` runs
+   the `has` operation, not `get`; with no `has` trap it goes to the target, so
+   `"locale" in withDefaults` is `false` even though reading it gives `unset`.
+   `Object.keys` also reaches the target (no `ownKeys` trap): only `currency`. Lesson:
+   traps that change one operation make the proxy inconsistent unless related traps
+   agree (1.3.7).
+8. Getters on the target then run with `this` set to the target, not the proxy, so
+   reads inside the getter skip the trap. proxy-what-ifs.mts printed `20 4`: with
+   the receiver, `double` reads the trapped `base` (10) and gives 20; without it,
+   `this.base` is the raw 2 and gives 4 (1.3.7).
+9. Skip the keys `__proto__`, `constructor` and `prototype` while merging, and merge
+   into `Object.create(null)`, which has no prototype and so no `__proto__` accessor;
+   pollution-fixed.mts printed `isAdmin undefined []` (re-run 2026-12-02; the
+   `__proto__` key was skipped, so `settings` has no keys). Also accepted: validating the
+   input's shape, freezing `Object.prototype` at startup (1.3.6, 1.3.11 question 10).
