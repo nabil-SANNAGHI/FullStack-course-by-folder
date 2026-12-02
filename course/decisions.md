@@ -4466,3 +4466,16 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   helper of Section 1.4.3.
 - Question order follows the chapter where the code-file numbers allow (q1, q4, q8
   fixed): 2 is symbols and JSON (1.4.2), 3 is `Object.is`/`includes` (1.4.3).
+
+## 2026-12-02 — Section 1.4.13 choices
+
+- The cheat sheet copies `roundHalfEven` from examples/1.4/money-round.mts without its
+  input checks, and a shorter `allocate` in number math (exact while total * weight is
+  a safe integer; a comment says the Section 1.4.5 version uses BigInt), to keep the
+  page short.
+- `NaN === NaN` is shown through `const bad = Number("x")` because tsc reports TS2845
+  on the literal comparison; the NFC comparison uses a `string`-typed variable because
+  tsc reports TS2367 between two different string literals.
+- Further reading merges the plan's eight links into seven bullets (MDN `String` and
+  `Intl.Segmenter` share one); `Number.isSafeInteger` was not added (the BigInt page was
+  chosen).
