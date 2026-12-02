@@ -1198,3 +1198,11 @@ unverified or drop it):
   question in section 6 stays open). Later sections can cite iteration-what-ifs.mts
   (`Object [Array Iterator] {}`, `[ 1, 2, 3 ] []`, `return called`) and
   not-iterable.mts (`TypeError: parsed is not iterable`).
+- 1.5.5 (2026-12-02): 504 prose words. One glossary row "generator; `yield`" plus
+  "lazy evaluation". csv-rows.mts adds `status` to `OrderRow` and an eager comparison
+  (`eager read: 200000 lines built: 100000` vs `orders read: 3`); the counting wrapper
+  is `counted` (1.5.6 can reuse the pull-count idea). lazy-validation.mts's fix is a
+  plain `pagesChecked` returning the separate generator `pageStarts` (no immediately
+  called generator expression). Later sections can cite generator-basics.mts and
+  generator-what-ifs.mts (`[ 1 ]`, `inner returned r`, Fibonacci `0 1 1 2 3 5 8 13 21
+  34`, `1 10 14`).

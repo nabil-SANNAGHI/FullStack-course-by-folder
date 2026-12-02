@@ -4603,3 +4603,14 @@ debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check
 - The `Record<string, number>` row and `ReadonlyMap` are not used (ceiling);
   `ReadonlySet` is glossed in a code comment. The `constructor` dictionary bug is left
   to Section 1.5.9 as planned.
+
+## 2026-12-02 — Section 1.5.5 choices
+
+- csv-rows.mts prints the eager count next to the lazy one (`eager read: 200000 lines
+  built: 100000`), so the "far fewer than 200,000" claim rests on a real run.
+- The lazy-validation fix uses two named functions (`pagesChecked` checks, `pageStarts`
+  is the generator) instead of an immediately called generator expression, which
+  would need an extra syntax gloss.
+- The `Generator<T, TReturn, TNext>` reading is taught on concrete instances
+  (`Generator<string, void, undefined>`, `Generator<number, string, undefined>`,
+  `Generator<number, void, number>`); the inline table's gist is kept.
