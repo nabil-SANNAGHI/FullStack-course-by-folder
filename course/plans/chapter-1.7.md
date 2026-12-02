@@ -1409,3 +1409,14 @@ section relies on.)
   (errors.length: 2)`), ignored-result.mts (`broken: shipped: 2`, `fixed: shipped: 1`),
   broken/result-unchecked.mts (TS2339 "Property 'quantity' does not exist on type
   'QuantityResult'.").
+- 2026-12-02 (1.7.5): examples/1.7/abortable.mts exports the abortable
+  `sleep(ms, signal)` (silent; rejects with `signal.reason`, clears its timer, removes
+  its listener); 1.7.6 may import it. Saved files for citations: abort-basics.mts
+  (`ping 1`, `ping 2`, `once`, `abort event: true`, `reason: AbortError: This operation
+  was aborted true`, `throwIfAborted: Error: user cancelled`), cancel-import.mts
+  (`page 1`, `page 2`, `stopped: AbortError: ...`, `slow page: TimeoutError: The
+  operation was aborted due to timeout`), abort-not-undo.mts (`client: AbortError`
+  then `server: created A-1001`), abort-what-ifs.mts (`fetch: AbortError: ...`,
+  `any: Error: first`), abort-timeout.test.mts (mock timers vs
+  `AbortSignal.timeout`), ignored-signal.mts (`broken: aborted`, then `broken: page 3
+  fetched`, `broken: finished`).

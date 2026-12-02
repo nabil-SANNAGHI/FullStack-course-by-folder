@@ -5073,3 +5073,26 @@ Key.
 - Testing claim probed (temporary file, deleted): `assert.deepEqual` from
   node:assert/strict treats two failure Results equal when their `ValidationError`s
   have the same message, and unequal when the messages differ.
+
+## 2026-12-02 — Section 1.7.5 (cancellation)
+
+- The abortable `sleep(ms, signal)` lives in a shared, silent module
+  examples/1.7/abortable.mts (shown once in the section); cancel-import.mts,
+  abort-not-undo.mts, ignored-signal.mts and abort-timeout.test.mts import it. Later
+  sections (1.7.6 retry) may import it too.
+- One file beyond the plan's list: examples/1.7/abort-what-ifs.mts holds the three
+  run-time what-ifs (`fetch` with `AbortSignal.abort()` against http://localhost:9/,
+  an already-aborted signal passed to `sleep`, `AbortSignal.any` of two aborted
+  signals keeping `Error: first`).
+- abort-timeout.test.mts has both plan cases: `AbortSignal.timeout(100)` not aborted
+  after `tick(100)`, and a controller aborted by a global `setTimeout` with a
+  `DOMException` named `TimeoutError` (not aborted after `tick(49)`, rejected after
+  `tick(1)`). Output shown with `grep -E '^✔|^ℹ fail'` and "Durations vary."
+- Facts checked on the day: nodejs.org/api/globals.json history (EventTarget and
+  AbortController added v15.0.0, stable v15.4.0; `AbortSignal.timeout` v17.3.0;
+  `AbortSignal.any` v20.3.0); MDN JSON for AbortSignal/any_static (Baseline high, low
+  date 2024-03-19; reason of the first aborted signal) and AbortSignal/timeout_static
+  (Baseline high, low date 2024-04-18; `TimeoutError` `DOMException`).
+- 547 prose words (ceiling 560). Glossary: four rows (EventTarget and
+  `addEventListener`; `AbortController`; `AbortSignal` (`timeout`, `any`);
+  cancellation); `Promise.all` row "cancellation, Chapter 1.7" -> "Section 1.7.5".
