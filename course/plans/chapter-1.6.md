@@ -1298,3 +1298,18 @@ quiz answer notes (1.6.12) go in subsections at the end.)
   Glossed: executor, reaction, flattening, promisifying (code comment), exit code
   (first use here; 1.6.4 may cite Section 1.6.3), `Promise<number>` type argument.
   The states table is in. `Promise.resolve(promise)` left out (budget).
+- 1.6.4 (2026-12-02): 483 prose words (ceiling 500). Examples (each run five times,
+  identical; test durations vary): await-order.mts (`start`, `A: before await (sync
+  part)`, `work returned Promise { <pending> }`, `end`, `A: after await`, `then`,
+  `timeout`), import-script.mts (run 1 fetches p1, p2, p3 (empty page, early return),
+  `imported 2450 minor units`; run 2 `import stopped: Error: supplier error on page
+  p2`), unhandled.mts (`after call`, `Error: feed down`, `Node.js v26.14.0`, `exit
+  code: 1`), reject-string.mts (added: `UnhandledPromiseRejection`, `the reason "feed
+  down"`), foreach-await.mts (`after forEach: 0`, `after for...of: [ 'A-1', 'A-2',
+  'B-1', 'B-2' ]`; tsc silent), broken/missing-await.mts (TS2801 line 10, TS2322 line
+  11, TS1308 line 16 in one file), rejects.test.mts (added: three tests `✔`; the
+  un-awaited `assert.rejects` produced `Missing expected rejection (RangeError)` after
+  the test ended and `ℹ fail 1` for the file, five runs identical; the file exits 1).
+  Verified on the day: nodejs.org/api/cli.html v15.0.0 "Changed default mode to throw.
+  Previously, a warning was emitted." Left out (budget, unverified): V8 `at async`
+  stack frames. `assert.throws` misses an async argument check (cited Section 1.1.7).
