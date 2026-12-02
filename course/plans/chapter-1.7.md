@@ -1398,3 +1398,8 @@ section relies on.)
   it. examples/1.7/supplier-line.mts holds `parseUnitPrice` and `parseSupplierLine`
   (silent). The temporary `lib` override is in examples/tsconfig.json (removed in
   1.7.8).
+- 2026-12-02 (1.7.3): examples/1.7/broken/ exists (tsconfig.json extends
+  ../../tsconfig.json); later broken examples add files there. finally-order.mts,
+  finally-what-ifs.mts, export-cleanup.mts and return-without-await.mts are the saved
+  files the quiz (q1-finally) and Answer Key may cite for `finally` behavior
+  (`from finally`, `Error: cleanup failed`, `n changed to 2` then `1`).

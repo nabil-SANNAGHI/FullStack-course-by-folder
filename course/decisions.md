@@ -5033,3 +5033,26 @@ Key.
   different cause message failed). No `::: version` callout in the section: the chapter's
   box (1.7.1) already dates `cause` (2022), `AggregateError` (2021) and `Error.isError`
   (2026); the prose says "ES2026" once. 530 prose words (ceiling 540).
+
+## 2026-12-02 — Section 1.7.3 choices
+
+- `Promise.prototype.finally` and optional catch binding are defined in the prose and
+  folded into the `try`/`catch`/`finally` glossary row (no separate rows), as the plan's
+  term list names only that row and "`unknown` in catch".
+- Optional catch binding gets a short `::: version` callout in 1.7.3 (ES2019, from the
+  specification's introduction; tc39/proposals finished-proposals.md lists 2019), with
+  `useUnknownInCatchVariables` (TypeScript 4.4, default true under `strict`; tsconfig
+  reference, checked 2026-12-02), because 1.7.1's box does not list either.
+- Examples: finally-order.mts (`f`, `g` with `catch { }`, `counter`, loop with
+  `continue`); export-cleanup.mts is async (covers `await` inside `try`), imports
+  `ValidationError` from app-error.mts, and wraps with a plain `Error` plus `cause`;
+  `Promise.prototype.finally` resets a `busy` flag there; finally-what-ifs.mts holds
+  return/throw in `finally`, sync and async generator `finally` on `break`, and
+  `Promise.resolve(1).finally(() => 99)`; the mistake is return-without-await.mts
+  (`priceBroken: escaped Error: no price for MUG-1`, `priceFixed: 0`; tsc silent,
+  shown by typecheck:examples passing).
+- examples/1.7/broken/tsconfig.json created as a copy of examples/1.6/broken's with
+  the comment naming Chapter 1.7. "Linters" glossed as "code checkers of Chapter 10.8".
+- No test file in 1.7.3: the testing paragraph points to `assert.rejects` (Section
+  1.6.4) and the connection counter of export-cleanup.mts. 507 prose words (ceiling
+  520).
