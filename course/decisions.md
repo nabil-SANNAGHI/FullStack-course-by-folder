@@ -4506,3 +4506,59 @@ questions; 1.4.12 Self-check quiz; 1.4.13 Summary, cheat sheet and further readi
   answer quotes an unsaved run. Answer 6 no longer states ISO 4217 digits as fact.
 - All review nits applied (exponent-notation and `%` comments, "(see below)" for UTC
   in 1.4.7, ICU/CLDR/Unicode cross-reference in 1.4.1, "an API that returns JSON").
+
+## 2026-12-02 — Chapter 1.5 plan (approved automatically)
+
+Plan: course/plans/chapter-1.5.md. Sections (book/01-javascript-typescript/): 1.5.1 Why
+this matters, objectives and prerequisites; 1.5.2 Arrays in depth: methods, sorting and
+change-by-copy; 1.5.3 Map, Set and grouping; 1.5.4 Iterables and the iterator protocol;
+1.5.5 Generators and lazy evaluation; 1.5.6 Iterator helpers: lazy pipelines; 1.5.7
+Guided lab: an in-memory order index and lazy pagination; 1.5.8 Common mistakes and
+debugging clinic; 1.5.9 Exercises; 1.5.10 Interview questions; 1.5.11 Self-check quiz;
+1.5.12 Summary, cheat sheet and further reading; 1.5.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections), one per owned topic:
+  arrays (the full method family promised by Sections 1.1.3 and 1.2.2, sorting,
+  change-by-copy, stability), `Map`/`Set`/Set methods/grouping, the iteration protocol,
+  generators and lazy evaluation, iterator helpers. No deviation from
+  course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3. Allowed extra rows: comparator,
+  set-like object. Every "Chapter 1.5" promise found in book/ (grep 2026-12-02: 1.1.1,
+  1.1.3, 1.1.8, 1.2.2, 1.2.5, 1.2.9, 1.3.6, 1.3.11, 1.4.2, 1.4.3, 1.4.6, 1.4.8, 1.4.13,
+  1.4.14, 2.2.1, 2.3.4) is picked up by a named section; the `Intl.Segmenter` glossary
+  row's "(Chapter 1.5)" becomes "(Section 1.5.4)".
+- Lessons of the Chapter 1.1-1.4 reviews applied: four starter files in
+  examples/1.5/exercises/ (ex-largest-orders, ex-sku-counts, ex-lazy-export,
+  ex-round-robin); an inline-explanation table including jargon (dictionary, hash
+  table, linear scan, set-like, one-shot, pull-based); later-owned terms (promises and
+  async generators 1.6, `finally` 1.7, `WeakMap`/GC/benchmarks 1.9, tuples 1.10,
+  generics 1.11, `lib` 1.12, API pagination 7.2) only named with a forward reference;
+  writers leave 10-20 words under each ceiling; interview answers 72-78 words; test
+  files never import demo modules; quiz and Answer Key cite saved files only; edition
+  and stage facts verified on tc39/proposals and tc39.es on the day.
+- Toolchain rules new in this chapter: no timing output (counts and the spec's
+  "sublinear" wording instead; benchmarks are Chapter 1.9's); arrays of more than six
+  numbers printed with `join` (Node.js prints them in columns); iterators printed by
+  spreading a finite copy; infinite generators always limited before consuming.
+- Clarification: examples/tsconfig.json extends acme-orders/tsconfig.json, and Sections
+  1.5.3 and 1.5.6 need lib es2025 before the lab. The 1.5.3 writer adds a temporary
+  `lib` override to examples/tsconfig.json; the lab (1.5.7) changes acme-orders as the
+  Part plan says and removes the override. Probed 2026-12-02: both configurations pass
+  typecheck:examples; earlier chapters' broken/ output is identical under es2025.
+- Lab: creates acme-orders/src/orders/order-index.mts (`OrderIndex`: `Map` by id,
+  `Map` of `Set`s by status, `refresh`, generator `[Symbol.iterator]` and `withStatus`,
+  `countByStatus`, `byTenant` with `Map.groupBy`, `reconcile` with `Set.difference`)
+  and src/lib/paginate.mts (`paginate`: eager validation plus an inner generator;
+  `pageAt` with `Iterator.from`, `drop`, `take`, `toArray`) with tests; changes
+  acme-orders/tsconfig.json `lib` to es2025. Prototype probed 2026-12-02 and deleted:
+  `npm test` 151 (baseline 146), `npm run typecheck` passes.
+- Budget 6,250 prose words (Part plan 6,300): 1.5.1 400, core 2,700 (580, 580, 520,
+  540, 480), lab 540, clinic 330, exercises 240, interview 1,000, quiz 140, summary 200,
+  Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15.
+  Editions from tc39/proposals finished-proposals.md (2026-12-02): iterator helpers and
+  Set methods 2025, grouping 2024, change-by-copy and findLast 2023, flat/flatMap 2019,
+  stable sort ES2019 (spec introduction). `Iterator.concat` and Upsert (2026) exist in
+  Node.js 26.14.0 but are not used (TypeScript 6.0.3 types Upsert only in
+  esnext.collection and does not type `concat`); iterator chunking (2027) is absent.
+  One line added to course/versions.md "Runtime facts".
