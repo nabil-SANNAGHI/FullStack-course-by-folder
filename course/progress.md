@@ -212,7 +212,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.1 | Values, Scope & Closures | complete |
 | 1.2 | Functions, "this" & Functional Techniques | complete |
 | 1.3 | Objects, Prototypes, Classes & Proxies | complete |
-| 1.4 | Types, Coercion, Numbers, Strings & Dates | planned |
+| 1.4 | Types, Coercion, Numbers, Strings & Dates | in progress |
 | 1.5 | Collections, Iterators & Generators | not started |
 | 1.6 | Asynchronous JavaScript: Event Loop, Promises & Async/Await | not started |
 | 1.7 | Error Handling, Cancellation & Resource Management | not started |
