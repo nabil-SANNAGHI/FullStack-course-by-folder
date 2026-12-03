@@ -5373,3 +5373,25 @@ reading; 1.8.14 Answer Key.
 - Glossary: three rows at 1.8.3 (circular dependency (modules), module evaluation
   order, top-level `await`); the `async`/`await` and explicit resource management rows
   now say "Section 1.8.3".
+
+## 2026-12-03 — Section 1.8.4 choices
+
+- Verified on the day: tc39/proposals finished-proposals.md (import attributes and JSON
+  modules, 2025; `import()` 2020), nodejs.org/api/esm.md (history: import attributes
+  and JSON modules no longer experimental in v23.1.0/v22.12.0/v20.18.3/v18.20.5, import
+  assertions dropped in v22.0.0; Node.js supports only `type`, `"json"` and `"text"`,
+  text modules Stability 1.0 behind `--experimental-import-text`), TypeScript 5.3
+  release notes (`with`, `ImportCallOptions`). Probe with tsc 6.0.3: `module` es2020,
+  es2022 and commonjs give TS2823 "Import attributes are only supported when the
+  '--module' option is set to 'esnext', 'node18', 'node20', 'nodenext', or 'preserve'.";
+  esnext and preserve pass. These go in the section's `::: version` box.
+- Added examples/1.8/dynamic-missing.mts (not in the plan's file list) for two planned
+  facts: a variable specifier types as `any` (annotated `unknown`) and a missing module
+  rejects with `code` `ERR_MODULE_NOT_FOUND`.
+- The tenant override lives in examples/1.8/tax-overrides/acme-books.json and is
+  loaded through an allowlist `Map` of literal-specifier loaders in tax-table.mts, which
+  also serves as the security step's example.
+- The TS2349 capture keeps only the first line (`grep 'namespace-call'`); the second
+  line holds an absolute path inside `typeof import(...)`.
+- Not named (word ceiling): `import defer` and source-phase imports; no browser
+  Baseline claims. JSON caching is stated from the module map (Section 1.8.3), no demo.

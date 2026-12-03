@@ -1598,3 +1598,13 @@ section relies on.)
   holds the constant). examples/1.8/broken/tla.cts exists (TS1309). 1.8.3 glossed
   module map, module graph, entry module and `$PWD` (sed deletes it from paths), and
   named madge once; `import()` was glossed in an instances.mts comment (Section 1.8.4).
+- 2026-12-03 (1.8.4): examples/1.8/lazy/ (report.mts logs `report module loaded` and
+  exports `exportReport(orderIds)`, returning `id` plus one id per line; main.mts),
+  dynamic-missing.mts (`load failed: ERR_MODULE_NOT_FOUND`), tax-rates.json (`EUR`
+  2100, `GBP` 2000 bps), tax-overrides/acme-books.json (`EUR` 700), tax-table.mts
+  (allowlist `Map` of `import()` loaders with `{ with: { type: "json" } }`; prints
+  `default: 2100 bps, tax 420 and 525 cents`), namespace-call.mts and broken/
+  json-no-attr.mts (TS1543), json-named.mts (TS1544), namespace-call.mts (TS2349,
+  `TypeError: loadReport is not a function`). 1.8.4 cross-references Section 1.8.7 for
+  chunks and variable specifiers in bundlers, Section 2.7.6 for code splitting and
+  `lazy`. `import defer` and source-phase imports were not named.
