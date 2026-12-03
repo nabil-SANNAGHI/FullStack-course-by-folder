@@ -1,6 +1,6 @@
 # Chapter 1.8 Plan — Modules: ESM, CommonJS & Bundling
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-03)
 
 Written 2026-12-03. Binding for sections 1.8.1-1.8.14. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3, allowed-before-taught section 4, example
