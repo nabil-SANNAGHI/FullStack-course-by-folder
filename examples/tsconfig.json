@@ -1,7 +1,9 @@
 {
   "extends": "../acme-orders/tsconfig.json",
   "include": [
-    "**/*.mts"
+    "**/*.mts",
+    "1.8/**/*.cts",
+    "1.8/**/*.ts"
   ],
   "exclude": [
     "2.*/**",

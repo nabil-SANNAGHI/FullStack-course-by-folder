@@ -1608,3 +1608,15 @@ section relies on.)
   `TypeError: loadReport is not a function`). 1.8.4 cross-references Section 1.8.7 for
   chunks and variable specifiers in bundlers, Section 2.7.6 for code splitting and
   `lazy`. `import defer` and source-phase imports were not named.
+- 2026-12-03 (1.8.5): examples/1.8/cjs/ (price-list.cts logs `price-list: evaluating`
+  and exports `{ PRICES, priceOf }`; order-totals.mts exports `OrderRow` and
+  `sumCents`; legacy-report.cts, esm-imports-cjs.mts, point.mts and require-point.cts,
+  settings.mts (top-level `await`) with require-settings.cts (ERR_REQUIRE_ASYNC_MODULE,
+  exit code 1) and import-settings.cts (fix), cycle-a.cts/cycle-b.cts,
+  exports-reassign.cts/use-exports-reassign.cts), type-field/{commonjs,module}/where.ts,
+  broken/export-assign.cts (TS1294), broken/make-order.cts and named-from-cjs.mts
+  (TS2305), broken/type-commonjs/esm-syntax.ts. examples/tsconfig.json includes
+  `1.8/**/*.cts` and `1.8/**/*.ts`. 1.8.5 names the dual package hazard and
+  `createRequire` and points to Section 1.8.9 for the demo, and to Section 1.8.8 for
+  the tsx second-copy problem. Not named: `process.features.require_module`,
+  `require.resolve`, `__esModule`, `cjs-module-lexer`.

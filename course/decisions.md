@@ -5395,3 +5395,32 @@ reading; 1.8.14 Answer Key.
   line holds an absolute path inside `typeof import(...)`.
 - Not named (word ceiling): `import defer` and source-phase imports; no browser
   Baseline claims. JSON caching is stated from the module map (Section 1.8.3), no demo.
+
+## 2026-12-03 — Section 1.8.5 choices
+
+- Verified on the day on nodejs.org: modules.md "Loading ECMAScript modules using
+  require()" (unflagged v23.0.0/v22.12.0/v20.19.0, no warning since
+  v23.5.0/v22.13.0/v20.19.0, no longer experimental since v25.4.0, `"module.exports"`
+  interop export since v23.0.0/v22.12.0, `ERR_REQUIRE_ASYNC_MODULE` for top-level
+  `await` anywhere in the graph); packages.md "Syntax detection" (default since
+  v22.7.0/v20.19.0, Stability 1.2); typescript.md "Determining module system" (`.ts`
+  follows `"type"`, `.mts` ESM, `.cts` CommonJS, extensions mandatory in `require`).
+- examples/tsconfig.json `include` is now `["**/*.mts", "1.8/**/*.cts", "1.8/**/*.ts"]`;
+  `npm run typecheck:examples` passes and every examples/1.*/broken/ tsc output is
+  byte-identical except the new 1.8 broken files.
+- TypeScript rejects `arguments` at a `.cts` file's top level (TS2304), so the module
+  wrapper demo prints the five `typeof`s and not `arguments.length`.
+- On Node.js 26.14.0 a named import missing from a `.cts` module prints `SyntaxError:
+  The requested module './make-order.cts' does not provide an export named
+  'makeOrder'` (not the plan probe's "Named export ... not found" text); tsc reports
+  TS2305. Shown in broken/make-order.cts and broken/named-from-cjs.mts (added files).
+- ESM syntax under `"type": "commonjs"` lives in examples/1.8/broken/type-commonjs/
+  (own package.json) so typecheck:examples (which excludes broken/) never sees it; only
+  its Node.js error is shown.
+- The `ERR_REQUIRE_ASYNC_MODULE` fix shown is `import()` in the caller
+  (examples/1.8/cjs/import-settings.cts); the `async` init function is stated in one
+  clause. `process.features.require_module`, `require.resolve`, `cjs-module-lexer`,
+  `__esModule` and `--experimental-print-required-tla` (only in pasted output) were not
+  named in prose (word ceiling). `createRequire` and `require.cache` are named only.
+- Glossary: five rows at 1.8.5: "CommonJS (CJS); `require`", "`require(esm)`",
+  "interop (ESM and CommonJS)", "`"type"` field (package.json)", "dual package hazard".
