@@ -1465,6 +1465,14 @@ section relies on.)
   `requireAll`), so it parses a whole `sku,quantity` file, skips blank lines and
   handles an empty file; solutions are self-contained (own small error classes, no
   import of ../app-error.mts).
+- 2026-12-03 (1.7.11): 976 prose words (ceiling 1,000; answers 73-82 words, questions
+  6-11 words, follow-ups 5-7 words). Ten questions as listed in 1.7.11, wording as
+  planned. Every example an answer cites was re-run on Node.js 26.14.0 (outputs match
+  the notes above); tests re-run with `--test-timeout=5000` (error-classes 1,
+  abort-timeout 2, retry-page 4; acme-orders errors, retry, lock and import-orders test
+  files 17, all pass). Two small examples added to back follow-ups (not shown in
+  1.7.11): examples/1.7/finally-never.mts and examples/1.7/broken/catch-annotated.mts
+  (see "Interview follow-up notes (1.7.11)"). No terms.
 
 ### Exercise solution notes (1.7.10)
 
@@ -1629,3 +1637,83 @@ await work(connection); } finally { await connection.close(); }`.
   still closed"; "close fails: the close error"; "both fail: a SuppressedError keeps
   both" (`error.error` close failed, `error.suppressed` query failed). 4 pass.
   Mutation probe: the starter's `try`/`finally` fails test 4 only.
+
+### Interview follow-up notes (1.7.11)
+
+Each claim was tested on 2026-12-03 with Node.js 26.14.0 by running the saved file
+named in the item (no scratch files). The 1.7.14 writer answers each follow-up in 2-3
+sentences, re-runs the named files and quotes only their output.
+
+1. What does `JSON.stringify` do to errors? It copies own enumerable properties only;
+   `message`, `stack` and `cause` are own but non-enumerable, so a plain `Error` becomes
+   `{}`, and an error class keeps only its class fields. Fix: copy the fields into
+   plain data (`toLogEntry`). Backing: error-what-ifs.mts (`[] {}` for
+   `Object.keys(caused)` and `JSON.stringify(caused)`), clinic-serialize.mts (`plain:
+   {}`; `coded: {"name":"ValidationError","code":"INVALID_INPUT","retryable":false}`;
+   the `toLogEntry` JSON with `message` and a nested `cause`).
+2. When does `instanceof Error` fail? For errors from another realm (a separate set of
+   built-ins, such as a `node:vm` context or an iframe), whose `Error` is a different
+   class; also for thrown non-errors. `Error.isError` (ES2026) recognizes real errors
+   from any realm and rejects look-alike objects. Backing: error-what-ifs.mts
+   (`true false`: `Error.isError(foreign)`, `foreign instanceof Error`),
+   error-classes.mts (`true false`: real error vs look-alike).
+3. What if an awaited promise never settles? The function stays suspended at that
+   `await`, so neither the rest of `try` nor `finally` ever runs; when nothing else is
+   queued, Node.js simply exits (code 0) with the cleanup never done. Fix: make every
+   wait settle, with an abort signal or a timeout (Section 1.7.5); then `finally`
+   runs. Backing (new): examples/1.7/finally-never.mts, run five times, identical:
+   ```text
+   $ node examples/1.7/finally-never.mts; echo "exit code: $?"
+   abortable: finally
+   abortable: Error: gave up after 20 ms
+   main done; nothing else is queued, so Node.js exits
+   exit code: 0
+   ```
+   (`forever: finally` never prints.) It aborts with a controller and `setTimeout`.
+4. Can you write `catch (error: Error)`? No: tsc allows only `unknown` or `any` as a
+   catch annotation (TS1196), because the compiler cannot know what was thrown; type
+   stripping removes the annotation, so Node.js runs the file anyway, which is why the
+   check belongs in code (`instanceof`). Backing (new):
+   examples/1.7/broken/catch-annotated.mts:
+   ```text
+   $ npx tsc -p examples/1.7/broken | grep catch-annotated | fold -s -w 90
+   examples/1.7/broken/catch-annotated.mts(5,19): error TS1196: Catch clause variable type 
+   annotation must be 'any' or 'unknown' if specified.
+   ```
+   `node examples/1.7/broken/catch-annotated.mts` printed the `SyntaxError` message
+   `Expected property name or '}' in JSON at position 1 (line 1 column 2)` and `0`,
+   exit code 0 (the 1.7.14 writer may quote this only after re-running it).
+5. Can Results and exceptions be mixed? Yes, at boundaries: csv-lines.mts's
+   `parseLine` catches `parseUnitPrice`'s throw and returns a Result whose error keeps
+   it as `cause`, and `requireAll` turns the failures back into one thrown
+   `AggregateError` for all-or-nothing callers. Backing: csv-lines.mts (`line 5: bad
+   price <- RangeError: not a decimal amount: "12"`, `AggregateError: 2 of 5 lines
+   invalid (errors.length: 2)`).
+6. How do you add a timeout? Combine the caller's signal with `AbortSignal.timeout(ms)`
+   through `AbortSignal.any`; whichever aborts first wins and its reason is kept, so a
+   timeout reads `TimeoutError`. In tests use a controller and `setTimeout` instead
+   (mock timers do not advance `AbortSignal.timeout`). Backing: cancel-import.mts
+   (`slow page: TimeoutError: The operation was aborted due to timeout`),
+   abort-what-ifs.mts (`any: Error: first`), abort-timeout.test.mts (2 pass).
+7. Then how do you retry safely? Send the same idempotency key on every try so the
+   server ignores repeats (Chapter 7.3), or retry only operations that are idempotent
+   anyway. Backing: retry-duplicate.mts (`no key: charges recorded: 2`, `idempotency
+   key: charges recorded: 1`).
+8. Why cap and limit retries? Without a cap, doubling waits grow without bound; without
+   an attempt limit, a dead service is called forever and the retries add load exactly
+   when it struggles. Backing: retry-what-ifs.mts (`retry 20, no cap: 52428800 ms =
+   14.6 h`, `retry 20, cap 1000: 1000 ms`, `no attempt limit: 3600 calls per hour,
+   forever`).
+9. Why `return await` inside `await using`? `return promise` ends the block, and so
+   disposes the resource, when the promise is returned, not when it settles; the lease
+   is released while the work still runs, and tsc is silent. Backing:
+   clinic-early-release.mts (`no await: acquired`, `no await: released`, `no await:
+   work done`; `await: acquired`, `await: work done`, `await: released`).
+10. How do you test the cancel path? Hold the controller in the test, start the import
+    with a save that hangs until its signal aborts, wait on a gate
+    (`Promise.withResolvers`) until the save has started, abort, then assert the
+    rejection: an `ImportError` whose cause is named `AbortError` and whose `saved` is
+    `["A-1001"]`; a second test checks that the first failure aborts the save in
+    flight. Backing: acme-orders/src/orders/import-orders.test.mts, tests "the caller's
+    abort ends the import with an AbortError cause" and "the first failure aborts the
+    save still in flight" (both pass with `--test-timeout=5000`).

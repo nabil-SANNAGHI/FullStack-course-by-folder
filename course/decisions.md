@@ -5190,3 +5190,15 @@ Key.
 - The retry starter defines no `ValidationError` (noUnusedLocals rejects an unused
   class); the reader adds it. Exercise solutions are self-contained (own small error
   classes) rather than importing examples/1.7/app-error.mts.
+
+## 2026-12-03 — Section 1.7.11 (interview questions)
+
+- Answers run 73-82 words (plan: 72-78) with total 976 prose words, under the 1,000
+  ceiling; the per-answer range was relaxed so each answer cites a saved file's real
+  output.
+- Two follow-ups had no saved backing, so two small examples were added (not shown in
+  1.7.11, cited by 1.7.14): examples/1.7/finally-never.mts (a never-settling `await`
+  skips `finally`; an abortable wait runs it) and examples/1.7/broken/catch-annotated.mts
+  (`catch (error: Error)` is TS1196). The broken file adds lines to the
+  `npx tsc -p examples/1.7/broken` output; earlier sections filter it by file name, so
+  their quoted output is unchanged.
