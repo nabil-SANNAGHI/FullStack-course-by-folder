@@ -5140,3 +5140,28 @@ Key.
   is used in using-basics.mts.
 - The `_` binding convention appears first in using-basics.mts (`_c`, `_d`, with a code
   comment) and again in lease.mts (`_lease`).
+
+## 2026-12-03 — Section 1.7.8 (guided lab: reliable import)
+
+- API refinements of the plan's prototype shape: `RetryOptions` gains an optional
+  `onRetry(attempt, error, delayMs)` hook (as in Section 1.7.6's `retryPage`), used as
+  the test gate before `tick` and before an abort, replacing loops of `await
+  Promise.resolve()`; the import's retry test records the delays (`[100, 200]`)
+  instead of asserting a call count right after `tick(199)` (decision of Section 1.7.6).
+  `ImportError`'s constructor is `(message, cause, saved)`; its message is `import
+  stopped (N saved): <errorMessage(cause)>`. `ValidationError` takes `ErrorOptions`
+  and spreads it with `retryable: false`. `KeyedLock.acquire` waits through a small
+  `waitUnlessAborted` helper that removes its abort listener when the turn comes.
+- Tests: errors 1, retry 5, lock 3, import-orders 5 new plus the changed 1.6 test:
+  `npm test` 164 -> 178 (the prototype had 177). Each new or changed test was also run
+  with the lock and the `stop.abort` call removed: the lock test and the failed-save
+  and in-flight-abort tests then fail, so they test what they claim. The lab's test
+  files ran five times with `--test-timeout=5000`, identical results.
+- Glossary: one row "lock, per-key lock" (allowed by the chapter plan); the "race
+  condition" row's "a lock is Chapter 1.7" now reads "Section 1.7.8".
+- `lib`: `["es2025", "esnext.temporal", "esnext.disposable", "esnext.error"]` in
+  acme-orders/tsconfig.json; the examples/tsconfig.json override is gone. Re-probed on
+  the day: with `"types": []` and lib es2025, tsc reported TS2318/TS2304 for
+  `Disposable` and TS2550 for `Symbol.dispose`; adding esnext.disposable fixed them.
+  Every examples/1.*/broken/ tsc output was byte-identical before and after (50 lines).
+- acme-orders/README.md unchanged.

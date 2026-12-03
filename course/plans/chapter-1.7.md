@@ -1448,3 +1448,9 @@ section relies on.)
   broken/using-not-disposable.mts (TS2850; run: `TypeError: Symbol(Symbol.dispose) is
   not a function`). Section 1.7.9's clinic item 1 (early release without `return
   await`) is forward-referenced from the trade-offs.
+- 2026-12-03 (1.7.8): lab files for citations: acme-orders/src/lib/errors.mts,
+  retry.mts (`RetryOptions` adds `onRetry`), lock.mts (`KeyedLock`, `LockLease`) and
+  src/orders/import-orders.mts (`ImportError(message, cause, saved)`, message `import
+  stopped (1 saved): could not save A-1002`; `importFromSupplier` with `await using
+  _lease` and `return await`). Test names quoted in the section's outputs; `npm test`
+  178. Clinic item 1 (early release without `return await`) is cited from Step 6.
