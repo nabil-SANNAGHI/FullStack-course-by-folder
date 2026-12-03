@@ -5328,3 +5328,21 @@ reading; 1.8.14 Answer Key.
   5.3/5.6/5.8 and tc39/proposals finished-proposals.md (`import()` and `import.meta`
   2020, top-level `await` 2022, import attributes and JSON modules 2025). One bullet
   added to course/versions.md "Runtime facts".
+
+## 2026-12-03 — Section 1.8.2 choices
+
+- Glossary: the Part-plan row "module; ES module (ESM); `import`/`export`; live binding"
+  is split into four rows (module, ES module (ESM), `import` / `export`, live binding),
+  plus the optional `import.meta` row allowed by the chapter plan, all at 1.8.2.
+- The run-time `TypeError: Assignment to constant variable.` for assigning an import
+  cannot come from a type-checked file (TS2632), so it is shown by running
+  examples/1.8/broken/assign-import.mts with node (the same file gives TS2632);
+  live-binding.mts instead shows the read-only namespace object (a write through a
+  `Record<string, unknown>` view: `TypeError: Cannot assign to property 'count' of
+  [object Module]`).
+- The `export *` conflict probe: Node.js 26.14.0 silently leaves the conflicting name
+  out of the namespace (`[ 'onlyA' ] false`) and tsc reports TS2308 on the second
+  `export *`, so the demo lives in examples/1.8/broken/ (star-a, star-b, star,
+  star-main).
+- examples/1.8/counter.mts exports `reset()` as the step-7 fix; later sections may reuse
+  counter.mts (exports `count`, `increment`, `reset`; prints nothing).

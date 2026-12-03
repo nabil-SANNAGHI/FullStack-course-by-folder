@@ -1584,3 +1584,9 @@ and README.md. The further-reading list uses the `.html` forms of the nodejs.org
 (Empty. Section writers append dated notes here: exercise solution notes (1.8.10),
 interview follow-up notes (1.8.11), quiz answer notes (1.8.12), and any choice a later
 section relies on.)
+
+- 2026-12-03 (1.8.2): examples/1.8/broken/tsconfig.json exists (include `*.mts`,
+  `*.cts`); 1.8.2 already cited Section 1.5.2 and GUIDE.md section 3 for broken/, `grep`
+  and `fold`. examples/1.8/counter.mts exports `count`, `increment`, `reset` and prints
+  nothing. The runtime TypeError for assigning an import comes from running
+  broken/assign-import.mts (see course/decisions.md, "Section 1.8.2 choices").
