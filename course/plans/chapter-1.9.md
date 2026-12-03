@@ -1292,3 +1292,9 @@ section relies on.)
   examples/1.9/ import it, other folders copy it. `sort -u`, `--trace-gc`,
   `--v8-options`, MiB, `process.memoryUsage().heapUsed` and `fill` are glossed in 1.9.2.
   An uncaught plain `Error` is captured with `2>&1 | grep "^Error"`.
+- 2026-12-03 (1.9.3): examples/1.9/lru.mts exports `LruCache` (capacity, `size`
+  getter, `get`, `has` (no count, no refresh), `set`, `keys()` oldest first, `stats()`
+  `{ hits, misses, evictions }`; `RangeError` for a capacity below 1) and
+  `CacheStats`. `v8.queryObjects` prints an ExperimentalWarning on 26.14.0 (see
+  course/decisions.md); 1.9.3 uses `--disable-warning=ExperimentalWarning`. The
+  shared-environment demo is the `stop`-plus-tick timer (`false` after `stop()`).

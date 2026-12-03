@@ -5729,3 +5729,27 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
 - Not used in 1.9.2 (words): the optional call `?.()` what-if and `v8.queryObjects`
   in the testing paragraph (Section 1.9.3 introduces it). `sort -u` is glossed here,
   at its first use, instead of in 1.9.5.
+
+## 2026-12-03 — Section 1.9.3 choices
+
+- `v8.queryObjects`: nodejs.org/api/v8 (and the latest-v26.x page) says "no longer
+  experimental" since v25.4.0/v24.13.1, but Node.js 26.14.0 still prints
+  `ExperimentalWarning: v8.queryObjects() is an experimental feature ...` (with a
+  process id) on stderr. 1.9.3 states both facts in a version note and runs
+  quote-cache.mts with `--disable-warning=ExperimentalWarning` (stable since 26.7.0,
+  nodejs.org/api/cli). The plan's "stable since 25.4.0" wording is not used. The 1.9.7
+  writer checks whether the warning appears in `npm test` output and handles it.
+- Shared environment: the plan's timer probe (`collected after stop(): true`) holds
+  only when the timer callback is not created in the same call as `stop`. When
+  `refreshEvery` creates both the tick (captures `prices`) and `stop` (captures
+  `handle`), `stop` keeps `prices` alive after `clearInterval` (`false`, five runs).
+  shared-environment.mts shows that case; timer-leak.mts passes a ready-made tick to
+  `every(ms, tick)` so `stop`'s environment holds only `handle`.
+- Glossary: optional `v8.queryObjects` row added. `Map` row reference changed to
+  Section 1.9.3.
+- quote-cache-bounded.mts uses 750 regular ids (`request % 750`; 750 is not a
+  multiple of 4, so all 750 occur) and a one-off id every fourth request; capacity
+  1,000 gives hits 4625, misses 5375, evictions 4375 (deterministic). A probe (not in
+  the book) showed every repeat hits without the one-offs or at capacity 2,000; the
+  text only says one-offs can push regulars out.
+- Not used (words): the optional call `?.()`; FIFO/LFU/TTL are one clause each.
