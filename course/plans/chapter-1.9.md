@@ -1,6 +1,6 @@
 # Chapter 1.9 Plan — Memory, Garbage Collection & Runtime Performance
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-03)
 
 Written 2026-12-03. Binding for sections 1.9.1-1.9.13. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3, allowed-before-taught section 4, example
