@@ -29,10 +29,10 @@ function wait(ms: number): Promise<void> {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
 
-// A feed with one row per page; each page takes 20 ms.
+// A feed with one row per page; each page takes 40 ms.
 async function* rows(): AsyncGenerator<string, void, undefined> {
   for (const ref of ["A-1001", "A-1002", "A-1003"]) {
-    await wait(20);
+    await wait(40);
     yield ref;
   }
 }

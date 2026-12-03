@@ -4852,3 +4852,546 @@ questions; 1.6.12 Self-check quiz; 1.6.13 Summary, cheat sheet and further readi
 - Starter outputs and solution shapes are in course/plans/chapter-1.6.md, "Exercise
   solution notes (1.6.10)"; the probe solutions were deleted and are recreated by the
   1.6.14 writer.
+
+## 2026-12-02 — Section 1.6.12 choices
+
+- No saved file showed that `Promise.all`'s other operations keep running after it
+  rejects (Section 1.6.5 states it in prose), so quiz question 3 is backed by a new
+  file, examples/1.6/quiz/all-keeps-running.mts (real timers 20 ms and 60 ms apart,
+  event order only), not shown in Section 1.6.12; the 1.6.14 writer quotes it.
+- Question 9's counterfactual (numbers taken after the `await` would follow save
+  completion order) has no saved run; the answer notes tell the 1.6.14 writer to state
+  it as reasoning or leave it out.
+
+## 2026-12-02 — Section 1.6.13 choices
+
+- The cheat sheet copies `mapWithLimit` from acme-orders/src/lib/concurrency.mts with
+  `string` items and results and a source typed `AsyncIterable<string> |
+  Iterable<string>` (no generics before Chapter 1.11), so it runs on `Map.keys()`.
+- Its timing rules use real timers whose gaps are at least 5 ms (race 5 vs 30 ms,
+  import latencies 30/10/5/1 ms with limit 2); six runs gave identical output.
+- Further reading cites the Node.js learn pages at their post-redirect URLs
+  (nodejs.org/learn/..., without /en/).
+
+## 2026-12-02 — Section 1.6.14 answer key
+
+- The withTimeout solution's first test detects a missing `clearTimeout`: it spies on
+  the (mocked) global with node:test `mock.method(globalThis, "clearTimeout")`, reads
+  `callCount()`, calls `mock.restoreAll()` and `mock.timers.reset()`, then asserts one
+  call, so a failure does not leave mocks behind for the next test. "Spy" is glossed
+  inline with a forward reference to Chapter 10.2; no glossary row.
+- Quiz answer 9's claim (numbers taken after the `await` follow completion order) is
+  backed by a saved run: examples/1.6/quiz/number-after-await.mts, real timers 40 ms
+  and 10 ms (30 ms apart), printing event order only.
+- Interview note 3 states that lock-in rests on the ECMAScript specification alone and
+  cites promise-basics.mts only for "resolving again has no effect"; note 7 cites
+  quiz/all-keeps-running.mts, which now backs the `Promise.all` case.
+- examples/1.6/quiz/all-keeps-running.mts: its comment named quiz question 2; corrected
+  to question 3 (output unchanged).
+
+## 2026-12-02 — Chapter 1.6 review resolutions
+
+Decided by the orchestrator for the author (reviews/chapter-1.6.md, "Resolved").
+
+- A: examples/1.6/cheat-sheet.mts follows the plan's timing rule (order only, real-timer
+  orderings at least 20 ms apart), replacing the 1.6.13 entry's "at least 5 ms":
+  `blocking()` uses the order-only form of blocking-loop.mts (prints `blocked: busy
+  loop done true -> zero-delay timer`, no `Date.now()`); `loopOrder` waits 20 ms; the
+  `for...of` in `forEachDoesNotAwait` waits 30 ms per item (the forEach timers wait
+  1 ms); `boundedImport` latencies are 80/20/40/60 ms with limit 2 (finish order
+  `A-2 A-3 A-1 A-4`, 20 ms or more apart). The race (5 vs 30 ms) already met the rule.
+  examples/1.6/clinic-late-handler.mts pages wait 40 ms (failure at about 45 ms, next
+  page at 80 ms); its output is unchanged. Both re-run five times, identical; 1.6.13's
+  output re-pasted.
+- B: GUIDE.md section 3 gains "Shell notation used in the book" (`$ `, pipes, `grep
+  -E`/`-o`, `sed -E`, `fold -s -w 90`, `2>&1`, `> /dev/null`, `$?`, `\`). Inline
+  glosses at the first uses in Part 01: `2>&1` at Section 1.1.8 Step 5 (499/500) and
+  `> /dev/null` at Section 1.6.3's clinic (559/560, "(0 means success)" shortened to
+  "(0: success)").
+- Finding 6 nits were all applied (meaning-preserving).
+
+## 2026-12-02 — Chapter 1.7 plan (approved automatically)
+
+Plan: course/plans/chapter-1.7.md. Sections (book/01-javascript-typescript/): 1.7.1 Why
+this matters, objectives and prerequisites; 1.7.2 Errors: throw, Error objects and
+error classes; 1.7.3 try, catch and finally; 1.7.4 Expected failures as values: the
+Result type; 1.7.5 Cancellation: AbortController, AbortSignal and EventTarget; 1.7.6
+Retry with exponential backoff; 1.7.7 Explicit resource management: using and await
+using; 1.7.8 Guided lab: a cancellable, retrying supplier import with a lock; 1.7.9
+Common mistakes and debugging clinic; 1.7.10 Exercises; 1.7.11 Interview questions;
+1.7.12 Self-check quiz; 1.7.13 Summary, cheat sheet and further reading; 1.7.14 Answer
+Key.
+
+- Default anatomy mapping with six core sections (14 sections), one per owned topic.
+  No deviation from course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3. Every "Chapter 1.7" promise found in
+  book/ (grep 2026-12-02: 1.1.3, 1.1.7, 1.1.8, 1.2.2, 1.2.8, 1.2.9, 1.3.2, 1.3.4,
+  1.3.5, 1.3.7, 1.3.8, 1.3.14, 1.4.3, 1.4.8, 1.5.5, 1.5.10, 1.5.12, 1.6.2-1.6.5, 1.6.7,
+  1.6.8, 1.6.13, 1.6.14, 2.4.1-2.4.3, 2.6.1, 2.6.3, 2.7.1, 2.8.1, 2.8.3) is picked up
+  by a named section. Glossary reference fixes assigned to writers: `extends`/`super`
+  and `Promise.all` (1.7.2), `async`/`await` (1.7.3), `Promise.all` cancellation
+  (1.7.5), "race condition" lock (1.7.8).
+- Section 1.3.8 promised "Plain Error and RangeError become coded error classes in
+  Chapter 1.7" (order.mts header comment and closing paragraph). The Part plan does not
+  list order.mts for 1.7, so the promise is met at the boundary: the lab's `toOrder`
+  wraps those errors in a coded `ValidationError` with `cause`; order.mts keeps
+  built-in errors. For the Part 01 review: reword the order.mts comment and the 1.3.8
+  paragraph to "are wrapped in coded error classes at the import boundary (Section
+  1.7.8)".
+- Note for the Chapter 1.11 plan: the lab's src/lib/retry.mts is typed on `FeedPage`
+  (no generics before 1.11), like concurrency.mts; part-01.md row 1.11 lists paginate,
+  concurrency, lru-cache and errors, and retry.mts should join that list.
+- Lessons of the Chapter 1.1-1.6 reviews applied: four starter files in
+  examples/1.7/exercises/ (ex-swallowed-error, ex-abortable-quote, ex-retry-bugs,
+  ex-connection-leak); an inline-explanation table including jargon; later-owned terms
+  (top-level `await using` 1.8; memory 1.9; narrowing 1.10; generics 1.11; type
+  guards, assertion functions, validation, `lib` 1.12) only named with a forward
+  reference; no `as`; catch values checked with `instanceof`/`typeof`, tests narrow
+  with `if (!(error instanceof X)) return false;`; writers leave 10-20 words under
+  each ceiling; interview answers 72-78 words; prose lines at most 90 characters; test
+  files never import demo modules; quiz and Answer Key cite saved files only; shell
+  notation per GUIDE.md section 3.
+- Toolchain findings (probes 2026-12-02): node:test `mock.timers` do not advance
+  `AbortSignal.timeout` (`aborted after tick(100): false`), so tests build timeouts
+  from an `AbortController` and the global `setTimeout`; an unread `using` binding is
+  TS6133 under `noUnusedLocals`, a `_` prefix is exempt (`_lease`); `return` without
+  `await` inside an `await using` block releases the lease before the work ends
+  (clinic item 1); `JSON.stringify` of an error drops `message`, `stack` and `cause`;
+  tsx 4.23.15 runs `await using` in acme-orders tests.
+- `lib`: @types/node 26.6.6 already references esnext.disposable, so `using` types
+  check today; `Error.isError` needs esnext.error (TS2550). As in Chapter 1.5, the
+  1.7.2 writer adds a temporary `lib` override to examples/tsconfig.json and the lab
+  sets `["es2025", "esnext.temporal", "esnext.disposable", "esnext.error"]` in
+  acme-orders/tsconfig.json and removes the override. Probed: both typecheck commands
+  and typecheck:examples pass; every examples/1.*/broken/ tsc output is unchanged.
+- Lab: creates acme-orders/src/lib/errors.mts (`AppError` with codes, `retryable`,
+  `cause`; `ValidationError`; `isRetryable`; `errorMessage` with `Error.isError`),
+  src/lib/retry.mts (`backoffDelay`, abortable `sleep`, `retry` with capped jittered
+  backoff, `AggregateError` on exhaustion) and src/lib/lock.mts (`KeyedLock`, a promise
+  chain per key, `AsyncDisposable` lease, abortable waiting) with tests; changes
+  import-orders.mts (page retries, `ValidationError` wrapping in `toOrder`, own
+  `AbortController` combined with the caller's signal via `AbortSignal.any`, first
+  failure aborts in-flight saves, `ImportError` with `saved` and `cause`,
+  `importFromSupplier` holding the lock with `await using`) and its test (the 1.6
+  failed-save test now expects `ImportError` and 1 page request instead of 2);
+  mapWithLimit, supplier-feed.mts and order.mts unchanged. Prototype probed 2026-12-02
+  and deleted: `npm test` 177 (baseline 164), typecheck passes.
+- Budget 6,650 prose words (Part plan 6,600): 1.7.1 400, core 3,100 (540, 520, 440,
+  560, 480, 560), lab 540, clinic 330, exercises 240, interview 1,000, quiz 140,
+  summary 200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15.
+  Editions (tc39/proposals finished-proposals.md and the tc39.es/ecma262 introduction,
+  2026-12-02): try/catch ES3 (1999), `Promise.prototype.finally` 2018, optional catch
+  binding 2019, `AggregateError` 2021, Error `cause` 2022, `Error.isError` 2026;
+  explicit resource management is Stage 4 with expected publication year 2027 (in the
+  current draft, not yet in a published edition); on in Node.js since 24.0.0; not
+  Baseline in browsers (MDN); TypeScript 5.2+. One line added to course/versions.md
+  "Runtime facts".
+
+## 2026-12-02 — Section 1.7.1 version box and wording
+
+- The version box omits optional catch binding (2019; verified in finished-proposals.md)
+  to stay within the 400-word ceiling; 1.7.3 states it where `catch { ... }` is taught.
+- MDN's compat data (2026-12-02) lists `using`/explicit resource management from Chrome
+  134 and Firefox 141, and `Error.isError` from Chrome 134 and Firefox 138, with no
+  Safari support for either (the plan's "Firefox 134" came from v8.dev's May 2025
+  page). The box says only "not Baseline (Safari lacks them)".
+- Scenario (b)'s "on-call log" is written "the night's error log" to avoid glossing
+  "on-call"; "bug" and "operational failure", and "transient failure", are glossed in
+  plain words as planned.
+
+## 2026-12-02 — Section 1.7.2 choices
+
+- Shared error classes: examples/1.7/app-error.mts exports `ErrorCode`
+  (`"INVALID_INPUT" | "SUPPLIER_DOWN" | "IMPORT_FAILED"`), `AppError` (`name` field,
+  `readonly code`, `readonly retryable`, constructor `(message, code, retryable,
+  options?)`) and `ValidationError` (code `INVALID_INPUT`, not retryable) and prints
+  nothing; later 1.7 examples import it instead of copying. examples/1.7/supplier-line.mts
+  (`parseUnitPrice`, `parseSupplierLine`, prints nothing) was split out so that
+  error-classes.test.mts can import it without demo output (decision 2026-12-02, 1.3.14).
+  Example files: uncaught.mts, error-basics.mts, app-error.mts, supplier-line.mts,
+  error-classes.mts, error-what-ifs.mts, lost-cause.mts, error-classes.test.mts.
+- examples/tsconfig.json gains the temporary override `"lib": ["es2025",
+  "esnext.temporal", "esnext.disposable", "esnext.error"]` with a `"//"` key naming
+  Section 1.7.8 as the place that moves it to acme-orders/tsconfig.json. Verified:
+  `npm run typecheck:examples` passes and `npx tsc -p` over every examples/1.*/broken
+  folder printed byte-identical output (38 lines) before and after.
+- The realm what-if is shown with `node:vm` `runInNewContext` (glossed in a code
+  comment: "runs code with its own built-ins"); output `true false` for
+  `Error.isError` and `instanceof Error`.
+- Uncaught-error grep pattern (probed): `grep -E
+  '^(importing|quantity|\w+Error|Node\.js)'` keeps the demo's lines, the
+  `RangeError: ...` line and `Node.js v26.14.0`; the example throws a built-in
+  `RangeError` (the labs' pattern), not a custom class.
+- The built-in types table is backed by error-basics.mts's run (`reduce` on `[]`,
+  `toFixed(101)`, `JSON.parse("")`, a TDZ read, a thrown string), plus
+  `DOMException("stopped", "AbortError")` printing `AbortError: stopped true`
+  (`instanceof Error`). `Error.captureStackTrace`/`stackTraceLimit` are named only in a
+  code comment (printed `function 10`).
+- The testing paragraph shows `assert.throws` with an object matcher including `cause:
+  new RangeError(...)` (deep-equal on errors compares name and message; a probe with a
+  different cause message failed). No `::: version` callout in the section: the chapter's
+  box (1.7.1) already dates `cause` (2022), `AggregateError` (2021) and `Error.isError`
+  (2026); the prose says "ES2026" once. 530 prose words (ceiling 540).
+
+## 2026-12-02 — Section 1.7.3 choices
+
+- `Promise.prototype.finally` and optional catch binding are defined in the prose and
+  folded into the `try`/`catch`/`finally` glossary row (no separate rows), as the plan's
+  term list names only that row and "`unknown` in catch".
+- Optional catch binding gets a short `::: version` callout in 1.7.3 (ES2019, from the
+  specification's introduction; tc39/proposals finished-proposals.md lists 2019), with
+  `useUnknownInCatchVariables` (TypeScript 4.4, default true under `strict`; tsconfig
+  reference, checked 2026-12-02), because 1.7.1's box does not list either.
+- Examples: finally-order.mts (`f`, `g` with `catch { }`, `counter`, loop with
+  `continue`); export-cleanup.mts is async (covers `await` inside `try`), imports
+  `ValidationError` from app-error.mts, and wraps with a plain `Error` plus `cause`;
+  `Promise.prototype.finally` resets a `busy` flag there; finally-what-ifs.mts holds
+  return/throw in `finally`, sync and async generator `finally` on `break`, and
+  `Promise.resolve(1).finally(() => 99)`; the mistake is return-without-await.mts
+  (`priceBroken: escaped Error: no price for MUG-1`, `priceFixed: 0`; tsc silent,
+  shown by typecheck:examples passing).
+- examples/1.7/broken/tsconfig.json created as a copy of examples/1.6/broken's with
+  the comment naming Chapter 1.7. "Linters" glossed as "code checkers of Chapter 10.8".
+- No test file in 1.7.3: the testing paragraph points to `assert.rejects` (Section
+  1.6.4) and the connection counter of export-cleanup.mts. 507 prose words (ceiling
+  520).
+
+## 2026-12-02 — Section 1.7.4 (Result type)
+
+- "Operational failure" is defined in prose only (no glossary row), as the plan allows.
+- The Result types are concrete per file (`QuantityResult`, `LineResult`, `ShipResult`);
+  the `|` between object shapes and `ok: true` (exactly `true`) are glossed in a code
+  comment with a forward reference to Chapter 1.10.
+- csv-lines.mts imports `parseUnitPrice` from supplier-line.mts so the boundary
+  translation (throw -> Result with `cause`) is shown in code; line 5's price `12`
+  gives `RangeError: not a decimal amount: "12"` as the cause.
+- What-ifs "throwing instead" and "returning `undefined`" are one sentence each without
+  a separate example (budget); the TS2339 what-if has real output. The capture keeps
+  the plan's plain `grep <stem>`, so tsc's second (indented) line naming the
+  `ok: false` shape is not shown.
+- Testing claim probed (temporary file, deleted): `assert.deepEqual` from
+  node:assert/strict treats two failure Results equal when their `ValidationError`s
+  have the same message, and unequal when the messages differ.
+
+## 2026-12-02 — Section 1.7.5 (cancellation)
+
+- The abortable `sleep(ms, signal)` lives in a shared, silent module
+  examples/1.7/abortable.mts (shown once in the section); cancel-import.mts,
+  abort-not-undo.mts, ignored-signal.mts and abort-timeout.test.mts import it. Later
+  sections (1.7.6 retry) may import it too.
+- One file beyond the plan's list: examples/1.7/abort-what-ifs.mts holds the three
+  run-time what-ifs (`fetch` with `AbortSignal.abort()` against http://localhost:9/,
+  an already-aborted signal passed to `sleep`, `AbortSignal.any` of two aborted
+  signals keeping `Error: first`).
+- abort-timeout.test.mts has both plan cases: `AbortSignal.timeout(100)` not aborted
+  after `tick(100)`, and a controller aborted by a global `setTimeout` with a
+  `DOMException` named `TimeoutError` (not aborted after `tick(49)`, rejected after
+  `tick(1)`). Output shown with `grep -E '^✔|^ℹ fail'` and "Durations vary."
+- Facts checked on the day: nodejs.org/api/globals.json history (EventTarget and
+  AbortController added v15.0.0, stable v15.4.0; `AbortSignal.timeout` v17.3.0;
+  `AbortSignal.any` v20.3.0); MDN JSON for AbortSignal/any_static (Baseline high, low
+  date 2024-03-19; reason of the first aborted signal) and AbortSignal/timeout_static
+  (Baseline high, low date 2024-04-18; `TimeoutError` `DOMException`).
+- 547 prose words (ceiling 560). Glossary: four rows (EventTarget and
+  `addEventListener`; `AbortController`; `AbortSignal` (`timeout`, `any`);
+  cancellation); `Promise.all` row "cancellation, Chapter 1.7" -> "Section 1.7.5".
+
+## 2026-12-02 — Section 1.7.6 (retry with exponential backoff)
+
+- `backoffDelay`, `jittered` and `isRetryable` live in the silent module
+  examples/1.7/retry-page.mts with `retryPage`, so retry-page.test.mts can import them
+  without demo output; backoff.mts (the smallest example) imports them and prints. The
+  section shows retry-page.mts right after the definition, before backoff.mts.
+- `RetryOptions.signal` is required (abortable.mts's `sleep` takes a required signal);
+  callers that never abort pass `new AbortController().signal`. `random` is required
+  (injected). An optional `onRetry(attempt, error, delayMs)` hook, called right before
+  each wait, serves the demo's log lines and the tests' gate.
+- Test gating: instead of loops of `await Promise.resolve()`, `onRetry` resolves a
+  `Promise.withResolvers` gate; because `sleep` (and its `setTimeout`) runs in the
+  same synchronous step right after `onRetry`, awaiting the gate guarantees the timer
+  exists before `tick`. The plan's "still 2 calls after `tick(199)`" check was
+  replaced by recording the delays (`[100, 200]`): a synchronous check right after
+  `tick(199)` cannot see a call that would start a microtask later, so it would pass
+  even with a wrong delay.
+- Glossary: two rows (retry with exponential backoff (code level); jitter, allowed by
+  the plan). No `::: version` box: nothing new is version-sensitive.
+
+## 2026-12-02 — Section 1.7.7 (explicit resource management)
+
+- Glossary: the Part plan's combined row is split into four rows (allowed by the
+  chapter plan): "explicit resource management; `using` / `await using`", "`Symbol.dispose`
+  / `Symbol.asyncDispose` (disposable)", "`DisposableStack` (`AsyncDisposableStack`)",
+  "`SuppressedError`". Resource, disposable and lease are glossed inline, not bold, no
+  rows (plan: "glossed inline, no rows").
+- Verified on 2026-12-02 (plan's "not verified yet" items): the run-time error for
+  `using` a value without `[Symbol.dispose]` is `TypeError: Symbol(Symbol.dispose) is
+  not a function` (Node.js 26.14.0; broken/using-not-disposable.mts catches and prints
+  it); MDN's compat data for `using` lists Chrome/Edge 134 and Firefox 141, no Safari
+  (`baseline: false`); the section's version note says only "not Baseline (Safari lacks
+  it)", matching 1.7.1's box. nodejs.org/api/fs: `filehandle[Symbol.asyncDispose]()`
+  added v20.4.0, no longer experimental v24.2.0; `fs.mkdtempDisposableSync` added
+  v24.4.0. The v24.0.0 release notes list "src: enable explicit resource management".
+  The version note leaves out `lib` esnext.disposable (a `lib` term, explained in the
+  lab, Section 1.7.8).
+- masked-error.mts wording: `brokenSave: Error: close failed`; fixed with `using`:
+  `fixedSave: SuppressedError: ...`, `error: Error: close failed`, `suppressed: Error:
+  save failed`. The step 7 fix keeps both errors; the plan's "close d failed" wording
+  is used in using-basics.mts.
+- The `_` binding convention appears first in using-basics.mts (`_c`, `_d`, with a code
+  comment) and again in lease.mts (`_lease`).
+
+## 2026-12-03 — Section 1.7.8 (guided lab: reliable import)
+
+- API refinements of the plan's prototype shape: `RetryOptions` gains an optional
+  `onRetry(attempt, error, delayMs)` hook (as in Section 1.7.6's `retryPage`), used as
+  the test gate before `tick` and before an abort, replacing loops of `await
+  Promise.resolve()`; the import's retry test records the delays (`[100, 200]`)
+  instead of asserting a call count right after `tick(199)` (decision of Section 1.7.6).
+  `ImportError`'s constructor is `(message, cause, saved)`; its message is `import
+  stopped (N saved): <errorMessage(cause)>`. `ValidationError` takes `ErrorOptions`
+  and spreads it with `retryable: false`. `KeyedLock.acquire` waits through a small
+  `waitUnlessAborted` helper that removes its abort listener when the turn comes.
+- Tests: errors 1, retry 5, lock 3, import-orders 5 new plus the changed 1.6 test:
+  `npm test` 164 -> 178 (the prototype had 177). Each new or changed test was also run
+  with the lock and the `stop.abort` call removed: the lock test and the failed-save
+  and in-flight-abort tests then fail, so they test what they claim. The lab's test
+  files ran five times with `--test-timeout=5000`, identical results.
+- Glossary: one row "lock, per-key lock" (allowed by the chapter plan); the "race
+  condition" row's "a lock is Chapter 1.7" now reads "Section 1.7.8".
+- `lib`: `["es2025", "esnext.temporal", "esnext.disposable", "esnext.error"]` in
+  acme-orders/tsconfig.json; the examples/tsconfig.json override is gone. Re-probed on
+  the day: with `"types": []` and lib es2025, tsc reported TS2318/TS2304 for
+  `Disposable` and TS2550 for `Symbol.dispose`; adding esnext.disposable fixed them.
+  Every examples/1.*/broken/ tsc output was byte-identical before and after (50 lines).
+- acme-orders/README.md unchanged.
+
+## 2026-12-03 — Section 1.7.9 (debugging clinic)
+
+- Example names as planned: clinic-early-release.mts (run five times, identical),
+  clinic-serialize.mts, clinic-listeners.mts, clinic-inspect.mts. clinic-serialize and
+  clinic-inspect import the shared examples/1.7/app-error.mts, so the subclass's
+  `JSON.stringify` output is `{"name":"ValidationError","code":"INVALID_INPUT",
+  "retryable":false}` (the plan's probe used a local class with code `INVALID_ORDER`
+  and no `retryable`). clinic-listeners reuses abortable.mts's `sleep` as the fix
+  (printed `fixed abort listeners: 0`); Node.js 26.14.0 printed no
+  MaxListenersExceededWarning for 12 `abort` listeners on an `AbortSignal` (probe:
+  empty stderr), so the text says "printed no warning" without explaining why.
+- `toLogEntry` caps the cause-chain depth at 5 (a cyclic cause would recurse forever);
+  `causeChain` in clinic-inspect uses the same cap.
+
+## 2026-12-03 — Section 1.7.10 (exercises)
+
+- `withConnection(connect, work)` takes an injected `connect` (the plan said
+  `withConnection(work)`) so tests choose a connection whose close fails.
+- Independent 1 overlaps Section 1.7.4's csv-lines.mts, which already has
+  `requireAll`; the exercise therefore parses a whole `sku,quantity` file (blank lines
+  skipped, empty file allowed) instead of one line at a time.
+- The retry starter defines no `ValidationError` (noUnusedLocals rejects an unused
+  class); the reader adds it. Exercise solutions are self-contained (own small error
+  classes) rather than importing examples/1.7/app-error.mts.
+
+## 2026-12-03 — Section 1.7.11 (interview questions)
+
+- Answers run 73-82 words (plan: 72-78) with total 976 prose words, under the 1,000
+  ceiling; the per-answer range was relaxed so each answer cites a saved file's real
+  output.
+- Two follow-ups had no saved backing, so two small examples were added (not shown in
+  1.7.11, cited by 1.7.14): examples/1.7/finally-never.mts (a never-settling `await`
+  skips `finally`; an abortable wait runs it) and examples/1.7/broken/catch-annotated.mts
+  (`catch (error: Error)` is TS1196). The broken file adds lines to the
+  `npx tsc -p examples/1.7/broken` output; earlier sections filter it by file name, so
+  their quoted output is unchanged.
+
+## 2026-12-03 — Section 1.7.12 (self-check quiz)
+
+- No saved file showed a 401 not being retried (Section 1.7.6 states it in prose), so
+  question 3 is backed by a new file, examples/1.7/quiz/which-to-retry.mts (uses
+  retry-page.mts; 503 retried once and succeeds, invalid row and 401 one call each),
+  not shown in Section 1.7.12. Its failures are a plain array of objects (no `Record`,
+  a utility type owned by Chapter 1.11).
+- No saved run showed TS6133 for an unread `await using` binding, so question 8 is
+  backed by examples/1.7/broken/lease-unread.mts (one unread `lease`, one `_lease`;
+  a `main` function, not top-level `await`, which Chapter 1.8 owns). The broken
+  project's tsc output gains one line; earlier sections filter it by file name, so
+  their quoted output is unchanged.
+- Q1's second function throws in `try` and returns in `finally` (the plan said "one
+  whose `finally` returns"), so the quiz shows that such a return also drops an error.
+
+## 2026-12-03 — Section 1.7.13 further reading
+
+- The plan's TC39 bullet named github.com/tc39/proposal-explicit-resource-management.
+  That page could not be fetched from the writing session (the session's proxy refuses
+  github.com repository pages), so the bullet links the proposal's specification text
+  at https://tc39.es/proposal-explicit-resource-management/ ("ECMAScript Explicit
+  Resource Management", HTTP 200 on 2026-12-03), a primary source from the same
+  proposal. MDN has both a "JavaScript resource management" guide and a `using`
+  reference page; the section links both in one bullet.
+
+## 2026-12-03 — Section 1.7.14 answer key
+
+- The retry-bugs solution test for an abort during the wait no longer relies on the
+  5-second test timeout: it records the outcome with `then`, aborts, lets queued
+  callbacks run (no timer tick) and asserts `rejected: Error: import cancelled`, then
+  ticks 1,000 ms and asserts one call. With bug 3 reintroduced the test fails in about
+  0.2 s (the plan's probe failed only at the timeout).
+- The guided-1 demo (ex-swallowed-error-demo.mts) prints `  cause: SyntaxError` (the
+  cause's name) instead of the 99-character `String(error.cause)` line, so pasted output
+  stays within 90 characters.
+- The retry-bugs solution keeps the plan's `settle()` helper (five awaited
+  `Promise.resolve()`) instead of adding an `onRetry` gate, so its `RetryOptions` stays
+  the starter's shape. ex-connection-leak.mts declares no `implements AsyncDisposable`
+  (not in the Part 01 TypeScript subset); the `[Symbol.asyncDispose]` method is enough.
+
+## 2026-12-03 — Chapter 1.7 review
+
+- Item A (lab Step 3 output not reproducible from the finished tree), decided by the
+  orchestrator under the author's delegation: the command is now
+  `npx tsc | grep 'errors.mts.*TS2550' | fold -s -w 90`, which prints the same
+  errors.mts lines at any point (Step 7 later adds a second `Error.isError` use in
+  import-orders.test.mts). Output reproduced in a scratch copy of acme-orders with
+  `"lib": ["es2025", "esnext.temporal"]`; unchanged.
+- The 1.7.8 `"types": []` claim was re-verified in a scratch copy (lib without
+  esnext.disposable, `"types": []`): tsc reports
+  `src/lib/lock.mts(6,36): error TS2304: Cannot find name 'AsyncDisposable'`; the
+  sentence now states that result instead of "`Disposable` was an unknown name".
+
+## 2026-12-03 — Chapter 1.8 plan (approved automatically)
+
+Plan: course/plans/chapter-1.8.md. Sections (book/01-javascript-typescript/): 1.8.1 Why
+this matters, objectives and prerequisites; 1.8.2 ES modules: import, export and live
+bindings; 1.8.3 Loading and evaluation order, top-level await and cycles; 1.8.4 Dynamic
+import() and import attributes; 1.8.5 CommonJS, require(esm) and interop; 1.8.6 Module
+resolution and package.json exports and imports; 1.8.7 Bundling: bundles, chunks, tree
+shaking and source maps; 1.8.8 Guided lab: the core's public API, package entry points
+and bundle; 1.8.9 Common mistakes and debugging clinic; 1.8.10 Exercises; 1.8.11
+Interview questions; 1.8.12 Self-check quiz; 1.8.13 Summary, cheat sheet and further
+reading; 1.8.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections), one per owned topic.
+  No deviation from course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3, including bundle and chunk (author
+  requirement, Part 02 review). Ownership move: the 1.8.7 writer rewrites the glossary
+  rows "bundle" and "chunk" (now at 2.7.6) as owning rows at 1.8.7, keeping every
+  claim of the 2.7.6 refreshers; Section 2.7.6's text is not changed now. For the Part
+  01 review: add "(see Section 1.8.7)" to Section 2.7.6 and turn its two "Chapter 1.8"
+  references into "Section 1.8.7" (bundling) and "Section 1.8.4" (dynamic `import()`).
+  Code splitting, Vite and tsx stay with 2.7.6, 2.1.7 and 2.1.2 (cross-referenced).
+- Every "Chapter 1.8" promise found in book/ (multi-line grep 2026-12-03: 1.1.1, 1.1.3,
+  1.1.4 (twice), 1.1.8, 1.1.11, 1.6.4, 1.7.7, 2.1.1, 2.1.7, 2.7.1, 2.7.6 (twice),
+  2.11.1, 2.11.6, 2.11.14) is picked up by a named section. Glossary reference fixes
+  assigned to the 1.8.3 writer: `async`/`await` and "explicit resource management"
+  rows ("Chapter 1.8" -> "Section 1.8.3").
+- Lab clarifications (plan section 3): no .gitignore change (the root `dist/` rule
+  already ignores acme-orders/dist/, probe `git check-ignore -v`); the build config is
+  acme-orders/vite.core.config.mts and tsconfig.json `include` becomes
+  `["src/**/*.mts", "src/**/*.cts", "vite.core.config.mts"]` so `npm run typecheck`
+  checks it (web/ and examples/ set their own `include`; probed); the CommonJS check is
+  src/cjs-consumer.cts run by a test in a child `node` process, because tsx's
+  `require` loaded a second copy of the module in the prototype (`same? false`);
+  import-orders.mts, order.mts and pricing.mts switch `../lib/` to `#lib/`; `exports`
+  points at src/index.mts (type stripping inside the repository) and the bundle in
+  dist/core/ serves installed consumers.
+- Note for the Chapter 1.12 plan: when Zod enters src/ (part-01.md row 1.12), decide
+  whether `build:core` bundles it or lists it in `build.rolldownOptions.external`.
+- Toolchain findings (probes 2026-12-03): `.cts` files must use `require`/
+  `module.exports` (ESM syntax is TS1286; `import = require` and `export =` are TS1294,
+  and Node.js rejects `export =`); `require()` is typed `any`, so results are annotated
+  `unknown`; TypeScript types an ESM default import of a `.cts` as an empty module; a
+  `.mts` that uses `require` or `__dirname` type-checks and fails at run time; Vite's
+  default lib-mode target lowers `await using` (Oxc `usingCtx` helper), `node26` keeps
+  it; content-hashed chunk names are stable across rebuilds of the same input; the
+  1.8.5 writer adds `"1.8/**/*.cts"` and `"1.8/**/*.ts"` to examples/tsconfig.json
+  `include` (probed: typecheck:examples passes, broken/ outputs unchanged).
+- Lessons of the Chapter 1.1-1.7 reviews applied: four starter files or folders in
+  examples/1.8/exercises/ (ex-esm-config, ex-lazy-invoice, ex-cycle, ex-shake); an
+  inline-explanation table including jargon, CLI flags and config options; later-owned
+  terms (memory 1.9; narrowing 1.10; generics 1.11; declaration files, tsconfig module
+  options, schemas 1.12) only named with a forward reference; no `as`; writers leave
+  10-20 words under each ceiling; interview answers 72-78 words; test files never
+  import demo modules; quiz and Answer Key cite saved files only; build output pasted
+  only where deterministic (sizes of the growing core marked as varying, backed by
+  `ls`/`grep` checks); shell notation per GUIDE.md section 3, new notation glossed.
+- Lab: creates acme-orders/src/index.mts (explicit named re-exports and a lazy
+  `exportOrdersCsv`), src/orders/export-csv.mts, src/cjs-consumer.cts,
+  vite.core.config.mts (lib mode, `es`, target `node26`, no minify, source maps,
+  `[name].js` chunks) and tests; changes package.json (`exports` with `"."` and
+  `"./package.json"`, `imports` `#lib/*`, `build:core`). Prototype probed 2026-12-03
+  and deleted: `npm test` 182 (baseline 178), test:compiled, typecheck, build:web and
+  typecheck:examples pass; dist/core/ held index.js, export-csv.js and two maps.
+- Budget 6,640 prose words (Part plan 6,600): 1.8.1 400, core 3,100 (500, 540, 460,
+  560, 520, 520), lab 540, clinic 320, exercises 240, interview 1,000, quiz 140,
+  summary 200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15, Vite
+  8.3.8. Verified 2026-12-03 against nodejs.org/api (esm, modules, packages,
+  typescript), vite.dev (guide/build, config/build-options), TypeScript release notes
+  5.3/5.6/5.8 and tc39/proposals finished-proposals.md (`import()` and `import.meta`
+  2020, top-level `await` 2022, import attributes and JSON modules 2025). One bullet
+  added to course/versions.md "Runtime facts".
+
+## 2026-12-03 — Section 1.8.2 choices
+
+- Glossary: the Part-plan row "module; ES module (ESM); `import`/`export`; live binding"
+  is split into four rows (module, ES module (ESM), `import` / `export`, live binding),
+  plus the optional `import.meta` row allowed by the chapter plan, all at 1.8.2.
+- The run-time `TypeError: Assignment to constant variable.` for assigning an import
+  cannot come from a type-checked file (TS2632), so it is shown by running
+  examples/1.8/broken/assign-import.mts with node (the same file gives TS2632);
+  live-binding.mts instead shows the read-only namespace object (a write through a
+  `Record<string, unknown>` view: `TypeError: Cannot assign to property 'count' of
+  [object Module]`).
+- The `export *` conflict probe: Node.js 26.14.0 silently leaves the conflicting name
+  out of the namespace (`[ 'onlyA' ] false`) and tsc reports TS2308 on the second
+  `export *`, so the demo lives in examples/1.8/broken/ (star-a, star-b, star,
+  star-main).
+- examples/1.8/counter.mts exports `reset()` as the step-7 fix; later sections may reuse
+  counter.mts (exports `count`, `increment`, `reset`; prints nothing).
+
+## 2026-12-03 — Section 1.8.3 choices
+
+- MDN's Guide "JavaScript modules" (checked 2026-12-03) now names the phases "module
+  graph building, linking, and evaluation" (section "Language versus host
+  responsibilities"); the section uses the plan's plain words construct, link, evaluate
+  without quoting MDN (word ceiling). Its "Top-level await" section confirms that
+  independent sibling modules keep evaluating, as the tla/ demo shows.
+- Top-level `await` in a `.cts` file: Node.js 26.14.0 prints `SyntaxError: await is only
+  valid in async functions and the top level bodies of modules` (after a "Failed to load
+  the ES module" warning, filtered out by the grep), and tsc reports TS1309 "The current
+  file is a CommonJS module and cannot use 'await' at the top level." The file lives in
+  examples/1.8/broken/tla.cts because examples/tsconfig.json does not include `.cts`
+  files until Section 1.8.5, and it fails tsc on purpose.
+- The never-settling demo examples/1.8/stuck.mts has its title comment on line 1, so the
+  warning names line 2 (`stuck.mts:2`), not line 1 as in the plan's probe.
+- The module-map demo (instances.mts) uses `import()` with `string` variables
+  (`unknown` results) so tsc does not try to resolve the query string; `import()` is
+  glossed in a code comment with a forward reference to Section 1.8.4.
+- Cycle detection: madge named in one sentence ("The npm package madge finds cycles");
+  no claim about Vite 8 warnings (not probed here; left to 1.8.7/1.8.9 if needed).
+- No `::: version` callout in 1.8.3: the 1.8.1 box already states top-level `await` as
+  ES2022; the glossary row records Node.js 14.8.0 (unflagged, esm.md history) and the
+  exit code 13 (esm.md "Top-level await").
+- Glossary: three rows at 1.8.3 (circular dependency (modules), module evaluation
+  order, top-level `await`); the `async`/`await` and explicit resource management rows
+  now say "Section 1.8.3".
+
+## 2026-12-03 — Section 1.8.4 choices
+
+- Verified on the day: tc39/proposals finished-proposals.md (import attributes and JSON
+  modules, 2025; `import()` 2020), nodejs.org/api/esm.md (history: import attributes
+  and JSON modules no longer experimental in v23.1.0/v22.12.0/v20.18.3/v18.20.5, import
+  assertions dropped in v22.0.0; Node.js supports only `type`, `"json"` and `"text"`,
+  text modules Stability 1.0 behind `--experimental-import-text`), TypeScript 5.3
+  release notes (`with`, `ImportCallOptions`). Probe with tsc 6.0.3: `module` es2020,
+  es2022 and commonjs give TS2823 "Import attributes are only supported when the
+  '--module' option is set to 'esnext', 'node18', 'node20', 'nodenext', or 'preserve'.";
+  esnext and preserve pass. These go in the section's `::: version` box.
+- Added examples/1.8/dynamic-missing.mts (not in the plan's file list) for two planned
+  facts: a variable specifier types as `any` (annotated `unknown`) and a missing module
+  rejects with `code` `ERR_MODULE_NOT_FOUND`.
+- The tenant override lives in examples/1.8/tax-overrides/acme-books.json and is
+  loaded through an allowlist `Map` of literal-specifier loaders in tax-table.mts, which
+  also serves as the security step's example.
+- The TS2349 capture keeps only the first line (`grep 'namespace-call'`); the second
+  line holds an absolute path inside `typeof import(...)`.
+- Not named (word ceiling): `import defer` and source-phase imports; no browser
+  Baseline claims. JSON caching is stated from the module map (Section 1.8.3), no demo.

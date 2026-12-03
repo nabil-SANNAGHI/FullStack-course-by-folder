@@ -81,6 +81,24 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   TypeScript 6.0.3 types `withResolvers` in lib es2024, `try` in es2025, and
   `Array.fromAsync` only in esnext.array (TS2550 under es2025). Unhandled rejections
   exit with code 1 (default mode `throw` since v15.0.0, nodejs.org/api/cli.html).
+- Errors, cancellation and resources on 26.14.0 (checked 2026-12-02, Chapter 1.7 plan):
+  `Error.isError`, `using`/`await using`, `DisposableStack`, `AsyncDisposableStack`,
+  `SuppressedError` and `Symbol.dispose`/`asyncDispose` exist (on since Node.js 24.0.0,
+  V8 13.6); generators and `FileHandle` are disposable; `DOMException` is an `Error`
+  subclass; node:test `mock.timers` do not advance `AbortSignal.timeout`. TypeScript
+  6.0.3 types `Error.isError` only in lib esnext.error (TS2550 under es2025) and
+  `using` in esnext.disposable, which @types/node 26.6.6 references itself.
+- Modules on 26.14.0 (checked 2026-12-03, Chapter 1.8 plan): `require(esm)` is stable
+  since v25.4.0 (`process.features.require_module` is `true`) and fails with
+  `ERR_REQUIRE_ASYNC_MODULE` on a graph with top-level `await`; import attributes and
+  JSON modules are stable (v23.1.0/v22.12.0); `import.meta.dirname`/`filename` stable
+  since v24.0.0; syntax detection is Stability 1.2; type stripping refuses files under
+  node_modules; `.ts` files follow package.json `"type"`, `.mts`/`.cts` do not
+  (nodejs.org/api esm, modules, packages, typescript). Vite 8.3.8 library mode
+  (`build.lib`, `build.rolldownOptions`) builds ES output that runs on Node.js 26;
+  `build.target: "node22"` lowers `await using`, `"node24"`/`"node26"` keep it.
+  TypeScript 6.0.3 (module nodenext) reports TS2835, TS1543/TS1544, TS1286 and TS1294
+  for the module rules the chapter teaches.
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 

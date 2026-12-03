@@ -11,7 +11,7 @@ async function main(): Promise<void> {
 
   // allSettled: always fulfills, one { status, value } or { status, reason } per input
   const settled = await Promise.allSettled([ok(1), fail("y")]);
-  // inside the if, TypeScript knows which of the two shapes r is (Chapter 1.10)
+  // after the status check, TypeScript knows which of the two shapes r is (Chapter 1.10)
   console.log(settled.map((r) => (r.status === "fulfilled" ? r.value : `${r.reason}`)));
 
   // race: settles like the first input to settle (ok(7) beats the 50 ms timer)
