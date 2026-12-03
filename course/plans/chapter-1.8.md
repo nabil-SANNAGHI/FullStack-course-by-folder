@@ -1679,6 +1679,15 @@ section relies on.)
   test command uses `--test-timeout=20000` (the Vite build test takes about 70 ms, the
   child-process tests about 100 ms each).
 
+- 2026-12-03 (1.8.11): 934 prose words (ceiling 1,000). Ten questions as planned
+  (question texts at most 12 words, answers 71-79 words, follow-ups 5-6 words). Answers
+  cite saved files only; every cited run was repeated on Node.js 26.14.0, including the
+  Vite builds of split/, shaking/, shaking-false/, sourcemap/, lowering/ (`--target
+  node22`, then the default config again) and exercises/ex-shake/ (its dist/ deleted
+  afterwards), and the lab's `npm run build:core`. Question 9 cites the ex-shake
+  starter's bundle (7 functions, registration kept). No new examples, no terms. Notes
+  for 1.8.14 below.
+
 ### Exercise solution notes (1.8.10)
 
 Each solution was probed on 2026-12-03 with Node.js 26.14.0 in throwaway files under
@@ -1856,3 +1865,83 @@ false`).
   matters when a whole module is imported only for exports nobody uses, Section 1.8.7;
   the Answer Key says so); `"sideEffects": false` on the starter does not drop its
   registration (the module is included for `utils`, so its top-level call stays).
+
+### Interview follow-up notes (1.8.11)
+
+Each claim was tested on 2026-12-03 with Node.js 26.14.0 by running the saved file
+named in the item (no scratch files, no new examples). The 1.8.14 writer answers each
+follow-up in 2-3 sentences, re-runs the named files and quotes only their output. Run
+Vite builds before reading dist/ files and keep the `sed "s|$PWD/||g"` filters.
+
+1. What does reassigning `exports` do? `exports` is only a variable that starts out
+   pointing at `module.exports`; reassigning it breaks the link, and `require` returns
+   `module.exports`, so the caller gets an empty object. Assign properties
+   (`exports.a = ...`) or replace `module.exports` itself. Backing:
+   examples/1.8/cjs/use-exports-reassign.cts (prints `{}`; exports-reassign.cts holds
+   the mistake).
+2. Can an importer assign to it? No: an import is read-only. tsc reports TS2632
+   (`Cannot assign to 'count' because it is an import.`), and at run time the
+   assignment throws `TypeError: Assignment to constant variable.`; writing through the
+   namespace object throws too. Call an exported function instead. Backing:
+   examples/1.8/broken/assign-import.mts (`TypeError: Assignment to constant
+   variable.`, `count is still 1`; `npx tsc -p examples/1.8/broken | grep
+   'assign-import.mts.*TS2632'`), examples/1.8/live-binding.mts (`TypeError: Cannot
+   assign to property 'count' of [object Module]`).
+3. Can one module ever run twice? Yes, when it is reached under two module map keys:
+   a different URL (a query string) is a second module, and two files with the same
+   code (a dual package's ESM and CommonJS builds) are two modules with two classes.
+   Each `node --test` file also runs in its own process (Section 1.1.7; prose only, no
+   output). Backing: examples/1.8/instances.mts (`shared: evaluating` twice, then
+   `true false`), examples/1.8/dual/hazard.mts (`instanceof AppError: false`, `same
+   class: false`). Do not mention worker threads beyond Section 1.8.3's clause
+   (Chapter 4.2).
+4. What if the promise never settles? Node.js finds nothing left to run, prints
+   `Warning: Detected unsettled top-level await at ...` and exits with code 13; its
+   importers never run. Backing: examples/1.8/stuck.mts (`node examples/1.8/stuck.mts
+   2>&1 | grep -E '^Warning' | sed "s|$PWD/||g"` prints `Warning: Detected unsettled
+   top-level await at file://examples/1.8/stuck.mts:2`; `exit code: 13`).
+5. How does a CommonJS cycle behave? It does not throw: `require` of a module that is
+   still running returns its unfinished `module.exports`, so the other module sees
+   whatever was assigned so far. Backing: examples/1.8/cjs/cycle-a.cts (`b sees a.a:
+   A-early`, `a sees b.b: B`).
+6. And ES modules importing CommonJS? The default import is `module.exports`; named
+   imports work only for names Node.js finds by scanning the CommonJS source without
+   running it, so a replaced `module.exports` (a function) has none and the import
+   fails with a `SyntaxError` before any line runs. The namespace also has a
+   `'module.exports'` key. Backing: examples/1.8/cjs/esm-imports-cjs.mts (`TEE: 2000`,
+   `[ 'PRICES', 'default', 'module.exports', 'priceOf' ]`),
+   examples/1.8/broken/named-from-cjs.mts (`SyntaxError: The requested module
+   './make-order.cts' does not provide an export named 'makeOrder'`, filter with
+   `grep -E '^SyntaxError' | fold -s -w 90`; stdout is empty and the exit code 1).
+7. Why must `default` come last? Conditions are tried in the order written and the
+   first match wins; `default` matches every caller, so placed first it shadows
+   `import` and `require` (`require(esm)` then gets the ES module's namespace).
+   Backing: examples/1.8/condition-order/main.mts (`import gets: default`, `require
+   gets: [Module: null prototype] { builtFor: 'default' }`); compare
+   examples/1.8/money-kit/conditions.mts (`import gets: import`, `require gets: {
+   builtFor: 'require' }`).
+8. How do you debug bundle traces? Build with `sourcemap: true` and run Node.js with
+   `--enable-source-maps` (or `NODE_OPTIONS=--enable-source-maps`, leaving the start
+   command unchanged); the frame then names the source file and line. Backing:
+   examples/1.8/sourcemap/ after `npx vite build examples/1.8/sourcemap` (without the
+   flag `at parseCents (file://examples/1.8/sourcemap/dist/main.js:4:28)`, with it `at
+   parseCents (examples/1.8/sourcemap/money.mts:6:11)`; the `NODE_OPTIONS` form prints
+   the same second frame).
+9. How do you verify tree shaking? Build, then search the output for a name that
+   should be gone and one that should stay, by hand with `grep -c` or in a test that
+   reads the build output as text (Exercise "Challenge: shake the utils"). Backing:
+   examples/1.8/split/ (`grep -c averageCents examples/1.8/split/dist/main.js` prints
+   0), the lab (`grep -c "function allocate" dist/core/index.js` prints 0 in
+   acme-orders/ after `npm run build:core`), examples/1.8/exercises/ex-shake/ starter
+   (`grep -c "^function"` prints 7: nothing shaken). The solution's bundle.test.mts is
+   recreated by 1.8.14 from the exercise solution notes; cite it only after it exists.
+10. How do you detect two copies? Ask the resolver what each module system gets:
+    `import.meta.resolve` and `require.resolve` naming two different files reveal two
+    builds; `--trace-require-module=all` reports each `require(esm)`. Backing:
+    examples/1.8/dual/inspect.mts (`import  -> file://examples/1.8/dual/errors.mts`,
+    `require -> examples/1.8/dual/errors.cts`, `exports: [ 'AppError', 'invalidOrder'
+    ]`; filter with `sed "s|$PWD/||g"`), examples/1.8/dual/hazard.mts (`same class:
+    false`), examples/1.8/cjs/legacy-report.cts with `--trace-require-module=all`
+    (Section 1.8.9's command: `ExperimentalWarning: CommonJS module
+    examples/1.8/cjs/legacy-report.cts is loading ES Module
+    examples/1.8/cjs/order-totals.mts using require().`).

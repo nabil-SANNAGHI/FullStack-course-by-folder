@@ -5550,3 +5550,13 @@ reading; 1.8.14 Answer Key.
   `main.mts` (the demo), so the solution test never imports a module that prints.
 - The shake solution test builds in memory with Vite's `build()` and `write: false`,
   so running tests never writes `dist/`. Exercise commands use `--test-timeout=20000`.
+
+## 2026-12-03 — Section 1.8.11 (interview questions)
+
+- Answers run 71-79 words (plan: 72-78), 934 prose words in total, under the 1,000
+  ceiling; questions 5 and 9 (79 words) run one word long and question 4 (71) one
+  short, so each cites a saved file's real output without padding.
+- Question 9 cites the ex-shake exercise starter (a default object of six helpers keeps
+  all seven functions in the bundle) as the second thing that defeats tree shaking;
+  the 1.8.10 notes already record that output. No new examples: every follow-up is
+  backed by an existing saved file (plan section 7, "Interview follow-up notes").
