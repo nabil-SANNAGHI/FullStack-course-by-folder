@@ -5165,3 +5165,17 @@ Key.
   `Disposable` and TS2550 for `Symbol.dispose`; adding esnext.disposable fixed them.
   Every examples/1.*/broken/ tsc output was byte-identical before and after (50 lines).
 - acme-orders/README.md unchanged.
+
+## 2026-12-03 — Section 1.7.9 (debugging clinic)
+
+- Example names as planned: clinic-early-release.mts (run five times, identical),
+  clinic-serialize.mts, clinic-listeners.mts, clinic-inspect.mts. clinic-serialize and
+  clinic-inspect import the shared examples/1.7/app-error.mts, so the subclass's
+  `JSON.stringify` output is `{"name":"ValidationError","code":"INVALID_INPUT",
+  "retryable":false}` (the plan's probe used a local class with code `INVALID_ORDER`
+  and no `retryable`). clinic-listeners reuses abortable.mts's `sleep` as the fix
+  (printed `fixed abort listeners: 0`); Node.js 26.14.0 printed no
+  MaxListenersExceededWarning for 12 `abort` listeners on an `AbortSignal` (probe:
+  empty stderr), so the text says "printed no warning" without explaining why.
+- `toLogEntry` caps the cause-chain depth at 5 (a cyclic cause would recurse forever);
+  `causeChain` in clinic-inspect uses the same cap.
