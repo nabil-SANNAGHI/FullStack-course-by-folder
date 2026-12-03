@@ -5812,3 +5812,29 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
 - Glossary: the Part-plan row is split into four rows (JIT tiers, hidden class
   (shape), inline cache (IC), deoptimization); the prototype row now cites Section
   1.9.5. The figure and the tiers table are the section's one figure and one table.
+
+## 2026-12-03 — Section 1.9.6 choices
+
+- Thresholds follow the "at most one fifth of the smallest observed ratio" rule, from
+  runs on 26.14.0 (raw medians via `--times`, never pasted): Proxy read 67-74x
+  (10x kept); `Array.find` / `Map.get` 666-895x (10x kept); throw-and-catch /
+  result object 35-81x, so the boolean is "at least 5x" (not the plan's 10x); cold
+  first call / warm median 54-128x after `warmup: 200` (with `warmup: 50` the warm
+  median was bimodal, 0.08 or 0.6 ms), so the boolean is "more than 5x" (not 3x).
+- "First call slower than the second" was dropped: `false` in one of eight runs.
+- The plan's deterministic symptom for the cold single-sample mistake does not exist:
+  examples/1.9/cold-benchmark.mts printed `cached version faster: true` in 27 of 30
+  runs and `false` in 3 (first call about 5 ms, second about 3.5 ms). Per the plan's
+  fallback, its output is not pasted; the text states the counts and diagnoses with
+  cold-vs-warm.mts's boolean. The fix, cold-benchmark-fixed.mts, measures both
+  versions on new orders (every call misses: `cache misses: 221`) and prints
+  `cached version at least 2x faster: false` (ratio about 1.0).
+- `--times` runs are described, not shown (task instruction overrides the plan's
+  "shown once"). The harness is examples/1.9/measure.mts (`measure(run, { warmup,
+  samples })` returns the median in ms; `sinkValue()`; `globalThis.gc?.()` before
+  sampling). The lab copies it.
+- Verified 2026-12-03: nodejs.org perf_hooks (`performance.now()`: "high resolution
+  millisecond timestamp, where 0 represents the start of the current `node` process"),
+  MDN Performance.now (Date.now follows clock adjustments; not limited to 1 ms),
+  nodejs.org cli (`--cpu-prof` stable since v22.4.0 / v20.16.0), npm registry
+  (tinybench 6.2.5, mitata 1.0.34).

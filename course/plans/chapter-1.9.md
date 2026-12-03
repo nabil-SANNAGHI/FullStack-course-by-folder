@@ -1308,3 +1308,11 @@ section relies on.)
   deopt-shape.mts and deopt-shape-fixed.mts exist (trace captures in the section; the
   optimizing target string is `TURBOFAN_JS`). Later sections cite `reason: wrong map`
   from deopt-shape.mts and its absence from deopt-shape-fixed.mts.
+- 2026-12-03 (1.9.6): examples/1.9/measure.mts exports `measure(run, options)` (median
+  ms after untimed warm-up; `MeasureOptions { warmup; samples }`) and `sinkValue()`.
+  Pasted booleans: cold-vs-warm "first call more than 5x the warm median: true";
+  proxy-read-bench "Proxy read at least 10x slower: true"; lookup-bench "same result:
+  true", "Map.get at least 10x faster: true"; throw-vs-return "throwing at least 5x
+  slower: true"; cold-benchmark-fixed "cache misses: 221", "cached version at least 2x
+  faster: false". cold-benchmark.mts output varies (27/30 `true`) and is not pasted.
+  Every file accepts `--times` (raw ms, described only).
