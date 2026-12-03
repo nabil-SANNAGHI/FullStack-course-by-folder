@@ -1282,3 +1282,9 @@ further-reading list uses the `.html` forms of the nodejs.org pages.
 (Empty. Section writers append dated notes here: exercise solution notes (1.9.9),
 interview follow-up notes (1.9.10), quiz answer notes (1.9.11), and any choice a later
 section relies on.)
+
+- 2026-12-03 (1.9.1): the version box states WeakRef and FinalizationRegistry as
+  ECMAScript 2021 only. Symbols as WeakMap keys (2023) moves to 1.9.4's own version
+  note. WeakMap/WeakSet as ES2015 is not stated: 262.ecma-international.org was refused
+  by the session's proxy and MDN's WeakMap page cites only the current specification;
+  the 1.9.4 writer verifies it or leaves it out.
