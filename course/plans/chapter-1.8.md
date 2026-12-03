@@ -2066,3 +2066,8 @@ that solution's code.
    index.test.mts (`cd acme-orders && node --test src/index.test.mts` shows
    `✔ a deep import outside exports is refused` and `ℹ pass 4`),
    src/orders/import-orders.mts lines 9-10; examples/1.8/money-kit/deep-import.mts.
+
+- 2026-12-03 (1.8.13): 190 prose words (ceiling 200). examples/1.8/cheat-sheet.mts
+  (ten numbered rules), cheat-sheet-lib.mts (silent: `count`, `increment`,
+  `formatCents`) and cheat-sheet-rates.json. Further reading has seven bullets; the
+  TypeScript modules handbook is left to Chapter 1.12 (course/decisions.md).

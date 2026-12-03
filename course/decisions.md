@@ -5571,3 +5571,18 @@ reading; 1.8.14 Answer Key.
   failing import (TS2835) and typecheck:examples stays green.
 - Question 3 asks only what happens (the 1.8.5 cjs/ files back the answer); the
   Answer Key must not repeat Exercise "Independent: a CommonJS caller"'s code.
+
+## 2026-12-03 — Section 1.8.13 (summary, cheat sheet, further reading)
+
+- The cheat sheet imports its own data file, examples/1.8/cheat-sheet-rates.json (same
+  content as tax-rates.json), and its own silent helper, cheat-sheet-lib.mts, so it
+  depends on no other example. Rules that need a package, a cycle, a failing import or
+  a build (top-level `await` in libraries, cycles, file kinds, `exports`/`imports`,
+  bundling) are stated in comments only, with their error codes; the runnable parts
+  print deterministic values (`path.basename(import.meta.dirname)` instead of a path).
+- Further reading: seven bullets. The TypeScript handbook "Modules - Reference" and
+  "Modules - Theory" pages load (HTTP 200) but are left to Chapter 1.12, which owns the
+  tsconfig module options (plan section 1, 1.8.13 bullet allows this). MDN has a
+  dedicated "Import attributes" page (Statements/import/with), linked instead of the
+  `import` page's section. The ECMA-262 link uses the anchor #sec-modules without a
+  section number, because the living draft renumbers clauses.
