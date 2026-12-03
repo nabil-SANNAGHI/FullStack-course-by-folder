@@ -5600,3 +5600,35 @@ reading; 1.8.14 Answer Key.
   shaking (re-probed: the test still passes without utils/package.json; not quoted).
 - The ERR_REQUIRE_ASYNC_MODULE output (folded lines end in spaces) is not pasted; quiz
   answer 3 and the CommonJS-caller solution cite the saved files and the passing test.
+
+## 2026-12-03 — Chapter 1.8 review: fixes and decisions A and B
+
+The author delegated the review's "Needs author decision" items to the orchestrator.
+
+- Fixes applied from reviews/chapter-1.8.md, findings 1-12 (nits included). Finding 6's
+  suggested objective line was 97 characters, so it reads "predict evaluation order,
+  ..." (90). Finding 10's table row fits in 90 characters as "`.js`, `.ts`, no
+  `"type"` | ES module if ESM syntax (syntax detection), else CommonJS". Finding 12
+  `catch`: the chapter uses `catch (error)` (the book's majority form and the form in
+  sourcemap/, whose map size is pasted); live-binding.mts, broken/assign-import.mts and
+  quiz/extension-search/import-vat.mts changed, outputs unchanged. Finding 11's RFC 4180
+  gloss changed acme-orders/src/orders/export-csv.mts, so the export-csv map grew from
+  1.66 kB to 1.68 kB; the 1.8.8 build:core output was re-run and re-pasted.
+- Addendum to the 1.8.12 entry (the log is append-only): examples/1.8/quiz/type-module/
+  where.js is also a hand-written `.js` source, allowed for the same reason as
+  extension-search/vat.js (the question is about how Node.js treats a `.js` file).
+- Decision A: Section 1.8.7 gets examples/1.8/top-level-using/ (startup.mts's lease
+  plus an "opened" line, lowering/'s `node26` config) and a `::: version` callout after
+  the lowering what-if: on Vite 8.3.8 the module-top-level `await using` became a plain
+  `openLease();` call and the bundle never prints `lease released` (the source does);
+  advice: keep `using` inside functions in code you bundle. Only the `node26` case is
+  claimed (reproduced on the day); build output is under dist/ (gitignored) and its
+  paths are cwd-relative. Re-check on any Vite upgrade.
+- Decision B: Section 1.8.7's testing paragraph says the bundle of Section 1.8.3's
+  cycle/ hides its `ReferenceError` with no warning, backed by examples/1.8/cycle-bundled/
+  (a config whose entry is ../cycle/main.mts): the build log (minus the time line) has
+  no warning and the bundle prints `order total 42.50 EUR`.
+- Word budget: after trimming 1.8.7 (motivation picture, the step 7 symptom's aside,
+  a shorter content-hash sentence) A and B still need about 35 words over the 520
+  ceiling, so 1.8.7's ceiling is raised by 40 to 560 in course/plans/chapter-1.8.md
+  (chapter plan total 6,680). 1.8.7 lands at 554; the chapter at 6,473 (5,500-7,000).

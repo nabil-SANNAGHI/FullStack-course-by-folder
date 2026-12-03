@@ -4,7 +4,7 @@ const specifier = "./vat"; // a variable, so tsc does not reject it (TS2835)
 
 try {
   await import(specifier);
-} catch (error: unknown) {
+} catch (error) {
   const code = error instanceof Error && "code" in error ? error.code : error;
   console.log("import failed:", code);
 }

@@ -5,8 +5,8 @@ import type { Order } from "./order.mts";
 
 const HEADER = ["id", "tenant", "status", "currency", "subtotal_minor"];
 
-// RFC 4180: a field with a comma, a double quote or a line break (\r or \n) goes in
-// double quotes, and each quote inside it is doubled.
+// RFC 4180 (the CSV standard): a field with a comma, a double quote or a line break
+// (\r or \n) goes in double quotes, and each quote inside it is doubled.
 function field(value: string | number): string {
   const text = String(value);
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;

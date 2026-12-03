@@ -9,7 +9,7 @@ function resetCounter(): void {
 increment();
 try {
   resetCounter();
-} catch (error: unknown) {
+} catch (error) {
   console.log(String(error));
 }
 console.log("count is still", count);

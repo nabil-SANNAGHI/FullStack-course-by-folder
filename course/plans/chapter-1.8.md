@@ -174,7 +174,7 @@ sections fit the 6,600 budget as in Chapters 1.6 and 1.7.
 | 1.8.4 | Dynamic import() and import attributes | 1.8.04-dynamic-import.md | 3 (core) | 460 |
 | 1.8.5 | CommonJS, require(esm) and interop | 1.8.05-commonjs-interop.md | 3 (core) | 560 |
 | 1.8.6 | Module resolution and package.json exports and imports | 1.8.06-module-resolution.md | 3 (core) | 520 |
-| 1.8.7 | Bundling: bundles, chunks, tree shaking and source maps | 1.8.07-bundling.md | 3 (core) | 520 |
+| 1.8.7 | Bundling: bundles, chunks, tree shaking and source maps | 1.8.07-bundling.md | 3 (core) | 560 |
 | 1.8.8 | Guided lab: the core's public API, package entry points and bundle | 1.8.08-lab-core-package.md | 4 | 540 |
 | 1.8.9 | Common mistakes and debugging clinic | 1.8.09-debugging-clinic.md | 5 | 320 |
 | 1.8.10 | Exercises | 1.8.10-exercises.md | 6 | 240 |
@@ -182,7 +182,7 @@ sections fit the 6,600 budget as in Chapters 1.6 and 1.7.
 | 1.8.12 | Self-check quiz | 1.8.12-quiz.md | 8 | 140 |
 | 1.8.13 | Summary, cheat sheet and further reading | 1.8.13-summary.md | 9 | 200 |
 | 1.8.14 | Answer Key | 1.8.14-answer-key.md | 10 | 700 |
-| | Total | | | 6,640 |
+| | Total | | | 6,680 |
 
 Budgets are ceilings (course/decisions.md 2026-11-19): aim for 90-100% of each and do
 not use a +10% allowance. Leave slack for review fixes: each writer lands 10-20 words
@@ -1373,8 +1373,9 @@ acme-orders command list gains the same line (writer adds it and logs).
 
 ## 4. Word budget
 
-6,640 prose words (part-01.md section 7: 6,600 for 1.8; within 10%: 5,940-7,260, and
-the 7,000 cap). Core sections 1.8.2-1.8.7 total 3,100 (500, 540, 460, 560, 520, 520);
+6,680 prose words (part-01.md section 7: 6,600 for 1.8; within 10%: 5,940-7,260, and
+the 7,000 cap). Core sections 1.8.2-1.8.7 total 3,140 (500, 540, 460, 560, 520, 560;
+1.8.7 raised from 520 by the chapter review, decisions.md 2026-12-03);
 1.8.1 400; lab 540; clinic 320; exercises 240; interview 1,000 (10 questions,
 72-78-word answers, short questions and follow-ups); quiz 140; summary 200; Answer Key
 700 (floor; ceiling 770). Per-section budgets in section 1 are ceilings, with 10-20
