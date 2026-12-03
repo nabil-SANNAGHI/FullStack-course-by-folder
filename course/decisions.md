@@ -5753,3 +5753,31 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   the book) showed every repeat hits without the one-offs or at capacity 2,000; the
   text only says one-offs can push regulars out.
 - Not used (words): the optional call `?.()`; FIFO/LFU/TTL are one clause each.
+
+## 2026-12-03 — Section 1.9.4 choices
+
+- ECMAScript editions: symbols as WeakMap keys 2023 and WeakRefs 2021 re-verified in
+  tc39/proposals finished-proposals.md. `WeakMap`/`WeakSet` as ES2015 could not be
+  verified on an allowed page (262.ecma-international.org and ecma-international.org
+  unreachable; tc39.es/ecma262/2015/ is 404; MDN cites only the current spec; the
+  ES2016 introduction lists "maps, sets" for the sixth edition but not weak
+  collections), so the year is not stated. The 1.9.4 version note states only the
+  2023 fact (1.9.1's box already states 2021).
+- Spec facts checked on tc39.es/ecma262 (2026-12-03): CanBeHeldWeakly (objects, and
+  symbols whose KeyForSymbol is undefined), AddToKeptObjects ("point strongly at the
+  target until ClearKeptObjects"), HostEnqueueFinalizationRegistryCleanupJob ("at
+  some future time, if possible"). MDN WeakRef "Avoid where possible" checked.
+- Glossary: the Part-plan row is split into four rows (`WeakMap`, `WeakSet`,
+  `WeakRef`, `FinalizationRegistry`); weak reference, can be held weakly and the
+  kept-objects rule are glossed inline and inside those rows.
+- Run-time string and `Symbol.for` keys are shown with `Reflect.apply(totals.set,
+  totals, [key, 1_250])` (Section 1.3.7's Reflect), which type-checks without `as`;
+  both give `TypeError: Invalid value used as weak map key`. The non-registered symbol
+  key uses its own `WeakMap<symbol, number>` because `WeakMap<object, number>` rejects
+  a symbol. TS2345 names `'object'` (the declared key type), not `WeakKey`.
+- examples/1.9/broken/tsconfig.json created (copy of 1.8's, `include` `["*.mts"]`).
+- weakref-same-job.mts calls `globalThis.gc` directly (with the same check as
+  `collect()`) for the same-job collection; it prints "alive ..." booleans.
+- The weak-collection GC cost sentence is omitted (no v8.dev source checked); the
+  performance paragraph says no speed claim is made and points to Section 1.9.6.
+- The plan's "hits 0" for fresh-key.mts is shown as "computed: 3" (no hit counter).

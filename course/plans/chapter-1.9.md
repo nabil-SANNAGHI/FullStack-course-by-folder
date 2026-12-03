@@ -1298,3 +1298,9 @@ section relies on.)
   `CacheStats`. `v8.queryObjects` prints an ExperimentalWarning on 26.14.0 (see
   course/decisions.md); 1.9.3 uses `--disable-warning=ExperimentalWarning`. The
   shared-environment demo is the `stop`-plus-tick timer (`false` after `stop()`).
+- 2026-12-03 (1.9.4): examples/1.9/total-cache.mts exports `OrderRow` (`id`,
+  mutable `status: "draft" | "placed"`, `lineTotalsMinor`) and `TotalCache` (private
+  `WeakMap<OrderRow, number>`, `computed` getter, `total(order)`; drafts are never
+  cached). examples/1.9/broken/tsconfig.json exists. WeakMap/WeakSet edition (ES2015)
+  is not stated anywhere (not verifiable; see course/decisions.md). The 1.9.4 version
+  note states only "symbols as WeakMap keys are ECMAScript 2023".
