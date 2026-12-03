@@ -1662,3 +1662,197 @@ section relies on.)
   `require.resolve`; showed `--trace-require-module=all` on cjs/legacy-report.cts (its
   warning still says "experimental"). The tsx second-copy clause points to Section
   1.8.8. Exercises may reuse dual/ (for example, a re-export fix in errors.cts).
+
+- 2026-12-03 (1.8.10): 230 prose words (ceiling 240). Exercise titles: "Guided:
+  CommonJS habits", "Guided: a lazy invoice", "Independent: a units package",
+  "Independent: a CommonJS caller", "Challenge: a cycle of three", "Challenge: shake
+  the utils". Four starters kept in examples/1.8/exercises/ (plus the data file
+  tenant-defaults.json); solutions probed in throwaway files and deleted (notes
+  below). Deviations from the 1.8.10 plan bullet: the lazy-invoice folder has
+  `invoices.mts` (exports `renderInvoice`, no output) besides `main.mts` (the demo the
+  reader runs), so the tests import `invoices.mts`, not main; the cycle starter's
+  `main.mts` enters through `await import("./customers.mts")` inside `try`/`catch` and
+  prints `String(error)`, so the starter prints its bug without a stack trace (no
+  grep needed); `main-orders-first.mts` is the working order; the cycle tests are
+  three test files (one process each, Section 1.1.7); the shake test uses Vite's
+  `build()` with `write: false` (nothing written to dist/), not `npx vite build`; the
+  test command uses `--test-timeout=20000` (the Vite build test takes about 70 ms, the
+  child-process tests about 100 ms each).
+
+### Exercise solution notes (1.8.10)
+
+Each solution was probed on 2026-12-03 with Node.js 26.14.0 in throwaway files under
+examples/1.8/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the starters, every line at most 90 characters, no non-ASCII
+characters. The 1.8.14 writer recreates and reruns them (each file starts with
+`// file: examples/1.8/solutions/<path>`; solution modules only export; demos are
+`*-demo.mts` or a folder's `main.mts`; tests never import a module that prints).
+`node --test --test-timeout=20000 $(find examples/1.8/solutions -name '*.test.mts' |
+sort)`: 12 tests, 12 pass, 0 fail; filtered output (`grep -E '^(✔|✖|ℹ (tests|pass|
+fail))' | sed 's/ ([0-9.]*ms)//'`) identical in three runs. Every demo run five times
+with identical output. After any `npx vite build`, delete the `dist/` folder (it is
+gitignored, never committed).
+
+Starters (kept, type-checked, each run five times with identical output):
+
+```text
+$ node examples/1.8/exercises/ex-esm-config.mts
+failed: ReferenceError: __dirname is not defined
+$ node examples/1.8/exercises/ex-lazy-invoice/main.mts
+before any invoice: [ 'invoice module loaded' ]
+PDF invoice A-1001: 42.50 EUR
+after one invoice:  [ 'invoice module loaded' ]
+$ node examples/1.8/exercises/ex-cycle/main.mts
+startup failed: ReferenceError: Cannot access 'DEFAULT_COUNTRY' before initialization
+$ node examples/1.8/exercises/ex-cycle/main-orders-first.mts
+A-1001: 4250 cents in EUR, ships to DE
+Ada (DE, VAT 19% on EUR)
+$ node examples/1.8/exercises/ex-shake/main.mts
+utils: formats registered
+12.50 EUR
+$ npx vite build examples/1.8/exercises/ex-shake | grep dist/
+examples/1.8/exercises/ex-shake/dist/main.js  0.94 kB │ gzip: 0.51 kB
+$ grep -c "^function" examples/1.8/exercises/ex-shake/dist/main.js
+7
+$ grep -c "formats registered" examples/1.8/exercises/ex-shake/dist/main.js
+1
+```
+
+(String(error) of a caught ESM `__dirname` error has no "in ES module scope" suffix;
+Node.js adds it only when the error is uncaught, as in Section 1.8.9.) The starter's
+bundle keeps all six helpers plus `registerFormats` (7 functions) and the top-level
+`registerFormats();` call, and the app calls `{ formatCents, ... }.formatCents(...)`.
+
+Starter shapes. ex-esm-config.mts: `interface TenantDefaults { readonly currency:
+string; readonly taxRateBps: number }`; `tenantDefaults()` does `const file =
+__dirname + "/tenant-defaults.json"; const raw: unknown = require(file);` then checks
+`raw` with `typeof`/`in` and returns `{ currency, taxRateBps }`; a bottom `try {
+console.log(tenantDefaults()); } catch (error) { console.log("failed:",
+String(error)); }`. tenant-defaults.json: `{ "currency": "EUR", "taxRateBps": 1900,
+"locale": "de-DE" }`. ex-lazy-invoice/: load-log.mts `export const loadLog: string[]
+= []`; pdf-invoice.mts pushes `"invoice module loaded"` at top level and exports
+`interface InvoiceOrder { readonly id; readonly totalCents }` and `renderPdf(order)`
+-> `PDF invoice ${id}: ${units}.${rest} EUR`; invoices.mts `import { renderPdf, type
+InvoiceOrder } from "./pdf-invoice.mts"` and a synchronous `renderInvoice`; main.mts
+prints the log, one invoice (A-1001, 4250), the log. ex-cycle/: customers.mts imports
+`taxLabel` from tax.mts, exports `DEFAULT_COUNTRY = "DE"` and `describeCustomer(name,
+country = DEFAULT_COUNTRY)` -> `${name} (${country}, ${taxLabel(country)})`; tax.mts
+imports `ORDER_CURRENCY` from orders.mts, has a `Map` DE 1900, FR 2000, exports
+`taxRateBps(country)` (`?? 0`) and `taxLabel(country)` -> `VAT ${bps / 100}% on
+${ORDER_CURRENCY}` (read when called); orders.mts imports `DEFAULT_COUNTRY` from
+customers.mts, exports `ORDER_CURRENCY = "EUR"`, has `const homeCountry =
+DEFAULT_COUNTRY` (top-level read) and exports `describeOrder(id, totalCents)` ->
+`${id}: ${totalCents} cents in ${ORDER_CURRENCY}, ships to ${homeCountry}`. Entered
+through customers, the evaluation order is orders, tax, customers, so orders reads
+`DEFAULT_COUNTRY` in its TDZ; entered through orders or tax, it works. ex-shake/:
+utils/index.mts has six unexported functions (`formatCents`, `formatPercent`,
+`parseCents`, `sumCents`, `padOrderId`, `slugify`), `registerFormats()` logging
+`utils: formats registered`, a top-level `registerFormats();` and `export default {
+...six }`; main.mts `import utils from "./utils/index.mts"` and logs
+`utils.formatCents(1250, "EUR")`; vite.config.mts as Section 1.8.7's (`lib` entry
+main.mts, `formats: ["es"]`, `fileName: "main"`, `target: "node26"`, `minify:
+false`).
+
+- Guided 1, solutions/ex-esm-config.mts + test + ex-esm-config-demo.mts: `import
+  defaults from "../exercises/tenant-defaults.json" with { type: "json" };` (the data
+  file stays in exercises/; the type comes from the JSON), exports `interface
+  TenantDefaults` and `tenantDefaults()` returning `{ currency: defaults.currency,
+  taxRateBps: defaults.taxRateBps }`. Demo prints `{ currency: 'EUR', taxRateBps: 1900
+  }`. Test: "reads the tenant defaults from the JSON file" (deepEqual). 1 pass.
+- Guided 2, solutions/ex-lazy-invoice/ (load-log.mts and pdf-invoice.mts copied,
+  `// file:` paths changed; invoices.mts, main.mts, invoices.test.mts): invoices.mts
+  `import type { InvoiceOrder } from "./pdf-invoice.mts";` (comment: erased, never
+  loads the module, Section 1.8.2) and `export async function renderInvoice(order):
+  Promise<string> { const { renderPdf } = await import("./pdf-invoice.mts"); return
+  renderPdf(order); }`; main.mts awaits it (top-level `await`). Demo:
+  ```text
+  before any invoice: []
+  PDF invoice A-1001: 42.50 EUR
+  after one invoice:  [ 'invoice module loaded' ]
+  ```
+  Tests: "importing invoices.mts does not load the PDF module" (`deepEqual(loadLog,
+  [])`); "the first invoice loads it once; the second reuses it" (A-1001 4250 ->
+  `PDF invoice A-1001: 42.50 EUR`, A-1002 999 -> `PDF invoice A-1002: 9.99 EUR`, log
+  `["invoice module loaded"]`). 2 pass. Mutation probe: the starter's static
+  invoices.mts fails test 1 only.
+- Independent 1, solutions/ex-units-pkg/ (no demo): package.json `{ "name":
+  "units-kit", "type": "module", "exports": { ".": "./src/index.mts", "./format":
+  "./src/format.mts" }, "imports": { "#internal/*": "./src/internal/*" } }`;
+  src/internal/factors.mts `export const gramsPer = new Map([["g", 1], ["kg", 1000],
+  ["lb", 453.59237]])`; src/index.mts imports it as `"#internal/factors.mts"` and
+  exports `toGrams(value, unit)` (`RangeError` `unknown unit: ${unit}`;
+  `Math.round(value * factor)`); src/format.mts exports `formatGrams(grams)` (`>= 1000`
+  -> `${grams / 1000} kg`, else `${grams} g`). units.test.mts (inside the package,
+  imports `"units-kit"` and `"units-kit/format"` by self-reference): "the main entry
+  point converts to grams" (2.5 kg 2500, 1 lb 454, `oz` throws `RangeError`); "the
+  format subpath formats grams" (`2.5 kg`, `250 g`); "a deep import past exports is
+  rejected" (`const deepPath = "units-kit/src/internal/factors.mts"`, `await
+  assert.rejects(import(deepPath), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" })`). 3
+  pass.
+- Independent 2, solutions/ex-discount.mts, ex-discount-async.mts,
+  ex-discount-consumer.cts, ex-discount.test.mts (no separate demo; the consumer is
+  the program): ex-discount.mts exports `discountCents(cents, percent)` =
+  `Math.round((cents * percent) / 100)` and `applyDiscount(cents, percent)` = `cents -
+  discountCents(...)`, then `applyDiscount.discountCents = discountCents;` (a property
+  on the function object; tsc accepts it on a function declaration) and `export {
+  applyDiscount as "module.exports" };`. ex-discount-async.mts: `await new
+  Promise((resolve) => setTimeout(resolve, 20));` then its own `applyDiscount` and the
+  same `"module.exports"` export. The consumer: `const target = process.argv[2] ??
+  "./ex-discount.mts"; const applyDiscount: unknown = require(target);` checks
+  `typeof applyDiscount !== "function" || !("discountCents" in applyDiscount)`
+  (TypeError), destructures `discountCents`, checks it is a function, and prints
+  `console.log("discount:", discountCents(4250, 10), "to pay:", applyDiscount(4250,
+  10))`:
+  ```text
+  $ node examples/1.8/solutions/ex-discount-consumer.cts
+  discount: 425 to pay: 3825
+  $ node examples/1.8/solutions/ex-discount-consumer.cts ./ex-discount-async.mts 2>&1 | grep -E '^([A-Za-z]+Error|Error \[)'
+  Error [ERR_REQUIRE_ASYNC_MODULE]: require() cannot be used on an ESM graph with top-level await. Use import() instead. To see where the top-level await comes from, use --experimental-print-required-tla.
+  ```
+  (the second line is long: fold it with `fold -s -w 90` if pasted.) Test (comment
+  glosses `execFileSync` and `process.execPath` as in Section 1.8.8; `const consumer
+  = `${import.meta.dirname}/ex-discount-consumer.cts``): "CommonJS require() gets the
+  function and its helper" (`execFileSync(process.execPath, [consumer], { encoding:
+  "utf8" })` equals `"discount: 425 to pay: 3825\n"`); "require() of a module with
+  top-level await fails" (`assert.throws(() => execFileSync(process.execPath,
+  [consumer, "./ex-discount-async.mts"], { encoding: "utf8", stdio: "pipe" }), (error:
+  unknown) => error instanceof Error && "stderr" in error &&
+  String(error.stderr).includes("ERR_REQUIRE_ASYNC_MODULE"))`). 2 pass. No
+  ExperimentalWarning is printed on 26.14.0.
+- Challenge 1, solutions/ex-cycle/ (tax.mts, main.mts and main-orders-first.mts
+  copied; tax.mts now imports `ORDER_CURRENCY` from `./defaults.mts`): new
+  defaults.mts (imports nothing) exports `DEFAULT_COUNTRY = "DE"` and `ORDER_CURRENCY =
+  "EUR"`; customers.mts imports `DEFAULT_COUNTRY` from defaults and `taxLabel` from tax
+  and re-exports with `export { DEFAULT_COUNTRY };`; orders.mts imports both constants
+  from defaults, `export { ORDER_CURRENCY };`, keeps `const homeCountry =
+  DEFAULT_COUNTRY` (safe now). The graph is customers -> tax -> defaults, customers ->
+  defaults, orders -> defaults: no cycle. Demos: main.mts prints `Ada (DE, VAT 19% on
+  EUR)`; main-orders-first.mts prints the starter's two lines. Tests:
+  customers-first.test.mts, orders-first.test.mts, tax-first.test.mts, each importing
+  its module first, then the other two, and one test "every export works when
+  <name>.mts loads first" checking `DEFAULT_COUNTRY` "DE", `ORDER_CURRENCY` "EUR",
+  `taxLabel("FR")` `VAT 20% on EUR`, `describeCustomer("Ada")`, `describeOrder("A-1001",
+  4250)`. 3 pass. Mutation probe: with the starter's three modules,
+  customers-first.test.mts fails at load (`ReferenceError: Cannot access
+  'DEFAULT_COUNTRY' before initialization`), the other two pass: the test that loads
+  customers first is the one that catches the bug.
+- Challenge 2, solutions/ex-shake/ (vite.config.mts copied): utils/index.mts exports
+  the six helpers by name and `export function init(): void` logging `utils: formats
+  registered` (no top-level call, no default export); utils/package.json `{
+  "sideEffects": false }` (true now: importing utils does nothing but define exports);
+  main.mts `import { formatCents, init } from "./utils/index.mts"; init();
+  console.log(formatCents(1250, "EUR"));` prints the starter's two lines. Built with
+  `npx vite build examples/1.8/solutions/ex-shake`: `grep -c "^function"` 2 and the
+  whole bundle is formatCents, init, `init();` and the log. bundle.test.mts: `import {
+  build } from "vite"`; `bundleText()` calls `build({ root: import.meta.dirname,
+  logLevel: "silent", build: { write: false } })`, wraps a non-array result in an
+  array, skips items without `"output"` (a watcher), and joins `file.code` of every
+  `file.type === "chunk"`; one test "the bundle keeps formatCents and init, and drops
+  the other helpers" (`assert.match(text, /function formatCents\(/)`, `formats
+  registered` appears once, and each of the five other names is absent:
+  `assert.equal(text.includes(name), false, `${name} should be shaken out`)`). 1 pass.
+  Mutation probes: the starter's utils and main fail it (`formatPercent should be
+  shaken out`); removing utils/package.json still passes (one used module: the field
+  matters when a whole module is imported only for exports nobody uses, Section 1.8.7;
+  the Answer Key says so); `"sideEffects": false` on the starter does not drop its
+  registration (the module is included for `utils`, so its top-level call stays).

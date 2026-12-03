@@ -5539,3 +5539,14 @@ reading; 1.8.14 Answer Key.
   only `NODE_OPTIONS`; `--trace-require-module=all` is demonstrated on
   cjs/legacy-report.cts, a real CommonJS caller, because Node.js labels a
   `createRequire` caller "CommonJS module" in that warning, which would confuse.
+
+## 2026-12-03 — Section 1.8.10 choices
+
+- Starters print their bug without a stack trace: ex-esm-config.mts catches and prints
+  `String(error)`; ex-cycle/main.mts enters the graph with `await import()` inside
+  `try`/`catch`, so the TDZ error is printed, not thrown (a static import's error
+  cannot be caught by the importing module).
+- ex-lazy-invoice/ separates `invoices.mts` (exports `renderInvoice`, silent) from
+  `main.mts` (the demo), so the solution test never imports a module that prints.
+- The shake solution test builds in memory with Vite's `build()` and `write: false`,
+  so running tests never writes `dist/`. Exercise commands use `--test-timeout=20000`.
