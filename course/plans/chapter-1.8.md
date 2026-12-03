@@ -1608,3 +1608,27 @@ section relies on.)
   `TypeError: loadReport is not a function`). 1.8.4 cross-references Section 1.8.7 for
   chunks and variable specifiers in bundlers, Section 2.7.6 for code splitting and
   `lazy`. `import defer` and source-phase imports were not named.
+- 2026-12-03 (1.8.5): examples/1.8/cjs/ (price-list.cts logs `price-list: evaluating`
+  and exports `{ PRICES, priceOf }`; order-totals.mts exports `OrderRow` and
+  `sumCents`; legacy-report.cts, esm-imports-cjs.mts, point.mts and require-point.cts,
+  settings.mts (top-level `await`) with require-settings.cts (ERR_REQUIRE_ASYNC_MODULE,
+  exit code 1) and import-settings.cts (fix), cycle-a.cts/cycle-b.cts,
+  exports-reassign.cts/use-exports-reassign.cts), type-field/{commonjs,module}/where.ts,
+  broken/export-assign.cts (TS1294), broken/make-order.cts and named-from-cjs.mts
+  (TS2305), broken/type-commonjs/esm-syntax.ts. examples/tsconfig.json includes
+  `1.8/**/*.cts` and `1.8/**/*.ts`. 1.8.5 names the dual package hazard and
+  `createRequire` and points to Section 1.8.9 for the demo, and to Section 1.8.8 for
+  the tsx second-copy problem. Not named: `process.features.require_module`,
+  `require.resolve`, `__esModule`, `cjs-module-lexer`.
+- 2026-12-03 (1.8.6): examples/1.8/money-kit/ (package.json with `"."`, `"./format"`,
+  `"./legacy"` (`import` -> src/legacy.mts `builtFor = "import"`, `require` ->
+  src/legacy.cts `{ builtFor: "require" }`) and `imports` `"#internal/*"`; src/index.mts
+  exports `taxCents(netCents, rateBps)` using `#internal/round.mts`'s `divideHalfEven`;
+  src/format.mts exports `formatCents`; demo.mts prints `tax: 4.20 EUR`; resolve.mts;
+  deep-import.mts prints `deep import failed: ERR_PACKAGE_PATH_NOT_EXPORTED`;
+  conditions.mts), examples/1.8/condition-order/ (`default` first: both systems get
+  `default`), examples/1.8/hash-outside.mts (`ERR_PACKAGE_IMPORT_NOT_DEFINED`),
+  broken/no-extension.mts and broken/target.mts (TS2835, ERR_MODULE_NOT_FOUND). 1.8.6
+  glossed `node_modules`, bare specifier, subpath pattern, conditional exports,
+  self-reference and typo-squatting; named package maps once; points to Section 1.8.8
+  for shipping JavaScript and testing by package name, Section 1.8.7 for tree shaking.
