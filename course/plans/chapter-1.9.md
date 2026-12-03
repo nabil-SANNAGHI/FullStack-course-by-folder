@@ -1325,3 +1325,9 @@ section relies on.)
   `{"hits":0,"misses":2000,"evictions":1997}`; "skewed, cached at least 10x faster:
   true"; "quotes computed: 1000"; "orders collected: true". The `test` scripts carry
   `--disable-warning=ExperimentalWarning` (queryObjects warning).
+- 2026-12-03 (1.9.8): examples/1.9/clinic-unsubscribe.mts (+ -fixed, `signal`),
+  clinic-debug-log.mts (+ -fixed, last 100 rows via `shift()`; `--short` prints
+  `queryObjects(ReportRow)` counts, otherwise loops forever) and clinic-weak-value.mts
+  (+ -fixed, ids list; imports total-cache.mts). Pasted: `collected after
+  unsubscribe(): false`, `collected after abort(): true`, heap-out-of-memory grep,
+  counts 1000/2000/3000 and 100/100/100, `orders still alive: 1000` and `0`.

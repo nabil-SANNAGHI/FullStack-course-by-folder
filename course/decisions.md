@@ -5867,3 +5867,12 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   `queryObjects`, so the bench needs no warning flag. `--times` is described only.
   `npm run bench` output identical in 7 runs.
 - acme-orders/README.md and GUIDE.md section 3 gain one `npm run bench` line each.
+
+## 2026-12-03 — Section 1.9.8 clinic
+
+- The clinic shows only the main fix for each mistake in code; the alternative fix for
+  the unsubscribe leak (a `let` reference set to `undefined` after calling
+  `unsubscribe()`) was probed (`true` in five runs) and is stated in prose only. The
+  fixed files' changed lines appear as `// excerpt:` blocks, unindented under a
+  comment naming the enclosing loop. Every pasted line was identical in five runs on
+  Node.js 26.14.0.
