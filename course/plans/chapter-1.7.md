@@ -1484,6 +1484,10 @@ section relies on.)
   HTTP 200; the TC39 bullet links tc39.es/proposal-explicit-resource-management/
   instead of the github.com repository (not fetchable from the session; decision
   2026-12-03). No terms.
+- 2026-12-03 (1.7.14): 726 prose words (floor 700, ceiling 770). Solutions saved in
+  examples/1.7/solutions/ (six modules, six tests, four demos; 19 tests pass). The
+  retry-abort test asserts the rejection without a timer tick (fails fast); the
+  guided-1 demo prints the cause's name only. No terms. Chapter drafted.
 
 ### Exercise solution notes (1.7.10)
 

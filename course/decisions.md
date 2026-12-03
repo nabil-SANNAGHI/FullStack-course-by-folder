@@ -5227,3 +5227,19 @@ Key.
   Resource Management", HTTP 200 on 2026-12-03), a primary source from the same
   proposal. MDN has both a "JavaScript resource management" guide and a `using`
   reference page; the section links both in one bullet.
+
+## 2026-12-03 — Section 1.7.14 answer key
+
+- The retry-bugs solution test for an abort during the wait no longer relies on the
+  5-second test timeout: it records the outcome with `then`, aborts, lets queued
+  callbacks run (no timer tick) and asserts `rejected: Error: import cancelled`, then
+  ticks 1,000 ms and asserts one call. With bug 3 reintroduced the test fails in about
+  0.2 s (the plan's probe failed only at the timeout).
+- The guided-1 demo (ex-swallowed-error-demo.mts) prints `  cause: SyntaxError` (the
+  cause's name) instead of the 99-character `String(error.cause)` line, so pasted output
+  stays within 90 characters.
+- The retry-bugs solution keeps the plan's `settle()` helper (five awaited
+  `Promise.resolve()`) instead of adding an `onRetry` gate, so its `RetryOptions` stays
+  the starter's shape. ex-connection-leak.mts declares no `implements AsyncDisposable`
+  (not in the Part 01 TypeScript subset); the `[Symbol.asyncDispose]` method is enough.
+
