@@ -5632,3 +5632,83 @@ The author delegated the review's "Needs author decision" items to the orchestra
   a shorter content-hash sentence) A and B still need about 35 words over the 520
   ceiling, so 1.8.7's ceiling is raised by 40 to 560 in course/plans/chapter-1.8.md
   (chapter plan total 6,680). 1.8.7 lands at 554; the chapter at 6,473 (5,500-7,000).
+
+## 2026-12-03 — Chapter 1.9 plan (approved automatically)
+
+Plan: course/plans/chapter-1.9.md. Sections (book/01-javascript-typescript/): 1.9.1 Why
+this matters, objectives and prerequisites; 1.9.2 Stack, heap and garbage collection;
+1.9.3 Memory leaks and bounded caches; 1.9.4 Weak references: WeakMap, WeakSet, WeakRef
+and FinalizationRegistry; 1.9.5 Inside V8: JIT tiers, hidden classes and inline caches;
+1.9.6 Measuring performance: microbenchmarks, performance.now and warm-up; 1.9.7 Guided
+lab: a price-list LRU cache, a weak total cache and a benchmark; 1.9.8 Common mistakes
+and debugging clinic; 1.9.9 Exercises; 1.9.10 Interview questions; 1.9.11 Self-check
+quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections, as Chapter 1.5 with the
+  same 6,300 budget). No deviation from course/plans/part-01.md. The LRU cache (owned
+  by 1.9) is defined in 1.9.3 as the fix for the unbounded-map leak; memoization stays
+  Section 2.10.3's (cross-referenced; the weak total cache is "memoization keyed by an
+  object"); heap snapshots, CPU profiles and production leak hunting stay Chapter
+  4.10's (named only).
+- Determinism rules (plan section 1), because memory and speed vary: reachability is
+  shown with WeakRef probes after `collect()` (one macrotask, then `gc()` under
+  `node --expose-gc`; the wait is the specification's kept-objects rule) or with
+  `v8.queryObjects` counts; heap growth and timings are printed only as booleans with
+  wide margins (thresholds at most one fifth of the smallest probed ratio) or counts;
+  medians only behind a `--times` flag; JIT behavior only through `--trace-opt`/
+  `--trace-deopt` filtered to the demo's function names and stable words
+  (`optimization to MAGLEV`, `reason: wrong map`); heap-limit crashes only through
+  `grep -o "JavaScript heap out of memory"` (the FATAL prefix varied; bash prints an
+  `Aborted` job line with a process id outside a pipeline); FinalizationRegistry
+  callbacks never in pasted output; heap snapshots and profiles described, not pasted.
+  Each writer runs every example at least five times.
+- V8 tier names verified on v8.dev on 2026-12-03 (the Part plan's "to verify at chapter
+  time" item): Ignition (interpreter, 2016 post), Sparkplug (baseline, 2021), Maglev
+  (optimizing, Chrome M117, 2023-12-05 post), TurboFan (top tier; Turboshaft backend,
+  2025-03-25 post); all on by default in Node.js 26.14.0 (`node --v8-options`).
+  "Megamorphic" is not used (no v8.dev source found; mathiasbynens.be not reachable).
+- Every "Chapter 1.9" promise found in book/ (multi-line grep 2026-12-03: 1.1.4,
+  1.1.5, 1.1.11, 1.1.14, 1.2.2, 1.3.2, 1.3.3 (twice), 1.3.4, 1.3.6, 1.3.7, 1.3.8,
+  1.3.14, 1.5.3 (twice), 1.5.4, 1.5.5, 1.5.6, 1.5.7, 1.5.13, 1.6.3, 1.7.2, 1.7.3,
+  1.7.4, 1.7.5, 1.7.7, 1.7.9, 1.8.3, 1.8.4, 2.4.1, 2.4.2, 2.10.1) is mapped to a
+  section in the plan. Glossary reference fixes assigned: `Map` row (1.9.3 writer) and
+  "prototype" row (1.9.5 writer), "Chapter 1.9" -> section. For the Part 01 review:
+  acme-orders/src/lib/read-only-view.mts line 5 ("a cache keyed by object needs
+  WeakMap, Chapter 1.9") becomes "Section 1.9.4" (Challenge 1 builds that cache in
+  examples/1.9/exercises/ex-read-only-cache/).
+- Lab clarifications (plan section 3): `PriceList` (`ReadonlyMap<string, number>`) is
+  declared in src/lib/lru-cache.mts because the cache stays non-generic until Chapter
+  1.11 (note for the 1.11 plan: the generic `LruCache` may move `PriceList` to the
+  pricing module); src/index.mts is unchanged (its export list is a tested contract;
+  the caches are wired by Part 04); the leak regression test uses `v8.queryObjects`
+  (works under tsx) and the bench uses `--expose-gc` through
+  `"bench": "node --expose-gc src/perf/bench-pricing.mts"`; the bench never runs in
+  `npm test`. No tsconfig change (src/perf/ is under `src/**/*.mts`).
+- Lessons of the Chapter 1.1-1.8 reviews applied: four starter files or folders in
+  examples/1.9/exercises/ (ex-listener-leak, ex-lru-peek, ex-read-only-cache,
+  ex-shape-deopt); an inline-explanation table including jargon, CLI flags and V8
+  options; later-owned terms (narrowing 1.10; generics 1.11) only with the allowed
+  line; no `as` (the deopt demo changes property order, not types; no `NodeJS.Timeout`
+  or `ReturnType`: functions return a `stop` function); writers leave 10-20 words under
+  each ceiling; interview answers 72-78 words; test files never import demo modules;
+  quiz and Answer Key cite saved files only; shell notation per GUIDE.md section 3,
+  new notation glossed; tools named (tinybench 6.2.5, mitata 1.0.34) verified on the
+  npm registry.
+- Lab: creates acme-orders/src/lib/lru-cache.mts (`LruCache`, `PriceList`,
+  `CacheStats`), src/orders/total-cache.mts (`TotalCache`, `WeakMap<Order, Quote>`,
+  non-draft orders only), tests for both (including a `queryObjects` leak regression
+  test) and src/perf/bench-pricing.mts; changes package.json (`bench`). Prototype
+  probed 2026-12-03 and deleted: `npm test` 188 (baseline 184), typecheck and
+  typecheck:examples pass; `npm run bench -- --times` identical in five runs except
+  the `time:` line.
+- Budget 6,280 prose words (Part plan 6,300): 1.9.1 380, core 2,760 (560, 580, 540,
+  560, 520), lab 540, clinic 320, exercises 240, interview 1,000, quiz 140, summary
+  200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0 (V8 14.6.202.34-node.58), TypeScript 6.0.3, @types/node
+  26.6.6, tsx 4.23.15. Verified 2026-12-03 against v8.dev (maglev, sparkplug,
+  ignition-interpreter, leaving-the-sea-of-nodes, trash-talk, fast-properties,
+  elements-kinds), MDN (Memory management, WeakMap, WeakSet, WeakRef,
+  FinalizationRegistry, performance.now, Object.setPrototypeOf), tc39.es/ecma262,
+  finished-proposals.md (WeakRefs 2021, Symbols as WeakMap keys 2023) and nodejs.org/api
+  (cli, v8, perf_hooks, process). One bullet added to course/versions.md "Runtime
+  facts".

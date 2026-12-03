@@ -128,6 +128,19 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.8.13 Summary, cheat sheet and further reading (summary) -> 1.8.13-summary.md
   - 1.8.14 Answer Key (answer key) -> 1.8.14-answer-key.md
 - 1.9 Memory, Garbage Collection & Runtime Performance
+  - 1.9.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.9.01-why-this-matters.md
+  - 1.9.2 Stack, heap and garbage collection (core) -> 1.9.02-memory-and-gc.md
+  - 1.9.3 Memory leaks and bounded caches (core) -> 1.9.03-memory-leaks.md
+  - 1.9.4 Weak references: WeakMap, WeakSet, WeakRef and FinalizationRegistry (core) -> 1.9.04-weak-references.md
+  - 1.9.5 Inside V8: JIT tiers, hidden classes and inline caches (core) -> 1.9.05-v8-jit.md
+  - 1.9.6 Measuring performance: microbenchmarks, performance.now and warm-up (core) -> 1.9.06-benchmarking.md
+  - 1.9.7 Guided lab: a price-list LRU cache, a weak total cache and a benchmark (guided lab) -> 1.9.07-lab-caches-benchmark.md
+  - 1.9.8 Common mistakes and debugging clinic (debugging clinic) -> 1.9.08-debugging-clinic.md
+  - 1.9.9 Exercises (exercises) -> 1.9.09-exercises.md
+  - 1.9.10 Interview questions (interview) -> 1.9.10-interview.md
+  - 1.9.11 Self-check quiz (quiz) -> 1.9.11-quiz.md
+  - 1.9.12 Summary, cheat sheet and further reading (summary) -> 1.9.12-summary.md
+  - 1.9.13 Answer Key (answer key) -> 1.9.13-answer-key.md
 - 1.10 TypeScript Foundations: Structural Typing, Inference & Narrowing
 - 1.11 Generics & Type-Level Programming
 - 1.12 TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation
