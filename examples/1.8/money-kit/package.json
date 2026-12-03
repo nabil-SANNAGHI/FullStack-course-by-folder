@@ -1,0 +1,15 @@
+{
+  "name": "money-kit",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mts",
+    "./format": "./src/format.mts",
+    "./legacy": {
+      "import": "./src/legacy.mts",
+      "require": "./src/legacy.cts"
+    }
+  },
+  "imports": {
+    "#internal/*": "./src/internal/*"
+  }
+}

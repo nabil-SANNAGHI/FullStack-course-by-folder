@@ -1620,3 +1620,15 @@ section relies on.)
   `createRequire` and points to Section 1.8.9 for the demo, and to Section 1.8.8 for
   the tsx second-copy problem. Not named: `process.features.require_module`,
   `require.resolve`, `__esModule`, `cjs-module-lexer`.
+- 2026-12-03 (1.8.6): examples/1.8/money-kit/ (package.json with `"."`, `"./format"`,
+  `"./legacy"` (`import` -> src/legacy.mts `builtFor = "import"`, `require` ->
+  src/legacy.cts `{ builtFor: "require" }`) and `imports` `"#internal/*"`; src/index.mts
+  exports `taxCents(netCents, rateBps)` using `#internal/round.mts`'s `divideHalfEven`;
+  src/format.mts exports `formatCents`; demo.mts prints `tax: 4.20 EUR`; resolve.mts;
+  deep-import.mts prints `deep import failed: ERR_PACKAGE_PATH_NOT_EXPORTED`;
+  conditions.mts), examples/1.8/condition-order/ (`default` first: both systems get
+  `default`), examples/1.8/hash-outside.mts (`ERR_PACKAGE_IMPORT_NOT_DEFINED`),
+  broken/no-extension.mts and broken/target.mts (TS2835, ERR_MODULE_NOT_FOUND). 1.8.6
+  glossed `node_modules`, bare specifier, subpath pattern, conditional exports,
+  self-reference and typo-squatting; named package maps once; points to Section 1.8.8
+  for shipping JavaScript and testing by package name, Section 1.8.7 for tree shaking.

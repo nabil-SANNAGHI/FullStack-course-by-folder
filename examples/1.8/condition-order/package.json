@@ -1,0 +1,10 @@
+{
+  "name": "condition-order",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./esm.mts",
+      "require": "./cjs.cts"
+    }
+  }
+}

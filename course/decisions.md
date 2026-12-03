@@ -5424,3 +5424,26 @@ reading; 1.8.14 Answer Key.
   named in prose (word ceiling). `createRequire` and `require.cache` are named only.
 - Glossary: five rows at 1.8.5: "CommonJS (CJS); `require`", "`require(esm)`",
   "interop (ESM and CommonJS)", "`"type"` field (package.json)", "dual package hazard".
+
+## 2026-12-03 — Section 1.8.6 choices
+
+- Verified on the day on nodejs.org: esm.md "Mandatory file extensions" and
+  `import.meta.resolve` (Stability 1.2, returns a string synchronously); packages.md
+  (`exports` takes precedence over `main`; adding `exports` blocks unlisted paths,
+  `package.json` included, and is likely a breaking change; conditions in object order;
+  self-referencing; `#/` imports keys since v25.4.0/v24.14.0); typescript.md "Type
+  stripping in dependencies" and "Path aliases"; cli.md `--experimental-package-map`
+  (added v26.4.0, Stability 1). typescriptlang.org/tsconfig/moduleResolution: `node16`/
+  `nodenext` follow Node.js's import and require algorithms and support `exports` and
+  `imports`. `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING` re-probed in the scratch
+  folder (only the code is named in prose; no output pasted).
+- money-kit/package.json and condition-order/package.json have no `"private"` field
+  (avoids a gloss; nothing installs them). The `./legacy` conditional entry stays in
+  1.8.6 (not moved to the clinic); `createRequire` gives the `require` side in one file.
+- tsc TS2307 for a literal deep import `money-kit/src/internal/round.mts` was probed
+  (temporary file, deleted) and is named only in the deep-import.mts comment.
+- `--experimental-strip-private-modules`, the `node` condition demo and `#/` keys in
+  code were not shown (word ceiling); the `node` and `types` conditions are named.
+- Glossary: five rows at 1.8.6: "module specifier", "module resolution (runtime)",
+  "package.json `exports`" (conditional exports and subpath patterns inside it),
+  "package.json `imports` (`#` specifiers)", "self-reference (packages)".
