@@ -5838,3 +5838,32 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   MDN Performance.now (Date.now follows clock adjustments; not limited to 1 ms),
   nodejs.org cli (`--cpu-prof` stable since v22.4.0 / v20.16.0), npm registry
   (tinybench 6.2.5, mitata 1.0.34).
+
+## 2026-12-03 — Section 1.9.7 choices
+
+- `npm test` output: with the `queryObjects` leak test, `npm test` printed
+  `(node:<pid>) ExperimentalWarning: v8.queryObjects() is an experimental feature ...`
+  among the test lines on Node.js 26.14.0 (the test runner forwards the child's
+  stderr). Both `test` and `test:compiled` scripts now start
+  `tsx --disable-warning=ExperimentalWarning` (tsx passes the option to every test
+  process; the warning line disappears). It hides every ExperimentalWarning in test
+  runs, stated in the text. Remove the flag once Node.js stops printing the warning
+  (the docs already call `queryObjects` stable since 25.4.0).
+- Tests: 5 for lru-cache, 3 for total-cache (plan prototype had 3 + 1); `npm test` 184
+  -> 192. The leak test checks `queryObjects(Order)` is +1000 while the orders are
+  held (inside a helper) and back to the start afterwards, so a wrong class or a
+  `Map` swap fails it.
+- `LruCache` (src/lib/lru-cache.mts) adds `delete(key): boolean` beyond 1.9.3's
+  example and drops its `has`; capacity must be a positive safe integer.
+- `TotalCache` caches placed and cancelled orders (cancel() works on drafts, and
+  addLine refuses on any non-draft); the quote is locked at the first read after
+  leaving draft (header comment states the policy).
+- Bench (src/perf/bench-pricing.mts): price lists of 1,000 SKUs (5,000 made a run take
+  about 6 s); skewed workload (t1/t2 99 of 100 lookups, every hundredth t3/t4/t5 in
+  turn) gives loads 22, hits 1978, misses 22, evictions 19; cyclic over capacity + 1
+  gives 0 hits, 2000 misses, 1997 evictions. "cached at least 10x faster" from medians
+  (ratios 71-80x in ten `--times` runs, so 10x is under one fifth). The memory check
+  uses WeakRef probes (10 of the 1,000 orders) after a macrotask and `gc()`, not
+  `queryObjects`, so the bench needs no warning flag. `--times` is described only.
+  `npm run bench` output identical in 7 runs.
+- acme-orders/README.md and GUIDE.md section 3 gain one `npm run bench` line each.

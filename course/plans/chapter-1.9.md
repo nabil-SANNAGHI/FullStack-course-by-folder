@@ -1316,3 +1316,12 @@ section relies on.)
   slower: true"; cold-benchmark-fixed "cache misses: 221", "cached version at least 2x
   faster: false". cold-benchmark.mts output varies (27/30 `true`) and is not pasted.
   Every file accepts `--times` (raw ms, described only).
+- 2026-12-03 (1.9.7): acme-orders has src/lib/lru-cache.mts (`LruCache` with `get`,
+  `set`, `getOrLoad`, `delete`, `keys`, `stats`, `size`; `PriceList`, `CacheStats`),
+  src/orders/total-cache.mts (`TotalCache(pricer)`, `computed`, `quoteFor(order)`;
+  placed and cancelled orders cached), their tests (5 + 3; `npm test` 192) and
+  src/perf/bench-pricing.mts. Pasted bench lines: skewed loads 22, stats
+  `{"hits":1978,"misses":22,"evictions":19}`; cyclic loads 2000, stats
+  `{"hits":0,"misses":2000,"evictions":1997}`; "skewed, cached at least 10x faster:
+  true"; "quotes computed: 1000"; "orders collected: true". The `test` scripts carry
+  `--disable-warning=ExperimentalWarning` (queryObjects warning).
