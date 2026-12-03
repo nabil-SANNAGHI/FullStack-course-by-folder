@@ -5179,3 +5179,14 @@ Key.
   empty stderr), so the text says "printed no warning" without explaining why.
 - `toLogEntry` caps the cause-chain depth at 5 (a cyclic cause would recurse forever);
   `causeChain` in clinic-inspect uses the same cap.
+
+## 2026-12-03 — Section 1.7.10 (exercises)
+
+- `withConnection(connect, work)` takes an injected `connect` (the plan said
+  `withConnection(work)`) so tests choose a connection whose close fails.
+- Independent 1 overlaps Section 1.7.4's csv-lines.mts, which already has
+  `requireAll`; the exercise therefore parses a whole `sku,quantity` file (blank lines
+  skipped, empty file allowed) instead of one line at a time.
+- The retry starter defines no `ValidationError` (noUnusedLocals rejects an unused
+  class); the reader adds it. Exercise solutions are self-contained (own small error
+  classes) rather than importing examples/1.7/app-error.mts.

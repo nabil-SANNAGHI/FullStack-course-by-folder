@@ -1454,3 +1454,178 @@ section relies on.)
   stopped (1 saved): could not save A-1002`; `importFromSupplier` with `await using
   _lease` and `return await`). Test names quoted in the section's outputs; `npm test`
   178. Clinic item 1 (early release without `return await`) is cited from Step 6.
+- 2026-12-03 (1.7.10): 219 prose words (ceiling 240). Exercise titles: "Guided: a
+  catch that hides bugs", "Guided: a cancellable quote", "Independent: order lines",
+  "Independent: report sources", "Challenge: retry bugs", "Challenge: keep both
+  errors". Four starters kept in examples/1.7/exercises/; solutions probed in
+  throwaway files and deleted (notes below). Deviations from the 1.7.10 plan bullet:
+  `withConnection(connect, work)` takes an injected `connect` so tests choose a failing
+  close; the retry starter has no `ValidationError` class (noUnusedLocals), the
+  solution adds it; Independent 1 overlaps Section 1.7.4's csv-lines.mts (which has a
+  `requireAll`), so it parses a whole `sku,quantity` file, skips blank lines and
+  handles an empty file; solutions are self-contained (own small error classes, no
+  import of ../app-error.mts).
+
+### Exercise solution notes (1.7.10)
+
+Each solution was probed on 2026-12-03 with Node.js 26.14.0 in throwaway files under
+examples/1.7/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the four starters, every line at most 90 characters, no non-ASCII
+characters. The 1.7.14 writer recreates and reruns them (each file starts with
+`// file: examples/1.7/solutions/<name>`; solution modules only export, demos live in
+`*-demo.mts` and wrap their work in `async function main()` (no top-level `await`,
+Chapter 1.8); tests never import a demo). `node --test --test-timeout=5000
+examples/1.7/solutions/*.test.mts`: 19 tests, 19 pass, 0 fail, three runs identical
+(durations vary). Each demo run five times, identical md5. Starters (kept,
+type-checked, each starts with `// file:` then a "Starter for the exercise ..."
+comment; each run five times with identical output):
+
+```text
+$ node examples/1.7/exercises/ex-swallowed-error.mts
+malformed: { currency: 'EUR', taxRate: 0.2 }
+valid:     { currency: 'EUR', taxRate: 0.2 }
+$ node examples/1.7/exercises/ex-abortable-quote.mts
+Error: quote for MUG-1 timed out after 20 ms
+quote finished anyway: MUG-1
+$ node examples/1.7/exercises/ex-retry-bugs.mts
+delays: 100 200 400 800 1600 (maxMs 1000)
+failed: TransientError: supplier busy (call 1)
+calls: 1
+$ node examples/1.7/exercises/ex-connection-leak.mts
+Error: close failed
+```
+
+Starter shapes. ex-swallowed-error.mts: `interface TenantSettings { readonly currency:
+string; readonly taxRate: number }`, `defaults` EUR 0.2; `loadTenantSettings(json)`
+does `const raw = JSON.parse(json)` (comment glosses `any`, Chapter 1.10) and returns
+`{ currency: raw.currency, taxRate: raw.taxes.rate }` (typo: the field is `tax`) inside
+`try`, with `catch { return defaults; }`; inputs `'{"currency": "USD",'` and
+`'{"currency": "USD", "tax": {"rate": 0.07}}'`. ex-abortable-quote.mts: `prices` Map
+MUG-1 1250 (cents); `fetchQuote(sku)` resolves in a 50 ms global `setTimeout` after
+logging `quote finished anyway: ${sku}`; `quoteWithin(sku, ms)` races it against a
+`new Promise<number>((_resolve, reject) => ...)` timer (Section 1.6.5); `main` uses
+20 ms. ex-retry-bugs.mts: `TransientError` (own `name`); `RetryOptions { attempts,
+baseMs, maxMs, signal, random }`; non-abortable `sleep(ms)`; `retryDelay(retry,
+options)` = `Math.round(baseMs * 2 ** (retry - 1) * (0.5 + random() / 2))` (bug 1: no
+`Math.min` with `maxMs`); `retry(operation: () => Promise<string>, options)` loops
+with `try { return operation(); }` (bug 4: no `await`), `catch` stores `lastError`
+and sleeps for every error (bug 2), never checks the signal and sleeps without it
+(bug 3), then `throw lastError`; `main`: attempts 5, base 100, max 1000, random `() =>
+1`, `flaky` throws `TransientError(`supplier busy (call ${calls})`)` on calls 1-2.
+Bugs 2 and 3 show only once bug 4 is fixed. ex-connection-leak.mts: `class
+FakeConnection` with `#closeFails`, `query(sql)` (throws `Error("query failed")` for
+`""`, else 3), `close()` (throws `Error("close failed")` when `#closeFails`);
+`withConnection(connect, work)` = `const connection = await connect(); try { return
+await work(connection); } finally { await connection.close(); }`.
+
+- Guided 1, ex-swallowed-error.mts + test + demo: own `ValidationError extends Error`
+  (`name`); same `try`, typo fixed (`raw.tax.rate`); `catch (error: unknown)`: `if
+  (error instanceof SyntaxError) throw new ValidationError("tenant settings are not
+  valid JSON", { cause: error }); throw error;`. Demo (starter inputs; prints
+  `String(error)` and `  cause:` with `String(error.cause)` when `error instanceof
+  Error`):
+  ```text
+  ValidationError: tenant settings are not valid JSON
+    cause: SyntaxError: Expected double-quoted property name in JSON at position 19 (line 1 column 20)
+  settings: { currency: 'USD', taxRate: 0.07 }
+  ```
+  (the cause line is 99 characters: fold it or print `error.cause.name` only if the
+  Answer Key pastes it.) Tests: "reads valid settings" (deepEqual USD 0.07);
+  "malformed JSON becomes a ValidationError with the SyntaxError as cause"
+  (`assert.throws` with a predicate `error instanceof ValidationError && error.cause
+  instanceof SyntaxError`); "any other error is rethrown unchanged" (input `"null"`,
+  valid JSON, so reading `null.currency` throws; `assert.throws(..., TypeError)`). 3
+  pass. Mutation probes: the starter's catch-all (typo fixed) fails tests 2 and 3;
+  the typo kept fails test 1.
+- Guided 2, ex-abortable-quote.mts + test + demo: `fetchQuote(sku, signal:
+  AbortSignal)` has the shape of abortable.mts's `sleep` (reject at once if
+  `signal.aborted`; `onAbort` clears the timer and rejects with `signal.reason`; the
+  timer removes the listener, then resolves the price; `addEventListener("abort",
+  onAbort, { once: true })`). `quoteWithin(sku, ms, signal?)`: `const timeout = new
+  AbortController()`; a global `setTimeout` aborts it after `ms` with `new
+  Error(`quote for ${sku} timed out after ${ms} ms`)`; `signals = signal ===
+  undefined ? [timeout.signal] : [signal, timeout.signal]`; `try { return await
+  fetchQuote(sku, AbortSignal.any(signals)); } finally { clearTimeout(timer); }`. Demo
+  (limits 20 then 100 ms, real timers, order only):
+  ```text
+  Error: quote for MUG-1 timed out after 20 ms
+  price: 1250
+  ```
+  (no `quote finished anyway` line). Tests, each with `t.mock.timers.enable({ apis:
+  ["setTimeout"] })`: "on time: the price, and no listener left on the signal"
+  (`fetchQuote` with a controller's signal, `tick(50)`, 1250, then
+  `getEventListeners(caller.signal, "abort").length` 0, from node:events, Section
+  1.7.9); "timed out: rejects, and the supplier's timer is cleared" (spy `const clear
+  = t.mock.method(globalThis, "clearTimeout")` created after `enable`, gloss spy
+  Chapter 10.2; `quoteWithin("MUG-1", 20)`, `tick(20)`, rejects with the message,
+  `clear.mock.callCount()` 2: fetchQuote's timer, then quoteWithin's); "caller
+  aborted: rejects with the caller's reason" (limit 100, `tick(10)`,
+  `abort(new Error("user left the page"))`). 3 pass. Mutation probes: without
+  `removeEventListener` test 1 fails (actual 1, expected 0); without either
+  `clearTimeout` test 2 fails (actual 1, expected 2). The tests alone could not see the
+  leaked timer or listener; the listener count and the spy are what catch them.
+- Independent 1, ex-order-lines.mts + test (no demo): own `ValidationError`;
+  `interface OrderLine { readonly sku; readonly quantity }`; `type LineResult` = `{ ok:
+  true; line } | { ok: false; error: ValidationError }` (readonly, comment "concrete
+  until Chapter 1.11 makes it generic"); `parseOrderLines(csv)`: `for (const [index,
+  text] of csv.split("\n").entries())`, skip `text.trim() === ""`, `lineNo = index +
+  1`, `const [sku = "", quantityText = ""] = text.split(",")`; errors `line ${lineNo}:
+  no SKU` and `line ${lineNo}: bad quantity "${quantityText}"` (not a positive
+  integer). `requireAll(results)` as csv-lines.mts: `AggregateError(errors, `${n} of
+  ${total} lines invalid`)`. Tests: "an all-good file gives every line"
+  (`"MUG-1,3\nTEE-2,1\n"`); "two bad lines: one AggregateError naming both"
+  (`"MUG-1,3\nTEE-2,-1\n,2\nCAP-4,1"`: message `2 of 4 lines invalid`, errors
+  `ValidationError: line 2: bad quantity "-1"` and `ValidationError: line 3: no SKU`);
+  "an empty file gives no lines and no error" (`[]` both). 3 pass.
+- Independent 2, ex-report-sources.mts + test (no demo): `interface Source extends
+  Disposable { readonly name: string }`; `type Open = (name: string) => Source`;
+  `openReportSources(names, open): DisposableStack` = `using stack = new
+  DisposableStack(); for (const name of names) stack.use(open(name)); return
+  stack.move();`. Tests with `recorder(log)` (throws `cannot open ${name}` for
+  "bad", logs `open <name>`, dispose logs `close <name>`): "success: all open until
+  the caller disposes, then closed in reverse" (inside a `{ using _sources = ... }`
+  block: three opens; after it `close prices`, `close stock`, `close orders`); "the
+  third open fails: the first two are closed at once" (`assert.throws` message
+  `cannot open bad`; log `open orders`, `open stock`, `close stock`, `close orders`).
+  2 pass. Mutation probe: `return stack` without `move()` fails test 1.
+- Challenge 1, ex-retry-bugs.mts + test + demo: own `TransientError` and
+  `ValidationError`; `sleep(ms, signal)` copied from abortable.mts; fix 1
+  `Math.min(baseMs * 2 ** (retry - 1), maxMs)`; loop starts with
+  `options.signal.throwIfAborted()` (fix 3); `return await operation()` (fix 4);
+  `catch`: `if (!(error instanceof TransientError) || options.signal.aborted) throw
+  error;` (fixes 2, 3); sleeps only `if (attempt < options.attempts)`, with the signal
+  (fix 3). Demo (baseMs 20 so the real waits are 20 and 40 ms; delays line computed
+  with base 100):
+  ```text
+  delays: 100 200 400 800 1000 (maxMs 1000)
+  result: page 1
+  calls: 3
+  ```
+  Tests: options attempts 5, base 100, max 1000, random `() => 1`; `failing(...errors)`
+  (throws each error in turn, then `"page 1"`, counts `calls`); `settle()` awaits
+  `Promise.resolve()` five times so the retry reaches its next `setTimeout` before a
+  tick (the 1.7.14 writer may use retry-page.test.mts's gate instead if it adds an
+  `onRetry`). "waits are capped at maxMs" (100 200 400 800 1000); "a rejection is
+  retried until the third call succeeds" (mock timers, ticks 100 and 200, 3 calls);
+  "a ValidationError is not retried" (1 call); "an abort during the wait stops the
+  retries" (mock timers, abort `new Error("import cancelled")` during the first wait,
+  rejects with it, `tick(1000)`, 1 call). 4 pass. Mutation probes, one bug at a time:
+  bug 1 fails test 1; bug 2 fails test 3 (it then sleeps a real 100 ms); bug 3
+  (no signal checks, non-abortable sleep) fails test 4 only by the 5,000 ms test
+  timeout; bug 4 fails tests 2 and 4.
+- Challenge 2, ex-connection-leak.mts + test + demo: `FakeConnection` gains `#log:
+  string[]` (constructor `(closeFails, log)`; `close()` pushes `"close"` first) and
+  `async [Symbol.asyncDispose]() { await this.close(); }`; `withConnection` = `await
+  using connection = await connect(); return await work(connection);`. Demo (both
+  fail; prints `String(error)` and, for a `SuppressedError`, `  error:` and
+  `  suppressed:`):
+  ```text
+  SuppressedError: An error was suppressed during disposal
+    error: Error: close failed
+    suppressed: Error: query failed
+  ```
+  Tests via `run(closeFails, sql, log)` (work logs `"work"`): "success: the result,
+  then close" (3; log `work`, `close`); "work fails: its error, and the connection is
+  still closed"; "close fails: the close error"; "both fail: a SuppressedError keeps
+  both" (`error.error` close failed, `error.suppressed` query failed). 4 pass.
+  Mutation probe: the starter's `try`/`finally` fails test 4 only.
