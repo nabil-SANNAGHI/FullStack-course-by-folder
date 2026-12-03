@@ -5217,3 +5217,13 @@ Key.
   their quoted output is unchanged.
 - Q1's second function throws in `try` and returns in `finally` (the plan said "one
   whose `finally` returns"), so the quiz shows that such a return also drops an error.
+
+## 2026-12-03 — Section 1.7.13 further reading
+
+- The plan's TC39 bullet named github.com/tc39/proposal-explicit-resource-management.
+  That page could not be fetched from the writing session (the session's proxy refuses
+  github.com repository pages), so the bullet links the proposal's specification text
+  at https://tc39.es/proposal-explicit-resource-management/ ("ECMAScript Explicit
+  Resource Management", HTTP 200 on 2026-12-03), a primary source from the same
+  proposal. MDN has both a "JavaScript resource management" guide and a `using`
+  reference page; the section links both in one bullet.

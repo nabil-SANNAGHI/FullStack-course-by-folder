@@ -1479,6 +1479,11 @@ section relies on.)
   examples/1.7/quiz/which-to-retry.mts (question 3) and
   examples/1.7/broken/lease-unread.mts (question 8, TS6133). See "Quiz answer notes
   (1.7.12)". No terms.
+- 2026-12-03 (1.7.13): 181 prose words (ceiling 200). examples/1.7/cheat-sheet.mts
+  (eight rules, output identical over six runs). Further reading: seven bullets, all
+  HTTP 200; the TC39 bullet links tc39.es/proposal-explicit-resource-management/
+  instead of the github.com repository (not fetchable from the session; decision
+  2026-12-03). No terms.
 
 ### Exercise solution notes (1.7.10)
 
