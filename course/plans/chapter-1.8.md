@@ -1590,3 +1590,11 @@ section relies on.)
   and `fold`. examples/1.8/counter.mts exports `count`, `increment`, `reset` and prints
   nothing. The runtime TypeError for assigning an import comes from running
   broken/assign-import.mts (see course/decisions.md, "Section 1.8.2 choices").
+- 2026-12-03 (1.8.3): demo folders examples/1.8/order/ (shared.mts logs `shared:
+  evaluating` and exports `label`), tla/, cycle/ (orders.mts exports `DEFAULT_CURRENCY`
+  and `describeOrder`; pricing.mts reads it at top level; main.mts crashes with
+  `ReferenceError: Cannot access 'DEFAULT_CURRENCY' before initialization`, exit code
+  1; main-other-order.mts prints `order total 42.50 EUR`) and cycle-fixed/ (currency.mts
+  holds the constant). examples/1.8/broken/tla.cts exists (TS1309). 1.8.3 glossed
+  module map, module graph, entry module and `$PWD` (sed deletes it from paths), and
+  named madge once; `import()` was glossed in an instances.mts comment (Section 1.8.4).

@@ -5346,3 +5346,30 @@ reading; 1.8.14 Answer Key.
   star-main).
 - examples/1.8/counter.mts exports `reset()` as the step-7 fix; later sections may reuse
   counter.mts (exports `count`, `increment`, `reset`; prints nothing).
+
+## 2026-12-03 — Section 1.8.3 choices
+
+- MDN's Guide "JavaScript modules" (checked 2026-12-03) now names the phases "module
+  graph building, linking, and evaluation" (section "Language versus host
+  responsibilities"); the section uses the plan's plain words construct, link, evaluate
+  without quoting MDN (word ceiling). Its "Top-level await" section confirms that
+  independent sibling modules keep evaluating, as the tla/ demo shows.
+- Top-level `await` in a `.cts` file: Node.js 26.14.0 prints `SyntaxError: await is only
+  valid in async functions and the top level bodies of modules` (after a "Failed to load
+  the ES module" warning, filtered out by the grep), and tsc reports TS1309 "The current
+  file is a CommonJS module and cannot use 'await' at the top level." The file lives in
+  examples/1.8/broken/tla.cts because examples/tsconfig.json does not include `.cts`
+  files until Section 1.8.5, and it fails tsc on purpose.
+- The never-settling demo examples/1.8/stuck.mts has its title comment on line 1, so the
+  warning names line 2 (`stuck.mts:2`), not line 1 as in the plan's probe.
+- The module-map demo (instances.mts) uses `import()` with `string` variables
+  (`unknown` results) so tsc does not try to resolve the query string; `import()` is
+  glossed in a code comment with a forward reference to Section 1.8.4.
+- Cycle detection: madge named in one sentence ("The npm package madge finds cycles");
+  no claim about Vite 8 warnings (not probed here; left to 1.8.7/1.8.9 if needed).
+- No `::: version` callout in 1.8.3: the 1.8.1 box already states top-level `await` as
+  ES2022; the glossary row records Node.js 14.8.0 (unflagged, esm.md history) and the
+  exit code 13 (esm.md "Top-level await").
+- Glossary: three rows at 1.8.3 (circular dependency (modules), module evaluation
+  order, top-level `await`); the `async`/`await` and explicit resource management rows
+  now say "Section 1.8.3".
