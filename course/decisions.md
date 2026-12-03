@@ -5526,3 +5526,16 @@ reading; 1.8.14 Answer Key.
 - `git check-ignore -v` from acme-orders/ prints `.gitignore:3:dist/` (the plan expected
   `../.gitignore:3:dist/`); the real line is pasted.
 - acme-orders/README.md and GUIDE.md section 3 gain one `npm run build:core` line each.
+
+## 2026-12-03 — Section 1.8.9 choices
+
+- The clinic's inspection example is examples/1.8/dual/inspect.mts, not
+  examples/1.8/clinic-inspect.mts (the plan allows renaming): `"dual-demo"` resolves
+  only inside dual/ (self-reference), and comparing `import.meta.resolve` with
+  `require.resolve` there diagnoses the clinic's own hazard.
+- The fixed dual package lives in examples/1.8/dual-fixed/ (package name `dual-fixed`,
+  no errors.cts); the re-export alternative is not shown (unprobed).
+- The source-map mistake reuses examples/1.8/sourcemap/ from Section 1.8.7 and adds
+  only `NODE_OPTIONS`; `--trace-require-module=all` is demonstrated on
+  cjs/legacy-report.cts, a real CommonJS caller, because Node.js labels a
+  `createRequire` caller "CommonJS module" in that warning, which would confuse.

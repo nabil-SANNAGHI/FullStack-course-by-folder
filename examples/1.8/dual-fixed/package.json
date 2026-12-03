@@ -1,0 +1,10 @@
+{
+  "name": "dual-fixed",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./errors.mts",
+      "require": "./errors.mts"
+    }
+  }
+}

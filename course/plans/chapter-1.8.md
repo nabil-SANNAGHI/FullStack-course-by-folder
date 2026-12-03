@@ -1655,3 +1655,10 @@ section relies on.)
   `grep -o` (GUIDE.md); named CSV injection (Chapter 8.2). The clinic and exercises may
   reuse `node src/cjs-consumer.cts` and the `dist/core` checks.
 
+- 2026-12-03 (1.8.9): examples/1.8/clinic-commonjs-habits.mts (+ -fixed.mts, which
+  `createRequire`s cjs/price-list.cts), dual/ (package.json `dual-demo`, errors.mts,
+  errors.cts, hazard.mts `false false`, inspect.mts), dual-fixed/ (both conditions ->
+  errors.mts; `true true`). The clinic glossed `NAME=value command`, `NODE_OPTIONS` and
+  `require.resolve`; showed `--trace-require-module=all` on cjs/legacy-report.cts (its
+  warning still says "experimental"). The tsx second-copy clause points to Section
+  1.8.8. Exercises may reuse dual/ (for example, a re-export fix in errors.cts).
