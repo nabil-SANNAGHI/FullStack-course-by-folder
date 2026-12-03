@@ -1,0 +1,10 @@
+{
+  "name": "dual-demo",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./errors.mts",
+      "require": "./errors.cts"
+    }
+  }
+}

@@ -5,8 +5,8 @@
 // a fixed amount off, then a percentage rounded half to even.
 import { BASIS_POINTS_PER_UNIT, money, roundHalfEven } from "../domain/money.mts";
 import type { Money } from "../domain/money.mts";
-import { pipe } from "../lib/pipe.mts";
-import type { AmountStep } from "../lib/pipe.mts";
+import { pipe } from "#lib/pipe.mts";
+import type { AmountStep } from "#lib/pipe.mts";
 
 export interface PricedLine {
   readonly sku: string;

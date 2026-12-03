@@ -1,0 +1,11 @@
+{
+  "name": "units-kit",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mts",
+    "./format": "./src/format.mts"
+  },
+  "imports": {
+    "#internal/*": "./src/internal/*"
+  }
+}

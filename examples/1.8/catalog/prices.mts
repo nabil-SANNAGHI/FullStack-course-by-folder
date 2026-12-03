@@ -11,7 +11,7 @@ export const products: readonly Product[] = [
   { sku: "HAT-2", name: "Hat", priceCents: 1999 },
 ];
 
-// Not exported: private to this file. Rounds half to even (Section 1.4.8).
+// Not exported: private to this file. Rounds half to even (Section 1.4.5).
 function roundToCents(value: number): number {
   const floor = Math.floor(value);
   const rest = value - floor;

@@ -99,6 +99,19 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   `build.target: "node22"` lowers `await using`, `"node24"`/`"node26"` keep it.
   TypeScript 6.0.3 (module nodenext) reports TS2835, TS1543/TS1544, TS1286 and TS1294
   for the module rules the chapter teaches.
+- Memory and engine on 26.14.0 (checked 2026-12-03, Chapter 1.9 plan): V8
+  14.6.202.34-node.58; `node --v8-options` shows `--sparkplug`, `--maglev`,
+  `--turbofan` and `--turboshaft` on and `--minor-ms` and `--conservative-stack-scanning`
+  off by default; `--trace-opt`/`--trace-deopt` name the targets `MAGLEV`, `TURBOFAN`
+  and `TURBOFAN_JS` (V8 options have no stability guarantee, nodejs.org/api/cli).
+  `--expose-gc` adds a global `gc()` (typed `NodeJS.GCFunction | undefined` by
+  @types/node 26.6.6); `v8.queryObjects` is stable since v25.4.0 and counts live
+  instances after a full collection, also under tsx; `--max-old-space-size=32` with an
+  unbounded `Map` aborts with "JavaScript heap out of memory". ECMAScript: WeakRefs
+  (`WeakRef`, `FinalizationRegistry`) 2021, Symbols as WeakMap keys 2023
+  (tc39/proposals finished-proposals.md). V8 tiers per v8.dev: Ignition (interpreter),
+  Sparkplug (baseline, 2021), Maglev (optimizing, Chrome M117, 2023), TurboFan
+  (Turboshaft backend, 2025).
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 

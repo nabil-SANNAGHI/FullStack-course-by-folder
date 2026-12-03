@@ -129,6 +129,7 @@ npm run typecheck           # tsc for src/ and web/
 npm run dev:web             # start the web app; open the URL Vite prints
 npm run build:web           # production build into web/dist/
 npm run build:web:profiling # production build with the React Profiler enabled
+npm run build:core          # bundle the core (src/index.mts) into dist/core/
 ```
 
 Each lab in the book says which files it changes; `git log` shows the commit that

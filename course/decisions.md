@@ -5447,3 +5447,268 @@ reading; 1.8.14 Answer Key.
 - Glossary: five rows at 1.8.6: "module specifier", "module resolution (runtime)",
   "package.json `exports`" (conditional exports and subpath patterns inside it),
   "package.json `imports` (`#` specifiers)", "self-reference (packages)".
+
+## 2026-12-03 — Section 1.8.7 choices
+
+- Verified on the day on vite.dev: config/build-options (`build.target` default
+  `'baseline-widely-available'` = chrome111, edge111, firefox114, safari16.4, ios16.4,
+  transformed with Oxc; `build.sourcemap` `boolean | 'inline' | 'hidden'`, default
+  `false`; `build.minify` default `'oxc'`, no whitespace minification for lib `es`;
+  `build.rolldownOptions`, `build.rollupOptions` deprecated alias; `build.lib` shape)
+  and guide/build (library mode "browser-oriented", tsdown or Rolldown for non-browser
+  libraries; "does not cover polyfills"); nodejs.org/api/cli `--enable-source-maps`.
+  `npx vite build --help` (8.3.8) lists `--target`, `--minify`, `--sourcemap`; the
+  what-ifs use `--minify` and `--target` on the command line, which override the
+  config (runs show it).
+- Determinism: Vite's file lines and content hashes are identical across rebuilds and
+  from a second copy of the repository at another absolute path (the module comments
+  in the output are cwd-relative); every pasted block starts with its own build, and
+  the blocks give identical output in forward and reverse order (checked five times).
+  The varying `built in` time is dropped with `grep dist/`.
+- Examples: split/ (totals.mts has an unused `averageCents` so the realistic demo also
+  shows tree shaking, matching Figure 1.8.2), shaking/, shaking-false/ (the mistake) and
+  shaking-listed/ (the fix) as copies rather than a what-if inside shaking/, because
+  `sideEffects` is read from the nearest package.json of the module; sourcemap/ (the
+  clinic, Section 1.8.9, can reuse it), lowering/, variable-import/. `sideEffects`
+  array paths are relative to the package.json that holds them (probe: `"./register.mts"`,
+  `"register.mts"` and `"*register.mts"` kept the module; `"./lib/register.mts"` did
+  not). A template-literal specifier (`./lib/${name}.mts`) made every matching file a
+  chunk through a Rolldown helper; a plain variable was left as written; only the latter
+  is shown (Section 1.8.4's promise).
+- Finding for the author (not in the book): with Vite 8.3.8, a module-top-level `using`
+  or `await using` declaration is emitted as `var` when the target supports the syntax
+  (node24/node26), so the resource is never disposed (probe: "lease released" missing
+  from the bundle's output; with `node22` the `usingCtx` helper disposes correctly;
+  inside a function the declaration is kept and disposed). lowering/ therefore puts
+  `await using` inside a function. Relevant to Section 1.8.3 (top-level `await using`
+  in scripts) and to the lab (src/ has none at top level); the Part 01 review decides
+  whether the book should mention it.
+- Glossary: "bundle" and "chunk" moved from 2.7.6 to 1.8.7 (meaning kept: the file or
+  files a build tool such as Vite makes from your modules; one of several output files,
+  each dynamic `import()` target its own chunk, downloaded or loaded on first use, code
+  splitting Section 2.7.6), adding what 1.8.7 teaches. New rows: bundler, tree shaking,
+  `sideEffects` field (package.json), source map. No "library mode" row (glossed inside
+  the bundler row). Book text of Part 02 is unchanged; for the Part 01 review: Section
+  2.7.6 lines 12-15 need "(see Section 1.8.7)" after the bundle/chunk definitions,
+  "bundling: Chapter 1.8" -> "Section 1.8.7" and "`import()` target (Chapter 1.8)" ->
+  "Section 1.8.4"; Section 2.1.7 line 13 "(see Chapter 1.8)" -> "(see Section 1.8.7)".
+- Not named (word ceiling): `build.outDir`, `build.rolldownOptions` and
+  `chunkFileNames` (the lab introduces them), `/* @__PURE__ */`, `'inline'` maps.
+  `npx` is glossed here ("runs a tool installed in `node_modules`").
+
+## 2026-12-03 — Section 1.8.8 choices
+
+- Lab as planned (no deviation from course/plans/chapter-1.8.md). Public API: the
+  prototype's 13 runtime exports (`AppError`, `ImportError`, `KeyedLock`, `Order`,
+  `ValidationError`, `addMoney`, `createPricer`, `exportOrdersCsv`, `formatMoney`,
+  `importFromSupplier`, `importOrders`, `money`, `parseMoney`) plus the types `Money`,
+  `OrderSnapshot`, `OrderStatus`, `PricedLine`, `Pricer`, `PricerDeps`, `PricingPolicy`,
+  `Quote`, `ImportOptions`, `FeedPage`, `SupplierFeed`, `ErrorCode`. Nothing added for
+  Part 04 (`createTenantOrderNumbers`, `createSupplierFeed`): the export-name test
+  makes adding them a deliberate later change.
+- export-csv.mts quotes on `/[",\r\n]/` (RFC 4180 lists CR and LF) and ends lines with
+  `\n`, not RFC 4180's CRLF (a code comment says so). CSV injection is named in the
+  lab's "does not solve" paragraph (Chapter 8.2), not neutralized.
+- Tests: 6 new (src/index.test.mts 4, src/orders/export-csv.test.mts 2): 178 -> 184.
+  The CommonJS consumer prints a header line produced through the required API
+  (`exportOrdersCsv([])`), so no class is constructed through `unknown`.
+- Bundle smoke test in the text: `node -e` requires dist/core/index.js and prints the
+  CSV header (also proves the chunk loads through `require(esm)`), instead of
+  `typeof core.exportOrdersCsv`; the lazy import is shown with `grep -o` rather than
+  `grep -n`, whose line number grows with the core; `npm run build:web` is shown as
+  `exit code: 0` rather than a file count. The build:core output is pasted once with
+  "sizes and time vary as the core grows".
+- Vite 8.3.8 top-level `using` issue (1.8.7 choices): src/ has no top-level `using` or
+  `await using` (the only one is inside `importFromSupplier`); the bundle keeps it
+  (`grep -c "await using"` 1) and disposes it (scratch check: the bundle's
+  `importFromSupplier` released the lock, `isLocked` false after the import). Not
+  mentioned in the book (the Part 01 review decides).
+- `git check-ignore -v` from acme-orders/ prints `.gitignore:3:dist/` (the plan expected
+  `../.gitignore:3:dist/`); the real line is pasted.
+- acme-orders/README.md and GUIDE.md section 3 gain one `npm run build:core` line each.
+
+## 2026-12-03 — Section 1.8.9 choices
+
+- The clinic's inspection example is examples/1.8/dual/inspect.mts, not
+  examples/1.8/clinic-inspect.mts (the plan allows renaming): `"dual-demo"` resolves
+  only inside dual/ (self-reference), and comparing `import.meta.resolve` with
+  `require.resolve` there diagnoses the clinic's own hazard.
+- The fixed dual package lives in examples/1.8/dual-fixed/ (package name `dual-fixed`,
+  no errors.cts); the re-export alternative is not shown (unprobed).
+- The source-map mistake reuses examples/1.8/sourcemap/ from Section 1.8.7 and adds
+  only `NODE_OPTIONS`; `--trace-require-module=all` is demonstrated on
+  cjs/legacy-report.cts, a real CommonJS caller, because Node.js labels a
+  `createRequire` caller "CommonJS module" in that warning, which would confuse.
+
+## 2026-12-03 — Section 1.8.10 choices
+
+- Starters print their bug without a stack trace: ex-esm-config.mts catches and prints
+  `String(error)`; ex-cycle/main.mts enters the graph with `await import()` inside
+  `try`/`catch`, so the TDZ error is printed, not thrown (a static import's error
+  cannot be caught by the importing module).
+- ex-lazy-invoice/ separates `invoices.mts` (exports `renderInvoice`, silent) from
+  `main.mts` (the demo), so the solution test never imports a module that prints.
+- The shake solution test builds in memory with Vite's `build()` and `write: false`,
+  so running tests never writes `dist/`. Exercise commands use `--test-timeout=20000`.
+
+## 2026-12-03 — Section 1.8.11 (interview questions)
+
+- Answers run 71-79 words (plan: 72-78), 934 prose words in total, under the 1,000
+  ceiling; questions 5 and 9 (79 words) run one word long and question 4 (71) one
+  short, so each cites a saved file's real output without padding.
+- Question 9 cites the ex-shake exercise starter (a default object of six helpers keeps
+  all seven functions in the bundle) as the second thing that defeats tree shaking;
+  the 1.8.10 notes already record that output. No new examples: every follow-up is
+  backed by an existing saved file (plan section 7, "Interview follow-up notes").
+
+## 2026-12-03 — Section 1.8.12 (self-check quiz)
+
+- Questions 2 and 5 are backed by two small saved folders that 1.8.12 does not show:
+  examples/1.8/quiz/extension-search/ and examples/1.8/quiz/type-module/. A probe
+  showed that CommonJS `require("./x")` adds only `.js`, `.json` and `.node`, not
+  `.cts`, so the extension-search target is vat.js under a `"type": "commonjs"`
+  package.json; import-vat.mts uses a variable specifier so tsc does not reject the
+  failing import (TS2835) and typecheck:examples stays green.
+- Question 3 asks only what happens (the 1.8.5 cjs/ files back the answer); the
+  Answer Key must not repeat Exercise "Independent: a CommonJS caller"'s code.
+
+## 2026-12-03 — Section 1.8.13 (summary, cheat sheet, further reading)
+
+- The cheat sheet imports its own data file, examples/1.8/cheat-sheet-rates.json (same
+  content as tax-rates.json), and its own silent helper, cheat-sheet-lib.mts, so it
+  depends on no other example. Rules that need a package, a cycle, a failing import or
+  a build (top-level `await` in libraries, cycles, file kinds, `exports`/`imports`,
+  bundling) are stated in comments only, with their error codes; the runnable parts
+  print deterministic values (`path.basename(import.meta.dirname)` instead of a path).
+- Further reading: seven bullets. The TypeScript handbook "Modules - Reference" and
+  "Modules - Theory" pages load (HTTP 200) but are left to Chapter 1.12, which owns the
+  tsconfig module options (plan section 1, 1.8.13 bullet allows this). MDN has a
+  dedicated "Import attributes" page (Statements/import/with), linked instead of the
+  `import` page's section. The ECMA-262 link uses the anchor #sec-modules without a
+  section number, because the living draft renumbers clauses.
+
+## 2026-12-03 — Section 1.8.14 answer key
+
+- Solutions recreated from the plan's exercise solution notes in examples/1.8/solutions/.
+  Small deviations: the ex-cycle tests import the three modules as namespaces (`import *
+  as`) so each file's first import is its own module; ex-shake/bundle.test.mts also
+  asserts `function init(` and counts `formats registered` with `split` (no regular
+  expression flags to gloss); ex-units-pkg's deep-import comment cites Section 1.8.6.
+- Prose claims that rested only on deleted mutation probes are stated as reasoning, not
+  as run results: the cycle answer says each test file is its own process, and the
+  shake answer says `sideEffects` states intent while named exports and `init()` do the
+  shaking (re-probed: the test still passes without utils/package.json; not quoted).
+- The ERR_REQUIRE_ASYNC_MODULE output (folded lines end in spaces) is not pasted; quiz
+  answer 3 and the CommonJS-caller solution cite the saved files and the passing test.
+
+## 2026-12-03 — Chapter 1.8 review: fixes and decisions A and B
+
+The author delegated the review's "Needs author decision" items to the orchestrator.
+
+- Fixes applied from reviews/chapter-1.8.md, findings 1-12 (nits included). Finding 6's
+  suggested objective line was 97 characters, so it reads "predict evaluation order,
+  ..." (90). Finding 10's table row fits in 90 characters as "`.js`, `.ts`, no
+  `"type"` | ES module if ESM syntax (syntax detection), else CommonJS". Finding 12
+  `catch`: the chapter uses `catch (error)` (the book's majority form and the form in
+  sourcemap/, whose map size is pasted); live-binding.mts, broken/assign-import.mts and
+  quiz/extension-search/import-vat.mts changed, outputs unchanged. Finding 11's RFC 4180
+  gloss changed acme-orders/src/orders/export-csv.mts, so the export-csv map grew from
+  1.66 kB to 1.68 kB; the 1.8.8 build:core output was re-run and re-pasted.
+- Addendum to the 1.8.12 entry (the log is append-only): examples/1.8/quiz/type-module/
+  where.js is also a hand-written `.js` source, allowed for the same reason as
+  extension-search/vat.js (the question is about how Node.js treats a `.js` file).
+- Decision A: Section 1.8.7 gets examples/1.8/top-level-using/ (startup.mts's lease
+  plus an "opened" line, lowering/'s `node26` config) and a `::: version` callout after
+  the lowering what-if: on Vite 8.3.8 the module-top-level `await using` became a plain
+  `openLease();` call and the bundle never prints `lease released` (the source does);
+  advice: keep `using` inside functions in code you bundle. Only the `node26` case is
+  claimed (reproduced on the day); build output is under dist/ (gitignored) and its
+  paths are cwd-relative. Re-check on any Vite upgrade.
+- Decision B: Section 1.8.7's testing paragraph says the bundle of Section 1.8.3's
+  cycle/ hides its `ReferenceError` with no warning, backed by examples/1.8/cycle-bundled/
+  (a config whose entry is ../cycle/main.mts): the build log (minus the time line) has
+  no warning and the bundle prints `order total 42.50 EUR`.
+- Word budget: after trimming 1.8.7 (motivation picture, the step 7 symptom's aside,
+  a shorter content-hash sentence) A and B still need about 35 words over the 520
+  ceiling, so 1.8.7's ceiling is raised by 40 to 560 in course/plans/chapter-1.8.md
+  (chapter plan total 6,680). 1.8.7 lands at 554; the chapter at 6,473 (5,500-7,000).
+
+## 2026-12-03 — Chapter 1.9 plan (approved automatically)
+
+Plan: course/plans/chapter-1.9.md. Sections (book/01-javascript-typescript/): 1.9.1 Why
+this matters, objectives and prerequisites; 1.9.2 Stack, heap and garbage collection;
+1.9.3 Memory leaks and bounded caches; 1.9.4 Weak references: WeakMap, WeakSet, WeakRef
+and FinalizationRegistry; 1.9.5 Inside V8: JIT tiers, hidden classes and inline caches;
+1.9.6 Measuring performance: microbenchmarks, performance.now and warm-up; 1.9.7 Guided
+lab: a price-list LRU cache, a weak total cache and a benchmark; 1.9.8 Common mistakes
+and debugging clinic; 1.9.9 Exercises; 1.9.10 Interview questions; 1.9.11 Self-check
+quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections, as Chapter 1.5 with the
+  same 6,300 budget). No deviation from course/plans/part-01.md. The LRU cache (owned
+  by 1.9) is defined in 1.9.3 as the fix for the unbounded-map leak; memoization stays
+  Section 2.10.3's (cross-referenced; the weak total cache is "memoization keyed by an
+  object"); heap snapshots, CPU profiles and production leak hunting stay Chapter
+  4.10's (named only).
+- Determinism rules (plan section 1), because memory and speed vary: reachability is
+  shown with WeakRef probes after `collect()` (one macrotask, then `gc()` under
+  `node --expose-gc`; the wait is the specification's kept-objects rule) or with
+  `v8.queryObjects` counts; heap growth and timings are printed only as booleans with
+  wide margins (thresholds at most one fifth of the smallest probed ratio) or counts;
+  medians only behind a `--times` flag; JIT behavior only through `--trace-opt`/
+  `--trace-deopt` filtered to the demo's function names and stable words
+  (`optimization to MAGLEV`, `reason: wrong map`); heap-limit crashes only through
+  `grep -o "JavaScript heap out of memory"` (the FATAL prefix varied; bash prints an
+  `Aborted` job line with a process id outside a pipeline); FinalizationRegistry
+  callbacks never in pasted output; heap snapshots and profiles described, not pasted.
+  Each writer runs every example at least five times.
+- V8 tier names verified on v8.dev on 2026-12-03 (the Part plan's "to verify at chapter
+  time" item): Ignition (interpreter, 2016 post), Sparkplug (baseline, 2021), Maglev
+  (optimizing, Chrome M117, 2023-12-05 post), TurboFan (top tier; Turboshaft backend,
+  2025-03-25 post); all on by default in Node.js 26.14.0 (`node --v8-options`).
+  "Megamorphic" is not used (no v8.dev source found; mathiasbynens.be not reachable).
+- Every "Chapter 1.9" promise found in book/ (multi-line grep 2026-12-03: 1.1.4,
+  1.1.5, 1.1.11, 1.1.14, 1.2.2, 1.3.2, 1.3.3 (twice), 1.3.4, 1.3.6, 1.3.7, 1.3.8,
+  1.3.14, 1.5.3 (twice), 1.5.4, 1.5.5, 1.5.6, 1.5.7, 1.5.13, 1.6.3, 1.7.2, 1.7.3,
+  1.7.4, 1.7.5, 1.7.7, 1.7.9, 1.8.3, 1.8.4, 2.4.1, 2.4.2, 2.10.1) is mapped to a
+  section in the plan. Glossary reference fixes assigned: `Map` row (1.9.3 writer) and
+  "prototype" row (1.9.5 writer), "Chapter 1.9" -> section. For the Part 01 review:
+  acme-orders/src/lib/read-only-view.mts line 5 ("a cache keyed by object needs
+  WeakMap, Chapter 1.9") becomes "Section 1.9.4" (Challenge 1 builds that cache in
+  examples/1.9/exercises/ex-read-only-cache/).
+- Lab clarifications (plan section 3): `PriceList` (`ReadonlyMap<string, number>`) is
+  declared in src/lib/lru-cache.mts because the cache stays non-generic until Chapter
+  1.11 (note for the 1.11 plan: the generic `LruCache` may move `PriceList` to the
+  pricing module); src/index.mts is unchanged (its export list is a tested contract;
+  the caches are wired by Part 04); the leak regression test uses `v8.queryObjects`
+  (works under tsx) and the bench uses `--expose-gc` through
+  `"bench": "node --expose-gc src/perf/bench-pricing.mts"`; the bench never runs in
+  `npm test`. No tsconfig change (src/perf/ is under `src/**/*.mts`).
+- Lessons of the Chapter 1.1-1.8 reviews applied: four starter files or folders in
+  examples/1.9/exercises/ (ex-listener-leak, ex-lru-peek, ex-read-only-cache,
+  ex-shape-deopt); an inline-explanation table including jargon, CLI flags and V8
+  options; later-owned terms (narrowing 1.10; generics 1.11) only with the allowed
+  line; no `as` (the deopt demo changes property order, not types; no `NodeJS.Timeout`
+  or `ReturnType`: functions return a `stop` function); writers leave 10-20 words under
+  each ceiling; interview answers 72-78 words; test files never import demo modules;
+  quiz and Answer Key cite saved files only; shell notation per GUIDE.md section 3,
+  new notation glossed; tools named (tinybench 6.2.5, mitata 1.0.34) verified on the
+  npm registry.
+- Lab: creates acme-orders/src/lib/lru-cache.mts (`LruCache`, `PriceList`,
+  `CacheStats`), src/orders/total-cache.mts (`TotalCache`, `WeakMap<Order, Quote>`,
+  non-draft orders only), tests for both (including a `queryObjects` leak regression
+  test) and src/perf/bench-pricing.mts; changes package.json (`bench`). Prototype
+  probed 2026-12-03 and deleted: `npm test` 188 (baseline 184), typecheck and
+  typecheck:examples pass; `npm run bench -- --times` identical in five runs except
+  the `time:` line.
+- Budget 6,280 prose words (Part plan 6,300): 1.9.1 380, core 2,760 (560, 580, 540,
+  560, 520), lab 540, clinic 320, exercises 240, interview 1,000, quiz 140, summary
+  200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0 (V8 14.6.202.34-node.58), TypeScript 6.0.3, @types/node
+  26.6.6, tsx 4.23.15. Verified 2026-12-03 against v8.dev (maglev, sparkplug,
+  ignition-interpreter, leaving-the-sea-of-nodes, trash-talk, fast-properties,
+  elements-kinds), MDN (Memory management, WeakMap, WeakSet, WeakRef,
+  FinalizationRegistry, performance.now, Object.setPrototypeOf), tc39.es/ecma262,
+  finished-proposals.md (WeakRefs 2021, Symbols as WeakMap keys 2023) and nodejs.org/api
+  (cli, v8, perf_hooks, process). One bullet added to course/versions.md "Runtime
+  facts".

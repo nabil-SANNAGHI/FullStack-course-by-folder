@@ -174,7 +174,7 @@ sections fit the 6,600 budget as in Chapters 1.6 and 1.7.
 | 1.8.4 | Dynamic import() and import attributes | 1.8.04-dynamic-import.md | 3 (core) | 460 |
 | 1.8.5 | CommonJS, require(esm) and interop | 1.8.05-commonjs-interop.md | 3 (core) | 560 |
 | 1.8.6 | Module resolution and package.json exports and imports | 1.8.06-module-resolution.md | 3 (core) | 520 |
-| 1.8.7 | Bundling: bundles, chunks, tree shaking and source maps | 1.8.07-bundling.md | 3 (core) | 520 |
+| 1.8.7 | Bundling: bundles, chunks, tree shaking and source maps | 1.8.07-bundling.md | 3 (core) | 560 |
 | 1.8.8 | Guided lab: the core's public API, package entry points and bundle | 1.8.08-lab-core-package.md | 4 | 540 |
 | 1.8.9 | Common mistakes and debugging clinic | 1.8.09-debugging-clinic.md | 5 | 320 |
 | 1.8.10 | Exercises | 1.8.10-exercises.md | 6 | 240 |
@@ -182,7 +182,7 @@ sections fit the 6,600 budget as in Chapters 1.6 and 1.7.
 | 1.8.12 | Self-check quiz | 1.8.12-quiz.md | 8 | 140 |
 | 1.8.13 | Summary, cheat sheet and further reading | 1.8.13-summary.md | 9 | 200 |
 | 1.8.14 | Answer Key | 1.8.14-answer-key.md | 10 | 700 |
-| | Total | | | 6,640 |
+| | Total | | | 6,680 |
 
 Budgets are ceilings (course/decisions.md 2026-11-19): aim for 90-100% of each and do
 not use a +10% allowance. Leave slack for review fixes: each writer lands 10-20 words
@@ -1373,8 +1373,9 @@ acme-orders command list gains the same line (writer adds it and logs).
 
 ## 4. Word budget
 
-6,640 prose words (part-01.md section 7: 6,600 for 1.8; within 10%: 5,940-7,260, and
-the 7,000 cap). Core sections 1.8.2-1.8.7 total 3,100 (500, 540, 460, 560, 520, 520);
+6,680 prose words (part-01.md section 7: 6,600 for 1.8; within 10%: 5,940-7,260, and
+the 7,000 cap). Core sections 1.8.2-1.8.7 total 3,140 (500, 540, 460, 560, 520, 560;
+1.8.7 raised from 520 by the chapter review, decisions.md 2026-12-03);
 1.8.1 400; lab 540; clinic 320; exercises 240; interview 1,000 (10 questions,
 72-78-word answers, short questions and follow-ups); quiz 140; summary 200; Answer Key
 700 (floor; ceiling 770). Per-section budgets in section 1 are ceilings, with 10-20
@@ -1632,3 +1633,442 @@ section relies on.)
   glossed `node_modules`, bare specifier, subpath pattern, conditional exports,
   self-reference and typo-squatting; named package maps once; points to Section 1.8.8
   for shipping JavaScript and testing by package name, Section 1.8.7 for tree shaking.
+- 2026-12-03 (1.8.7): examples/1.8/split/ (main.mts, totals.mts with unused
+  `averageCents`, report.mts; chunk `report-A01vjwUN.js`, minified `report-BPvTkCqZ.js`),
+  shaking/ (main.mts, lib/format.mts, lib/register.mts logs `register: plugin
+  registered`), shaking-false/ (lib/package.json `{ "sideEffects": false }`),
+  shaking-listed/ (`["./register.mts"]`), sourcemap/ (money.mts `parseCents("12,50")`
+  throws `not an amount: 12,50`; main.mts prints `String(error)` and `frames[1]`:
+  `dist/main.js:4:28` without, `examples/1.8/sourcemap/money.mts:6:11` with
+  `--enable-source-maps`; the clinic may reuse it), lowering/ (`await using` inside a
+  function; `usingCtx` 0 for node26, 6 for node22 and the default target),
+  variable-import/ (`import failed: ERR_MODULE_NOT_FOUND`). Every config sets
+  `target: "node26"`, `minify: false`. 1.8.7 glossed `npx`, `ls`, `grep -n`, `grep -c`,
+  content hash, gzip size, lowering, dead code; did not name `outDir`,
+  `rolldownOptions`, `chunkFileNames` or `@__PURE__` (the lab names what it uses).
+  Top-level `using` in a bundle becomes `var` on Vite 8.3.8 (course/decisions.md,
+  "Section 1.8.7 choices"): keep `using` inside functions in bundled code.
+- 2026-12-03 (1.8.8): acme-orders/src/index.mts (13 runtime exports, lazy
+  `exportOrdersCsv`), src/orders/export-csv.mts (`ordersToCsv`), src/cjs-consumer.cts,
+  vite.core.config.mts (`outDir`, `rolldownOptions.output.chunkFileNames` named in
+  comments); npm test 184. The lab glossed public API, CSV and quoting, `--config`,
+  `node -e`, `git check-ignore -v`, `execFileSync`/`process.execPath` (test comments),
+  `grep -o` (GUIDE.md); named CSV injection (Chapter 8.2). The clinic and exercises may
+  reuse `node src/cjs-consumer.cts` and the `dist/core` checks.
+
+- 2026-12-03 (1.8.9): examples/1.8/clinic-commonjs-habits.mts (+ -fixed.mts, which
+  `createRequire`s cjs/price-list.cts), dual/ (package.json `dual-demo`, errors.mts,
+  errors.cts, hazard.mts `false false`, inspect.mts), dual-fixed/ (both conditions ->
+  errors.mts; `true true`). The clinic glossed `NAME=value command`, `NODE_OPTIONS` and
+  `require.resolve`; showed `--trace-require-module=all` on cjs/legacy-report.cts (its
+  warning still says "experimental"). The tsx second-copy clause points to Section
+  1.8.8. Exercises may reuse dual/ (for example, a re-export fix in errors.cts).
+
+- 2026-12-03 (1.8.10): 230 prose words (ceiling 240). Exercise titles: "Guided:
+  CommonJS habits", "Guided: a lazy invoice", "Independent: a units package",
+  "Independent: a CommonJS caller", "Challenge: a cycle of three", "Challenge: shake
+  the utils". Four starters kept in examples/1.8/exercises/ (plus the data file
+  tenant-defaults.json); solutions probed in throwaway files and deleted (notes
+  below). Deviations from the 1.8.10 plan bullet: the lazy-invoice folder has
+  `invoices.mts` (exports `renderInvoice`, no output) besides `main.mts` (the demo the
+  reader runs), so the tests import `invoices.mts`, not main; the cycle starter's
+  `main.mts` enters through `await import("./customers.mts")` inside `try`/`catch` and
+  prints `String(error)`, so the starter prints its bug without a stack trace (no
+  grep needed); `main-orders-first.mts` is the working order; the cycle tests are
+  three test files (one process each, Section 1.1.7); the shake test uses Vite's
+  `build()` with `write: false` (nothing written to dist/), not `npx vite build`; the
+  test command uses `--test-timeout=20000` (the Vite build test takes about 70 ms, the
+  child-process tests about 100 ms each).
+
+- 2026-12-03 (1.8.11): 934 prose words (ceiling 1,000). Ten questions as planned
+  (question texts at most 12 words, answers 71-79 words, follow-ups 5-6 words). Answers
+  cite saved files only; every cited run was repeated on Node.js 26.14.0, including the
+  Vite builds of split/, shaking/, shaking-false/, sourcemap/, lowering/ (`--target
+  node22`, then the default config again) and exercises/ex-shake/ (its dist/ deleted
+  afterwards), and the lab's `npm run build:core`. Question 9 cites the ex-shake
+  starter's bundle (7 functions, registration kept). No new examples, no terms. Notes
+  for 1.8.14 below.
+
+- 2026-12-03 (1.8.12): 134 prose words (ceiling 140). Nine questions as planned, in
+  the 1.7.12 shape (code questions 1, 4, 7 show every file; no output). New saved
+  files in examples/1.8/quiz/: q1-order/ (config, prices, audit, main), q4-counter.mts
+  and q4-live.mts, q7-tax.mts and q7-dynamic.mts (shown), plus two backing folders not
+  shown in 1.8.12: extension-search/ (package.json `"type": "commonjs"`, vat.js,
+  require-vat.cts, import-vat.mts) and type-module/ (package.json `"type": "module"`,
+  where.js, where.ts, where.mts, where.cts: same code). Notes below.
+
+### Exercise solution notes (1.8.10)
+
+Each solution was probed on 2026-12-03 with Node.js 26.14.0 in throwaway files under
+examples/1.8/solutions/ (deleted afterwards); `npm run typecheck:examples` passed with
+them and with the starters, every line at most 90 characters, no non-ASCII
+characters. The 1.8.14 writer recreates and reruns them (each file starts with
+`// file: examples/1.8/solutions/<path>`; solution modules only export; demos are
+`*-demo.mts` or a folder's `main.mts`; tests never import a module that prints).
+`node --test --test-timeout=20000 $(find examples/1.8/solutions -name '*.test.mts' |
+sort)`: 12 tests, 12 pass, 0 fail; filtered output (`grep -E '^(✔|✖|ℹ (tests|pass|
+fail))' | sed 's/ ([0-9.]*ms)//'`) identical in three runs. Every demo run five times
+with identical output. After any `npx vite build`, delete the `dist/` folder (it is
+gitignored, never committed).
+
+Starters (kept, type-checked, each run five times with identical output):
+
+```text
+$ node examples/1.8/exercises/ex-esm-config.mts
+failed: ReferenceError: __dirname is not defined
+$ node examples/1.8/exercises/ex-lazy-invoice/main.mts
+before any invoice: [ 'invoice module loaded' ]
+PDF invoice A-1001: 42.50 EUR
+after one invoice:  [ 'invoice module loaded' ]
+$ node examples/1.8/exercises/ex-cycle/main.mts
+startup failed: ReferenceError: Cannot access 'DEFAULT_COUNTRY' before initialization
+$ node examples/1.8/exercises/ex-cycle/main-orders-first.mts
+A-1001: 4250 cents in EUR, ships to DE
+Ada (DE, VAT 19% on EUR)
+$ node examples/1.8/exercises/ex-shake/main.mts
+utils: formats registered
+12.50 EUR
+$ npx vite build examples/1.8/exercises/ex-shake | grep dist/
+examples/1.8/exercises/ex-shake/dist/main.js  0.94 kB │ gzip: 0.51 kB
+$ grep -c "^function" examples/1.8/exercises/ex-shake/dist/main.js
+7
+$ grep -c "formats registered" examples/1.8/exercises/ex-shake/dist/main.js
+1
+```
+
+(String(error) of a caught ESM `__dirname` error has no "in ES module scope" suffix;
+Node.js adds it only when the error is uncaught, as in Section 1.8.9.) The starter's
+bundle keeps all six helpers plus `registerFormats` (7 functions) and the top-level
+`registerFormats();` call, and the app calls `{ formatCents, ... }.formatCents(...)`.
+
+Starter shapes. ex-esm-config.mts: `interface TenantDefaults { readonly currency:
+string; readonly taxRateBps: number }`; `tenantDefaults()` does `const file =
+__dirname + "/tenant-defaults.json"; const raw: unknown = require(file);` then checks
+`raw` with `typeof`/`in` and returns `{ currency, taxRateBps }`; a bottom `try {
+console.log(tenantDefaults()); } catch (error) { console.log("failed:",
+String(error)); }`. tenant-defaults.json: `{ "currency": "EUR", "taxRateBps": 1900,
+"locale": "de-DE" }`. ex-lazy-invoice/: load-log.mts `export const loadLog: string[]
+= []`; pdf-invoice.mts pushes `"invoice module loaded"` at top level and exports
+`interface InvoiceOrder { readonly id; readonly totalCents }` and `renderPdf(order)`
+-> `PDF invoice ${id}: ${units}.${rest} EUR`; invoices.mts `import { renderPdf, type
+InvoiceOrder } from "./pdf-invoice.mts"` and a synchronous `renderInvoice`; main.mts
+prints the log, one invoice (A-1001, 4250), the log. ex-cycle/: customers.mts imports
+`taxLabel` from tax.mts, exports `DEFAULT_COUNTRY = "DE"` and `describeCustomer(name,
+country = DEFAULT_COUNTRY)` -> `${name} (${country}, ${taxLabel(country)})`; tax.mts
+imports `ORDER_CURRENCY` from orders.mts, has a `Map` DE 1900, FR 2000, exports
+`taxRateBps(country)` (`?? 0`) and `taxLabel(country)` -> `VAT ${bps / 100}% on
+${ORDER_CURRENCY}` (read when called); orders.mts imports `DEFAULT_COUNTRY` from
+customers.mts, exports `ORDER_CURRENCY = "EUR"`, has `const homeCountry =
+DEFAULT_COUNTRY` (top-level read) and exports `describeOrder(id, totalCents)` ->
+`${id}: ${totalCents} cents in ${ORDER_CURRENCY}, ships to ${homeCountry}`. Entered
+through customers, the evaluation order is orders, tax, customers, so orders reads
+`DEFAULT_COUNTRY` in its TDZ; entered through orders or tax, it works. ex-shake/:
+utils/index.mts has six unexported functions (`formatCents`, `formatPercent`,
+`parseCents`, `sumCents`, `padOrderId`, `slugify`), `registerFormats()` logging
+`utils: formats registered`, a top-level `registerFormats();` and `export default {
+...six }`; main.mts `import utils from "./utils/index.mts"` and logs
+`utils.formatCents(1250, "EUR")`; vite.config.mts as Section 1.8.7's (`lib` entry
+main.mts, `formats: ["es"]`, `fileName: "main"`, `target: "node26"`, `minify:
+false`).
+
+- Guided 1, solutions/ex-esm-config.mts + test + ex-esm-config-demo.mts: `import
+  defaults from "../exercises/tenant-defaults.json" with { type: "json" };` (the data
+  file stays in exercises/; the type comes from the JSON), exports `interface
+  TenantDefaults` and `tenantDefaults()` returning `{ currency: defaults.currency,
+  taxRateBps: defaults.taxRateBps }`. Demo prints `{ currency: 'EUR', taxRateBps: 1900
+  }`. Test: "reads the tenant defaults from the JSON file" (deepEqual). 1 pass.
+- Guided 2, solutions/ex-lazy-invoice/ (load-log.mts and pdf-invoice.mts copied,
+  `// file:` paths changed; invoices.mts, main.mts, invoices.test.mts): invoices.mts
+  `import type { InvoiceOrder } from "./pdf-invoice.mts";` (comment: erased, never
+  loads the module, Section 1.8.2) and `export async function renderInvoice(order):
+  Promise<string> { const { renderPdf } = await import("./pdf-invoice.mts"); return
+  renderPdf(order); }`; main.mts awaits it (top-level `await`). Demo:
+  ```text
+  before any invoice: []
+  PDF invoice A-1001: 42.50 EUR
+  after one invoice:  [ 'invoice module loaded' ]
+  ```
+  Tests: "importing invoices.mts does not load the PDF module" (`deepEqual(loadLog,
+  [])`); "the first invoice loads it once; the second reuses it" (A-1001 4250 ->
+  `PDF invoice A-1001: 42.50 EUR`, A-1002 999 -> `PDF invoice A-1002: 9.99 EUR`, log
+  `["invoice module loaded"]`). 2 pass. Mutation probe: the starter's static
+  invoices.mts fails test 1 only.
+- Independent 1, solutions/ex-units-pkg/ (no demo): package.json `{ "name":
+  "units-kit", "type": "module", "exports": { ".": "./src/index.mts", "./format":
+  "./src/format.mts" }, "imports": { "#internal/*": "./src/internal/*" } }`;
+  src/internal/factors.mts `export const gramsPer = new Map([["g", 1], ["kg", 1000],
+  ["lb", 453.59237]])`; src/index.mts imports it as `"#internal/factors.mts"` and
+  exports `toGrams(value, unit)` (`RangeError` `unknown unit: ${unit}`;
+  `Math.round(value * factor)`); src/format.mts exports `formatGrams(grams)` (`>= 1000`
+  -> `${grams / 1000} kg`, else `${grams} g`). units.test.mts (inside the package,
+  imports `"units-kit"` and `"units-kit/format"` by self-reference): "the main entry
+  point converts to grams" (2.5 kg 2500, 1 lb 454, `oz` throws `RangeError`); "the
+  format subpath formats grams" (`2.5 kg`, `250 g`); "a deep import past exports is
+  rejected" (`const deepPath = "units-kit/src/internal/factors.mts"`, `await
+  assert.rejects(import(deepPath), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" })`). 3
+  pass.
+- Independent 2, solutions/ex-discount.mts, ex-discount-async.mts,
+  ex-discount-consumer.cts, ex-discount.test.mts (no separate demo; the consumer is
+  the program): ex-discount.mts exports `discountCents(cents, percent)` =
+  `Math.round((cents * percent) / 100)` and `applyDiscount(cents, percent)` = `cents -
+  discountCents(...)`, then `applyDiscount.discountCents = discountCents;` (a property
+  on the function object; tsc accepts it on a function declaration) and `export {
+  applyDiscount as "module.exports" };`. ex-discount-async.mts: `await new
+  Promise((resolve) => setTimeout(resolve, 20));` then its own `applyDiscount` and the
+  same `"module.exports"` export. The consumer: `const target = process.argv[2] ??
+  "./ex-discount.mts"; const applyDiscount: unknown = require(target);` checks
+  `typeof applyDiscount !== "function" || !("discountCents" in applyDiscount)`
+  (TypeError), destructures `discountCents`, checks it is a function, and prints
+  `console.log("discount:", discountCents(4250, 10), "to pay:", applyDiscount(4250,
+  10))`:
+  ```text
+  $ node examples/1.8/solutions/ex-discount-consumer.cts
+  discount: 425 to pay: 3825
+  $ node examples/1.8/solutions/ex-discount-consumer.cts ./ex-discount-async.mts 2>&1 | grep -E '^([A-Za-z]+Error|Error \[)'
+  Error [ERR_REQUIRE_ASYNC_MODULE]: require() cannot be used on an ESM graph with top-level await. Use import() instead. To see where the top-level await comes from, use --experimental-print-required-tla.
+  ```
+  (the second line is long: fold it with `fold -s -w 90` if pasted.) Test (comment
+  glosses `execFileSync` and `process.execPath` as in Section 1.8.8; `const consumer
+  = `${import.meta.dirname}/ex-discount-consumer.cts``): "CommonJS require() gets the
+  function and its helper" (`execFileSync(process.execPath, [consumer], { encoding:
+  "utf8" })` equals `"discount: 425 to pay: 3825\n"`); "require() of a module with
+  top-level await fails" (`assert.throws(() => execFileSync(process.execPath,
+  [consumer, "./ex-discount-async.mts"], { encoding: "utf8", stdio: "pipe" }), (error:
+  unknown) => error instanceof Error && "stderr" in error &&
+  String(error.stderr).includes("ERR_REQUIRE_ASYNC_MODULE"))`). 2 pass. No
+  ExperimentalWarning is printed on 26.14.0.
+- Challenge 1, solutions/ex-cycle/ (tax.mts, main.mts and main-orders-first.mts
+  copied; tax.mts now imports `ORDER_CURRENCY` from `./defaults.mts`): new
+  defaults.mts (imports nothing) exports `DEFAULT_COUNTRY = "DE"` and `ORDER_CURRENCY =
+  "EUR"`; customers.mts imports `DEFAULT_COUNTRY` from defaults and `taxLabel` from tax
+  and re-exports with `export { DEFAULT_COUNTRY };`; orders.mts imports both constants
+  from defaults, `export { ORDER_CURRENCY };`, keeps `const homeCountry =
+  DEFAULT_COUNTRY` (safe now). The graph is customers -> tax -> defaults, customers ->
+  defaults, orders -> defaults: no cycle. Demos: main.mts prints `Ada (DE, VAT 19% on
+  EUR)`; main-orders-first.mts prints the starter's two lines. Tests:
+  customers-first.test.mts, orders-first.test.mts, tax-first.test.mts, each importing
+  its module first, then the other two, and one test "every export works when
+  <name>.mts loads first" checking `DEFAULT_COUNTRY` "DE", `ORDER_CURRENCY` "EUR",
+  `taxLabel("FR")` `VAT 20% on EUR`, `describeCustomer("Ada")`, `describeOrder("A-1001",
+  4250)`. 3 pass. Mutation probe: with the starter's three modules,
+  customers-first.test.mts fails at load (`ReferenceError: Cannot access
+  'DEFAULT_COUNTRY' before initialization`), the other two pass: the test that loads
+  customers first is the one that catches the bug.
+- Challenge 2, solutions/ex-shake/ (vite.config.mts copied): utils/index.mts exports
+  the six helpers by name and `export function init(): void` logging `utils: formats
+  registered` (no top-level call, no default export); utils/package.json `{
+  "sideEffects": false }` (true now: importing utils does nothing but define exports);
+  main.mts `import { formatCents, init } from "./utils/index.mts"; init();
+  console.log(formatCents(1250, "EUR"));` prints the starter's two lines. Built with
+  `npx vite build examples/1.8/solutions/ex-shake`: `grep -c "^function"` 2 and the
+  whole bundle is formatCents, init, `init();` and the log. bundle.test.mts: `import {
+  build } from "vite"`; `bundleText()` calls `build({ root: import.meta.dirname,
+  logLevel: "silent", build: { write: false } })`, wraps a non-array result in an
+  array, skips items without `"output"` (a watcher), and joins `file.code` of every
+  `file.type === "chunk"`; one test "the bundle keeps formatCents and init, and drops
+  the other helpers" (`assert.match(text, /function formatCents\(/)`, `formats
+  registered` appears once, and each of the five other names is absent:
+  `assert.equal(text.includes(name), false, `${name} should be shaken out`)`). 1 pass.
+  Mutation probes: the starter's utils and main fail it (`formatPercent should be
+  shaken out`); removing utils/package.json still passes (one used module: the field
+  matters when a whole module is imported only for exports nobody uses, Section 1.8.7;
+  the Answer Key says so); `"sideEffects": false` on the starter does not drop its
+  registration (the module is included for `utils`, so its top-level call stays).
+
+### Interview follow-up notes (1.8.11)
+
+Each claim was tested on 2026-12-03 with Node.js 26.14.0 by running the saved file
+named in the item (no scratch files, no new examples). The 1.8.14 writer answers each
+follow-up in 2-3 sentences, re-runs the named files and quotes only their output. Run
+Vite builds before reading dist/ files and keep the `sed "s|$PWD/||g"` filters.
+
+1. What does reassigning `exports` do? `exports` is only a variable that starts out
+   pointing at `module.exports`; reassigning it breaks the link, and `require` returns
+   `module.exports`, so the caller gets an empty object. Assign properties
+   (`exports.a = ...`) or replace `module.exports` itself. Backing:
+   examples/1.8/cjs/use-exports-reassign.cts (prints `{}`; exports-reassign.cts holds
+   the mistake).
+2. Can an importer assign to it? No: an import is read-only. tsc reports TS2632
+   (`Cannot assign to 'count' because it is an import.`), and at run time the
+   assignment throws `TypeError: Assignment to constant variable.`; writing through the
+   namespace object throws too. Call an exported function instead. Backing:
+   examples/1.8/broken/assign-import.mts (`TypeError: Assignment to constant
+   variable.`, `count is still 1`; `npx tsc -p examples/1.8/broken | grep
+   'assign-import.mts.*TS2632'`), examples/1.8/live-binding.mts (`TypeError: Cannot
+   assign to property 'count' of [object Module]`).
+3. Can one module ever run twice? Yes, when it is reached under two module map keys:
+   a different URL (a query string) is a second module, and two files with the same
+   code (a dual package's ESM and CommonJS builds) are two modules with two classes.
+   Each `node --test` file also runs in its own process (Section 1.1.7; prose only, no
+   output). Backing: examples/1.8/instances.mts (`shared: evaluating` twice, then
+   `true false`), examples/1.8/dual/hazard.mts (`instanceof AppError: false`, `same
+   class: false`). Do not mention worker threads beyond Section 1.8.3's clause
+   (Chapter 4.2).
+4. What if the promise never settles? Node.js finds nothing left to run, prints
+   `Warning: Detected unsettled top-level await at ...` and exits with code 13; its
+   importers never run. Backing: examples/1.8/stuck.mts (`node examples/1.8/stuck.mts
+   2>&1 | grep -E '^Warning' | sed "s|$PWD/||g"` prints `Warning: Detected unsettled
+   top-level await at file://examples/1.8/stuck.mts:2`; `exit code: 13`).
+5. How does a CommonJS cycle behave? It does not throw: `require` of a module that is
+   still running returns its unfinished `module.exports`, so the other module sees
+   whatever was assigned so far. Backing: examples/1.8/cjs/cycle-a.cts (`b sees a.a:
+   A-early`, `a sees b.b: B`).
+6. And ES modules importing CommonJS? The default import is `module.exports`; named
+   imports work only for names Node.js finds by scanning the CommonJS source without
+   running it, so a replaced `module.exports` (a function) has none and the import
+   fails with a `SyntaxError` before any line runs. The namespace also has a
+   `'module.exports'` key. Backing: examples/1.8/cjs/esm-imports-cjs.mts (`TEE: 2000`,
+   `[ 'PRICES', 'default', 'module.exports', 'priceOf' ]`),
+   examples/1.8/broken/named-from-cjs.mts (`SyntaxError: The requested module
+   './make-order.cts' does not provide an export named 'makeOrder'`, filter with
+   `grep -E '^SyntaxError' | fold -s -w 90`; stdout is empty and the exit code 1).
+7. Why must `default` come last? Conditions are tried in the order written and the
+   first match wins; `default` matches every caller, so placed first it shadows
+   `import` and `require` (`require(esm)` then gets the ES module's namespace).
+   Backing: examples/1.8/condition-order/main.mts (`import gets: default`, `require
+   gets: [Module: null prototype] { builtFor: 'default' }`); compare
+   examples/1.8/money-kit/conditions.mts (`import gets: import`, `require gets: {
+   builtFor: 'require' }`).
+8. How do you debug bundle traces? Build with `sourcemap: true` and run Node.js with
+   `--enable-source-maps` (or `NODE_OPTIONS=--enable-source-maps`, leaving the start
+   command unchanged); the frame then names the source file and line. Backing:
+   examples/1.8/sourcemap/ after `npx vite build examples/1.8/sourcemap` (without the
+   flag `at parseCents (file://examples/1.8/sourcemap/dist/main.js:4:28)`, with it `at
+   parseCents (examples/1.8/sourcemap/money.mts:6:11)`; the `NODE_OPTIONS` form prints
+   the same second frame).
+9. How do you verify tree shaking? Build, then search the output for a name that
+   should be gone and one that should stay, by hand with `grep -c` or in a test that
+   reads the build output as text (Exercise "Challenge: shake the utils"). Backing:
+   examples/1.8/split/ (`grep -c averageCents examples/1.8/split/dist/main.js` prints
+   0), the lab (`grep -c "function allocate" dist/core/index.js` prints 0 in
+   acme-orders/ after `npm run build:core`), examples/1.8/exercises/ex-shake/ starter
+   (`grep -c "^function"` prints 7: nothing shaken). The solution's bundle.test.mts is
+   recreated by 1.8.14 from the exercise solution notes; cite it only after it exists.
+10. How do you detect two copies? Ask the resolver what each module system gets:
+    `import.meta.resolve` and `require.resolve` naming two different files reveal two
+    builds; `--trace-require-module=all` reports each `require(esm)`. Backing:
+    examples/1.8/dual/inspect.mts (`import  -> file://examples/1.8/dual/errors.mts`,
+    `require -> examples/1.8/dual/errors.cts`, `exports: [ 'AppError', 'invalidOrder'
+    ]`; filter with `sed "s|$PWD/||g"`), examples/1.8/dual/hazard.mts (`same class:
+    false`), examples/1.8/cjs/legacy-report.cts with `--trace-require-module=all`
+    (Section 1.8.9's command: `ExperimentalWarning: CommonJS module
+    examples/1.8/cjs/legacy-report.cts is loading ES Module
+    examples/1.8/cjs/order-totals.mts using require().`).
+
+### Quiz answer notes (1.8.12)
+
+Recorded 2026-12-03 for the 1.8.14 writer. Every file run from the repository root
+with Node.js 26.14.0, five times each, identical output (md5); the three code
+questions also gave the same md5 when run from /tmp (no paths printed).
+`npm run typecheck:examples` passes with examples/1.8/quiz/ (vat.js and where.js are
+not type-checked: the tsconfig includes no `.js`). Every answer cites a saved file
+whose real run on 2026-12-03 shows it; no probes. Re-run all before quoting.
+Question 3 overlaps Exercise "Independent: a CommonJS caller" (its second check): the
+answer states the error and the `import()` fix from cjs/ files only and must not show
+that solution's code.
+
+1. Code: examples/1.8/quiz/q1-order/. Real output:
+   ```text
+   $ node examples/1.8/quiz/q1-order/main.mts
+   config: evaluating
+   prices: evaluating
+   audit: evaluating
+   main: body starts
+   12.50 EUR
+   ```
+   Imports are hoisted: the whole static graph is evaluated before main's first line,
+   so `main: body starts` comes after every dependency although it is written first.
+   Depth first, in the order the imports are written: prices.mts needs config.mts, so
+   config runs first, then prices; audit.mts imports config.mts again, but config has
+   already run (once per module map, keyed by resolved URL); the repeated
+   `import "./prices.mts"` runs nothing. Section 1.8.3 (order/main.mts).
+2. The ESM resolver uses a relative specifier exactly as written: it adds no file
+   extension and looks for no `index` file, so `./vat` names a file that does not
+   exist (`ERR_MODULE_NOT_FOUND`; tsc TS2835 for a literal). CommonJS `require` tries
+   the name, then adds `.js`, `.json` and `.node` (and folder `index` files), so it
+   finds vat.js. Fix: write the extension. Backing (new):
+   ```text
+   $ node examples/1.8/quiz/extension-search/require-vat.cts
+   require found: { vatBps: 2100 }
+   $ node examples/1.8/quiz/extension-search/import-vat.mts
+   import failed: ERR_MODULE_NOT_FOUND
+   import with .js found: { vatBps: 2100 }
+   ```
+   Probe fact (not in a saved file, do not quote as output): `require("./t")` does not
+   find `t.cts` (Node.js adds only `.js`, `.json`, `.node`); that is why vat.js is a
+   `.js` file under a `"type": "commonjs"` package.json. Also
+   examples/1.8/broken/no-extension.mts (Section 1.8.6: TS2835, ERR_MODULE_NOT_FOUND).
+3. It throws synchronously: `require` cannot wait, so Node.js refuses an ES module
+   graph with top-level `await` with `ERR_REQUIRE_ASYNC_MODULE` (exit code 1); a module
+   without it would load through `require(esm)`. Fix: `await import()` in the caller,
+   or no top-level `await` in library modules. Backing: examples/1.8/cjs/
+   require-settings.cts (`node ... 2>&1 | grep -E "^Error|code"` prints `Error
+   [ERR_REQUIRE_ASYNC_MODULE]: require() cannot be used on an ESM graph with top-level
+   await. Use import() instead. To see where the top-level await comes from, use
+   --experimental-print-required-tla.` and `  code: 'ERR_REQUIRE_ASYNC_MODULE'`),
+   import-settings.cts (`currency: EUR`).
+4. Code: examples/1.8/quiz/q4-live.mts. Real output:
+   ```text
+   $ node examples/1.8/quiz/q4-live.mts
+   0 0 0
+   2 0 2 0
+   ```
+   The named import `visits` and `counter.visits` are live bindings to the exporter's
+   `let`, so both show 2 after two `visit()` calls. `export default visits` exports
+   the value of an expression at evaluation time (a snapshot, 0), so `first` and
+   `counter.default` stay 0. `export { visits as default }` would be live (Section
+   1.8.2, what-ifs.mts `0 1`).
+5. `.js`, `.ts` and `.mts` run as ES modules; `.cts` runs as CommonJS. `"type"`
+   decides only for `.js` and `.ts`; `.mts`/`.mjs` are always ESM and `.cts`/`.cjs`
+   always CommonJS, whatever `"type"` says. Backing (new):
+   ```text
+   $ node examples/1.8/quiz/type-module/where.js
+   ES module
+   $ node examples/1.8/quiz/type-module/where.ts
+   ES module
+   $ node examples/1.8/quiz/type-module/where.mts
+   ES module
+   $ node examples/1.8/quiz/type-module/where.cts
+   CommonJS
+   ```
+   Also examples/1.8/type-field/{commonjs,module}/where.ts (Section 1.8.5).
+6. For each dynamic `import()` with a literal specifier: the bundler merges static
+   imports into the entry's file and makes each `import()` target its own chunk,
+   loaded on first use. A variable specifier is left as written and gets no chunk.
+   Backing: examples/1.8/split/ (`npx vite build examples/1.8/split | grep dist/`
+   printed `examples/1.8/split/dist/report-A01vjwUN.js  0.16 kB │ gzip: 0.14 kB` and
+   `examples/1.8/split/dist/main.js             0.41 kB │ gzip: 0.26 kB`; totals.mts
+   merged into main.js); examples/1.8/variable-import/ (Section 1.8.7,
+   `import failed: ERR_MODULE_NOT_FOUND`).
+7. Code: examples/1.8/quiz/q7-dynamic.mts. Real output:
+   ```text
+   $ node examples/1.8/quiz/q7-dynamic.mts
+   tax: evaluating
+   main: body starts
+   true true
+   rate: 2100 bps
+   ```
+   The static import evaluates q7-tax.mts before main's body; both `import()` calls
+   find it in the module map, so the body runs once, and every form returns the same
+   namespace object (`===` is true for both comparisons). Section 1.8.4
+   (lazy/main.mts, instances.mts).
+8. The bundler removes an import whose bindings nothing uses when `sideEffects`
+   promises the module does nothing on import; a registration runs only for its body
+   (it exports nothing the app reads), so it is dropped silently, with no warning.
+   Fix: list such files, `["./register.mts"]`. Backing: examples/1.8/shaking-false/
+   (`node examples/1.8/shaking-false/dist/main.js` prints only `12.50 EUR`;
+   `node examples/1.8/shaking-false/main.mts` prints `register: plugin registered`
+   then `12.50 EUR`), shaking/ (no field: both lines kept), shaking-listed/.
+9. `acme-orders/src/lib/retry.mts` goes through the package's `exports`, which list
+   only `"."` and `"./package.json"`, so Node.js refuses every other subpath with
+   `ERR_PACKAGE_PATH_NOT_EXPORTED`: `exports` is the public API. `#lib/retry.mts` is a
+   package.json `imports` alias, resolved through the nearest package.json, so it
+   works only inside the package. Backing: acme-orders/package.json, acme-orders/src/
+   index.test.mts (`cd acme-orders && node --test src/index.test.mts` shows
+   `✔ a deep import outside exports is refused` and `ℹ pass 4`),
+   src/orders/import-orders.mts lines 9-10; examples/1.8/money-kit/deep-import.mts.
+
+- 2026-12-03 (1.8.13): 190 prose words (ceiling 200). examples/1.8/cheat-sheet.mts
+  (ten numbered rules), cheat-sheet-lib.mts (silent: `count`, `increment`,
+  `formatCents`) and cheat-sheet-rates.json. Further reading has seven bullets; the
+  TypeScript modules handbook is left to Chapter 1.12 (course/decisions.md).

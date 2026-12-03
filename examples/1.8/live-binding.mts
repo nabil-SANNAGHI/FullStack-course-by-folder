@@ -11,7 +11,7 @@ console.log(Object.keys(counter)); // one key per export name, sorted
 const loose: Record<string, unknown> = counter;
 try {
   loose["count"] = 5;
-} catch (error: unknown) {
+} catch (error) {
   console.log(String(error));
 }
 
