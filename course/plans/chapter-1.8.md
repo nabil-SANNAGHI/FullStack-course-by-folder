@@ -1688,6 +1688,14 @@ section relies on.)
   starter's bundle (7 functions, registration kept). No new examples, no terms. Notes
   for 1.8.14 below.
 
+- 2026-12-03 (1.8.12): 134 prose words (ceiling 140). Nine questions as planned, in
+  the 1.7.12 shape (code questions 1, 4, 7 show every file; no output). New saved
+  files in examples/1.8/quiz/: q1-order/ (config, prices, audit, main), q4-counter.mts
+  and q4-live.mts, q7-tax.mts and q7-dynamic.mts (shown), plus two backing folders not
+  shown in 1.8.12: extension-search/ (package.json `"type": "commonjs"`, vat.js,
+  require-vat.cts, import-vat.mts) and type-module/ (package.json `"type": "module"`,
+  where.js, where.ts, where.mts, where.cts: same code). Notes below.
+
 ### Exercise solution notes (1.8.10)
 
 Each solution was probed on 2026-12-03 with Node.js 26.14.0 in throwaway files under
@@ -1945,3 +1953,116 @@ Vite builds before reading dist/ files and keep the `sed "s|$PWD/||g"` filters.
     (Section 1.8.9's command: `ExperimentalWarning: CommonJS module
     examples/1.8/cjs/legacy-report.cts is loading ES Module
     examples/1.8/cjs/order-totals.mts using require().`).
+
+### Quiz answer notes (1.8.12)
+
+Recorded 2026-12-03 for the 1.8.14 writer. Every file run from the repository root
+with Node.js 26.14.0, five times each, identical output (md5); the three code
+questions also gave the same md5 when run from /tmp (no paths printed).
+`npm run typecheck:examples` passes with examples/1.8/quiz/ (vat.js and where.js are
+not type-checked: the tsconfig includes no `.js`). Every answer cites a saved file
+whose real run on 2026-12-03 shows it; no probes. Re-run all before quoting.
+Question 3 overlaps Exercise "Independent: a CommonJS caller" (its second check): the
+answer states the error and the `import()` fix from cjs/ files only and must not show
+that solution's code.
+
+1. Code: examples/1.8/quiz/q1-order/. Real output:
+   ```text
+   $ node examples/1.8/quiz/q1-order/main.mts
+   config: evaluating
+   prices: evaluating
+   audit: evaluating
+   main: body starts
+   12.50 EUR
+   ```
+   Imports are hoisted: the whole static graph is evaluated before main's first line,
+   so `main: body starts` comes after every dependency although it is written first.
+   Depth first, in the order the imports are written: prices.mts needs config.mts, so
+   config runs first, then prices; audit.mts imports config.mts again, but config has
+   already run (once per module map, keyed by resolved URL); the repeated
+   `import "./prices.mts"` runs nothing. Section 1.8.3 (order/main.mts).
+2. The ESM resolver uses a relative specifier exactly as written: it adds no file
+   extension and looks for no `index` file, so `./vat` names a file that does not
+   exist (`ERR_MODULE_NOT_FOUND`; tsc TS2835 for a literal). CommonJS `require` tries
+   the name, then adds `.js`, `.json` and `.node` (and folder `index` files), so it
+   finds vat.js. Fix: write the extension. Backing (new):
+   ```text
+   $ node examples/1.8/quiz/extension-search/require-vat.cts
+   require found: { vatBps: 2100 }
+   $ node examples/1.8/quiz/extension-search/import-vat.mts
+   import failed: ERR_MODULE_NOT_FOUND
+   import with .js found: { vatBps: 2100 }
+   ```
+   Probe fact (not in a saved file, do not quote as output): `require("./t")` does not
+   find `t.cts` (Node.js adds only `.js`, `.json`, `.node`); that is why vat.js is a
+   `.js` file under a `"type": "commonjs"` package.json. Also
+   examples/1.8/broken/no-extension.mts (Section 1.8.6: TS2835, ERR_MODULE_NOT_FOUND).
+3. It throws synchronously: `require` cannot wait, so Node.js refuses an ES module
+   graph with top-level `await` with `ERR_REQUIRE_ASYNC_MODULE` (exit code 1); a module
+   without it would load through `require(esm)`. Fix: `await import()` in the caller,
+   or no top-level `await` in library modules. Backing: examples/1.8/cjs/
+   require-settings.cts (`node ... 2>&1 | grep -E "^Error|code"` prints `Error
+   [ERR_REQUIRE_ASYNC_MODULE]: require() cannot be used on an ESM graph with top-level
+   await. Use import() instead. To see where the top-level await comes from, use
+   --experimental-print-required-tla.` and `  code: 'ERR_REQUIRE_ASYNC_MODULE'`),
+   import-settings.cts (`currency: EUR`).
+4. Code: examples/1.8/quiz/q4-live.mts. Real output:
+   ```text
+   $ node examples/1.8/quiz/q4-live.mts
+   0 0 0
+   2 0 2 0
+   ```
+   The named import `visits` and `counter.visits` are live bindings to the exporter's
+   `let`, so both show 2 after two `visit()` calls. `export default visits` exports
+   the value of an expression at evaluation time (a snapshot, 0), so `first` and
+   `counter.default` stay 0. `export { visits as default }` would be live (Section
+   1.8.2, what-ifs.mts `0 1`).
+5. `.js`, `.ts` and `.mts` run as ES modules; `.cts` runs as CommonJS. `"type"`
+   decides only for `.js` and `.ts`; `.mts`/`.mjs` are always ESM and `.cts`/`.cjs`
+   always CommonJS, whatever `"type"` says. Backing (new):
+   ```text
+   $ node examples/1.8/quiz/type-module/where.js
+   ES module
+   $ node examples/1.8/quiz/type-module/where.ts
+   ES module
+   $ node examples/1.8/quiz/type-module/where.mts
+   ES module
+   $ node examples/1.8/quiz/type-module/where.cts
+   CommonJS
+   ```
+   Also examples/1.8/type-field/{commonjs,module}/where.ts (Section 1.8.5).
+6. For each dynamic `import()` with a literal specifier: the bundler merges static
+   imports into the entry's file and makes each `import()` target its own chunk,
+   loaded on first use. A variable specifier is left as written and gets no chunk.
+   Backing: examples/1.8/split/ (`npx vite build examples/1.8/split | grep dist/`
+   printed `examples/1.8/split/dist/report-A01vjwUN.js  0.16 kB │ gzip: 0.14 kB` and
+   `examples/1.8/split/dist/main.js             0.41 kB │ gzip: 0.26 kB`; totals.mts
+   merged into main.js); examples/1.8/variable-import/ (Section 1.8.7,
+   `import failed: ERR_MODULE_NOT_FOUND`).
+7. Code: examples/1.8/quiz/q7-dynamic.mts. Real output:
+   ```text
+   $ node examples/1.8/quiz/q7-dynamic.mts
+   tax: evaluating
+   main: body starts
+   true true
+   rate: 2100 bps
+   ```
+   The static import evaluates q7-tax.mts before main's body; both `import()` calls
+   find it in the module map, so the body runs once, and every form returns the same
+   namespace object (`===` is true for both comparisons). Section 1.8.4
+   (lazy/main.mts, instances.mts).
+8. The bundler removes an import whose bindings nothing uses when `sideEffects`
+   promises the module does nothing on import; a registration runs only for its body
+   (it exports nothing the app reads), so it is dropped silently, with no warning.
+   Fix: list such files, `["./register.mts"]`. Backing: examples/1.8/shaking-false/
+   (`node examples/1.8/shaking-false/dist/main.js` prints only `12.50 EUR`;
+   `node examples/1.8/shaking-false/main.mts` prints `register: plugin registered`
+   then `12.50 EUR`), shaking/ (no field: both lines kept), shaking-listed/.
+9. `acme-orders/src/lib/retry.mts` goes through the package's `exports`, which list
+   only `"."` and `"./package.json"`, so Node.js refuses every other subpath with
+   `ERR_PACKAGE_PATH_NOT_EXPORTED`: `exports` is the public API. `#lib/retry.mts` is a
+   package.json `imports` alias, resolved through the nearest package.json, so it
+   works only inside the package. Backing: acme-orders/package.json, acme-orders/src/
+   index.test.mts (`cd acme-orders && node --test src/index.test.mts` shows
+   `✔ a deep import outside exports is refused` and `ℹ pass 4`),
+   src/orders/import-orders.mts lines 9-10; examples/1.8/money-kit/deep-import.mts.

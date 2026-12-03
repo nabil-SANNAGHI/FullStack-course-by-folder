@@ -5560,3 +5560,14 @@ reading; 1.8.14 Answer Key.
   all seven functions in the bundle) as the second thing that defeats tree shaking;
   the 1.8.10 notes already record that output. No new examples: every follow-up is
   backed by an existing saved file (plan section 7, "Interview follow-up notes").
+
+## 2026-12-03 — Section 1.8.12 (self-check quiz)
+
+- Questions 2 and 5 are backed by two small saved folders that 1.8.12 does not show:
+  examples/1.8/quiz/extension-search/ and examples/1.8/quiz/type-module/. A probe
+  showed that CommonJS `require("./x")` adds only `.js`, `.json` and `.node`, not
+  `.cts`, so the extension-search target is vat.js under a `"type": "commonjs"`
+  package.json; import-vat.mts uses a variable specifier so tsc does not reject the
+  failing import (TS2835) and typecheck:examples stays green.
+- Question 3 asks only what happens (the 1.8.5 cjs/ files back the answer); the
+  Answer Key must not repeat Exercise "Independent: a CommonJS caller"'s code.
