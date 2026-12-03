@@ -5586,3 +5586,17 @@ reading; 1.8.14 Answer Key.
   dedicated "Import attributes" page (Statements/import/with), linked instead of the
   `import` page's section. The ECMA-262 link uses the anchor #sec-modules without a
   section number, because the living draft renumbers clauses.
+
+## 2026-12-03 — Section 1.8.14 answer key
+
+- Solutions recreated from the plan's exercise solution notes in examples/1.8/solutions/.
+  Small deviations: the ex-cycle tests import the three modules as namespaces (`import *
+  as`) so each file's first import is its own module; ex-shake/bundle.test.mts also
+  asserts `function init(` and counts `formats registered` with `split` (no regular
+  expression flags to gloss); ex-units-pkg's deep-import comment cites Section 1.8.6.
+- Prose claims that rested only on deleted mutation probes are stated as reasoning, not
+  as run results: the cycle answer says each test file is its own process, and the
+  shake answer says `sideEffects` states intent while named exports and `init()` do the
+  shaking (re-probed: the test still passes without utils/package.json; not quoted).
+- The ERR_REQUIRE_ASYNC_MODULE output (folded lines end in spaces) is not pasted; quiz
+  answer 3 and the CommonJS-caller solution cite the saved files and the passing test.

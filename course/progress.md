@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.8.14
+Next: 1.9.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -271,6 +271,7 @@ Update this file at the end of every writing session.
 | 2026-12-03 | 1.8.11 | book/01-javascript-typescript/1.8.11-interview.md | Ten questions in `::: interview` callouts as planned (ESM vs CommonJS, live bindings, evaluation order, top-level await, cycles, require(esm), exports/imports, what a bundler does for a library, tree shaking, publishing for both systems); answers 71-79 words, each citing saved chapter files whose output was re-run on Node.js 26.14.0 (Vite builds of split/, shaking*/, sourcemap/, lowering/, the ex-shake starter and the lab's build:core rerun); follow-up notes for 1.8.14 recorded in course/plans/chapter-1.8.md "Interview follow-up notes (1.8.11)", every follow-up backed by an existing saved file (no new examples). 934 prose words (ceiling 1,000). No terms. |
 | 2026-12-03 | 1.8.12 | book/01-javascript-typescript/1.8.12-quiz.md | Nine short-answer questions, no answers (Section 1.8.14); code questions 1, 4, 7 show examples/1.8/quiz/q1-order/ (config, prices, audit, main: evaluation order with a repeated import), q4-counter.mts + q4-live.mts (named live binding, `export default` snapshot, namespace), q7-tax.mts + q7-dynamic.mts (two `import()` calls plus a static import: body once, `true true`); backing folders for questions 2 and 5: quiz/extension-search/ (`require("./vat")` finds vat.js, `import` gives ERR_MODULE_NOT_FOUND) and quiz/type-module/ (where.js/.ts/.mts ES module, where.cts CommonJS). Every file run five times on Node.js 26.14.0, identical (md5), code questions also identical from /tmp; real outputs and answer notes in course/plans/chapter-1.8.md "Quiz answer notes (1.8.12)". typecheck:examples, check-book and check-refs pass. 134 prose words (ceiling 140); chapter running total 5,499. No terms |
 | 2026-12-03 | 1.8.13 | book/01-javascript-typescript/1.8.13-summary.md | Summary paragraph of 1.8.2-1.8.8; cheat sheet examples/1.8/cheat-sheet.mts (ten numbered rules in comments; runs show evaluation before the body, a live binding, `import()` giving the same namespace, a JSON import, no `require`/`__dirname` in ESM, `import.meta.dirname`, `require(esm)` returning the same namespace) with silent helper cheat-sheet-lib.mts and cheat-sheet-rates.json; output identical in repeated runs and from /tmp. Further reading: 7 bullets (Node.js esm, modules with the require(esm) anchor, packages with three anchors; MDN modules guide, `import()`, import attributes; ECMA-262 #sec-modules; Vite build with #library-mode), all HTTP 200 and anchors present on 2026-12-03; TypeScript modules handbook left to Chapter 1.12. typecheck:examples, check-book, check-refs pass. 190 prose words (ceiling 200); chapter running total 5,689. No terms |
+| 2026-12-03 | 1.8.14 | book/01-javascript-typescript/1.8.14-answer-key.md | Answer Key, 744 prose words (floor 700, ceiling 770): 9 quiz answers (q1-order, extension-search, q4-live, type-module, q7-dynamic re-run on Node.js 26.14.0, output matches the plan notes; other answers cite cjs/require-settings.cts, import-settings.cts, split/, variable-import/, shaking-false/ and acme-orders src/index.test.mts); six exercise solutions in examples/1.8/solutions/ (ex-esm-config, ex-lazy-invoice, ex-units-pkg, ex-discount, ex-cycle, ex-shake; four start from the starters; solution modules export only, six demos each run five times with identical output; `node --test --test-timeout=20000` 12 pass, three runs identical; the ex-shake test builds with Vite's `build()` and `write: false`, so no dist/ is written); 10 interview follow-up answers citing saved files (re-run: use-exports-reassign, assign-import, live-binding, instances, dual/hazard, stuck (output pasted), cjs/cycle-a, esm-imports-cjs, named-from-cjs, condition-order, sourcemap/ and split/ after Vite builds, dual/inspect, legacy-report with --trace-require-module=all). Code and output inserted by script from the files and real runs. No new terms. Chapter 1.8 drafted. |
 
 ## Chapters
 
@@ -288,7 +289,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.5 | Collections, Iterators & Generators | complete |
 | 1.6 | Asynchronous JavaScript: Event Loop, Promises & Async/Await | complete |
 | 1.7 | Error Handling, Cancellation & Resource Management | complete |
-| 1.8 | Modules: ESM, CommonJS & Bundling | in progress |
+| 1.8 | Modules: ESM, CommonJS & Bundling | drafted |
 | 1.9 | Memory, Garbage Collection & Runtime Performance | not started |
 | 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | not started |
 | 1.11 | Generics & Type-Level Programming | not started |
