@@ -5876,3 +5876,19 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   fixed files' changed lines appear as `// excerpt:` blocks, unindented under a
   comment naming the enclosing loop. Every pasted line was identical in five runs on
   Node.js 26.14.0.
+
+## 2026-12-03 — Section 1.9.9 exercises
+
+- Guided 1 (listener leak) is fixed with a `signal` parameter only, not a returned
+  `stop()`: a caller that keeps `stop` keeps the listener's closure (Section 1.9.8,
+  item 1). On Node.js 26.14.0 the `queryObjects` count after `abort()` stays at 100
+  until one macrotask has passed, then reads 0; the exercise text tells the reader to
+  wait one macrotask. Node.js's internal reason was not verified and is not stated.
+- The shape-deopt starter builds the discounted line before the hot loop and gives
+  every input row a `discountMinor` (0 = none): built last, the deopt landed in
+  `buildLine` and `lineTotal` was only marked "dependent prototype chain changed";
+  this layout makes `lineTotal` report `reason: wrong map` in five of five runs.
+- The `structuredClone` demo times 100 copies per sample (single copies are too short
+  for `performance.now()`); ratios 284-407, so "at least 10x" stays under one fifth.
+- Starters print MaxListenersExceededWarning (ex-listener-leak.mts, stderr, with a
+  process id); later sections paste only stdout or a grep of the stable phrase.

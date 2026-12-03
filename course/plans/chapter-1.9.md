@@ -1331,3 +1331,154 @@ section relies on.)
   (+ -fixed, ids list; imports total-cache.mts). Pasted: `collected after
   unsubscribe(): false`, `collected after abort(): true`, heap-out-of-memory grep,
   counts 1000/2000/3000 and 100/100/100, `orders still alive: 1000` and `0`.
+- 2026-12-03 (1.9.9): 225 prose words (ceiling 240). Exercise titles: "Guided: a
+  watch that never ends", "Guided: peek and resize", "Independent: weak totals",
+  "Independent: a harness", "Challenge: a weak proxy cache", "Challenge: one shape".
+  Four starters kept in examples/1.9/exercises/; solutions probed in throwaway files
+  under examples/1.9/solutions/ and deleted (notes below). Deviations from the 1.9.9
+  plan bullet: Guided 1 takes a signal (no `stop()` variant: a kept `stop` closure
+  would hold the order, as clinic item 1 shows) and its count drops to 0 only after
+  one macrotask (see notes); the shape-deopt starter is lines.mts + main.mts, and
+  main.mts builds the discounted line before the hot loop (see notes).
+
+### Exercise solution notes (1.9.9)
+
+Probed on 2026-12-03 with Node.js 26.14.0. `npm run typecheck:examples` passed with
+starters and solutions; every line at most 90 characters; ASCII only. The 1.9.13
+writer recreates the solutions (first line `// file: examples/1.9/solutions/<path>`;
+solution modules only export; demos are `*-demo.mts` or a folder's `main.mts`; tests
+never import a module that prints) and reruns everything. All six test files in one
+run: `node --disable-warning=ExperimentalWarning --expose-gc --test
+--test-timeout=5000 $(find examples/1.9/solutions -name '*.test.mts' | sort)` gave 16
+tests, 16 pass, 0 fail; filtered output (`grep -E '^(✔|✖|ℹ (tests|pass|fail))' | sed
+'s/ ([0-9.]*ms)//'`) identical in three runs; each file alone identical in five runs.
+
+Starters (kept; each run five times, stdout identical):
+
+```text
+$ node --disable-warning=ExperimentalWarning examples/1.9/exercises/ex-listener-leak.mts
+live before: 0
+live after 100 watches ended: 100
+$ node examples/1.9/exercises/ex-lru-peek.mts
+keys: [ 'core', 'acme', 'dyne' ]
+stats: { hits: 1, misses: 0, evictions: 1 }
+$ node examples/1.9/exercises/ex-read-only-cache/main.mts
+view.lines === view.lines: false
+$ node examples/1.9/exercises/ex-shape-deopt/main.mts
+sum: 3000007
+$ node --trace-opt --trace-deopt examples/1.9/exercises/ex-shape-deopt/main.mts \
+  | grep "JSFunction lineTotal" \
+  | grep -oE "optimization to [A-Z_]+|reason: [a-z ]+" | sort -u
+optimization to MAGLEV
+reason: hot and stable
+reason: wrong map
+```
+
+ex-listener-leak.mts also writes to stderr, every run, Node.js's own hint
+`(node:<pid>) MaxListenersExceededWarning: Possible EventTarget memory leak detected.
+11 change listeners added to EventTarget. MaxListeners is 10. ...` (the pid varies:
+paste only with `2>&1 | grep -o "MaxListenersExceededWarning: Possible EventTarget
+memory leak detected"`, or leave it to prose). The solution's demo and test print the
+same warning (100 listeners are attached at once); filter it out of pasted output.
+
+Starter shapes. ex-listener-leak.mts: exports `class WatchedOrder { readonly id;
+status: "placed" | "shipped" }` (constructor sets `"placed"`), `orderBus = new
+EventTarget()` and `watchOrder(target, order): void`, which adds a `"change"`
+listener setting `order.status = "shipped"`, never removed; a `watchMany(100)` helper
+and a demo block (comment: move to ex-listener-leak-demo.mts in your copy) printing
+`queryObjects(WatchedOrder, { format: "count" })` before and after. ex-lru-peek.mts:
+examples/1.9/lru.mts verbatim after a four-line header, plus a demo block (capacity
+3; set acme 100, bolt 200, core 300; `get("acme")` "only a look"; set dyne 400; print
+`keys()` and `stats()`). ex-read-only-cache/: read-only-view.mts is Section 1.3.8's
+handler (`refuse`, `readOnlyHandler` with `get` returning `new Proxy(value,
+readOnlyHandler)` for every object) with a header naming the bug; main.mts defines
+`interface OrderView { readonly id; readonly lines: readonly { readonly sku; readonly
+quantity }[] }`, `new Proxy<OrderView>(order, readOnlyHandler)` and prints the
+identity line. ex-shape-deopt/: lines.mts exports `LineRow { sku; quantity;
+unitMinor; discountMinor: number }` (0 = none), `Line` with optional mutable
+`discountMinor?`, `buildLine(row)` building `{ sku, quantity, unitMinor }` and adding
+`line.discountMinor` only when `row.discountMinor > 0`, and `lineTotal(line)` =
+`quantity * unitMinor - (line.discountMinor ?? 0)`; main.mts (header holds the trace
+command) builds `discounted` from `{ sku: "PEN", quantity: 2, unitMinor: 5,
+discountMinor: 3 }` first, loops 300,000 plain rows (`discountMinor: 0`) through
+`lineTotal(buildLine(row))`, then adds `lineTotal(discounted)` and prints the sum.
+Why that order: with the discounted line built last, the deopt hit `buildLine`
+(`wrong map` on the row) and `lineTotal`'s code was only marked with `reason:
+dependent prototype chain changed`, not `wrong map`; with rows of one shape and the
+transition created first, `lineTotal` itself bails out with `wrong map` (five runs).
+
+- Guided 1, solutions/ex-listener-leak.mts + ex-listener-leak-demo.mts + test:
+  `watchOrder(target, order, signal: AbortSignal)` passes `{ signal }` to
+  `addEventListener`. Demo (one `AbortController`, 100 watches, `abort()`, then
+  `await new Promise<void>((resolve) => setTimeout(resolve, 0))`):
+  `live before: 0`, `live while watching: 100`, `live after abort(): 0` (five runs).
+  Without the wait the count after `abort()` was still 100 (sync 100, after one
+  macrotask 0; same with 5 orders); the cause inside Node.js's EventTarget was not
+  verified, so the Answer Key states only what the run shows. Tests: "a change event
+  still reaches a watched order" (dispatch `new Event("change")`, status
+  `"shipped"`); "aborting the signal frees every watched order" (async; `await
+  nextTask()` before taking `before`, so test 1's order is gone first (without it
+  the delta was -1); +100 while watching; `abort()`, `await nextTask()`, delta 0).
+  2 pass.
+- Guided 2, solutions/ex-lru-peek.mts + demo + test: `readonly capacity` becomes
+  `#capacity` with a `get capacity()`; `set` calls a private `#evictOverflow()`
+  (a `while (size > #capacity)` loop over `keys().next()`, `if (oldest.done)
+  return;`, counts evictions); `peek(key)` returns `#entries.get(key)`;
+  `resize(capacity)` validates like the constructor (same `RangeError` message),
+  sets `#capacity`, calls `#evictOverflow()`. Demo (starter's sequence with `peek`,
+  then `resize(2)`):
+  ```text
+  keys: [ 'bolt', 'core', 'dyne' ]
+  stats: { hits: 0, misses: 0, evictions: 1 }
+  after resize(2): [ 'core', 'dyne' ] { hits: 0, misses: 0, evictions: 2 }
+  ```
+  Tests: "peek reads without refreshing or counting" (peek acme 100, zeta undefined,
+  keys unchanged, stats all 0, then set dyne evicts acme); "resize evicts the oldest
+  entries when shrinking" (get acme, `resize(1)` -> `["acme"]`, stats hits 1
+  evictions 2; `resize(3)`, set bolt -> `["acme", "bolt"]`, capacity 3); "resize
+  rejects a bad capacity and keeps the old one" (0, -1, 2.5 throw RangeError; capacity
+  3, size 3). 3 pass.
+- Independent 1, solutions/ex-weak-totals.mts + test (no demo): exports `interface
+  OrderRow { readonly id: string; readonly lineTotalsMinor: readonly number[] }` and
+  `cacheTotals(compute)` returning `(order) => ...` over a `WeakMap<OrderRow,
+  number>` created per call. Test file defines `class TestOrder implements OrderRow`
+  (for `queryObjects`) and a `counted()` helper counting `compute` calls. Tests:
+  "computes once per order object" (1,750 twice, 1 call); "an equal but different
+  object is computed again" (2 calls); "the cache keeps no order alive" (1,000
+  `TestOrder`s passed to `total` in a loop; `queryObjects` delta 0). 3 pass. Mutation
+  probe: `Map` instead of `WeakMap` fails only test 3 (`1000 !== 0`).
+- Independent 2, solutions/ex-measure.mts + test + ex-measure-demo.mts: exports
+  `MeasureOptions`, `Measurement { median; min; max }` (ms), `measure(run,
+  options): Measurement` (RangeError when `samples` is not a whole number above 0;
+  warm-up, `globalThis.gc?.()`, timed samples, numeric sort, `at(index)` helper with
+  `?? 0`) and `sinkValue()`. Tests: "runs warmup + samples times" (7 + 5 = 12);
+  "min <= median <= max" (`Math.sqrt(2)`, warmup 10, samples 51; also `min >= 0`);
+  "needs at least one sample". 3 pass. Demo: a nested order (customer with address,
+  20 lines); `copies(copy)` builds a run that copies 100 times per sample (one copy
+  is too short to time); options `{ warmup: 50, samples: 101 }`; prints
+  `structuredClone at least 10x slower: true` (ten runs, with and without
+  `--expose-gc`); `--times` prints the measurements, ratio and sink. Ratios in ten
+  `--times` runs: 284-407 (a first version timing single copies gave 28-42, so the
+  batch was kept and 10x is under one fifth of either).
+- Challenge 1, solutions/ex-read-only-cache/ (read-only-view.mts, gc-helper.mts copied
+  from examples/1.9/, main.mts, read-only-view.test.mts): module-level `const views =
+  new WeakMap<object, object>()`; `get` returns `views.get(value)` when defined, else
+  makes the proxy, stores it, returns it (comment: a WeakMap value may refer to its
+  own key). main.mts prints `view.lines === view.lines: true`. Tests (run with
+  `--expose-gc`): "repeated reads return the same nested proxy" (`view.lines` and
+  `view.lines[0]`); "writes are still refused" (`Reflect.set(view.lines, "length",
+  0)` throws `read-only view: cannot set length`); "the cache keeps no target alive"
+  (`readAndDrop()` reads `view.lines.length` and returns `new WeakRef(order.lines)`;
+  `await collect()`; `deref()` is `undefined`). 3 pass, five runs. Without
+  `--expose-gc` test 3 fails (`run with node --expose-gc`). Mutation probe: `Map`
+  instead of `WeakMap` fails only test 3.
+- Challenge 2, solutions/ex-shape-deopt/ (lines.mts, main.mts copied, lines.test.mts):
+  `Line` has a required `readonly discountMinor: number`; `buildLine` returns `{ sku,
+  quantity, unitMinor, discountMinor }` from the row; `lineTotal` = `quantity *
+  unitMinor - discountMinor`. main.mts prints `sum: 3000007`; the trace capture
+  prints only `optimization to MAGLEV` and `reason: hot and stable` (five runs).
+  Tests import the starter (`../../exercises/ex-shape-deopt/lines.mts`, exports only)
+  as `before` and the fix as `after`: "totals are unchanged by the fix" (three rows:
+  PEN 2 x 125 no discount, INK 3 x 499 - 100, PAD 1 x 350 - 350); "every line has the
+  same keys in the same order" (`Object.keys` joined: one value,
+  `sku,quantity,unitMinor,discountMinor`). 2 pass.
