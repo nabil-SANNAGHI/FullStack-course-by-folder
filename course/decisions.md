@@ -5712,3 +5712,20 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   finished-proposals.md (WeakRefs 2021, Symbols as WeakMap keys 2023) and nodejs.org/api
   (cli, v8, perf_hooks, process). One bullet added to course/versions.md "Runtime
   facts".
+
+## 2026-12-03 — Section 1.9.2 choices
+
+- Glossary: the Part-plan row is split into "garbage collection", "reachability",
+  "mark-and-sweep" and "generational garbage collection"; optional rows "allocation"
+  and "stack and heap (memory)" added. No `--expose-gc` row (glossed in the
+  gc-helper.mts comment and the "garbage collection" row).
+- Examples: the planned what-ifs live in one extra file,
+  examples/1.9/reachability-what-ifs.mts (module-level array and live closure:
+  `false`, `false`). generations.mts keeps every hundredth line with a 1,000-element
+  price history so Mark-Compact runs on its own: the command uses `--trace-gc` without
+  `--expose-gc` (no forced collection in the output); identical in 15 runs.
+- The missing-flag what-if is captured with `2>&1 | grep "^Error"`: the plan's
+  `'^([A-Za-z]+Error|Error \[)'` pattern does not match a plain `Error:` line.
+- Not used in 1.9.2 (words): the optional call `?.()` what-if and `v8.queryObjects`
+  in the testing paragraph (Section 1.9.3 introduces it). `sort -u` is glossed here,
+  at its first use, instead of in 1.9.5.

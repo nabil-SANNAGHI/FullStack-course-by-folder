@@ -1288,3 +1288,7 @@ section relies on.)
   note. WeakMap/WeakSet as ES2015 is not stated: 262.ecma-international.org was refused
   by the session's proxy and MDN's WeakMap page cites only the current specification;
   the 1.9.4 writer verifies it or leaves it out.
+- 2026-12-03 (1.9.2): examples/1.9/gc-helper.mts exists (`collect()`); later demos in
+  examples/1.9/ import it, other folders copy it. `sort -u`, `--trace-gc`,
+  `--v8-options`, MiB, `process.memoryUsage().heapUsed` and `fill` are glossed in 1.9.2.
+  An uncaught plain `Error` is captured with `2>&1 | grep "^Error"`.
