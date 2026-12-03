@@ -1304,3 +1304,7 @@ section relies on.)
   cached). examples/1.9/broken/tsconfig.json exists. WeakMap/WeakSet edition (ES2015)
   is not stated anywhere (not verifiable; see course/decisions.md). The 1.9.4 version
   note states only "symbols as WeakMap keys are ECMAScript 2023".
+- 2026-12-03 (1.9.5): examples/1.9/tiers.mts, order-shapes.mts, shape-what-ifs.mts,
+  deopt-shape.mts and deopt-shape-fixed.mts exist (trace captures in the section; the
+  optimizing target string is `TURBOFAN_JS`). Later sections cite `reason: wrong map`
+  from deopt-shape.mts and its absence from deopt-shape-fixed.mts.

@@ -5781,3 +5781,34 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
 - The weak-collection GC cost sentence is omitted (no v8.dev source checked); the
   performance paragraph says no speed claim is made and points to Section 1.9.6.
 - The plan's "hits 0" for fresh-key.mts is shown as "computed: 3" (no hit counter).
+
+## 2026-12-03 — Section 1.9.5 choices
+
+- Sources re-fetched on v8.dev on 2026-12-03 (dates from each page): Maglev
+  (2023-12-05; "All JavaScript code is first compiled to ignition bytecode"; shape
+  check plus LoadField; 10x slower than Sparkplug and 10x faster than TurboFan to
+  compile; deoptimization), Sparkplug (2021-05-27; non-optimising; register-based
+  interpreter holding function locals; feedback vector "stores object shape data"),
+  Ignition (2016-08-23), leaving-the-sea-of-nodes (2025-03-25; TurboFan's JavaScript
+  backend uses Turboshaft), fast-properties (2017-08-30; HiddenClass with prototype
+  reference, transition tree, slow/dictionary properties, "inline caches don't work
+  with dictionary properties"), elements-kinds (2017-09-12; IC, monomorphic,
+  polymorphic). "Megamorphic" appears in none of them, so it is not used. MDN
+  `Object.setPrototypeOf` "a very slow operation" and nodejs.org cli `--jitless`
+  ("the performance impact may be severe") checked.
+- Trace captures (all five run 5 times on 26.14.0, identical): filters are `grep` on
+  the demo's function names plus `grep -oE` on `optimization to [A-Z_]+` and
+  `reason: [a-z ]+`, then `sort -u`. The marking target on 26.14.0 is `TURBOFAN_JS`
+  (not `TURBOFAN` as the plan's probe wrote). The tiers demo prints only `run`
+  (`lineTotal` showed only MAGLEV marking there).
+- Realistic example is order-shapes.mts (bailout lines filtered: only `sumImported`,
+  `reason: wrong map`; the all-properties factory version has none).
+- `delete` what-if probed: deleting the last-added property inside the hot loop gave
+  no deoptimization line; deleting a non-last property after the loop gave a
+  "marking dependent code ... totalOf ... for deoptimization, reason: dependent
+  prototype chain changed" line (absent without the `delete`). The book shows the
+  latter and calls the reason text V8's own; no internal cause is claimed. Class
+  instances with `string` vs `undefined` in one field: no deoptimization line.
+- Glossary: the Part-plan row is split into four rows (JIT tiers, hidden class
+  (shape), inline cache (IC), deoptimization); the prototype row now cites Section
+  1.9.5. The figure and the tiers table are the section's one figure and one table.
