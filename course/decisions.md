@@ -5202,3 +5202,18 @@ Key.
   (`catch (error: Error)` is TS1196). The broken file adds lines to the
   `npx tsc -p examples/1.7/broken` output; earlier sections filter it by file name, so
   their quoted output is unchanged.
+
+## 2026-12-03 — Section 1.7.12 (self-check quiz)
+
+- No saved file showed a 401 not being retried (Section 1.7.6 states it in prose), so
+  question 3 is backed by a new file, examples/1.7/quiz/which-to-retry.mts (uses
+  retry-page.mts; 503 retried once and succeeds, invalid row and 401 one call each),
+  not shown in Section 1.7.12. Its failures are a plain array of objects (no `Record`,
+  a utility type owned by Chapter 1.11).
+- No saved run showed TS6133 for an unread `await using` binding, so question 8 is
+  backed by examples/1.7/broken/lease-unread.mts (one unread `lease`, one `_lease`;
+  a `main` function, not top-level `await`, which Chapter 1.8 owns). The broken
+  project's tsc output gains one line; earlier sections filter it by file name, so
+  their quoted output is unchanged.
+- Q1's second function throws in `try` and returns in `finally` (the plan said "one
+  whose `finally` returns"), so the quiz shows that such a return also drops an error.

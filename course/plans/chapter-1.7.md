@@ -1473,6 +1473,12 @@ section relies on.)
   files 17, all pass). Two small examples added to back follow-ups (not shown in
   1.7.11): examples/1.7/finally-never.mts and examples/1.7/broken/catch-annotated.mts
   (see "Interview follow-up notes (1.7.11)"). No terms.
+- 2026-12-03 (1.7.12): 129 prose words (ceiling 140). Nine questions as planned;
+  three code files in examples/1.7/quiz/ (q1-finally.mts, q4-cause.mts,
+  q7-using-order.mts). Two backing files added, not shown in 1.7.12:
+  examples/1.7/quiz/which-to-retry.mts (question 3) and
+  examples/1.7/broken/lease-unread.mts (question 8, TS6133). See "Quiz answer notes
+  (1.7.12)". No terms.
 
 ### Exercise solution notes (1.7.10)
 
@@ -1717,3 +1723,109 @@ sentences, re-runs the named files and quotes only their output.
     flight. Backing: acme-orders/src/orders/import-orders.test.mts, tests "the caller's
     abort ends the import with an AbortError cause" and "the first failure aborts the
     save still in flight" (both pass with `--test-timeout=5000`).
+
+### Quiz answer notes (1.7.12)
+
+Recorded 2026-12-03 for the 1.7.14 writer. Every file run from the repository root with
+Node.js 26.14.0; the three quiz files and which-to-retry.mts five times each with
+identical output (md5); `npm run typecheck:examples` passes with examples/1.7/quiz/.
+Every answer cites a saved file whose real run on 2026-12-03 shows it; no probes.
+Re-run all before quoting. Questions 2 and 3 must explain why only: the fixes
+(`return await`, classifying errors) are Challenge 1's solution (retry bugs 4 and 2),
+already in the Answer Key; do not repeat that solution's code here.
+
+1. Code: examples/1.7/quiz/q1-finally.mts. Real output:
+   ```text
+   $ node examples/1.7/quiz/q1-finally.mts
+   finally: sum is 99
+   10
+   fallback
+   ```
+   `return sum` fixes the return value (10) before `finally` runs; assigning 99 to the
+   variable changes the variable, not that value. In `label`, the `return` inside
+   `finally` replaces the pending throw, so the error is lost and `caught ...` never
+   prints (Section 1.7.3's table; finally-order.mts `n changed to 2` then `1`,
+   finally-what-ifs.mts `from finally`). tsc and Node.js are silent about it.
+2. `return promise` leaves the `try` as soon as the promise is returned, so a later
+   rejection settles outside it and the `catch` (and its fallback) never sees it;
+   `return await` waits inside `try`, so the rejection is thrown there. Backing:
+   examples/1.7/return-without-await.mts (`priceBroken: escaped Error: no price for
+   MUG-1`, `priceFixed: 0`); same mechanism for `await using`: clinic-early-release.mts
+   (lease released before `work done`).
+3. Retry only the 503: it is transient (the service may be back in a moment) and the
+   page fetch is idempotent. The invalid row and the 401 are permanent: the same row
+   and the same refused key fail the same way every time, so retries only add load and
+   delay the real fix (a corrected row, a new key). Backing (new):
+   examples/1.7/quiz/which-to-retry.mts (uses retry-page.mts; not shown in 1.7.12):
+   ```text
+   $ node examples/1.7/quiz/which-to-retry.mts
+   503 answer: 2 calls, got page 1
+   invalid row: 1 call, ValidationError: row 7: quantity is -1
+   401 answer: 1 call, Error: 401 from supplier: key refused
+   ```
+   The 401 is a plain `Error`, so `isRetryable` (only `AppError` with `retryable`
+   true) does not retry it; retry-what-ifs.mts shows the cost of retrying a permanent
+   error (`retry everything: 3 calls`, `classified: 1 call`).
+4. Code: examples/1.7/quiz/q4-cause.mts. Real output:
+   ```text
+   $ node examples/1.7/quiz/q4-cause.mts
+   ImportFailed: import stopped
+     Error: row "CUP-2,abc" is invalid
+       RangeError: not a number: "abc"
+   false undefined
+   ```
+   Each layer wraps the one below with `{ cause }`, so walking `.cause` goes from the
+   outermost (most general) error to the root cause; the first row parses, `map`
+   stops at the second. The loop ends when `cause` is `undefined` (not an `Error`).
+   An error created without options has no own `cause` property at all (`"cause" in`
+   is `false`) and reading it gives `undefined` (Section 1.7.2).
+5. A `DOMException` whose `name` is `TimeoutError` (message `The operation was aborted
+   due to timeout`), not the `AbortError` that a plain `abort()` gives; so code can
+   tell a timeout from a user's cancel. Backing: examples/1.7/cancel-import.mts
+   (`stopped: AbortError: This operation was aborted`, `slow page: TimeoutError: The
+   operation was aborted due to timeout`).
+6. Abort is client-side only: it rejects the client's promise and stops waiting, but
+   the request already reached the server, which never sees the signal and finishes
+   the work. Make the operation idempotent (key, Chapter 7.3) or check afterwards.
+   Backing: examples/1.7/abort-not-undo.mts (`client: AbortError: This operation was
+   aborted`, then `server: created A-1001`).
+7. Code: examples/1.7/quiz/q7-using-order.mts. Real output:
+   ```text
+   $ node examples/1.7/quiz/q7-using-order.mts
+   acquire a
+   acquire b
+   working with a and b
+   dispose b
+   deferred cleanup
+   dispose a
+   caught Error: work failed
+   ```
+   Disposal runs in reverse order of declaration (b, then the stack, whose `defer`
+   callback runs when the stack is disposed, then a), all before the error reaches
+   the outer `catch`; no disposer throws, so the error stays `Error: work failed` (no
+   `SuppressedError`). Compare using-basics.mts (`close b`, `close a`; `deferred
+   cleanup`, `close e`). Do not reveal more of Independent 2's (report sources)
+   solution than this order.
+8. The lease is held only so that `await using` releases it at the end of the block;
+   the code never reads it, and the project's `noUnusedLocals` check reports an unread
+   binding (TS6133). The `_` prefix tells tsc (and readers) it is unread on purpose.
+   Backing (new): examples/1.7/broken/lease-unread.mts:
+   ```text
+   $ npx tsc -p examples/1.7/broken | grep lease-unread | fold -s -w 90
+   examples/1.7/broken/lease-unread.mts(12,15): error TS6133: 'lease' is declared but its 
+   value is never read.
+   ```
+   (only `lease`; `_lease` in the same file is not reported). `node
+   examples/1.7/broken/lease-unread.mts` runs both (type stripping ignores the
+   check): `importing S-1`, `released S-1`, `importing S-2`, `released S-2`. Also
+   using-basics.mts's comment and Section 1.7.7.
+9. The failing save calls `stop.abort(error)` on the import's own controller; the
+   combined signal passed to every `save` aborts, so a store that honors it stops the
+   saves in flight; their rejections are passed on unchanged (`signal.aborted`), no
+   new page is fetched, and the import rejects with one `ImportError` whose `saved`
+   lists only the orders finished before the stop and whose cause is the first
+   failure. Backing: acme-orders/src/orders/import-orders.mts and its tests "the first
+   failure aborts the save still in flight" (`aborted` is `["A-1001"]`) and "a failed
+   save stops the import; the error lists what was saved" (`import stopped (1 saved):
+   could not save A-1002`, `feed.requests` 1); both pass with
+   `node --test --test-timeout=5000 src/orders/import-orders.test.mts` in acme-orders.
