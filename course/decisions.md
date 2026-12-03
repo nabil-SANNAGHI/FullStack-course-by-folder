@@ -5255,3 +5255,76 @@ Key.
   esnext.disposable, `"types": []`): tsc reports
   `src/lib/lock.mts(6,36): error TS2304: Cannot find name 'AsyncDisposable'`; the
   sentence now states that result instead of "`Disposable` was an unknown name".
+
+## 2026-12-03 — Chapter 1.8 plan (approved automatically)
+
+Plan: course/plans/chapter-1.8.md. Sections (book/01-javascript-typescript/): 1.8.1 Why
+this matters, objectives and prerequisites; 1.8.2 ES modules: import, export and live
+bindings; 1.8.3 Loading and evaluation order, top-level await and cycles; 1.8.4 Dynamic
+import() and import attributes; 1.8.5 CommonJS, require(esm) and interop; 1.8.6 Module
+resolution and package.json exports and imports; 1.8.7 Bundling: bundles, chunks, tree
+shaking and source maps; 1.8.8 Guided lab: the core's public API, package entry points
+and bundle; 1.8.9 Common mistakes and debugging clinic; 1.8.10 Exercises; 1.8.11
+Interview questions; 1.8.12 Self-check quiz; 1.8.13 Summary, cheat sheet and further
+reading; 1.8.14 Answer Key.
+
+- Default anatomy mapping with six core sections (14 sections), one per owned topic.
+  No deviation from course/plans/part-01.md.
+- Terms owned exactly as in part-01.md section 3, including bundle and chunk (author
+  requirement, Part 02 review). Ownership move: the 1.8.7 writer rewrites the glossary
+  rows "bundle" and "chunk" (now at 2.7.6) as owning rows at 1.8.7, keeping every
+  claim of the 2.7.6 refreshers; Section 2.7.6's text is not changed now. For the Part
+  01 review: add "(see Section 1.8.7)" to Section 2.7.6 and turn its two "Chapter 1.8"
+  references into "Section 1.8.7" (bundling) and "Section 1.8.4" (dynamic `import()`).
+  Code splitting, Vite and tsx stay with 2.7.6, 2.1.7 and 2.1.2 (cross-referenced).
+- Every "Chapter 1.8" promise found in book/ (multi-line grep 2026-12-03: 1.1.1, 1.1.3,
+  1.1.4 (twice), 1.1.8, 1.1.11, 1.6.4, 1.7.7, 2.1.1, 2.1.7, 2.7.1, 2.7.6 (twice),
+  2.11.1, 2.11.6, 2.11.14) is picked up by a named section. Glossary reference fixes
+  assigned to the 1.8.3 writer: `async`/`await` and "explicit resource management"
+  rows ("Chapter 1.8" -> "Section 1.8.3").
+- Lab clarifications (plan section 3): no .gitignore change (the root `dist/` rule
+  already ignores acme-orders/dist/, probe `git check-ignore -v`); the build config is
+  acme-orders/vite.core.config.mts and tsconfig.json `include` becomes
+  `["src/**/*.mts", "src/**/*.cts", "vite.core.config.mts"]` so `npm run typecheck`
+  checks it (web/ and examples/ set their own `include`; probed); the CommonJS check is
+  src/cjs-consumer.cts run by a test in a child `node` process, because tsx's
+  `require` loaded a second copy of the module in the prototype (`same? false`);
+  import-orders.mts, order.mts and pricing.mts switch `../lib/` to `#lib/`; `exports`
+  points at src/index.mts (type stripping inside the repository) and the bundle in
+  dist/core/ serves installed consumers.
+- Note for the Chapter 1.12 plan: when Zod enters src/ (part-01.md row 1.12), decide
+  whether `build:core` bundles it or lists it in `build.rolldownOptions.external`.
+- Toolchain findings (probes 2026-12-03): `.cts` files must use `require`/
+  `module.exports` (ESM syntax is TS1286; `import = require` and `export =` are TS1294,
+  and Node.js rejects `export =`); `require()` is typed `any`, so results are annotated
+  `unknown`; TypeScript types an ESM default import of a `.cts` as an empty module; a
+  `.mts` that uses `require` or `__dirname` type-checks and fails at run time; Vite's
+  default lib-mode target lowers `await using` (Oxc `usingCtx` helper), `node26` keeps
+  it; content-hashed chunk names are stable across rebuilds of the same input; the
+  1.8.5 writer adds `"1.8/**/*.cts"` and `"1.8/**/*.ts"` to examples/tsconfig.json
+  `include` (probed: typecheck:examples passes, broken/ outputs unchanged).
+- Lessons of the Chapter 1.1-1.7 reviews applied: four starter files or folders in
+  examples/1.8/exercises/ (ex-esm-config, ex-lazy-invoice, ex-cycle, ex-shake); an
+  inline-explanation table including jargon, CLI flags and config options; later-owned
+  terms (memory 1.9; narrowing 1.10; generics 1.11; declaration files, tsconfig module
+  options, schemas 1.12) only named with a forward reference; no `as`; writers leave
+  10-20 words under each ceiling; interview answers 72-78 words; test files never
+  import demo modules; quiz and Answer Key cite saved files only; build output pasted
+  only where deterministic (sizes of the growing core marked as varying, backed by
+  `ls`/`grep` checks); shell notation per GUIDE.md section 3, new notation glossed.
+- Lab: creates acme-orders/src/index.mts (explicit named re-exports and a lazy
+  `exportOrdersCsv`), src/orders/export-csv.mts, src/cjs-consumer.cts,
+  vite.core.config.mts (lib mode, `es`, target `node26`, no minify, source maps,
+  `[name].js` chunks) and tests; changes package.json (`exports` with `"."` and
+  `"./package.json"`, `imports` `#lib/*`, `build:core`). Prototype probed 2026-12-03
+  and deleted: `npm test` 182 (baseline 178), test:compiled, typecheck, build:web and
+  typecheck:examples pass; dist/core/ held index.js, export-csv.js and two maps.
+- Budget 6,640 prose words (Part plan 6,600): 1.8.1 400, core 3,100 (500, 540, 460,
+  560, 520, 520), lab 540, clinic 320, exercises 240, interview 1,000, quiz 140,
+  summary 200, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions: Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15, Vite
+  8.3.8. Verified 2026-12-03 against nodejs.org/api (esm, modules, packages,
+  typescript), vite.dev (guide/build, config/build-options), TypeScript release notes
+  5.3/5.6/5.8 and tc39/proposals finished-proposals.md (`import()` and `import.meta`
+  2020, top-level `await` 2022, import attributes and JSON modules 2025). One bullet
+  added to course/versions.md "Runtime facts".

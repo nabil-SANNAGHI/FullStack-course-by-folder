@@ -88,6 +88,17 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   subclass; node:test `mock.timers` do not advance `AbortSignal.timeout`. TypeScript
   6.0.3 types `Error.isError` only in lib esnext.error (TS2550 under es2025) and
   `using` in esnext.disposable, which @types/node 26.6.6 references itself.
+- Modules on 26.14.0 (checked 2026-12-03, Chapter 1.8 plan): `require(esm)` is stable
+  since v25.4.0 (`process.features.require_module` is `true`) and fails with
+  `ERR_REQUIRE_ASYNC_MODULE` on a graph with top-level `await`; import attributes and
+  JSON modules are stable (v23.1.0/v22.12.0); `import.meta.dirname`/`filename` stable
+  since v24.0.0; syntax detection is Stability 1.2; type stripping refuses files under
+  node_modules; `.ts` files follow package.json `"type"`, `.mts`/`.cts` do not
+  (nodejs.org/api esm, modules, packages, typescript). Vite 8.3.8 library mode
+  (`build.lib`, `build.rolldownOptions`) builds ES output that runs on Node.js 26;
+  `build.target: "node22"` lowers `await using`, `"node24"`/`"node26"` keep it.
+  TypeScript 6.0.3 (module nodenext) reports TS2835, TS1543/TS1544, TS1286 and TS1294
+  for the module rules the chapter teaches.
 
 ## Checked 2026-12-01 (Part 01 plan; pins unchanged)
 

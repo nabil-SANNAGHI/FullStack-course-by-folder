@@ -113,6 +113,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.7.13 Summary, cheat sheet and further reading (summary) -> 1.7.13-summary.md
   - 1.7.14 Answer Key (answer key) -> 1.7.14-answer-key.md
 - 1.8 Modules: ESM, CommonJS & Bundling
+  - 1.8.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.8.01-why-this-matters.md
+  - 1.8.2 ES modules: import, export and live bindings (core) -> 1.8.02-es-modules.md
+  - 1.8.3 Loading and evaluation order, top-level await and cycles (core) -> 1.8.03-module-loading.md
+  - 1.8.4 Dynamic import() and import attributes (core) -> 1.8.04-dynamic-import.md
+  - 1.8.5 CommonJS, require(esm) and interop (core) -> 1.8.05-commonjs-interop.md
+  - 1.8.6 Module resolution and package.json exports and imports (core) -> 1.8.06-module-resolution.md
+  - 1.8.7 Bundling: bundles, chunks, tree shaking and source maps (core) -> 1.8.07-bundling.md
+  - 1.8.8 Guided lab: the core's public API, package entry points and bundle (guided lab) -> 1.8.08-lab-core-package.md
+  - 1.8.9 Common mistakes and debugging clinic (debugging clinic) -> 1.8.09-debugging-clinic.md
+  - 1.8.10 Exercises (exercises) -> 1.8.10-exercises.md
+  - 1.8.11 Interview questions (interview) -> 1.8.11-interview.md
+  - 1.8.12 Self-check quiz (quiz) -> 1.8.12-quiz.md
+  - 1.8.13 Summary, cheat sheet and further reading (summary) -> 1.8.13-summary.md
+  - 1.8.14 Answer Key (answer key) -> 1.8.14-answer-key.md
 - 1.9 Memory, Garbage Collection & Runtime Performance
 - 1.10 TypeScript Foundations: Structural Typing, Inference & Narrowing
 - 1.11 Generics & Type-Level Programming
