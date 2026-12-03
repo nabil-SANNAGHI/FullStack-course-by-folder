@@ -1632,3 +1632,18 @@ section relies on.)
   glossed `node_modules`, bare specifier, subpath pattern, conditional exports,
   self-reference and typo-squatting; named package maps once; points to Section 1.8.8
   for shipping JavaScript and testing by package name, Section 1.8.7 for tree shaking.
+- 2026-12-03 (1.8.7): examples/1.8/split/ (main.mts, totals.mts with unused
+  `averageCents`, report.mts; chunk `report-A01vjwUN.js`, minified `report-BPvTkCqZ.js`),
+  shaking/ (main.mts, lib/format.mts, lib/register.mts logs `register: plugin
+  registered`), shaking-false/ (lib/package.json `{ "sideEffects": false }`),
+  shaking-listed/ (`["./register.mts"]`), sourcemap/ (money.mts `parseCents("12,50")`
+  throws `not an amount: 12,50`; main.mts prints `String(error)` and `frames[1]`:
+  `dist/main.js:4:28` without, `examples/1.8/sourcemap/money.mts:6:11` with
+  `--enable-source-maps`; the clinic may reuse it), lowering/ (`await using` inside a
+  function; `usingCtx` 0 for node26, 6 for node22 and the default target),
+  variable-import/ (`import failed: ERR_MODULE_NOT_FOUND`). Every config sets
+  `target: "node26"`, `minify: false`. 1.8.7 glossed `npx`, `ls`, `grep -n`, `grep -c`,
+  content hash, gzip size, lowering, dead code; did not name `outDir`,
+  `rolldownOptions`, `chunkFileNames` or `@__PURE__` (the lab names what it uses).
+  Top-level `using` in a bundle becomes `var` on Vite 8.3.8 (course/decisions.md,
+  "Section 1.8.7 choices"): keep `using` inside functions in bundled code.

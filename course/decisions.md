@@ -5447,3 +5447,51 @@ reading; 1.8.14 Answer Key.
 - Glossary: five rows at 1.8.6: "module specifier", "module resolution (runtime)",
   "package.json `exports`" (conditional exports and subpath patterns inside it),
   "package.json `imports` (`#` specifiers)", "self-reference (packages)".
+
+## 2026-12-03 — Section 1.8.7 choices
+
+- Verified on the day on vite.dev: config/build-options (`build.target` default
+  `'baseline-widely-available'` = chrome111, edge111, firefox114, safari16.4, ios16.4,
+  transformed with Oxc; `build.sourcemap` `boolean | 'inline' | 'hidden'`, default
+  `false`; `build.minify` default `'oxc'`, no whitespace minification for lib `es`;
+  `build.rolldownOptions`, `build.rollupOptions` deprecated alias; `build.lib` shape)
+  and guide/build (library mode "browser-oriented", tsdown or Rolldown for non-browser
+  libraries; "does not cover polyfills"); nodejs.org/api/cli `--enable-source-maps`.
+  `npx vite build --help` (8.3.8) lists `--target`, `--minify`, `--sourcemap`; the
+  what-ifs use `--minify` and `--target` on the command line, which override the
+  config (runs show it).
+- Determinism: Vite's file lines and content hashes are identical across rebuilds and
+  from a second copy of the repository at another absolute path (the module comments
+  in the output are cwd-relative); every pasted block starts with its own build, and
+  the blocks give identical output in forward and reverse order (checked five times).
+  The varying `built in` time is dropped with `grep dist/`.
+- Examples: split/ (totals.mts has an unused `averageCents` so the realistic demo also
+  shows tree shaking, matching Figure 1.8.2), shaking/, shaking-false/ (the mistake) and
+  shaking-listed/ (the fix) as copies rather than a what-if inside shaking/, because
+  `sideEffects` is read from the nearest package.json of the module; sourcemap/ (the
+  clinic, Section 1.8.9, can reuse it), lowering/, variable-import/. `sideEffects`
+  array paths are relative to the package.json that holds them (probe: `"./register.mts"`,
+  `"register.mts"` and `"*register.mts"` kept the module; `"./lib/register.mts"` did
+  not). A template-literal specifier (`./lib/${name}.mts`) made every matching file a
+  chunk through a Rolldown helper; a plain variable was left as written; only the latter
+  is shown (Section 1.8.4's promise).
+- Finding for the author (not in the book): with Vite 8.3.8, a module-top-level `using`
+  or `await using` declaration is emitted as `var` when the target supports the syntax
+  (node24/node26), so the resource is never disposed (probe: "lease released" missing
+  from the bundle's output; with `node22` the `usingCtx` helper disposes correctly;
+  inside a function the declaration is kept and disposed). lowering/ therefore puts
+  `await using` inside a function. Relevant to Section 1.8.3 (top-level `await using`
+  in scripts) and to the lab (src/ has none at top level); the Part 01 review decides
+  whether the book should mention it.
+- Glossary: "bundle" and "chunk" moved from 2.7.6 to 1.8.7 (meaning kept: the file or
+  files a build tool such as Vite makes from your modules; one of several output files,
+  each dynamic `import()` target its own chunk, downloaded or loaded on first use, code
+  splitting Section 2.7.6), adding what 1.8.7 teaches. New rows: bundler, tree shaking,
+  `sideEffects` field (package.json), source map. No "library mode" row (glossed inside
+  the bundler row). Book text of Part 02 is unchanged; for the Part 01 review: Section
+  2.7.6 lines 12-15 need "(see Section 1.8.7)" after the bundle/chunk definitions,
+  "bundling: Chapter 1.8" -> "Section 1.8.7" and "`import()` target (Chapter 1.8)" ->
+  "Section 1.8.4"; Section 2.1.7 line 13 "(see Chapter 1.8)" -> "(see Section 1.8.7)".
+- Not named (word ceiling): `build.outDir`, `build.rolldownOptions` and
+  `chunkFileNames` (the lab introduces them), `/* @__PURE__ */`, `'inline'` maps.
+  `npx` is glossed here ("runs a tool installed in `node_modules`").
