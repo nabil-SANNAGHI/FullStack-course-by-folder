@@ -10,7 +10,9 @@ const down = new AppError("SUPPLIER_UNAVAILABLE", "503 from supplier", {
 });
 
 // Fails with `error` on every call; counts the calls.
-function failing(error: Error) {
+function failing(
+  error: Error,
+): { operation: () => Promise<FeedPage>; calls: () => number } {
   let calls = 0;
   const operation = async (): Promise<FeedPage> => {
     calls += 1;

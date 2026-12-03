@@ -5,7 +5,7 @@ import { ValidationError } from "./app-error.mts";
 export interface SupplierLine {
   readonly sku: string;
   readonly quantity: number;
-  readonly unitPrice: number; // integer cents (Section 1.4.5)
+  readonly unitPrice: number; // integer minor units (Section 1.4.5)
 }
 
 // Like Section 1.4.8's parseMoney: "4.50" gives 450, anything else a RangeError.

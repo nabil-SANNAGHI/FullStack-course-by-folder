@@ -42,7 +42,7 @@ function openPair(): DisposableStack {
   stack.defer(() => console.log("deferred cleanup")); // defer(): run fn with it
   const moved = stack.move(); // move(): a new stack takes everything over
   console.log(`stack disposed after move: ${stack.disposed}`);
-  return moved; // `using stack` now disposes an empty stack: nothing happens
+  return moved; // `using stack` finds the stack already disposed: nothing happens
 }
 
 inOrder();

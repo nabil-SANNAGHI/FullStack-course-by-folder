@@ -8,7 +8,7 @@ import { ValidationError } from "./app-error.mts";
 
 interface Row {
   readonly ref: string;
-  readonly total: number; // integer cents
+  readonly total: number; // integer minor units
 }
 
 let lastFolder = ""; // kept only so the demo can check the folder afterwards

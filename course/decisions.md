@@ -5243,3 +5243,15 @@ Key.
   the starter's shape. ex-connection-leak.mts declares no `implements AsyncDisposable`
   (not in the Part 01 TypeScript subset); the `[Symbol.asyncDispose]` method is enough.
 
+## 2026-12-03 — Chapter 1.7 review
+
+- Item A (lab Step 3 output not reproducible from the finished tree), decided by the
+  orchestrator under the author's delegation: the command is now
+  `npx tsc | grep 'errors.mts.*TS2550' | fold -s -w 90`, which prints the same
+  errors.mts lines at any point (Step 7 later adds a second `Error.isError` use in
+  import-orders.test.mts). Output reproduced in a scratch copy of acme-orders with
+  `"lib": ["es2025", "esnext.temporal"]`; unchanged.
+- The 1.7.8 `"types": []` claim was re-verified in a scratch copy (lib without
+  esnext.disposable, `"types": []`): tsc reports
+  `src/lib/lock.mts(6,36): error TS2304: Cannot find name 'AsyncDisposable'`; the
+  sentence now states that result instead of "`Disposable` was an unknown name".

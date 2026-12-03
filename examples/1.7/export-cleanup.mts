@@ -3,7 +3,7 @@ import { ValidationError } from "./app-error.mts";
 
 interface Row {
   readonly ref: string;
-  readonly total: number; // integer cents
+  readonly total: number; // integer minor units
 }
 
 let openConnections = 0; // a fake database: counts connections not yet closed

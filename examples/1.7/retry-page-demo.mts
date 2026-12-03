@@ -3,7 +3,7 @@ import { AppError } from "./app-error.mts";
 import { retryPage } from "./retry-page.mts";
 import type { Page } from "./retry-page.mts";
 
-// A fake supplier that is down for its first two calls.
+// A fake supplier that answers 503 (service unavailable) for its first two calls.
 async function loadPage3(attempt: number): Promise<Page> {
   if (attempt <= 2) throw new AppError("503 from supplier", "SUPPLIER_DOWN", true);
   console.log(`attempt ${attempt} ok`);
