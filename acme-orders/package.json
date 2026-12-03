@@ -4,6 +4,13 @@
   "private": true,
   "description": "Acme Orders: the multi-tenant ordering platform built across the course",
   "type": "module",
+  "exports": {
+    ".": "./src/index.mts",
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "engines": {
     "node": ">=26"
   },
@@ -11,6 +18,7 @@
     "test": "tsx --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --test \"{src,web}/**/*.test.*\"",
     "test:compiled": "tsx --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --import ./web/test/react-compiler.mts --test \"{src,web}/**/*.test.*\"",
     "typecheck": "tsc && tsc -p web",
+    "build:core": "vite build --config vite.core.config.mts",
     "dev:web": "vite web",
     "build:web": "vite build web",
     "build:web:profiling": "vite build web --mode profiling"

@@ -5495,3 +5495,34 @@ reading; 1.8.14 Answer Key.
 - Not named (word ceiling): `build.outDir`, `build.rolldownOptions` and
   `chunkFileNames` (the lab introduces them), `/* @__PURE__ */`, `'inline'` maps.
   `npx` is glossed here ("runs a tool installed in `node_modules`").
+
+## 2026-12-03 — Section 1.8.8 choices
+
+- Lab as planned (no deviation from course/plans/chapter-1.8.md). Public API: the
+  prototype's 13 runtime exports (`AppError`, `ImportError`, `KeyedLock`, `Order`,
+  `ValidationError`, `addMoney`, `createPricer`, `exportOrdersCsv`, `formatMoney`,
+  `importFromSupplier`, `importOrders`, `money`, `parseMoney`) plus the types `Money`,
+  `OrderSnapshot`, `OrderStatus`, `PricedLine`, `Pricer`, `PricerDeps`, `PricingPolicy`,
+  `Quote`, `ImportOptions`, `FeedPage`, `SupplierFeed`, `ErrorCode`. Nothing added for
+  Part 04 (`createTenantOrderNumbers`, `createSupplierFeed`): the export-name test
+  makes adding them a deliberate later change.
+- export-csv.mts quotes on `/[",\r\n]/` (RFC 4180 lists CR and LF) and ends lines with
+  `\n`, not RFC 4180's CRLF (a code comment says so). CSV injection is named in the
+  lab's "does not solve" paragraph (Chapter 8.2), not neutralized.
+- Tests: 6 new (src/index.test.mts 4, src/orders/export-csv.test.mts 2): 178 -> 184.
+  The CommonJS consumer prints a header line produced through the required API
+  (`exportOrdersCsv([])`), so no class is constructed through `unknown`.
+- Bundle smoke test in the text: `node -e` requires dist/core/index.js and prints the
+  CSV header (also proves the chunk loads through `require(esm)`), instead of
+  `typeof core.exportOrdersCsv`; the lazy import is shown with `grep -o` rather than
+  `grep -n`, whose line number grows with the core; `npm run build:web` is shown as
+  `exit code: 0` rather than a file count. The build:core output is pasted once with
+  "sizes and time vary as the core grows".
+- Vite 8.3.8 top-level `using` issue (1.8.7 choices): src/ has no top-level `using` or
+  `await using` (the only one is inside `importFromSupplier`); the bundle keeps it
+  (`grep -c "await using"` 1) and disposes it (scratch check: the bundle's
+  `importFromSupplier` released the lock, `isLocked` false after the import). Not
+  mentioned in the book (the Part 01 review decides).
+- `git check-ignore -v` from acme-orders/ prints `.gitignore:3:dist/` (the plan expected
+  `../.gitignore:3:dist/`); the real line is pasted.
+- acme-orders/README.md and GUIDE.md section 3 gain one `npm run build:core` line each.

@@ -5,7 +5,7 @@
 // become coded error classes in Chapter 1.7.
 import { money } from "../domain/money.mts";
 import type { Money } from "../domain/money.mts";
-import { readOnlyHandler } from "../lib/read-only-view.mts";
+import { readOnlyHandler } from "#lib/read-only-view.mts";
 import { subtotalOf } from "./pricing.mts";
 import type { PricedLine } from "./pricing.mts";
 

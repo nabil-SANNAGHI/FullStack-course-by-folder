@@ -1647,3 +1647,11 @@ section relies on.)
   `rolldownOptions`, `chunkFileNames` or `@__PURE__` (the lab names what it uses).
   Top-level `using` in a bundle becomes `var` on Vite 8.3.8 (course/decisions.md,
   "Section 1.8.7 choices"): keep `using` inside functions in bundled code.
+- 2026-12-03 (1.8.8): acme-orders/src/index.mts (13 runtime exports, lazy
+  `exportOrdersCsv`), src/orders/export-csv.mts (`ordersToCsv`), src/cjs-consumer.cts,
+  vite.core.config.mts (`outDir`, `rolldownOptions.output.chunkFileNames` named in
+  comments); npm test 184. The lab glossed public API, CSV and quoting, `--config`,
+  `node -e`, `git check-ignore -v`, `execFileSync`/`process.execPath` (test comments),
+  `grep -o` (GUIDE.md); named CSV injection (Chapter 8.2). The clinic and exercises may
+  reuse `node src/cjs-consumer.cts` and the `dist/core` checks.
+
