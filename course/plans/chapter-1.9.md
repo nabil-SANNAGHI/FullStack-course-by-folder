@@ -1344,6 +1344,10 @@ section relies on.)
   examples. Every cited file re-run five times on Node.js 26.14.0 (stdout identical),
   with the commands pasted in Sections 1.9.2-1.9.8 (GC, trace and benchmark files
   included; `npm run bench` in acme-orders five times). Follow-up notes below.
+- 2026-12-03 (1.9.11): 133 prose words (ceiling 140). Quiz files in
+  examples/1.9/quiz/: q1-reachability.mts, q4-lru.mts, q7-weak-key.mts (shown in the
+  section) and q2-weak-api.mts (not shown; backs answer 2). Each run five times on
+  Node.js 26.14.0, stdout identical (q1 also ten more runs). Notes below.
 
 ### Exercise solution notes (1.9.9)
 
@@ -1551,3 +1555,88 @@ each follow-up in 2-3 sentences, re-runs the named files and quotes only their o
    follows system clock changes (MDN; Section 1.9.6), and one cold call measures
    warm-up, not the steady state. Backing: examples/1.9/cold-vs-warm.mts (`first call
    more than 5x the warm median: true`).
+
+### Quiz answer notes (1.9.11)
+
+Recorded 2026-12-03 for the 1.9.13 writer. Every command run from the repository root
+with Node.js 26.14.0, five times each, stdout identical (md5). `npm run
+typecheck:examples` passes with examples/1.9/quiz/. Every answer cites a saved file
+whose real run shows it; no probes. Re-run all before quoting. Prose answers 3, 5, 6,
+8 and 9 were backed by re-running the section commands named below (five runs each,
+identical, matching the pasted outputs in Sections 1.9.2, 1.9.4, 1.9.5 and 1.9.6).
+No answer may show the code of a solution (Exercise "Guided: peek and resize" and
+"Independent: weak totals" touch questions 4 and 7: explain from the quiz files only).
+
+1. Code: examples/1.9/quiz/q1-reachability.mts (imports ../gc-helper.mts). Output:
+   ```text
+   $ node --expose-gc examples/1.9/quiz/q1-reachability.mts
+   working on dropped
+   dropped collected: true
+   captured collected: false
+   cycle-1 collected: true
+   cycle-2 collected: true
+   label for captured
+   ```
+   `dropped`: the module binding was its only path and was set to `null`. `captured`:
+   the closure `label` is held by a module binding and its environment holds `order`
+   (Sections 1.1.5, 1.9.2). The cycle: each half refers to the other, but no root
+   reaches either once `splitShipment` returns; mark-and-sweep frees it (reference
+   counting would not). The `probes` Map holds only WeakRefs, which keep nothing
+   alive. `collect()` waits one macrotask before `gc()` (Section 1.9.4, kept objects).
+   Same results as reachability.mts and cycle-collected.mts.
+2. No `size` or iteration: an entry disappears when its key is collected, at a time the
+   collector chooses, so a size or a list would change with GC timing and expose it
+   (MDN; Section 1.9.4, which states it for WeakMap and WeakSet). Backing: examples/1.9/quiz/q2-weak-api.mts:
+   ```text
+   $ node examples/1.9/quiz/q2-weak-api.mts
+   Map: size true iterable true
+   WeakMap: size false iterable false
+   WeakMap clear(): false
+   ```
+3. A callback may run late or never (specification and MDN; Section 1.9.4): the
+   process can exit first, or the object may never be collected, so the handle would
+   leak; close it explicitly with `using`/`await using` or `finally` (Section 1.7.7).
+   The registry is for logging a missed close. Backing: examples/1.9/finalization.mts
+   (`node examples/1.9/finalization.mts`: `first unregister: true`, `second
+   unregister: false`); the callback's line is never part of the output.
+4. Code: examples/1.9/quiz/q4-lru.mts (imports ../lru.mts). Output:
+   ```text
+   $ node examples/1.9/quiz/q4-lru.mts
+   [ 'MUG', 'PEN' ] false
+   { hits: 2, misses: 1, evictions: 2 }
+   ```
+   Order oldest first: MUG, PEN; `get("MUG")` hit makes MUG newest (PEN, MUG);
+   `set("CAP")` evicts PEN (eviction 1; MUG, CAP); `get("PEN")` misses; `get("MUG")`
+   hits (CAP, MUG); `set("PEN", 350)` evicts CAP (eviction 2; MUG, PEN), so `has("CAP")`
+   is `false`. `set` counts neither hits nor misses; `has` counts nothing.
+5. Most objects die young. V8 allocates into a young generation collected often by the
+   Scavenger (copies the few survivors); objects that survive two collections move to
+   the old generation, collected rarely by Mark-Compact (V8's 2019 Orinoco post;
+   Section 1.9.2). Backing: examples/1.9/generations.mts with the Section 1.9.2
+   command (`node --trace-gc ... | grep -oE "Scavenge|Mark-Compact|kept.*" | sort -u`):
+   `Mark-Compact`, `Scavenge`, `kept 2000 samples; checksum 19999900000`.
+6. Property order is part of the hidden class: `{ a, b }` and `{ b, a }` get different
+   maps, so a function's inline cache sees two shapes, and optimized code that
+   assumed one deoptimizes (Section 1.9.5). Backing: examples/1.9/deopt-shape.mts
+   (the 1.9.5 trace grep: `optimization to MAGLEV`, `reason: hot and stable`,
+   `reason: wrong map`) and deopt-shape-fixed.mts (no `reason: wrong map`).
+   Do not show the "Challenge: one shape" solution.
+7. Code: examples/1.9/quiz/q7-weak-key.mts. Output:
+   ```text
+   $ node examples/1.9/quiz/q7-weak-key.mts
+   hits: 2 misses: 2
+   ```
+   First call misses and stores; second (same object) hits; the fresh literal with
+   equal fields is a different object, so it misses (object keys match by identity,
+   not by contents); the array holds a reference
+   to `original`, so the loop's read hits. Same mistake as fresh-key.mts (Section
+   1.9.4).
+8. The first call runs in Ignition (bytecode, collecting feedback); only after it is
+   hot does V8 compile it with Sparkplug, Maglev or TurboFan; warm-up exists to
+   measure that steady state (Sections 1.9.5, 1.9.6). Backing:
+   examples/1.9/cold-vs-warm.mts (`first call more than 5x the warm median: true`).
+9. `performance.now()` gives milliseconds with fractions, from the process start
+   (Node.js perf_hooks docs), while `Date.now()` has whole milliseconds and follows
+   system clock changes (MDN; both as stated in Section 1.9.6). One sample includes noise (a GC pause, another process); the
+   median of many warm samples ignores outliers. Backing: examples/1.9/measure.mts
+   (median after warm-up) and cold-vs-warm.mts; never quote timings.

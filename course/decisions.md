@@ -5892,3 +5892,10 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   for `performance.now()`); ratios 284-407, so "at least 10x" stays under one fifth.
 - Starters print MaxListenersExceededWarning (ex-listener-leak.mts, stderr, with a
   process id); later sections paste only stdout or a grep of the stable phrase.
+
+## 2026-12-03 — Section 1.9.11 quiz
+
+- Added examples/1.9/quiz/q2-weak-api.mts (not shown in the quiz) so that answer 2
+  (a WeakMap has no `size`, iteration or `clear()`) cites a saved file's real output;
+  no existing example printed it. The other prose answers cite files of Sections
+  1.9.2-1.9.6, re-run on the day.
