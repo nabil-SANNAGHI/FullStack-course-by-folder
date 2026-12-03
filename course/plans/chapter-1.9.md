@@ -1340,6 +1340,10 @@ section relies on.)
   would hold the order, as clinic item 1 shows) and its count drops to 0 only after
   one macrotask (see notes); the shape-deopt starter is lines.mts + main.mts, and
   main.mts builds the discounted line before the hot loop (see notes).
+- 2026-12-03 (1.9.10): 942 prose words (ceiling 1,000); answers 72-78 words. No new
+  examples. Every cited file re-run five times on Node.js 26.14.0 (stdout identical),
+  with the commands pasted in Sections 1.9.2-1.9.8 (GC, trace and benchmark files
+  included; `npm run bench` in acme-orders five times). Follow-up notes below.
 
 ### Exercise solution notes (1.9.9)
 
@@ -1482,3 +1486,68 @@ transition created first, `lineTotal` itself bails out with `wrong map` (five ru
   PEN 2 x 125 no discount, INK 3 x 499 - 100, PAD 1 x 350 - 350); "every line has the
   same keys in the same order" (`Object.keys` joined: one value,
   `sku,quantity,unitMinor,discountMinor`). 2 pass.
+
+### Interview follow-up notes (1.9.10)
+
+Each claim was tested on 2026-12-03 with Node.js 26.14.0 by running the saved file
+named in the item, five times (stdout identical), with the command pasted in the
+section that owns the file. No new examples were needed. The 1.9.13 writer answers
+each follow-up in 2-3 sentences, re-runs the named files and quotes only their output
+(booleans and counts; never timings, sizes or `--times` output).
+
+1. Does `= null` free an object? No: it removes one path; the object is freed only
+   when no path from a root remains, at a time the collector chooses. Backing:
+   examples/1.9/null-not-free.mts (`node --expose-gc`): `collected after current =
+   null: false`, then `collected after emptying history: true`.
+2. Is a growing heap always a leak? No: growth that falls back after the data is
+   dropped and a collection runs is normal; a leak keeps rising after collections.
+   Backing: examples/1.9/heap-growth.mts (`node --expose-gc`): `grew by more than 10
+   MiB: true`, `back within 2 MiB of the start: true`.
+3. What does that test look like? Count instances with `queryObjects` before the
+   work and after it, once nothing else holds the objects, and assert the count is
+   back to the start. Backing: acme-orders/src/orders/total-cache.test.mts, test "leak
+   regression: cached orders are collected once nothing else holds them" (run from
+   acme-orders with `node --disable-warning=ExperimentalWarning --test
+   --test-timeout=5000 src/orders/total-cache.test.mts`: `tests 3`, `pass 3`, `fail
+   0`). Keep it in `npm test`; timings stay out (Section 1.9.6).
+4. What if callers keep `unsubscribe`? The listener is removed, but the kept
+   function refers to the handler, whose closure holds the data, so it survives; pass
+   a `signal` instead, or drop the reference. Backing:
+   examples/1.9/clinic-unsubscribe.mts (`collected after unsubscribe(): false`) and
+   clinic-unsubscribe-fixed.mts (`collected after abort(): true`), both with
+   `--expose-gc`.
+5. Why not string keys? Keys must be able to be held weakly; a string can be
+   re-created at any time, so its entry could never be known dead. Run time: `TypeError:
+   Invalid value used as weak map key` (examples/1.9/weak-what-ifs.mts with
+   `--expose-gc`, printed twice; the same file shows a non-registered symbol key
+   works: `non-registered symbol key: 1250`). Compile time: TS2345 `Argument of type
+   'string' is not assignable to parameter of type 'object'.` (examples/1.9/broken/
+   weakmap-string-key.mts, captured with `npx tsc -p examples/1.9/broken | grep
+   'weakmap-string-key.*TS2345' | fold -s -w 90`, three runs identical).
+6. Why does `deref()` survive `gc()`? A target created or dereferenced in the
+   current job stays alive until the job ends (AddToKeptObjects), so synchronous code
+   never sees it vanish; after one task it can be collected. Backing:
+   examples/1.9/weakref-same-job.mts (`--expose-gc`): `alive in the same job after
+   gc(): true`, `alive in the next task after gc(): false`.
+7. When does LRU fail completely? When the keys cycle through more keys than the
+   capacity: each key is evicted just before it returns, so every lookup misses and
+   the cache only adds work. Backing: examples/1.9/lru-what-ifs.mts (`cycle of 4 keys,
+   capacity 3: { hits: 0, misses: 16, evictions: 13 }`) and the acme-orders bench
+   (`npm run bench`: `cyclic stats: {"hits":0,"misses":2000,"evictions":1997}`).
+8. Do TypeScript types help V8? No: types are erased before the code runs (Section
+   1.1.1), so an `interface` creates no hidden class; how objects are built does. A
+   function typed with one `Order` interface still received two shapes. Backing:
+   examples/1.9/order-shapes.mts (`--trace-opt --trace-deopt`, the 1.9.5 grep):
+   `JSFunction sumImported`, `reason: wrong map`; `sumMade` (one object literal) has
+   no bailout line.
+9. What does `delete` do? It changes the object's hidden class (many `delete`s can
+   switch it to dictionary mode, Section 1.9.5), so optimized code that relied on the
+   old class is discarded. Backing: examples/1.9/shape-what-ifs.mts (the 1.9.5
+   grep): `totalOf` and `reason: dependent prototype chain changed` (V8's reason text,
+   quoted as printed); `rowTotal` has no line. A scratch copy without the `delete` line
+   printed nothing (three runs; deleted, not citable: cite Section 1.9.5's prose
+   "without the `delete`, no line" instead).
+10. Why not one `Date.now()` difference? `Date.now()` has whole milliseconds and
+   follows system clock changes (MDN; Section 1.9.6), and one cold call measures
+   warm-up, not the steady state. Backing: examples/1.9/cold-vs-warm.mts (`first call
+   more than 5x the warm median: true`).
