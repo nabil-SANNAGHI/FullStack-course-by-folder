@@ -5712,3 +5712,190 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   finished-proposals.md (WeakRefs 2021, Symbols as WeakMap keys 2023) and nodejs.org/api
   (cli, v8, perf_hooks, process). One bullet added to course/versions.md "Runtime
   facts".
+
+## 2026-12-03 — Section 1.9.2 choices
+
+- Glossary: the Part-plan row is split into "garbage collection", "reachability",
+  "mark-and-sweep" and "generational garbage collection"; optional rows "allocation"
+  and "stack and heap (memory)" added. No `--expose-gc` row (glossed in the
+  gc-helper.mts comment and the "garbage collection" row).
+- Examples: the planned what-ifs live in one extra file,
+  examples/1.9/reachability-what-ifs.mts (module-level array and live closure:
+  `false`, `false`). generations.mts keeps every hundredth line with a 1,000-element
+  price history so Mark-Compact runs on its own: the command uses `--trace-gc` without
+  `--expose-gc` (no forced collection in the output); identical in 15 runs.
+- The missing-flag what-if is captured with `2>&1 | grep "^Error"`: the plan's
+  `'^([A-Za-z]+Error|Error \[)'` pattern does not match a plain `Error:` line.
+- Not used in 1.9.2 (words): the optional call `?.()` what-if and `v8.queryObjects`
+  in the testing paragraph (Section 1.9.3 introduces it). `sort -u` is glossed here,
+  at its first use, instead of in 1.9.5.
+
+## 2026-12-03 — Section 1.9.3 choices
+
+- `v8.queryObjects`: nodejs.org/api/v8 (and the latest-v26.x page) says "no longer
+  experimental" since v25.4.0/v24.13.1, but Node.js 26.14.0 still prints
+  `ExperimentalWarning: v8.queryObjects() is an experimental feature ...` (with a
+  process id) on stderr. 1.9.3 states both facts in a version note and runs
+  quote-cache.mts with `--disable-warning=ExperimentalWarning` (stable since 26.7.0,
+  nodejs.org/api/cli). The plan's "stable since 25.4.0" wording is not used. The 1.9.7
+  writer checks whether the warning appears in `npm test` output and handles it.
+- Shared environment: the plan's timer probe (`collected after stop(): true`) holds
+  only when the timer callback is not created in the same call as `stop`. When
+  `refreshEvery` creates both the tick (captures `prices`) and `stop` (captures
+  `handle`), `stop` keeps `prices` alive after `clearInterval` (`false`, five runs).
+  shared-environment.mts shows that case; timer-leak.mts passes a ready-made tick to
+  `every(ms, tick)` so `stop`'s environment holds only `handle`.
+- Glossary: optional `v8.queryObjects` row added. `Map` row reference changed to
+  Section 1.9.3.
+- quote-cache-bounded.mts uses 750 regular ids (`request % 750`; 750 is not a
+  multiple of 4, so all 750 occur) and a one-off id every fourth request; capacity
+  1,000 gives hits 4625, misses 5375, evictions 4375 (deterministic). A probe (not in
+  the book) showed every repeat hits without the one-offs or at capacity 2,000; the
+  text only says one-offs can push regulars out.
+- Not used (words): the optional call `?.()`; FIFO/LFU/TTL are one clause each.
+
+## 2026-12-03 — Section 1.9.4 choices
+
+- ECMAScript editions: symbols as WeakMap keys 2023 and WeakRefs 2021 re-verified in
+  tc39/proposals finished-proposals.md. `WeakMap`/`WeakSet` as ES2015 could not be
+  verified on an allowed page (262.ecma-international.org and ecma-international.org
+  unreachable; tc39.es/ecma262/2015/ is 404; MDN cites only the current spec; the
+  ES2016 introduction lists "maps, sets" for the sixth edition but not weak
+  collections), so the year is not stated. The 1.9.4 version note states only the
+  2023 fact (1.9.1's box already states 2021).
+- Spec facts checked on tc39.es/ecma262 (2026-12-03): CanBeHeldWeakly (objects, and
+  symbols whose KeyForSymbol is undefined), AddToKeptObjects ("point strongly at the
+  target until ClearKeptObjects"), HostEnqueueFinalizationRegistryCleanupJob ("at
+  some future time, if possible"). MDN WeakRef "Avoid where possible" checked.
+- Glossary: the Part-plan row is split into four rows (`WeakMap`, `WeakSet`,
+  `WeakRef`, `FinalizationRegistry`); weak reference, can be held weakly and the
+  kept-objects rule are glossed inline and inside those rows.
+- Run-time string and `Symbol.for` keys are shown with `Reflect.apply(totals.set,
+  totals, [key, 1_250])` (Section 1.3.7's Reflect), which type-checks without `as`;
+  both give `TypeError: Invalid value used as weak map key`. The non-registered symbol
+  key uses its own `WeakMap<symbol, number>` because `WeakMap<object, number>` rejects
+  a symbol. TS2345 names `'object'` (the declared key type), not `WeakKey`.
+- examples/1.9/broken/tsconfig.json created (copy of 1.8's, `include` `["*.mts"]`).
+- weakref-same-job.mts calls `globalThis.gc` directly (with the same check as
+  `collect()`) for the same-job collection; it prints "alive ..." booleans.
+- The weak-collection GC cost sentence is omitted (no v8.dev source checked); the
+  performance paragraph says no speed claim is made and points to Section 1.9.6.
+- The plan's "hits 0" for fresh-key.mts is shown as "computed: 3" (no hit counter).
+
+## 2026-12-03 — Section 1.9.5 choices
+
+- Sources re-fetched on v8.dev on 2026-12-03 (dates from each page): Maglev
+  (2023-12-05; "All JavaScript code is first compiled to ignition bytecode"; shape
+  check plus LoadField; 10x slower than Sparkplug and 10x faster than TurboFan to
+  compile; deoptimization), Sparkplug (2021-05-27; non-optimising; register-based
+  interpreter holding function locals; feedback vector "stores object shape data"),
+  Ignition (2016-08-23), leaving-the-sea-of-nodes (2025-03-25; TurboFan's JavaScript
+  backend uses Turboshaft), fast-properties (2017-08-30; HiddenClass with prototype
+  reference, transition tree, slow/dictionary properties, "inline caches don't work
+  with dictionary properties"), elements-kinds (2017-09-12; IC, monomorphic,
+  polymorphic). "Megamorphic" appears in none of them, so it is not used. MDN
+  `Object.setPrototypeOf` "a very slow operation" and nodejs.org cli `--jitless`
+  ("the performance impact may be severe") checked.
+- Trace captures (all five run 5 times on 26.14.0, identical): filters are `grep` on
+  the demo's function names plus `grep -oE` on `optimization to [A-Z_]+` and
+  `reason: [a-z ]+`, then `sort -u`. The marking target on 26.14.0 is `TURBOFAN_JS`
+  (not `TURBOFAN` as the plan's probe wrote). The tiers demo prints only `run`
+  (`lineTotal` showed only MAGLEV marking there).
+- Realistic example is order-shapes.mts (bailout lines filtered: only `sumImported`,
+  `reason: wrong map`; the all-properties factory version has none).
+- `delete` what-if probed: deleting the last-added property inside the hot loop gave
+  no deoptimization line; deleting a non-last property after the loop gave a
+  "marking dependent code ... totalOf ... for deoptimization, reason: dependent
+  prototype chain changed" line (absent without the `delete`). The book shows the
+  latter and calls the reason text V8's own; no internal cause is claimed. Class
+  instances with `string` vs `undefined` in one field: no deoptimization line.
+- Glossary: the Part-plan row is split into four rows (JIT tiers, hidden class
+  (shape), inline cache (IC), deoptimization); the prototype row now cites Section
+  1.9.5. The figure and the tiers table are the section's one figure and one table.
+
+## 2026-12-03 — Section 1.9.6 choices
+
+- Thresholds follow the "at most one fifth of the smallest observed ratio" rule, from
+  runs on 26.14.0 (raw medians via `--times`, never pasted): Proxy read 67-74x
+  (10x kept); `Array.find` / `Map.get` 666-895x (10x kept); throw-and-catch /
+  result object 35-81x, so the boolean is "at least 5x" (not the plan's 10x); cold
+  first call / warm median 54-128x after `warmup: 200` (with `warmup: 50` the warm
+  median was bimodal, 0.08 or 0.6 ms), so the boolean is "more than 5x" (not 3x).
+- "First call slower than the second" was dropped: `false` in one of eight runs.
+- The plan's deterministic symptom for the cold single-sample mistake does not exist:
+  examples/1.9/cold-benchmark.mts printed `cached version faster: true` in 27 of 30
+  runs and `false` in 3 (first call about 5 ms, second about 3.5 ms). Per the plan's
+  fallback, its output is not pasted; the text states the counts and diagnoses with
+  cold-vs-warm.mts's boolean. The fix, cold-benchmark-fixed.mts, measures both
+  versions on new orders (every call misses: `cache misses: 221`) and prints
+  `cached version at least 2x faster: false` (ratio about 1.0).
+- `--times` runs are described, not shown (task instruction overrides the plan's
+  "shown once"). The harness is examples/1.9/measure.mts (`measure(run, { warmup,
+  samples })` returns the median in ms; `sinkValue()`; `globalThis.gc?.()` before
+  sampling). The lab copies it.
+- Verified 2026-12-03: nodejs.org perf_hooks (`performance.now()`: "high resolution
+  millisecond timestamp, where 0 represents the start of the current `node` process"),
+  MDN Performance.now (Date.now follows clock adjustments; not limited to 1 ms),
+  nodejs.org cli (`--cpu-prof` stable since v22.4.0 / v20.16.0), npm registry
+  (tinybench 6.2.5, mitata 1.0.34).
+
+## 2026-12-03 — Section 1.9.7 choices
+
+- `npm test` output: with the `queryObjects` leak test, `npm test` printed
+  `(node:<pid>) ExperimentalWarning: v8.queryObjects() is an experimental feature ...`
+  among the test lines on Node.js 26.14.0 (the test runner forwards the child's
+  stderr). Both `test` and `test:compiled` scripts now start
+  `tsx --disable-warning=ExperimentalWarning` (tsx passes the option to every test
+  process; the warning line disappears). It hides every ExperimentalWarning in test
+  runs, stated in the text. Remove the flag once Node.js stops printing the warning
+  (the docs already call `queryObjects` stable since 25.4.0).
+- Tests: 5 for lru-cache, 3 for total-cache (plan prototype had 3 + 1); `npm test` 184
+  -> 192. The leak test checks `queryObjects(Order)` is +1000 while the orders are
+  held (inside a helper) and back to the start afterwards, so a wrong class or a
+  `Map` swap fails it.
+- `LruCache` (src/lib/lru-cache.mts) adds `delete(key): boolean` beyond 1.9.3's
+  example and drops its `has`; capacity must be a positive safe integer.
+- `TotalCache` caches placed and cancelled orders (cancel() works on drafts, and
+  addLine refuses on any non-draft); the quote is locked at the first read after
+  leaving draft (header comment states the policy).
+- Bench (src/perf/bench-pricing.mts): price lists of 1,000 SKUs (5,000 made a run take
+  about 6 s); skewed workload (t1/t2 99 of 100 lookups, every hundredth t3/t4/t5 in
+  turn) gives loads 22, hits 1978, misses 22, evictions 19; cyclic over capacity + 1
+  gives 0 hits, 2000 misses, 1997 evictions. "cached at least 10x faster" from medians
+  (ratios 71-80x in ten `--times` runs, so 10x is under one fifth). The memory check
+  uses WeakRef probes (10 of the 1,000 orders) after a macrotask and `gc()`, not
+  `queryObjects`, so the bench needs no warning flag. `--times` is described only.
+  `npm run bench` output identical in 7 runs.
+- acme-orders/README.md and GUIDE.md section 3 gain one `npm run bench` line each.
+
+## 2026-12-03 — Section 1.9.8 clinic
+
+- The clinic shows only the main fix for each mistake in code; the alternative fix for
+  the unsubscribe leak (a `let` reference set to `undefined` after calling
+  `unsubscribe()`) was probed (`true` in five runs) and is stated in prose only. The
+  fixed files' changed lines appear as `// excerpt:` blocks, unindented under a
+  comment naming the enclosing loop. Every pasted line was identical in five runs on
+  Node.js 26.14.0.
+
+## 2026-12-03 — Section 1.9.9 exercises
+
+- Guided 1 (listener leak) is fixed with a `signal` parameter only, not a returned
+  `stop()`: a caller that keeps `stop` keeps the listener's closure (Section 1.9.8,
+  item 1). On Node.js 26.14.0 the `queryObjects` count after `abort()` stays at 100
+  until one macrotask has passed, then reads 0; the exercise text tells the reader to
+  wait one macrotask. Node.js's internal reason was not verified and is not stated.
+- The shape-deopt starter builds the discounted line before the hot loop and gives
+  every input row a `discountMinor` (0 = none): built last, the deopt landed in
+  `buildLine` and `lineTotal` was only marked "dependent prototype chain changed";
+  this layout makes `lineTotal` report `reason: wrong map` in five of five runs.
+- The `structuredClone` demo times 100 copies per sample (single copies are too short
+  for `performance.now()`); ratios 284-407, so "at least 10x" stays under one fifth.
+- Starters print MaxListenersExceededWarning (ex-listener-leak.mts, stderr, with a
+  process id); later sections paste only stdout or a grep of the stable phrase.
+
+## 2026-12-03 — Section 1.9.11 quiz
+
+- Added examples/1.9/quiz/q2-weak-api.mts (not shown in the quiz) so that answer 2
+  (a WeakMap has no `size`, iteration or `clear()`) cites a saved file's real output;
+  no existing example printed it. The other prose answers cite files of Sections
+  1.9.2-1.9.6, re-run on the day.

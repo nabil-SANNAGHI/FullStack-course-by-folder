@@ -1282,3 +1282,368 @@ further-reading list uses the `.html` forms of the nodejs.org pages.
 (Empty. Section writers append dated notes here: exercise solution notes (1.9.9),
 interview follow-up notes (1.9.10), quiz answer notes (1.9.11), and any choice a later
 section relies on.)
+
+- 2026-12-03 (1.9.1): the version box states WeakRef and FinalizationRegistry as
+  ECMAScript 2021 only. Symbols as WeakMap keys (2023) moves to 1.9.4's own version
+  note. WeakMap/WeakSet as ES2015 is not stated: 262.ecma-international.org was refused
+  by the session's proxy and MDN's WeakMap page cites only the current specification;
+  the 1.9.4 writer verifies it or leaves it out.
+- 2026-12-03 (1.9.2): examples/1.9/gc-helper.mts exists (`collect()`); later demos in
+  examples/1.9/ import it, other folders copy it. `sort -u`, `--trace-gc`,
+  `--v8-options`, MiB, `process.memoryUsage().heapUsed` and `fill` are glossed in 1.9.2.
+  An uncaught plain `Error` is captured with `2>&1 | grep "^Error"`.
+- 2026-12-03 (1.9.3): examples/1.9/lru.mts exports `LruCache` (capacity, `size`
+  getter, `get`, `has` (no count, no refresh), `set`, `keys()` oldest first, `stats()`
+  `{ hits, misses, evictions }`; `RangeError` for a capacity below 1) and
+  `CacheStats`. `v8.queryObjects` prints an ExperimentalWarning on 26.14.0 (see
+  course/decisions.md); 1.9.3 uses `--disable-warning=ExperimentalWarning`. The
+  shared-environment demo is the `stop`-plus-tick timer (`false` after `stop()`).
+- 2026-12-03 (1.9.4): examples/1.9/total-cache.mts exports `OrderRow` (`id`,
+  mutable `status: "draft" | "placed"`, `lineTotalsMinor`) and `TotalCache` (private
+  `WeakMap<OrderRow, number>`, `computed` getter, `total(order)`; drafts are never
+  cached). examples/1.9/broken/tsconfig.json exists. WeakMap/WeakSet edition (ES2015)
+  is not stated anywhere (not verifiable; see course/decisions.md). The 1.9.4 version
+  note states only "symbols as WeakMap keys are ECMAScript 2023".
+- 2026-12-03 (1.9.5): examples/1.9/tiers.mts, order-shapes.mts, shape-what-ifs.mts,
+  deopt-shape.mts and deopt-shape-fixed.mts exist (trace captures in the section; the
+  optimizing target string is `TURBOFAN_JS`). Later sections cite `reason: wrong map`
+  from deopt-shape.mts and its absence from deopt-shape-fixed.mts.
+- 2026-12-03 (1.9.6): examples/1.9/measure.mts exports `measure(run, options)` (median
+  ms after untimed warm-up; `MeasureOptions { warmup; samples }`) and `sinkValue()`.
+  Pasted booleans: cold-vs-warm "first call more than 5x the warm median: true";
+  proxy-read-bench "Proxy read at least 10x slower: true"; lookup-bench "same result:
+  true", "Map.get at least 10x faster: true"; throw-vs-return "throwing at least 5x
+  slower: true"; cold-benchmark-fixed "cache misses: 221", "cached version at least 2x
+  faster: false". cold-benchmark.mts output varies (27/30 `true`) and is not pasted.
+  Every file accepts `--times` (raw ms, described only).
+- 2026-12-03 (1.9.7): acme-orders has src/lib/lru-cache.mts (`LruCache` with `get`,
+  `set`, `getOrLoad`, `delete`, `keys`, `stats`, `size`; `PriceList`, `CacheStats`),
+  src/orders/total-cache.mts (`TotalCache(pricer)`, `computed`, `quoteFor(order)`;
+  placed and cancelled orders cached), their tests (5 + 3; `npm test` 192) and
+  src/perf/bench-pricing.mts. Pasted bench lines: skewed loads 22, stats
+  `{"hits":1978,"misses":22,"evictions":19}`; cyclic loads 2000, stats
+  `{"hits":0,"misses":2000,"evictions":1997}`; "skewed, cached at least 10x faster:
+  true"; "quotes computed: 1000"; "orders collected: true". The `test` scripts carry
+  `--disable-warning=ExperimentalWarning` (queryObjects warning).
+- 2026-12-03 (1.9.8): examples/1.9/clinic-unsubscribe.mts (+ -fixed, `signal`),
+  clinic-debug-log.mts (+ -fixed, last 100 rows via `shift()`; `--short` prints
+  `queryObjects(ReportRow)` counts, otherwise loops forever) and clinic-weak-value.mts
+  (+ -fixed, ids list; imports total-cache.mts). Pasted: `collected after
+  unsubscribe(): false`, `collected after abort(): true`, heap-out-of-memory grep,
+  counts 1000/2000/3000 and 100/100/100, `orders still alive: 1000` and `0`.
+- 2026-12-03 (1.9.9): 225 prose words (ceiling 240). Exercise titles: "Guided: a
+  watch that never ends", "Guided: peek and resize", "Independent: weak totals",
+  "Independent: a harness", "Challenge: a weak proxy cache", "Challenge: one shape".
+  Four starters kept in examples/1.9/exercises/; solutions probed in throwaway files
+  under examples/1.9/solutions/ and deleted (notes below). Deviations from the 1.9.9
+  plan bullet: Guided 1 takes a signal (no `stop()` variant: a kept `stop` closure
+  would hold the order, as clinic item 1 shows) and its count drops to 0 only after
+  one macrotask (see notes); the shape-deopt starter is lines.mts + main.mts, and
+  main.mts builds the discounted line before the hot loop (see notes).
+- 2026-12-03 (1.9.10): 942 prose words (ceiling 1,000); answers 72-78 words. No new
+  examples. Every cited file re-run five times on Node.js 26.14.0 (stdout identical),
+  with the commands pasted in Sections 1.9.2-1.9.8 (GC, trace and benchmark files
+  included; `npm run bench` in acme-orders five times). Follow-up notes below.
+- 2026-12-03 (1.9.11): 133 prose words (ceiling 140). Quiz files in
+  examples/1.9/quiz/: q1-reachability.mts, q4-lru.mts, q7-weak-key.mts (shown in the
+  section) and q2-weak-api.mts (not shown; backs answer 2). Each run five times on
+  Node.js 26.14.0, stdout identical (q1 also ten more runs). Notes below.
+- 2026-12-03 (1.9.12): 165 prose words (ceiling 200). examples/1.9/cheat-sheet.mts
+  (copies `collect`, imports lru.mts and measure.mts) run five times with
+  `node --expose-gc`, stdout identical. Further reading: all planned pages returned
+  HTTP 200 and the anchors exist (`#useful-v8-options`, `#v8queryobjectsctor-options`,
+  `#v8writeheapsnapshotfilenameoptions`, `#performancenow`, `#weakmap_object`,
+  `#sec-weakref-processing-model`); no substitution. Node.js `performance.now()` shares
+  the `node:v8` bullet so the specification link fits in eight bullets.
+
+### Exercise solution notes (1.9.9)
+
+Probed on 2026-12-03 with Node.js 26.14.0. `npm run typecheck:examples` passed with
+starters and solutions; every line at most 90 characters; ASCII only. The 1.9.13
+writer recreates the solutions (first line `// file: examples/1.9/solutions/<path>`;
+solution modules only export; demos are `*-demo.mts` or a folder's `main.mts`; tests
+never import a module that prints) and reruns everything. All six test files in one
+run: `node --disable-warning=ExperimentalWarning --expose-gc --test
+--test-timeout=5000 $(find examples/1.9/solutions -name '*.test.mts' | sort)` gave 16
+tests, 16 pass, 0 fail; filtered output (`grep -E '^(✔|✖|ℹ (tests|pass|fail))' | sed
+'s/ ([0-9.]*ms)//'`) identical in three runs; each file alone identical in five runs.
+
+Starters (kept; each run five times, stdout identical):
+
+```text
+$ node --disable-warning=ExperimentalWarning examples/1.9/exercises/ex-listener-leak.mts
+live before: 0
+live after 100 watches ended: 100
+$ node examples/1.9/exercises/ex-lru-peek.mts
+keys: [ 'core', 'acme', 'dyne' ]
+stats: { hits: 1, misses: 0, evictions: 1 }
+$ node examples/1.9/exercises/ex-read-only-cache/main.mts
+view.lines === view.lines: false
+$ node examples/1.9/exercises/ex-shape-deopt/main.mts
+sum: 3000007
+$ node --trace-opt --trace-deopt examples/1.9/exercises/ex-shape-deopt/main.mts \
+  | grep "JSFunction lineTotal" \
+  | grep -oE "optimization to [A-Z_]+|reason: [a-z ]+" | sort -u
+optimization to MAGLEV
+reason: hot and stable
+reason: wrong map
+```
+
+ex-listener-leak.mts also writes to stderr, every run, Node.js's own hint
+`(node:<pid>) MaxListenersExceededWarning: Possible EventTarget memory leak detected.
+11 change listeners added to EventTarget. MaxListeners is 10. ...` (the pid varies:
+paste only with `2>&1 | grep -o "MaxListenersExceededWarning: Possible EventTarget
+memory leak detected"`, or leave it to prose). The solution's demo and test print the
+same warning (100 listeners are attached at once); filter it out of pasted output.
+
+Starter shapes. ex-listener-leak.mts: exports `class WatchedOrder { readonly id;
+status: "placed" | "shipped" }` (constructor sets `"placed"`), `orderBus = new
+EventTarget()` and `watchOrder(target, order): void`, which adds a `"change"`
+listener setting `order.status = "shipped"`, never removed; a `watchMany(100)` helper
+and a demo block (comment: move to ex-listener-leak-demo.mts in your copy) printing
+`queryObjects(WatchedOrder, { format: "count" })` before and after. ex-lru-peek.mts:
+examples/1.9/lru.mts verbatim after a four-line header, plus a demo block (capacity
+3; set acme 100, bolt 200, core 300; `get("acme")` "only a look"; set dyne 400; print
+`keys()` and `stats()`). ex-read-only-cache/: read-only-view.mts is Section 1.3.8's
+handler (`refuse`, `readOnlyHandler` with `get` returning `new Proxy(value,
+readOnlyHandler)` for every object) with a header naming the bug; main.mts defines
+`interface OrderView { readonly id; readonly lines: readonly { readonly sku; readonly
+quantity }[] }`, `new Proxy<OrderView>(order, readOnlyHandler)` and prints the
+identity line. ex-shape-deopt/: lines.mts exports `LineRow { sku; quantity;
+unitMinor; discountMinor: number }` (0 = none), `Line` with optional mutable
+`discountMinor?`, `buildLine(row)` building `{ sku, quantity, unitMinor }` and adding
+`line.discountMinor` only when `row.discountMinor > 0`, and `lineTotal(line)` =
+`quantity * unitMinor - (line.discountMinor ?? 0)`; main.mts (header holds the trace
+command) builds `discounted` from `{ sku: "PEN", quantity: 2, unitMinor: 5,
+discountMinor: 3 }` first, loops 300,000 plain rows (`discountMinor: 0`) through
+`lineTotal(buildLine(row))`, then adds `lineTotal(discounted)` and prints the sum.
+Why that order: with the discounted line built last, the deopt hit `buildLine`
+(`wrong map` on the row) and `lineTotal`'s code was only marked with `reason:
+dependent prototype chain changed`, not `wrong map`; with rows of one shape and the
+transition created first, `lineTotal` itself bails out with `wrong map` (five runs).
+
+- Guided 1, solutions/ex-listener-leak.mts + ex-listener-leak-demo.mts + test:
+  `watchOrder(target, order, signal: AbortSignal)` passes `{ signal }` to
+  `addEventListener`. Demo (one `AbortController`, 100 watches, `abort()`, then
+  `await new Promise<void>((resolve) => setTimeout(resolve, 0))`):
+  `live before: 0`, `live while watching: 100`, `live after abort(): 0` (five runs).
+  Without the wait the count after `abort()` was still 100 (sync 100, after one
+  macrotask 0; same with 5 orders); the cause inside Node.js's EventTarget was not
+  verified, so the Answer Key states only what the run shows. Tests: "a change event
+  still reaches a watched order" (dispatch `new Event("change")`, status
+  `"shipped"`); "aborting the signal frees every watched order" (async; `await
+  nextTask()` before taking `before`, so test 1's order is gone first (without it
+  the delta was -1); +100 while watching; `abort()`, `await nextTask()`, delta 0).
+  2 pass.
+- Guided 2, solutions/ex-lru-peek.mts + demo + test: `readonly capacity` becomes
+  `#capacity` with a `get capacity()`; `set` calls a private `#evictOverflow()`
+  (a `while (size > #capacity)` loop over `keys().next()`, `if (oldest.done)
+  return;`, counts evictions); `peek(key)` returns `#entries.get(key)`;
+  `resize(capacity)` validates like the constructor (same `RangeError` message),
+  sets `#capacity`, calls `#evictOverflow()`. Demo (starter's sequence with `peek`,
+  then `resize(2)`):
+  ```text
+  keys: [ 'bolt', 'core', 'dyne' ]
+  stats: { hits: 0, misses: 0, evictions: 1 }
+  after resize(2): [ 'core', 'dyne' ] { hits: 0, misses: 0, evictions: 2 }
+  ```
+  Tests: "peek reads without refreshing or counting" (peek acme 100, zeta undefined,
+  keys unchanged, stats all 0, then set dyne evicts acme); "resize evicts the oldest
+  entries when shrinking" (get acme, `resize(1)` -> `["acme"]`, stats hits 1
+  evictions 2; `resize(3)`, set bolt -> `["acme", "bolt"]`, capacity 3); "resize
+  rejects a bad capacity and keeps the old one" (0, -1, 2.5 throw RangeError; capacity
+  3, size 3). 3 pass.
+- Independent 1, solutions/ex-weak-totals.mts + test (no demo): exports `interface
+  OrderRow { readonly id: string; readonly lineTotalsMinor: readonly number[] }` and
+  `cacheTotals(compute)` returning `(order) => ...` over a `WeakMap<OrderRow,
+  number>` created per call. Test file defines `class TestOrder implements OrderRow`
+  (for `queryObjects`) and a `counted()` helper counting `compute` calls. Tests:
+  "computes once per order object" (1,750 twice, 1 call); "an equal but different
+  object is computed again" (2 calls); "the cache keeps no order alive" (1,000
+  `TestOrder`s passed to `total` in a loop; `queryObjects` delta 0). 3 pass. Mutation
+  probe: `Map` instead of `WeakMap` fails only test 3 (`1000 !== 0`).
+- Independent 2, solutions/ex-measure.mts + test + ex-measure-demo.mts: exports
+  `MeasureOptions`, `Measurement { median; min; max }` (ms), `measure(run,
+  options): Measurement` (RangeError when `samples` is not a whole number above 0;
+  warm-up, `globalThis.gc?.()`, timed samples, numeric sort, `at(index)` helper with
+  `?? 0`) and `sinkValue()`. Tests: "runs warmup + samples times" (7 + 5 = 12);
+  "min <= median <= max" (`Math.sqrt(2)`, warmup 10, samples 51; also `min >= 0`);
+  "needs at least one sample". 3 pass. Demo: a nested order (customer with address,
+  20 lines); `copies(copy)` builds a run that copies 100 times per sample (one copy
+  is too short to time); options `{ warmup: 50, samples: 101 }`; prints
+  `structuredClone at least 10x slower: true` (ten runs, with and without
+  `--expose-gc`); `--times` prints the measurements, ratio and sink. Ratios in ten
+  `--times` runs: 284-407 (a first version timing single copies gave 28-42, so the
+  batch was kept and 10x is under one fifth of either).
+- Challenge 1, solutions/ex-read-only-cache/ (read-only-view.mts, gc-helper.mts copied
+  from examples/1.9/, main.mts, read-only-view.test.mts): module-level `const views =
+  new WeakMap<object, object>()`; `get` returns `views.get(value)` when defined, else
+  makes the proxy, stores it, returns it (comment: a WeakMap value may refer to its
+  own key). main.mts prints `view.lines === view.lines: true`. Tests (run with
+  `--expose-gc`): "repeated reads return the same nested proxy" (`view.lines` and
+  `view.lines[0]`); "writes are still refused" (`Reflect.set(view.lines, "length",
+  0)` throws `read-only view: cannot set length`); "the cache keeps no target alive"
+  (`readAndDrop()` reads `view.lines.length` and returns `new WeakRef(order.lines)`;
+  `await collect()`; `deref()` is `undefined`). 3 pass, five runs. Without
+  `--expose-gc` test 3 fails (`run with node --expose-gc`). Mutation probe: `Map`
+  instead of `WeakMap` fails only test 3.
+- Challenge 2, solutions/ex-shape-deopt/ (lines.mts, main.mts copied, lines.test.mts):
+  `Line` has a required `readonly discountMinor: number`; `buildLine` returns `{ sku,
+  quantity, unitMinor, discountMinor }` from the row; `lineTotal` = `quantity *
+  unitMinor - discountMinor`. main.mts prints `sum: 3000007`; the trace capture
+  prints only `optimization to MAGLEV` and `reason: hot and stable` (five runs).
+  Tests import the starter (`../../exercises/ex-shape-deopt/lines.mts`, exports only)
+  as `before` and the fix as `after`: "totals are unchanged by the fix" (three rows:
+  PEN 2 x 125 no discount, INK 3 x 499 - 100, PAD 1 x 350 - 350); "every line has the
+  same keys in the same order" (`Object.keys` joined: one value,
+  `sku,quantity,unitMinor,discountMinor`). 2 pass.
+
+### Interview follow-up notes (1.9.10)
+
+Each claim was tested on 2026-12-03 with Node.js 26.14.0 by running the saved file
+named in the item, five times (stdout identical), with the command pasted in the
+section that owns the file. No new examples were needed. The 1.9.13 writer answers
+each follow-up in 2-3 sentences, re-runs the named files and quotes only their output
+(booleans and counts; never timings, sizes or `--times` output).
+
+1. Does `= null` free an object? No: it removes one path; the object is freed only
+   when no path from a root remains, at a time the collector chooses. Backing:
+   examples/1.9/null-not-free.mts (`node --expose-gc`): `collected after current =
+   null: false`, then `collected after emptying history: true`.
+2. Is a growing heap always a leak? No: growth that falls back after the data is
+   dropped and a collection runs is normal; a leak keeps rising after collections.
+   Backing: examples/1.9/heap-growth.mts (`node --expose-gc`): `grew by more than 10
+   MiB: true`, `back within 2 MiB of the start: true`.
+3. What does that test look like? Count instances with `queryObjects` before the
+   work and after it, once nothing else holds the objects, and assert the count is
+   back to the start. Backing: acme-orders/src/orders/total-cache.test.mts, test "leak
+   regression: cached orders are collected once nothing else holds them" (run from
+   acme-orders with `node --disable-warning=ExperimentalWarning --test
+   --test-timeout=5000 src/orders/total-cache.test.mts`: `tests 3`, `pass 3`, `fail
+   0`). Keep it in `npm test`; timings stay out (Section 1.9.6).
+4. What if callers keep `unsubscribe`? The listener is removed, but the kept
+   function refers to the handler, whose closure holds the data, so it survives; pass
+   a `signal` instead, or drop the reference. Backing:
+   examples/1.9/clinic-unsubscribe.mts (`collected after unsubscribe(): false`) and
+   clinic-unsubscribe-fixed.mts (`collected after abort(): true`), both with
+   `--expose-gc`.
+5. Why not string keys? Keys must be able to be held weakly; a string can be
+   re-created at any time, so its entry could never be known dead. Run time: `TypeError:
+   Invalid value used as weak map key` (examples/1.9/weak-what-ifs.mts with
+   `--expose-gc`, printed twice; the same file shows a non-registered symbol key
+   works: `non-registered symbol key: 1250`). Compile time: TS2345 `Argument of type
+   'string' is not assignable to parameter of type 'object'.` (examples/1.9/broken/
+   weakmap-string-key.mts, captured with `npx tsc -p examples/1.9/broken | grep
+   'weakmap-string-key.*TS2345' | fold -s -w 90`, three runs identical).
+6. Why does `deref()` survive `gc()`? A target created or dereferenced in the
+   current job stays alive until the job ends (AddToKeptObjects), so synchronous code
+   never sees it vanish; after one task it can be collected. Backing:
+   examples/1.9/weakref-same-job.mts (`--expose-gc`): `alive in the same job after
+   gc(): true`, `alive in the next task after gc(): false`.
+7. When does LRU fail completely? When the keys cycle through more keys than the
+   capacity: each key is evicted just before it returns, so every lookup misses and
+   the cache only adds work. Backing: examples/1.9/lru-what-ifs.mts (`cycle of 4 keys,
+   capacity 3: { hits: 0, misses: 16, evictions: 13 }`) and the acme-orders bench
+   (`npm run bench`: `cyclic stats: {"hits":0,"misses":2000,"evictions":1997}`).
+8. Do TypeScript types help V8? No: types are erased before the code runs (Section
+   1.1.1), so an `interface` creates no hidden class; how objects are built does. A
+   function typed with one `Order` interface still received two shapes. Backing:
+   examples/1.9/order-shapes.mts (`--trace-opt --trace-deopt`, the 1.9.5 grep):
+   `JSFunction sumImported`, `reason: wrong map`; `sumMade` (one object literal) has
+   no bailout line.
+9. What does `delete` do? It changes the object's hidden class (many `delete`s can
+   switch it to dictionary mode, Section 1.9.5), so optimized code that relied on the
+   old class is discarded. Backing: examples/1.9/shape-what-ifs.mts (the 1.9.5
+   grep): `totalOf` and `reason: dependent prototype chain changed` (V8's reason text,
+   quoted as printed); `rowTotal` has no line. A scratch copy without the `delete` line
+   printed nothing (three runs; deleted, not citable: cite Section 1.9.5's prose
+   "without the `delete`, no line" instead).
+10. Why not one `Date.now()` difference? `Date.now()` has whole milliseconds and
+   follows system clock changes (MDN; Section 1.9.6), and one cold call measures
+   warm-up, not the steady state. Backing: examples/1.9/cold-vs-warm.mts (`first call
+   more than 5x the warm median: true`).
+
+### Quiz answer notes (1.9.11)
+
+Recorded 2026-12-03 for the 1.9.13 writer. Every command run from the repository root
+with Node.js 26.14.0, five times each, stdout identical (md5). `npm run
+typecheck:examples` passes with examples/1.9/quiz/. Every answer cites a saved file
+whose real run shows it; no probes. Re-run all before quoting. Prose answers 3, 5, 6,
+8 and 9 were backed by re-running the section commands named below (five runs each,
+identical, matching the pasted outputs in Sections 1.9.2, 1.9.4, 1.9.5 and 1.9.6).
+No answer may show the code of a solution (Exercise "Guided: peek and resize" and
+"Independent: weak totals" touch questions 4 and 7: explain from the quiz files only).
+
+1. Code: examples/1.9/quiz/q1-reachability.mts (imports ../gc-helper.mts). Output:
+   ```text
+   $ node --expose-gc examples/1.9/quiz/q1-reachability.mts
+   working on dropped
+   dropped collected: true
+   captured collected: false
+   cycle-1 collected: true
+   cycle-2 collected: true
+   label for captured
+   ```
+   `dropped`: the module binding was its only path and was set to `null`. `captured`:
+   the closure `label` is held by a module binding and its environment holds `order`
+   (Sections 1.1.5, 1.9.2). The cycle: each half refers to the other, but no root
+   reaches either once `splitShipment` returns; mark-and-sweep frees it (reference
+   counting would not). The `probes` Map holds only WeakRefs, which keep nothing
+   alive. `collect()` waits one macrotask before `gc()` (Section 1.9.4, kept objects).
+   Same results as reachability.mts and cycle-collected.mts.
+2. No `size` or iteration: an entry disappears when its key is collected, at a time the
+   collector chooses, so a size or a list would change with GC timing and expose it
+   (MDN; Section 1.9.4, which states it for WeakMap and WeakSet). Backing: examples/1.9/quiz/q2-weak-api.mts:
+   ```text
+   $ node examples/1.9/quiz/q2-weak-api.mts
+   Map: size true iterable true
+   WeakMap: size false iterable false
+   WeakMap clear(): false
+   ```
+3. A callback may run late or never (specification and MDN; Section 1.9.4): the
+   process can exit first, or the object may never be collected, so the handle would
+   leak; close it explicitly with `using`/`await using` or `finally` (Section 1.7.7).
+   The registry is for logging a missed close. Backing: examples/1.9/finalization.mts
+   (`node examples/1.9/finalization.mts`: `first unregister: true`, `second
+   unregister: false`); the callback's line is never part of the output.
+4. Code: examples/1.9/quiz/q4-lru.mts (imports ../lru.mts). Output:
+   ```text
+   $ node examples/1.9/quiz/q4-lru.mts
+   [ 'MUG', 'PEN' ] false
+   { hits: 2, misses: 1, evictions: 2 }
+   ```
+   Order oldest first: MUG, PEN; `get("MUG")` hit makes MUG newest (PEN, MUG);
+   `set("CAP")` evicts PEN (eviction 1; MUG, CAP); `get("PEN")` misses; `get("MUG")`
+   hits (CAP, MUG); `set("PEN", 350)` evicts CAP (eviction 2; MUG, PEN), so `has("CAP")`
+   is `false`. `set` counts neither hits nor misses; `has` counts nothing.
+5. Most objects die young. V8 allocates into a young generation collected often by the
+   Scavenger (copies the few survivors); objects that survive two collections move to
+   the old generation, collected rarely by Mark-Compact (V8's 2019 Orinoco post;
+   Section 1.9.2). Backing: examples/1.9/generations.mts with the Section 1.9.2
+   command (`node --trace-gc ... | grep -oE "Scavenge|Mark-Compact|kept.*" | sort -u`):
+   `Mark-Compact`, `Scavenge`, `kept 2000 samples; checksum 19999900000`.
+6. Property order is part of the hidden class: `{ a, b }` and `{ b, a }` get different
+   maps, so a function's inline cache sees two shapes, and optimized code that
+   assumed one deoptimizes (Section 1.9.5). Backing: examples/1.9/deopt-shape.mts
+   (the 1.9.5 trace grep: `optimization to MAGLEV`, `reason: hot and stable`,
+   `reason: wrong map`) and deopt-shape-fixed.mts (no `reason: wrong map`).
+   Do not show the "Challenge: one shape" solution.
+7. Code: examples/1.9/quiz/q7-weak-key.mts. Output:
+   ```text
+   $ node examples/1.9/quiz/q7-weak-key.mts
+   hits: 2 misses: 2
+   ```
+   First call misses and stores; second (same object) hits; the fresh literal with
+   equal fields is a different object, so it misses (object keys match by identity,
+   not by contents); the array holds a reference
+   to `original`, so the loop's read hits. Same mistake as fresh-key.mts (Section
+   1.9.4).
+8. The first call runs in Ignition (bytecode, collecting feedback); only after it is
+   hot does V8 compile it with Sparkplug, Maglev or TurboFan; warm-up exists to
+   measure that steady state (Sections 1.9.5, 1.9.6). Backing:
+   examples/1.9/cold-vs-warm.mts (`first call more than 5x the warm median: true`).
+9. `performance.now()` gives milliseconds with fractions, from the process start
+   (Node.js perf_hooks docs), while `Date.now()` has whole milliseconds and follows
+   system clock changes (MDN; both as stated in Section 1.9.6). One sample includes noise (a GC pause, another process); the
+   median of many warm samples ignores outliers. Backing: examples/1.9/measure.mts
+   (median after warm-up) and cold-vs-warm.mts; never quote timings.

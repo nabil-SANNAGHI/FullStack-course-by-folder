@@ -15,10 +15,11 @@
     "node": ">=26"
   },
   "scripts": {
-    "test": "tsx --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --test \"{src,web}/**/*.test.*\"",
-    "test:compiled": "tsx --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --import ./web/test/react-compiler.mts --test \"{src,web}/**/*.test.*\"",
+    "test": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --test \"{src,web}/**/*.test.*\"",
+    "test:compiled": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --import ./web/test/react-compiler.mts --test \"{src,web}/**/*.test.*\"",
     "typecheck": "tsc && tsc -p web",
     "build:core": "vite build --config vite.core.config.mts",
+    "bench": "node --expose-gc src/perf/bench-pricing.mts",
     "dev:web": "vite web",
     "build:web": "vite build web",
     "build:web:profiling": "vite build web --mode profiling"
