@@ -6078,3 +6078,16 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   that matches no page answers 404 with the root `not-found.tsx`. The lab demonstrates both
   (`/catalog/nope` vs `/staff/nope`).
 
+
+## 2026-12-04 — Chapter 3.4 decisions
+
+- Chapter 3.4 is Data Fetching & Rendering Strategies; the deep cache model is 3.5, so the
+  chapter references `"use cache"` and tags only as forward pointers.
+- Fixture `examples/3.4/fetch-app` runs against `examples/3.4/mock-api.mjs` (port 3130),
+  which increments a counter per request; every cache and dedupe claim is a counter value.
+- Pages without a dynamic API are prerendered even when their fetch is uncached; `headers()`
+  was added to the dedupe/sequential/parallel pages to move them to `ƒ` so timings are
+  request-time, and the build table shows both states.
+- Lab: `loadShopData` with `Promise.all` (300 ms + 300 ms → 0.308 s) and a streamed
+  `Availability` panel (600 ms) with a one-line fallback.
+

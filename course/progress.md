@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.9.13 / 3.4
+Next: 1.9.13 / 3.5
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -23,6 +23,21 @@ Update this file at the end of every writing session.
 | 2026-12-04 | 3.1.11 | book/03-nextjs/3.1.11-quiz.md | Nine questions, three code questions against examples/3.1/quiz (route table, TS2339 for sync searchParams, empty group produces no route); 164 prose words (budget 150) |
 | 2026-12-04 | 3.1.12 | book/03-nextjs/3.1.12-summary-and-cheat-sheet.md | Summary, six-row file-convention table, cheat-sheet.tsx (tree + rules in comments), seven official links fetched 2026-12-04; 192 prose words (budget 200) |
 | 2026-12-04 | 3.1.13 | book/03-nextjs/3.1.13-answer-key.md | Quiz answers (route table, tsc error, empty group, nested html + missing root layout error, dynamicParams 200) and notes for all six exercises with solutions build table; marking notes; 755 prose words (plan minimum 700) |
+| 2026-12-04 | 3.4.1 | book/03-nextjs/3.4.01-why-this-matters.md | Chapter heading, version box, three storefront contrasts, 6 objectives, prerequisites |
+| 2026-12-04 | 3.4.2 | book/03-nextjs/3.4.02-server-fetching.md | Server fetch rules (secrets, absolute URL, CORS), fixture API shape, res.ok handling |
+| 2026-12-04 | 3.4.3 | book/03-nextjs/3.4.03-memoization.md | Request memoization defined; /dedupe shows 1/1; React cache() for non-fetch |
+| 2026-12-04 | 3.4.4 | book/03-nextjs/3.4.04-parallel-fetching.md | Sequential 1.219284 vs parallel 0.608169 with 600 ms calls; dependency rules |
+| 2026-12-04 | 3.4.5 | book/03-nextjs/3.4.05-streaming-panels.md | Availability panel behind Suspense; ttfb 0.009992 total 0.609494; both markers |
+| 2026-12-04 | 3.4.6 | book/03-nextjs/3.4.06-fetch-cache.md | Default vs force-cache vs revalidate; build table ○ /cached, ƒ /live, ○ /isr 2s; counters |
+| 2026-12-04 | 3.4.7 | book/03-nextjs/3.4.07-static-dynamic.md | Markers ○ ● ƒ; dynamic APIs; generateStaticParams; decision procedure |
+| 2026-12-04 | 3.4.8 | book/03-nextjs/3.4.08-lab-parallel.md | loadShopData with Promise.all; /catalog total 0.308021, cart count 2 |
+| 2026-12-04 | 3.4.9 | book/03-nextjs/3.4.09-lab-streaming.md | Streamed availability in lab; fallback sizing; dynamic route can still stream |
+| 2026-12-04 | 3.4.10 | book/03-nextjs/3.4.10-common-mistakes.md | Waterfall, dedupe limits, stale static data, empty boundary; debugging order |
+| 2026-12-04 | 3.4.11 | book/03-nextjs/3.4.11-exercises.md | Six exercises (2/2/2) |
+| 2026-12-04 | 3.4.12 | book/03-nextjs/3.4.12-interview.md | Eleven questions with model answers |
+| 2026-12-04 | 3.4.13 | book/03-nextjs/3.4.13-quiz.md | Nine questions, two predictive |
+| 2026-12-04 | 3.4.14 | book/03-nextjs/3.4.14-summary.md | Decision table, measured facts, cheat-sheet.tsx, four doc links |
+| 2026-12-04 | 3.4.15 | book/03-nextjs/3.4.15-answer-key.md | Quiz answers plus six exercise solutions with measured numbers |
 | 2026-12-04 | 3.3.1 | book/03-nextjs/3.3.01-why-this-matters.md | Chapter heading, version box, slow-storefront scenario, 6 objectives, prerequisites; 347 prose words |
 | 2026-12-04 | 3.3.2 | book/03-nextjs/3.3.02-nested-layouts.md | Shop group layout with chrome; curl shows header/footer; persistence across navigation; params scope |
 | 2026-12-04 | 3.3.3 | book/03-nextjs/3.3.03-loading-and-suspense.md | Skeleton + group loading.tsx; slow page with headers(); ttfb 0.029 vs total 1.224; body has both markers |
@@ -382,7 +397,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.1 | App Router Architecture & Routing | complete |
 | 3.2 | Server Components, Client Components & Boundaries | complete |
 | 3.3 | Layouts, Loading, Error & Not-Found UI | complete |
-| 3.4 | Data Fetching & Rendering Strategies | planned |
+| 3.4 | Data Fetching & Rendering Strategies | complete |
 | 3.5 | Caching: Cache Components, "use cache" & Revalidation | not started |
 | 3.6 | Server Actions & Mutations | not started |
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | not started |
