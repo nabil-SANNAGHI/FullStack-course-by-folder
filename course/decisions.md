@@ -6029,3 +6029,20 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
 - Fixtures: `examples/3.1/broken/two-roots`, `examples/3.1/broken/missing-default`,
   `examples/3.1/broken/ts-page`.
 
+
+## 2026-12-04 — Chapter 3.2 plan (approved automatically)
+
+- 14 sections (3.2.1-3.2.14), 6,700 prose words; budgets per course/plans/chapter-3.2.md.
+- Terms owned: Server Component (Next.js sense), Client Component (Next.js sense),
+  `"use client"`, Server / Client Component boundary, serialization in RSC, request-time
+  API (`cookies()`, `headers()`, `draftMode()`); React Server Function introduced in one
+  paragraph with the full treatment deferred to 3.6.
+- Lab: `web-next/src/products/{getProduct,listProducts}.ts`,
+  `src/ui/AddToCartButton.tsx`, `(shop)/catalog/[sku]/page.tsx`,
+  `(shop)/cart/page.tsx`; root layout reads the `tenant` cookie; catalog page lists from
+  `listProducts`. No Server Action in 3.2 (button keeps local state; 3.6 replaces it).
+- The plan adds a second lab section (3.2.8) for the cookie/boundary work; Part plan row
+  3.2 counts that as one lab, so this is a split, not an addition.
+- Outline fixed for 3.1.7/3.1.8: file names now match the written files
+  (`3.1.07-dynamic-segments.md`, `3.1.08-common-mistakes-and-debugging.md`).
+
