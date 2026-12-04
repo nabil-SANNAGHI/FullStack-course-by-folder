@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.9.13 / 3.5
+Next: 1.9.13 / 3.6
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -23,6 +23,21 @@ Update this file at the end of every writing session.
 | 2026-12-04 | 3.1.11 | book/03-nextjs/3.1.11-quiz.md | Nine questions, three code questions against examples/3.1/quiz (route table, TS2339 for sync searchParams, empty group produces no route); 164 prose words (budget 150) |
 | 2026-12-04 | 3.1.12 | book/03-nextjs/3.1.12-summary-and-cheat-sheet.md | Summary, six-row file-convention table, cheat-sheet.tsx (tree + rules in comments), seven official links fetched 2026-12-04; 192 prose words (budget 200) |
 | 2026-12-04 | 3.1.13 | book/03-nextjs/3.1.13-answer-key.md | Quiz answers (route table, tsc error, empty group, nested html + missing root layout error, dynamicParams 200) and notes for all six exercises with solutions build table; marking notes; 755 prose words (plan minimum 700) |
+| 2026-12-04 | 3.5.1 | book/03-nextjs/3.5.01-why-this-matters.md | Chapter heading, version box, cache motivation, 6 objectives |
+| 2026-12-04 | 3.5.2 | book/03-nextjs/3.5.02-cache-components.md | cacheComponents flag, partialPrefetching warning, shell/cached/hole model |
+| 2026-12-04 | 3.5.3 | book/03-nextjs/3.5.03-use-cache.md | use cache function; two curls return 1/1 |
+| 2026-12-04 | 3.5.4 | book/03-nextjs/3.5.04-cachelife-profiles.md | cacheLife profiles, stale/revalidate/expire, default profile doc quote |
+| 2026-12-04 | 3.5.5 | book/03-nextjs/3.5.05-cachetag-invalidation.md | cacheTag, TS2554 two-arg error, updateTag action-only build error, observed no-change |
+| 2026-12-04 | 3.5.6 | book/03-nextjs/3.5.06-revalidate-path.md | revalidatePath vs tags; observed unchanged counter |
+| 2026-12-04 | 3.5.7 | book/03-nextjs/3.5.07-blocking-prerender.md | blocking-prerender error text; instant=false gives ƒ |
+| 2026-12-04 | 3.5.8 | book/03-nextjs/3.5.08-lab-cache.md | Lab A: cached counter behind dynamic route |
+| 2026-12-04 | 3.5.9 | book/03-nextjs/3.5.09-lab-invalidate.md | Lab B: updateTag from action shape; web-next deferral recorded |
+| 2026-12-04 | 3.5.10 | book/03-nextjs/3.5.10-common-mistakes.md | Five mistakes, debugging order |
+| 2026-12-04 | 3.5.11 | book/03-nextjs/3.5.11-exercises.md | Six exercises |
+| 2026-12-04 | 3.5.12 | book/03-nextjs/3.5.12-interview.md | Twelve questions |
+| 2026-12-04 | 3.5.13 | book/03-nextjs/3.5.13-quiz.md | Nine questions plus bonus |
+| 2026-12-04 | 3.5.14 | book/03-nextjs/3.5.14-summary.md | Decision table, measured facts, four doc links |
+| 2026-12-04 | 3.5.15 | book/03-nextjs/3.5.15-answer-key.md | Answers and exercise solutions |
 | 2026-12-04 | 3.4.1 | book/03-nextjs/3.4.01-why-this-matters.md | Chapter heading, version box, three storefront contrasts, 6 objectives, prerequisites |
 | 2026-12-04 | 3.4.2 | book/03-nextjs/3.4.02-server-fetching.md | Server fetch rules (secrets, absolute URL, CORS), fixture API shape, res.ok handling |
 | 2026-12-04 | 3.4.3 | book/03-nextjs/3.4.03-memoization.md | Request memoization defined; /dedupe shows 1/1; React cache() for non-fetch |
@@ -398,7 +413,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.2 | Server Components, Client Components & Boundaries | complete |
 | 3.3 | Layouts, Loading, Error & Not-Found UI | complete |
 | 3.4 | Data Fetching & Rendering Strategies | complete |
-| 3.5 | Caching: Cache Components, "use cache" & Revalidation | planned |
+| 3.5 | Caching: Cache Components, "use cache" & Revalidation | complete |
 | 3.6 | Server Actions & Mutations | not started |
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | not started |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | not started |

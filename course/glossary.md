@@ -255,6 +255,12 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | parallel route slot | 3.3.7 | A folder named `@name` that adds no URL segment; the layout at that level receives it as a prop and renders it, and it can have its own loading, error and default files. |
 | progressive HTML | 3.3.4 | The document the browser receives while streaming: valid and paintable immediately, with slow regions left as placeholders that later chunks replace. |
 | streaming | 3.3.4 | Sending one response in chunks as React resolves Suspense boundaries, so the head and fast regions arrive before slow data. |
+| Cache Components | 3.5.2 | The Next.js 16 model in which caching is opt-in per component subtree, composed of a static shell, cached parts and dynamic holes; enabled with `cacheComponents`. |
+| `"use cache"` | 3.5.3 | A function-level directive marking the return value as reusable across requests, keyed by the arguments. |
+| `cacheLife` profile | 3.5.4 | A named lifetime for a cached entry, defined by its stale, revalidate and expire windows (`default`, `minutes`, `max`, ...). |
+| `cacheTag` | 3.5.5 | The call that associates a cached entry with one or more invalidation names. |
+| `updateTag` | 3.5.5 | The immediate tag invalidation available only inside a Server Action. |
+| blocking prerender | 3.5.7 | The build error raised when a request-time API sits outside Suspense under Cache Components; fixed by wrapping, caching, or `instant = false`. |
 | data waterfall | 3.4.4 | A chain of sequential awaits in one render, where each call waits for the previous one and the total becomes the sum of the latencies. |
 | `fetch` cache options | 3.4.6 | The per-call settings that control reuse between requests: the default (no persistent cache), `cache: "force-cache"` and `next.revalidate: n`; they do not by themselves decide static vs dynamic rendering. |
 | parallel fetching | 3.4.4 | Starting independent calls before awaiting any of them, usually with `Promise.all`, so the cost is the slowest call rather than the sum. |
