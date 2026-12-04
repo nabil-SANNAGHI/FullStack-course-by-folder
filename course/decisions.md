@@ -913,7 +913,46 @@ reading; 2.4.13 Answer Key.
 - use-debounced-value.test.tsx uses real timers inside `act` (waits of 20 and 60 ms
   against a 50 ms delay) and records searches in an effect of the test component; the
   assertion `["", "ACM"]` shows that three keystrokes give one search after mount.
-- The "helper without `use`" mistake is taught in prose only: eslint-plugin-react-hooks
+
+## 2026-12-04 — Part 03 plan (draft, awaiting approval)
+
+Plan: course/plans/part-03.md. Key decisions:
+
+- Part 03 is written after Part 02 (complete 2026-11-26). Server Components need the
+  React mental model from Part 02.1-2.7; Server Actions extend Actions from Part 2.8.
+  Part 03 cites Part 02 chapters explicitly where it matters; every other cite is at
+  chapter level.
+- Lab arc lives at acme-orders/web-next/, a fresh Next.js 16 app inside the existing
+  package. The two apps (web/ Vite and web-next/ Next.js) share acme-orders/web/src/domain/
+  for money, Product and Cart types. A rename or wrapper is allowed in one place
+  (web-next/src/acme-shared/) if the writer finds a typecheck collision, and only there.
+- Toolchain: Next.js 16.4.6; --experimental-next-config-strip-types for next.config.ts;
+  Turbopack as default bundler; Proxy (formerly Middleware) used from 3.8 forward.
+  Cache Components (cacheComponents: true, "use cache") used from 3.5 forward.
+- Chapter order: 3.1 routing, 3.2 Server/Client boundary, 3.3 layouts + loading + error
+  + not-found, 3.4 data fetching + rendering strategies, 3.5 Cache Components, 3.6
+  Server Actions, 3.7 Route Handlers + BFF, 3.8 Proxy + auth + multi-tenant, 3.9
+  metadata + SEO + i18n + images + fonts, 3.10 performance and Core Web Vitals, 3.11
+  deployment + self-hosting + production security.
+- Term ownership: each Next.js concept has exactly one owning chapter; React terms
+  (component, Suspense, error boundary, Action, useOptimistic, etc.) belong to Part 02
+  and are cross-referenced, never redefined.
+- Self-hosting only for 3.11 (per author's earlier choice); no Vercel-specific features,
+  no edge-runtime tour.
+- Word budget 73,000 prose words for 11 chapters (slightly larger than Part 02's 11).
+- Versions: Next.js 16.4.6 added to course/versions.md; the relevant Part 02 rows stay
+  in place.
+
+## 2026-12-04 — Part 02 leftover: examples/2.1/solutions imports
+
+The Part 02 review flagged that examples/2.1/solutions/ex-order-summary.tsx and
+ex-pure.test.tsx still imported money.ts from acme-orders/, breaking the
+2026-11-19 rule. The Part 02 review moved them to self-contained files (decisions
+2026-11-26 "Part 02 review"). Part 03's lab arc takes the same rule for examples/3.X/:
+files under examples/ never import from acme-orders/; lab code under web-next/ may
+import web/src/domain/.
+
+## 2026-11-20 — The "helper without `use`" mistake is taught in prose only: eslint-plugin-react-hooks
   is not installed in this repository, so no real lint output can be quoted; the text
   claims only that the linter cannot check call sites of a non-`use` helper.
 - Real behavior in React 19.3.1 matched react.dev (no version deviation, no `::: version`

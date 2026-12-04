@@ -332,6 +332,8 @@ Part review: complete (2026-11-26), reviews/part-02.md.
 
 ### Part 03 — Next.js
 
+Part plan: course/plans/part-03.md (Status: draft, awaiting approval, 2026-12-04)
+
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 3.1 | App Router Architecture & Routing | not started |
