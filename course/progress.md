@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.9.13
+Next: 1.9.13 / 3.1.3
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,8 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-04 | 3.1.1 | book/03-nextjs/3.1.01-why-this-matters.md | Chapter heading, version box (Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, Node 26.13.1; project-structure and release-notes references fetched 2026-12-04), scenario (Pages Router vs three concrete needs: new landing, streamed staff view, hidden /admin/*), 6 objectives, prerequisites (Part 02 2.1, 2.5, 2.7); 582 prose words (plan target 400; over by design to cover the cross-reference list); no terms, no examples |
+| 2026-12-04 | 3.1.2 | book/03-nextjs/3.1.02-app-router.md | App Router defined (stable since 13.4), file-convention table, hello app (page/layout/loading/not-found) built with next 16.4.6, route table and curl HTML pasted, index.tsx variation (route silently disappears, no build error), trade-offs; 768 prose words (budget 700); examples/3.1/hello, examples/3.1/broken/missing-page; terms: App Router (Next.js sense), page.tsx, layout.tsx, loading.tsx, error.tsx, not-found.tsx |
 | 2026-11-18 | 2.1.1 | book/02-react/2.1.01-why-this-matters.md | Chapter heading, version box, scenario, objectives, prerequisites; 495 prose words (budget 400); no terms, no examples |
 | 2026-11-18 | 2.1.2 | book/02-react/2.1.02-components-and-elements.md | Core: components and React elements; 564 prose words (budget 600); examples element-object.tsx, first-component.tsx; terms: component (function component), React element |
 | 2026-11-18 | 2.1.3 | book/02-react/2.1.03-jsx-and-the-transform.md | Core: JSX, the automatic JSX transform, expressions, conditions, lists, the `0` pitfall, escaping; 699 prose words (budget 700); examples jsx-runtime.tsx, jsx-expressions.tsx, jsx-escaping.tsx; terms: JSX, JSX transform, JSX escaping of text |
@@ -337,7 +339,7 @@ Chapter plans: approved automatically (2026-12-04)
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 3.1 | App Router Architecture & Routing | planned |
+| 3.1 | App Router Architecture & Routing | in progress |
 | 3.2 | Server Components, Client Components & Boundaries | not started |
 | 3.3 | Layouts, Loading, Error & Not-Found UI | not started |
 | 3.4 | Data Fetching & Rendering Strategies | not started |
