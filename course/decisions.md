@@ -914,6 +914,45 @@ reading; 2.4.13 Answer Key.
   against a 50 ms delay) and records searches in an effect of the test component; the
   assertion `["", "ACM"]` shows that three keystrokes give one search after mount.
 
+## 2026-12-04 — Chapter 3.1 plan (approved automatically)
+
+Plan: course/plans/chapter-3.1.md. Sections (book/03-nextjs/): 3.1.1 Why this matters,
+objectives and prerequisites; 3.1.2 App Router: a file-system router on top of React
+Server Components; 3.1.3 Route segments, nested layouts and the root layout; 3.1.4
+Pages and rendering: the `page.tsx` file and async params; 3.1.5 Route groups and
+private folders: organizing without changing URLs; 3.1.6 Guided lab: scaffolding the
+Acme Next.js app and one storefront page; 3.1.7 Dynamic routes: `[slug]`,
+`[...catchAll]`, `[[...optional]]` and `generateStaticParams`; 3.1.8 Common mistakes
+and debugging clinic; 3.1.9 Exercises; 3.1.10 Interview questions; 3.1.11 Self-check
+quiz; 3.1.12 Summary, cheat sheet and further reading; 3.1.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections). Placement choices
+  (not deviations): App Router is defined in 3.1.2; the four file-convention terms are
+  introduced once in 3.1.2 and re-referenced across 3.1.3-3.1.7; `loading.tsx`,
+  `error.tsx`, `not-found.tsx` are file conventions here, with Suspense / Error Boundary
+  semantics in Chapter 3.3; the segment-character terms (`[slug]`, `[...slug]`,
+  `[[...slug]]`) introduce `generateStaticParams` as a name only (full coverage 3.4).
+- No deviation from course/plans/part-03.md. Lab additions: zero — the plan's row 3.1
+  is exact. The cross-import between `web-next/` and `web/src/domain/` is not used
+  in 3.1 (the lab's first page is a placeholder, no domain access); the
+  `web-next/src/acme-shared/` re-export shell, if later chapters need it, is created
+  by the chapter that introduces the import.
+- Budget: section budgets are ceilings (course/decisions.md 2026-11-19, Part 02 rule
+  inherited). Total 6,700 prose words (Part plan target 6,400; +5%). Core sections
+  total 3,350; interview 1,050; Answer Key 700; lab 600.
+- Toolchain verdicts re-verified 2026-12-04 against the Next.js docs: `create-next-app`
+  flag names match the reference; `project-structure` routing-files table confirmed
+  (layout, page, loading, error, not-found, global-error, route, template, default);
+  async params / searchParams required in 16 (release notes); `next.config.ts` requires
+  `--experimental-next-config-strip-types` (release notes); `proxy.ts` rename
+  (release notes) — chapter 3.1 does not name Proxy or middleware (3.8 does);
+  `cacheComponents` is opt-in (release notes) — 3.1 does NOT enable it (3.5 turns it
+  on).
+- Verified behavior the writers will paste: `next build` output counts that never
+  vary (Compiled successfully, Generating static pages, Route ...); `tsc` errors
+  for sync params / sync page; the warning text for a route-group-without-`<html>`.
+  Timings are NOT pasted (Turbopack artifacts vary between machines and runs).
+
 ## 2026-12-04 — Part 03 plan (draft, awaiting approval)
 
 Plan: course/plans/part-03.md. Key decisions:

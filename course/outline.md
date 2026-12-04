@@ -306,6 +306,19 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 03 — Next.js (book/03-nextjs/)
 
 - 3.1 App Router Architecture & Routing
+  - 3.1.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 3.1.01-why-this-matters.md
+  - 3.1.2 App Router: a file-system router on top of React Server Components (core) -> 3.1.02-app-router.md
+  - 3.1.3 Route segments, nested layouts and the root layout (core) -> 3.1.03-route-segments-and-layouts.md
+  - 3.1.4 Pages and rendering: the `page.tsx` file and async params (core) -> 3.1.04-pages-and-async-params.md
+  - 3.1.5 Route groups and private folders: organizing without changing URLs (core) -> 3.1.05-route-groups-and-private-folders.md
+  - 3.1.6 Guided lab: scaffolding the Acme Next.js app and one storefront page (guided lab) -> 3.1.06-lab-scaffold-acme-next-app.md
+  - 3.1.7 Dynamic routes: `[slug]`, `[...catchAll]`, `[[...optional]]` and `generateStaticParams` (core) -> 3.1.07-dynamic-routes.md
+  - 3.1.8 Common mistakes and debugging clinic (debugging clinic) -> 3.1.08-debugging-clinic.md
+  - 3.1.9 Exercises (exercises) -> 3.1.09-exercises.md
+  - 3.1.10 Interview questions (interview) -> 3.1.10-interview.md
+  - 3.1.11 Self-check quiz (quiz) -> 3.1.11-quiz.md
+  - 3.1.12 Summary, cheat sheet and further reading (summary) -> 3.1.12-summary.md
+  - 3.1.13 Answer Key (answer key) -> 3.1.13-answer-key.md
 - 3.2 Server Components, Client Components & Boundaries
 - 3.3 Layouts, Loading, Error & Not-Found UI
 - 3.4 Data Fetching & Rendering Strategies

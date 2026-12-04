@@ -337,7 +337,7 @@ Chapter plans: approved automatically (2026-12-04)
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 3.1 | App Router Architecture & Routing | not started |
+| 3.1 | App Router Architecture & Routing | planned |
 | 3.2 | Server Components, Client Components & Boundaries | not started |
 | 3.3 | Layouts, Loading, Error & Not-Found UI | not started |
 | 3.4 | Data Fetching & Rendering Strategies | not started |
