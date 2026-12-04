@@ -1348,6 +1348,13 @@ section relies on.)
   examples/1.9/quiz/: q1-reachability.mts, q4-lru.mts, q7-weak-key.mts (shown in the
   section) and q2-weak-api.mts (not shown; backs answer 2). Each run five times on
   Node.js 26.14.0, stdout identical (q1 also ten more runs). Notes below.
+- 2026-12-03 (1.9.12): 165 prose words (ceiling 200). examples/1.9/cheat-sheet.mts
+  (copies `collect`, imports lru.mts and measure.mts) run five times with
+  `node --expose-gc`, stdout identical. Further reading: all planned pages returned
+  HTTP 200 and the anchors exist (`#useful-v8-options`, `#v8queryobjectsctor-options`,
+  `#v8writeheapsnapshotfilenameoptions`, `#performancenow`, `#weakmap_object`,
+  `#sec-weakref-processing-model`); no substitution. Node.js `performance.now()` shares
+  the `node:v8` bullet so the specification link fits in eight bullets.
 
 ### Exercise solution notes (1.9.9)
 
