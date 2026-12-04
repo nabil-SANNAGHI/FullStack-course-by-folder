@@ -398,7 +398,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.2 | Server Components, Client Components & Boundaries | complete |
 | 3.3 | Layouts, Loading, Error & Not-Found UI | complete |
 | 3.4 | Data Fetching & Rendering Strategies | complete |
-| 3.5 | Caching: Cache Components, "use cache" & Revalidation | not started |
+| 3.5 | Caching: Cache Components, "use cache" & Revalidation | planned |
 | 3.6 | Server Actions & Mutations | not started |
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | not started |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | not started |
