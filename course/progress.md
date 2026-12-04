@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.9.13 / 3.1.7
+Next: 1.9.13 / 3.1.8
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -14,6 +14,7 @@ Update this file at the end of every writing session.
 | 2026-12-04 | 3.1.2 | book/03-nextjs/3.1.02-app-router.md | App Router defined (stable since 13.4), file-convention table, hello app (page/layout/loading/not-found) built with next 16.4.6, route table and curl HTML pasted, index.tsx variation (route silently disappears, no build error), trade-offs; 768 prose words (budget 700); examples/3.1/hello, examples/3.1/broken/missing-page; terms: App Router (Next.js sense), page.tsx, layout.tsx, loading.tsx, error.tsx, not-found.tsx |
 | 2026-12-04 | 3.1.4 | book/03-nextjs/3.1.04-pages-and-async-params.md | Page as async Server Component; async params/searchParams definitions; catalog searchParams example (ƒ route, curl output), product [sku] params + notFound (404), TS2339 for missing await captured with tsc 6.0.3 --ignoreConfig; trade-offs on Suspense boundaries; 527 prose words (budget 700); examples/3.1/structure, examples/3.1/broken/async-params; terms: async params and searchParams |
 | 2026-12-04 | 3.1.6 | book/03-nextjs/3.1.06-lab-scaffold-acme-next-app.md | Lab: create-next-app@16.4.6 scaffold at acme-orders/web-next, versions pinned, cacheComponents off (3.5 turns on), root layout/page/(shop)/catalog/_components/not-found, acme-orders scripts dev:web-next/build:web-next/typecheck, build route table + curl outputs, npm run typecheck and npm test (192 pass); 348 prose words (budget 600); files: acme-orders/web-next/** |
+| 2026-12-04 | 3.1.7 | book/03-nextjs/3.1.07-dynamic-segments.md | Dynamic `[slug]`, catch-all `[...path]`, optional `[[...slug]]`; generateStaticParams build table with ● per path; dynamicParams default true (200 for unlisted slug) captured; ambiguous [id]/[slug] build error captured; 526 prose words (budget 650); examples/3.1/dynamic, examples/3.1/broken/conflict; terms: dynamic segment, catch-all segment, optional catch-all segment, generateStaticParams |
 | 2026-11-18 | 2.1.1 | book/02-react/2.1.01-why-this-matters.md | Chapter heading, version box, scenario, objectives, prerequisites; 495 prose words (budget 400); no terms, no examples |
 | 2026-11-18 | 2.1.2 | book/02-react/2.1.02-components-and-elements.md | Core: components and React elements; 564 prose words (budget 600); examples element-object.tsx, first-component.tsx; terms: component (function component), React element |
 | 2026-11-18 | 2.1.3 | book/02-react/2.1.03-jsx-and-the-transform.md | Core: JSX, the automatic JSX transform, expressions, conditions, lists, the `0` pitfall, escaping; 699 prose words (budget 700); examples jsx-runtime.tsx, jsx-expressions.tsx, jsx-escaping.tsx; terms: JSX, JSX transform, JSX escaping of text |
