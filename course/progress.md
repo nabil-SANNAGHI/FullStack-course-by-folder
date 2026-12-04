@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.9.13 / 3.1.9
+Next: 1.9.13 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -12,10 +12,17 @@ Update this file at the end of every writing session.
 | --- | --- | --- | --- |
 | 2026-12-04 | 3.1.1 | book/03-nextjs/3.1.01-why-this-matters.md | Chapter heading, version box (Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, Node 26.13.1; project-structure and release-notes references fetched 2026-12-04), scenario (Pages Router vs three concrete needs: new landing, streamed staff view, hidden /admin/*), 6 objectives, prerequisites (Part 02 2.1, 2.5, 2.7); 582 prose words (plan target 400; over by design to cover the cross-reference list); no terms, no examples |
 | 2026-12-04 | 3.1.2 | book/03-nextjs/3.1.02-app-router.md | App Router defined (stable since 13.4), file-convention table, hello app (page/layout/loading/not-found) built with next 16.4.6, route table and curl HTML pasted, index.tsx variation (route silently disappears, no build error), trade-offs; 768 prose words (budget 700); examples/3.1/hello, examples/3.1/broken/missing-page; terms: App Router (Next.js sense), page.tsx, layout.tsx, loading.tsx, error.tsx, not-found.tsx |
+| 2026-12-04 | 3.1.3 | book/03-nextjs/3.1.03-route-segments-and-layouts.md | Route segment/nested layout/root layout definitions; layouts app (root + blog layout) build table, data-layout curl order, client navigation state preservation; broken/no-html: build passes and Next injects `<html lang="en">` (version callout); 697 prose words (budget 700); examples/3.1/layouts, examples/3.1/broken/no-html; terms: route segment, nested layout, root layout |
+| 2026-12-04 | 3.1.5 | book/03-nextjs/3.1.05-route-groups-and-private-folders.md | Route group `(name)` (no URL segment, own layout), private folder `_name` (no route; `/_settings` and `/%5Fsettings` both 404), group layouts + markers, `_settings/page.tsx` absent from build table; 605 prose words (budget 600); examples/3.1/structure; terms: route group, private folder |
 | 2026-12-04 | 3.1.4 | book/03-nextjs/3.1.04-pages-and-async-params.md | Page as async Server Component; async params/searchParams definitions; catalog searchParams example (ƒ route, curl output), product [sku] params + notFound (404), TS2339 for missing await captured with tsc 6.0.3 --ignoreConfig; trade-offs on Suspense boundaries; 527 prose words (budget 700); examples/3.1/structure, examples/3.1/broken/async-params; terms: async params and searchParams |
 | 2026-12-04 | 3.1.6 | book/03-nextjs/3.1.06-lab-scaffold-acme-next-app.md | Lab: create-next-app@16.4.6 scaffold at acme-orders/web-next, versions pinned, cacheComponents off (3.5 turns on), root layout/page/(shop)/catalog/_components/not-found, acme-orders scripts dev:web-next/build:web-next/typecheck, build route table + curl outputs, npm run typecheck and npm test (192 pass); 348 prose words (budget 600); files: acme-orders/web-next/** |
 | 2026-12-04 | 3.1.7 | book/03-nextjs/3.1.07-dynamic-segments.md | Dynamic `[slug]`, catch-all `[...path]`, optional `[[...slug]]`; generateStaticParams build table with ● per path; dynamicParams default true (200 for unlisted slug) captured; ambiguous [id]/[slug] build error captured; 526 prose words (budget 650); examples/3.1/dynamic, examples/3.1/broken/conflict; terms: dynamic segment, catch-all segment, optional catch-all segment, generateStaticParams |
 | 2026-12-04 | 3.1.8 | book/03-nextjs/3.1.08-common-mistakes-and-debugging.md | Clinic: nested `<html>` in group layout builds silently and serves nested document (curl grep), missing default export fails validator TS2344 (AppPageConfig), `.ts` page with JSX parse error; dev-stdout/route-table/.next method; 365 prose words (budget 350); examples/3.1/broken/{two-roots,missing-default,ts-page} |
+| 2026-12-04 | 3.1.9 | book/03-nextjs/3.1.09-exercises.md | Six exercises (two guided, two independent, two challenge) covering searchParams switch, cart group, [slug] 404, docs group with Sidebar, optional catch-all, generateStaticParams; 220 prose words (budget 200); solutions in examples/3.1/solutions |
+| 2026-12-04 | 3.1.10 | book/03-nextjs/3.1.10-interview-questions.md | Ten senior interview questions: App Router vs Pages, <html> location, async pages, layout vs template, private folders, shared pages across groups, missing/empty root layout, dev vs build, client error.tsx, cross-segment imports; 1,031 prose words (budget 1,050) |
+| 2026-12-04 | 3.1.11 | book/03-nextjs/3.1.11-quiz.md | Nine questions, three code questions against examples/3.1/quiz (route table, TS2339 for sync searchParams, empty group produces no route); 164 prose words (budget 150) |
+| 2026-12-04 | 3.1.12 | book/03-nextjs/3.1.12-summary-and-cheat-sheet.md | Summary, six-row file-convention table, cheat-sheet.tsx (tree + rules in comments), seven official links fetched 2026-12-04; 192 prose words (budget 200) |
+| 2026-12-04 | 3.1.13 | book/03-nextjs/3.1.13-answer-key.md | Quiz answers (route table, tsc error, empty group, nested html + missing root layout error, dynamicParams 200) and notes for all six exercises with solutions build table; marking notes; 755 prose words (plan minimum 700) |
 | 2026-11-18 | 2.1.1 | book/02-react/2.1.01-why-this-matters.md | Chapter heading, version box, scenario, objectives, prerequisites; 495 prose words (budget 400); no terms, no examples |
 | 2026-11-18 | 2.1.2 | book/02-react/2.1.02-components-and-elements.md | Core: components and React elements; 564 prose words (budget 600); examples element-object.tsx, first-component.tsx; terms: component (function component), React element |
 | 2026-11-18 | 2.1.3 | book/02-react/2.1.03-jsx-and-the-transform.md | Core: JSX, the automatic JSX transform, expressions, conditions, lists, the `0` pitfall, escaping; 699 prose words (budget 700); examples jsx-runtime.tsx, jsx-expressions.tsx, jsx-escaping.tsx; terms: JSX, JSX transform, JSX escaping of text |
@@ -343,7 +350,7 @@ Chapter plans: approved automatically (2026-12-04)
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 3.1 | App Router Architecture & Routing | in progress |
+| 3.1 | App Router Architecture & Routing | complete |
 | 3.2 | Server Components, Client Components & Boundaries | not started |
 | 3.3 | Layouts, Loading, Error & Not-Found UI | not started |
 | 3.4 | Data Fetching & Rendering Strategies | not started |
