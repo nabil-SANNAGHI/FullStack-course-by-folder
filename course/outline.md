@@ -335,6 +335,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.2.13 Summary, cheat sheet and further reading (summary) -> 3.2.13-summary.md
   - 3.2.14 Answer Key (answer key) -> 3.2.14-answer-key.md
 - 3.3 Layouts, Loading, Error & Not-Found UI
+  - 3.3.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 3.3.01-why-this-matters.md
+  - 3.3.2 Nested layouts and what survives navigation (core) -> 3.3.02-nested-layouts.md
+  - 3.3.3 `loading.tsx`, Suspense boundaries and fallbacks (core) -> 3.3.03-loading-and-suspense.md
+  - 3.3.4 Streaming and progressive HTML (core) -> 3.3.04-streaming.md
+  - 3.3.5 `error.tsx` and where errors are caught (core) -> 3.3.05-error-boundaries.md
+  - 3.3.6 `not-found.tsx` and placement (core) -> 3.3.06-not-found.md
+  - 3.3.7 Parallel routes and `default.tsx` (core) -> 3.3.07-parallel-routes.md
+  - 3.3.8 Guided lab: storefront chrome, skeleton and error UI (guided lab) -> 3.3.08-lab-shop-chrome.md
+  - 3.3.9 Guided lab: backoffice group, staff route and not-found (guided lab) -> 3.3.09-lab-backoffice.md
+  - 3.3.10 Common mistakes and debugging clinic (debugging clinic) -> 3.3.10-common-mistakes.md
+  - 3.3.11 Exercises (exercises) -> 3.3.11-exercises.md
+  - 3.3.12 Interview questions (interview) -> 3.3.12-interview.md
+  - 3.3.13 Self-check quiz (quiz) -> 3.3.13-quiz.md
+  - 3.3.14 Summary, cheat sheet and further reading (summary) -> 3.3.14-summary.md
+  - 3.3.15 Answer Key (answer key) -> 3.3.15-answer-key.md
 - 3.4 Data Fetching & Rendering Strategies
 - 3.5 Caching: Cache Components, "use cache" & Revalidation
 - 3.6 Server Actions & Mutations
