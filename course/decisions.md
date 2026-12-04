@@ -6046,3 +6046,20 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
 - Outline fixed for 3.1.7/3.1.8: file names now match the written files
   (`3.1.07-dynamic-segments.md`, `3.1.08-common-mistakes-and-debugging.md`).
 
+
+## 2026-12-04 — Chapter 3.2 review and lab decisions
+
+- Lab: root layout awaits `cookies()`, so every web-next route renders `ƒ` from 3.2.8
+  until Chapter 3.4 replaces the read with a deliberate strategy; accepted, and the
+  build table is pasted in 3.2.8.
+- `TenantBadge` is the chapter's second Client Component: it receives the tenant string
+  as a prop, which is also the fix demonstrated for the `next/headers` boundary error.
+- solutions app: `examples/3.2/solutions/` carries six routes, one per exercise; the two
+  challenge answers copy the fixes into the app instead of editing the broken fixtures, so
+  the fixtures stay broken for the clinic.
+- 3.2.7's build table was captured with the layout before the cookie read was added, so
+  the lab A output shows `○ /catalog` and `ƒ /catalog/[sku]`; 3.2.8 then adds the cookie
+  and the all-`ƒ` table.
+- `React Server Function` is defined in 3.2.4 in one paragraph, per the part plan, with the
+  full treatment deferred to 3.6.
+
