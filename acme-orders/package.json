@@ -17,7 +17,9 @@
   "scripts": {
     "test": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --test \"{src,web}/**/*.test.*\"",
     "test:compiled": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --import ./web/test/react-compiler.mts --test \"{src,web}/**/*.test.*\"",
-    "typecheck": "tsc && tsc -p web",
+    "typecheck": "tsc && tsc -p web && tsc -p web-next",
+    "dev:web-next": "npm --prefix web-next run dev",
+    "build:web-next": "npm --prefix web-next run build",
     "build:core": "vite build --config vite.core.config.mts",
     "bench": "node --expose-gc src/perf/bench-pricing.mts",
     "dev:web": "vite web",
