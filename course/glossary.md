@@ -257,7 +257,6 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | streaming | 3.3.4 | Sending one response in chunks as React resolves Suspense boundaries, so the head and fast regions arrive before slow data. |
 | data waterfall | 3.4.4 | A chain of sequential awaits in one render, where each call waits for the previous one and the total becomes the sum of the latencies. |
 | `fetch` cache options | 3.4.6 | The per-call settings that control reuse between requests: the default (no persistent cache), `cache: "force-cache"` and `next.revalidate: n`; they do not by themselves decide static vs dynamic rendering. |
-| `generateStaticParams` | 3.4.7 | A route file export that lists the dynamic segment values to prerender at build time, producing `●` entries under the dynamic segment. |
 | parallel fetching | 3.4.4 | Starting independent calls before awaiting any of them, usually with `Promise.all`, so the cost is the slowest call rather than the sum. |
 | request memoization | 3.4.3 | React's per-request promise cache for identical `fetch` calls (and explicitly `cache`-wrapped functions): the second caller reuses the first result within one render. |
 | sequential fetching | 3.4.4 | Awaiting one call before starting the next, required only when the second call depends on the first, and otherwise the cause of a data waterfall. |

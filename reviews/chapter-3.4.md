@@ -17,7 +17,7 @@ Verdict: ready. Status set to complete.
 
 - `/dedupe` → counter `1 / 1` (one upstream request for two fetches).
 - `/sequential` total `1.219284`; `/parallel` total `0.608169` (two 600 ms calls).
-- `/livetúi` no; `/live` returned `6` then `7`; `/cached` returned `1` twice at the build
+- `/live` returned `6` then `7`; `/cached` returned `1` twice at the build
   timestamp `2026-12-04T19:40:34.970Z`; `/isr` served `1` then `8` after three seconds.
 - Build table: `○ /cached`, `ƒ /dedupe`, `○ /isr 2s`, `ƒ /live`, `ƒ /parallel`,
   `● /params/tea-01`, `ƒ /sequential`.
