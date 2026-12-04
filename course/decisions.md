@@ -6011,3 +6011,21 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   generated `AGENTS.md`, `README.md`, `page.module.css` and sample SVGs were removed;
   `next-env.d.ts` is committed as generated.
 
+
+## 2026-12-04 — Section 3.1.8 clinic: three plan assumptions corrected by tests
+
+- `app/page.ts` (no `x`) is NOT silently ignored. Next.js 16.4.6 routes a `.ts` page
+  when it contains no JSX (verified with a `createElement` page: `/` appears in the
+  build table and serves). A `.ts` page containing JSX fails at parse time with
+  `Error: Expected ';', got 'ident'`. The clinic therefore does not claim "page.ts is
+  not picked up"; it teaches the extension trap and the private-folder trap instead.
+- A group layout that renders its own `<html>`/`<body>` alongside the top-level
+  `app/layout.tsx` does NOT warn on build. It builds and serves nested documents
+  (`<body>...<html lang="en"><body>...`), which is the silent failure the clinic uses.
+- A page with no default export fails during `next build` type checking via the
+  generated `.next/types/validator.ts`: `Type 'typeof import(".../page")' does not
+  satisfy the constraint 'AppPageConfig<"/post/[slug]">'` (TS2344). This replaces the
+  plan's "not a Route" wording, which does not occur.
+- Fixtures: `examples/3.1/broken/two-roots`, `examples/3.1/broken/missing-default`,
+  `examples/3.1/broken/ts-page`.
+
