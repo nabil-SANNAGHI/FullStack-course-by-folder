@@ -332,7 +332,8 @@ Part review: complete (2026-11-26), reviews/part-02.md.
 
 ### Part 03 — Next.js
 
-Part plan: course/plans/part-03.md (Status: draft, awaiting approval, 2026-12-04)
+Part plan: course/plans/part-03.md (Status: approved, 2026-12-04)
+Chapter plans: approved automatically (2026-12-04)
 
 | Chapter | Title | Status |
 | --- | --- | --- |

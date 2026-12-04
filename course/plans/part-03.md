@@ -1,6 +1,8 @@
 # Part 03 Plan — Next.js
 
-Status: draft (awaiting approval)
+Status: approved (2026-12-04)
+Automatic mode (no other stop than the workflow stop rules): approved by the author
+on 2026-12-04 ("approve chapter plans automatically").
 
 Written 2026-12-04. Binding for every chapter plan in Part 03 once approved. A chapter
 plan that needs to deviate stops for the author.

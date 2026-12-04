@@ -943,6 +943,18 @@ Plan: course/plans/part-03.md. Key decisions:
 - Versions: Next.js 16.4.6 added to course/versions.md; the relevant Part 02 rows stay
   in place.
 
+## 2026-12-04 — Part 03 plan approved; automatic chapter-plan mode
+
+- The author replied "approve chapter plans automatically" on 2026-12-04. The Part 03
+  plan's Status line now reads "approved (2026-12-04)" and `Chapter plans: approved
+  automatically (2026-12-04)` is recorded in course/progress.md under Part 03.
+- The Part 03 run inherits the "fully automatic mode" decision from 2026-11-18 (Part 02):
+  stop rules are the only stops. Review items listed under "Needs author decision" are
+  decided by Claude and logged here. Failing checks and unverifiable outputs are fixed
+  (or the content removed) before moving on, never skipped.
+- Per-chapter word target stays around 6,600 prose words; the 5,500-7,000 cap is a
+  ceiling, not a target. The Part 03 plan's 73,000 total is the budget.
+
 ## 2026-12-04 — Part 02 leftover: examples/2.1/solutions imports
 
 The Part 02 review flagged that examples/2.1/solutions/ex-order-summary.tsx and
