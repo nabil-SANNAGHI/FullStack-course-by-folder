@@ -1355,6 +1355,10 @@ section relies on.)
   `#v8writeheapsnapshotfilenameoptions`, `#performancenow`, `#weakmap_object`,
   `#sec-weakref-processing-model`); no substitution. Node.js `performance.now()` shares
   the `node:v8` bullet so the specification link fits in eight bullets.
+- 2026-12-04 (1.9.13): 748 prose words (floor 700, ceiling 770). Solutions saved in
+  examples/1.9/solutions/ as the notes describe; all six test files together: 16
+  tests, 16 pass. Every pasted output and every cited file re-run five times on
+  Node.js 26.14.0, stdout identical. Chapter drafted.
 
 ### Exercise solution notes (1.9.9)
 

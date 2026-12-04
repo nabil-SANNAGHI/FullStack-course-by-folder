@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.9.13
+Next: 1.10.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -285,6 +285,7 @@ Update this file at the end of every writing session.
 | 2026-12-03 | 1.9.10 | book/01-javascript-typescript/1.9.10-interview.md | Ten `::: interview` callouts (plan questions 1-10; answers 72-78 words, follow-ups at most 6 words) plus "Follow-up notes: Section 1.9.13."; answers cite saved files only: cycle-collected.mts, generations.mts (trace grep), quote-cache.mts, unbounded-cache.mts, clinic-debug-log.mts, shared-environment.mts, timer-leak.mts, weak-cache.mts, fresh-key.mts, clinic-weak-value.mts, finalization.mts, quote-cache-bounded.mts, the acme-orders bench, tiers.mts, deopt-shape.mts (+ -fixed), cold-benchmark-fixed.mts, lookup-bench.mts; every cited file and every follow-up backing file re-run five times on Node.js 26.14.0, stdout identical (`npm run bench` five times); no new examples; interview follow-up notes (10 items, each with its backing saved file) recorded in course/plans/chapter-1.9.md; 942 prose words (ceiling 1,000); chapter running total 5,058; check-book ok; no new terms |
 | 2026-12-03 | 1.9.11 | book/01-javascript-typescript/1.9.11-quiz.md | Quiz: 9 numbered questions, no answers (q1 reachability: dropped, captured by a live closure, cycle; q2 WeakMap without `size`; q3 FinalizationRegistry and file handles; q4 capacity-2 LRU; q5 generational hypothesis; q6 property order; q7 WeakMap identity; q8 first timed call; q9 `performance.now()` and medians); examples/1.9/quiz/ q1-reachability.mts (`--expose-gc`), q4-lru.mts, q7-weak-key.mts shown, q2-weak-api.mts backs answer 2; each run five times on Node.js 26.14.0, stdout identical; backing files for answers 3, 5, 6, 8, 9 re-run five times, unchanged; quiz answer notes recorded in course/plans/chapter-1.9.md; typecheck:examples, check-book, check-refs, site npm test (14) pass; 133 prose words (ceiling 140); chapter running total 5,191; no terms |
 | 2026-12-03 | 1.9.12 | book/01-javascript-typescript/1.9.12-summary.md | Summary of 1.9.2-1.9.7; cheat sheet examples/1.9/cheat-sheet.mts (run with `node --expose-gc`; copies `collect`, imports lru.mts and measure.mts; 7 rules: roots, leaks and `signal`, LRU, WeakMap, WeakRef/FinalizationRegistry, one shape, warm-up and medians; prints booleans and counts only, run 5 times, identical); further reading: 8 bullets, every URL HTTP 200 and every anchor present on 2026-12-03 (Node.js `performance.now()` merged into the `node:v8` bullet so the ECMAScript processing-model link fits). 165 prose words (ceiling 200). No new terms. |
+| 2026-12-04 | 1.9.13 | book/01-javascript-typescript/1.9.13-answer-key.md | Answer Key, 748 prose words (floor 700, ceiling 770): 9 quiz answers (q1-reachability, q2-weak-api, q4-lru, q7-weak-key output pasted, identical to the plan notes; others cite finalization.mts, generations.mts, deopt-shape(-fixed).mts, cold-vs-warm.mts, measure.mts); six solutions in examples/1.9/solutions/ (ex-listener-leak + demo + test, ex-lru-peek + demo + test, ex-weak-totals + test, ex-measure + demo + test, ex-read-only-cache/ with gc-helper copy, ex-shape-deopt/; four start from the starters; modules export only, tests import no printing module), `// excerpt:` blocks and filtered `node --test --test-timeout=5000` output; 16 tests pass; MaxListenersExceededWarning (stderr) hidden with `2>/dev/null` and said so; 10 interview follow-ups (2-3 sentences) citing saved files (9 cites Section 1.9.5's prose for the no-`delete` case); every command run five times on Node.js 26.14.0, stdout identical (booleans and counts only; Map mutation probes for the two weak caches fail only the GC test); typecheck:examples ok; chapter running total 6,104; no terms; chapter drafted |
 
 ## Chapters
 
@@ -303,7 +304,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.6 | Asynchronous JavaScript: Event Loop, Promises & Async/Await | complete |
 | 1.7 | Error Handling, Cancellation & Resource Management | complete |
 | 1.8 | Modules: ESM, CommonJS & Bundling | complete |
-| 1.9 | Memory, Garbage Collection & Runtime Performance | in progress |
+| 1.9 | Memory, Garbage Collection & Runtime Performance | drafted |
 | 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | not started |
 | 1.11 | Generics & Type-Level Programming | not started |
 | 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | not started |

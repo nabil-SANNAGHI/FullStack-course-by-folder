@@ -5899,3 +5899,17 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   (a WeakMap has no `size`, iteration or `clear()`) cites a saved file's real output;
   no existing example printed it. The other prose answers cite files of Sections
   1.9.2-1.9.6, re-run on the day.
+
+## 2026-12-04 — Section 1.9.13 Answer Key
+
+- Interview follow-up 9 (no deoptimization without `delete`) cites Section 1.9.5's
+  prose ("without the `delete`, no line") instead of a new example; the saved
+  shape-what-ifs.mts trace backs the `delete` case.
+- ex-lru-peek solution: `capacity` becomes `#capacity` with a getter, and
+  `#evictOverflow()` (a loop) sits right after `resize()` so one `// excerpt:` shows
+  `set`, `resize` and the loop. ex-weak-totals.test.mts's `TestOrder` class has the
+  fields of `OrderRow` without `implements` (not taught in Part 01 so far).
+- The listener-leak demo is pasted with `2>/dev/null` (the MaxListenersExceededWarning
+  goes to stderr with a process id); the test's copy is removed by the `grep` filter.
+- The structuredClone demo printed `true` in ten runs (with and without
+  `--expose-gc`); three `--times` runs gave ratios 752-767, so "at least 10x" holds.
