@@ -351,6 +351,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.3.14 Summary, cheat sheet and further reading (summary) -> 3.3.14-summary.md
   - 3.3.15 Answer Key (answer key) -> 3.3.15-answer-key.md
 - 3.4 Data Fetching & Rendering Strategies
+  - 3.4.1 Why this matters, objectives and prerequisites -> 3.4.01-why-this-matters.md
+  - 3.4.2 Fetching on the server (core) -> 3.4.02-server-fetching.md
+  - 3.4.3 Request memoization and deduplication (core) -> 3.4.03-memoization.md
+  - 3.4.4 Sequential versus parallel fetching (core) -> 3.4.04-parallel-fetching.md
+  - 3.4.5 Streaming independent data with Suspense (core) -> 3.4.05-streaming-panels.md
+  - 3.4.6 The fetch cache: default, force-cache, revalidate (core) -> 3.4.06-fetch-cache.md
+  - 3.4.7 Static and dynamic rendering decisions (core) -> 3.4.07-static-dynamic.md
+  - 3.4.8 Guided lab: parallel data loading in the catalog (guided lab) -> 3.4.08-lab-parallel.md
+  - 3.4.9 Guided lab: a streamed product page (guided lab) -> 3.4.09-lab-streaming.md
+  - 3.4.10 Common mistakes and debugging clinic (debugging clinic) -> 3.4.10-common-mistakes.md
+  - 3.4.11 Exercises (exercises) -> 3.4.11-exercises.md
+  - 3.4.12 Interview questions (interview) -> 3.4.12-interview.md
+  - 3.4.13 Self-check quiz (quiz) -> 3.4.13-quiz.md
+  - 3.4.14 Summary, cheat sheet and further reading (summary) -> 3.4.14-summary.md
+  - 3.4.15 Answer Key (answer key) -> 3.4.15-answer-key.md
 - 3.5 Caching: Cache Components, "use cache" & Revalidation
 - 3.6 Server Actions & Mutations
 - 3.7 Route Handlers & Backend-for-Frontend Patterns
