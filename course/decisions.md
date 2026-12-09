@@ -6361,3 +6361,14 @@ Answer Key.
   1.3.8 is kept here; the `ProxyHandler<object>` variance question stays in 1.11.8.
 - examples/1.11/ gained constraints.mts, result.mts, thenable.mts and broken/
   constraint.mts, unconstrained.mts, arity.mts, proxy.mts.
+
+## 2026-12-09 Section 1.11.4 written
+
+- `typeof load("a")` gives TS1005 only on TypeScript 6.0.3 (the plan expected TS1005 and
+  TS1109). A syntax error stops type errors in that program (probed), so the file sits in
+  broken/syntax/ and is run with `--ignoreConfig --strict`.
+- `keyof` of a type alias prints as the alias (`keyof Row`), so that reveal was dropped;
+  `keyof Record<string, number>` is `string` (probed). `isErrorCode` was not written: a
+  type predicate belongs to Chapter 1.12.
+- examples/1.11/ gained keyof-typeof.mts, order-status.mts, broken/get-bad-key.mts,
+  keyof-missing.mts, syntax/typeof-call.mts.
