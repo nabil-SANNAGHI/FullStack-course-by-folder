@@ -6339,3 +6339,15 @@ Answer Key.
 - Budget 6,520 prose words (Part plan 6,600): 1.11.1 330, core 3,110, lab 540, clinic
   300, exercises 230, interview 990 (10 questions, 72-78-word answers), quiz 130,
   summary 190, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+
+## 2026-12-09: Section 1.11.2 (generic functions)
+
+- `new Map()` with nothing to infer from is `Map<any, any>` on TypeScript 6.0.3 (reveal),
+  not `unknown` as the chapter plan guessed; Section 1.11.2 shows `any`. `first([])` has
+  `T = never` (probed). Both are in the section's text and outputs.
+- The 1.3.8 `new Proxy<OrderSnapshot>` promise gets a one-clause pick-up in 1.11.2 (explicit
+  type argument); its constraint (`T extends object`) stays in 1.11.3 as the plan maps it.
+- examples/1.11/ created: tools/reveal.mts (adds `revealType<T>()` and
+  `TypeFormatFlags.InTypeAlias`), broken/tsconfig.json, generic-basics.mts,
+  builtin-generics.mts, pipe-infer.mts, broken/pair.mts, broken/explicit-arg.mts.
+  Glossary: generic, type-argument inference, contextual typing (one row each).
