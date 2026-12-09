@@ -32,5 +32,6 @@ revealType<typeof Order>();
 revealType<Order>();
 reveal(get(prices, "MUG"));
 reveal(get({ id: "a", n: 1 }, "id"));
+revealType<keyof { [k: string]: number }>();
 
 console.log(STATUSES.length, get(prices, "TEE"), new Order().id);

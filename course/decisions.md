@@ -6466,3 +6466,22 @@ Answer Key.
   typo compiles).
 - The answer-key page is generated from a template that runs each command, so every
   pasted output is a real run.
+
+## 2026-12-09 — Chapter 1.11 review resolutions
+
+- A (author delegated to the orchestrator): TS2590 is shown as a fourth case in Section
+  1.11.10, from examples/1.11/broken/union-too-big.mts (five digit unions, 100,000
+  members), real `tsc -p examples/1.11/broken` output pasted with a reproducible grep. It
+  stays outside `npm run typecheck:examples`. 1.11.10 is 296 of 300 words; no ceiling
+  change.
+- B: Section 1.11.4 says `keyof { [k: string]: number }` is `string | number` (numeric
+  keys), unlike `keyof Record<string, number>`; backed by line 35 of keyof-typeof.mts
+  (reveal run). 1.11.4 is 368 of 430 words.
+- C: the 1.11.8 `::: version` callout keeps the observed 6.0.3 result (`["a", "b"]`)
+  against the 5.0 notes (`string[]`) and states only that no release note naming the
+  change was found.
+- Clarification of the "Section 1.11.8" note (2) above (appended, not a rewrite):
+  `unwrapOr` rejecting a fallback outside the result's type holds for `Result<number>`
+  with fallback `"none"` (TS2345 with plain `T` and with `NoInfer<T>`). For
+  `Result<"draft" | "placed", string>` with fallback `"shipped"`, plain `T` compiles
+  (`T` widens) and `NoInfer<T>` gives TS2345, so the literal-union case needs `NoInfer`.
