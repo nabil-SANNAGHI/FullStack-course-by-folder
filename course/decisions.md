@@ -6387,3 +6387,12 @@ Answer Key.
 - `Equal<A, B>` is defined in Section 1.11.5 (examples/1.11/equal.mts); 1.11.6 onward
   uses it. examples/1.11/ gained conditional.mts, derive-from-function.mts, equal.mts,
   broken/exclude-arg.mts, broken/equal-mismatch.mts.
+
+## 2026-12-09 Section 1.11.6 (mapped types and object utility types)
+
+- Written at 439 prose words (ceiling 460). Dropped from the plan to fit the ceiling:
+  the TS2353 extra-key line and a `readonly` write error (both already shown in 1.10.3).
+  The `Opt`/`Req`/`RO` equals-the-built-in claims are `Equal` lines in mapped.mts rather
+  than printed `Partial`/`Required`/`Readonly` reveals. examples/1.11/ gained mapped.mts,
+  order-types.mts, omit-union.mts, broken/mapped-key.mts and broken/pick-missing.mts.
+- `readonly-write` probe (TS2540) was run and deleted; not cited.
