@@ -6,6 +6,7 @@
 // Files in src/perf/ are run, never imported, and are not part of npm test.
 import { LruCache } from "#lib/lru-cache.mts";
 import type { PriceList } from "#lib/lru-cache.mts";
+import { orderId, sku, tenantId } from "../domain/ids.mts";
 import { Order } from "../orders/order.mts";
 import { createPricer } from "../orders/pricing.mts";
 import { TotalCache } from "../orders/total-cache.mts";
@@ -91,8 +92,8 @@ const totals = new TotalCache(createPricer(
 function quoteOrders(): WeakRef<Order>[] {
   const probes: WeakRef<Order>[] = [];
   for (let i = 0; i < 1_000; i += 1) {
-    const order = new Order(`A-${i}`, "t1", "EUR");
-    order.addLine({ sku: `SKU-${i % SKUS}`, quantity: 1, unitPriceMinor: 100 });
+    const order = new Order(orderId(`A-${i}`), tenantId("t1"), "EUR");
+    order.addLine({ sku: sku(`SKU-${i % SKUS}`), quantity: 1, unitPriceMinor: 100 });
     order.place();
     totals.quoteFor(order);
     if (i % 100 === 0) probes.push(new WeakRef(order)); // 10 probes

@@ -1,11 +1,12 @@
 // file: acme-orders/src/orders/run-plugin.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { orderId, sku, tenantId } from "../domain/ids.mts";
 import { Order, runPlugin } from "./order.mts";
 
 function draftWithMugs(): Order {
-  const order = new Order("A-1001", "acme", "USD");
-  order.addLine({ sku: "MUG", quantity: 3, unitPriceMinor: 2000 });
+  const order = new Order(orderId("A-1001"), tenantId("acme"), "USD");
+  order.addLine({ sku: sku("MUG"), quantity: 3, unitPriceMinor: 2000 });
   return order;
 }
 

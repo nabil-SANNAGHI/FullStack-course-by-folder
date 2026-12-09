@@ -2,20 +2,26 @@
 // The Order class: private state, invariants enforced by its methods, and runPlugin,
 // which shows tenant plugins a read-only view of a snapshot. Amounts are integer
 // minor units in the order's currency (Section 1.4.5). Plain Error and RangeError
-// become coded error classes in Chapter 1.7.
+// become coded error classes in Chapter 1.7. The status lives in an OrderState
+// (Section 1.10.9): every change goes through transition().
 import { money } from "../domain/money.mts";
 import type { Money } from "../domain/money.mts";
 import { readOnlyHandler } from "#lib/read-only-view.mts";
+import type { OrderId, TenantId } from "../domain/ids.mts";
+import { transition } from "./order-state.mts";
+import type { OrderEvent, OrderState } from "./order-state.mts";
 import { subtotalOf } from "./pricing.mts";
 import type { PricedLine } from "./pricing.mts";
 
-export type OrderStatus = "draft" | "placed" | "cancelled";
+// Written out by hand: deriving it from OrderState is Chapter 1.11. The getter below
+// does not compile if the two lists drift apart.
+export type OrderStatus = "draft" | "placed" | "shipped" | "cancelled";
 
 // Plain data, built fresh by every snapshot() call. Not frozen: the read-only view's
 // get trap returns proxies for nested objects, which a frozen target forbids.
 export interface OrderSnapshot {
-  readonly id: string;
-  readonly tenantId: string;
+  readonly id: OrderId;
+  readonly tenantId: TenantId;
   readonly currency: string;
   readonly status: OrderStatus;
   readonly lines: readonly PricedLine[];
@@ -25,20 +31,25 @@ export interface OrderSnapshot {
 export class Order {
   static readonly MAX_LINES = 50;
 
-  readonly id: string;
-  readonly tenantId: string;
+  readonly id: OrderId;
+  readonly tenantId: TenantId;
   readonly currency: string; // every line is priced in it
-  #status: OrderStatus = "draft";
+  #state: OrderState;
   #lines: PricedLine[] = [];
 
-  constructor(id: string, tenantId: string, currency: string) {
+  constructor(id: OrderId, tenantId: TenantId, currency: string) {
     this.id = id;
     this.tenantId = tenantId;
+    this.#state = { status: "draft", id };
     this.currency = money(0, currency).currency; // RangeError for a malformed code
   }
 
   get status(): OrderStatus {
-    return this.#status;
+    return this.#state.status;
+  }
+
+  get state(): OrderState {
+    return this.#state;
   }
 
   // Copies of the lines: callers never reach the private array or its objects.
@@ -67,16 +78,19 @@ export class Order {
   }
 
   place(): void {
-    this.#assertDraft("place");
-    if (this.#lines.length === 0) {
+    if (this.#state.status === "draft" && this.#lines.length === 0) {
       throw new Error(`order ${this.id} has no lines`);
     }
-    this.#status = "placed";
+    this.#apply({ type: "place" });
+  }
+
+  ship(trackingNumber: string): void {
+    this.#apply({ type: "ship", trackingNumber });
   }
 
   // Idempotent: calling it twice has the same effect as once (Section 1.2.5).
-  cancel(): void {
-    this.#status = "cancelled";
+  cancel(reason = "cancelled"): void {
+    this.#apply({ type: "cancel", reason });
   }
 
   snapshot(): OrderSnapshot {
@@ -84,15 +98,22 @@ export class Order {
       id: this.id,
       tenantId: this.tenantId,
       currency: this.currency,
-      status: this.#status,
+      status: this.#state.status,
       lines: this.lines, // already copies
       subtotalMinor: this.subtotalMinor,
     };
   }
 
+  // Runs the event through transition(); a refusal is thrown as its ValidationError.
+  #apply(event: OrderEvent): void {
+    const result = transition(this.#state, event);
+    if (!result.ok) throw result.error;
+    this.#state = result.state;
+  }
+
   #assertDraft(action: string): void {
-    if (this.#status !== "draft") {
-      throw new Error(`cannot ${action}: order ${this.id} is ${this.#status}`);
+    if (this.#state.status !== "draft") {
+      throw new Error(`cannot ${action}: order ${this.id} is ${this.#state.status}`);
     }
   }
 }

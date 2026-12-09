@@ -2,6 +2,8 @@
 // The nightly supplier import: pulls the feed one page at a time (retrying a page
 // that failed for now), turns each supplier row into a placed Order and saves at
 // most `concurrency` orders at once. The first failure stops the rest.
+import { sku, tenantId } from "../domain/ids.mts";
+import type { OrderId, TenantId } from "../domain/ids.mts";
 import { parseMoney } from "../domain/money.mts";
 import { mapWithLimit } from "#lib/concurrency.mts";
 import { AppError, ValidationError, errorMessage } from "#lib/errors.mts";
@@ -28,13 +30,14 @@ export async function* supplierOrders(
 }
 
 // Order and parseMoney throw built-in errors (Section 1.3.8). At this boundary they
-// become a coded ValidationError that keeps the original as its cause.
-export function toOrder(row: SupplierOrder, id: string): Order {
+// become a coded ValidationError that keeps the original as its cause. This is also
+// where the supplier's plain strings become branded ids (Section 1.10.9).
+export function toOrder(row: SupplierOrder, id: OrderId): Order {
   try {
-    const order = new Order(id, row.tenantId, row.currency);
+    const order = new Order(id, tenantId(row.tenantId), row.currency);
     for (const line of row.lines) {
       order.addLine({
-        sku: line.sku,
+        sku: sku(line.sku),
         quantity: line.quantity,
         unitPriceMinor: parseMoney(line.unitPrice, row.currency).amountMinor,
       });
@@ -61,7 +64,7 @@ export class ImportError extends AppError {
 // Dependencies passed in at the edge (Section 1.2.8): tests pass fakes.
 export interface ImportOptions {
   readonly concurrency: number; // at most this many saves in flight
-  readonly nextId: (tenantId: string) => string; // createTenantOrderNumbers (1.1.8)
+  readonly nextId: (tenantId: TenantId) => OrderId; // createTenantOrderNumbers (1.1.8)
   // The signal aborts when the import stops; a store passes it on (Part 06).
   readonly save: (order: Order, signal: AbortSignal) => Promise<void>;
   readonly signal?: AbortSignal | undefined; // the caller's way to cancel
@@ -82,7 +85,7 @@ export async function importOrders(
     return await mapWithLimit(pages, options.concurrency, async (row) => {
       try {
         // the id is taken before the first await (Section 1.6.7)
-        const order = toOrder(row, options.nextId(row.tenantId));
+        const order = toOrder(row, options.nextId(tenantId(row.tenantId)));
         try {
           await options.save(order, signal);
         } catch (error: unknown) {

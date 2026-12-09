@@ -6184,3 +6184,15 @@ helper are not named (word ceiling 420); Zod `.brand()` verified on zod.dev/api 
 with Chapter 1.12. Plan items left out for the ceiling: Array/spread what-ifs and the
 `brand-erased.mts` file (the erased facts print from brand.mts). `@ts-ignore` is named
 once, with the TypeScript 3.9 release-notes reason (read 2026-12-09).
+
+2026-12-09 Section 1.10.9 (guided lab): API as the chapter plan, with these refinements.
+`checked` throws ValidationError for blank, padded or over-64-character text (loose by
+design, existing tests use ids such as `A-1 "rush"`). `transition` refuses with the
+Section 1.3.8 message form; `place()` keeps its plain `Error` for an empty draft before
+calling `#apply`; `cancel` of a cancelled order returns the same state (keeps the first
+reason); `Order` gained `state`, `ship(trackingNumber)` and `cancel(reason = "cancelled")`
+but `OrderSnapshot` is unchanged. Ripple: 56 errors in 11 files measured again after the
+five source modules changed (matches the prototype); fixed by wrapping literals. The
+lab's pasted `shipped` and ripple errors are stage outputs (not reproducible from the
+finished tree) and the text says so. `npm test`: 206 (192 + 14: ids 5, order-state 6,
+order 3).

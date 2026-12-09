@@ -1,6 +1,7 @@
 // file: acme-orders/src/lib/concurrency.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { orderId, tenantId } from "../domain/ids.mts";
 import { Order } from "../orders/order.mts";
 import type { SupplierOrder } from "../orders/supplier-feed.mts";
 import { mapWithLimit } from "./concurrency.mts";
@@ -32,7 +33,8 @@ function gates(): Map<string, PromiseWithResolvers<void>> {
   return map;
 }
 
-const toOrder = (row: SupplierOrder): Order => new Order(row.ref, "acme", "USD");
+const toOrder = (row: SupplierOrder): Order =>
+  new Order(orderId(row.ref), tenantId("acme"), "USD");
 
 test("a bad limit rejects with RangeError and pulls nothing", async () => {
   const { source, pulled } = counted(rows);

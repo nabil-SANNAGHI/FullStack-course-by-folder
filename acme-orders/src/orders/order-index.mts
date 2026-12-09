@@ -2,16 +2,17 @@
 // An in-memory index of orders: a Map by id and a Map of id Sets by status, kept next
 // to the orders so reads need no scan (Section 1.5.7). The index cannot see place() or
 // cancel() happen, so callers call refresh(id) after changing an order.
+import type { OrderId, TenantId } from "../domain/ids.mts";
 import type { Order, OrderStatus } from "./order.mts";
 
 export interface Reconciliation {
-  readonly unknown: Set<string>; // shipped ids the index does not hold
-  readonly notShipped: Set<string>; // placed orders missing from the shipped list
+  readonly unknown: Set<OrderId>; // shipped ids the index does not hold
+  readonly notShipped: Set<OrderId>; // placed orders missing from the shipped list
 }
 
 export class OrderIndex {
-  #byId = new Map<string, Order>();
-  #idsByStatus = new Map<OrderStatus, Set<string>>();
+  #byId = new Map<OrderId, Order>();
+  #idsByStatus = new Map<OrderStatus, Set<OrderId>>();
 
   get size(): number {
     return this.#byId.size;
@@ -25,12 +26,12 @@ export class OrderIndex {
     this.#file(order);
   }
 
-  get(id: string): Order | undefined {
+  get(id: OrderId): Order | undefined {
     return this.#byId.get(id);
   }
 
   // Moves the id to the set of the order's current status.
-  refresh(id: string): void {
+  refresh(id: OrderId): void {
     const order = this.#byId.get(id);
     if (order === undefined) throw new RangeError(`order ${id} is not indexed`);
     for (const ids of this.#idsByStatus.values()) ids.delete(id);
@@ -58,13 +59,13 @@ export class OrderIndex {
     return counts;
   }
 
-  byTenant(): Map<string, Order[]> {
+  byTenant(): Map<TenantId, Order[]> {
     return Map.groupBy(this.#byId.values(), (order) => order.tenantId);
   }
 
   // Compares the warehouse's list of shipped ids with the index.
-  reconcile(shippedIds: ReadonlySet<string>): Reconciliation {
-    const placed = this.#idsByStatus.get("placed") ?? new Set<string>();
+  reconcile(shippedIds: ReadonlySet<OrderId>): Reconciliation {
+    const placed = this.#idsByStatus.get("placed") ?? new Set<OrderId>();
     return {
       unknown: shippedIds.difference(this.#byId), // a Map is set-like by its keys
       notShipped: placed.difference(shippedIds),
@@ -75,7 +76,7 @@ export class OrderIndex {
   #file(order: Order): void {
     let ids = this.#idsByStatus.get(order.status);
     if (ids === undefined) {
-      ids = new Set<string>();
+      ids = new Set<OrderId>();
       this.#idsByStatus.set(order.status, ids);
     }
     ids.add(order.id);

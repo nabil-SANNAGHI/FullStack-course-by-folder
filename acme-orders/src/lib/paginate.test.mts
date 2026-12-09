@@ -1,12 +1,13 @@
 // file: acme-orders/src/lib/paginate.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { orderId, tenantId } from "../domain/ids.mts";
 import { OrderIndex } from "../orders/order-index.mts";
 import { Order } from "../orders/order.mts";
 import { pageAt, paginate } from "./paginate.mts";
 
 const orders = ["A-1", "A-2", "A-3", "A-4", "A-5"].map(
-  (id) => new Order(id, "acme", "USD"),
+  (id) => new Order(orderId(id), tenantId("acme"), "USD"),
 );
 
 // A one-shot source that counts the orders pulled from it (Section 1.5.5).

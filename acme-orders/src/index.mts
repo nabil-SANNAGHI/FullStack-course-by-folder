@@ -7,6 +7,8 @@ import type { Order } from "./orders/order.mts";
 
 export { Order } from "./orders/order.mts";
 export type { OrderSnapshot, OrderStatus } from "./orders/order.mts";
+export { orderId, sku, tenantId } from "./domain/ids.mts";
+export type { OrderId, Sku, TenantId } from "./domain/ids.mts";
 export { addMoney, formatMoney, money, parseMoney } from "./domain/money.mts";
 export type { Money } from "./domain/money.mts";
 export { createPricer } from "./orders/pricing.mts";

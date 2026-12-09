@@ -1,12 +1,13 @@
 // file: acme-orders/src/orders/order-number.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { tenantId } from "../domain/ids.mts";
 import {
   createOrderNumberSource,
   createTenantOrderNumbers,
 } from "./order-number.mts";
 
-const prefixFor = (tenantId: string): string => (tenantId === "acme-jp" ? "J" : "A");
+const prefixFor = (tenant: string): string => (tenant === "acme-jp" ? "J" : "A");
 
 test("numbers start at 1001 and increase; peek does not advance", () => {
   const source = createOrderNumberSource({ prefix: "A" });
@@ -28,10 +29,10 @@ test("two sources do not share a counter", () => {
 test("tenants do not share a counter, even when calls interleave", () => {
   const nextFor = createTenantOrderNumbers(prefixFor);
   const numbers = [
-    nextFor("acme-demo"),
-    nextFor("acme-jp"),
-    nextFor("acme-demo"),
-    nextFor("acme-jp"),
+    nextFor(tenantId("acme-demo")),
+    nextFor(tenantId("acme-jp")),
+    nextFor(tenantId("acme-demo")),
+    nextFor(tenantId("acme-jp")),
   ];
   assert.deepEqual(numbers, ["A-1001", "J-1001", "A-1002", "J-1002"]);
 });

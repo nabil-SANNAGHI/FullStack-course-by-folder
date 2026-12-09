@@ -22,13 +22,16 @@ test("the public API exports exactly these names", () => {
     "importFromSupplier",
     "importOrders",
     "money",
+    "orderId",
     "parseMoney",
+    "sku",
+    "tenantId",
   ]);
 });
 
 test("exportOrdersCsv loads the CSV module and returns the CSV", async () => {
-  const order = new core.Order("A-1", "t1", "EUR");
-  order.addLine({ sku: "PEN", quantity: 3, unitPriceMinor: 100 });
+  const order = new core.Order(core.orderId("A-1"), core.tenantId("t1"), "EUR");
+  order.addLine({ sku: core.sku("PEN"), quantity: 3, unitPriceMinor: 100 });
   const csv = await core.exportOrdersCsv([order]);
   assert.equal(csv, "id,tenant,status,currency,subtotal_minor\nA-1,t1,draft,EUR,300\n");
 });
