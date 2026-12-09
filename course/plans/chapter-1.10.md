@@ -1316,3 +1316,22 @@ ran, the counts of runs, the probes that disagreed with this plan, and the gloss
 rows it added or changed. The three lists "Exercise solution notes (1.10.11)",
 "Interview follow-up notes (1.10.12)" and "Quiz answer notes (1.10.13)" are added here
 by the writers of those sections.)
+
+Section 1.10.2 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): examples run
+twice with identical output: tools/reveal.mts on inference.mts and widening-fixed.mts,
+inference.mts, widening-fixed.mts, broken/erased-types.mts (node), and `tsc -p
+examples/1.10/broken` piped as shown for let-literal, erased-types, implicit-any,
+widening-object, empty-array. Deviations from this plan: (1) widening-status.mts was
+dropped (widening-fixed.mts holds the working calls); (2) every message of 1.10.2 is
+one line, so no `grep -A n` is used and its first-use gloss moves to the first section
+that needs it (1.10.3, TS2322 with an elaboration line); (3) broken/empty-array.mts
+uses `const found = []; console.log(found);` because the planned push-in-a-closure
+form produced no error on 6.0.3 (TS7034/TS7005 appear only when the array is read
+without a push); (4) reveal.mts uses a `const visit` arrow, since a hoisted function
+loses the `source` narrowing (TS18048); (5) `const f = []` is not shown with reveal.
+Left out of 1.10.2 for the 480-word ceiling: the contextual typing gloss (the first
+section that uses the term must gloss it), the `as const` array refused by `string[]` (1.10.10), the
+version facts for `erasableSyntaxOnly`. Facts re-read 2026-12-09: release notes 6.0
+("strict is now true by default"), nodejs.org/api/typescript.html ("replace TypeScript
+syntax with whitespace"; the page shows v26.15.0). Glossary rows added: `as const`,
+literal type, static type, type annotation, type erasure, type inference, widening.
