@@ -6372,3 +6372,18 @@ Answer Key.
   type predicate belongs to Chapter 1.12.
 - examples/1.11/ gained keyof-typeof.mts, order-status.mts, broken/get-bad-key.mts,
   keyof-missing.mts, syntax/typeof-call.mts.
+
+## 2026-12-09 Section 1.11.5 written
+
+- The plan's `logged<F>` wrapper was dropped: calling `f(...args)` inside it needed an
+  `as` assertion (the plan allows `as` only in the lab's `makeId`) and the section is at
+  its word ceiling. `Parameters` is shown with a saved argument list instead
+  (derive-from-function.mts). The instantiation expression is not named.
+- Probed on TypeScript 6.0.3: `ReturnType` of an overloaded function is the last
+  signature (equal.mts, `Equal` is true); `IsString<never>` is `never`; `NonNullable<string
+  | null | undefined>` prints `string`. TS2590 was not probed: it concerns union size
+  and belongs to 1.11.7 if shown at all. `ComponentProps` in @types/react uses `infer
+  Props` (grep), so the section says so.
+- `Equal<A, B>` is defined in Section 1.11.5 (examples/1.11/equal.mts); 1.11.6 onward
+  uses it. examples/1.11/ gained conditional.mts, derive-from-function.mts, equal.mts,
+  broken/exclude-arg.mts, broken/equal-mismatch.mts.
