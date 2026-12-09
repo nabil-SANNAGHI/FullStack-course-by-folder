@@ -913,7 +913,97 @@ reading; 2.4.13 Answer Key.
 - use-debounced-value.test.tsx uses real timers inside `act` (waits of 20 and 60 ms
   against a 50 ms delay) and records searches in an effect of the test component; the
   assertion `["", "ACM"]` shows that three keystrokes give one search after mount.
-- The "helper without `use`" mistake is taught in prose only: eslint-plugin-react-hooks
+
+## 2026-12-04 — Chapter 3.1 plan (approved automatically)
+
+Plan: course/plans/chapter-3.1.md. Sections (book/03-nextjs/): 3.1.1 Why this matters,
+objectives and prerequisites; 3.1.2 App Router: a file-system router on top of React
+Server Components; 3.1.3 Route segments, nested layouts and the root layout; 3.1.4
+Pages and rendering: the `page.tsx` file and async params; 3.1.5 Route groups and
+private folders: organizing without changing URLs; 3.1.6 Guided lab: scaffolding the
+Acme Next.js app and one storefront page; 3.1.7 Dynamic routes: `[slug]`,
+`[...catchAll]`, `[[...optional]]` and `generateStaticParams`; 3.1.8 Common mistakes
+and debugging clinic; 3.1.9 Exercises; 3.1.10 Interview questions; 3.1.11 Self-check
+quiz; 3.1.12 Summary, cheat sheet and further reading; 3.1.13 Answer Key.
+
+- Default anatomy mapping with five core sections (13 sections). Placement choices
+  (not deviations): App Router is defined in 3.1.2; the four file-convention terms are
+  introduced once in 3.1.2 and re-referenced across 3.1.3-3.1.7; `loading.tsx`,
+  `error.tsx`, `not-found.tsx` are file conventions here, with Suspense / Error Boundary
+  semantics in Chapter 3.3; the segment-character terms (`[slug]`, `[...slug]`,
+  `[[...slug]]`) introduce `generateStaticParams` as a name only (full coverage 3.4).
+- No deviation from course/plans/part-03.md. Lab additions: zero — the plan's row 3.1
+  is exact. The cross-import between `web-next/` and `web/src/domain/` is not used
+  in 3.1 (the lab's first page is a placeholder, no domain access); the
+  `web-next/src/acme-shared/` re-export shell, if later chapters need it, is created
+  by the chapter that introduces the import.
+- Budget: section budgets are ceilings (course/decisions.md 2026-11-19, Part 02 rule
+  inherited). Total 6,700 prose words (Part plan target 6,400; +5%). Core sections
+  total 3,350; interview 1,050; Answer Key 700; lab 600.
+- Toolchain verdicts re-verified 2026-12-04 against the Next.js docs: `create-next-app`
+  flag names match the reference; `project-structure` routing-files table confirmed
+  (layout, page, loading, error, not-found, global-error, route, template, default);
+  async params / searchParams required in 16 (release notes); `next.config.ts` requires
+  `--experimental-next-config-strip-types` (release notes); `proxy.ts` rename
+  (release notes) — chapter 3.1 does not name Proxy or middleware (3.8 does);
+  `cacheComponents` is opt-in (release notes) — 3.1 does NOT enable it (3.5 turns it
+  on).
+- Verified behavior the writers will paste: `next build` output counts that never
+  vary (Compiled successfully, Generating static pages, Route ...); `tsc` errors
+  for sync params / sync page; the warning text for a route-group-without-`<html>`.
+  Timings are NOT pasted (Turbopack artifacts vary between machines and runs).
+
+## 2026-12-04 — Part 03 plan (draft, awaiting approval)
+
+Plan: course/plans/part-03.md. Key decisions:
+
+- Part 03 is written after Part 02 (complete 2026-11-26). Server Components need the
+  React mental model from Part 02.1-2.7; Server Actions extend Actions from Part 2.8.
+  Part 03 cites Part 02 chapters explicitly where it matters; every other cite is at
+  chapter level.
+- Lab arc lives at acme-orders/web-next/, a fresh Next.js 16 app inside the existing
+  package. The two apps (web/ Vite and web-next/ Next.js) share acme-orders/web/src/domain/
+  for money, Product and Cart types. A rename or wrapper is allowed in one place
+  (web-next/src/acme-shared/) if the writer finds a typecheck collision, and only there.
+- Toolchain: Next.js 16.4.6; --experimental-next-config-strip-types for next.config.ts;
+  Turbopack as default bundler; Proxy (formerly Middleware) used from 3.8 forward.
+  Cache Components (cacheComponents: true, "use cache") used from 3.5 forward.
+- Chapter order: 3.1 routing, 3.2 Server/Client boundary, 3.3 layouts + loading + error
+  + not-found, 3.4 data fetching + rendering strategies, 3.5 Cache Components, 3.6
+  Server Actions, 3.7 Route Handlers + BFF, 3.8 Proxy + auth + multi-tenant, 3.9
+  metadata + SEO + i18n + images + fonts, 3.10 performance and Core Web Vitals, 3.11
+  deployment + self-hosting + production security.
+- Term ownership: each Next.js concept has exactly one owning chapter; React terms
+  (component, Suspense, error boundary, Action, useOptimistic, etc.) belong to Part 02
+  and are cross-referenced, never redefined.
+- Self-hosting only for 3.11 (per author's earlier choice); no Vercel-specific features,
+  no edge-runtime tour.
+- Word budget 73,000 prose words for 11 chapters (slightly larger than Part 02's 11).
+- Versions: Next.js 16.4.6 added to course/versions.md; the relevant Part 02 rows stay
+  in place.
+
+## 2026-12-04 — Part 03 plan approved; automatic chapter-plan mode
+
+- The author replied "approve chapter plans automatically" on 2026-12-04. The Part 03
+  plan's Status line now reads "approved (2026-12-04)" and `Chapter plans: approved
+  automatically (2026-12-04)` is recorded in course/progress.md under Part 03.
+- The Part 03 run inherits the "fully automatic mode" decision from 2026-11-18 (Part 02):
+  stop rules are the only stops. Review items listed under "Needs author decision" are
+  decided by Claude and logged here. Failing checks and unverifiable outputs are fixed
+  (or the content removed) before moving on, never skipped.
+- Per-chapter word target stays around 6,600 prose words; the 5,500-7,000 cap is a
+  ceiling, not a target. The Part 03 plan's 73,000 total is the budget.
+
+## 2026-12-04 — Part 02 leftover: examples/2.1/solutions imports
+
+The Part 02 review flagged that examples/2.1/solutions/ex-order-summary.tsx and
+ex-pure.test.tsx still imported money.ts from acme-orders/, breaking the
+2026-11-19 rule. The Part 02 review moved them to self-contained files (decisions
+2026-11-26 "Part 02 review"). Part 03's lab arc takes the same rule for examples/3.X/:
+files under examples/ never import from acme-orders/; lab code under web-next/ may
+import web/src/domain/.
+
+## 2026-11-20 — The "helper without `use`" mistake is taught in prose only: eslint-plugin-react-hooks
   is not installed in this repository, so no real lint output can be quoted; the text
   claims only that the linter cannot check call sites of a non-`use` helper.
 - Real behavior in React 19.3.1 matched react.dev (no version deviation, no `::: version`
@@ -6037,3 +6127,42 @@ cheat sheet and further reading; 1.10.15 Answer Key.
   and typescript-eslint named only as forward references, and Zod's `.brand()` only if
   verified on zod.dev); versions facts verified on the day.
 - Chapter 1.10 status: planned. Next stays 1.10.1.
+
+## 2026-12-04 — Section 3.1.6 lab: create-next-app 16.4.6 template defaults
+
+- The scaffold generated by `create-next-app@16.4.6` (template `app`, --no-tailwind,
+  --no-src-dir, --no-linter) does NOT match the chapter-3.1 plan's toolchain list:
+  its `next.config.ts` sets `cacheComponents: true` and `partialPrefetching: true`
+  by default, its `package.json` pins React 19.3.0 and TypeScript `^5`, and its root
+  layout uses the generated global type `LayoutProps<"/">`.
+- Decision: the lab keeps the generated files but pins the course versions
+  (React/React-DOM 19.3.1, TypeScript 6.0.3, @types/node 26.6.6, @types/react 19.3.0,
+  @types/react-dom 19.3.0) and sets `cacheComponents: false` in
+  `acme-orders/web-next/next.config.ts` with `turbopack.root = import.meta.dirname`
+  (the repo has two lockfiles, so the inferred root warns). Chapter 3.5 flips
+  `cacheComponents` to `true` and teaches the behaviour it changes. Recorded because
+  the chapter-3.1 plan (§5 toolchain) assumed the scaffold leaves the feature off.
+- The scaffold's `LayoutProps<"/">` global type was replaced with an explicit
+  `{ children: ReactNode }` prop so the lab file matches the rest of the chapter's
+  examples and type-checks without the generated Next.js type plugin.
+- `create-next-app` output pasted in 3.1.6 is real (paths shortened to `...`), and the
+  generated `AGENTS.md`, `README.md`, `page.module.css` and sample SVGs were removed;
+  `next-env.d.ts` is committed as generated.
+
+
+## 2026-12-04 — Section 3.1.8 clinic: three plan assumptions corrected by tests
+
+- `app/page.ts` (no `x`) is NOT silently ignored. Next.js 16.4.6 routes a `.ts` page
+  when it contains no JSX (verified with a `createElement` page: `/` appears in the
+  build table and serves). A `.ts` page containing JSX fails at parse time with
+  `Error: Expected ';', got 'ident'`. The clinic therefore does not claim "page.ts is
+  not picked up"; it teaches the extension trap and the private-folder trap instead.
+- A group layout that renders its own `<html>`/`<body>` alongside the top-level
+  `app/layout.tsx` does NOT warn on build. It builds and serves nested documents
+  (`<body>...<html lang="en"><body>...`), which is the silent failure the clinic uses.
+- A page with no default export fails during `next build` type checking via the
+  generated `.next/types/validator.ts`: `Type 'typeof import(".../page")' does not
+  satisfy the constraint 'AppPageConfig<"/post/[slug]">'` (TS2344). This replaces the
+  plan's "not a Route" wording, which does not occur.
+- Fixtures: `examples/3.1/broken/two-roots`, `examples/3.1/broken/missing-default`,
+  `examples/3.1/broken/ts-page`.

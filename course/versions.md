@@ -10,7 +10,7 @@ rows from this file.
 | TypeScript | 6.0.3 | Latest 6.0 patch (2026-04-16). npm "latest" is 7.0.2; 7.1.0 is beta only | https://www.npmjs.com/package/typescript |
 | @types/node | 26.6.6 | Latest 26.x | https://www.npmjs.com/package/@types/node |
 | React / react-dom | 19.3.1 | 19.3 is the latest minor (19.3.0 released 2026-09-09) | https://react.dev/versions, https://www.npmjs.com/package/react |
-| Next.js | 16.4.6 | Latest 16.x (16.4 is the latest minor) | https://www.npmjs.com/package/next |
+| Next.js | 16.4.6 | Latest 16.x. Cache Components is the new opt-in caching model (`cacheComponents: true`); `proxy.ts` is the new name of the matched-request interceptor (Node.js runtime); `reactCompiler` (stable, off by default) is at top level; `next.config.ts` requires `--experimental-next-config-strip-types`. Re-checked for Part 03 plan (2026-12-04): release notes https://nextjs.org/blog/next-16 verified (Cache Components, Proxy, `use cache`, `updateTag()`, `refresh()`, `revalidateTag(tag, 'max')`) | https://www.npmjs.com/package/next, https://nextjs.org/blog/next-16 |
 | NestJS (@nestjs/core) | 12.5.1 | Latest 12.x | https://www.npmjs.com/package/@nestjs/core |
 | NestJS CLI (@nestjs/cli) | 12.0.13 | Depends on "typescript": "~6.0.2" | https://www.npmjs.com/package/@nestjs/cli |
 | typescript-eslint | 8.73.0 | Peer dependency "typescript": ">=4.8.4 <6.1.0" | https://www.npmjs.com/package/typescript-eslint |
