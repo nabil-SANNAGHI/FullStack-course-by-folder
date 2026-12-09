@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.10.3 / 3.2
+Next: 1.10.4 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -302,6 +302,7 @@ Update this file at the end of every writing session.
 | 2026-12-04 | 1.9 review | reviews/chapter-1.9.md | Chapter review applied: findings 1-9 (tiers.mts 2,000 calls and capture without `reason:`, order-shapes.mts 3,000 loops, both 40/40 runs identical twice; verbatim clinic excerpts; 1.3.2 getters picked up in 1.9.6; old-generation cap wording; "about 10x" in the tiers table; Figure 1.9.1 cycle B-1/B-2; FIFO, TTL, elements kinds, `Reflect.apply`, BigInt glosses) and decisions 10 (saved examples shape-no-delete.mts and clinic-unsubscribe-let.mts, 10/10 runs each, cited in 1.9.5, 1.9.8, 1.9.13) and 11 (1.9.7 threshold wording, no machine ratio); prose 1.9.3 576, 1.9.5 558, 1.9.6 512, 1.9.7 527, 1.9.8 295, 1.9.10 945, 1.9.13 749; chapter 6,130; chapter complete |
 | 2026-12-09 | 1.10.1 | book/01-javascript-typescript/1.10.01-why-this-matters.md | Chapter heading, version box (Node.js 26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15; wording note), scenario (swapped string arguments `reserveStock(tenantId, orderId)`, `"shipped"` falling into three `default` branches, `as Row` on supplier JSON), correction of the Section 1.1.1 "comments" simplification, what the chapter is not (run-time checks 1.12, type-level programming 1.11), 8 one-line objectives, prerequisites (1.1.1, 1.1.7, 1.3.4, 1.4.2, 1.5.3, 1.6.5, 1.7.3, 1.7.4). TypeScript 6.0 `strict` default and Node.js type stripping stable since v25.2.0/v24.12.0 re-read on typescriptlang.org and nodejs.org 2026-12-09 (used in 1.10.2); 329 prose words (ceiling 340); no examples; no terms; check-book ok |
 | 2026-12-09 | 1.10.2 | book/01-javascript-typescript/1.10.02-types-and-inference.md | Static type, `tsc` message anatomy, type annotation and inference, type erasure (erased-types: node prints `12 string`, tsc TS2322), literal type, widening, `as const`, implicit `any` (TS7006), empty array (TS7034/TS7005), `strict` and `strictNullChecks` glossed, 6.0 `strict` default version note; examples/1.10 (tools/reveal.mts, inference.mts, widening-fixed.mts, broken/ with tsconfig.json); 464 prose words (ceiling 480); chapter running total 793 |
+| 2026-12-09 | 1.10.3 | book/01-javascript-typescript/1.10.03-structural-typing.md | Structural typing, assignable, object type, `interface` vs `type`, optional and `readonly` properties, excess property check (TS2353), tuple (TS2322 with `grep -A 1` gloss), nominal typing (`#private` class, TS2741), TS2540; examples/1.10 (structural.mts, order-shapes.mts, broken/excess-property, tuple-length, readonly-property, nominal-class); 441 prose words (ceiling 480); chapter running total 1,234 |
 
 ## Chapters
 

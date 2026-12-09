@@ -1335,3 +1335,20 @@ version facts for `erasableSyntaxOnly`. Facts re-read 2026-12-09: release notes 
 ("strict is now true by default"), nodejs.org/api/typescript.html ("replace TypeScript
 syntax with whitespace"; the page shows v26.15.0). Glossary rows added: `as const`,
 literal type, static type, type annotation, type erasure, type inference, widening.
+
+Section 1.10.3 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): examples run
+twice with identical output: structural.mts, order-shapes.mts, tools/reveal.mts on
+order-shapes.mts, and `tsc -p examples/1.10/broken` piped as shown for excess-property
+(TS2353), tuple-length (TS2322 + one elaboration line, `grep -A 1`; the next line is
+another file's error), readonly-property (TS2540), nominal-class (TS2741). Handbook
+pages "Object Types" and "Type Compatibility" re-read 2026-12-09 (excess property
+checks, `readonly` and compatibility; "Last updated: Dec 07, 2026"). Deviations: the
+`grep -A n` gloss is placed here (as 1.10.2's notes foresaw); left out for the 480-word
+ceiling: weak type (TS2559), `readonly string[]` to `string[]` (TS4104), index
+signature, interface-vs-type reveal, Figure 1.10.1, the `#private` real-example variant
+(the class is a small `Box`), a run showing `readonly` compatibility (stated from the
+Handbook and marked "not run here"); `Map<string, number>` replaced by an inferred
+`new Map([["pen", 40]])` to avoid type-argument syntax. Contextual typing is not used.
+Glossary rows added: assignable, excess property check, `interface` vs `type` alias,
+nominal typing, object type, optional and `readonly` properties, structural typing,
+tuple.
