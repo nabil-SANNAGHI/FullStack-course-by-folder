@@ -158,6 +158,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.10.14 Summary, cheat sheet and further reading (summary) -> 1.10.14-summary.md
   - 1.10.15 Answer Key (answer key) -> 1.10.15-answer-key.md
 - 1.11 Generics & Type-Level Programming
+  - 1.11.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.11.01-why-this-matters.md
+  - 1.11.2 Generic functions: type parameters and inference (core) -> 1.11.02-generic-functions.md
+  - 1.11.3 Constraints, defaults and generic types (core) -> 1.11.03-constraints-generic-types.md
+  - 1.11.4 keyof, typeof and indexed access types (core) -> 1.11.04-keyof-typeof-indexed-access.md
+  - 1.11.5 Conditional types, infer and the type-extraction utilities (core) -> 1.11.05-conditional-types-infer.md
+  - 1.11.6 Mapped types and the object utility types (core) -> 1.11.06-mapped-utility-types.md
+  - 1.11.7 Template literal and recursive types (core) -> 1.11.07-template-literal-recursive.md
+  - 1.11.8 Variance, const type parameters and NoInfer (core) -> 1.11.08-variance-const-noinfer.md
+  - 1.11.9 Guided lab: Result, a typed event bus and generic utilities (guided lab) -> 1.11.09-lab-result-event-bus.md
+  - 1.11.10 Common mistakes and debugging clinic (debugging clinic) -> 1.11.10-debugging-clinic.md
+  - 1.11.11 Exercises (exercises) -> 1.11.11-exercises.md
+  - 1.11.12 Interview questions (interview) -> 1.11.12-interview.md
+  - 1.11.13 Self-check quiz (quiz) -> 1.11.13-quiz.md
+  - 1.11.14 Summary, cheat sheet and further reading (summary) -> 1.11.14-summary.md
+  - 1.11.15 Answer Key (answer key) -> 1.11.15-answer-key.md
 - 1.12 TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation
 
 ## Part 02 — React (book/02-react/)

@@ -6235,3 +6235,107 @@ Decided by the orchestrator for the author (reviews/chapter-1.10.md, "Resolved")
   declaration files, the `tsc` flags in 1.10.15, any-unknown.mts cited in quiz answer 2,
   "stable `createProgram` API" (1.10.2), and the glossary rows `strict`/`strictNullChecks`,
   `index signature` and `reveal`.
+
+## 2026-12-09 — Chapter 1.11 plan (approved automatically)
+
+Plan: course/plans/chapter-1.11.md. Sections (book/01-javascript-typescript/): 1.11.1
+Why this matters, objectives and prerequisites; 1.11.2 Generic functions: type
+parameters and inference; 1.11.3 Constraints, defaults and generic types; 1.11.4 keyof,
+typeof and indexed access types; 1.11.5 Conditional types, infer and the
+type-extraction utilities; 1.11.6 Mapped types and the object utility types; 1.11.7
+Template literal and recursive types; 1.11.8 Variance, const type parameters and
+NoInfer; 1.11.9 Guided lab: Result, a typed event bus and generic utilities; 1.11.10
+Common mistakes and debugging clinic; 1.11.11 Exercises; 1.11.12 Interview questions;
+1.11.13 Self-check quiz; 1.11.14 Summary, cheat sheet and further reading; 1.11.15
+Answer Key.
+
+- Default anatomy mapping with seven core sections (15 sections, as Chapter 1.10), one
+  per topic. No deviation from course/plans/part-01.md. Core ceilings 470, 450, 430,
+  470, 460, 430, 400 (3,110 words); total ceiling 6,520 (Part plan 6,600). Order by
+  dependency: conditional types and `infer` (1.11.5) come before mapped types (1.11.6)
+  because `Omit` is `Pick` plus `Exclude` and key filtering uses a conditional; this
+  swaps the sequence of two rows of part-01.md section 3 and changes no ownership. Cut
+  order if a section does not fit: shorten step 9, then step 8, then the second
+  what-if; never the broken-code step.
+- Term placement: generic, type parameter and type-argument inference in 1.11.2;
+  constraint and default type argument in 1.11.3; `keyof`, `typeof` (type operator) and
+  indexed access in 1.11.4; conditional type, `infer`, distributive conditional types and
+  the utilities `Exclude`, `Extract`, `NonNullable`, `ReturnType`, `Parameters`,
+  `Awaited` in 1.11.5; mapped types and `Partial`, `Required`, `Readonly`, `Pick`, `Omit`,
+  `Record` in 1.11.6; template literal and recursive types in 1.11.7; variance, `const`
+  type parameters and `NoInfer` in 1.11.8.
+- Ownership moves: none. Checked 2026-12-09: no Part 02 glossary row defines a 1.11 term
+  (no row for generic, type parameter, utility type, `keyof`, mapped or conditional type,
+  `Awaited`, `ReturnType`, `Omit` or `Record`; "higher-order component (HOC)" and "render
+  props (render prop)" only use `Omit`, `ComponentType<P>` and "generic components").
+  Part 02 text is unchanged. Reference fixes for the Part 01 review: glossary rows
+  "Result type (errors as values)" and "LRU cache (bounded cache)" and "function
+  composition (`pipe`)" gain section numbers (the lab writer does it); Part 02
+  chapter-level citations become section numbers: 2.4.6 line 87 (1.11.2), 2.5.5 line 249
+  (1.11.3), 2.5.6 lines 49 (1.11.2) and 118 (1.11.6), 2.3.12 line 314 and 2.3.8 line 33
+  (1.11.3), 2.3.4 lines 286-312 (TS2558 "Expected 2 type arguments", 1.11.3); the
+  prerequisite lists 2.4.1, 2.5.1 and 2.6.1 keep the chapter number; add "(Section
+  1.11.x)" at the first Part 02 use of `ReturnType<typeof ...>` (2.9.4-2.9.7, 2.10.4,
+  2.10.8, 2.6.13; Section 1.11.5), `Parameters<typeof ...>` (2.4.13; 1.11.5), `Partial`,
+  `Pick`, `Omit`, `Record` and `Partial<Record<keyof Values, string>>` (2.8.3, 2.11.3,
+  2.10.4, 2.10.8, 2.9.13, 2.6.6; 1.11.6) and `ComponentProps<"a">` (2.1.4, 2.4.4,
+  2.11.7, 2.11.8; named in 1.11.5's trade-offs). Chapter 1 text citing "Chapter 1.11":
+  1.2.6, 1.2.8, 1.2.14, 1.3.3, 1.3.7, 1.3.8, 1.3.14, 1.4.5, 1.4.8, 1.5.7, 1.6.3, 1.6.7,
+  1.6.8, 1.7.4, 1.7.8, 1.9.3, 1.9.4, 1.9.7, 1.10.1, 1.10.4, 1.10.6, 1.10.7, 1.10.9,
+  1.10.14, the acme-orders/src comments and the examples comments: each is mapped to a
+  section in the plan's "Promises" table (the Part 01 review turns the chapter numbers
+  into section numbers).
+- Promises worth naming: the generic `pipe` (1.2.6: 1.11.2 shows inference through two
+  steps, the lab ships three overloads plus a rest fallback); the generic `retry`
+  (1.7.6, noted 2026-12-02); `Result<T, E>` (1.7.4, 1.10.5: 1.11.3 and the lab);
+  `mapWithLimit` and the LRU cache (1.6.x, 1.9.3: the lab); `Proxy<T>` (1.3.8: 1.11.3
+  constraint `extends object` and 1.11.8 variance of `ProxyHandler`); `Record<Status,
+  string>` lookups (1.10.4/1.10.6/1.10.14: 1.11.6); `ReturnType`/`Parameters` (Part 02
+  and 1.10.7: 1.11.5); `Promise<T>`, `Map<K, V>`, `WeakMap<K, V>`, `Generator<...>`
+  readings (1.11.2); the "string pattern type" of `Intl.NumberFormat.format` (1.4.5,
+  1.4.8, 1.10.8: it is `StringNumericLiteral`, a template literal type, lib.es2023.intl
+  .d.ts line 54; 1.11.7); a `Brand` helper and `Transition` as `Result` (1.10 review and
+  plan: the lab); `OrderStatus` derived from `OrderState` (1.10.9: 1.11.4 and the lab);
+  the typed event bus notifying `OrderIndex` (1.5.7: `keepIndexFresh`).
+- Lab additions beyond the Part plan's change list (additive; existing tests unchanged
+  except the two noted), decided in automatic mode: retry.mts (`retry<T>`, the 1.7
+  note), pipe.mts and pricing.mts (generic `pipe`, `Step<In, Out = In>`, `AmountStep`
+  moves to pricing.mts), ids.mts (`Brand`, one `as` in `makeId`), order-state.mts
+  (`Transition` is `Result<OrderState, ValidationError>`; order-state.test.mts uses
+  `.value`), order.mts (`OrderStatus = OrderState["status"]`), import-orders.mts
+  (`ImportError extends AppError<"IMPORT_STOPPED">`), lru-cache.test.mts and
+  bench-pricing.mts (explicit type arguments on `new LruCache<string, PriceList>(...)`),
+  src/index.mts and index.test.mts (exports). `PriceList` stays in lru-cache.mts (the
+  2026-12-03 note proposed moving it; no teaching value). The bus constrains
+  `Events extends object`, not `Record<string, unknown>` (an interface fails the latter:
+  TS2344, probe). Prototype 2026-12-09, reverted: `npx tsc` clean, `npm test` 206 pass,
+  `npm run typecheck` pass; `new LruCache(2)` fails to infer K and V (type arguments
+  needed), a `pipe(...spread)` call fails against overloads alone (TS2556), so the rest
+  overload exists. Tests planned: about 22 new (206 -> about 228).
+- Toolchain: examples/1.11/tools/reveal.mts copies the 1.10 tool and adds the
+  `InTypeAlias` format flag (expands one alias level; `Partial<O>` otherwise prints its
+  name) and `revealType<T>()` calls (type arguments, `getTypeFromTypeNode`); both
+  prototype-verified; the API names are in typescript.d.ts. Errors from
+  examples/1.11/broken/ with `grep -A n` as in 1.10. An `Equal<A, B>` helper (mutual
+  `extends` in tuples) is used for type tests. Exercise starters that do not compile live
+  in examples/1.11/exercises/broken/<name>/ with their own tsconfig.json, and examples/
+  tsconfig.json gains the exclude entry `"*/exercises/broken/**"` (written by the
+  1.11.11 writer; probed 2026-12-09: the root check ignores such a folder with the entry
+  and fails without it). Starters that only type-check too loosely stay in
+  examples/1.11/exercises/ and the solutions' type tests turn red or green, as 1.10.
+- Probed facts the plan relies on (TypeScript 6.0.3, 2026-12-09; the writers re-run
+  each): `first([])` is `undefined`; `Omit` on a union collapses it to the common keys;
+  `IsString<string | number>` is `boolean`, `IsString<never>` is `never`; `Count<999>`
+  compiles and `Count<1000>` is TS2589; method syntax is bivariant so `out T` with
+  `put(value: T)` is not flagged, `put: (value: T) => void` is TS2636; `Dog[]` is
+  accepted as `Animal[]`; `emit` with a union-typed event name does not check the
+  pairing; Node.js 26.14.0 runs all generic, variance and type-level syntax by erasing
+  it. Pages read: Handbook Generics, Keyof, Typeof, Indexed Access, Conditional, Mapped,
+  Template Literal, Utility Types, Functions (guidelines), release notes 4.1, 4.5, 4.7,
+  4.9, 5.0, 5.4, 6.0 (all HTTP 200, "Last updated: Dec 07, 2026").
+- Exercise starters (lesson of reviews 1.1-1.10): ex-pluck.mts, ex-result-helpers.mts,
+  ex-route-table.mts (type-check and run), exercises/broken/ex-deep-types/ (compile
+  errors); the two independent exercises have none.
+- Budget 6,520 prose words (Part plan 6,600): 1.11.1 330, core 3,110, lab 540, clinic
+  300, exercises 230, interview 990 (10 questions, 72-78-word answers), quiz 130,
+  summary 190, Answer Key 700 (ceiling 770). Section budgets are ceilings.

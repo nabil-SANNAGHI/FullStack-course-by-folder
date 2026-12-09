@@ -77,6 +77,16 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   predicates since 5.5; `erasableSyntaxOnly` since 5.8. Node.js type stripping (stable
   since v25.2.0 and v24.12.0, nodejs.org/api/typescript.html) runs `as`, `satisfies`,
   `!`, overload signatures and `@ts-expect-error` lines (probe 2026-12-09).
+- TypeScript 6.0.3 features used in Chapter 1.11 (checked 2026-12-09 on
+  typescriptlang.org Handbook and release notes; pages show "Last updated: Dec 07,
+  2026"): template literal types, key remapping (`as`) and recursive conditional types
+  since 4.1; `Awaited` and tail-recursion elimination on conditional types since 4.5;
+  `in`/`out` variance annotations and instantiation expressions since 4.7; `const`
+  type parameters since 5.0; `NoInfer` since 5.4. Node.js 26.14.0 type stripping runs
+  generic functions and classes, `<const T>`, `in out` annotations, overload lists,
+  instantiation expressions and conditional, mapped and template literal type aliases
+  (probe 2026-12-09). Probe: `Count<999>` (tail-recursive conditional type) compiles
+  and `Count<1000>` is TS2589 on 6.0.3.
 - Collections and iterators on 26.14.0 (checked 2026-12-02, Chapter 1.5 plan): ES2025
   Set methods and iterator helpers run; `Iterator.concat`, `Map.prototype.getOrInsert`
   and `getOrInsertComputed` exist; `Iterator.prototype.chunks`, `windows`, `includes`,
