@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.10.15 / 3.2
+Next: 1.11.1 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -314,6 +314,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.10.12 | book/01-javascript-typescript/1.10.12-interview.md | Ten `::: interview` callouts (plan questions 1-10; answers cite saved files only; question 6 and 9 shortened to fit) plus "Follow-up notes: Section 1.10.15."; every cited file re-run or compiled (identical across two runs where run); new saved examples for follow-ups: examples/1.10/assert-never-runtime.mts, as-const-runtime.mts, broken/as-const-assign.mts (TS2540), broken/overload-impl-call.mts (TS2769), broken/syntax/interface-union.mts (TS1005, own tsc command); follow-up notes (10 items with backing files) recorded in course/plans/chapter-1.10.md; 851 prose words (ceiling 990); typecheck:examples ok; check-book ok; no terms. |
 | 2026-12-09 | 1.10.13 | book/01-javascript-typescript/1.10.13-quiz.md | Nine questions (3 with code: q1-inference.mts via the reveal tool, broken/q4-narrowing.mts, broken/q7-brand.mts; 6 prose questions); answers not shown; new files in examples/1.10/quiz/ (own tsconfig in quiz/broken/, which examples/tsconfig.json now excludes); every command run twice, identical; real outputs and answer notes in course/plans/chapter-1.10.md "Quiz answer notes (1.10.13)"; 111 prose words (ceiling 130); typecheck:examples ok; check-book ok; no terms. |
 | 2026-12-09 | 1.10.14 | book/01-javascript-typescript/1.10.14-summary.md | Summary of 1.10.2-1.10.9; cheat sheet examples/1.10/cheat-sheet.mts (eight rules, five `@ts-expect-error` lines; run twice, identical output) plus broken/cheat-sheet-errors.mts (the same five errors without the comments; tsc capture run twice, identical, five messages and nothing else); further reading: 11 pages in four bullets, all HTTP 200 on 2026-12-09, anchors `#strict`, `#the-satisfies-operator`, `#preserved-narrowing-in-closures-following-last-assignments` and `#type-stripping` found in the pages, no substitutions; 171 prose words (ceiling 190); typecheck:examples ok; check-book ok; no terms. |
+| 2026-12-09 | 1.10.15 | book/01-javascript-typescript/1.10.15-answer-key.md | Answer key: nine quiz answers, six exercise solutions, ten interview follow-ups; 747 prose words (plan 700-770). New files in examples/1.10/solutions/: ex-parse-order, ex-refund-state, ex-currency-code, ex-overloads, ex-overloads-union (+ `.test.mts` each), ex-narrowing-bugs/{bugs,bugs.test}.mts, ex-satisfies-config/{config,config.test}.mts (23 tests pass, `npm run typecheck:examples` ok); solutions/broken/ (own tsconfig, excluded by the new `"*/solutions/broken/**"` entry of examples/tsconfig.json): config.mts (starter copy) + config.test.mts (TS18048 + TS2578 red), refund-step1.mts (two TS2345), lookup-union-arg.mts (TS2769). Probed now: the plan's third (union) overload for Independent 2 (refused with two overloads, accepted with a third) and the Challenge 2 `!` regex on the starter (matches `e!` and `]!`; the starter's own test run: pass 2, fail 1). Every command run twice, identical (test durations cut by sed); the page is generated from a template by running each command. No terms; check-book and check-refs ok. |
 
 ## Chapters
 
@@ -333,7 +334,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.7 | Error Handling, Cancellation & Resource Management | complete |
 | 1.8 | Modules: ESM, CommonJS & Bundling | complete |
 | 1.9 | Memory, Garbage Collection & Runtime Performance | complete |
-| 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | in progress |
+| 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | drafted |
 | 1.11 | Generics & Type-Level Programming | not started |
 | 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | not started |
 

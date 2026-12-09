@@ -1563,3 +1563,13 @@ Quiz answer notes (1.10.13), for the 1.10.15 writer. Answers cite saved files on
    TS2345: Argument of type '"shipped"' is not assignable to parameter of type 'never'.`;
    examples/1.10/assert-never-runtime.mts prints `Error: unhandled member:
    {"kind":"wire"}`.
+
+Section 1.10.15 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): 747 prose words
+(ceiling 770). Solutions recreated from the notes above and run: 23 tests pass in 7
+test files, `npm run typecheck:examples` ok. Deviations: test counts differ from the
+notes (currency 4, refund 4, parse 4, overloads 3, bugs 4, config 3, union overload 1);
+the Challenge 2 red results use examples/1.10/solutions/broken/ (TS18048 at line 21
+and TS2578 at line 22 of config.test.mts); the third (union) overload was probed:
+two overloads give TS2769 (broken/lookup-union-arg.mts), a third signature taking the
+union compiles and passes (ex-overloads-union.mts); the starter's `!` regex matches
+`e!` and `]!` (test run on the starter copy: pass 2, fail 1). No glossary rows.

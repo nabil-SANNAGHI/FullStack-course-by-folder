@@ -6196,3 +6196,10 @@ five source modules changed (matches the prototype); fixed by wrapping literals.
 lab's pasted `shipped` and ripple errors are stage outputs (not reproducible from the
 finished tree) and the text says so. `npm test`: 206 (192 + 14: ids 5, order-state 6,
 order 3).
+
+2026-12-09 Section 1.10.15 (answer key): solutions live in examples/1.10/solutions/ (one
+`.mts` module without demo output plus a `.test.mts` per exercise; Challenges 1-2 in
+folders). Red results for starters and the union-overload probe live in
+examples/1.10/solutions/broken/ (own tsconfig; excluded from `npm run typecheck:examples`
+by the new `"*/solutions/broken/**"` entry in examples/tsconfig.json, as for quiz/broken).
+Test runs are pasted with `sed` removing durations; every command run twice, identical.
