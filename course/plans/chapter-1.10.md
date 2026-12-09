@@ -1438,3 +1438,60 @@ saved starters):
   'globex' does not exist` in summary(). Both outputs were probed in throwaways; the
   Answer Key writer re-captures them. Note: the starter's regex hit count was not
   run on the starter source (it has `!` and ` as `); probe before quoting.
+
+Section 1.10.12 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): 851 prose words
+(ceiling 990; answers are 60-70 words, so the 1.10.15 writer has room). Cited files all
+run or compiled this session: structural, any-unknown, assertions, satisfies,
+widening-fixed, brand, supplier-row, find-orders, overload-order, non-null-crash,
+clinic-default-hides, tools/reveal on narrowing/satisfies/widening-fixed, broken/erased-
+types (node: `12 string`), and `npx tsc -p examples/1.10/broken` for nominal-class,
+exhaustive-missing-case, typeof-object-null, widening-object, brand-set-has,
+brand-mixup, satisfies-missing-key. New files: examples/1.10/assert-never-runtime.mts,
+as-const-runtime.mts, broken/as-const-assign.mts, broken/overload-impl-call.mts,
+broken/syntax/interface-union.mts. No terms defined.
+
+Interview follow-up notes (1.10.12), for the 1.10.15 writer. Each claim was tested on
+2026-12-09 (Node.js 26.14.0, TypeScript 6.0.3); the 1.10.15 writer answers each
+follow-up in 2-3 sentences, re-runs the named files and quotes only their output.
+1. Why did the extra property pass? The excess property check applies only to a fresh
+   object literal written where the type is expected; a variable is checked by
+   assignability, which allows extra properties. Backing: examples/1.10/structural.mts
+   (`Object.keys(asMoney)` lists `note`) and broken/excess-property.mts (`npx tsc -p
+   examples/1.10/broken | grep excess-property`: TS2353 `Object literal may only
+   specify known properties, and 'note' does not exist in type 'Money'.`).
+2. Can an `interface` name a union? No: `interface Status = "draft" | "placed";` is a
+   syntax error; a `type` alias names it (examples/1.10/widening-fixed.mts). Backing:
+   examples/1.10/broken/syntax/interface-union.mts, command `npx tsc --noEmit
+   --ignoreConfig --strict examples/1.10/broken/syntax/interface-union.mts`: TS1005
+   `'{' expected.` (a syntax error stops all other tsc checks, which is why the file
+   lives in broken/syntax/, outside `tsc -p examples/1.10/broken`).
+3. Can you read properties of `unknown`? No, not before narrowing: TS18046 `'u' is
+   of type 'unknown'.` Backing: broken/unknown-use.mts (grep unknown-use); narrowing
+   with typeof/in/Array.isArray works in any-unknown.mts (`2 items`, `not an order`).
+4. Does narrowing survive a callback? Yes if the `let` is never reassigned (TS 5.4):
+   narrowing-aliased.mts prints `3 2` then `3`. No if it is reassigned after the
+   closure: broken/narrowing-closure.mts, TS18048 `'name' is possibly 'undefined'.`
+5. Why must `assertNever` also throw? Its `never` parameter is only a compile-time
+   promise; a value that came from outside can still arrive (here a cast over JSON).
+   Backing: examples/1.10/assert-never-runtime.mts prints `Error: unhandled member:
+   {"kind":"wire"}`, identical across two runs. Throwing turns silent wrong behaviour
+   into a named failure; validate at the boundary (Chapter 1.12).
+6. Can `as` assert any type? No: when neither type is assignable to the other, tsc
+   refuses (broken/assert-wrong.mts, TS2352 `Conversion of type 'string' to type
+   'number' may be a mistake ...`); `as unknown as number` always passes and the value
+   stays text (assertions.mts: `string 121`).
+7. Does `as const` freeze the object? No, compile time only. Backing: examples/1.10/
+   as-const-runtime.mts prints `false` (`Object.isFrozen`) then `4` after a write
+   through a widened view; broken/as-const-assign.mts: TS2540 `Cannot assign to
+   'retries' because it is a read-only property.` Use `Object.freeze` for run time
+   (Section 1.3.6).
+8. Does the brand exist at run time? No: brand.mts prints `string {"order":"o-1"}
+   false` (typeof, JSON.stringify, `"__brand" in Object(order)`).
+9. Why not simply write `as Row`? It checks nothing: assertions.mts prints `string 121`
+   (quantity stays text, `+ 1` concatenates). Narrow an `unknown` instead:
+   supplier-row.mts prints `{"ok":false,"reason":"quantity must be a number"}`.
+10. Can callers use the implementation signature? No: only overload signatures are
+   visible. broken/overload-impl-call.mts: `size(value)` with `string | readonly
+   string[]` gives TS2769 `No overload matches this call.` (indented lines: neither
+   overload accepts the union); fix: a third overload taking the union
+   (find-orders-union.mts) or narrowing first.
