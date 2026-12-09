@@ -6166,3 +6166,15 @@ cheat sheet and further reading; 1.10.15 Answer Key.
   plan's "not a Route" wording, which does not occur.
 - Fixtures: `examples/3.1/broken/two-roots`, `examples/3.1/broken/missing-default`,
   `examples/3.1/broken/ts-page`.
+
+## 2026-12-09 — Section 1.10.6 (any, unknown, assertions and satisfies)
+
+- The planned one-table comparison of the five forms was left out for the 460-word
+  ceiling; each form is defined in the opening paragraphs and shown in a run.
+- The plan's "annotation loses which keys exist" wording does not hold for
+  `Record<Status, ...>` (all keys stay known). The annotation-versus-`satisfies`
+  example uses value types instead (`Width` is `string | number`): the annotation keeps
+  `Width`, `satisfies` keeps `number` (reveal output in the section).
+- `Object.create(proto)` is shown with reveal (`any`) and the annotated-`row` acceptance
+  uses the `JSON.parse` result; the glossary `Object.create` row has no "Chapter 1.10"
+  text to change (grep).
