@@ -6203,3 +6203,35 @@ folders). Red results for starters and the union-overload probe live in
 examples/1.10/solutions/broken/ (own tsconfig; excluded from `npm run typecheck:examples`
 by the new `"*/solutions/broken/**"` entry in examples/tsconfig.json, as for quiz/broken).
 Test runs are pasted with `sed` removing durations; every command run twice, identical.
+
+## 2026-12-09 — Chapter 1.10 review resolutions
+
+Decided by the orchestrator for the author (reviews/chapter-1.10.md, "Resolved").
+
+- A: the 1.10.9 mid-lab outputs (step 4's two errors, step 6's 56 errors) stay as they
+  are. Step 6 gains a recipe, verified 2026-12-09 in a scratch clone of the finished tree
+  (56 errors in the same 11 files, first four lines identical): from `acme-orders/`,
+  `git checkout 10e2a42~1 -- ':(glob)src/**/*.test.mts' src/perf/bench-pricing.mts`
+  (10e2a42 is the lab commit; the text says it is for a scratch copy, not the reader's
+  tree). 1.10.9 prose trimmed by 27 words to stay at 517 (ceiling 520).
+- B: each first-use error code gets a one-line explanation as a trailing comment on the
+  error line of its example (comments do not count as prose; output unchanged, columns
+  re-checked by running tsc): TS2322 (let-literal.mts), TS2345 (widening-object.mts),
+  TS7006 (implicit-any.mts), TS7034/TS7005 (empty-array.mts), TS18048
+  (narrowing-closure.mts), TS18047 (typeof-object-null.mts). No ceiling was raised.
+- C: the 1.4.5/1.4.8 promise ("a computed string needs a type assertion") is kept in
+  Section 1.10.8 with examples/1.10/computed-string.mts and its broken twin (tsc TS2769
+  without the assertion, `1.05` with it); 1.10.8 prose 419 (ceiling 420). The 1.9.x lines
+  that expected the `gc` check of Section 1.9.2 as the narrowing example are not edited
+  (Chapter 1.9 untouched); cross-Part list item for the Part 01 review: in Chapter 1.9,
+  where text says "inside the if TypeScript knows" and the plan expected the Section
+  1.9.2 `gc` example, either point to Section 1.10.4's examples or rewrite the 1.10.4
+  citation.
+- Other review fixes (1-11) applied as listed in the review file: reveal line numbers
+  (1.10.2), line wraps (1.10.4), Object Types citation and saved probe
+  examples/1.10/readonly-compat.mts (1.10.3; arrays are TS4104), no postfix `!` in
+  function-types.mts and a `this` parameter added there (1.10.7; probed with node and
+  tsc), the four `###` subsections of 1.10.7, glosses for Enums, generics and
+  declaration files, the `tsc` flags in 1.10.15, any-unknown.mts cited in quiz answer 2,
+  "stable `createProgram` API" (1.10.2), and the glossary rows `strict`/`strictNullChecks`,
+  `index signature` and `reveal`.

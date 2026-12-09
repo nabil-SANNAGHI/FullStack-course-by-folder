@@ -1,3 +1,3 @@
 // file: examples/1.10/broken/empty-array.mts
-const found = []; // no element type to infer from, and nothing is pushed
+const found = []; // nothing to infer from: TS7034 here, TS7005 at each use (any[])
 console.log(found);

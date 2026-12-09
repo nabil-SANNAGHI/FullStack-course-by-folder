@@ -6,4 +6,4 @@ function setStatus(id: string, status: Status): string {
 }
 
 const draft = { status: "draft" }; // status is inferred as string
-console.log(setStatus("A-1", draft.status));
+console.log(setStatus("A-1", draft.status)); // TS2345: an argument of a wrong type
