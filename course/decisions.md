@@ -6456,3 +6456,13 @@ Answer Key.
   of the element type needs it. `examples/tsconfig.json` excludes `*/exercises/broken/**`.
 - Solutions were throwaway; their sources and real outputs are in the chapter plan
   ("Notes by the 1.11.11 writer") for the 1.11.15 writer to re-create and keep.
+
+## 2026-12-09 — Section 1.11.15 (Answer Key)
+
+- Solutions live in examples/1.11/solutions/; red results against starters are in
+  examples/1.11/solutions/broken/<name>/ (own tsconfig.json, excluded from the root check
+  by `*/solutions/broken/**`). Independent exercises have no starter, so only a green run
+  is shown. `routes-loose/` keeps the only NoInfer claim (run: without it the `"hme"`
+  typo compiles).
+- The answer-key page is generated from a template that runs each command, so every
+  pasted output is a real run.

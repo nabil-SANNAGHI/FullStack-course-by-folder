@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.11.15 / 3.2
+Next: 1.12.1 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -330,6 +330,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.11.12 | book/01-javascript-typescript/1.11.12-interview.md | Interview: 10 questions in `::: interview` callouts (generics vs `any`/`unknown`, inference and explicit type arguments, constraints and `K extends keyof T`, `keyof`/`typeof`/`T[K]`, mapped types with `Partial` and `Readonly`, conditional types and `infer`, distribution, event bus typing, variance with `in`/`out`, when advanced types are a bad idea), each citing saved example files and real compiler output re-run twice; added examples/1.11/interview-empty.mts and examples/1.11/broken/bus-wrong-pair.mts (TS2345 twice); follow-up notes with backing files recorded in the chapter plan for 1.11.15; 773 prose words (ceiling 990); no NoInfer claim; terms: none |
 | 2026-12-09 | 1.11.13 | book/01-javascript-typescript/1.11.13-quiz.md | Self-check quiz: 9 questions (102 prose words); code in examples/1.11/quiz/ (q1-inference.mts, q5-conditional.mts, quiz/broken/q8-variance.mts with its own tsconfig.json, q6-typo-at-runtime.mts as answer backing); each run twice; real outputs and answer notes in course/plans/chapter-1.11.md (Quiz answer notes). No terms defined. |
 | 2026-12-09 | 1.11.14 | book/01-javascript-typescript/1.11.14-summary.md | Summary, cheat sheet (examples/1.11/cheat-sheet.mts: nine rules, 20 `Equal` type tests, 4 `@ts-expect-error` lines (TS2345 x3, TS2589 for `Count<1000>`; `Count<999>` compiles), `NoInfer` claim only as run: `setStatus(["draft", "placed"], "shipped")` is TS2345; run twice, identical) and examples/1.11/broken/cheat-sheet-errors.mts (tsc capture, run twice, identical); further reading: all 14 URLs and 3 anchors (4.7 variance, 5.0 const, 5.4 NoInfer) returned HTTP 200 on 2026-12-09, none substituted; ~150 prose words (ceiling 190); terms: none |
+| 2026-12-09 | 1.11.15 | book/01-javascript-typescript/1.11.15-answer-key.md | Answer key: nine quiz answers, six exercise solutions, ten interview follow-ups; 730 prose words (plan 700-770). Solutions re-created from the chapter plan under examples/1.11/solutions/ (ex-pluck/, ex-result-helpers/, ex-route-table/, ex-deep-types/ as folders; ex-order-types and ex-event-names as files; each with a `.test.mts`; 11 tests pass, long lines re-wrapped to 90; `npm run typecheck:examples` ok). Red checks in solutions/broken/{pluck,helpers,deep,routes}/ (starter module + solution test, own tsconfig.json; output identical to the plan's notes) and solutions/broken/routes-loose/ (solution minus `NoInfer`: only the `hme` `@ts-expect-error` goes unused, TS2578 at line 23; this is the only NoInfer claim). Starter of Challenge 1 shown from exercises/broken/ex-deep-types. Quiz Q2 quotes only the TS2339 line, Q7 shows only the two reveal lines (no claim about a mutable constraint: 1.11.8 notes `<const T extends string[]>` printed a tuple on 6.0.3), variance TS2322 ends in `'{ bark(): string; }'`. Page generated from a template that runs every command; two generations identical. check-book and check-refs ok; no terms. Chapter 1.11 is drafted; its review (including the 1.11.8 unwrapOr/NoInfer correction) is pending. |
 
 ## Chapters
 
@@ -350,7 +351,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.8 | Modules: ESM, CommonJS & Bundling | complete |
 | 1.9 | Memory, Garbage Collection & Runtime Performance | complete |
 | 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | complete |
-| 1.11 | Generics & Type-Level Programming | in progress |
+| 1.11 | Generics & Type-Level Programming | drafted |
 | 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | not started |
 
 ### Part 02 — React
