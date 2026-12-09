@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.10.5 / 3.2
+Next: 1.10.6 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -304,6 +304,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.10.2 | book/01-javascript-typescript/1.10.02-types-and-inference.md | Static type, `tsc` message anatomy, type annotation and inference, type erasure (erased-types: node prints `12 string`, tsc TS2322), literal type, widening, `as const`, implicit `any` (TS7006), empty array (TS7034/TS7005), `strict` and `strictNullChecks` glossed, 6.0 `strict` default version note; examples/1.10 (tools/reveal.mts, inference.mts, widening-fixed.mts, broken/ with tsconfig.json); 464 prose words (ceiling 480); chapter running total 793 |
 | 2026-12-09 | 1.10.3 | book/01-javascript-typescript/1.10.03-structural-typing.md | Structural typing, assignable, object type, `interface` vs `type`, optional and `readonly` properties, excess property check (TS2353), tuple (TS2322 with `grep -A 1` gloss), nominal typing (`#private` class, TS2741), TS2540; examples/1.10 (structural.mts, order-shapes.mts, broken/excess-property, tuple-length, readonly-property, nominal-class); 441 prose words (ceiling 480); chapter running total 1,234 |
 | 2026-12-09 | 1.10.4 | book/01-javascript-typescript/1.10.04-unions-and-narrowing.md | Union type, intersection type, narrowing and control-flow analysis (built-in checks only; type guard named, Chapter 1.12), TS2339 with `grep -A 1`, reveal output for `===`, `typeof`, `in`, `Array.isArray`, `instanceof`; aliased condition and closure narrowing (TS18048), intersection conflict (TS2322), `typeof null` (TS18047); examples/1.10 (narrowing.mts, query-params.mts, narrowing-aliased.mts, broken/union-member, intersection-conflict, narrowing-closure, typeof-object-null); 420 prose words (ceiling 460) |
+| 2026-12-09 | 1.10.5 | book/01-javascript-typescript/1.10.05-discriminated-unions.md | Discriminated union and discriminant (`kind`, `ok`, `status`), `never`, exhaustiveness check with `assertNever` (TS2345; `never` variable TS2322; missing return TS2366), `switch`/`default`, `PromiseSettledResult`, `Promise<never>`, `reveal([])` is `never[]` (1.4.3 claim holds), impossible states, `default` hides a new state; examples/1.10 (discriminated.mts, never-where.mts, settled-status.mts, order-lifecycle.mts, impossible-states.mts, clinic-default-hides.mts, broken/exhaustive-missing-case, exhaustive-never-var, missing-return); each run on Node.js 26.14.0; 423 prose words (ceiling 440); chapter running total 2,077 |
 
 ## Chapters
 
