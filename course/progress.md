@@ -306,7 +306,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.7 | Error Handling, Cancellation & Resource Management | complete |
 | 1.8 | Modules: ESM, CommonJS & Bundling | complete |
 | 1.9 | Memory, Garbage Collection & Runtime Performance | complete |
-| 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | planned |
+| 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | in progress |
 | 1.11 | Generics & Type-Level Programming | not started |
 | 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | not started |
 

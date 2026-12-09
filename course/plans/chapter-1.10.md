@@ -1,6 +1,6 @@
 # Chapter 1.10 Plan — TypeScript Foundations: Structural Typing, Inference & Narrowing
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-09)
 
 Written 2026-12-09. Binding for sections 1.10.1-1.10.15. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3 including its contested-ownership notes,
