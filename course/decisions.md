@@ -6396,3 +6396,19 @@ Answer Key.
   than printed `Partial`/`Required`/`Readonly` reveals. examples/1.11/ gained mapped.mts,
   order-types.mts, omit-union.mts, broken/mapped-key.mts and broken/pick-missing.mts.
 - `readonly-write` probe (TS2540) was run and deleted; not cited.
+
+## 2026-12-09 Section 1.11.7 (template literal and recursive types)
+
+- Written at 421 prose words (ceiling 430). Dropped to fit: the TS2590 what-if (probed:
+  a template of seven 0-9 blanks, ten million members, prints TS2590 "Expression
+  produces a union type that is too complex to represent"; no limit number is claimed),
+  the Map half of the `DeepReadonly` what-if (probed in a scratch file: `get` is also
+  TS2349) and `Getters` prose. examples/1.11/ gained template.mts, recursive.mts,
+  broken/event-name.mts, broken/json-undefined.mts, broken/deep-readonly.mts and
+  broken/deep.mts.
+- Probes that agreed with the plan: `Count<999>` compiles and `Count<1000>` is TS2589 on
+  6.0.3; `Paths`, `Split`, `Getters` and the six-member union printed as planned.
+  New: the `EventName` union prints as `"order.placed" | "order.draft" | "order.shipped"`
+  (the compiler's order, not the source order); `DeepReadonly` over `Date` leaves
+  `getTime` uncallable (TS2349 with one indented line).
+

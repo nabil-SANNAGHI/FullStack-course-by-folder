@@ -1378,3 +1378,13 @@ ran, the counts of runs, the probes that disagreed with this plan, and the gloss
 rows it added or changed. The three lists "Exercise solution notes (1.11.11)",
 "Interview follow-up notes (1.11.12)" and "Quiz answer notes (1.11.13)" are added here
 by the writers of those sections.)
+
+### Notes by the 1.11.7 writer
+
+- Ran template.mts and recursive.mts (each twice, identical output), the reveal tool on
+  both, and four captures from broken/ (event-name, json-undefined, deep-readonly,
+  deep). Probes that differed from the plan: `EventName` prints in the compiler's
+  order; TS2590 printed but is not shown (ceiling); `DeepReadonly<Date>` breaks methods.
+- Glossary rows added: template literal type; recursive type (tail position,
+  accumulator); `Uppercase`, `Lowercase`, `Capitalize`, `Uncapitalize`.
+
