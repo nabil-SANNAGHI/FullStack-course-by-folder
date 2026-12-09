@@ -6178,3 +6178,9 @@ cheat sheet and further reading; 1.10.15 Answer Key.
 - `Object.create(proto)` is shown with reveal (`any`) and the annotated-`row` acceptance
   uses the `JSON.parse` result; the glossary `Object.create` row has no "Chapter 1.10"
   text to change (grep).
+
+2026-12-09 Section 1.10.8 (branded types): `unique symbol` brands and a generic `Brand<T, B>`
+helper are not named (word ceiling 420); Zod `.brand()` verified on zod.dev/api and named
+with Chapter 1.12. Plan items left out for the ceiling: Array/spread what-ifs and the
+`brand-erased.mts` file (the erased facts print from brand.mts). `@ts-ignore` is named
+once, with the TypeScript 3.9 release-notes reason (read 2026-12-09).
