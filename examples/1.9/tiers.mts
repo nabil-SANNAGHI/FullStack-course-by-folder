@@ -22,5 +22,5 @@ for (let i = 0; i < 1_000; i += 1) {
 }
 
 let total = 0;
-for (let call = 0; call < 200; call += 1) total = run(lines);
+for (let call = 0; call < 2_000; call += 1) total = run(lines);
 console.log("total:", total);

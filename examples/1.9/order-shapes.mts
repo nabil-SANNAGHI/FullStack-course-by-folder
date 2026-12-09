@@ -51,7 +51,7 @@ const noted: ImportRow = { id: "B-1", totalMinor: 100, note: "leave at the door"
 const imported = plain.map(importOrder);
 const made = plain.map(makeOrder);
 let total = 0;
-for (let i = 0; i < 300; i += 1) total = sumImported(imported) + sumMade(made);
+for (let i = 0; i < 3_000; i += 1) total = sumImported(imported) + sumMade(made);
 // The first order with a note arrives after both functions were optimized.
 total = sumImported([...imported, importOrder(noted)]);
 total += sumMade([...made, makeOrder(noted)]);

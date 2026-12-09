@@ -5913,3 +5913,24 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   goes to stderr with a process id); the test's copy is removed by the `grep` filter.
 - The structuredClone demo printed `true` in ten runs (with and without
   `--expose-gc`); three `--times` runs gave ratios 752-767, so "at least 10x" holds.
+
+## 2026-12-04 — Chapter 1.9 review
+
+- Findings 1-9 of reviews/chapter-1.9.md applied. tiers.mts runs `run` 2,000 times and
+  its capture drops the `reason:` line (`hot and stable` is still shown by
+  deopt-shape.mts); order-shapes.mts loops 3,000 times. Both captures identical in 40
+  of 40 runs, checked twice.
+- Amends the 2026-12-03 Section 1.9.8 entry: the clinic's `// excerpt:` blocks are now
+  verbatim line ranges of the fixed files (decision 2026-12-02, 1.3.14), not unindented
+  lines under an "inside ...'s loop" comment.
+- Review item 10 (decided by the orchestrator for the author): the two claims without a
+  saved run get saved, unshown examples instead of being dropped.
+  examples/1.9/shape-no-delete.mts backs "without the `delete`, no line" (1.9.5, 1.9.13
+  follow-up 9; `grep -c deoptimiz` prints 0 in ten runs while `--trace-opt` shows both
+  functions optimized); examples/1.9/clinic-unsubscribe-let.mts backs "a `let` set to
+  `undefined` also frees the data" (1.9.8; `true` in ten runs). This supersedes the
+  2026-12-04 1.9.13 note that cited Section 1.9.5's prose and the 2026-12-03 1.9.8 note
+  that kept the probe in prose only. Output is not pasted (word ceilings).
+- Review item 11: 1.9.7 no longer quotes the machine-specific "71 to 80 times faster";
+  it says the bench prints `true` for "at least 10x faster" in every run and that the
+  exact ratio varies by machine.
