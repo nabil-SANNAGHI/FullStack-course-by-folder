@@ -1399,3 +1399,375 @@ by the writers of those sections.)
 - The lab cites the clinic (1.11.10) once, for item 3 (`announce` with a computed name).
   Item 2 (the `object` constraint against `Record<string, unknown>`) is explained in
   one clause in Step 4 and left to the clinic for the error text.
+
+### Notes by the 1.11.11 writer
+
+Exercise solution notes (1.11.11). Files kept: the starters under examples/1.11/exercises/
+and the new exclude entry `"*/exercises/broken/**"` in examples/tsconfig.json
+(`npm run typecheck:examples` passes with it). The solutions and their tests were
+throwaway (the task said delete them); the 1.11.15 writer re-creates them from the
+sources below under examples/1.11/solutions/ (module and test pairs, the folder layout
+below), runs them, and keeps them. Deviations from the plan, all in the starters: Guided
+1, Guided 2 and Challenge 2 are folders (`ex-pluck/`, `ex-result-helpers/`,
+`ex-route-table/`) with a print-free module and a `*-demo.mts`, so a test never imports a
+module that prints; Challenge 2 uses a separate `menu(names, active)` for `NoInfer`
+because probing showed `pathFor(routes, name: keyof R, default: keyof R)` rejects a typo
+even without `NoInfer` (R is fixed by `routes`); `menu` with `Name` inferred from the list
+and the default accepts "hme" without `NoInfer` (verified red/green below). Independent 1
+uses `OrderLine` and `StatusCount` besides draft and patch, because the plan's four types
+would only repeat Section 1.11.6's order-types.mts. Starter demos (run twice, identical):
+ex-pluck `[ 'A-1', 'A-2' ]` then `[ undefined, undefined ]`; ex-result-helpers
+`{ ok: true, value: 20 }` then `{ ok: false, error: '3 is odd' }`; ex-route-table `/ /orders`,
+`undefined`, `{ names: [ 'home', 'orders' ], active: 'hme' }`. Probes: `DeepPartial` with
+`[K in keyof T]?` alone turns array elements into `X | undefined` (reveal), so the fix has
+an array branch; `Extract<keyof T, string>` (the starter's form) is not homomorphic, so
+it does not distribute over `| null` (TS2322) and `lines` compiles silently as an object
+with array-method keys; `Ancestors` on a self-referencing `Folder` is TS2589 (one error,
+at uses.mts line 8); without `const` the `routes.home` type test fails, without
+`NoInfer` the `menu(..., "hme")` `@ts-expect-error` is unused (TS2578).
+
+Starter errors, reproducible from the finished tree (`npx tsc -p
+examples/1.11/exercises/broken/ex-deep-types | fold -s -w 90`, 2 lines of 2 errors):
+
+```text
+examples/1.11/exercises/broken/ex-deep-types/uses.mts(5,48): error TS2322: Type 'null' is
+not assignable to type 'DeepPartial<{ city: string; zip: string; } | null> | undefined'.
+examples/1.11/exercises/broken/ex-deep-types/uses.mts(8,21): error TS2589: Type
+instantiation is excessively deep and possibly infinite.
+```
+
+Red recipe for the others: `mkdir examples/1.11/solutions/broken/<n>` with a tsconfig.json
+(`extends ../../../../tsconfig.json`, include `*.mts`, exclude `[]`; the folder is already
+excluded from the root check by `*/solutions/broken/**`), copy the starter module and the
+solution test into it, `npx tsc -p` it. Real output (line numbers of the tests below):
+
+    -- pluck
+    examples/1.11/solutions/broken/pluck/pluck.test.mts(21,9): error TS2322: Type 'true' is
+    not assignable to type 'false'.
+    examples/1.11/solutions/broken/pluck/pluck.test.mts(22,9): error TS2322: Type 'true' is
+    not assignable to type 'false'.
+    examples/1.11/solutions/broken/pluck/pluck.test.mts(23,3): error TS2578: Unused
+    '@ts-expect-error' directive.
+    -- deep
+    examples/1.11/solutions/broken/deep/types.test.mts(9,9): error TS2322: Type 'true' is not
+    assignable to type 'false'.
+    examples/1.11/solutions/broken/deep/types.test.mts(17,43): error TS2322: Type 'null' is
+    not assignable to type 'DeepPartial<{ city: string; zip: string; } | null> | undefined'.
+    examples/1.11/solutions/broken/deep/types.test.mts(23,9): error TS2322: Type 'true' is
+    not assignable to type 'false'.
+    examples/1.11/solutions/broken/deep/types.test.mts(27,17): error TS2589: Type
+    instantiation is excessively deep and possibly infinite.
+    -- rh
+    examples/1.11/solutions/broken/rh/helpers.test.mts(4,10): error TS2305: Module
+    '"./helpers.mts"' has no exported member 'all'.
+    examples/1.11/solutions/broken/rh/helpers.test.mts(4,20): error TS2305: Module
+    '"./helpers.mts"' has no exported member 'mapError'.
+    examples/1.11/solutions/broken/rh/helpers.test.mts(14,40): error TS7006: Parameter 'e'
+    implicitly has an 'any' type.
+    examples/1.11/solutions/broken/rh/helpers.test.mts(26,36): error TS7006: Parameter 'e'
+    implicitly has an 'any' type.
+    -- route
+    examples/1.11/solutions/broken/route/routes.test.mts(18,9): error TS2322: Type 'true' is
+    not assignable to type 'false'.
+    examples/1.11/solutions/broken/route/routes.test.mts(20,9): error TS2322: Type 'true' is
+    not assignable to type 'false'.
+    examples/1.11/solutions/broken/route/routes.test.mts(21,3): error TS2578: Unused
+    '@ts-expect-error' directive.
+    examples/1.11/solutions/broken/route/routes.test.mts(23,3): error TS2578: Unused
+    '@ts-expect-error' directive.
+
+Green: all six test files pass twice (pluck 2, helpers 3, routes 2, deep types 2, order types 1, event names 1 tests); `npm run typecheck:examples` ok. Solution sources (top comment is the file header):
+
+```ts
+// file: examples/1.11/solutions/ex-pluck/pluck.mts
+export function pluck<T, K extends keyof T>(rows: readonly T[], key: K): T[K][] {
+  return rows.map((row) => row[key]);
+}
+```
+
+```ts
+// file: examples/1.11/solutions/ex-pluck/pluck.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { pluck } from "./pluck.mts";
+
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
+const orders = [
+  { id: "A-1", total: 1250 },
+  { id: "A-2", total: 400 },
+];
+
+test("pluck returns one property of every row", () => {
+  assert.deepEqual(pluck(orders, "id"), ["A-1", "A-2"]);
+  assert.deepEqual(pluck(orders, "total"), [1250, 400]);
+});
+
+test("type tests: the result type follows the key", () => {
+  const ids = pluck(orders, "id");
+  const totals = pluck(orders, "total");
+  const idsAreStrings: Equal<typeof ids, string[]> = true;
+  const totalsAreNumbers: Equal<typeof totals, number[]> = true;
+  // @ts-expect-error "totl" is not a key of the rows
+  const typo = pluck(orders, "totl");
+  assert.equal([idsAreStrings, totalsAreNumbers, typo].length, 3);
+});
+```
+
+```ts
+// file: examples/1.11/solutions/ex-result-helpers/helpers.mts
+export type Ok<T> = { readonly ok: true; readonly value: T };
+export type Err<E> = { readonly ok: false; readonly error: E };
+export type Result<T, E = Error> = Ok<T> | Err<E>;
+
+export function ok<T>(value: T): Ok<T> {
+  return { ok: true, value };
+}
+
+export function err<E>(error: E): Err<E> {
+  return { ok: false, error };
+}
+
+export function map<T, U, E>(
+  result: Result<T, E>,
+  change: (value: T) => U,
+): Result<U, E> {
+  return result.ok ? ok(change(result.value)) : result;
+}
+
+// Changes the error of an Err; an Ok passes through untouched.
+export function mapError<T, E, F>(
+  result: Result<T, E>,
+  change: (error: E) => F,
+): Result<T, F> {
+  return result.ok ? result : err(change(result.error));
+}
+
+// All values, or the first error.
+export function all<T, E>(results: readonly Result<T, E>[]): Result<T[], E> {
+  const values: T[] = [];
+  for (const result of results) {
+    if (!result.ok) return result;
+    values.push(result.value);
+  }
+  return ok(values);
+}
+```
+
+```ts
+// file: examples/1.11/solutions/ex-result-helpers/helpers.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { all, err, mapError, ok } from "./helpers.mts";
+import type { Result } from "./helpers.mts";
+
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
+function parse(text: string): Result<number, string> {
+  return text === "1" ? ok(1) : err("bad");
+}
+
+test("mapError changes only an error", () => {
+  assert.deepEqual(mapError(err("x"), (e) => e.length), err(1));
+  assert.deepEqual(mapError(ok(5), (e: string) => e.length), ok(5));
+});
+
+test("all collects values and the first error wins", () => {
+  assert.deepEqual(all([ok(1), ok(2)]), ok([1, 2]));
+  assert.deepEqual(all([ok(1), err("a"), err("b")]), err("a"));
+  assert.deepEqual(all([]), ok([]));
+});
+
+test("type tests: the error and value types move", () => {
+  const input = parse("1");
+  const lengths = mapError(input, (e) => e.length);
+  const together = all([input, input]);
+  const f: Equal<typeof lengths, Result<number, number>> = true;
+  const g: Equal<typeof together, Result<number[], string>> = true;
+  assert.equal([f, g].length, 2);
+});
+```
+
+```ts
+// file: examples/1.11/solutions/ex-order-types.mts
+export type Status = "draft" | "placed" | "shipped";
+export type Order = {
+  id: string;
+  tenantId: string;
+  status: Status;
+  note?: string;
+  lines: { sku: string; quantity: number }[];
+};
+
+export type OrderDraft = Omit<Order, "id" | "status">;
+export type OrderPatch = Partial<Omit<Order, "id">>;
+export type OrderLine = Order["lines"][number];
+export type StatusCount = Record<Status, number>;
+```
+
+```ts
+// file: examples/1.11/solutions/ex-order-types.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { OrderDraft, OrderLine, OrderPatch, StatusCount } from "./ex-order-types.mts";
+
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
+test("type tests: each type has the expected shape", () => {
+  const draft: Equal<
+    OrderDraft,
+    { tenantId: string; note?: string; lines: { sku: string; quantity: number }[] }
+  > = true;
+  const line: Equal<OrderLine, { sku: string; quantity: number }> = true;
+  const counts: Equal<
+    StatusCount,
+    { draft: number; placed: number; shipped: number }
+  > = true;
+  const patch: OrderPatch = { status: "placed" };
+  // @ts-expect-error a patch may not change the id
+  const withId: OrderPatch = { id: "A-2" };
+  // @ts-expect-error every status needs a count
+  const partial: StatusCount = { draft: 1, placed: 0 };
+  assert.equal([draft, line, counts, patch, withId, partial].length, 6);
+});
+```
+
+```ts
+// file: examples/1.11/solutions/ex-event-names.mts
+export type EventName<Entity extends string, Action extends string> =
+  `${Entity}.${Action}`;
+
+export type Handlers<Actions extends string> = {
+  [A in Actions as `on${Capitalize<A>}`]: () => void;
+};
+
+export type Namespace<N extends string> = N extends `${infer Head}.${string}`
+  ? Head
+  : N;
+```
+
+```ts
+// file: examples/1.11/solutions/ex-event-names.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { EventName, Handlers, Namespace } from "./ex-event-names.mts";
+
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
+test("type tests: names, handlers and namespaces", () => {
+  const names: Equal<
+    EventName<"order", "placed" | "shipped">,
+    "order.placed" | "order.shipped"
+  > = true;
+  const handlers: Equal<
+    Handlers<"placed" | "shipped">,
+    { onPlaced: () => void; onShipped: () => void }
+  > = true;
+  const one: Equal<Namespace<"order.placed">, "order"> = true;
+  const many: Equal<Namespace<"order.placed" | "invoice.paid">, "order" | "invoice"> = true;
+  const plain: Equal<Namespace<"plain">, "plain"> = true;
+  // @ts-expect-error "shiped" is a typo
+  const typo: EventName<"order", "placed" | "shipped"> = "order.shiped";
+  assert.equal([names, handlers, one, many, plain, typo].length, 6);
+});
+```
+
+```ts
+// file: examples/1.11/solutions/ex-deep-types/types.mts
+export type Order = {
+  id: string;
+  lines: { sku: string; quantity: number }[];
+  shipTo: { city: string; zip: string } | null;
+};
+
+// A conditional on a bare T is checked per union member, so `| null` survives.
+// Arrays are handled first: an optional mark on array elements would add `undefined`.
+export type DeepPartial<T> = T extends (infer E)[]
+  ? DeepPartial<E>[]
+  : T extends object
+    ? { [K in keyof T]?: DeepPartial<T[K]> }
+    : T;
+
+export type Folder = { name: string; parent: Folder };
+
+// Seen counts the steps taken; the recursion stops after three.
+export type Ancestors<T, Seen extends unknown[] = []> = Seen["length"] extends 3
+  ? []
+  : T extends { parent: infer P }
+    ? [T, ...Ancestors<P, [...Seen, 0]>]
+    : [];
+```
+
+```ts
+// file: examples/1.11/solutions/ex-deep-types/types.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { Ancestors, DeepPartial, Folder, Order } from "./types.mts";
+
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
+test("type tests: partial at every depth", () => {
+  const whole: Equal<
+    DeepPartial<Order>,
+    {
+      id?: string;
+      lines?: { sku?: string; quantity?: number }[];
+      shipTo?: { city?: string; zip?: string } | null;
+    }
+  > = true;
+  const noAddress: DeepPartial<Order> = { shipTo: null };
+  const oneLine: DeepPartial<Order> = { lines: [{ sku: "MUG" }] };
+  assert.equal([whole, noAddress, oneLine].length, 3);
+});
+
+test("type tests: the chain stops", () => {
+  const chain: Equal<Ancestors<Folder>, [Folder, Folder, Folder]> = true;
+  const leaf: Equal<Ancestors<{ name: string; parent: { name: string } }>, [
+    { name: string; parent: { name: string } },
+  ]> = true;
+  assert.equal([chain, leaf].length, 2);
+});
+```
+
+```ts
+// file: examples/1.11/solutions/ex-route-table/routes.mts
+export function defineRoutes<const R extends Record<string, string>>(routes: R): R {
+  return routes;
+}
+
+export function menu<Name extends string>(
+  names: readonly Name[],
+  active: NoInfer<Name>,
+): { names: readonly Name[]; active: Name } {
+  return { names, active };
+}
+```
+
+```ts
+// file: examples/1.11/solutions/ex-route-table/routes.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { defineRoutes, menu } from "./routes.mts";
+
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
+const routes = defineRoutes({ home: "/", orders: "/orders" });
+
+test("menu keeps the names and the active one", () => {
+  assert.deepEqual(menu(["home", "orders"], "orders"), {
+    names: ["home", "orders"],
+    active: "orders",
+  });
+});
+
+test("type tests: names and paths are literal types", () => {
+  const home: Equal<typeof routes.home, "/"> = true;
+  const bar = menu(["home", "orders"], "orders");
+  const active: Equal<typeof bar.active, "home" | "orders"> = true;
+  // @ts-expect-error "ordrs" is not a route name
+  const missing = routes.ordrs;
+  // @ts-expect-error the active name must be in the list
+  const typo = menu(["home", "orders"], "hme");
+  assert.equal([home, active, missing, typo].length, 4);
+});
+```

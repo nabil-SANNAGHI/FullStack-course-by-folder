@@ -6445,3 +6445,14 @@ Answer Key.
   the `@ts-expect-error` lines) is reproducible from the finished tree.
 - Glossary rows "Result type", "LRU cache" and "function composition" now point to
   Sections 1.11.3 and 1.11.9; no new terms.
+
+## 2026-12-09: Section 1.11.11 exercise starters
+
+- Guided 1, Guided 2 and Challenge 2 starters are folders with a print-free module and a
+  `*-demo.mts`, so a solution test never imports a module that prints (decision
+  2026-12-02). Challenge 2 pairs `defineRoutes` (`const` type parameter) with a new
+  `menu(names, active)` for `NoInfer`: probing showed `name: keyof R` plus a default of the
+  same type rejects a typo even without `NoInfer`, whereas a list of names plus a default
+  of the element type needs it. `examples/tsconfig.json` excludes `*/exercises/broken/**`.
+- Solutions were throwaway; their sources and real outputs are in the chapter plan
+  ("Notes by the 1.11.11 writer") for the 1.11.15 writer to re-create and keep.
