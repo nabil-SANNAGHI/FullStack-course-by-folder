@@ -142,6 +142,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.9.12 Summary, cheat sheet and further reading (summary) -> 1.9.12-summary.md
   - 1.9.13 Answer Key (answer key) -> 1.9.13-answer-key.md
 - 1.10 TypeScript Foundations: Structural Typing, Inference & Narrowing
+  - 1.10.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.10.01-why-this-matters.md
+  - 1.10.2 Static types, annotations and inference (core) -> 1.10.02-types-and-inference.md
+  - 1.10.3 Structural typing, object types and tuples (core) -> 1.10.03-structural-typing.md
+  - 1.10.4 Unions, intersections and narrowing (core) -> 1.10.04-unions-and-narrowing.md
+  - 1.10.5 Discriminated unions and exhaustiveness checks (core) -> 1.10.05-discriminated-unions.md
+  - 1.10.6 any, unknown, assertions and satisfies (core) -> 1.10.06-any-unknown-assertions.md
+  - 1.10.7 Function types and overloads (core) -> 1.10.07-function-types-overloads.md
+  - 1.10.8 Branded types: nominal typing by intersection (core) -> 1.10.08-branded-types.md
+  - 1.10.9 Guided lab: branded ids and the order lifecycle (guided lab) -> 1.10.09-lab-ids-order-state.md
+  - 1.10.10 Common mistakes and debugging clinic (debugging clinic) -> 1.10.10-debugging-clinic.md
+  - 1.10.11 Exercises (exercises) -> 1.10.11-exercises.md
+  - 1.10.12 Interview questions (interview) -> 1.10.12-interview.md
+  - 1.10.13 Self-check quiz (quiz) -> 1.10.13-quiz.md
+  - 1.10.14 Summary, cheat sheet and further reading (summary) -> 1.10.14-summary.md
+  - 1.10.15 Answer Key (answer key) -> 1.10.15-answer-key.md
 - 1.11 Generics & Type-Level Programming
 - 1.12 TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation
 

@@ -5934,3 +5934,106 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
 - Review item 11: 1.9.7 no longer quotes the machine-specific "71 to 80 times faster";
   it says the bench prints `true` for "at least 10x faster" in every run and that the
   exact ratio varies by machine.
+
+## 2026-12-09 — Chapter 1.10 plan (approved automatically)
+
+Plan: course/plans/chapter-1.10.md. Sections (book/01-javascript-typescript/): 1.10.1
+Why this matters, objectives and prerequisites; 1.10.2 Static types, annotations and
+inference; 1.10.3 Structural typing, object types and tuples; 1.10.4 Unions,
+intersections and narrowing; 1.10.5 Discriminated unions and exhaustiveness checks;
+1.10.6 any, unknown, assertions and satisfies; 1.10.7 Function types and overloads;
+1.10.8 Branded types: nominal typing by intersection; 1.10.9 Guided lab: branded ids
+and the order lifecycle; 1.10.10 Common mistakes and debugging clinic; 1.10.11
+Exercises; 1.10.12 Interview questions; 1.10.13 Self-check quiz; 1.10.14 Summary,
+cheat sheet and further reading; 1.10.15 Answer Key.
+
+- Default anatomy mapping with seven core sections (15 sections, two more than Chapter
+  1.9) because the Part plan gives this chapter ten term rows; one core section per
+  topic. No deviation from course/plans/part-01.md. Core ceilings are 480, 480, 460,
+  440, 460, 420, 420 (3,160 words) to fit the 6,600 budget; the plan lists the order
+  of cuts if a section does not fit (shorten step 9, then step 8, never the broken-code
+  step). Total ceiling 6,560.
+- Term placement: static type, annotation, inference, widening, literal type and
+  `as const` in 1.10.2; structural typing, excess property check, object types,
+  `interface` vs `type`, optional/`readonly`, tuples in 1.10.3; unions, intersections,
+  narrowing, control-flow analysis in 1.10.4; discriminated unions, `never` and the
+  exhaustiveness check in 1.10.5; `any`, `unknown`, `as`, `!`, `satisfies` in 1.10.6;
+  function types and overloads in 1.10.7; branded types, `@ts-expect-error` and type
+  tests in 1.10.8. Type guards (user-written predicates) and assertion functions stay
+  1.12's, named only; generics, `Record`/utility types, `keyof`/`typeof` types stay
+  1.11's, glossed inline with forward references (the `satisfies Record<Status,
+  string>` examples gloss `Record`).
+- Ownership moves: none. Checked 2026-12-09: no Part 02 glossary row defines a 1.10
+  term (only "action (reducer sense)" uses the words "discriminated union"; there is
+  no row for type guard, narrowing, `never` or structural typing). Section 2.4.7's
+  prose definition of "type guard" and Section 2.3.4's two-sentence explanation of the
+  `never` check keep their text and meaning. Reference fixes: glossary rows "Result
+  type (errors as values)" and "`Object.create`" say "Chapter 1.10" and are changed to
+  section numbers by the 1.10.5 and 1.10.6 writers.
+- Promises: every "Chapter 1.10" citation found on 2026-12-09 (62 hits in 52 files plus
+  two wrapped hits in Section 2.3.4) is mapped to a section in the plan's "Promises"
+  table: 1.1.1 box, 1.2.3, 1.3.3, 1.3.8, 1.3.9, 1.3.13, 1.4.2, 1.4.3, 1.4.4, 1.4.5,
+  1.4.8 (twice), 1.5.3, 1.5.8, 1.6.5, 1.7.4, 1.7.13, 1.7.14, 1.8.4, 1.9.2, 1.9.3,
+  1.9.6, 1.9.7, 1.9.13, acme-orders/src/lib/lru-cache.mts, the matching examples
+  files, and Part 02 (2.1.1, 2.1.4, 2.3.1, 2.3.4, 2.3.5, 2.5.1, 2.8.3). For the Part
+  01 review: turn each "Chapter 1.10" into the section number named in the table; add
+  "(Section 1.10.6)" at the first Part 02 use of `satisfies` (2.2.4, 2.2.6, 2.3.6,
+  2.7.8, 2.8.3, 2.8.7, 2.11.6) and of `as unknown as` (2.1.2, 2.8.4); check Section
+  1.4.3's claim that tsc types `[]` as `never[]` (the 1.10.5 writer probes
+  `reveal([])`).
+- Toolchain: compiler output is the heart of the chapter, so (a) every error message
+  comes from examples/1.10/broken/ (own tsconfig, as 1.9) and is captured with
+  `npx tsc -p examples/1.10/broken | grep -A <n> '<stem>.mts(.*TS<code>' | fold -s
+  -w 90`, where `-A n` prints exactly the message's indented explanation lines (the
+  writer checks the next line is not part of it); (b) inferred and narrowed types are
+  shown with a small tool, examples/1.10/tools/reveal.mts, that uses the compiler API
+  of the installed `typescript` package (`ts.createProgram`, `getTypeChecker`,
+  `getTypeAtLocation`, `typeToString`; present in typescript.d.ts; not documented on
+  typescriptlang.org, so the text cites the package's typings) and prints `line N:
+  <expression>: <type>` for each `reveal(expr)` call (prototype run 2026-12-09, same
+  output twice); (c) type tests use `// @ts-expect-error`, checked by `npm run
+  typecheck` and `npm run typecheck:examples`, while `node --test` runs only the
+  run-time part of a test file.
+- Exercise starters (lesson of review 1.1, item 10, adapted to type-level exercises):
+  every starter in examples/1.10/exercises/ type-checks and runs, so
+  `npm run typecheck:examples` stays green; where the flaw is a type that is too loose,
+  the reader adds the `@ts-expect-error` lines the exercise names and sees tsc go red
+  until the types are tight. Starters: ex-parse-order.mts, ex-refund-state.mts,
+  ex-narrowing-bugs/, ex-satisfies-config/ (four; the independent exercises have none).
+- Lab: creates acme-orders/src/domain/ids.mts (`TenantId`, `OrderId`, `Sku` brands;
+  loose validating constructors, the only `as` assertions of the lab),
+  src/orders/order-state.mts (`OrderState`, `OrderEvent`, `Transition`, `transition`,
+  `describeState`, a `never` check in each switch) and their tests (with type tests);
+  changes order.mts (holds an `OrderState`; `ship` added; `cancel` gains an optional
+  reason; branded ids), order-index.mts, order-number.mts, plus the compile-driven
+  ripple the Part plan's change list does not name (pricing.mts `PricedLine.sku`,
+  import-orders.mts boundary, src/index.mts exports of the three constructors and
+  types, bench-pricing.mts, and about a dozen tests; the public export list in
+  src/index.test.mts is updated). Prototype 2026-12-09, deleted: ids.mts and
+  order-state.mts type-check; `npm test` 194 with a two-test draft (baseline 192);
+  branding `Order.id`, `Order.tenantId` and `PricedLine.sku` alone gave 29 errors in 10
+  files, and 56 errors in 11 test/bench files once order-index.mts, order-number.mts
+  and import-orders.mts followed (none in other source files). A strict id pattern was
+  tried and rejected: existing tests use ids with spaces, quotes and a line break (a
+  CSV test), and format rules are Chapter 1.12's schema work. Note for the 1.11 plan:
+  `Transition` is the concrete Result of Section 1.7.4 and the three brand
+  constructors repeat one pattern; Chapter 1.11 replaces them with `Result<T, E>` and
+  a `Brand` helper.
+- Budget 6,560 prose words (Part plan 6,600): 1.10.1 340, core 3,160, lab 520, clinic
+  300, exercises 230, interview 990 (10 questions, 72-78-word answers), quiz 130,
+  summary 190, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions (checked 2026-12-09, typescriptlang.org pages "Last updated: Dec 07, 2026",
+  nodejs.org/api/typescript.html): TypeScript 6.0.3 pin stands; `strict` defaults to
+  true since 6.0; `satisfies` 4.9; narrowing preserved in closures 5.4; inferred type
+  predicates 5.5; `erasableSyntaxOnly` 5.8; Node.js type stripping stable since
+  v25.2.0 / v24.12.0. One bullet added to course/versions.md "Runtime facts".
+- Lessons of the Chapter 1.1-1.9 reviews applied: starters for every fix-or-extend
+  exercise; an inline-explanation table covering syntax, compiler codes and jargon
+  (including `grep -A n` and each TS code at first use); later-owned terms only with
+  the allowed line and a forward reference; solution and lab tests never import demo
+  output; quiz and Answer Key cite saved files only; interview answers sized to 1,000
+  words; prose lines at most 90 characters and none starting "1. "; shell notation per
+  GUIDE.md section 3; every tool or package named exists (typescript, node:test; Zod
+  and typescript-eslint named only as forward references, and Zod's `.brand()` only if
+  verified on zod.dev); versions facts verified on the day.
+- Chapter 1.10 status: planned. Next stays 1.10.1.

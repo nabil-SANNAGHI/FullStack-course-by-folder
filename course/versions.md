@@ -70,6 +70,13 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   CLDR 48.0, Unicode 17.0, time zone data 2026e; full ICU is the default build
   (https://nodejs.org/api/intl.html). Temporal is enabled by default since Node.js 26.0.0
   (https://nodejs.org/en/blog/release/v26.0.0).
+- TypeScript 6.0.3 features used in Chapter 1.10 (checked 2026-12-09 on
+  typescriptlang.org release notes; pages show "Last updated: Dec 07, 2026"): `strict`
+  defaults to true since 6.0 (acme-orders sets it explicitly); `satisfies` since 4.9;
+  narrowing preserved in closures after the last assignment since 5.4; inferred type
+  predicates since 5.5; `erasableSyntaxOnly` since 5.8. Node.js type stripping (stable
+  since v25.2.0 and v24.12.0, nodejs.org/api/typescript.html) runs `as`, `satisfies`,
+  `!`, overload signatures and `@ts-expect-error` lines (probe 2026-12-09).
 - Collections and iterators on 26.14.0 (checked 2026-12-02, Chapter 1.5 plan): ES2025
   Set methods and iterator helpers run; `Iterator.concat`, `Map.prototype.getOrInsert`
   and `getOrInsertComputed` exist; `Iterator.prototype.chunks`, `windows`, `includes`,
