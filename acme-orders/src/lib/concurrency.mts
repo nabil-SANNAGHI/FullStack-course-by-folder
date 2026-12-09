@@ -1,21 +1,19 @@
 // file: acme-orders/src/lib/concurrency.mts
 // Calls worker on every item of an async source with at most `limit` calls in flight
-// and returns the results in input order. It works on supplier orders only until
-// Chapter 1.11 makes it work for any item type and drops these imports.
-import type { Order } from "../orders/order.mts";
-import type { SupplierOrder } from "../orders/supplier-feed.mts";
+// and returns the results in input order. Generic since Section 1.11.9: T is the item
+// type and R the result type, both worked out from the arguments.
 
-export async function mapWithLimit(
-  source: AsyncIterable<SupplierOrder>,
+export async function mapWithLimit<T, R>(
+  source: AsyncIterable<T>,
   limit: number,
-  worker: (item: SupplierOrder) => Promise<Order>,
-): Promise<Order[]> {
+  worker: (item: T) => Promise<R>,
+): Promise<R[]> {
   // An async function: this throw rejects the returned promise, it never throws at
   // the call, and the source is never pulled.
   if (!Number.isSafeInteger(limit) || limit < 1) {
     throw new RangeError(`limit must be an integer of at least 1, got ${limit}`);
   }
-  const results: Order[] = [];
+  const results: R[] = [];
   const inFlight = new Set<Promise<void>>(); // one promise per running call
   let failed = false;
   let firstError: unknown;

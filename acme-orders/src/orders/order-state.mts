@@ -1,8 +1,11 @@
 // file: acme-orders/src/orders/order-state.mts
 // The order lifecycle as data (Section 1.10.5): a union of states discriminated by
 // `status`, a union of events discriminated by `type`, and one function, transition,
-// that says what each event does to each state. Concrete types until Chapter 1.11.
+// that says what each event does to each state. The outcome is the generic Result of
+// Section 1.11.9.
 import { ValidationError } from "#lib/errors.mts";
+import { err, ok } from "#lib/result.mts";
+import type { Result } from "#lib/result.mts";
 import type { OrderId } from "../domain/ids.mts";
 
 export type OrderState =
@@ -20,10 +23,8 @@ export type OrderEvent =
   | { readonly type: "ship"; readonly trackingNumber: string }
   | { readonly type: "cancel"; readonly reason: string };
 
-// The Result of Section 1.7.4, discriminated on `ok`.
-export type Transition =
-  | { readonly ok: true; readonly state: OrderState }
-  | { readonly ok: false; readonly error: ValidationError };
+// The Result of Section 1.7.4, now the generic type of Section 1.11.3.
+export type Transition = Result<OrderState, ValidationError>;
 
 // If a case is missing, `value` is not `never` and the call does not compile.
 function assertNever(value: never): never {
@@ -31,13 +32,13 @@ function assertNever(value: never): never {
 }
 
 function accept(state: OrderState): Transition {
-  return { ok: true, state };
+  return ok(state);
 }
 
 // The message keeps the form of Section 1.3.8: "cannot place: order A-1002 is placed".
 function refuse(action: string, state: OrderState): Transition {
   const message = `cannot ${action}: order ${state.id} is ${state.status}`;
-  return { ok: false, error: new ValidationError(message) };
+  return err(new ValidationError(message));
 }
 
 export function transition(state: OrderState, event: OrderEvent): Transition {

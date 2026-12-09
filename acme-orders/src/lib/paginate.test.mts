@@ -5,6 +5,9 @@ import { orderId, tenantId } from "../domain/ids.mts";
 import { OrderIndex } from "../orders/order-index.mts";
 import { Order } from "../orders/order.mts";
 import { pageAt, paginate } from "./paginate.mts";
+import type { Page } from "./paginate.mts";
+
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 
 const orders = ["A-1", "A-2", "A-3", "A-4", "A-5"].map(
   (id) => new Order(orderId(id), tenantId("acme"), "USD"),
@@ -66,4 +69,14 @@ test("the index paginates, and its generator has the iterator helpers", () => {
     .map((order) => order.id)
     .toArray();
   assert.deepEqual(ids, ["A-1", "A-2", "A-4", "A-5"]);
+});
+
+// Section 1.11.9: paginate is generic, so strings work, and the type follows the input.
+test("paginate works for any item type: strings give Page<string>", () => {
+  const pages = [...paginate(["a", "b", "c"], 2)];
+  const first: Page<string> | undefined = pages[0];
+  assert.deepEqual(first?.items, ["a", "b"]);
+  const exact: Equal<typeof pages, Page<string>[]> = true; // type test: harmless to run
+  assert.equal(exact, true);
+  assert.deepEqual(pageAt([10, 20, 30], 2, 2).items, [30]);
 });

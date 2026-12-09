@@ -1388,3 +1388,14 @@ by the writers of those sections.)
 - Glossary rows added: template literal type; recursive type (tail position,
   accumulator); `Uppercase`, `Lowercase`, `Capitalize`, `Uncapitalize`.
 
+### Notes by the 1.11.9 writer
+
+- Probes: `unwrapOr` with a `number` result and fallback `"none"` fails without
+  `NoInfer`; with a `Result<"draft" | "placed", string>` and `"shipped"` it compiles
+  without `NoInfer` and fails with it, so the type test uses the literal union.
+  `PriceList` stays; `new LruCache(2)` errors at four test sites and two benchmark
+  sites (K and V are `unknown`): 12 errors in 4 files in all, with `pipe.test.mts` (TS2305,
+  TS7006 x2) and `order-state.test.mts` (TS2339). 25 new tests (231 in all).
+- The lab cites the clinic (1.11.10) once, for item 3 (`announce` with a computed name).
+  Item 2 (the `object` constraint against `Record<string, unknown>`) is explained in
+  one clause in Step 4 and left to the clinic for the error text.

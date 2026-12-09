@@ -48,7 +48,7 @@ function priceAll(tenants: readonly string[], list: ListFor): number {
 
 function report(name: string, tenants: readonly string[]): void {
   loads = 0;
-  const cache = new LruCache(CAPACITY);
+  const cache = new LruCache<string, PriceList>(CAPACITY);
   priceAll(tenants, (tenant) => cache.getOrLoad(tenant, loadPriceList));
   const distinct = new Set(tenants).size;
   console.log(`${name}: ${tenants.length} lookups, ${distinct} tenants,`,
@@ -75,7 +75,8 @@ function measure(run: () => number, warmup: number, samples: number): number {
 
 const uncachedMs = measure(() => priceAll(skewed, loadPriceList), 3, 9);
 const cachedMs = measure(() => {
-  const cache = new LruCache(CAPACITY); // a cold cache per run: loads included
+  // a cold cache per run: loads included
+  const cache = new LruCache<string, PriceList>(CAPACITY);
   return priceAll(skewed, (tenant) => cache.getOrLoad(tenant, loadPriceList));
 }, 3, 9);
 console.log("skewed, cached at least 10x faster:", uncachedMs >= 10 * cachedMs);

@@ -6,6 +6,8 @@ import { Order } from "../orders/order.mts";
 import type { SupplierOrder } from "../orders/supplier-feed.mts";
 import { mapWithLimit } from "./concurrency.mts";
 
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
 const refs = ["A-1001", "A-1002", "A-1003", "A-1004", "A-1005"];
 const rows: SupplierOrder[] = refs.map((ref) => ({
   ref,
@@ -82,4 +84,15 @@ test("the first failure rejects the whole call and stops pulling", async () => {
   await assert.rejects(done, { message: "store down" });
   assert.deepEqual(handled, ["A-1001", "A-1002"]);
   assert.equal(pulled(), 3); // A-1003 was pulled, then dropped
+});
+
+// Section 1.11.9: T and R are inferred from the arguments: numbers in, strings out.
+test("mapWithLimit works for any types: numbers in, strings out", async () => {
+  async function* numbers(): AsyncGenerator<number, void, undefined> {
+    yield* [1, 2, 3];
+  }
+  const labels = await mapWithLimit(numbers(), 2, async (n) => `n${n}`);
+  assert.deepEqual(labels, ["n1", "n2", "n3"]);
+  const exact: Equal<typeof labels, string[]> = true; // type test: harmless to run
+  assert.equal(exact, true);
 });

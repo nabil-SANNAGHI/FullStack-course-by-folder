@@ -13,9 +13,9 @@ import type { OrderEvent, OrderState } from "./order-state.mts";
 import { subtotalOf } from "./pricing.mts";
 import type { PricedLine } from "./pricing.mts";
 
-// Written out by hand: deriving it from OrderState is Chapter 1.11. The getter below
-// does not compile if the two lists drift apart.
-export type OrderStatus = "draft" | "placed" | "shipped" | "cancelled";
+// Derived from OrderState with an indexed access type (Section 1.11.4): a new state
+// changes this union by itself.
+export type OrderStatus = OrderState["status"];
 
 // Plain data, built fresh by every snapshot() call. Not frozen: the read-only view's
 // get trap returns proxies for nested objects, which a frozen target forbids.
@@ -108,7 +108,7 @@ export class Order {
   #apply(event: OrderEvent): void {
     const result = transition(this.#state, event);
     if (!result.ok) throw result.error;
-    this.#state = result.state;
+    this.#state = result.value;
   }
 
   #assertDraft(action: string): void {
@@ -124,7 +124,7 @@ export type OrderPlugin = (order: OrderSnapshot) => readonly string[];
 // A proxy of a snapshot, not of the instance: the getters would throw on #private
 // reads through a proxy (Section 1.3.7), and the plugin must not reach place().
 export function runPlugin(order: Order, plugin: OrderPlugin): readonly string[] {
-  // the type argument tells TypeScript what the proxy looks like (Chapter 1.11)
+  // the type argument tells TypeScript what the proxy looks like (Section 1.11.3)
   const view = new Proxy<OrderSnapshot>(order.snapshot(), readOnlyHandler);
   return plugin(view);
 }

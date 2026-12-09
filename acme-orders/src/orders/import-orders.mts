@@ -51,7 +51,7 @@ export function toOrder(row: SupplierOrder, id: OrderId): Order {
 
 // The partial-failure report: the orders saved before the stop, and the first
 // failure as the cause.
-export class ImportError extends AppError {
+export class ImportError extends AppError<"IMPORT_STOPPED"> {
   name = "ImportError";
   readonly saved: readonly Order[];
 

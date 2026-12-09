@@ -14,7 +14,7 @@ const cancelled: OrderState = { status: "cancelled", id, reason: "late" };
 // The state an event leads to, or the error message when it is refused.
 function outcome(state: OrderState, event: OrderEvent): OrderState | string {
   const result = transition(state, event);
-  return result.ok ? result.state : result.error.message;
+  return result.ok ? result.value : result.error.message;
 }
 
 test("the legal transitions", () => {

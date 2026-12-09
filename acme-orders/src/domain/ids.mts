@@ -1,38 +1,38 @@
 // file: acme-orders/src/domain/ids.mts
 // Branded ids (Section 1.10.8): a TenantId, an OrderId and a Sku are all text at run
 // time and different types for the compiler, so a swapped argument no longer compiles.
-// The three functions below are the only places in the project that use `as` to make
-// a brand (Section 1.10.6). Each checks the text first. The checks are deliberately
-// loose: they catch blank, padded and absurdly long input, nothing more. Format rules
-// belong to a schema at the boundary (Chapter 1.12), and Chapter 1.11 replaces the
-// three near-identical types with one helper.
+// One generic Brand type (Section 1.11.9) replaces three near-identical types, and
+// makeId below is the only place in the project that uses `as` to make a brand
+// (Section 1.10.6). Each id checks the text first. The checks are deliberately loose:
+// they catch blank, padded and absurdly long input, nothing more. Format rules belong
+// to a schema at the boundary (Chapter 1.12).
 import { ValidationError } from "#lib/errors.mts";
 
-export type TenantId = string & { readonly __brand: "TenantId" };
-export type OrderId = string & { readonly __brand: "OrderId" };
-export type Sku = string & { readonly __brand: "Sku" };
+// Base is the underlying type, Name the label that makes the brand unique.
+export type Brand<Base, Name extends string> = Base & { readonly __brand: Name };
+
+export type TenantId = Brand<string, "TenantId">;
+export type OrderId = Brand<string, "OrderId">;
+export type Sku = Brand<string, "Sku">;
 
 const MAX_LENGTH = 64;
 
-// Returns the text itself or throws; the callers stamp the brand.
-function checked(label: string, raw: string): string {
-  if (raw === "" || raw.trim() !== raw || raw.length > MAX_LENGTH) {
-    throw new ValidationError(
-      `${label} must be 1-${MAX_LENGTH} characters without leading or trailing ` +
-        `spaces, got ${JSON.stringify(raw)}`,
-    );
-  }
-  return raw;
+// Returns a function that checks the text, then stamps the brand named by the type
+// argument. The label only appears in the error message.
+function makeId<Name extends string>(
+  label: string,
+): (raw: string) => Brand<string, Name> {
+  return (raw) => {
+    if (raw === "" || raw.trim() !== raw || raw.length > MAX_LENGTH) {
+      throw new ValidationError(
+        `${label} must be 1-${MAX_LENGTH} characters without leading or trailing ` +
+          `spaces, got ${JSON.stringify(raw)}`,
+      );
+    }
+    return raw as Brand<string, Name>;
+  };
 }
 
-export function tenantId(raw: string): TenantId {
-  return checked("tenant id", raw) as TenantId;
-}
-
-export function orderId(raw: string): OrderId {
-  return checked("order id", raw) as OrderId;
-}
-
-export function sku(raw: string): Sku {
-  return checked("sku", raw) as Sku;
-}
+export const tenantId = makeId<"TenantId">("tenant id");
+export const orderId = makeId<"OrderId">("order id");
+export const sku = makeId<"Sku">("sku");

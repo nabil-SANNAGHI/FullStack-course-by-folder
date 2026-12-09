@@ -7,7 +7,10 @@ import type { Sku } from "../domain/ids.mts";
 import { BASIS_POINTS_PER_UNIT, money, roundHalfEven } from "../domain/money.mts";
 import type { Money } from "../domain/money.mts";
 import { pipe } from "#lib/pipe.mts";
-import type { AmountStep } from "#lib/pipe.mts";
+import type { Step } from "#lib/pipe.mts";
+
+// A step takes an amount in integer minor units and returns a new amount.
+export type AmountStep = Step<number>;
 
 export interface PricedLine {
   readonly sku: Sku;

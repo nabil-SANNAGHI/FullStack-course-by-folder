@@ -6427,3 +6427,21 @@ Answer Key.
 - An `in T` annotation makes method syntax strict (broken/variance-assign.mts TS2322).
 - route-table.mts is not written; `routes` lives in const-param.mts. The Challenge 2
   exercise writer starts from a loose `routes` there.
+
+## 2026-12-09: Section 1.11.9 (lab: Result, a typed event bus and generic utilities)
+
+- `unwrapOr` keeps `fallback: NoInfer<T>` and the type test uses a literal union
+  (`Result<"draft" | "placed", string>` with fallback `"shipped"`): there `NoInfer`
+  matters (removing it makes the `@ts-expect-error` unused, TS2578, probed), unlike the
+  `"none"` for a `Result<number>` case of the 1.11.8 note, which fails either way.
+- Plan prototype followed: `PriceList` stays in lru-cache.mts; `AmountStep` is
+  `Step<number>` in pricing.mts; `pipe` has three overloads plus a rest form;
+  `makeId` holds the only `as`. New tests: 25 (the plan said about 22). `index.mts`
+  exports the values `ok`, `err`, `createOrderEvents`; `build:core` and the CommonJS
+  consumer test pass.
+- The ripple recipe uses the parent commit 437a5a3 (the 1.11.8 commit) and four files.
+- `announce` emits under a computed name; clinic item 3 (1.11.10) must show that a
+  mismatched payload compiles there. The scratch-test command of Step 4 (`sed` deleting
+  the `@ts-expect-error` lines) is reproducible from the finished tree.
+- Glossary rows "Result type", "LRU cache" and "function composition" now point to
+  Sections 1.11.3 and 1.11.9; no new terms.
