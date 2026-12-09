@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.10.7 / 3.2
+Next: 1.10.8 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -306,6 +306,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.10.4 | book/01-javascript-typescript/1.10.04-unions-and-narrowing.md | Union type, intersection type, narrowing and control-flow analysis (built-in checks only; type guard named, Chapter 1.12), TS2339 with `grep -A 1`, reveal output for `===`, `typeof`, `in`, `Array.isArray`, `instanceof`; aliased condition and closure narrowing (TS18048), intersection conflict (TS2322), `typeof null` (TS18047); examples/1.10 (narrowing.mts, query-params.mts, narrowing-aliased.mts, broken/union-member, intersection-conflict, narrowing-closure, typeof-object-null); 420 prose words (ceiling 460) |
 | 2026-12-09 | 1.10.5 | book/01-javascript-typescript/1.10.05-discriminated-unions.md | Discriminated union and discriminant (`kind`, `ok`, `status`), `never`, exhaustiveness check with `assertNever` (TS2345; `never` variable TS2322; missing return TS2366), `switch`/`default`, `PromiseSettledResult`, `Promise<never>`, `reveal([])` is `never[]` (1.4.3 claim holds), impossible states, `default` hides a new state; examples/1.10 (discriminated.mts, never-where.mts, settled-status.mts, order-lifecycle.mts, impossible-states.mts, clinic-default-hides.mts, broken/exhaustive-missing-case, exhaustive-never-var, missing-return); each run on Node.js 26.14.0; 423 prose words (ceiling 440); chapter running total 2,077 |
 | 2026-12-09 | 1.10.6 | book/01-javascript-typescript/1.10.06-any-unknown-assertions.md | Core section, all 9 steps: `any` (implicit against explicit), `unknown`, type assertion `as` (and `as unknown as`), non-null assertion `!`, `satisfies` (`::: version`: TypeScript 4.9, release notes read 2026-12-09); picks up the `JSON.parse`/`Object.create` `any` promises (1.3.3), `unknown` in catch (1.7.3) and the Friday `as Row`; examples/1.10 (any-unknown.mts + reveal, assertions.mts, satisfies.mts + reveal, supplier-row.mts, non-null-crash.mts, broken/assert-wrong TS2352, unknown-use TS18046, satisfies-missing-key TS1360); each run on Node.js 26.14.0 and TypeScript 6.0.3, identical across two runs; typecheck:examples ok; 448 prose words (ceiling 460); chapter running total 2,525 |
+| 2026-12-09 | 1.10.7 | book/01-javascript-typescript/1.10.07-function-types-overloads.md | Core section, all 9 steps: function type, optional/default/rest parameters, `void` callbacks, fewer parameters, parameter check under `strictFunctionTypes` (TS2322, nested lines explained; no variance word), overload and implementation signature, top-to-bottom resolution, TS2769 on a union argument and the third-overload fix, TS2394; ids are plain `string` (brands are 1.10.8); examples/1.10 (function-types.mts, find-orders.mts, overload-order.mts, find-orders-union.mts, broken/function-param, overload-union-arg, overload-no-impl); each run on Node.js 26.14.0 and TypeScript 6.0.3; typecheck:examples ok; 380 prose words (ceiling 420); chapter running total 2,905 |
 
 ## Chapters
 
