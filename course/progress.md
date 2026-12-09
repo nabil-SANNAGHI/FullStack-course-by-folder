@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.11.14 / 3.2
+Next: 1.11.15 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -329,6 +329,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.11.11 | book/01-javascript-typescript/1.11.11-exercises.md | Six exercises (Guided: generic `pluck`, `mapError`/`all`; Independent: derived order types, event-name types; Challenge: broken `DeepPartial`/`Ancestors` with TS2322 and TS2589, `const` + `NoInfer` route table); starters under examples/1.11/exercises/ (ex-pluck, ex-result-helpers, ex-route-table as folders with a print-free module and a demo; broken/ex-deep-types with its own tsconfig.json); added `"*/exercises/broken/**"` to examples/tsconfig.json; every solution written and run in throwaway files (all tests pass twice; red against the starters verified) and recorded with sources in the chapter plan, then deleted; `npm run typecheck:examples` passes; 225 prose words (ceiling 230); terms: none |
 | 2026-12-09 | 1.11.12 | book/01-javascript-typescript/1.11.12-interview.md | Interview: 10 questions in `::: interview` callouts (generics vs `any`/`unknown`, inference and explicit type arguments, constraints and `K extends keyof T`, `keyof`/`typeof`/`T[K]`, mapped types with `Partial` and `Readonly`, conditional types and `infer`, distribution, event bus typing, variance with `in`/`out`, when advanced types are a bad idea), each citing saved example files and real compiler output re-run twice; added examples/1.11/interview-empty.mts and examples/1.11/broken/bus-wrong-pair.mts (TS2345 twice); follow-up notes with backing files recorded in the chapter plan for 1.11.15; 773 prose words (ceiling 990); no NoInfer claim; terms: none |
 | 2026-12-09 | 1.11.13 | book/01-javascript-typescript/1.11.13-quiz.md | Self-check quiz: 9 questions (102 prose words); code in examples/1.11/quiz/ (q1-inference.mts, q5-conditional.mts, quiz/broken/q8-variance.mts with its own tsconfig.json, q6-typo-at-runtime.mts as answer backing); each run twice; real outputs and answer notes in course/plans/chapter-1.11.md (Quiz answer notes). No terms defined. |
+| 2026-12-09 | 1.11.14 | book/01-javascript-typescript/1.11.14-summary.md | Summary, cheat sheet (examples/1.11/cheat-sheet.mts: nine rules, 20 `Equal` type tests, 4 `@ts-expect-error` lines (TS2345 x3, TS2589 for `Count<1000>`; `Count<999>` compiles), `NoInfer` claim only as run: `setStatus(["draft", "placed"], "shipped")` is TS2345; run twice, identical) and examples/1.11/broken/cheat-sheet-errors.mts (tsc capture, run twice, identical); further reading: all 14 URLs and 3 anchors (4.7 variance, 5.0 const, 5.4 NoInfer) returned HTTP 200 on 2026-12-09, none substituted; ~150 prose words (ceiling 190); terms: none |
 
 ## Chapters
 
