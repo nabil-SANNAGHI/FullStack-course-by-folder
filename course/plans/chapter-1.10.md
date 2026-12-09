@@ -1362,3 +1362,79 @@ Section 1.10.6 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): examples
 Section 1.10.7 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): examples run: function-types.mts, find-orders.mts, overload-order.mts, find-orders-union.mts (+ tools/reveal.mts) and `tsc -p examples/1.10/broken` piped as shown for function-param (TS2322, `grep -A 3`), overload-union-arg (TS2769, `grep -A 6`), overload-no-impl (TS2394, one line). Deviations: ids are plain `string` (brands belong to 1.10.8); the plan's `const query: string | readonly string[] = ["o-1"]` compiles because declaration narrowing makes it `string[]`, so the broken file takes the union as a function parameter; broken/overload-no-match.mts was replaced by overload-no-impl.mts (TS2394); the `Array.isArray` probe sentence was dropped; trailing spaces of fold output were stripped in the pasted blocks. Left out for the 420-word ceiling: `this` parameter clause, the union-parameter what-if run, `strictFunctionTypes` docs re-read (`strictFunctionTypes` is in the strict family and described as checking function parameters "more correctly" on typescriptlang.org/tsconfig, read 2026-12-09). Glossary rows added: function type, optional/default/rest parameters, overload (signature, implementation signature), `void` return type.
 
 Section 1.10.10 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): examples run: clinic-truthiness.mts, clinic-object-entries.mts, clinic-readonly-param.mts, and `tsc -p examples/1.10/broken` piped as shown for object-keys (TS7053, `grep -A 1`; two lines) and const-array-param (TS2345, `grep -A 1`; two lines); broken/object-keys.mts runs fine under node (tsc-only error). No terms defined (index signature glossed inline; truthy/falsy cites 1.4.3). The `reveal` tool is cited, not run.
+
+Section 1.10.11 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): 226 prose words
+(ceiling 230). Starters saved and run (all type-check; `npm run typecheck:examples` ok):
+examples/1.10/exercises/ex-parse-order.mts, ex-refund-state.mts, ex-narrowing-bugs/
+(bugs.mts, bugs-demo.mts, bugs.test.mts), ex-satisfies-config/ (config.mts,
+config-demo.mts). No compile-error starter was needed, so no new tsconfig. Deviations
+from the plan: (1) ex-parse-order prints `TypeError for {}` and `{ total: NaN,
+lineCount: 0 }` for `{"total":"twelve","lines":[]}` (the plan's `{"total":"12"}`
+would throw, not give NaN); (2) the Challenge 2 starter annotates with the index
+signature `{ [tenant: string]: Feature }`, not `Record` (Record is Chapter 1.11); (3)
+starter bug files are split: bugs.mts only exports, bugs-demo.mts prints, bugs.test.mts
+is the given test (fails 4 of 4 on the starter); (4) Challenge 2 starter has the
+tests-free form: config.mts + config-demo.mts, the reader writes config.test.mts.
+
+Exercise solution notes (1.10.11), for the 1.10.15 writer. Every solution below was
+written and run in throwaway files under examples/1.10/solutions/ (6 test files, 20
+tests pass, `npx tsc -p examples` exit 0) and then deleted; the 1.10.15 writer
+recreates them from these shapes and re-runs them. Starter outputs (re-run from the
+saved starters):
+- ex-parse-order.mts prints: `{ total: 12.5, lineCount: 2 }`, `TypeError for {}`,
+  `{ total: NaN, lineCount: 0 }`.
+  Solution shape: `type ParsedOrder = { ok: true; total: number; lineCount: number }
+  | { ok: false; message: string }`; `let data: unknown` assigned in try/catch around
+  JSON.parse; `typeof data !== "object" || data === null`; `!("total" in data) ||
+  typeof data.total !== "number"`; `!("lines" in data) || !Array.isArray(data.lines)`
+  (data.lines is any[] only after the guard and only its length is read). Test (3
+  tests): good order; `{}` gives `{ ok: false, message: "total must be a number" }`,
+  `{"total":"12","lines":[]}`, `null` and `{` give ok false; readFileSync of the
+  solution, `/\bany\b/` and `/\bas\b/` both false (the solution has no comment with
+  either word).
+- ex-refund-state.mts prints `placed with 2 lines`, `a shipped order is final`.
+  Reader step 1 (add only the `refunded` state to the union; probed): tsc reports
+  TS2345 `Argument of type '{ status: "refunded"; amountMinor: number; }' is not
+  assignable to parameter of type 'never'.` at both `assertNever(order)` calls
+  (transition and describeState), which is the "list each unhandled switch" result.
+  Solution: add event `{ type: "refund"; amountMinor: number }`; in `transition`
+  split `shipped` (refund gives refunded, other events `a shipped order cannot
+  ${event.type}`) from `cancelled`/`refunded` (final); `describeState` adds `refunded
+  ${order.amountMinor}`; draft error becomes `a draft cannot ${event.type}`; export
+  types Order and Event. Test (4 tests): shipped plus refund 500 gives `{ ok: true,
+  order: { status: "refunded", amountMinor: 500 } }`; refund from draft, placed,
+  cancelled, refunded gives ok false; refunded is final and describes as `refunded
+  500`; draft plus place still gives `placed with 2 lines`.
+- Independent 1 (ex-currency-code.mts): `type CurrencyCode = string & { readonly
+  __brand: "CurrencyCode" }`; `currencyCode(raw)` tests `/^[A-Z]{3}$/`, else throws
+  `RangeError`; `addPrice` throws RangeError when currencies differ. Test (3): `eur`,
+  `EU`, `EURO`, `E1R`, empty throw; sum 100 + 250 = 350; mixed throws; type tests with
+  three `@ts-expect-error` (plain string literal, a local `OrderId` brand, a `Price`
+  with a plain "EUR") plus `const okay: string = eur` (allowed).
+- Independent 2 (ex-overloads.mts): overloads `lookup(id: string): Row | undefined`
+  and `lookup(ids: readonly string[]): Row[]`, one implementation signature over a
+  `Map<string, Row>` (the `Map<string, Row>` is a built-in type argument). Test (3):
+  `lookup("a")` is Mug, `lookup("zzz")` undefined, `lookup(["a","zzz","b"])` names
+  `["Mug","Pen"]`; type tests: `Row | undefined = lookup("a")` and `Row[] =
+  lookup(["a"])` compile; each swapped assignment carries `@ts-expect-error`.
+  The plan's third (union-argument) overload was not probed; leave it out or probe it.
+- Challenge 1 (ex-narrowing-bugs): starter bugs-demo.mts prints `unknown`, `true
+  true`, `bank transfer R-7`, `012`; `node --test bugs.test.mts` on the starter: pass
+  0, fail 4. Fixes (probed, 4 pass): `stock === undefined`; `typeof value ===
+  "object" && value !== null && !Array.isArray(value)`; `"iban" in payment`
+  (the key only Transfer has); `if (!Array.isArray(value)) return 0; const items:
+  unknown[] = value;` then a `typeof item !== "number"` loop that returns 0.
+- Challenge 2 (ex-satisfies-config): starter prints `acme: on, limit 50`, `globex:
+  off, limit 0`, `initech: on, limit 10`. Solution: `export const tenants = {...} as
+  const satisfies { acme: Feature; globex: Feature; initech: Feature }`; summary()
+  destructures `{ acme, globex, initech } = tenants`. Test (3): summary equals the
+  three lines; `/[\w\])]!(?!=)/.test(source)` is false for the solution source;
+  type tests `const limit: number = tenants.acme.limit` and `// @ts-expect-error`
+  on `tenants.umbrella`. Red with the starter's config.mts and this test: TS18048
+  `'tenants.acme' is possibly 'undefined'.` (line 18) and TS2578 `Unused
+  '@ts-expect-error' directive.` (line 19). Deleting the globex entry from the
+  solution: TS1360 `... does not satisfy the expected type '{ acme: Feature; globex:
+  Feature; initech: Feature; }'.` at the `satisfies` line plus TS2339 `Property
+  'globex' does not exist` in summary(). Both outputs were probed in throwaways; the
+  Answer Key writer re-captures them. Note: the starter's regex hit count was not
+  run on the starter source (it has `!` and ` as `); probe before quoting.
