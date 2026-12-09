@@ -6351,3 +6351,13 @@ Answer Key.
   `TypeFormatFlags.InTypeAlias`), broken/tsconfig.json, generic-basics.mts,
   builtin-generics.mts, pipe-infer.mts, broken/pair.mts, broken/explicit-arg.mts.
   Glossary: generic, type-argument inference, contextual typing (one row each).
+
+## 2026-12-09 Section 1.11.3 written
+
+- Word ceiling 450 left no room for the `withHistory` what-if (Section 2.3.12 promise);
+  it stays for the exercises and the Answer Key, as the plan allows.
+- The Thenable what-if is kept (examples/1.11/thenable.mts, `then<U>` matching
+  `PromiseLike<T>`; awaits to `number`). The `Proxy` constraint promise of Section
+  1.3.8 is kept here; the `ProxyHandler<object>` variance question stays in 1.11.8.
+- examples/1.11/ gained constraints.mts, result.mts, thenable.mts and broken/
+  constraint.mts, unconstrained.mts, arity.mts, proxy.mts.
