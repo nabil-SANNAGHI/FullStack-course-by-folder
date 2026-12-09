@@ -1771,3 +1771,61 @@ test("type tests: names and paths are literal types", () => {
   assert.equal([home, active, missing, typo].length, 4);
 });
 ```
+
+### Notes by the 1.11.12 writer
+
+Section 1.11.12 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): 773 prose words
+(ceiling 990). Ran twice with identical output: `node` on generic-basics.mts,
+constraints.mts, keyof-typeof.mts, mapped.mts, conditional.mts, omit-union.mts,
+variance.mts, clinic-union-name.mts, interview-empty.mts; reveal.mts on generic-basics,
+keyof-typeof, conditional, mapped, interview-empty; `npx tsc -p examples/1.11/broken`
+(the errors cited are TS2345 pair, TS2322 explicit-arg, TS2339 unconstrained, TS2345
+get-bad-key, TS2345 x2 bus-wrong-pair, TS2322 variance-assign, TS2589 deep, TS2349
+deep-readonly). Two files added: examples/1.11/interview-empty.mts (type-checked by
+`npm run typecheck:examples`, passes) and examples/1.11/broken/bus-wrong-pair.mts
+(excluded from the root check; its capture is `npx tsc -p examples/1.11/broken | grep -A 1
+bus-wrong-pair | fold -s -w 90`: TS2345 `"order.lost"` against `keyof Events`, then
+TS2345 `Draft` against `Placed` with the indented line "Property 'total' is missing in
+type 'Draft' but required in type 'Placed'."). Probe that differed from the plan's
+section 6 note: the TS2322 of variance-assign.mts has three indented lines ending
+"Property 'bark' is missing in type 'Animal' but required in type '{ bark(): string; }'."
+(not "... in type 'Dog'"). No NoInfer claim is made in any answer.
+
+Interview follow-up notes (1.11.12), for the 1.11.15 writer. Each claim was run on
+2026-12-09; answer each follow-up in 2-3 sentences, re-run the named file and quote only
+its output.
+1. Do type parameters exist at run time? No: types are erased (Section 1.1.1). Backing:
+   `node examples/1.11/generic-basics.mts` runs with type stripping and prints `4000 MUG
+   undefined undefined draft placed { a: 1 } 4000`; `revealType<Promise<number>>()` is an
+   ordinary call that does nothing.
+2. What does `first([])` infer? `T` has no candidate, so it becomes `never` and the
+   result is `undefined` (`never | undefined`). Backing: `node examples/1.11/tools/
+   reveal.mts examples/1.11/generic-basics.mts` line 32 `nothing: undefined`;
+   interview-empty.mts reveal: `same([]): readonly never[]` and `same<string>([]):
+   readonly string[]`.
+3. Why does `longest<number>(1, 2)` fail? The explicit argument is checked against the
+   constraint: TS2344 `Type 'number' does not satisfy the constraint '{ length: number;
+   }'.` (the inferred call `longest(1, 2)` gives TS2345 on the argument). Backing:
+   broken/constraint.mts, `npx tsc -p examples/1.11/broken | grep constraint.mts`.
+4. What is `keyof` of a union? Only the keys every member has. Backing: keyof-typeof.mts
+   reveal line 30: `keyof ({ a: 1; b: 2 } | { a: 3; c: 4 }) = "a"`.
+5. Is `Readonly` deep? No, top level only. Backing: omit-union.mts compiles with
+   `cart.lines[0] = { sku: "TEE" }` on a `Readonly<Cart>` and prints `true true [ {
+   sku: 'TEE' } ]`.
+6. What does `Parameters<typeof load>` print? A labelled tuple `[id: string, retries:
+   number]`. Backing: conditional.mts reveal line 34.
+7. What is `IsString<never>`? `never`: with no members, the distributed conditional has
+   nothing to test and the union of zero results is `never`; the bracket form
+   `IsStringAll` is the one to use when `never` must be tested as a whole. Backing:
+   conditional.mts reveal line 24 only (`IsStringAll<never>` was not run: say no more).
+8. Why `object`, not `Record<string, unknown>`? An `interface` has no index signature,
+   so it fails that constraint: TS2344 `Type 'Events' does not satisfy the constraint
+   'Record<string, unknown>'.` plus the line "Index signature for type 'string' is
+   missing in type 'Events'."; the same shape as a type alias compiles. Backing:
+   broken/interface-record.mts (also Section 1.11.10, Case 2).
+9. Is array covariance sound? No: `animals.push({ name: "Tom" })` through an
+   `Animal[]` view of a `Dog[]` compiles, and `dogs[1]?.bark === undefined` prints
+   `true` (length `2`). Backing: `node examples/1.11/variance.mts` prints `2 true`.
+10. Which error reports runaway recursion? TS2589 `Type instantiation is excessively
+   deep and possibly infinite.` Backing: broken/deep.mts (`Count<1000>`); the
+   non-error alternative is a plain function (Section 1.11.10, debugging method).
