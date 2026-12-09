@@ -6412,3 +6412,18 @@ Answer Key.
   (the compiler's order, not the source order); `DeepReadonly` over `Date` leaves
   `getTime` uncallable (TS2349 with one indented line).
 
+## 2026-12-09: Section 1.11.8 (variance, const type parameters, NoInfer)
+
+- Plan guesses corrected by probes on 6.0.3: (1) `ProxyHandler<object>` is accepted
+  both ways against `ProxyHandler<Animal>` because its traps are methods (bivariant);
+  the text explains it with method bivariance, not `in`. (2) The lab's
+  `unwrapOr<T, E>(result: Result<T, E>, fallback: NoInfer<T>)` rejects
+  `unwrapOr(failed, "none")` even without `NoInfer` (`T` is fixed by `result`), so
+  1.11.8 demonstrates `NoInfer` with `setStatus(allowed: readonly T[], status:
+  NoInfer<T>)`; the lab writer may add `NoInfer` to `unwrapOr` as documentation only and
+  must not claim it changes the result. (3) A `const` of union type is narrowed on
+  assignment, so examples take `Result` as a parameter. (4) `<const T extends string[]>`
+  with `["a", "b"]` is `["a", "b"]` on 6.0.3, not `string[]` as in the 5.0 notes.
+- An `in T` annotation makes method syntax strict (broken/variance-assign.mts TS2322).
+- route-table.mts is not written; `routes` lives in const-param.mts. The Challenge 2
+  exercise writer starts from a loose `routes` there.
