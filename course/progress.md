@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.10.13 / 3.2
+Next: 1.10.14 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -312,6 +312,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.10.10 | book/01-javascript-typescript/1.10.10-debugging-clinic.md | Clinic, new material only: `if (!line.discountMinor)` treats a 0 discount as absent (clinic-truthiness.mts, fix `=== undefined`), `Object.keys` strings refused as index (broken/object-keys.mts TS7053 with `grep -A 1`; fix `Object.entries`, clinic-object-entries.mts; index signature glossed inline), `as const` tuple refused by `string[]` (broken/const-array-param.mts TS2345; fix `readonly string[]`, clinic-readonly-param.mts), debugging method paragraph. Each run on Node.js 26.14.0 and TypeScript 6.0.3; typecheck:examples ok; check-book ok; check-refs 0 broken; 251 prose words (ceiling 300); chapter running total 4,056. No terms. |
 | 2026-12-09 | 1.10.11 | book/01-javascript-typescript/1.10.11-exercises.md | Six exercises (two per tier) in `::: exercise` callouts; starters examples/1.10/exercises/ex-parse-order.mts, ex-refund-state.mts, ex-narrowing-bugs/, ex-satisfies-config/ (all type-check and run on Node.js 26.14.0 / TypeScript 6.0.3); solutions probed in throwaways (20 tests pass, tsc ok) and deleted, shapes and real tsc outputs recorded in the chapter plan for 1.10.15. Challenge 2 starter uses an index signature, not Record (1.11). typecheck:examples ok; check-book ok; check-refs 0 broken; 226 prose words (ceiling 230). No terms. |
 | 2026-12-09 | 1.10.12 | book/01-javascript-typescript/1.10.12-interview.md | Ten `::: interview` callouts (plan questions 1-10; answers cite saved files only; question 6 and 9 shortened to fit) plus "Follow-up notes: Section 1.10.15."; every cited file re-run or compiled (identical across two runs where run); new saved examples for follow-ups: examples/1.10/assert-never-runtime.mts, as-const-runtime.mts, broken/as-const-assign.mts (TS2540), broken/overload-impl-call.mts (TS2769), broken/syntax/interface-union.mts (TS1005, own tsc command); follow-up notes (10 items with backing files) recorded in course/plans/chapter-1.10.md; 851 prose words (ceiling 990); typecheck:examples ok; check-book ok; no terms. |
+| 2026-12-09 | 1.10.13 | book/01-javascript-typescript/1.10.13-quiz.md | Nine questions (3 with code: q1-inference.mts via the reveal tool, broken/q4-narrowing.mts, broken/q7-brand.mts; 6 prose questions); answers not shown; new files in examples/1.10/quiz/ (own tsconfig in quiz/broken/, which examples/tsconfig.json now excludes); every command run twice, identical; real outputs and answer notes in course/plans/chapter-1.10.md "Quiz answer notes (1.10.13)"; 111 prose words (ceiling 130); typecheck:examples ok; check-book ok; no terms. |
 
 ## Chapters
 

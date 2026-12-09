@@ -1495,3 +1495,71 @@ follow-up in 2-3 sentences, re-runs the named files and quotes only their output
    string[]` gives TS2769 `No overload matches this call.` (indented lines: neither
    overload accepts the union); fix: a third overload taking the union
    (find-orders-union.mts) or narrowing first.
+
+Section 1.10.13 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): 111 prose words
+(ceiling 130). New files: examples/1.10/quiz/q1-inference.mts (type-checked by
+`npm run typecheck:examples`), examples/1.10/quiz/broken/{tsconfig.json, q4-narrowing.mts,
+q7-brand.mts} (compile-error questions; the folder is excluded by the new
+`"*/quiz/broken/**"` entry of examples/tsconfig.json; also compile together with
+`npx tsc -p examples/1.10/quiz/broken`, 2 errors). Deviations: the plan's separate
+broken/quiz-q4.mts was merged into one file (node strips types, so the same file is both
+"which line fails" and "what does it print"); q4's parameter is `string | number | null`
+(no `undefined`, to avoid a truthiness question that overlaps Challenge 1); `as` appears
+only in q7's two brand constructors. All commands below were run twice with identical
+output.
+
+Quiz answer notes (1.10.13), for the 1.10.15 writer. Answers cite saved files only.
+1. `node examples/1.10/tools/reveal.mts examples/1.10/quiz/q1-inference.mts` prints:
+   `line 12: a: "draft"`, `line 13: b: string`, `line 14: c: string[]`, `line 15: d:
+   readonly ["draft", "placed"]`, `line 16: e: { status: string; lines: number; }`,
+   `line 17: f: { readonly status: "draft"; }`, `line 18: g: 0 | "many"`. Why: const
+   of a primitive keeps the literal; let widens; array and object properties are mutable
+   so widen; `as const` freezes (readonly); the conditional expression gives a union of
+   two literals (0 | "many"; the compiler orders the members itself). The file also
+   runs under node (no output).
+2. Types are erased; the compiler never sees the JSON. Backing: examples/1.10/
+   assertions.mts prints `string 121` twice (`as Row` made quantity text, `+ 1`
+   concatenated); examples/1.10/supplier-row.mts checks an `unknown` instead; Chapter 1.12
+   validates at the boundary.
+3. `readonly` forbids mutation, so allowing it into a mutable parameter would let the
+   callee push. Backing: `npx tsc -p examples/1.10/broken | grep -A 1 'const-array-param.mts('`
+   gives `const-array-param.mts(8,23): error TS2345: Argument of type 'readonly ["MUG",
+   "PEN"]' is not assignable to parameter of type 'string[]'.` and the line `The type
+   'readonly ["MUG", "PEN"]' is 'readonly' and cannot be assigned to the mutable type
+   'string[]'.` (output above is folded at 90 columns by `fold -s -w 90`). Fix: type the
+   parameter `readonly string[]`.
+4. `npx tsc -p examples/1.10/quiz/broken | grep -A 1 'q4-narrowing.mts('` gives
+   `examples/1.10/quiz/broken/q4-narrowing.mts(4,22): error TS2339: Property 'length'
+   does not exist on type 'string | number'.` then `  Property 'length' does not exist
+   on type 'number'.` (line 4 is `const size = value.length;`, before the `typeof`
+   check). `node examples/1.10/quiz/broken/q4-narrowing.mts` prints `text of 2`,
+   `number 7 has length undefined`, `null`, `text of 0`: types are erased, so reading
+   `.length` of a number gives `undefined` at run time, not an error.
+5. A shared property whose type is a different literal in each member; checking it
+   narrows. Backing: examples/1.10/discriminated.mts prints `card ending 4242` and
+   `invoice due in 30 days` (first two lines of its output).
+6. `satisfies` checks against the type and keeps the expression's own type; an
+   annotation replaces it. `node examples/1.10/tools/reveal.mts
+   examples/1.10/satisfies.mts`: `line 15: annotated.draft: Width`, `line 16:
+   checked.draft: number`, `line 17: checked: { draft: number; placed: string; cancelled:
+   number; }`, `line 18: frozen.draft: 120`.
+7. Does not compile: `npx tsc -p examples/1.10/quiz/broken | grep -A 3 'q7-brand.mts('
+   | fold -s -w 90` gives TS2345 at (19,21): `Argument of type 'OrderId' is not
+   assignable to parameter of type 'TenantId'.` with three indented lines (Type 'OrderId'
+   is not assignable to type '{ readonly __brand: "TenantId"; }'. / Types of property
+   '__brand' are incompatible. / Type '"OrderId"' is not assignable to type
+   '"TenantId"'.). Under node it prints `o-9/t-1` (swapped arguments, brands erased).
+8. A type may have more properties than it names (structural typing), so the keys at
+   run time may exceed the known ones. Backing: examples/1.10/clinic-object-entries.mts
+   prints `MUG 1200` and `PEN 150`; `npx tsc -p examples/1.10/broken | grep -A 1
+   'object-keys.mts('` gives TS7053 `Element implicitly has an 'any' type because
+   expression of type 'string' can't be used to index type '{ MUG: number; PEN: number;
+   }'.` plus `No index signature with a parameter of type 'string' was found on type
+   '{ MUG: number; PEN: number; }'.` (the clinic, Section 1.10.10, explains it).
+9. A `never` check fails to compile when a union member is not handled (and the value
+   reaching it is not `never`); at run time `assertNever` throws if a value outside the
+   union arrives. Backing: `npx tsc -p examples/1.10/broken | grep
+   'exhaustive-missing-case.mts('` gives `exhaustive-missing-case.mts(14,26): error
+   TS2345: Argument of type '"shipped"' is not assignable to parameter of type 'never'.`;
+   examples/1.10/assert-never-runtime.mts prints `Error: unhandled member:
+   {"kind":"wire"}`.

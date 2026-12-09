@@ -1,0 +1,6 @@
+{
+  "//": "Type-checks the compile-error quiz questions of Section 1.10.13 (tsc -p examples/1.10/quiz/broken). Not part of npm run typecheck:examples.",
+  "extends": "../../../tsconfig.json",
+  "include": ["*.mts"],
+  "exclude": []
+}
