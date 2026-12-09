@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.11.13 / 3.2
+Next: 1.11.14 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -328,6 +328,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.11.10 | book/01-javascript-typescript/1.11.10-debugging-clinic.md | Clinic, 3 cases: `map` gives `Err<unknown>` because assignment narrows the declared `Result` (examples/1.11/clinic-narrowed-result.mts, reveal; fix: parameter or explicit type arguments); interface vs `Record<string, unknown>` (broken/interface-record.mts, TS2344); union event name loses the payload pairing (clinic-union-name.mts, run output; fix: switch); debugging method paragraph; 257 prose words (ceiling 300); chapter running total 4,080; no terms |
 | 2026-12-09 | 1.11.11 | book/01-javascript-typescript/1.11.11-exercises.md | Six exercises (Guided: generic `pluck`, `mapError`/`all`; Independent: derived order types, event-name types; Challenge: broken `DeepPartial`/`Ancestors` with TS2322 and TS2589, `const` + `NoInfer` route table); starters under examples/1.11/exercises/ (ex-pluck, ex-result-helpers, ex-route-table as folders with a print-free module and a demo; broken/ex-deep-types with its own tsconfig.json); added `"*/exercises/broken/**"` to examples/tsconfig.json; every solution written and run in throwaway files (all tests pass twice; red against the starters verified) and recorded with sources in the chapter plan, then deleted; `npm run typecheck:examples` passes; 225 prose words (ceiling 230); terms: none |
 | 2026-12-09 | 1.11.12 | book/01-javascript-typescript/1.11.12-interview.md | Interview: 10 questions in `::: interview` callouts (generics vs `any`/`unknown`, inference and explicit type arguments, constraints and `K extends keyof T`, `keyof`/`typeof`/`T[K]`, mapped types with `Partial` and `Readonly`, conditional types and `infer`, distribution, event bus typing, variance with `in`/`out`, when advanced types are a bad idea), each citing saved example files and real compiler output re-run twice; added examples/1.11/interview-empty.mts and examples/1.11/broken/bus-wrong-pair.mts (TS2345 twice); follow-up notes with backing files recorded in the chapter plan for 1.11.15; 773 prose words (ceiling 990); no NoInfer claim; terms: none |
+| 2026-12-09 | 1.11.13 | book/01-javascript-typescript/1.11.13-quiz.md | Self-check quiz: 9 questions (102 prose words); code in examples/1.11/quiz/ (q1-inference.mts, q5-conditional.mts, quiz/broken/q8-variance.mts with its own tsconfig.json, q6-typo-at-runtime.mts as answer backing); each run twice; real outputs and answer notes in course/plans/chapter-1.11.md (Quiz answer notes). No terms defined. |
 
 ## Chapters
 

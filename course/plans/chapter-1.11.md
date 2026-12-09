@@ -1829,3 +1829,90 @@ its output.
 10. Which error reports runaway recursion? TS2589 `Type instantiation is excessively
    deep and possibly infinite.` Backing: broken/deep.mts (`Count<1000>`); the
    non-error alternative is a plain function (Section 1.11.10, debugging method).
+
+### Notes by the 1.11.13 writer
+
+Section 1.11.13 (written 2026-12-09, Node.js 26.14.0, TypeScript 6.0.3): 102 prose words
+(ceiling 130). Files added: examples/1.11/quiz/q1-inference.mts, q5-conditional.mts,
+q6-typo-at-runtime.mts (answer backing only, not shown in the section) and
+examples/1.11/quiz/broken/q8-variance.mts with its own tsconfig.json (already excluded by
+`*/quiz/broken/**`; `npm run typecheck:examples` passes). Every command below was run
+twice with identical output. No NoInfer claim is made. No term defined.
+
+Quiz answer notes (1.11.13), for the 1.11.15 writer. Re-run each command and quote only
+its output; answers cite these saved files.
+1. `node examples/1.11/tools/reveal.mts examples/1.11/quiz/q1-inference.mts`:
+
+   ```text
+   line 16: first([1, 2]): number | undefined
+   line 17: first([]): undefined
+   line 18: identity("draft"): "draft"
+   line 19: copy: string
+   line 20: pair("a", 1): [string, number]
+   line 21: identity({ a: 1 }): { a: number; }
+   ```
+   Explain: `T` comes from the arguments; `[]` gives no candidate, so `never` and the
+   result is `undefined`; a `const` keeps the literal `"draft"`, the `let` copy widens to
+   `string` (Section 1.10.2); `pair` has two parameters, so two independent inferences.
+2. Body is checked for every possible `T`, and `T` could be a number: TS2339 `Property
+   'length' does not exist on type 'T'.` Backing: `npx tsc -p examples/1.11/broken |
+   grep -A 1 'unconstrained.mts('` (line `unconstrained.mts(3,16)`; the second error,
+   line 7, is TS2322 on `label` and is not part of the answer). Fix: `T extends
+   { length: number }` (Section 1.11.3).
+3. `key` is one of the property names of `T`, so `T[K]` is a valid type and a typo is
+   refused at the call: `get(prices, "PEN")` is TS2345 `Argument of type '"PEN"' is not
+   assignable to parameter of type '"MUG" | "TEE"'.` Backing: broken/get-bad-key.mts,
+   `npx tsc -p examples/1.11/broken | grep -A 1 'get-bad-key.mts('`.
+4. `Omit` works on `keyof` of the union, which is only the keys every member has, so
+   the result collapses to the common keys: `Collapsed = { kind: "box" | "dot"; }`
+   (the `width` of one member vanishes). Backing: `node examples/1.11/tools/reveal.mts
+   examples/1.11/omit-union.mts` line 16; the fix `DistOmit` (a distributive conditional)
+   is in the same file and its `Equal` check compiles.
+5. `node examples/1.11/tools/reveal.mts examples/1.11/quiz/q5-conditional.mts`:
+
+   ```text
+   line 7: Each<"a" | 1> = "text" | "other"
+   line 8: Whole<"a" | 1> = "other"
+   line 9: Each<never> = never
+   line 10: Whole<never> = "text"
+   ```
+   Explain: a bare `T` distributes over each member (and an empty union gives `never`);
+   `[T] extends [string]` tests the whole at once; `[never] extends [string]` is true
+   (`never` is assignable to everything), so `Whole<never>` is `"text"`.
+6. The compiler checks the literal at compile time, but types are erased (Section
+   1.1.1), so a name that arrives as text at run time is only as good as its check.
+   Backing: `node examples/1.11/quiz/q6-typo-at-runtime.mts` prints `announced
+   order.shiped` (JSON.parse returns `any`, which is assignable to anything); the
+   compile-time catch is broken/event-name.mts (computed `string` is refused) and
+   examples/1.11/template.mts. Runtime validation is Chapter 1.12.
+7. It infers an argument written inline like `as const`: `tuple("a", 1)` is `readonly
+   ["a", 1]`, while `plain(["a", 1])` is `(string | number)[]`; a mutable constraint
+   (`string[]`) gives no effect. Backing: `node examples/1.11/tools/reveal.mts
+   examples/1.11/const-param.mts` lines 20-23.
+8. `npx tsc -p examples/1.11/quiz/broken | fold -s -w 90`: lines 19 and 20 fail, both
+   TS2322; lines 18 and 21 compile:
+
+   ```text
+   examples/1.11/quiz/broken/q8-variance.mts(19,9): error TS2322: Type 'Writer<Dog>' is
+   not assignable to type 'Writer<Animal>'.
+     Type 'Animal' is not assignable to type 'Dog'.
+       Property 'bark' is missing in type 'Animal' but required in type '{ bark(): string;
+   }'.
+   examples/1.11/quiz/broken/q8-variance.mts(20,9): error TS2322: Type 'Reader<Animal>'
+   is not assignable to type 'Reader<Dog>'.
+     Type 'Animal' is not assignable to type 'Dog'.
+       Property 'bark' is missing in type 'Animal' but required in type '{ bark(): string;
+   }'.
+   ```
+   (the raw capture wraps at 90 columns with trailing spaces: strip them with `sed 's/
+   *$//'` when pasting). Explain: a `Reader<Dog>` only produces Dogs, so it can stand in
+   for `Reader<Animal>` (covariant, `out`); a `Writer<Animal>` accepts any Animal, so it
+   can stand in for `Writer<Dog>` (contravariant, `in`); the other two directions would
+   hand out or accept the wrong type.
+9. TS2589 `Type instantiation is excessively deep and possibly infinite.`: the
+   compiler stops expanding one type after a fixed number of steps. Backing:
+   `npx tsc -p examples/1.11/broken | grep -A 1 'deep.mts('` (`Count<1000>`, line 6) and
+   `node examples/1.11/tools/reveal.mts examples/1.11/recursive.mts` line 24 `Count<999> =
+   999`. Ways out (as Section 1.11.7 says): a smaller bound, or compute the value at run
+   time with an ordinary function (Section 1.11.10's debugging method). Claim nothing
+   else about limits.
