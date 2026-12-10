@@ -1647,3 +1647,80 @@ TS2584; rates-typo TS2345 then `undefined`; wrong-declaration clean then TypeErr
 no-types-node TS2591; no-declaration TS7016; isolated-declarations TS9010/9007/9017;
 lying-guard `NaN NaN`; supplier-row-schema output; zod-what-ifs. Section: 823 prose words
 (ceiling 990).
+
+### Notes by the 1.12.13 writer
+
+Quiz answer notes (1.12.13), for the 1.12.15 writer. 9 questions; 118 prose words
+(ceiling 130). Every command below was run twice from the repository root with Node.js
+26.14.0, TypeScript 6.0.3, Zod 4.6.7, with identical output (a diff of two full runs).
+Saved files: examples/1.12/quiz/q1-guard.mts, q4-schema-types.mts and
+quiz/broken/q7-nodenext/ (tsconfig.json, q7.mts, price.mts, stock.json; the folder is
+under `*/quiz/broken/**`, already excluded). Plan deviations: q1 is a new guard over
+`cents` (the plan's `lying-guard` shape already is a section example); q5 (enum) was
+replaced by "what does node do about a type error", because Guided 1 appends an enum;
+q7 uses a JSON import and `./price.js` (TS2835 is the Guided 2 follow-up). Paste output
+with `fold -s -w 90` (it leaves a trailing space on wrapped lines).
+
+1. `node examples/1.12/quiz/q1-guard.mts` prints `2501 string` then `undefined`. The
+   guard checks only that a `cents` key exists; the compiler trusts the predicate, so
+   `cents` is `number` and `currency` is `string`. `+ 1` concatenates ("250" + 1).
+   Lesson: a guard must check every field it promises (cf. examples/1.12/lying-guard.mts
+   prints `NaN NaN` then `24 121`).
+2. `strict` checks code against declared types; `JSON.parse` returns `any` and
+   `input.json()` data never passes through the checker, so types are promises, not
+   facts. Backing: q1-guard.mts (typechecks cleanly under `npm run typecheck:examples`,
+   yet misbehaves) and lying-guard.mts. Fix: guard or schema at the boundary.
+3. `noUncheckedIndexedAccess`; not in `strict` (strict-family folder has it as a
+   separate flag; acme-orders/tsconfig.json sets it explicitly). Backing:
+   `node examples/1.12/unchecked-index.mts` prints `no price Draft`; and
+   `npx tsc -p examples/1.12/broken | grep unchecked.mts` prints
+   `examples/1.12/broken/unchecked.mts(4,7): error TS2322: Type 'string | undefined' is
+   not assignable to type 'string'.`
+4. `node examples/1.12/tools/reveal.mts examples/1.12/quiz/q4-schema-types.mts`:
+   ```text
+   line 12: z.input<typeof item> = { sku: string; note?: string | undefined; quantity?: number | undefined; }
+   line 13: z.infer<typeof item> = { quantity: number; sku: string & $brand<"Sku">; note?: string | undefined; }
+   line 14: z.input<typeof item>["quantity"] = number | undefined
+   line 15: z.infer<typeof item>["sku"] = string & $brand<"Sku">
+   ```
+   (Lines are longer than 90 characters: split them in the answer key.) Points: a
+   default makes the key optional on input and required on output; `.optional()` stays
+   optional; `z.infer` is the output type; a brand adds a phantom `$brand<"Sku">` tag,
+   input stays plain `string`. Brand rejection of a plain string: examples/1.12/broken/
+   zod-brand.mts.
+5. Nothing: type stripping removes the annotations and runs; Node.js checks no types and
+   ignores tsconfig.json. Backing: `node examples/1.12/broken/unchecked.mts` prints `MUG`
+   while `tsc -p examples/1.12/broken` reports TS2322 for the same file (see 3).
+6. `paths` is a `tsc` setting that Node.js never reads. Backing:
+   `npx tsc -p examples/1.12/configs/paths && echo ok` prints `ok`;
+   `node examples/1.12/configs/paths/alias.mts 2>&1 | grep '^Error' | sed "s|$PWD/||g"`
+   prints `Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@lib/hello.mts' imported
+   from examples/1.12/configs/paths/alias.mts`; `node examples/1.12/configs/paths/
+   subpath.mts` prints `hello` (package.json `imports` works in both).
+7. Lines 2 and 5 of q7.mts (line 1 is the title comment). Output:
+   ```text
+   $ npx tsc -p examples/1.12/quiz/broken/q7-nodenext | fold -s -w 90
+   examples/1.12/quiz/broken/q7-nodenext/q7.mts(2,19): error TS1543: Importing a JSON file
+   into an ECMAScript module requires a 'type: "json"' import attribute when 'module' is set
+   to 'NodeNext'.
+   examples/1.12/quiz/broken/q7-nodenext/q7.mts(5,32): error TS2307: Cannot find module
+   './price.js' or its corresponding type declarations.
+   ```
+   Line 3 is fine (it carries `with { type: "json" }`), line 4 is fine (`.mjs` names the compiled `price.mts`), line
+   5 fails because `price.mts` compiles to `.mjs`, so `.js` finds nothing. JSON imports
+   are Section 1.8 material (TS1543 first appears in the book here; cite 1.8.4).
+8. `rates.d.mts` is the type card tsc reads for `rates.mjs`; Node.js runs only the
+   `.mjs` and never reads the card; the card can lie (wrong-declaration). Without it:
+   TS7016. Backing: `npx tsc -p examples/1.12/broken/no-declaration | sed "s|$PWD/||g"`
+   prints `use.mts(2,25): error TS7016: Could not find a declaration file for module
+   './rates.mjs'. 'examples/1.12/broken/no-declaration/rates.mjs' implicitly has an 'any'
+   type.`; `node examples/1.12/legacy/use-rates.mts` prints `FR 2000`. `declaration`
+   writes a `.d.mts` per `.mts`: `npx tsc -p examples/1.12/configs/emit/lib` then
+   `cat examples/1.12/configs/emit/lib/dist/index.d.mts` prints four lines
+   (`import type { Box } from "./helper.mts";`, `export { double } from
+   "./helper.mts";`, `export declare function box<T>(value: T): Box<T>;`,
+   `export declare const label = "x";`).
+9. Type errors inside `.d.ts`/`.d.mts` files (yours and node_modules), not your `.mts`
+   code. Backing: `npx tsc -p examples/1.12/configs/skip-lib-check` prints
+   `types.d.mts(3,28): error TS2304: Cannot find name 'Missing'.`; with `--skipLibCheck`
+   it prints `no errors`. The risk: a wrong declaration goes unnoticed.
