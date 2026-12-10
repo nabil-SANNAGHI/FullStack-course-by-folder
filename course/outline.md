@@ -412,6 +412,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.4.14 Summary, cheat sheet and further reading (summary) -> 3.4.14-summary.md
   - 3.4.15 Answer Key (answer key) -> 3.4.15-answer-key.md
 - 3.5 Caching: Cache Components, "use cache" & Revalidation
+  - 3.5.1 Why this matters, objectives and prerequisites -> 3.5.01-why-this-matters.md
+  - 3.5.2 The Cache Components model (core) -> 3.5.02-cache-components.md
+  - 3.5.3 `"use cache"` on a function (core) -> 3.5.03-use-cache.md
+  - 3.5.4 `cacheLife` profiles (core) -> 3.5.04-cachelife-profiles.md
+  - 3.5.5 `cacheTag` and the invalidation API (core) -> 3.5.05-cachetag-invalidation.md
+  - 3.5.6 `revalidatePath` versus tags (core) -> 3.5.06-revalidate-path.md
+  - 3.5.7 What cannot be cached: blocking prerender (core) -> 3.5.07-blocking-prerender.md
+  - 3.5.8 Guided lab: cache the counter read (guided lab) -> 3.5.08-lab-cache.md
+  - 3.5.9 Guided lab: invalidation from an action (guided lab) -> 3.5.09-lab-invalidate.md
+  - 3.5.10 Common mistakes and debugging clinic (debugging clinic) -> 3.5.10-common-mistakes.md
+  - 3.5.11 Exercises (exercises) -> 3.5.11-exercises.md
+  - 3.5.12 Interview questions (interview) -> 3.5.12-interview.md
+  - 3.5.13 Self-check quiz (quiz) -> 3.5.13-quiz.md
+  - 3.5.14 Summary, cheat sheet and further reading (summary) -> 3.5.14-summary.md
+  - 3.5.15 Answer Key (answer key) -> 3.5.15-answer-key.md
 - 3.6 Server Actions & Mutations
 - 3.7 Route Handlers & Backend-for-Frontend Patterns
 - 3.8 Proxy (Middleware), Authentication & Multi-Tenant Routing

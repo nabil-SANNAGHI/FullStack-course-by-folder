@@ -6756,3 +6756,19 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - Lab: `loadShopData` with `Promise.all` (300 ms + 300 ms → 0.308 s) and a streamed
   `Availability` panel (600 ms) with a one-line fallback.
 
+
+## 2026-12-04 — Chapter 3.5 decisions
+
+- Chapter 3.5 teaches Cache Components through `examples/3.5/cache-app`: `cacheComponents:
+  true` (with the `partialPrefetching` migration warning recorded), a tagged `"use cache"`
+  counter, and a route handler for invalidation.
+- Measured: two curls return `data-counter="1"` both times; build table `○ / 15m 1y`; a
+  one-argument `revalidateTag` fails as TS2554; `updateTag` in a route handler fails as a
+  build error ("can only be called from within a Server Action"); `headers()` outside
+  Suspense fails as blocking-prerender, and `instant = false` moves the route to `ƒ`.
+- Observed limitation, stated in the text: `revalidateTag`/`revalidatePath` from the route
+  handler answered `{"revalidated":true}` and the next request still rendered `1`. The
+  chapter teaches the acceptance test (curl after write) instead of claiming success.
+- `web-next` adoption of Cache Components is deferred to 3.6 because the tenant cookie in the
+  root layout hits the blocking-prerender rule; the plan and 3.5.9 record the deferral.
+
