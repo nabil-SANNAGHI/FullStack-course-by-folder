@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { listProducts } from "../../../src/products/listProducts";
+import { loadShopData } from "../../../src/shop/loadShopData";
 
-export default function CatalogPage() {
-  const products = listProducts();
+export default async function CatalogPage() {
+  const { products, cartCount } = await loadShopData();
   return (
     <main>
       <h1>Catalog</h1>
+      <p data-cart-count={cartCount}>Cart: {cartCount}</p>
       <ul>
         {products.map((product) => (
           <li key={product.sku}>
