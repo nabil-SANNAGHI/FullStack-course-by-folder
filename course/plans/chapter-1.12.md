@@ -1,6 +1,6 @@
 # Chapter 1.12 Plan — TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation
 
-Status: draft (awaiting approval)
+Status: approved (automatic, 2026-12-09)
 
 Written 2026-12-09. Binding for sections 1.12.1-1.12.15. Follows course/plans/part-01.md
 (approved, binding: term ownership section 3, allowed-before-taught section 4, example
