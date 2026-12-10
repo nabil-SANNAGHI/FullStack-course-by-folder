@@ -6694,3 +6694,37 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - Part 01 totals: 12 chapters, 169 sections, 76,390 prose words (budget 78,600, -2.8%);
   Part 02 prose words changed by +3 in 2.1 and +3 in 2.7 only. PDF step skipped (no
   Pandoc or LaTeX).
+
+## 2026-12-04 — Chapter 3.2 plan (approved automatically)
+
+- 14 sections (3.2.1-3.2.14), 6,700 prose words; budgets per course/plans/chapter-3.2.md.
+- Terms owned: Server Component (Next.js sense), Client Component (Next.js sense),
+  `"use client"`, Server / Client Component boundary, serialization in RSC, request-time
+  API (`cookies()`, `headers()`, `draftMode()`); React Server Function introduced in one
+  paragraph with the full treatment deferred to 3.6.
+- Lab: `web-next/src/products/{getProduct,listProducts}.ts`,
+  `src/ui/AddToCartButton.tsx`, `(shop)/catalog/[sku]/page.tsx`,
+  `(shop)/cart/page.tsx`; root layout reads the `tenant` cookie; catalog page lists from
+  `listProducts`. No Server Action in 3.2 (button keeps local state; 3.6 replaces it).
+- The plan adds a second lab section (3.2.8) for the cookie/boundary work; Part plan row
+  3.2 counts that as one lab, so this is a split, not an addition.
+- Outline fixed for 3.1.7/3.1.8: file names now match the written files
+  (`3.1.07-dynamic-segments.md`, `3.1.08-common-mistakes-and-debugging.md`).
+
+
+## 2026-12-04 — Chapter 3.2 review and lab decisions
+
+- Lab: root layout awaits `cookies()`, so every web-next route renders `ƒ` from 3.2.8
+  until Chapter 3.4 replaces the read with a deliberate strategy; accepted, and the
+  build table is pasted in 3.2.8.
+- `TenantBadge` is the chapter's second Client Component: it receives the tenant string
+  as a prop, which is also the fix demonstrated for the `next/headers` boundary error.
+- solutions app: `examples/3.2/solutions/` carries six routes, one per exercise; the two
+  challenge answers copy the fixes into the app instead of editing the broken fixtures, so
+  the fixtures stay broken for the clinic.
+- 3.2.7's build table was captured with the layout before the cookie read was added, so
+  the lab A output shows `○ /catalog` and `ƒ /catalog/[sku]`; 3.2.8 then adds the cookie
+  and the all-`ƒ` table.
+- `React Server Function` is defined in 3.2.4 in one paragraph, per the part plan, with the
+  full treatment deferred to 3.6.
+

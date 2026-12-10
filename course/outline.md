@@ -357,14 +357,28 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.1.4 Pages and rendering: the `page.tsx` file and async params (core) -> 3.1.04-pages-and-async-params.md
   - 3.1.5 Route groups and private folders: organizing without changing URLs (core) -> 3.1.05-route-groups-and-private-folders.md
   - 3.1.6 Guided lab: scaffolding the Acme Next.js app and one storefront page (guided lab) -> 3.1.06-lab-scaffold-acme-next-app.md
-  - 3.1.7 Dynamic routes: `[slug]`, `[...catchAll]`, `[[...optional]]` and `generateStaticParams` (core) -> 3.1.07-dynamic-routes.md
-  - 3.1.8 Common mistakes and debugging clinic (debugging clinic) -> 3.1.08-debugging-clinic.md
+  - 3.1.7 Dynamic routes: `[slug]`, `[...catchAll]`, `[[...optional]]` and `generateStaticParams` (core) -> 3.1.07-dynamic-segments.md
+  - 3.1.8 Common mistakes and debugging clinic (debugging clinic) -> 3.1.08-common-mistakes-and-debugging.md
   - 3.1.9 Exercises (exercises) -> 3.1.09-exercises.md
   - 3.1.10 Interview questions (interview) -> 3.1.10-interview.md
   - 3.1.11 Self-check quiz (quiz) -> 3.1.11-quiz.md
   - 3.1.12 Summary, cheat sheet and further reading (summary) -> 3.1.12-summary.md
   - 3.1.13 Answer Key (answer key) -> 3.1.13-answer-key.md
 - 3.2 Server Components, Client Components & Boundaries
+  - 3.2.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 3.2.01-why-this-matters.md
+  - 3.2.2 Server Components: the default in the App Router (core) -> 3.2.02-server-components.md
+  - 3.2.3 Client Components and the `"use client"` directive (core) -> 3.2.03-client-components.md
+  - 3.2.4 The Server/Client boundary and serializable props (core) -> 3.2.04-boundary-and-serialization.md
+  - 3.2.5 Request-time APIs: `cookies()`, `headers()` and `draftMode()` (core) -> 3.2.05-request-time-apis.md
+  - 3.2.6 Crossing the boundary with children and slots (core) -> 3.2.06-children-across-the-boundary.md
+  - 3.2.7 Guided lab: a server-rendered catalog with one client button (guided lab) -> 3.2.07-lab-server-catalog.md
+  - 3.2.8 Guided lab: tenant cookie in the root layout and a boundary fix (guided lab) -> 3.2.08-lab-tenant-cookie.md
+  - 3.2.9 Common mistakes and debugging clinic (debugging clinic) -> 3.2.09-common-mistakes.md
+  - 3.2.10 Exercises (exercises) -> 3.2.10-exercises.md
+  - 3.2.11 Interview questions (interview) -> 3.2.11-interview.md
+  - 3.2.12 Self-check quiz (quiz) -> 3.2.12-quiz.md
+  - 3.2.13 Summary, cheat sheet and further reading (summary) -> 3.2.13-summary.md
+  - 3.2.14 Answer Key (answer key) -> 3.2.14-answer-key.md
 - 3.3 Layouts, Loading, Error & Not-Found UI
 - 3.4 Data Fetching & Rendering Strategies
 - 3.5 Caching: Cache Components, "use cache" & Revalidation

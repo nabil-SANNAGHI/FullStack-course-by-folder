@@ -1,6 +1,6 @@
 # Progress
 
-Next: Part 03 / 3.2 (Parts 01 and 02 are complete)
+Next: Part 03 / 3.3 (Parts 01 and 02 are complete)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -23,6 +23,20 @@ Update this file at the end of every writing session.
 | 2026-12-04 | 3.1.11 | book/03-nextjs/3.1.11-quiz.md | Nine questions, three code questions against examples/3.1/quiz (route table, TS2339 for sync searchParams, empty group produces no route); 164 prose words (budget 150) |
 | 2026-12-04 | 3.1.12 | book/03-nextjs/3.1.12-summary-and-cheat-sheet.md | Summary, six-row file-convention table, cheat-sheet.tsx (tree + rules in comments), seven official links fetched 2026-12-04; 192 prose words (budget 200) |
 | 2026-12-04 | 3.1.13 | book/03-nextjs/3.1.13-answer-key.md | Quiz answers (route table, tsc error, empty group, nested html + missing root layout error, dynamicParams 200) and notes for all six exercises with solutions build table; marking notes; 755 prose words (plan minimum 700) |
+| 2026-12-04 | 3.2.1 | book/03-nextjs/3.2.01-why-this-matters.md | Chapter heading, version box (React Server Components stable in React 19; use-client reference fetched 2026-12-04), scenario (40k-row catalog with supplier cost, plus a click counter), 6 objectives, prerequisites 3.1.2-3.1.5/2.1.3/2.5.3/2.7.3; 420 prose words |
+| 2026-12-04 | 3.2.2 | book/03-nextjs/3.2.02-server-components.md | Server Component (Next.js sense) defined; default in app/; example boundaries/app/page.tsx; build table + curl; chunk search (0 matches outside server files); trade-offs; 408 prose words |
+| 2026-12-04 | 3.2.3 | book/03-nextjs/3.2.03-client-components.md | Client Component and `"use client"` defined; module-graph reach; Counter example; SSR markup from curl; chunk count 1; hydration; 477 prose words |
+| 2026-12-04 | 3.2.4 | book/03-nextjs/3.2.04-boundary-and-serialization.md | Boundary, serialization in RSC, React Server Function defined; allowed/forbidden prop table; real function-prop prerender error; boundary placement; 597 prose words |
+| 2026-12-04 | 3.2.5 | book/03-nextjs/3.2.05-request-time-apis.md | cookies/headers/draftMode defined; example page; only that route ƒ; curl tenant none/acme; async/read-only notes; 421 prose words |
+| 2026-12-04 | 3.2.6 | book/03-nextjs/3.2.06-children-across-the-boundary.md | children as serialized elements; Panel client shell; served markup; slots; limits; 407 prose words |
+| 2026-12-04 | 3.2.7 | book/03-nextjs/3.2.07-lab-server-catalog.md | Lab A: listProducts/getProduct/AddToCartButton, catalog list, [sku] page, cart placeholder; build table (ƒ only /catalog/[sku]); curl outputs + 404 + chunk count 1; acme typecheck/test 192; 471 prose words |
+| 2026-12-04 | 3.2.8 | book/03-nextjs/3.2.08-lab-tenant-cookie.md | Lab B: async root layout reads tenant cookie, TenantBadge client prop; all routes ƒ; curl public/acme; headers-in-client build error; 386 prose words |
+| 2026-12-04 | 3.2.9 | book/03-nextjs/3.2.09-common-mistakes.md | Clinic: function prop, next/headers in client, boundary too high; debugging order; 354 prose words |
+| 2026-12-04 | 3.2.10 | book/03-nextjs/3.2.10-exercises.md | Six exercises (2 guided like/Date, 2 independent tenant/card, 2 challenge fixtures); 244 prose words |
+| 2026-12-04 | 3.2.11 | book/03-nextjs/3.2.11-interview.md | Ten questions: default server, module graph, import direction, prop rules, children, request-time vs params, layout cookie, SSR of client components, client data access, handler error; 773 prose words |
+| 2026-12-04 | 3.2.12 | book/03-nextjs/3.2.12-quiz.md | Nine questions (three code/predict); 201 prose words |
+| 2026-12-04 | 3.2.13 | book/03-nextjs/3.2.13-summary.md | Rules table, cheat-sheet.tsx decision procedure, further reading (react.dev RSC + use-client, Next.js guides); 210 prose words |
+| 2026-12-04 | 3.2.14 | book/03-nextjs/3.2.14-answer-key.md | Quiz answers with outputs; all six exercises solved from examples/3.2/solutions; marking notes; 582 prose words |
 | 2026-11-18 | 2.1.1 | book/02-react/2.1.01-why-this-matters.md | Chapter heading, version box, scenario, objectives, prerequisites; 495 prose words (budget 400); no terms, no examples |
 | 2026-11-18 | 2.1.2 | book/02-react/2.1.02-components-and-elements.md | Core: components and React elements; 564 prose words (budget 600); examples element-object.tsx, first-component.tsx; terms: component (function component), React element |
 | 2026-11-18 | 2.1.3 | book/02-react/2.1.03-jsx-and-the-transform.md | Core: JSX, the automatic JSX transform, expressions, conditions, lists, the `0` pitfall, escaping; 699 prose words (budget 700); examples jsx-runtime.tsx, jsx-expressions.tsx, jsx-escaping.tsx; terms: JSX, JSX transform, JSX escaping of text |
@@ -406,7 +420,7 @@ Chapter plans: approved automatically (2026-12-04)
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 3.1 | App Router Architecture & Routing | complete |
-| 3.2 | Server Components, Client Components & Boundaries | not started |
+| 3.2 | Server Components, Client Components & Boundaries | complete |
 | 3.3 | Layouts, Loading, Error & Not-Found UI | not started |
 | 3.4 | Data Fetching & Rendering Strategies | not started |
 | 3.5 | Caching: Cache Components, "use cache" & Revalidation | not started |
