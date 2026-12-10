@@ -1,5 +1,5 @@
 // file: examples/1.2/solutions/ex-sku-pipeline.mts
-// A step takes text and returns new text (a generic pipe: Chapter 1.11).
+// A step takes text and returns new text (a generic pipe: Section 1.11.2).
 export type TextStep = (text: string) => string;
 
 // Left to right, as in pipe.mts (Section 1.2.6): pipe(f, g)(x) is g(f(x)).

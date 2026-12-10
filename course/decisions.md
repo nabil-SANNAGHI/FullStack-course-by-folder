@@ -6664,3 +6664,33 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
   ("Section 2.8.6 returns to this").
 - Quiz answer 6 cites Section 1.12.4 for `paths`; 1.12.2 include wording matches the real
   tsconfig; prose lines over 90 characters were re-wrapped.
+
+## 2026-12-10 Part 01 review
+
+- Decided in fully automatic mode (author delegated decisions); findings in
+  reviews/part-01.md. No ownership moves: the Part plan's contested items stand (side
+  effect 1.2.5, bundle and chunk 1.8.7, schema 1.12.8, type guard 1.10.4 + 1.12.7).
+- Cross-Part items resolved: the Chapter 1.9 narrowing citations ("inside the if
+  TypeScript knows") point to Section 1.10.4 (the `gc` example of 1.9.2 stays);
+  2.7.6 and 2.1.7 point to Sections 1.8.7 and 1.8.4; 2.1.6 to 1.2.5; 2.8.6 to 1.12.8;
+  glossary row "coercion" renamed "coercion (schema sense)" with a pointer to 1.4.3;
+  the 1.3.8 listing and acme-orders/src/orders/order.mts say plain errors are wrapped
+  in coded error classes at the import boundary (Section 1.7.8); read-only-view.mts
+  cites Section 1.9.4.
+- Chapter-level "Chapter 1.11"/"Chapter 1.12" citations in Part 01 (book, examples
+  comments, acme-orders comments, glossary) and in Part 02 (2.3.12, 2.4.1, 2.4.6, 2.4.7,
+  2.5.5, 2.5.6, 2.6.1, 2.6.3, 2.6.7, 2.8.1 and examples/2.3/solutions/ex-undoable.ts)
+  became section numbers, following the lists in "Chapter 1.11 plan" and "Chapter 1.12
+  plan". Where a code comment would pass 90 characters the wording was tightened
+  (1.4.5 `money-round.mts`). Kept at chapter level: titles, "Chapter 1.11 covers
+  type-level programming" and similar whole-chapter pointers, and the Part 02
+  prerequisite lists for 1.11.
+- Not applied (Part 02 chapters sit at 6,950-7,000 words): "add (Section 1.11.x) at the
+  first use" of `ReturnType`, `Parameters`, `Partial`/`Pick`/`Omit`/`Record` and
+  `ComponentProps` in Part 02, and the 2.3.4/2.3.8 TS2558 citations (those files carry
+  no "Chapter 1.11" text). Listed under "Needs author decision" in reviews/part-01.md.
+- Refactor note for web/src/domain/ added to acme-orders/README.md (Part 01 changed
+  nothing under web/: `git diff 90baa67..HEAD -- acme-orders/web` is empty).
+- Part 01 totals: 12 chapters, 169 sections, 76,390 prose words (budget 78,600, -2.8%);
+  Part 02 prose words changed by +3 in 2.1 and +3 in 2.7 only. PDF step skipped (no
+  Pandoc or LaTeX).

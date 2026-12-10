@@ -8,6 +8,6 @@ interface OrderView {
 }
 
 const order: OrderView = { id: "A-1001", lines: [{ sku: "PEN", quantity: 2 }] };
-// the type argument tells TypeScript what the proxy looks like (Chapter 1.11)
+// the type argument tells TypeScript what the proxy looks like (Section 1.11.3)
 const view = new Proxy<OrderView>(order, readOnlyHandler);
 console.log("view.lines === view.lines:", view.lines === view.lines);

@@ -9,5 +9,5 @@ export async function collect(): Promise<void> {
   await new Promise<void>((resolve) => setTimeout(resolve, 0));
   const gc = globalThis.gc; // typed by @types/node as a function or undefined
   if (typeof gc !== "function") throw new Error("run with node --expose-gc");
-  gc(); // after the check, TypeScript knows gc is a function (Chapter 1.10)
+  gc(); // after the check, TypeScript knows gc is a function (Section 1.10.4)
 }

@@ -21,7 +21,7 @@ const validated: ProxyHandler<object> = {
 };
 
 const stored: Settings = { currency: "EUR", shippingFeeMinor: 495, freeFromMinor: 5000 };
-// the type argument tells TypeScript what the proxy looks like (generics: Chapter 1.11)
+// the type argument tells TypeScript what the proxy looks like (generics: Section 1.11.3)
 const settings = new Proxy<Settings>(stored, validated);
 
 settings.shippingFeeMinor = 0; // free shipping: accepted

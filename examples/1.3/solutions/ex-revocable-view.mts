@@ -43,7 +43,7 @@ export function createSession(): Session {
 
 export function runPlugin(order: OrderView, plugin: (view: OrderView) => void): void {
   const { handler, revokeAll } = createSession();
-  const root = Proxy.revocable<OrderView>(order, handler); // generics: Chapter 1.11
+  const root = Proxy.revocable<OrderView>(order, handler); // generics: Section 1.11.3
   try {
     plugin(root.proxy);
   } finally {

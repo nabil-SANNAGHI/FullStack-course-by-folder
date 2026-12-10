@@ -3,7 +3,7 @@ function reveal(_value: unknown): void {}
 
 type Order = { id: string; totalMinor: number };
 
-// Map<string, Order>: a Map from string keys to Order values (Chapter 1.11).
+// Map<string, Order>: a Map from string keys to Order values (Section 1.11.2).
 const byId = new Map<string, Order>([
   ["o-1", { id: "o-1", totalMinor: 4000 }],
   ["o-2", { id: "o-2", totalMinor: 900 }],

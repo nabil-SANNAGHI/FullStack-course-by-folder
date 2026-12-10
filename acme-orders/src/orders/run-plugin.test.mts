@@ -27,7 +27,7 @@ test("writes through the view are refused and the order is unchanged", () => {
     assert.throws(() => Reflect.set(view, "status", "placed"), {
       message: "read-only view: cannot set status",
     });
-    const firstLine = view.lines[0]; // possibly undefined to TypeScript (Chapter 1.12)
+    const firstLine = view.lines[0]; // possibly undefined to TypeScript (Section 1.12.2)
     if (firstLine === undefined) {
       assert.fail("expected a line"); // fails the test; code after it never runs
     }

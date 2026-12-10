@@ -32,7 +32,7 @@ export function allocate(total: number, weights: readonly number[]): number[] {
   let left = total - shares.reduce((acc, share) => acc + share, 0); // units to give
   while (left > 0) {
     let best = 0; // index of the largest remainder; a tie keeps the earlier line
-    // tsc types an index read as possibly undefined (Chapter 1.12), so ?? gives a default
+    // tsc types an index read as possibly undefined (Section 1.12.2): ?? gives a default
     for (let i = 1; i < rests.length; i++) {
       if ((rests[i] ?? 0n) > (rests[best] ?? 0n)) best = i;
     }

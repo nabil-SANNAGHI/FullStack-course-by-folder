@@ -94,7 +94,7 @@ const lie = "12" as unknown as number; // allowed only through unknown
 console.log(typeof ("12" as number), typeof lie, parseCount("5"), parseCount('"5"'));
 
 // 6. satisfies checks a value against a type and keeps the value's own type.
-//    Record<Status, string>: one property per Status member (Chapter 1.11 builds it).
+//    Record<Status, string>: one property per Status member (Section 1.11.6 builds it).
 type Labels = Record<Status, string>;
 const labels = { draft: "Draft", placed: "Placed", shipped: "Shipped" } satisfies Labels;
 // @ts-expect-error TS1360: the shipped key is missing

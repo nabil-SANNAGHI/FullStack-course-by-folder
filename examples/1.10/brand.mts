@@ -2,7 +2,7 @@
 type TenantId = string & { readonly __brand: "TenantId" };
 type OrderId = string & { readonly __brand: "OrderId" };
 
-// The only places that use `as`: each checks the text first (validation: Chapter 1.12).
+// The only places that use `as`: each checks the text first (validation: Section 1.12.8).
 function tenantId(raw: string): TenantId {
   if (raw.trim() === "") throw new Error("tenant id must not be blank");
   return raw as TenantId;

@@ -114,7 +114,7 @@ const refused = setStatus(["draft", "placed"], "shipped");
 console.log("8:", animalSource.get().name, letters, t20, chosen, refused);
 
 // 9. Run-time use: a typed event bus and a Result. The types check the call sites;
-//    nothing checks data that arrives from outside at run time (Chapter 1.12).
+//    nothing checks data that arrives from outside at run time (Section 1.12.7).
 class EventBus<Events extends object> {
   readonly #handlers: { [K in keyof Events]?: ((payload: Events[K]) => void)[] } = {};
   on<K extends keyof Events>(name: K, handler: (payload: Events[K]) => void): void {

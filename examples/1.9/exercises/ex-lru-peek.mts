@@ -3,7 +3,7 @@
 // examples/1.9/lru.mts with a demo at the end. Copy this file to
 // examples/1.9/solutions/ex-lru-peek.mts and extend it there.
 // A bounded cache with least-recently-used (LRU) eviction. Keys are strings and
-// values numbers; Chapter 1.11 makes the key and value types parameters.
+// values numbers; Section 1.11.9 makes the key and value types parameters.
 export interface CacheStats {
   readonly hits: number;
   readonly misses: number;
@@ -54,7 +54,7 @@ export class LruCache {
       // (Section 1.5.4); done is false here because the Map is not empty.
       const oldest = this.#entries.keys().next();
       if (!oldest.done) {
-        // Inside the if, TypeScript knows value is a string (Chapter 1.10).
+        // Inside the if, TypeScript knows value is a string (Section 1.10.4).
         this.#entries.delete(oldest.value); // eviction
         this.#evictions += 1;
       }

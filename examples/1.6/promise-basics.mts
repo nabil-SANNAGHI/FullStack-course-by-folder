@@ -1,6 +1,6 @@
 // file: examples/1.6/promise-basics.mts
 // new Promise<number>(executor): the type argument <number> reads "a promise of a
-// number" (built-in generic types: Chapter 1.11).
+// number" (built-in generic types: Section 1.11.2).
 const ready = new Promise<number>((resolve, reject) => {
   console.log("executor runs now"); // the executor runs inside the constructor
   resolve(1); // fulfills the promise with the value 1

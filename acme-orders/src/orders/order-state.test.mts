@@ -59,7 +59,7 @@ test("describeState has one sentence per state", () => {
 
 test("a run-time value outside the union reaches assertNever, which throws", () => {
   // The one justified `as` in this file: JSON from outside can hold any status, and
-  // the compiler cannot know. Validating such input is Chapter 1.12.
+  // the compiler cannot know. Validating such input is Section 1.12.7.
   const rogue = { status: "lost", id } as unknown as OrderState;
   assert.throws(() => describeState(rogue), { message: /^unhandled value: / });
 });

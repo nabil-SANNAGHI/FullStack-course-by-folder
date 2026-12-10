@@ -4,7 +4,7 @@ function reveal(_value: unknown): void {}
 type Status = "draft" | "placed" | "cancelled";
 type Width = string | number;
 // Record<Status, Width>: an object type with one property per member of Status, each
-// of type Width (Chapter 1.11 builds it). Sizes is only a short name for it.
+// of type Width (Section 1.11.6 builds it). Sizes is only a short name for it.
 type Sizes = Record<Status, Width>;
 
 const annotated: Sizes = { draft: 120, placed: "10em", cancelled: 0 };

@@ -33,7 +33,7 @@ function sneakyPlugin(view: OrderView): void {
 }
 
 const order: OrderView = { id: "A-1001", lines: [{ sku: "MUG", quantity: 2 }] };
-sneakyPlugin(new Proxy<OrderView>(order, readOnly)); // generics: Chapter 1.11
+sneakyPlugin(new Proxy<OrderView>(order, readOnly)); // generics: Section 1.11.3
 
 // Later, outside the plugin call: both reads still work. Wanted: TypeError.
 console.log("late read:", kept?.id, keptLines?.length); // ?. skips undefined

@@ -2,8 +2,9 @@
 // The Order class: private state, invariants enforced by its methods, and runPlugin,
 // which shows tenant plugins a read-only view of a snapshot. Amounts are integer
 // minor units in the order's currency (Section 1.4.5). Plain Error and RangeError
-// become coded error classes in Chapter 1.7. The status lives in an OrderState
-// (Section 1.10.9): every change goes through transition().
+// are wrapped in coded error classes at the import boundary (Section 1.7.8). The
+// status lives in an OrderState (Section 1.10.9): every change goes through
+// transition().
 import { money } from "../domain/money.mts";
 import type { Money } from "../domain/money.mts";
 import { readOnlyHandler } from "#lib/read-only-view.mts";

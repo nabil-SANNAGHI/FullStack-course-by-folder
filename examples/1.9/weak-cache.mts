@@ -10,7 +10,7 @@ class OrderRow {
   }
 }
 
-// WeakMap<K, V>: the type arguments name the key and value types (Chapter 1.11).
+// WeakMap<K, V>: the type arguments name the key and value types (Section 1.11.2).
 const weakTotals = new WeakMap<OrderRow, number>();
 const strongTotals = new Map<OrderRow, number>();
 

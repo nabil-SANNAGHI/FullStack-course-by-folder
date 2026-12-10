@@ -18,7 +18,7 @@ function returnThenable(): Promise<void> {
       onFulfilled(42);
     },
   };
-  // ": unknown": TypeScript cannot type this thenable's value (generics: Chapter 1.11)
+  // ": unknown": TypeScript cannot type this thenable's value (generics: Section 1.11.2)
   return Promise.resolve()
     .then((): unknown => thenable)
     .then((value) => console.log("thenable: adopted", value));
