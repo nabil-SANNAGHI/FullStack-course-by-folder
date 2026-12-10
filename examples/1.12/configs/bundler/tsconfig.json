@@ -1,0 +1,9 @@
+// Section 1.12.3: bundler rules. Extensionless relative imports are accepted.
+{
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true
+  },
+  "include": ["*.ts"]
+}

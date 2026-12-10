@@ -6589,3 +6589,10 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - `exactOptionalPropertyTypes` re-measured on the finished tree: acme-orders 0, web 5
   (TS2379 x4 in web/src/api/client.ts, TS2375 x1 in catalog/ProductList.tsx).
   `noImplicitOverride` is not taught in 1.12.2.
+
+## 2026-12-10, Section 1.12.3
+
+- `--ignoreConfig` and TS5112 were cut from 1.12.2, so 1.12.3 glosses them at first use.
+- TS5097 and the `.ts`-without-`"type": "module"` what-if were left out (word ceiling);
+  `paths` stays with 1.12.4 (plan map). The default `moduleResolution` is shown by
+  effect (configs/default accepts the extensionless import), not by name.

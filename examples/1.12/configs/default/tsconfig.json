@@ -1,0 +1,5 @@
+// Section 1.12.3: no module or moduleResolution line; the defaults of TypeScript 6.0.
+{
+  "compilerOptions": { "noEmit": true },
+  "include": ["*.ts"]
+}

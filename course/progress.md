@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.12.3 / 3.2
+Next: 1.12.4 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -334,6 +334,7 @@ Update this file at the end of every writing session.
 | 2026-12-09 | 1.11 review | reviews/chapter-1.11.md | Chapter review applied: findings 1-6 (grep `broken/pair.mts(` and reveal lines 38-39 in 1.11.2, three line re-wraps, "last updated" dates dropped, process wording in 1.11.8, `unwrapOr` clarification in decisions.md) and decisions A (Case 4 TS2590 in 1.11.10 with examples/1.11/broken/union-too-big.mts), B (`keyof { [k: string]: number }` in 1.11.4, keyof-typeof.mts line 35), C (1.11.8 callout: no release note found); prose 1.11.4 368, 1.11.8 398, 1.11.10 296; chapter complete |
 | 2026-12-10 | 1.12.1 | book/01-javascript-typescript/1.12.01-why-this-matters.md | Chapter heading, version box (Node.js 26.14.0, TypeScript 6.0.3, Zod 4.6.7, @types/node 26.6.6, tsx 4.23.15, Vite 8.3.8; stable type stripping and `strict` true by default re-read on nodejs.org and typescriptlang.org 2026-12-10), scenario (string `quantity` from a supplier, a newcomer's stricter option, an untyped tax module as `any`), 8 one-line objectives, prerequisites as section numbers; 325 prose words (ceiling 330); no terms, no examples |
 | 2026-12-10 | 1.12.2 | book/01-javascript-typescript/1.12.02-tsconfig-strict.md | Core: tsconfig.json (JSONC, compilerOptions, flags, include/exclude/files, extends), strict family table (nine flags) and the 6.0 default proved by effect (config without `strict` errors; `--strict false` and one flag off remove exactly their errors; `--showConfig` shows only set options), `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` (reveal and broken captures, off-runs print 0), what-ifs (flag off, `extends` + `--showConfig`), mistake (web outside acme-orders `include`, `--listFilesOnly \| grep -c`), trade-offs (`exactOptionalPropertyTypes` costs 5 errors in web); examples/1.12/{configs/strict-family,configs/extends-child,broken/exact-optional,broken/unchecked.mts,unchecked-index.mts,tools/reveal.mts}; `*/configs/**` added to examples/tsconfig.json exclude; every capture run twice, identical; 420 prose words (ceiling 430); terms: tsconfig.json, strict family, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`; dropped for the ceiling: TS5112/`--ignoreConfig`, TS18003, `tsc --init` demo, per-line tour of acme-orders/tsconfig.json |
+| 2026-12-10 | 1.12.3 | book/01-javascript-typescript/1.12.03-module-target-lib.md | Core: `moduleResolution`/`module` (nodenext vs bundler, default proved by effect), `target`/`lib`, TS2835 hint (`.js`/`.mjs`), TS2550/TS2584, `--ignoreConfig`/TS5112 glossed; examples configs/{nodenext,bundler,default}, broken/lib-missing, target-sample.mts (es2017 emit); 405 prose words (ceiling 420); `paths` stays with 1.12.4 per the plan map |
 
 ## Chapters
 

@@ -1,0 +1,8 @@
+// Section 1.12.3: Node.js rules. Extensions are required in relative imports.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "noEmit": true
+  },
+  "include": ["*.ts", "*.mts"]
+}
