@@ -1437,3 +1437,8 @@ notes" and "Quiz answer notes" are filled by the 1.12.11, 1.12.12 and 1.12.13 wr
   and JS that keeps `.mts` specifiers, so what-if (a) was dropped; `declarationMap` run
   (two maps). Left out (unrun): the lab's order-input.d.mts excerpt, `#lib/*` caveat,
   non-exported schema TS9010, TS2742. Glossary rows added: three.
+
+- 1.12.9 (2026-12-10): 536 prose words (ceiling 560). Ran all lab checks on the finished
+  tree: npm test 253, typecheck, build:web/core/types, bench, typecheck:examples,
+  check-refs, check-book. Bundle 16.65 kB external vs 182.22 kB bundled (not 16.62).
+  Tests: 22 new. Terms: none. Mid-lab recipe tested in a fresh clone.

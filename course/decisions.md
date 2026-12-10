@@ -6623,3 +6623,12 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
   (schema sense)" with a pointer to "type coercion (JavaScript sense)" (1.4.3).
 - `z.prettifyError` prints non-ASCII marks, so it is not shown; `__proto__` and
   `.optional()` what-ifs and `z.iso.date()` were dropped for the 530-word ceiling.
+
+## 2026-12-10: Section 1.12.9 lab
+
+- `FeedPage.orders` and `createSupplierFeed` take `readonly unknown[]` (public API
+  change); the mid-lab recipe rewinds only import-orders.mts to the pre-lab commit
+  a57c1d8. Options added: `isolatedModules`, `noFallthroughCasesInSwitch` (TS7029,
+  read on typescriptlang.org 2026-12-10). Measured: exactOptionalPropertyTypes 5 in
+  web, noImplicitOverride 3 in src and 3 in web, noPropertyAccessFromIndexSignature 28
+  in web; isolatedDeclarations 5 (TS9010). 22 new tests (plan said about 18).

@@ -130,6 +130,7 @@ npm run dev:web             # start the web app; open the URL Vite prints
 npm run build:web           # production build into web/dist/
 npm run build:web:profiling # production build with the React Profiler enabled
 npm run build:core          # bundle the core (src/index.mts) into dist/core/
+npm run build:types         # emit .d.mts declaration files into dist/types/
 npm run bench               # cache benchmark; add -- --times for raw medians
 ```
 

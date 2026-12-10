@@ -1,6 +1,7 @@
 // file: acme-orders/src/orders/import-orders.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { ZodError } from "zod";
 import { AppError, ValidationError } from "../lib/errors.mts";
 import { KeyedLock } from "../lib/lock.mts";
 import {
@@ -131,6 +132,49 @@ test("a bad row becomes a ValidationError that keeps the original", async () => 
     if (!(error.cause instanceof ValidationError)) return false;
     assert.equal(error.cause.message, "supplier row S-9 is invalid");
     assert.equal(String(error.cause.cause), "Error: order A-1001 has no lines");
+    return true;
+  });
+});
+
+test("a row that fails the schema stops the import after the saved rows", async () => {
+  const wire: unknown[] = JSON.parse(
+    '[{"ref":"S-1","tenantId":"acme","currency":"USD",' +
+      '"lines":[{"sku":"MUG","quantity":2,"unitPrice":"12.50"}]},' +
+      '{"ref":"S-2","tenantId":"acme","currency":"USD",' +
+      '"lines":[{"sku":"MUG","quantity":"2","unitPrice":"12.50"}]}]',
+  );
+  const feed = createSupplierFeed(wire, { pageSize: 5, latencyMs: 0 });
+  const saved: string[] = [];
+  const result = importOrders(feed, {
+    concurrency: 1,
+    nextId: createTenantOrderNumbers(() => "A"),
+    save: async (order: Order) => {
+      saved.push(order.id);
+    },
+  });
+  await assert.rejects(result, (error: unknown) => {
+    if (!(error instanceof ImportError)) return false;
+    if (!(error.cause instanceof ValidationError)) return false;
+    assert.ok(error.cause.cause instanceof ZodError);
+    assert.deepEqual(error.saved.map((order) => order.id), ["A-1001"]);
+    return true;
+  });
+  assert.deepEqual(saved, ["A-1001"]);
+});
+
+test("the message of a schema failure names the bad field's path", async () => {
+  const row = { ref: "S-3", tenantId: "acme", currency: "USD", lines: [{}] };
+  const wire: unknown[] = [row];
+  const feed = createSupplierFeed(wire, { pageSize: 5, latencyMs: 0 });
+  const result = importOrders(feed, {
+    concurrency: 1,
+    nextId: createTenantOrderNumbers(() => "A"),
+    save: async () => {},
+  });
+  await assert.rejects(result, (error: unknown) => {
+    assert.ok(error instanceof ImportError);
+    assert.match(error.message, /^import stopped \(0 saved\): supplier row is invalid: /);
+    assert.match(error.message, /lines\.0\.quantity: /);
     return true;
   });
 });

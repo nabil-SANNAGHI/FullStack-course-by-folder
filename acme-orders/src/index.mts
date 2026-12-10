@@ -26,6 +26,8 @@ export {
 } from "./orders/import-orders.mts";
 export type { ImportOptions } from "./orders/import-orders.mts";
 export type { FeedPage, SupplierFeed } from "./orders/supplier-feed.mts";
+export { parseSupplierOrder } from "./orders/order-input.mts";
+export type { SupplierLine, SupplierOrder } from "./orders/order-input.mts";
 export { AppError, ValidationError } from "#lib/errors.mts";
 export type { ErrorCode } from "#lib/errors.mts";
 export { KeyedLock } from "#lib/lock.mts";

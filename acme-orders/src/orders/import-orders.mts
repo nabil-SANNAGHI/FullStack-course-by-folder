@@ -11,11 +11,15 @@ import type { KeyedLock } from "#lib/lock.mts";
 import { retry } from "#lib/retry.mts";
 import type { RetryOptions } from "#lib/retry.mts";
 import { Order } from "./order.mts";
-import type { FeedPage, SupplierFeed, SupplierOrder } from "./supplier-feed.mts";
+import { parseSupplierOrder } from "./order-input.mts";
+import type { SupplierOrder } from "./order-input.mts";
+import type { FeedPage, SupplierFeed } from "./supplier-feed.mts";
 
 const NO_RETRY: RetryOptions = { attempts: 1, baseDelayMs: 0, maxDelayMs: 0 };
 
-// Lazy: the next page is fetched only when the consumer pulls past the last row.
+// Lazy: the next page is fetched only when the consumer pulls past the last row. Each
+// row is `unknown` until parseSupplierOrder has checked it (Section 1.12.9); a bad row
+// throws its ValidationError, which stops the import as any first failure does.
 export async function* supplierOrders(
   feed: SupplierFeed,
   retryOptions: RetryOptions = NO_RETRY,
@@ -24,7 +28,11 @@ export async function* supplierOrders(
   do {
     const from = cursor; // a const per page: the closure keeps this page's cursor
     const page: FeedPage = await retry(() => feed.fetchPage(from), retryOptions);
-    yield* page.orders;
+    for (const raw of page.orders) {
+      const row = parseSupplierOrder(raw);
+      if (!row.ok) throw row.error;
+      yield row.value;
+    }
     cursor = page.nextCursor;
   } while (cursor !== undefined);
 }

@@ -21,6 +21,7 @@
     "dev:web-next": "npm --prefix web-next run dev",
     "build:web-next": "npm --prefix web-next run build",
     "build:core": "vite build --config vite.core.config.mts",
+    "build:types": "tsc -p tsconfig.build.json",
     "bench": "node --expose-gc src/perf/bench-pricing.mts",
     "dev:web": "vite web",
     "build:web": "vite build web",

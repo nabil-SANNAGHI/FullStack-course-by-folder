@@ -27,6 +27,7 @@ test("the public API exports exactly these names", () => {
     "ok",
     "orderId",
     "parseMoney",
+    "parseSupplierOrder",
     "sku",
     "tenantId",
   ]);

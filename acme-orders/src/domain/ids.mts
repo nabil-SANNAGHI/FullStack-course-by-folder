@@ -5,7 +5,7 @@
 // makeId below is the only place in the project that uses `as` to make a brand
 // (Section 1.10.6). Each id checks the text first. The checks are deliberately loose:
 // they catch blank, padded and absurdly long input, nothing more. Format rules belong
-// to a schema at the boundary (Chapter 1.12).
+// to a schema at the boundary (Section 1.12.9).
 import { ValidationError } from "#lib/errors.mts";
 
 // Base is the underlying type, Name the label that makes the brand unique.

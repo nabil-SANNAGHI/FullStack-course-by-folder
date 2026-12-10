@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.12.9 / 3.2
+Next: 1.12.10 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -340,6 +340,7 @@ Update this file at the end of every writing session.
 | 2026-12-10 | 1.12.6 | book/01-javascript-typescript/1.12.06-declaration-emit.md | Core: declaration emit (`declaration`, `emitDeclarationOnly`, `outDir`, `rootDir`, `declarationMap`), emitted `.d.mts` pasted, package.json `exports` `types` condition resolved (TS2322 in consumer, `--traceResolution` line), `isolatedDeclarations` (TS9010, TS9007, TS9017, `z.ZodType<Line>` fix, option-off inferred type); version note (5.5, release notes read 2026-12-10). Examples (each run, identical output): configs/emit/lib (+consumer), broken/isolated-declarations; typecheck:examples ok; 356 prose words (ceiling 380); lab excerpt not shown (lab not written; 1.12.9 owns it) |
 | 2026-12-10 | 1.12.7 | book/01-javascript-typescript/1.12.07-type-guards-trust-boundary.md | Core: trust boundary, runtime validation, type guard/predicate, assertion functions (`asserts value is T`, `asserts condition`), 5.5 inferred predicates (release notes read 2026-12-10), `Error.isError` predicate, parse-don't-validate (essay page unreachable, noted), `parseRow` Result, lying guard (NaN run), TS2775 + TS18046 capture. Examples (run, identical): guards.mts, lying-guard.mts, supplier-row-guard.mts, broken/assert-arrow.mts; 440 prose words (ceiling 450); typecheck:examples ok |
 | 2026-12-10 | 1.12.8 | book/01-javascript-typescript/1.12.08-zod-schemas.md | Core: schema (moved from 2.8.6), Zod (`z.object`, `z.string().min`, `z.int`), `safeParse`/`parse`, `ZodError` issues (`code`, `path`, `message`; printed as `code at [path]: message`), `z.infer`/`z.input`/`z.output`, strip vs `z.strictObject`, `z.coerce.number`, `.brand()`, `z.discriminatedUnion`, boundary rule; TS2322 on a plain string as `Sku`. Examples (run, identical twice): supplier-row-schema.mts, zod-what-ifs.mts, zod-types.mts (tsc only), broken/zod-brand.mts; zod.dev read 2026-12-10; `z.prettifyError`, `__proto__` and `.optional()` what-ifs dropped (non-ASCII output, ceiling); 501 prose words (ceiling 530) |
+| 2026-12-10 | 1.12.9 | book/01-javascript-typescript/1.12.09-lab-validated-order-input.md | Lab: order-input.mts (Zod schemas, `z.infer`, `parseSupplierOrder` Result), supplier-feed.mts (`FeedPage.orders` readonly unknown[]), import-orders.mts parses each row, legacy tax-rates.mjs + .d.mts + regional-tax.mts, tsconfig (`isolatedModules`, `noFallthroughCasesInSwitch`), tsconfig.build.json + `build:types`, `external: ["zod"]` (16.65 kB vs 182.22 kB), index exports; 253 tests (231 + 22); mid-lab TS2322 via `git checkout a57c1d8 -- src/orders/import-orders.mts` (tested in a fresh clone); typecheck (incl. web-next), build:web/core/types, bench, typecheck:examples, check-refs, site npm test pass; README and GUIDE list `build:types`; 536 prose words (ceiling 560); terms: none |
 
 ## Chapters
 
