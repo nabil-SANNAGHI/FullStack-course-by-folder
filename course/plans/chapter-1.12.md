@@ -1426,3 +1426,14 @@ notes" and "Quiz answer notes" are filled by the 1.12.11, 1.12.12 and 1.12.13 wr
   `--showConfig` of a child also lists implied `moduleResolution` and `moduleDetection`.
   Glossary rows added: tsconfig.json, strict family, `noUncheckedIndexedAccess`,
   `exactOptionalPropertyTypes`; row `strict` points to 1.12.2.
+
+- 1.12.6 (2026-12-10): 356 prose words (ceiling 380). Ran: configs/emit/lib (emit, then
+  consumer by self-reference through `exports`, which works in a clean checkout and needs
+  no symlink; `--traceResolution` shows the `types` condition), broken/isolated-declarations
+  (bad.mts TS9010/TS9007/TS9017; tsconfig.good.json clean; `--isolatedDeclarations false`
+  emits the long inferred type; a mismatched schema is TS2322 against `z.ZodType<Line>`,
+  run, not pasted). Disagreed with plan: the base tsconfig has `noEmit`, so the folder sets
+  `noEmit: false`; `--emitDeclarationOnly false` gives TS5096 (allowImportingTsExtensions)
+  and JS that keeps `.mts` specifiers, so what-if (a) was dropped; `declarationMap` run
+  (two maps). Left out (unrun): the lab's order-input.d.mts excerpt, `#lib/*` caveat,
+  non-exported schema TS9010, TS2742. Glossary rows added: three.

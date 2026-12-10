@@ -1,0 +1,12 @@
+// Section 1.12.6: isolatedDeclarations needs every export written out.
+{
+  "extends": "../../../../acme-orders/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "isolatedDeclarations": true,
+    "outDir": "../../../../build/isolated"
+  },
+  "include": ["bad.mts"]
+}

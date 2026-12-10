@@ -1,0 +1,7 @@
+{
+  "name": "emit-lib",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.mts", "default": "./src/index.mts" }
+  }
+}

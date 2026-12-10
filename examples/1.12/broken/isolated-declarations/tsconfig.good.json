@@ -1,0 +1,5 @@
+// Section 1.12.6: the fixed file under the same rule.
+{
+  "extends": "./tsconfig.json",
+  "include": ["good.mts"]
+}
