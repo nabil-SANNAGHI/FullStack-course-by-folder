@@ -315,6 +315,9 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | parallel fetching | 3.4.4 | Starting independent calls before awaiting any of them, usually with `Promise.all`, so the cost is the slowest call rather than the sum. |
 | request memoization | 3.4.3 | React's per-request promise cache for identical `fetch` calls (and explicitly `cache`-wrapped functions): the second caller reuses the first result within one render. |
 | sequential fetching | 3.4.4 | Awaiting one call before starting the next, required only when the second call depends on the first, and otherwise the cause of a data waterfall. |
+| static rendering | 3.4.7 | Producing a route's HTML once, at build time (or on a schedule for `●` routes), and serving it from the build artifact; shown as `○` or `●` in the build table. |
+| dynamic rendering | 3.4.7 | Producing a route's HTML on every request; forced by a dynamic API and shown as `ƒ` in the build table. |
+| dynamic API | 3.4.7 | Anything that makes a render depend on the request and so forces dynamic rendering: the request-time APIs (Section 3.2.5), `searchParams` or a `no-store` fetch. |
 | root layout | 3.1.3 | The single `app/layout.tsx` at the top of the App Router tree; it is required, renders the document shell (`<html>` and `<body>`), and wraps every route; one root layout per root (a route group can define a second root, Section 3.1.5). |
 | route group (`(name)`) | 3.1.5 | A folder whose name is wrapped in parentheses; it contributes no URL segment, may own a `layout.tsx` that wraps only its members, and is how two areas of one app get different layouts (or a second root layout). |
 | route segment | 3.1.3 | One folder in `app/` and the part of the URL it contributes; its name is the folder name, or the dynamic pattern in brackets; segments nest into the URL by concatenation, and route groups add no segment (Section 3.1.5). |
