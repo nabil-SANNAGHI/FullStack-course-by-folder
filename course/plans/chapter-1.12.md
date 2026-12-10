@@ -1586,3 +1586,64 @@ be imported using a type-only import when 'verbatimModuleSyntax' is enabled.`) a
 
 Not verified: the validation message texts come from Zod 4.6.7 as run; no zod.dev page was
 re-read for them in this section.
+
+### Notes by the 1.12.12 writer
+
+Interview follow-up notes (1.12.12), for the 1.12.15 writer. Each claim was run twice on
+2026-12-10 (TypeScript 6.0.3, Node.js 26.14.0, Zod 4.6.7, identical output). Answer each
+follow-up in 2-3 sentences, re-run the named command and quote only its output. Three
+folders and two files were added to back claims; the other claims use existing files.
+1. Is `noUncheckedIndexedAccess` part of `strict`? No. Backing (new):
+   `npx tsc -p examples/1.12/configs/strict-index` (`"strict": true`, `const first:
+   string = skus[0]`) prints nothing, and `npx tsc -p examples/1.12/configs/strict-index
+   --noUncheckedIndexedAccess` gives `index.mts(4,7): error TS2322: Type 'string |
+   undefined' is not assignable to type 'string'.`
+2. Why is `labels.draft` not optional? `labels` is a `Record<Status, string>` and
+   `draft` is a listed key, so nothing can be missing. Backing: `node examples/1.12/
+   tools/reveal.mts examples/1.12/unchecked-index.mts` line 17 `labels.draft: string`
+   (lines 15 and 16 show `string | undefined` for `skus[0]` and `prices["MUG"]`).
+3. What does `tsc` add to `./helper`? Under `bundler` it adds `.ts`; Node.js adds
+   nothing. Backing: `npx tsc -p examples/1.12/configs/bundler --traceResolution | grep
+   "Module name './helper'" | sed "s|$PWD/||g"` prints `Module name './helper' was
+   successfully resolved to 'examples/1.12/configs/bundler/helper.ts'.`; `node
+   examples/1.12/configs/bundler/noext.ts` gives ERR_MODULE_NOT_FOUND.
+4. Does Node.js apply tsconfig `paths`? No (this is the only tsconfig option probed).
+   Backing: `npx tsc -p examples/1.12/configs/paths` is clean, `node examples/1.12/
+   configs/paths/alias.mts` gives `Error [ERR_MODULE_NOT_FOUND]: Cannot find package
+   '@lib/hello.mts'`, and `node examples/1.12/configs/paths/subpath.mts` prints `hello`
+   (package.json `imports` works in both).
+5. Does `target` polyfill `String.at`? No: it rewrites syntax only. Backing (new):
+   `npx tsc --ignoreConfig --target es2017 --lib es2022 --module esnext --outDir
+   build/api examples/1.12/api-sample.mts` then `grep return build/api/api-sample.mjs`
+   prints `    return text.at(-1);` (the call is kept; es2017 has no `at`, so it fails at
+   run time on an old runtime). Delete build/api afterwards (git-ignored). Not run on
+   an old runtime; the claim is only that the call is emitted unchanged.
+6. What does `types` default to? `[]` in TypeScript 6.0 (release notes), proved by
+   effect. Backing (new): `npx tsc -p examples/1.12/configs/types-default` (no `types`
+   line, uses `process`) gives `use.mts(3,13): error TS2591: Cannot find name
+   'process'. ...`; adding `--types node` removes it; `node examples/1.12/configs/
+   types-default/use.mts` prints `true`.
+7. Does augmentation emit run-time code? No. Backing: `node examples/1.12/augment.mts
+   2>&1 | grep -E "^(hi|TypeError)"` prints `hi` and `TypeError: [1,2].last is not a
+   function` (the `declare module` and `declare global` blocks are erased).
+8. Which annotation fixes an exported schema? An interface plus `z.ZodType<Line>`.
+   Backing: `npx tsc -p examples/1.12/broken/isolated-declarations/tsconfig.good.json
+   && echo clean` prints `clean`; the default config prints TS9010, TS9007, TS9017.
+9. Why must `asserts` use `function`? The compiler needs a written type for every name
+   in the call target; an unannotated `const` arrow gives TS2775, the assertion is
+   ignored, and TS18046 follows. Backing: `npx tsc -p examples/1.12/broken | grep
+   'assert-arrow.mts(.*TS'`. Syntax-error cases: none used.
+10. Is `z.infer` the input type? No, it is the output type (alias of `z.output`).
+    Backing (new): `node examples/1.12/zod-infer-output.mts` prints `true false 4`
+    (`Equal<z.infer, z.output>` true, `Equal<z.infer, z.input>` false, `parse("1200")`
+    is `4`); type-checked by `npm run typecheck:examples`. Also examples/1.12/
+    zod-types.mts: `z.input` is `number | undefined`, `z.output` is `string`.
+
+Answer facts re-run for 1.12.12 (all identical twice): strict-family 8 errors;
+unchecked-index reveal; broken/unchecked TS2322; exact-optional TS2375 + TS2412;
+nodenext TS2835 x2; bundler clean and ERR_MODULE_NOT_FOUND; enum TS1294 and
+ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX; target es2017 `??` rewrite; lib-missing TS2550 +
+TS2584; rates-typo TS2345 then `undefined`; wrong-declaration clean then TypeError;
+no-types-node TS2591; no-declaration TS7016; isolated-declarations TS9010/9007/9017;
+lying-guard `NaN NaN`; supplier-row-schema output; zod-what-ifs. Section: 823 prose words
+(ceiling 990).
