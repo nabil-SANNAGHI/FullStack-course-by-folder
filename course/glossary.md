@@ -304,6 +304,11 @@ alphabetically by term. "Defined in section" is the section that teaches the ter
 | parallel route slot | 3.3.7 | A folder named `@name` that adds no URL segment; the layout at that level receives it as a prop and renders it, and it can have its own loading, error and default files. |
 | progressive HTML | 3.3.4 | The document the browser receives while streaming: valid and paintable immediately, with slow regions left as placeholders that later chunks replace. |
 | streaming | 3.3.4 | Sending one response in chunks as React resolves Suspense boundaries, so the head and fast regions arrive before slow data. |
+| data waterfall | 3.4.4 | A chain of sequential awaits in one render, where each call waits for the previous one and the total becomes the sum of the latencies. |
+| `fetch` cache options | 3.4.6 | The per-call settings that control reuse between requests: the default (no persistent cache), `cache: "force-cache"` and `next.revalidate: n`; they do not by themselves decide static vs dynamic rendering. |
+| parallel fetching | 3.4.4 | Starting independent calls before awaiting any of them, usually with `Promise.all`, so the cost is the slowest call rather than the sum. |
+| request memoization | 3.4.3 | React's per-request promise cache for identical `fetch` calls (and explicitly `cache`-wrapped functions): the second caller reuses the first result within one render. |
+| sequential fetching | 3.4.4 | Awaiting one call before starting the next, required only when the second call depends on the first, and otherwise the cause of a data waterfall. |
 | root layout | 3.1.3 | The single `app/layout.tsx` at the top of the App Router tree; it is required, renders the document shell (`<html>` and `<body>`), and wraps every route; one root layout per root (a route group can define a second root, Section 3.1.5). |
 | route group (`(name)`) | 3.1.5 | A folder whose name is wrapped in parentheses; it contributes no URL segment, may own a `layout.tsx` that wraps only its members, and is how two areas of one app get different layouts (or a second root layout). |
 | route segment | 3.1.3 | One folder in `app/` and the part of the URL it contributes; its name is the folder name, or the dynamic pattern in brackets; segments nest into the URL by concatenation, and route groups add no segment (Section 3.1.5). |
