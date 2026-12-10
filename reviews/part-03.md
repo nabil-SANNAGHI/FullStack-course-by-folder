@@ -14,7 +14,7 @@ this session (DNS blocked), so no claim below was checked against the official d
   `npm run typecheck:examples` (both tsconfigs ok), site `npm test` (14 pass); in acme-orders
   `npm --prefix web-next ci`, `npm run typecheck` (tsc, web, web-next: clean), `npm test`
   (253 pass, 0 fail) and `npm run build:web-next` (builds; all seven routes `ƒ`).
-- Findings: 0 High, 4 Medium, 6 Low. Fixed here: 1 Medium, 2 Low. Open: 3 Medium, 4 Low.
+- Findings: 0 High, 5 Medium, 7 Low. Fixed here: 1 Medium (M1), 1 Low (L5). Open: 4 Medium, 6 Low.
 
 ## 1. Terms
 
@@ -143,6 +143,8 @@ OPEN, plan text only).
 - "ƒ everywhere" in web-next (3.2.8) is stated by 3.2.8, 3.3.9, 3.4.8-3.4.9 consistently.
 
 ## Fixes applied (meaning-preserving)
+
+(Counts: Mediums M1-M5, Lows L1-L7.)
 
 1. Glossary: rows for static rendering, dynamic rendering, dynamic API (3.4.7).
 2. 3.4.7: "dynamic API" now cites the request-time APIs of Section 3.2.5 (paragraph
