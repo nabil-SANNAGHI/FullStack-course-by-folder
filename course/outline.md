@@ -386,7 +386,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.3.4 Streaming and progressive HTML (core) -> 3.3.04-streaming.md
   - 3.3.5 `error.tsx` and where errors are caught (core) -> 3.3.05-error-boundaries.md
   - 3.3.6 `not-found.tsx` and placement (core) -> 3.3.06-not-found.md
-  - 3.3.7 Parallel routes and `default.tsx` (core) -> 3.3.07-parallel-routes.md
+  - 3.3.7 Parallel routes, `default.tsx` and intercepting routes (core) -> 3.3.07-parallel-routes.md
   - 3.3.8 Guided lab: storefront chrome, skeleton and error UI (guided lab) -> 3.3.08-lab-shop-chrome.md
   - 3.3.9 Guided lab: backoffice group, staff route and not-found (guided lab) -> 3.3.09-lab-backoffice.md
   - 3.3.10 Common mistakes and debugging clinic (debugging clinic) -> 3.3.10-common-mistakes.md

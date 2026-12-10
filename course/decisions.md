@@ -6772,3 +6772,70 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - `web-next` adoption of Cache Components is deferred to 3.6 because the tenant cookie in the
   root layout hits the blocking-prerender rule; the plan and 3.5.9 record the deferral.
 
+
+
+## 2026-12-10 — Part 03 interim review fixes (author delegated all decisions)
+
+Scope: every open finding of reviews/part-03.md (M2-M5, L1-L4, L6, L7 and the "Needs author
+decision" list). nextjs.org was not reachable; the installed package ships its documentation
+under `node_modules/next/dist/docs/`, which was used as the source for 16.4.6 behaviour and
+named in the text; every behaviour claim below was also observed with `next build` and
+`next start` on Node.js 26.14.0.
+
+1. Missing owned terms. Each is defined where the Part plan puts it, except four that move:
+   - 3.5.3: `"use cache: private"`, `"use cache: remote"`, cache key, in-memory cache (real
+     runs: `app/key`, `restart.sh`, `variants/private.tsx`, `variants/remote.tsx`). The old
+     claim that a `"use cache"` function reading `cookies()` silently caches the first
+     visitor's answer was wrong for 16.4.6: the build fails with "`cookies()` can't be read
+     inside `"use cache"`"; 3.5.3 and 3.5.10 now say so.
+   - 3.5.5: stale-while-revalidate and read-your-writes ("publish-your-writes" is not a
+     documented name and is dropped); 3.5.5 and 3.5.6 hold the `revalidateTag` and
+     `revalidatePath` glossary rows. 3.5.2 defines `partialPrefetching` (row added).
+   - 3.4.7: Partial Prerendering, static shell, dynamic hole (concept; 3.5.2 shows the
+     `◐` marker, the prerendered shell file and the streamed hole in a real run).
+   - Moved: intercepting route and parallel route ownership 3.1 -> 3.3.7 (3.1 had 63 words of
+     headroom and 3.3 already teaches slots; new example `examples/3.3/intercept`, the
+     router's soft-navigation headers are labelled as observed internals in a `::: version`
+     box); `cacheHandlers` and `cacheMaxMemorySize` 3.5 -> 3.11 (3.5.3 names them);
+     `refresh()` 3.5 -> 3.6 (3.5.5 names it); draft mode switch -> 3.7 (3.2.5 pointed at
+     3.9, which has no draft mode in the plan). Plan term table, outline (3.3.7 title) and
+     glossary updated.
+2. Part plan: lab row 3.5 rewritten to what was delivered (fixtures `cache-app` and
+   `config-app`, no `web-next` change, adoption in 3.6, `cacheHandlers` in 3.11); lab row 3.6
+   gains the Cache Components adoption of `web-next`; "12 chapters" -> 11. Note added that
+   chapters 3.1-3.5 do not reuse `web/src/domain/` (web-next has its own `src/products`);
+   reuse is decided in the 3.6 lab, with no new file under `acme-orders/web`.
+3. Node.js in version boxes: updated 26.13.1 -> 26.14.0 in the Part 02 chapter boxes (2.1-2.11),
+   the Part 03 boxes (3.1-3.4) and the Part 03 plan. Evidence: every `$ node ...` command in
+   book/02-react and book/03-nextjs that runs a saved example (395 commands) was re-run and
+   compared with the pasted output after normalizing durations: 394 identical on 26.13.1 and
+   393 on 26.14.0. The two differences are not version effects: `examples/2.4/clinic-stale-interval.tsx`
+   is timer-flaky on both versions (ticks 5 or 6 on both), and `examples/2.6/clinic-test-retries.tsx`
+   prints "calls: 1" on both where Section 2.6.8 shows "calls: 2" (pre-existing Part 02
+   mismatch, not fixed here; for the Part 02 owner). The sentence in 2.1.7 "tested with Vite
+   8.3.8 ... on Node.js 26.13.1" is a dated statement about the lab at that time (the lab
+   has grown since) and is kept.
+4. Words: lengths accepted; no padding. The additions above came from owned terms:
+   3.1 6,937, 3.2 5,962, 3.3 5,940, 3.4 5,723, 3.5 6,959 prose words (range 5,500-7,000).
+5. Cache Components consistency, observed on 16.4.6 with `cacheComponents: true`
+   (`examples/3.5/config-app/probe-configs.sh`): route segment configs `dynamic`, `revalidate`,
+   `dynamicParams`, `runtime` and `fetchCache` fail the build ("not compatible with
+   `nextConfig.cacheComponents`"); the `fetch` options `cache: "force-cache"` and
+   `next.revalidate` still apply; unset `partialPrefetching` only warns; `true` prints
+   "Partial Prefetching enabled". The browser-side effect of `partialPrefetching` on `<Link>`
+   is not tested. Stated in 3.5.2 with a `::: version` box; a pointer box in 3.4.7 and a
+   sentence in 3.4.6 (the options still work with the cache on).
+6. Invalidation demo: the earlier "no change after `revalidateTag`" was not a demo bug but
+   the stale read of stale-while-revalidate (one read after the call). Observed:
+   `revalidateTag(tag, "default")` and `"max"` give `1` then `2`; `{ expire: 0 }` gives `2` at
+   once; `revalidatePath("/")` from a route handler gives `2` at once for this dynamic
+   page; `updateTag` in a Server Action returns `2` in the POST response (read-your-writes)
+   and the next ordinary request recomputes once more (`3`), left unexplained in the text.
+   3.5.5, 3.5.6, 3.5.8-3.5.10, 3.5.12, 3.5.14 and 3.5.15 amended; the claim that the profile
+   should match the cached function's profile was unsupported and removed; exercise 1 and 5
+   solutions corrected (the `seconds` route is `ƒ` and shows no window; a Suspense hole is `◐`).
+   Probes `probe.sh` and `restart.sh` are kept under `examples/3.5/cache-app/`.
+7. Low items: `template.tsx` defined in 3.1.3 (example run) and its glossary row moved; glossary
+   fully re-sorted alphabetically (rows unchanged); draft mode forward reference fixed (see 1);
+   3.1.7 now points at Chapter 3.6 for input validation, 3.1.8 at Chapter 3.11 for secrets;
+   web-next/`web/src/domain` note added to the plan (see 2).

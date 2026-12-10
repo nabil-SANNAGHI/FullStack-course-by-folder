@@ -38,6 +38,7 @@ Update this file at the end of every writing session.
 | 2026-12-04 | 3.5.13 | book/03-nextjs/3.5.13-quiz.md | Nine questions plus bonus |
 | 2026-12-04 | 3.5.14 | book/03-nextjs/3.5.14-summary.md | Decision table, measured facts, four doc links |
 | 2026-12-04 | 3.5.15 | book/03-nextjs/3.5.15-answer-key.md | Answers and exercise solutions |
+| 2026-12-10 | Part 03 interim review fixes | book/03-nextjs (3.1.3, 3.1.7, 3.1.8, 3.2.5, 3.3.7, 3.4.6, 3.4.7, 3.5.1-3.5.10, 3.5.12, 3.5.14, 3.5.15) | Resolved M2-M5 and L1-L7 of reviews/part-03.md: owned terms added or moved, Cache Components observations and invalidation demo re-run, plan amended, Node boxes 26.14.0, glossary sorted. Part 03 stays in progress; Next: 3.6 |
 | 2026-12-04 | 3.4.1 | book/03-nextjs/3.4.01-why-this-matters.md | Chapter heading, version box, three storefront contrasts, 6 objectives, prerequisites |
 | 2026-12-04 | 3.4.2 | book/03-nextjs/3.4.02-server-fetching.md | Server fetch rules (secrets, absolute URL, CORS), fixture API shape, res.ok handling |
 | 2026-12-04 | 3.4.3 | book/03-nextjs/3.4.03-memoization.md | Request memoization defined; /dedupe shows 1/1; React cache() for non-fetch |
