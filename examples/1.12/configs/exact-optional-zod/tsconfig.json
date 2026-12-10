@@ -1,0 +1,11 @@
+// file: examples/1.12/configs/exact-optional-zod/tsconfig.json
+// Section 1.12.10: the one option of Section 1.12.2 that Zod's optional collides with.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "noEmit": true,
+    "exactOptionalPropertyTypes": true,
+    "types": ["node"]
+  },
+  "include": ["*.mts"]
+}
