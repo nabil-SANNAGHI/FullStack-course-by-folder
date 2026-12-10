@@ -1406,3 +1406,10 @@ baseline `npm test` 231 pass and `npm run typecheck` passing before the prototyp
 the counts of runs, the probes that disagreed with this plan, and the glossary rows it
 added or changed. The lists "Exercise solution notes (1.12.11)", "Interview follow-up
 notes" and "Quiz answer notes" are filled by the 1.12.11, 1.12.12 and 1.12.13 writers.)
+
+- 1.12.1 (2026-12-10): no examples, no terms. Box facts re-read the same day: TypeScript
+  6.0 notes (`strict` true by default, `types` default `[]`, TS5112 and `--ignoreConfig`),
+  nodejs.org/api/typescript.html (Stability 2 - Stable, v25.2.0 and v24.12.0), zod.dev
+  ("Zod 4.6 is out"), all HTTP 200. The `types` default is left to 1.12.5; the box names
+  only `strict`. Scenario shortened to meet the 330-word ceiling (the lower-case currency
+  and the 140-error number were dropped).
