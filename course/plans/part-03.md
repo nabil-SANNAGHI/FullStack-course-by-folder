@@ -65,7 +65,9 @@ not teach it.
 | Term | Owner | Earlier mentions allowed in |
 | --- | --- | --- |
 | App Router (Next.js sense) | 3.1 | none |
-| route segment; route group; private folder (`_folder`); parallel route; intercepting route | 3.1 | none |
+| route segment; route group; private folder (`_folder`) | 3.1 | none |
+| `template.tsx` | 3.1 (3.1.3; amended 2026-12-10) | none |
+| parallel route (slot, `default.tsx`); intercepting route | 3.3 (3.3.7; moved from 3.1 on 2026-12-10) | 3.1 (parallel route named only) |
 | `layout.tsx`, `page.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `default.tsx` | 3.1, 3.3 | 3.1 |
 | Server Component (Next.js sense) | 3.2 | 3.1 (one sentence: "a component that runs on the server") |
 | Client Component (Next.js sense); `"use client"` directive | 3.2 | 3.1 (term only) |
@@ -77,17 +79,21 @@ not teach it.
 | error boundary (file-system) | 3.3 | 2.7 |
 | static rendering; dynamic rendering | 3.4 | 3.1 (one sentence) |
 | prerender; build-time render | 3.4 | 3.3 |
-| Partial Prerendering (PPR); static shell; dynamic hole | 3.4 | 3.5 |
+| Partial Prerendering (PPR); static shell; dynamic hole | 3.4 (3.4.7, concept; the `◐` build marker is shown in 3.5.2) | 3.5 |
 | Cache Components (Next.js sense) | 3.5 | 3.4 ("some caches; Chapter 3.5") |
 | `"use cache"` directive; `"use cache: private"`; `"use cache: remote"` | 3.5 | none |
-| `cacheLife` profile; `cacheTag`; `cacheHandlers` | 3.5 | none |
+| `cacheLife` profile; `cacheTag`; `partialPrefetching` (option) | 3.5 | none |
+| `cacheHandlers`; `cacheMaxMemorySize` | 3.11 (moved from 3.5 on 2026-12-10; 3.5.3 names them) | 3.5 |
 | in-memory cache; cache key (Next.js sense: hash of inputs) | 3.5 | 3.4 (cache key: 2.6 review for client cache) |
-| cache invalidation in Next.js (`revalidateTag`, `updateTag`, `refresh`) | 3.5 | none |
-| SWR (stale-while-revalidate); publish-your-writes; read-your-writes | 3.5 | 3.4 |
+| cache invalidation in Next.js (`revalidateTag`, `updateTag`) | 3.5 | none |
+| `refresh()` | 3.6 (moved from 3.5 on 2026-12-10; 3.5.5 names it) | 3.5 |
+| SWR (stale-while-revalidate); read-your-writes ("publish-your-writes" is not used) | 3.5 | 3.4 |
 | Server Action (React sense, Next.js context) | 3.6 | 2.8 (Form Actions only) |
 | `<form action>` in Server Components | 3.6 | 2.8 |
 | Action ID; bound argument; progressive enhancement for forms (Next.js sense) | 3.6 | none |
-| `redirect()`, `notFound()`, `revalidatePath()` | 3.6 | 3.3 (`notFound()` named) |
+| `redirect()`, `notFound()` | 3.6 | 3.3 (`notFound()` named) |
+| `revalidatePath()` (the call; 3.5.6 owns the glossary row and the tag-versus-path comparison) | 3.5 (3.5.6); 3.6 uses it for write paths | none |
+| draft mode (`draftMode().enable()` / `disable()` in a Route Handler) | 3.7 (added 2026-12-10; 3.2.5 names `draftMode()` and points here) | 3.2 |
 | Route Handler (`route.ts`); BFF (Backend-for-Frontend) | 3.7 | none |
 | `NextRequest`, `NextResponse`, Web Streams | 3.7 | 3.8 |
 | Proxy (formerly Middleware); `proxy.ts`; matcher; `NextResponse.redirect/rewrite` | 3.8 | none (until 3.8 the reader will not see the file name change) |
@@ -134,9 +140,9 @@ Within Part 03:
 | `"use cache"` | 3.5 only | before 3.5 |
 | Proxy | 3.1 may show `proxy.ts` empty with a forward reference | matchmaking, auth, multi-tenant routing before 3.8 |
 | `redirect()`, `notFound()` | `notFound()` can be used to render the boundary from 3.3; `redirect()` taught in 3.6 | `redirect` before 3.6 |
-| `revalidateTag` (any form), `updateTag`, `refresh` | only 3.5; 3.6 calls `revalidatePath` for write paths only | before 3.5 |
+| `revalidateTag` (any form), `updateTag` | only 3.5; 3.6 calls `revalidatePath` for write paths and `refresh()` | before 3.5 |
 | Edge runtime | named once in 3.8 limit paragraph; no use | full use of edge handlers before 3.11 |
-| Custom cache handler | only 3.5 closure ("named, not installed") | custom handler implementations before 3.5 |
+| Custom cache handler (`cacheHandlers`) | named, not installed, in 3.5.3; taught in 3.11 | custom handler implementations before 3.11 |
 
 React Compiler, Suspense and `use(promise)` come from Part 02. They may appear in any
 chapter of Part 03 because they were taught before this Part, with chapter-level
@@ -159,7 +165,7 @@ naturally. Verdicts for Part 03 (probed and verified 2026-12-04):
   Run with `next dev --experimental-next-config-strip-types` and
   `next build --experimental-next-config-strip-types` (or use `next.config.mjs` for
   pure-JS configs in some examples); state the flag in the lab setups.
-- Node.js 26.13.1 stays. Next.js 16 requires Node.js 20.9+; 26 is well above that.
+- Node.js 26.14.0 stays (course/versions.md pin; updated from 26.13.1 on 2026-12-10). Next.js 16 requires Node.js 20.9+; 26 is well above that.
 - examples/3.X/ run as scripts inside the running web-next app or as standalone Next.js
   commands (`next dev`, `next build`, `next start`); a few short snippets run via
   `node --import tsx` when the example only demonstrates the API (for example loading
@@ -194,14 +200,21 @@ The web-next app reuses it through a relative import. This requires only that
 to share types. If a name or path changes, the Part 03 plan keeps the rename to a
 `web-next/src/acme-shared/` re-export file inside one lab, never scattered refactors.
 
+Note (decision 2026-12-10): chapters 3.1-3.5 do not reuse `web/src/domain/`. `web-next` has
+its own small `src/products` catalog, because the lab only needs a product list and a cart
+count, and a shared import would have forced a tsconfig and bundling decision before the
+chapter that needs it. The reuse (Money, the checkout schema from
+`web/src/checkout/schema.ts`) is decided in the 3.6 lab, by a relative import or by the
+`web-next/src/acme-shared/` re-export file; no new file is added under `acme-orders/web`.
+
 | Chapter | Lab adds | Creates / changes | Needs from earlier |
 | --- | --- | --- | --- |
 | 3.1 | Next.js scaffolding: `create-next-app` (manual flag list, no Tailwind), `app/` with one route group `(shop)`, `not-found.tsx`, two placeholder `page.tsx` and the first `layout.tsx`. | creates `web-next/package.json`, `web-next/next.config.ts`, `web-next/tsconfig.json`, `web-next/app/layout.tsx`, `web-next/app/page.tsx`, `web-next/app/(shop)/catalog/page.tsx`, `web-next/app/(shop)/catalog/_components/ProductGrid.tsx` (placeholder Server Component), `web-next/app/not-found.tsx`; changes `acme-orders/package.json` (`scripts.dev:web-next`, `build:web-next`, `typecheck.globs`) | acme-orders `web/src/domain/money.ts` and the Vite app (read-only) |
 | 3.2 | Real Server Components: catalog page reads products from a Server Component; ProductCard is a Server Component that calls `getProduct(id)`; one Client Component `AddToCartButton` with `"use client"`; root layout reads `cookies()` to set a tenant header; first boundary and a boundary fix walk-through. | creates `web-next/app/(shop)/catalog/[sku]/page.tsx`, `web-next/app/(shop)/cart/page.tsx`, `web-next/src/products/getProduct.ts` (Server Component), `web-next/src/products/listProducts.ts`, `web-next/src/ui/AddToCartButton.tsx`; changes layout, catalog page | 3.1 |
 | 3.3 | Layouts: nested `app/(shop)/layout.tsx` for the storefront chrome (header, footer); `app/(backoffice)/layout.tsx` for staff; `app/(shop)/loading.tsx` with a `<Skeleton />` only; `app/(shop)/error.tsx` (must be a Client Component); `not-found.tsx` from layout placement; `default.tsx` for one parallel slot. | creates `web-next/app/(backoffice)/page.tsx` placeholder, `web-next/app/(shop)/error.tsx`, `web-next/app/(shop)/loading.tsx`, `web-next/app/(backoffice)/staff/orders/page.tsx`, `web-next/src/ui/Skeleton.tsx`; changes shop layout | 3.1, 3.2 |
 | 3.4 | Data fetching and rendering: a route that reads `searchParams` for a category filter and is statically rendered by default; a forced-dynamic route with `cookies()` that opts out of static rendering; a mixed page that prerenders a static shell and reads recent orders in a `<Suspense>` boundary; a request-time "Last viewed" tick (re-reads on every request without leaking the data into the prerender). | creates `web-next/app/(shop)/catalog/page.tsx` (with typed `searchParams`), `web-next/app/(backoffice)/staff/orders/[orderId]/page.tsx`, `web-next/src/orders/getOrder.ts`, `web-next/src/orders/recentOrders.ts`; new `web-next/src/render/static-or-dynamic.md` short reference | 3.1-3.3 |
-| 3.5 | Cache Components enabled in `next.config.ts`; `'use cache'` on `getProduct`, `listProducts` and `getOrder`; `cacheLife('hours')` on listings and `'max'` on `getProduct`; `cacheTag('products')` and `cacheTag('orders:<id>')`; a Server Action (preview of 3.6) that calls `updateTag('products')`; an external `cacheHandlers` example with the default in-memory handler and `cacheMaxMemorySize`; a comparison probe with and without `cacheComponents: true` showing the build behavior and the static shell; timeout during build shown at 54 seconds (Next.js norm). | creates `web-next/src/cache/productsCache.ts`, `web-next/src/cache/ordersCache.ts`; creates `web-next/scripts/cache-probe.mjs` and `web-next/scripts/prerender.mjs`; changes `next.config.ts`, `getProduct.ts`, `listProducts.ts`, `getOrder.ts` | 3.4 |
-| 3.6 | One Server Action per flow: `addToCart` (bound `productId`); `updateQuantity`; `checkoutOrder` with the Acme Zod `Standard Schema` (re-imported from `web/src/checkout/schema.ts`); `redirect('/cart/thanks')`; `updateTag('cart:tenant:<id>')` after write; one form is plain HTML (`<form action={addToCart}>`); one form uses `useActionState` for inline errors; one uses `useOptimistic` for the "Adding..." pill in the catalog; `revalidatePath('/shop/catalog')` after a price change. Adds a 3-step e2e walkthrough: bind -> submit -> invalidation. | creates `web-next/app/actions.ts`, `web-next/app/(shop)/catalog/_components/CatalogForm.tsx`, `web-next/app/(shop)/cart/_components/CheckoutForm.tsx`, `web-next/src/checkout/checkoutAction.ts`; deletes the preview Action added in 3.5; tests in `web-next/test/forms.test.mjs` | 3.2, 3.3, 3.5 |
+| 3.5 | Amended 2026-12-10 to match the delivered chapter and decisions.md (2026-12-04): Cache Components is taught in the fixtures `examples/3.5/cache-app` and `examples/3.5/config-app` (`cacheComponents: true`, `"use cache"` with `cacheTag`, `revalidateTag` profiles, `revalidatePath`, a Server Action that calls `updateTag`, the `◐` shell, the cache key, the in-memory cache restart, `"use cache: private"` and `"use cache: remote"`, and the segment-config probes), each with a `probe*.sh` script. `web-next` is not changed in 3.5: its root layout reads the tenant cookie, which hits the blocking-prerender rule, so the adoption moves to 3.6. `cacheHandlers` and `cacheMaxMemorySize` move to 3.11. | creates `examples/3.5/cache-app/*` and `examples/3.5/config-app/*` (no files under `web-next/` in 3.5) | 3.4 |
+| 3.6 | One Server Action per flow: `addToCart` (bound `productId`); `updateQuantity`; `checkoutOrder` with the Acme Zod `Standard Schema` (re-imported from `web/src/checkout/schema.ts`); `redirect('/cart/thanks')`; `updateTag('cart:tenant:<id>')` after write; one form is plain HTML (`<form action={addToCart}>`); one form uses `useActionState` for inline errors; one uses `useOptimistic` for the "Adding..." pill in the catalog; `revalidatePath('/shop/catalog')` after a price change. Adds a 3-step e2e walkthrough: bind -> submit -> invalidation. Also adopts Cache Components in `web-next` (moved from 3.5): `cacheComponents` and `partialPrefetching` in `next.config.ts`, the root-layout tenant cookie read wrapped in `<Suspense>`, `"use cache"` with `cacheLife` and `cacheTag` on the product reads (`web-next/src/cache/*`), the `updateTag` action, and `refresh()` (owned here). | creates `web-next/app/actions.ts`, `web-next/app/(shop)/catalog/_components/CatalogForm.tsx`, `web-next/app/(shop)/cart/_components/CheckoutForm.tsx`, `web-next/src/checkout/checkoutAction.ts`; deletes the preview Action added in 3.5; tests in `web-next/test/forms.test.mjs` | 3.2, 3.3, 3.5 |
 | 3.7 | A `route.ts` to back the storefront: `GET /api/products` (JSON), `POST /api/orders` (idempotency-key aware), `GET /api/health` for the 3.11 probe; one Route Handler uses Web Streams for a chunked response; one returns a 404 with `NextResponse.json`; one uses a request-time `cookies()` to read the tenant; an empty 401 example explains why a Route Handler is not the place for end-user authentication (links to 3.8). | creates `web-next/app/api/products/route.ts`, `web-next/app/api/orders/route.ts`, `web-next/app/api/health/route.ts`; switches the catalog and cart hydration calls to use plain `fetch` against those routes for the in-process backend; tests in `web-next/test/api.test.mjs` | 3.4, 3.6 |
 | 3.8 | `proxy.ts` at the project root: matcher for `/_shop/:path*` and `/api/orders/:path*`; reads the cookie, rejects writes without `x-idempotency-key`, sets `x-tenant-id` header for the App Router; rewrites `/old-products` to `/catalog` for one path; a 302 redirect for unauthenticated `/backoffice` requests to `/sign-in`; one section explains "deliberately does not run 'use cache' and 'use server'" with reference to Next.js docs. Sign-in route is a stub (real session authentication belongs to 8.6 and 8.8). | creates `web-next/proxy.ts`, `web-next/src/auth/session.ts` (cookie-only stub); changes `app/(backoffice)/layout.tsx` to call `redirect('/sign-in')` if unauthenticated | 3.3, 3.7 |
 | 3.9 | Metadata API: `metadata`, `generateMetadata` per product, OpenGraph image, `robots.ts` and `sitemap.ts`; `next/image` for the product hero with `sizes` and `<Image fill>`; one `dangerouslyAllowLocalIP` example showing why it is off by default; `next/font` for one Google font with `display: 'swap'` and a `font-display: swap` CSS check; i18n via `next-intl` (named only, one install line, two `messages/en.json` / `messages/ja.json` files, no full i18n tour). | creates `web-next/app/(shop)/catalog/[sku]/opengraph-image.tsx`, `web-next/app/robots.ts`, `web-next/app/sitemap.ts`, `web-next/src/i18n/en.json`, `web-next/src/i18n/ja.json`, `web-next/src/ui/ProductImage.tsx`; changes layout to use `next/font` | 3.2, 3.3 |
@@ -232,7 +245,7 @@ within 10% of its budget.
 | 3.11 | 6,400 |
 | Total | 73,000 |
 
-Part 03 is 12 chapters (close to Part 02's 11); the difference is mostly 3.5 (Cache
+Part 03 is 11 chapters (the same as Part 02); the difference is mostly 3.5 (Cache
 Components) and 3.6 (Server Actions), which are new since Part 02 was started. Review
 findings get their budget from the headroom inside the cap, not from per-section
 over-budget allowance.
@@ -254,7 +267,7 @@ Reused without change (already installed for the running project or the root
 | React / react-dom | 19.3.1 | Next.js 16 uses the React canary internally; the book uses stable as in Part 02 and lets Next.js patch. |
 | @types/react / @types/react-dom | 19.3.0 | Match React 19.3. |
 | TypeScript | 6.0.3 | `next.config.ts` requires `--experimental-next-config-strip-types`. |
-| Node.js | 26.13.1 | Above Next.js 16 minimum (20.9+). |
+| Node.js | 26.14.0 | Above Next.js 16 minimum (20.9+). |
 | tanstack/react-query | 5.108.0 | Named in 3.4 only for comparison with the route-level cache. |
 | zod | 4.6.7 | Re-imported from `acme-orders/web/src/checkout/schema.ts` for the 3.6 Server Action. |
 | @tanstack/react-virtual | 3.14.28 | Not used in Part 03 (web tables are server-rendered); named once and superseded by server-side pagination in 3.4. |
