@@ -6728,3 +6728,18 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - `React Server Function` is defined in 3.2.4 in one paragraph, per the part plan, with the
   full treatment deferred to 3.6.
 
+
+## 2026-12-04 — Chapter 3.3 decisions
+
+- Staff home lives at `(backoffice)/backoffice/page.tsx` (URL `/backoffice`), not the plan's
+  `(backoffice)/page.tsx`: the latter also resolves to `/`, and when both files were
+  present the build succeeded and `/` kept rendering `app/page.tsx`, i.e. the competing
+  page was silently not served.
+- `error.tsx` must carry `"use client"`; Next.js 16.4.6 fails the build with "must be a
+  Client Component".
+- Parallel-slot completeness is validated at build time ("Unmatched app pages"); no
+  runtime 404 for a missing `default.tsx` was observable in 16.4.6.
+- A `notFound()` that runs after streaming starts answers 200 with the slot UI; a URL
+  that matches no page answers 404 with the root `not-found.tsx`. The lab demonstrates both
+  (`/catalog/nope` vs `/staff/nope`).
+
