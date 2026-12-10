@@ -6602,3 +6602,9 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - `export =` is taught only in a `.d.cts` (run); `import x = require()`, the `declare
   module "x"` shorthand and the package.json `exports` `types` condition are left out
   (not run here; 1.12.6 owns the last).
+
+## 2026-12-10 Section 1.12.7
+
+- Alexis King's essay page (lexi-lambda.github.io) is blocked in this environment (HTTP
+  403): named by title and author, no link, with a clause saying it was not verified.
+- What-if (c) and (d) of the plan: only (d) kept as one sentence (no run needed).

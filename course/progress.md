@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.12.7 / 3.2
+Next: 1.12.8 / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -338,6 +338,7 @@ Update this file at the end of every writing session.
 | 2026-12-10 | 1.12.4 | book/01-javascript-typescript/1.12.04-type-stripping-erasable.md | Core: type stripping (stable since Node.js 25.2.0/24.12.0, flag removed 26.0.0, nodejs.org read 2026-12-10), erasable syntax and `erasableSyntaxOnly` (TS1294 for enum and parameter property, Node.js `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`), `verbatimModuleSyntax` (TS1484, TS1205, Node.js SyntaxError without `type`), `isolatedModules` (only TS1205), `paths` vs package.json `imports`. Examples: broken/enum.mts, broken/param-prop.mts, erasable-fixed.mts, broken/import-type/, configs/paths/ (each run twice, identical); no figure; namespace and TS1208 what-ifs dropped (ceiling); typecheck:examples ok; check-book ok |
 | 2026-12-10 | 1.12.5 | book/01-javascript-typescript/1.12.05-declaration-files.md | Core: declaration file (`.d.mts`/`.d.cts`/`.d.ts`), ambient, sidecar, TS7016, TS2345 typo, wrong declaration (compiles, TypeError at run time), `export =` in a `.d.cts`, global script vs module, `declare module` augmentation and `declare global` (types without code), DefinitelyTyped (Handbook Consumption), `types` default `[]` (TS2591), `skipLibCheck` (TS2304). Examples: legacy/, price-list/, wrong-declaration/, augment.mts, broken/{no-declaration,no-types-node,rates-typo.mts}, configs/skip-lib-check (all run); 423 prose words (ceiling 440); `import x = require()`, `declare module "x"` shorthand and the exports `types` condition not taught (1.12.6); typecheck:examples ok |
 | 2026-12-10 | 1.12.6 | book/01-javascript-typescript/1.12.06-declaration-emit.md | Core: declaration emit (`declaration`, `emitDeclarationOnly`, `outDir`, `rootDir`, `declarationMap`), emitted `.d.mts` pasted, package.json `exports` `types` condition resolved (TS2322 in consumer, `--traceResolution` line), `isolatedDeclarations` (TS9010, TS9007, TS9017, `z.ZodType<Line>` fix, option-off inferred type); version note (5.5, release notes read 2026-12-10). Examples (each run, identical output): configs/emit/lib (+consumer), broken/isolated-declarations; typecheck:examples ok; 356 prose words (ceiling 380); lab excerpt not shown (lab not written; 1.12.9 owns it) |
+| 2026-12-10 | 1.12.7 | book/01-javascript-typescript/1.12.07-type-guards-trust-boundary.md | Core: trust boundary, runtime validation, type guard/predicate, assertion functions (`asserts value is T`, `asserts condition`), 5.5 inferred predicates (release notes read 2026-12-10), `Error.isError` predicate, parse-don't-validate (essay page unreachable, noted), `parseRow` Result, lying guard (NaN run), TS2775 + TS18046 capture. Examples (run, identical): guards.mts, lying-guard.mts, supplier-row-guard.mts, broken/assert-arrow.mts; 440 prose words (ceiling 450); typecheck:examples ok |
 
 ## Chapters
 
