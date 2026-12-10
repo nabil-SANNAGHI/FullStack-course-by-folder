@@ -1,6 +1,6 @@
 # Progress
 
-Next: Part 03 / 3.3 (Parts 01 and 02 are complete)
+Next: Part 03 / 3.4 (Parts 01 and 02 are complete)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -23,6 +23,21 @@ Update this file at the end of every writing session.
 | 2026-12-04 | 3.1.11 | book/03-nextjs/3.1.11-quiz.md | Nine questions, three code questions against examples/3.1/quiz (route table, TS2339 for sync searchParams, empty group produces no route); 164 prose words (budget 150) |
 | 2026-12-04 | 3.1.12 | book/03-nextjs/3.1.12-summary-and-cheat-sheet.md | Summary, six-row file-convention table, cheat-sheet.tsx (tree + rules in comments), seven official links fetched 2026-12-04; 192 prose words (budget 200) |
 | 2026-12-04 | 3.1.13 | book/03-nextjs/3.1.13-answer-key.md | Quiz answers (route table, tsc error, empty group, nested html + missing root layout error, dynamicParams 200) and notes for all six exercises with solutions build table; marking notes; 755 prose words (plan minimum 700) |
+| 2026-12-04 | 3.3.1 | book/03-nextjs/3.3.01-why-this-matters.md | Chapter heading, version box, slow-storefront scenario, 6 objectives, prerequisites; 347 prose words |
+| 2026-12-04 | 3.3.2 | book/03-nextjs/3.3.02-nested-layouts.md | Shop group layout with chrome; curl shows header/footer; persistence across navigation; params scope |
+| 2026-12-04 | 3.3.3 | book/03-nextjs/3.3.03-loading-and-suspense.md | Skeleton + group loading.tsx; slow page with headers(); ttfb 0.029 vs total 1.224; body has both markers |
+| 2026-12-04 | 3.3.4 | book/03-nextjs/3.3.04-streaming.md | Streaming and progressive HTML defined; status-fixed-at-first-chunk consequences; fallback sizing |
+| 2026-12-04 | 3.3.5 | book/03-nextjs/3.3.05-error-boundaries.md | error.tsx client boundary; build-time throw transcript; runtime 200 + skeleton body; digest guidance |
+| 2026-12-04 | 3.3.6 | book/03-nextjs/3.3.06-not-found.md | notFound() and nearest slot; /catalog/nope 200 custom UI; /missing real 404 with default UI |
+| 2026-12-04 | 3.3.7 | book/03-nextjs/3.3.07-parallel-routes.md | @team slot layout; default.tsx output; deletion gives Unmatched app pages build error |
+| 2026-12-04 | 3.3.8 | book/03-nextjs/3.3.08-lab-shop-chrome.md | Root layout slimmed; shop layout, loading, error, not-found; build table; curls |
+| 2026-12-04 | 3.3.9 | book/03-nextjs/3.3.09-lab-backoffice.md | Backoffice group layout, /backoffice and /staff/orders; collision with (backoffice)/page.tsx recorded; curls |
+| 2026-12-04 | 3.3.10 | book/03-nextjs/3.3.10-common-mistakes.md | Missing use client build error transcript; build-time throw; streamed 200; unmatched slot; debugging order |
+| 2026-12-04 | 3.3.11 | book/03-nextjs/3.3.11-exercises.md | Six exercises (2/2/2) covering per-route loading, staff 404, staff error, two boundaries, placement repair, slot default |
+| 2026-12-04 | 3.3.12 | book/03-nextjs/3.3.12-interview.md | Ten questions with model answers |
+| 2026-12-04 | 3.3.13 | book/03-nextjs/3.3.13-quiz.md | Nine questions, three predictive |
+| 2026-12-04 | 3.3.14 | book/03-nextjs/3.3.14-summary.md | Slot rules table, cheat-sheet.tsx decision function, four doc links |
+| 2026-12-04 | 3.3.15 | book/03-nextjs/3.3.15-answer-key.md | Quiz answers; six exercise solutions with real statuses and tables |
 | 2026-12-04 | 3.2.1 | book/03-nextjs/3.2.01-why-this-matters.md | Chapter heading, version box (React Server Components stable in React 19; use-client reference fetched 2026-12-04), scenario (40k-row catalog with supplier cost, plus a click counter), 6 objectives, prerequisites 3.1.2-3.1.5/2.1.3/2.5.3/2.7.3; 420 prose words |
 | 2026-12-04 | 3.2.2 | book/03-nextjs/3.2.02-server-components.md | Server Component (Next.js sense) defined; default in app/; example boundaries/app/page.tsx; build table + curl; chunk search (0 matches outside server files); trade-offs; 408 prose words |
 | 2026-12-04 | 3.2.3 | book/03-nextjs/3.2.03-client-components.md | Client Component and `"use client"` defined; module-graph reach; Counter example; SSR markup from curl; chunk count 1; hydration; 477 prose words |
@@ -421,7 +436,7 @@ Chapter plans: approved automatically (2026-12-04)
 | --- | --- | --- |
 | 3.1 | App Router Architecture & Routing | complete |
 | 3.2 | Server Components, Client Components & Boundaries | complete |
-| 3.3 | Layouts, Loading, Error & Not-Found UI | not started |
+| 3.3 | Layouts, Loading, Error & Not-Found UI | complete |
 | 3.4 | Data Fetching & Rendering Strategies | not started |
 | 3.5 | Caching: Cache Components, "use cache" & Revalidation | not started |
 | 3.6 | Server Actions & Mutations | not started |
