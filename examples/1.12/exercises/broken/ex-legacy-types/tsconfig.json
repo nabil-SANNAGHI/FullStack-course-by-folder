@@ -1,0 +1,6 @@
+{
+  "//": "Starter of Guided 2, Section 1.12.11 (tsc -p examples/1.12/exercises/broken/ex-legacy-types). Not part of npm run typecheck:examples.",
+  "extends": "../../../../tsconfig.json",
+  "include": ["*.mts"],
+  "exclude": []
+}

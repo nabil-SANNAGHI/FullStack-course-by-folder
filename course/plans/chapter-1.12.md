@@ -1442,3 +1442,147 @@ notes" and "Quiz answer notes" are filled by the 1.12.11, 1.12.12 and 1.12.13 wr
   tree: npm test 253, typecheck, build:web/core/types, bench, typecheck:examples,
   check-refs, check-book. Bundle 16.65 kB external vs 182.22 kB bundled (not 16.62).
   Tests: 22 new. Terms: none. Mid-lab recipe tested in a fresh clone.
+
+### Notes by the 1.12.11 writer
+
+Exercise solution notes (1.12.11). Kept: the starters under examples/1.12/exercises/
+(`broken/ex-strict-flags/`, `broken/ex-legacy-types/`, `broken/ex-isolated/`, and the
+compiling `ex-parse-dont-validate/` with a silent `order.mts` plus `order-demo.mts`). The
+existing exclude entry `*/exercises/broken/**` already covered the starters (no change to
+examples/tsconfig.json). Solutions and tests were throwaway and deleted; the 1.12.15 writer
+re-creates them from the sources below under examples/1.12/solutions/ (module/test pairs
+and folders), runs them, and keeps them. Solution folders sit one level shallower than the
+starters, so their tsconfig.json uses `"extends": "../../../tsconfig.json"` and (ex-isolated)
+`"outDir": "../../../../build/ex-isolated"`; the starters use four and five levels
+(`extends` four, `outDir` five). Test files import with `.mts` extensions and use `type Equal`
+(1.11.5) inline. Deviations from the plan: Challenge 2 is a folder (module + demo, no
+printing in the module); the legacy module gained `assertSku` so the declaration can carry
+an assertion function; ex-isolated has five failing exports (`lineSchema`, `subtotal`,
+`label` [returns `[sku, quantity].join(" x")`, because a template literal return is
+inferred as `string` and does not fail], `statuses`, `shout`); Guided 1 and 2 carry the
+type stripping, `erasableSyntaxOnly` (TS1294), `moduleResolution` (TS2835) and
+`verbatimModuleSyntax` (TS1484) follow-ups so the chapter's flags are all exercised.
+
+Starter outputs (re-run from the finished tree, identical; `fold -s -w 90`, paths relative):
+
+```text
+$ npx tsc -p examples/1.12/exercises/broken/ex-strict-flags   (6 errors)
+src.mts(9,3) TS2322 string | undefined not assignable to string   [noUncheckedIndexedAccess]
+src.mts(12,14) TS2375 { theme: undefined } to Settings with exactOptionalPropertyTypes
+src.mts(19,12) TS18046 'error' is of type 'unknown'               [catch, useUnknownInCatchVariables]
+src.mts(23,24) TS7006 Parameter 'n' implicitly has an 'any' type
+src.mts(28,3) TS2564 Property 'owner' has no initializer ...       [strictPropertyInitialization]
+src.mts(35,48) TS2345 number not assignable to string              [strictBindCallApply]
+$ npx tsc -p examples/1.12/exercises/broken/ex-legacy-types   (3 errors)
+main.mts(3,52) TS7016 Could not find a declaration file for module './inventory.mjs'. (the message
+  embeds an absolute path; use sed "s|$PWD/||g")
+main.mts(7,15) TS18046 'input' is of type 'unknown'     (isSku is any: no narrowing)
+main.mts(15,15) TS18046 'other' is of type 'unknown'    (assertSku is any: no narrowing)
+$ npx tsc -p examples/1.12/exercises/broken/ex-isolated   (5 errors; nothing is emitted)
+index.mts(6,14) TS9010   index.mts(8,17) TS9007   index.mts(12,17) TS9007
+index.mts(16,25) TS9017 (Only const arrays can be inferred)   index.mts(18,22) TS9007
+$ node examples/1.12/exercises/ex-parse-dont-validate/order-demo.mts
+shipped A-1 x2
+rejected
+$ node examples/1.12/exercises/broken/ex-legacy-types/main.mts   (starter runs on Node.js)
+mug-1 5
+3
+not a sku: mug
+```
+
+Solution 1 (ex-strict-flags/src.mts, `tsc -p` exit 0 under the starter's tsconfig, test 1/1
+pass; the same test against the starter: runtime fail on `deepEqual(settings, {})`, 7 tsc
+errors): `firstSku(skus: string[]): string | undefined { return skus[0]; }`;
+`settings: Settings = {}`; `errorText` returns `error instanceof Error ? error.message :
+String(error)`; `double(n: number): number`; `Cart` with `readonly owner: string;
+items: string[] = [];` and `constructor(owner: string) { this.owner = owner; }` (no
+parameter property: erasableSyntaxOnly); `label.bind({ name: "Ada" }, "Dr.")` so
+`ada()` is "Dr. Ada". Test (`src.test.mts`): firstSku([]) undefined and ["A"] "A";
+settings deepEqual {}; errorText of a thrown Error "boom" and of `throw "text"` "text";
+double(4) 8; `new Cart("Ada").owner`; `ada()`. Appending `enum Color { Red }` gives
+`error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.` from tsc
+and from `node src.mts`: `SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript enum
+is not supported in strip-only mode`. Fixed file with a `console.log(double(4))` runs: `8`.
+
+Solution 2 (ex-legacy-types: copy inventory.mjs and main.mts, add inventory.d.mts and
+inventory.test.mts; `tsc -p` exit 0, main prints `mug-1 5`, `3`, `not a sku: mug`, test
+1/1 pass): inventory.mjs exports `stockOf(sku)` (Map: MUG-1 5, PEN-2 0), `isSku(text)`
+(`/^[A-Z]{3}-\d$/`), `assertSku(text)` (TypeError `not a sku: ...`), `reserve(sku, quantity)`
+(RangeError `unknown sku` / `only N of SKU`). Declaration:
+`export function stockOf(sku: string): number | undefined;`
+`export function isSku(text: unknown): text is string;`
+`export function assertSku(text: unknown): asserts text is string;`
+`export function reserve(sku: string, quantity: number): void;`. The test imports
+`./inventory.mjs` and checks `stockOf("MUG-1")` 5, unknown undefined, `isSku` true/false/false
+for "MUG-1", "mug", 7, `assertSku("mug")` throws TypeError and the good one returns
+undefined, `reserve("PEN-2", 0)` undefined, `reserve("PEN-2", 1)` and an unknown sku throw
+RangeError, `reserve("MUG-1", 2)` leaves stock 3 (the test mutates module state: keep it
+last). Import `"./inventory"` gives TS2835 ("Relative import paths need explicit file
+extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Did
+you mean './inventory.mjs'?") plus the two TS18046 again. The test only compiles once the
+declaration exists (no declaration: TS7016); a runtime-only run passes on the real module,
+so the red is the compile error. Honest limit: the test checks the JavaScript's behaviour,
+not that the `.d.mts` was written correctly; a wrong declaration (e.g. `number` instead
+of `number | undefined`) is caught only by the type use in main.mts.
+
+Solution 3 (ex-guards.mts + ex-guards.test.mts, tsc 0, 3/3 pass): `Line`, `OrderRow`,
+private `isRecord`, `isLine` (record, string sku, `typeof quantity === "number"` and
+`Number.isInteger`), `isOrderRow` (record, string id, `Array.isArray(lines)` and
+`lines.every(isLine)`), `assertOrderRow(value): asserts value is OrderRow` throwing
+`TypeError("not an order row")`. Test: good row and `{ id, lines: [] }` pass; 15 bad
+values (null, "text", [], {}, missing id, missing lines, id 7, lines "none", `[null]`, line
+without sku, without quantity, sku 5, quantity "2", NaN, 1.5) make `isOrderRow` false and
+the assertion throw; `useRow(input: unknown)` asserts and checks `Equal<typeof input,
+OrderRow>` is true. Probes: dropping the `Number.isInteger` line makes the bad-values test
+fail (message shows `"quantity":null`, the JSON form of NaN); changing `asserts value is
+OrderRow` to `void` gives TS2322 (true not assignable to false) and TS18046 at the use.
+
+Solution 4 (ex-checkout-schema.mts + test, tsc 0, 3/3 pass): `checkoutSchema = z.object({
+name: z.string().min(1), quantity: z.coerce.number().int().positive(), email: z.email(),
+note: z.string().optional() })`, `Checkout = z.infer`, `fieldErrors(error: z.ZodError)`
+mapping `{ field: issue.path.join("."), message: issue.message }`, `parseCheckout(input)`
+returning `{ ok: true, value } | { ok: false, errors }`. Test: `{ name: "Ada", quantity: "3",
+email: "ada@example.com", coupon: "FREE" }` parses to the same without `coupon` and with
+`quantity: 3` (extra key stripped); `quantity: ""` gives exactly one error field `quantity`
+(`""` coerces to 0, so the message is `Too small: expected number to be >0`, not a
+"required" message; say so in the answer); `{ name: "", quantity: "1.5", email: "nope" }`
+gives fields `["name", "quantity", "email"]` (messages `Too small: expected string to
+have >=1 characters`, an integer message for 1.5, `Invalid email address`); `"text"` is
+`ok: false`; `Equal<Checkout, { name: string; quantity: number; email: string; note?: string
+| undefined }>` is true. Without exactOptionalPropertyTypes in the examples config the
+`note?: string | undefined` form is what `Equal` accepts (as 1.12.10 case 2).
+
+Solution 5 (ex-isolated/index.mts with a tsconfig like the starter's, `tsc -p` exit 0,
+emits build/ex-isolated/index.d.mts): `export interface Line { sku: string; quantity:
+number }`; `lineSchema: z.ZodType<Line> = z.object({ sku: z.string(), quantity: z.int() })`;
+`subtotal(quantity: number, unitMinor: number): number`; `label(...): string`;
+`statuses: string[]`; `shout = (text: string): string => text.toUpperCase()`. Emitted file:
+`import * as z from "zod";`, `export interface Line`, `export declare const lineSchema:
+z.ZodType<Line>;`, the two `export declare function` lines with the written types,
+`export declare const statuses: string[];`, `export declare const shout: (text: string) =>
+string;`. Alternative accepted fix for `statuses`: `as const` (`readonly ["draft", ...]`).
+The starter emits nothing while it has errors (checked: no build/ex-isolated). Delete
+build/ex-isolated after the run (build/ is git-ignored).
+
+Solution 6 (ex-parse-dont-validate/order.mts + order.test.mts, tsc 0, 3/3 pass; the test
+against the starter: TS2305 twice (`parseOrder`, `shipInput` not exported), TS2578 unused
+`@ts-expect-error`, and at run time `SyntaxError: The requested module './order.mts' does
+not provide an export named 'parseOrder'`): the starter's schema, `Order`, `Result`,
+`ValidationError` (a class with `readonly issues: string[]`, explicit field assignment)
+kept; `parseOrder(input: unknown): Result<Order, ValidationError>` using `safeParse` and
+issues mapped to `` `${i.path.join(".")}: ${i.message}` ``; `ship(order: Order)`;
+`shipInput(input)` returning `ship(parsed.value)` or `rejected: ${parsed.error.message}`;
+no `as Order` anywhere (`grep " as Order"` finds nothing). Tests: good order parses to
+`{ ok: true, value }` and `shipInput` gives `shipped A-1 x2`; `{ id: "A-1", quantity: "2"
+}` is `ok: false` with issues `["quantity: Invalid input: expected number, received
+string"]` and `instanceof ValidationError`; `shipInput(null)` matches `/^rejected: /`;
+type tests: `ship(raw)` with `raw: unknown` is `@ts-expect-error`,
+`Equal<ReturnType<typeof parseOrder>, Result<Order, ValidationError>>` true, inside
+`if (parsed.ok)` `Equal<typeof parsed.value, Order>` true and `ship(parsed.value)`
+compiles, reading `parsed.value` before the check is `@ts-expect-error`. Importing the types
+without `type` (`import { Order, Result }`) gives TS1484 twice (`'Order' is a type and must
+be imported using a type-only import when 'verbatimModuleSyntax' is enabled.`) and a Node.js
+`SyntaxError: The requested module './order.mts' does not provide an export named 'Order'`.
+
+Not verified: the validation message texts come from Zod 4.6.7 as run; no zod.dev page was
+re-read for them in this section.
