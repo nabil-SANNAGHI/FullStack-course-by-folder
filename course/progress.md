@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.12 review / Part 01 review / 3.2
+Next: Part 01 review / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -347,6 +347,7 @@ Update this file at the end of every writing session.
 | 2026-12-10 | 1.12.13 | book/01-javascript-typescript/1.12.13-quiz.md | Nine questions, no answers (guard over `cents`, strict vs data, `noUncheckedIndexedAccess`, Zod input/infer/brand types, type stripping vs type errors, `paths`, nodenext JSON/`.js` import, `.d.mts` and `declaration`, `skipLibCheck`); examples/1.12/quiz/q1-guard.mts, q4-schema-types.mts, quiz/broken/q7-nodenext/; every command run twice with identical output; answer notes in course/plans/chapter-1.12.md (Notes by the 1.12.13 writer); 118 prose words (ceiling 130); no terms |
 | 2026-12-10 | 1.12.14 | book/01-javascript-typescript/1.12.14-summary.md | Summary of 1.12.2-1.12.9, closing paragraph of Part 01 (points to Part 02, React, as the outline orders it), cheat sheet examples/1.12/cheat-sheet.mts (guard, `z.infer` `Equal` test, safeParse result and issue codes, erased type; run twice, identical; zod 4.6.7), compile errors from examples/1.12/broken/cheat-errors.mts via `npx tsc -p examples/1.12/broken` on TypeScript 6.0.3 (TS2322 x2, TS1294); 8 further-reading bullets, every URL HTTP 200 on 2026-12-10, no anchors used; "Parse, don't validate" essay not listed (unreachable from this session); 187 prose words (ceiling 190); chapter running total 5,318 (answer key to follow); typecheck:examples, check-book, check-refs pass; no terms |
 | 2026-12-10 | 1.12.15 | book/01-javascript-typescript/1.12.15-answer-key.md | Answer key (last section of Part 01): nine quiz answers, six exercise solutions, ten interview follow-ups; 766 prose words (plan 700-770); chapter running total 6,084 (within 5,500-7,000). Solutions re-created from the chapter plan notes under examples/1.12/solutions/ (ex-strict-flags/, ex-legacy-types/, ex-isolated/, ex-parse-dont-validate/ as folders; ex-guards and ex-checkout-schema as file pairs; each test run with `--test-timeout`); red result of the Challenge 2 starter kept in solutions/broken/parse-dont-validate/ (TS2305 x2, TS2578); every test checked red against its starter or a weakened copy (Guided 1 runtime failure, Guided 2 TS7016 on the test file, guards without `Number.isInteger`, schema without `z.coerce`, Challenge 2 starter) and green on the solution; quiz and interview commands re-run, output pasted by script (examples/1.12/ saved files only); typecheck:examples, check-book, check-refs, site npm test pass; no terms |
+| 2026-12-10 | 1.12 review | reviews/chapter-1.12.md | Chapter review fixes applied (findings 1-10): 1.12.2 count filtered to `unchecked.mts(` (prints 0) and include wording; 1.12.3 `allowImportingTsExtensions` needs `noEmit` or `emitDeclarationOnly`; 1.12.6 full `--traceResolution` output re-pasted, TS2322 wrap as run, new Performance, security and testing subsection, `z.ZodType<Line>` glossed with forward reference to 1.12.8; 1.12.15 Guided 2 closing sentence reworded (too-narrow card compiles, test passes; probed); quiz answer 6 cites 1.12.4; prose lines over 90 re-wrapped; GUIDE.md and 1.12.9 intro add `npm --prefix web-next ci` (fresh clone: typecheck exit 2 before, 0 after); 1.12.8 and glossary row 302 reworded to a forward reference. Chapter 1.12 complete |
 
 ## Chapters
 
@@ -368,7 +369,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.9 | Memory, Garbage Collection & Runtime Performance | complete |
 | 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | complete |
 | 1.11 | Generics & Type-Level Programming | complete |
-| 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | drafted |
+| 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | complete |
 
 ### Part 02 — React
 

@@ -6645,3 +6645,22 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
   examples/1.12/broken/enum.mts, not from a throwaway edit of the solution.
 - The TS2835 follow-up of Guided 2 is cited to the nodenext config of Section 1.12.3
   (no new file); the plan note's throwaway probe is not pasted.
+
+## 2026-12-10 Chapter 1.12 review resolutions
+
+- 1.12.2: the `noUncheckedIndexedAccess false` count is filtered to `unchecked.mts(`
+  (prints 0), because the folder holds nine unrelated errors; example files unchanged.
+- 1.12.15 Guided 2: reworded, not extended with a new test. A too-narrow card
+  (`number` for `number | undefined`) passes `tsc` and the test; only a reader
+  comparing card and code catches it.
+- 1.12.6: the full `--traceResolution` output (two lines, incl. `dist/helper.d.mts`) is
+  pasted; a "Performance, security and testing" subsection was added and
+  `z.ZodType<Line>` glossed inline (372 words, ceiling 380).
+- 1.12.3: `allowImportingTsExtensions` is allowed only with `noEmit` or
+  `emitDeclarationOnly`.
+- GUIDE.md and the 1.12.9 lab: `npm --prefix web-next ci` is part of setup, because
+  `npm run typecheck` in acme-orders also checks web-next (fixes every lab since 1.11).
+- 1.12.8 and glossary row 302: "refresher: Section 2.8.6" became a forward reference
+  ("Section 2.8.6 returns to this").
+- Quiz answer 6 cites Section 1.12.4 for `paths`; 1.12.2 include wording matches the real
+  tsconfig; prose lines over 90 characters were re-wrapped.
