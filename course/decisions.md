@@ -6596,3 +6596,9 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - TS5097 and the `.ts`-without-`"type": "module"` what-if were left out (word ceiling);
   `paths` stays with 1.12.4 (plan map). The default `moduleResolution` is shown by
   effect (configs/default accepts the extensionless import), not by name.
+
+## 2026-12-10 Section 1.12.5
+
+- `export =` is taught only in a `.d.cts` (run); `import x = require()`, the `declare
+  module "x"` shorthand and the package.json `exports` `types` condition are left out
+  (not run here; 1.12.6 owns the last).

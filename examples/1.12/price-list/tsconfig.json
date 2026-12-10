@@ -1,0 +1,5 @@
+// Section 1.12.5: the .cjs and .d.cts pair. Run: npx tsc -p examples/1.12/price-list
+{
+  "extends": "../../../acme-orders/tsconfig.json",
+  "include": ["*.mts"]
+}

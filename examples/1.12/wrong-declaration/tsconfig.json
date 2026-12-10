@@ -1,0 +1,5 @@
+// Section 1.12.5: compiles cleanly although the declaration is wrong.
+{
+  "extends": "../../../acme-orders/tsconfig.json",
+  "include": ["*.mts"]
+}
