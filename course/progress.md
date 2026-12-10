@@ -353,7 +353,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.9 | Memory, Garbage Collection & Runtime Performance | complete |
 | 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | complete |
 | 1.11 | Generics & Type-Level Programming | complete |
-| 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | not started |
+| 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | planned |
 
 ### Part 02 — React
 

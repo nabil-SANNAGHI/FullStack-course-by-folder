@@ -87,6 +87,18 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   instantiation expressions and conditional, mapped and template literal type aliases
   (probe 2026-12-09). Probe: `Count<999>` (tail-recursive conditional type) compiles
   and `Count<1000>` is TS2589 on 6.0.3.
+- TypeScript 6.0.3, Node.js 26.14.0 and Zod 4.6.7 facts used in Chapter 1.12 (checked
+  2026-12-09 on typescriptlang.org release notes 5.0, 5.5, 5.7, 5.8 and 6.0, the tsconfig
+  reference and the Declaration Files pages, nodejs.org/api/typescript.html and
+  zod.dev): 6.0 defaults (`strict` true, `module` esnext, `target` current-year ES,
+  `types` `[]`, `rootDir` the config's folder; `tsc --showConfig` shows only set
+  options, so defaults are proved by effect); `verbatimModuleSyntax` since 5.0,
+  `isolatedDeclarations` and inferred type predicates since 5.5,
+  `rewriteRelativeImportExtensions` since 5.7, `erasableSyntaxOnly` since 5.8; Node.js
+  type stripping is Stability 2 (stable) since v25.2.0 and v24.12.0 and
+  `--experimental-transform-types` was removed in v26.0.0; Zod `z.object` strips
+  unknown keys, `z.int()` is a safe integer, `.brand()` is static only. Zod 4.6.7 is
+  already in the root devDependencies and in acme-orders `dependencies`.
 - Collections and iterators on 26.14.0 (checked 2026-12-02, Chapter 1.5 plan): ES2025
   Set methods and iterator helpers run; `Iterator.concat`, `Map.prototype.getOrInsert`
   and `getOrInsertComputed` exist; `Iterator.prototype.chunks`, `windows`, `includes`,

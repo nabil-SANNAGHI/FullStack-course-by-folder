@@ -174,6 +174,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.11.14 Summary, cheat sheet and further reading (summary) -> 1.11.14-summary.md
   - 1.11.15 Answer Key (answer key) -> 1.11.15-answer-key.md
 - 1.12 TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation
+  - 1.12.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.12.01-why-this-matters.md
+  - 1.12.2 tsconfig and the strict family (core) -> 1.12.02-tsconfig-strict.md
+  - 1.12.3 Modules, target and lib (core) -> 1.12.03-module-target-lib.md
+  - 1.12.4 Type stripping, erasable syntax and isolated modules (core) -> 1.12.04-type-stripping-erasable.md
+  - 1.12.5 Declaration files and DefinitelyTyped (core) -> 1.12.05-declaration-files.md
+  - 1.12.6 Declaration emit and isolatedDeclarations (core) -> 1.12.06-declaration-emit.md
+  - 1.12.7 Trust boundaries, type guards and assertion functions (core) -> 1.12.07-type-guards-trust-boundary.md
+  - 1.12.8 Runtime validation with Zod schemas (core) -> 1.12.08-zod-schemas.md
+  - 1.12.9 Guided lab: validated order input, a legacy tax module and declaration emit (guided lab) -> 1.12.09-lab-validated-order-input.md
+  - 1.12.10 Common mistakes and debugging clinic (debugging clinic) -> 1.12.10-debugging-clinic.md
+  - 1.12.11 Exercises (exercises) -> 1.12.11-exercises.md
+  - 1.12.12 Interview questions (interview) -> 1.12.12-interview.md
+  - 1.12.13 Self-check quiz (quiz) -> 1.12.13-quiz.md
+  - 1.12.14 Summary, cheat sheet and further reading (summary) -> 1.12.14-summary.md
+  - 1.12.15 Answer Key (answer key) -> 1.12.15-answer-key.md
 
 ## Part 02 — React (book/02-react/)
 

@@ -6485,3 +6485,88 @@ Answer Key.
   with fallback `"none"` (TS2345 with plain `T` and with `NoInfer<T>`). For
   `Result<"draft" | "placed", string>` with fallback `"shipped"`, plain `T` compiles
   (`T` widens) and `NoInfer<T>` gives TS2345, so the literal-union case needs `NoInfer`.
+
+## 2026-12-09 — Chapter 1.12 plan (approved automatically)
+
+Plan: course/plans/chapter-1.12.md. Sections (book/01-javascript-typescript/): 1.12.1
+Why this matters, objectives and prerequisites; 1.12.2 tsconfig and the strict family;
+1.12.3 Modules, target and lib; 1.12.4 Type stripping, erasable syntax and isolated
+modules; 1.12.5 Declaration files and DefinitelyTyped; 1.12.6 Declaration emit and
+isolatedDeclarations; 1.12.7 Trust boundaries, type guards and assertion functions;
+1.12.8 Runtime validation with Zod schemas; 1.12.9 Guided lab: validated order input, a
+legacy tax module and declaration emit; 1.12.10 Common mistakes and debugging clinic;
+1.12.11 Exercises; 1.12.12 Interview questions; 1.12.13 Self-check quiz; 1.12.14
+Summary, cheat sheet and further reading; 1.12.15 Answer Key.
+
+- Default anatomy mapping with seven core sections (15 sections, as Chapters 1.10 and
+  1.11). No deviation from course/plans/part-01.md. Core ceilings 430, 420, 410, 440,
+  380, 450, 530 (3,060 words); total ceiling 6,490 (Part plan 6,600). Cut order if a
+  section does not fit: shorten step 9, then step 8, then the second what-if; never the
+  broken-code step; in 1.12.8 the `.brand()` and `discriminatedUnion` what-ifs go to one
+  sentence first.
+- Term placement: tsconfig, strict family, `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes` in 1.12.2; `module`/`moduleResolution` and `target`/`lib`
+  in 1.12.3; type stripping, `erasableSyntaxOnly`, `verbatimModuleSyntax`,
+  `isolatedModules` (and `paths`) in 1.12.4; declaration files, `declare module`,
+  `declare global`, module augmentation, DefinitelyTyped, `skipLibCheck`, `types` in
+  1.12.5; declaration emit and `isolatedDeclarations` in 1.12.6; type guard (type
+  predicate), assertion function, trust boundary, runtime validation and "parse, don't
+  validate" in 1.12.7 (hand-written checks before the library, so the schema section
+  starts from the limit of guards); schema and Zod in 1.12.8. The Part plan's one row
+  "tsconfig" is split across 1.12.2-1.12.4; ownership is unchanged.
+- Ownership moves: the glossary row "schema" (2.8.6) moves to 1.12.8 with its meaning
+  kept and "(refresher: Section 2.8.6)" appended (Part plan section 3, decision
+  2026-11-26); Part 02 text unchanged. "Standard Schema", "issue (Zod)" and "schema
+  validation in forms" stay with 2.8.6 and are cited; the row "coercion" (2.8.6) is
+  renamed "coercion (schema sense)" by the Part 01 review (Part plan). The row "type
+  guard" (1.10.4) gains the section 1.12.7 (the 1.12.7 writer).
+- Reference fixes for the Part 01 review (the Part 01 review turns each chapter-level
+  "Chapter 1.12" citation into the section number): 1.1.1:54 and 1.1.8:102 (1.12.4);
+  1.2.3:254 (1.12.2); 1.3.3:279 (1.12.8); 1.3.5:183 (1.12.4); 1.3.8:386,
+  run-plugin.test.mts:30, 1.4.5:126, examples/1.4/money-round.mts:35 (1.12.2); 1.4.2:188
+  (1.12.7); 1.4.3:306 (1.12.8); 1.4.5:346 (1.12.8); 1.4.7:305 (1.12.8); 1.5.1:10,
+  1.5.7:378, 1.6.1:10, 1.7.8:117 (1.12.3); 1.6.8:524 (1.12.9); 1.7.2:251 (1.12.7);
+  1.7.4:55 (1.12.7); 1.8.5:86 and examples/1.8/cjs/esm-imports-cjs.mts:7 (1.12.5);
+  1.8.6:137 (1.12.6), :173 (1.12.4), :281 (1.12.3); 1.8.8:261 (1.12.2), :376 (1.12.9);
+  1.10.1:23, 1.10.2:193 (1.12.4) and :198, 1.10.3:209, 1.10.4:32 (1.12.7), 1.10.5:154,
+  1.10.6:110, 1.10.8:13, :20, :138 (1.12.8), 1.10.9:16, :25, :346 (1.12.9), 1.10.12:98,
+  1.10.15:29 (1.12.7/1.12.8); 1.11.1:29, 1.11.3:229, 1.11.6:139 and :222, 1.11.7:184,
+  1.11.14 comment, 1.11.15:67 (1.12.7/1.12.8). Part 02: 2.4.1:47-48, 2.6.1:46-47,
+  2.8.1:49-50, 2.8.6:45 (1.12.8); 2.4.6:258, 2.4.7:168, 2.6.3:371, 2.6.7:439 (1.12.7).
+  Glossary rows citing Chapter 1.12 (interop, module resolution, package.json
+  `exports`, prototype pollution, TS `private`...) get section numbers.
+- Lab (probed 2026-12-09, prototype deleted): Zod 4.6.7 is already a dependency of
+  acme-orders and the root, so no install and no lockfile change. The schema
+  (`order-input.mts`) types the supplier row with `z.infer`; `FeedPage.orders` becomes
+  `readonly unknown[]` so the single compile error is in import-orders.mts; the legacy
+  `.mjs` + `.d.mts` gets a consumer (`regional-tax.mts`) beyond the Part plan's file
+  list; `tsconfig.json` gains `isolatedModules` and `noFallthroughCasesInSwitch` only
+  (zero errors in all four type-check projects), because `exactOptionalPropertyTypes`
+  (5 errors in web), `noImplicitOverride` (3 + 3), `noImplicitReturns` (3 in React
+  examples) and `noPropertyAccessFromIndexSignature` (28 in web) would need changes under
+  web/ or in Part 02 examples, which Part 01 must not touch; they are measured and
+  taught instead. `isolatedDeclarations` is not enabled in tsconfig.build.json (3
+  TS9010 in ids.mts and 2 in order-input.mts: Zod schema constants conflict with it);
+  the errors are shown in 1.12.6 and the clinic. `build:core` marks `zod` external (the
+  1.8 note): 15.77 kB without Zod, 182.19 kB bundled, 16.62 kB external.
+- Toolchain findings (probes 2026-12-09): `tsc --showConfig` prints only set options, so
+  TypeScript 6.0 defaults are proved by effect; `tsc --init` on 6.0.3 writes a starter
+  stricter than the defaults (`module: nodenext`, `target: esnext`, `types: []`,
+  `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `isolatedModules`,
+  `skipLibCheck`...); `--experimental-transform-types` was removed in Node.js 26.0.0
+  (nodejs.org/api/typescript.html); declaration emit keeps import specifiers verbatim
+  (`.mts`, `#lib/...`), so emitted files from this repository resolve only here;
+  `rewriteRelativeImportExtensions` does not rewrite them and reports TS2877 for `#`
+  imports; Zod schema constants referenced by an exported `z.infer` type fail
+  `isolatedDeclarations` even when not exported. github.com and lexi-lambda.github.io are
+  blocked in the planning session: DefinitelyTyped is cited through the Handbook page
+  and "Parse, don't validate" by title and author unless the writer can fetch it.
+- Lessons of the Chapter 1.1-1.11 reviews applied: starters under
+  examples/1.12/exercises/ (three compile-error folders under exercises/broken/, three
+  loose or new-code files); config folders under examples/1.12/configs/ excluded by a
+  new `*/configs/**` entry (the 1.12.2 writer adds it); an inline-explanation table that
+  includes every option name, jargon word and TS error code; every compiler error from a
+  real `tsc` run on 6.0.3 with a reproducible command; every Zod claim from a real run on
+  4.6.7 and read on zod.dev the same day; writers leave 10-20 words under each ceiling;
+  interview answers 72-78 words; prose lines at most 90 characters; test files never
+  import demo modules; quiz and Answer Key cite saved files only.
