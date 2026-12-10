@@ -1413,3 +1413,16 @@ notes" and "Quiz answer notes" are filled by the 1.12.11, 1.12.12 and 1.12.13 wr
   ("Zod 4.6 is out"), all HTTP 200. The `types` default is left to 1.12.5; the box names
   only `strict`. Scenario shortened to meet the 330-word ceiling (the lower-case currency
   and the 140-error number were dropped).
+- 1.12.2 (2026-12-10): 420 prose words (ceiling 430). Examples run twice with identical
+  output: configs/strict-family (8 errors; `--noImplicitAny false` leaves 7 codes without
+  TS7006; `--strict false` not pasted, replaced by the one-option-off runs), configs/
+  extends-child (`--showConfig`), broken/exact-optional (TS2375 three lines, TS2412 one),
+  broken/unchecked.mts (TS2322), unchecked-index.mts. All TS reference facts re-read on
+  typescriptlang.org/tsconfig and the 6.0 notes on 2026-12-10 (HTTP 200). Probes that
+  agreed: `strictBuiltinIteratorReturn` demo, `tsc --init` from build/init (npx finds the
+  root tsc; options: module nodenext, target esnext, types [], strict, exact optional,
+  noUncheckedIndexedAccess, verbatimModuleSyntax), TS18003 text, TS5112. `tsc -p`
+  without `*/configs/**` in the exclude would have checked config folders: entry added.
+  `--showConfig` of a child also lists implied `moduleResolution` and `moduleDetection`.
+  Glossary rows added: tsconfig.json, strict family, `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes`; row `strict` points to 1.12.2.

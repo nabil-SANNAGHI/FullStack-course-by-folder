@@ -1,0 +1,6 @@
+// file: examples/1.12/configs/extends-child/tsconfig.json
+// Section 1.12.2: copy strict-family, then override one option.
+{
+  "extends": "../strict-family/tsconfig.json",
+  "compilerOptions": { "noImplicitAny": false }
+}

@@ -6570,3 +6570,22 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
   4.6.7 and read on zod.dev the same day; writers leave 10-20 words under each ceiling;
   interview answers 72-78 words; prose lines at most 90 characters; test files never
   import demo modules; quiz and Answer Key cite saved files only.
+
+## 2026-12-10: Section 1.12.2 (tsconfig and the strict family)
+
+- `*/configs/**` added to the `exclude` of examples/tsconfig.json. The folder
+  examples/1.12/configs/strict-family/ fails on purpose (eight strict-family errors,
+  one per flag, incl. `strictBuiltinIteratorReturn`: `step.value` of a finished
+  iterator result is `undefined`, TS2322); it has no `strict` line, so the 6.0 default is
+  proved by effect. Code-to-flag mapping lives in code comments, the table in the text
+  names flag and what it stops.
+- Dropped to meet the 430-word ceiling: TS5112 and `--ignoreConfig`, TS18003 (`include`
+  matching nothing), the `tsc --init` demo and a per-line tour of acme-orders/tsconfig.json.
+  1.12.3 or a later section may pick up TS5112/`--ignoreConfig` (1.12.3 uses
+  `--ignoreConfig` for the target emit and must gloss it there).
+- `grep -c` is glossed in 1.12.2 (first use), not in 1.12.9. Mistake chosen: a project
+  outside `include` (web beside acme-orders/tsconfig.json), diagnosed with `--listFilesOnly
+  | grep -c`; the `@ts-nocheck` mistake was not used.
+- `exactOptionalPropertyTypes` re-measured on the finished tree: acme-orders 0, web 5
+  (TS2379 x4 in web/src/api/client.ts, TS2375 x1 in catalog/ProductList.tsx).
+  `noImplicitOverride` is not taught in 1.12.2.

@@ -8,6 +8,7 @@
   "exclude": [
     "2.*/**",
     "*/broken/**",
+    "*/configs/**",
     "*/exercises/broken/**",
     "*/quiz/broken/**",
     "*/solutions/broken/**"
