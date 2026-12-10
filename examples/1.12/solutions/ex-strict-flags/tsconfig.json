@@ -1,0 +1,10 @@
+{
+  "//": "Solution of Guided 1, Section 1.12.15 (tsc -p examples/1.12/solutions/ex-strict-flags). Same options as the starter.",
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true
+  },
+  "include": ["*.mts"],
+  "exclude": []
+}

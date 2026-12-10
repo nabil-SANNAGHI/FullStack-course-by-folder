@@ -1,0 +1,6 @@
+{
+  "//": "Solution of Guided 2, Section 1.12.15 (tsc -p examples/1.12/solutions/ex-legacy-types). Same options as the starter; the declaration file now exists.",
+  "extends": "../../../tsconfig.json",
+  "include": ["*.mts"],
+  "exclude": []
+}

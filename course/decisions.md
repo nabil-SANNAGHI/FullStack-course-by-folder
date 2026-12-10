@@ -6632,3 +6632,16 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
   read on typescriptlang.org 2026-12-10). Measured: exactOptionalPropertyTypes 5 in
   web, noImplicitOverride 3 in src and 3 in web, noPropertyAccessFromIndexSignature 28
   in web; isolatedDeclarations 5 (TS9010). 22 new tests (plan said about 18).
+
+## 2026-12-10 Section 1.12.15 answer key
+
+- Solutions live in examples/1.12/solutions/ (folders for module groups, file pairs for
+  the two new-code exercises); the only kept red capture is
+  solutions/broken/parse-dont-validate/ (starter plus the solution test, own
+  tsconfig.json). The compile-error starters (Guided 1, Guided 2, Challenge 1) show
+  their own `tsc -p examples/1.12/exercises/broken/<name>` output, listed with
+  `grep -oE` (file, position, code) to keep the key short.
+- The appended-enum follow-up of Guided 1 is shown from the saved
+  examples/1.12/broken/enum.mts, not from a throwaway edit of the solution.
+- The TS2835 follow-up of Guided 2 is cited to the nodenext config of Section 1.12.3
+  (no new file); the plan note's throwaway probe is not pasted.

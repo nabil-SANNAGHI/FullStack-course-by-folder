@@ -1724,3 +1724,11 @@ with `fold -s -w 90` (it leaves a trailing space on wrapped lines).
    code. Backing: `npx tsc -p examples/1.12/configs/skip-lib-check` prints
    `types.d.mts(3,28): error TS2304: Cannot find name 'Missing'.`; with `--skipLibCheck`
    it prints `no errors`. The risk: a wrong declaration goes unnoticed.
+
+### Notes by the 1.12.15 writer
+
+- 1.12.15 (2026-12-10): 766 prose words (ceiling 770); chapter total 6,084. Solutions
+  created under examples/1.12/solutions/ from the 1.12.11 notes; all tests run with
+  `--test-timeout=5000`; red checks done (see progress.md row). Answer text is generated
+  from real runs by a throwaway script (not kept). Disagreement with the plan notes:
+  none; the Challenge 2 red result gives TS2305 x2 and one TS2578. No terms added.

@@ -1,6 +1,6 @@
 # Progress
 
-Next: 1.12.15 / 3.2
+Next: 1.12 review / Part 01 review / 3.2
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -346,6 +346,7 @@ Update this file at the end of every writing session.
 | 2026-12-10 | 1.12.12 | book/01-javascript-typescript/1.12.12-interview.md | Ten `::: interview` callouts as planned (strict and what to add; the two extra index/optional flags; nodenext vs bundler; type stripping and erasable syntax; target vs lib; declaration files and DefinitelyTyped; augmentation; isolatedDeclarations; guard vs assertion vs schema; boundary validation and `z.infer`); answers cite saved files (strict-family, unchecked-index, exact-optional, nodenext/bundler configs, enum, target-sample, lib-missing, rates-typo, wrong-declaration, augment, isolated-declarations, lying-guard, supplier-row-schema), every one re-run twice with identical output; follow-ups at most 6 words, each tested and recorded with its backing command in course/plans/chapter-1.12.md "Interview follow-up notes (1.12.12)". New saved examples: configs/strict-index/, configs/types-default/, api-sample.mts, zod-infer-output.mts. 823 prose words (ceiling 990); chapter running total 5,013; check-book ok, check-refs 0 broken, typecheck:examples ok. No terms. |
 | 2026-12-10 | 1.12.13 | book/01-javascript-typescript/1.12.13-quiz.md | Nine questions, no answers (guard over `cents`, strict vs data, `noUncheckedIndexedAccess`, Zod input/infer/brand types, type stripping vs type errors, `paths`, nodenext JSON/`.js` import, `.d.mts` and `declaration`, `skipLibCheck`); examples/1.12/quiz/q1-guard.mts, q4-schema-types.mts, quiz/broken/q7-nodenext/; every command run twice with identical output; answer notes in course/plans/chapter-1.12.md (Notes by the 1.12.13 writer); 118 prose words (ceiling 130); no terms |
 | 2026-12-10 | 1.12.14 | book/01-javascript-typescript/1.12.14-summary.md | Summary of 1.12.2-1.12.9, closing paragraph of Part 01 (points to Part 02, React, as the outline orders it), cheat sheet examples/1.12/cheat-sheet.mts (guard, `z.infer` `Equal` test, safeParse result and issue codes, erased type; run twice, identical; zod 4.6.7), compile errors from examples/1.12/broken/cheat-errors.mts via `npx tsc -p examples/1.12/broken` on TypeScript 6.0.3 (TS2322 x2, TS1294); 8 further-reading bullets, every URL HTTP 200 on 2026-12-10, no anchors used; "Parse, don't validate" essay not listed (unreachable from this session); 187 prose words (ceiling 190); chapter running total 5,318 (answer key to follow); typecheck:examples, check-book, check-refs pass; no terms |
+| 2026-12-10 | 1.12.15 | book/01-javascript-typescript/1.12.15-answer-key.md | Answer key (last section of Part 01): nine quiz answers, six exercise solutions, ten interview follow-ups; 766 prose words (plan 700-770); chapter running total 6,084 (within 5,500-7,000). Solutions re-created from the chapter plan notes under examples/1.12/solutions/ (ex-strict-flags/, ex-legacy-types/, ex-isolated/, ex-parse-dont-validate/ as folders; ex-guards and ex-checkout-schema as file pairs; each test run with `--test-timeout`); red result of the Challenge 2 starter kept in solutions/broken/parse-dont-validate/ (TS2305 x2, TS2578); every test checked red against its starter or a weakened copy (Guided 1 runtime failure, Guided 2 TS7016 on the test file, guards without `Number.isInteger`, schema without `z.coerce`, Challenge 2 starter) and green on the solution; quiz and interview commands re-run, output pasted by script (examples/1.12/ saved files only); typecheck:examples, check-book, check-refs, site npm test pass; no terms |
 
 ## Chapters
 
@@ -367,7 +368,7 @@ Chapter plans: approved automatically (2026-12-01)
 | 1.9 | Memory, Garbage Collection & Runtime Performance | complete |
 | 1.10 | TypeScript Foundations: Structural Typing, Inference & Narrowing | complete |
 | 1.11 | Generics & Type-Level Programming | complete |
-| 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | in progress |
+| 1.12 | TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation | drafted |
 
 ### Part 02 — React
 
