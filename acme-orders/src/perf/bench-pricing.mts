@@ -6,6 +6,7 @@
 // Files in src/perf/ are run, never imported, and are not part of npm test.
 import { LruCache } from "#lib/lru-cache.mts";
 import type { PriceList } from "#lib/lru-cache.mts";
+import { orderId, sku, tenantId } from "../domain/ids.mts";
 import { Order } from "../orders/order.mts";
 import { createPricer } from "../orders/pricing.mts";
 import { TotalCache } from "../orders/total-cache.mts";
@@ -47,7 +48,7 @@ function priceAll(tenants: readonly string[], list: ListFor): number {
 
 function report(name: string, tenants: readonly string[]): void {
   loads = 0;
-  const cache = new LruCache(CAPACITY);
+  const cache = new LruCache<string, PriceList>(CAPACITY);
   priceAll(tenants, (tenant) => cache.getOrLoad(tenant, loadPriceList));
   const distinct = new Set(tenants).size;
   console.log(`${name}: ${tenants.length} lookups, ${distinct} tenants,`,
@@ -74,7 +75,8 @@ function measure(run: () => number, warmup: number, samples: number): number {
 
 const uncachedMs = measure(() => priceAll(skewed, loadPriceList), 3, 9);
 const cachedMs = measure(() => {
-  const cache = new LruCache(CAPACITY); // a cold cache per run: loads included
+  // a cold cache per run: loads included
+  const cache = new LruCache<string, PriceList>(CAPACITY);
   return priceAll(skewed, (tenant) => cache.getOrLoad(tenant, loadPriceList));
 }, 3, 9);
 console.log("skewed, cached at least 10x faster:", uncachedMs >= 10 * cachedMs);
@@ -91,8 +93,8 @@ const totals = new TotalCache(createPricer(
 function quoteOrders(): WeakRef<Order>[] {
   const probes: WeakRef<Order>[] = [];
   for (let i = 0; i < 1_000; i += 1) {
-    const order = new Order(`A-${i}`, "t1", "EUR");
-    order.addLine({ sku: `SKU-${i % SKUS}`, quantity: 1, unitPriceMinor: 100 });
+    const order = new Order(orderId(`A-${i}`), tenantId("t1"), "EUR");
+    order.addLine({ sku: sku(`SKU-${i % SKUS}`), quantity: 1, unitPriceMinor: 100 });
     order.place();
     totals.quoteFor(order);
     if (i % 100 === 0) probes.push(new WeakRef(order)); // 10 probes

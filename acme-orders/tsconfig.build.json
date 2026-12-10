@@ -1,0 +1,13 @@
+// file: acme-orders/tsconfig.build.json
+// `npm run build:types`: declaration files only, for src/index.mts and what it imports.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src",
+    "outDir": "dist/types"
+  },
+  "include": ["src/index.mts"]
+}

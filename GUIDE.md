@@ -12,7 +12,7 @@ nvm install          # reads .nvmrc and installs Node.js 26
 nvm use              # run this in every new terminal
 node --version       # must print v26.x
 npm install          # root dependencies: React, tsx, TypeScript, ...
-cd acme-orders && npm install && cd ..
+cd acme-orders && npm install && npm --prefix web-next ci && cd ..
 ```
 
 If `node --version` prints an older version, the examples fail in confusing ways
@@ -125,11 +125,12 @@ The app built across the chapter labs. Run its commands from inside `acme-orders
 cd acme-orders
 npm test                    # all tests (node:test through tsx)
 npm run test:compiled       # the same tests with the React Compiler enabled
-npm run typecheck           # tsc for src/ and web/
+npm run typecheck           # tsc for src/, web/ and web-next/ (needs web-next `npm ci`)
 npm run dev:web             # start the web app; open the URL Vite prints
 npm run build:web           # production build into web/dist/
 npm run build:web:profiling # production build with the React Profiler enabled
 npm run build:core          # bundle the core (src/index.mts) into dist/core/
+npm run build:types         # emit .d.mts declaration files into dist/types/
 npm run bench               # cache benchmark; add -- --times for raw medians
 ```
 
@@ -169,7 +170,7 @@ npm run words    # prose and code words per chapter
 | `Cannot find package 'tsx'` | You are outside the repo; `cd` to the repo root |
 | `Unknown file extension ".tsx"` | Add `--import tsx`; Node runs `.mts`, not `.tsx` |
 | `globSync is not a function` or odd syntax errors | Wrong Node version; run `nvm use` |
-| `Cannot find package 'react'` | Run `npm install` (root, and in `acme-orders/`) |
+| `Cannot find package 'react'` | Run `npm install` (root, and in `acme-orders/`), plus `npm --prefix web-next ci` in `acme-orders/` |
 | `pandoc is not installed` | `brew install pandoc` |
 | `no Chrome, Chromium or Edge found` | Install one, or set `CHROME=/path/to/browser` |
 | `PDF engine 'xelatex' is not installed` | Install BasicTeX, or use Option A |

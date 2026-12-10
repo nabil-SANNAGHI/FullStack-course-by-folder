@@ -1,6 +1,7 @@
 // file: acme-orders/src/orders/pricing.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { sku } from "../domain/ids.mts";
 import { money } from "../domain/money.mts";
 import { createPricer, priceOrder } from "./pricing.mts";
 import type { PricingPolicy } from "./pricing.mts";
@@ -24,12 +25,12 @@ const policy: PricingPolicy = {
 const DURING = 1795867200000; // 2026-11-28T12:00:00Z
 const AFTER = 1796126400000; // 2026-12-01T12:00:00Z
 
-const mugs = (quantity: number) => [{ sku: "MUG", quantity, unitPriceMinor: 2000 }];
+const mugs = (quantity: number) => [{ sku: sku("MUG"), quantity, unitPriceMinor: 2000 }];
 
 test("same input, same output, and the input lines are unchanged", () => {
   const lines = mugs(3);
   assert.deepEqual(priceOrder(lines, policy, DURING), priceOrder(lines, policy, DURING));
-  assert.deepEqual(lines, [{ sku: "MUG", quantity: 3, unitPriceMinor: 2000 }]);
+  assert.deepEqual(lines, [{ sku: sku("MUG"), quantity: 3, unitPriceMinor: 2000 }]);
 });
 
 test("3 x 2000 with SAVE5 active: discount, then shipping", () => {
@@ -50,7 +51,7 @@ test("an expired promotion is not applied", () => {
 
 test("free shipping is judged on the discounted amount", () => {
   assert.equal(priceOrder(mugs(4), policy, DURING).total.amountMinor, 7500); // 8000 - 500
-  const lines = [{ sku: "TEAPOT", quantity: 3, unitPriceMinor: 2600 }]; // 7800
+  const lines = [{ sku: sku("TEAPOT"), quantity: 3, unitPriceMinor: 2600 }]; // 7800
   assert.equal(priceOrder(lines, policy, DURING).total.amountMinor, 7799); // 7300 + 499
 });
 
@@ -86,7 +87,8 @@ test("10% off rounds half to even, then shipping", () => {
       },
     ],
   };
-  const one = (unitPriceMinor: number) => [{ sku: "MUG", quantity: 1, unitPriceMinor }];
+  const mug = sku("MUG");
+  const one = (unitPriceMinor: number) => [{ sku: mug, quantity: 1, unitPriceMinor }];
   assert.equal(priceOrder(one(1999), tenOff, DURING).total.amountMinor, 2298); // -200
   // 10% of 1005 is 100.5: half to even gives 100 (half-up would give 101)
   assert.equal(priceOrder(one(1005), tenOff, DURING).total.amountMinor, 1404);

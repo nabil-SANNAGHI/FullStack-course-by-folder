@@ -1,7 +1,6 @@
 // file: acme-orders/src/lib/retry.mts
-// Retry with capped exponential backoff and jitter (Section 1.7.6). It retries feed
-// pages only until Chapter 1.11 makes it work for any result and drops this import.
-import type { FeedPage } from "../orders/supplier-feed.mts";
+// Retry with capped exponential backoff and jitter (Section 1.7.6). Generic since
+// Section 1.11.9: T is whatever the operation resolves to.
 import { isRetryable } from "./errors.mts";
 
 export interface RetryOptions {
@@ -39,10 +38,10 @@ export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   });
 }
 
-export async function retry(
-  operation: (attempt: number) => Promise<FeedPage>,
+export async function retry<T>(
+  operation: (attempt: number) => Promise<T>,
   options: RetryOptions,
-): Promise<FeedPage> {
+): Promise<T> {
   const { attempts, signal } = options;
   // An async function: this throw rejects the returned promise.
   if (!Number.isSafeInteger(attempts) || attempts < 1) {

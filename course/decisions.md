@@ -5990,6 +5990,144 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
   no existing example printed it. The other prose answers cite files of Sections
   1.9.2-1.9.6, re-run on the day.
 
+## 2026-12-04 — Section 1.9.13 Answer Key
+
+- Interview follow-up 9 (no deoptimization without `delete`) cites Section 1.9.5's
+  prose ("without the `delete`, no line") instead of a new example; the saved
+  shape-what-ifs.mts trace backs the `delete` case.
+- ex-lru-peek solution: `capacity` becomes `#capacity` with a getter, and
+  `#evictOverflow()` (a loop) sits right after `resize()` so one `// excerpt:` shows
+  `set`, `resize` and the loop. ex-weak-totals.test.mts's `TestOrder` class has the
+  fields of `OrderRow` without `implements` (not taught in Part 01 so far).
+- The listener-leak demo is pasted with `2>/dev/null` (the MaxListenersExceededWarning
+  goes to stderr with a process id); the test's copy is removed by the `grep` filter.
+- The structuredClone demo printed `true` in ten runs (with and without
+  `--expose-gc`); three `--times` runs gave ratios 752-767, so "at least 10x" holds.
+
+## 2026-12-04 — Chapter 1.9 review
+
+- Findings 1-9 of reviews/chapter-1.9.md applied. tiers.mts runs `run` 2,000 times and
+  its capture drops the `reason:` line (`hot and stable` is still shown by
+  deopt-shape.mts); order-shapes.mts loops 3,000 times. Both captures identical in 40
+  of 40 runs, checked twice.
+- Amends the 2026-12-03 Section 1.9.8 entry: the clinic's `// excerpt:` blocks are now
+  verbatim line ranges of the fixed files (decision 2026-12-02, 1.3.14), not unindented
+  lines under an "inside ...'s loop" comment.
+- Review item 10 (decided by the orchestrator for the author): the two claims without a
+  saved run get saved, unshown examples instead of being dropped.
+  examples/1.9/shape-no-delete.mts backs "without the `delete`, no line" (1.9.5, 1.9.13
+  follow-up 9; `grep -c deoptimiz` prints 0 in ten runs while `--trace-opt` shows both
+  functions optimized); examples/1.9/clinic-unsubscribe-let.mts backs "a `let` set to
+  `undefined` also frees the data" (1.9.8; `true` in ten runs). This supersedes the
+  2026-12-04 1.9.13 note that cited Section 1.9.5's prose and the 2026-12-03 1.9.8 note
+  that kept the probe in prose only. Output is not pasted (word ceilings).
+- Review item 11: 1.9.7 no longer quotes the machine-specific "71 to 80 times faster";
+  it says the bench prints `true` for "at least 10x faster" in every run and that the
+  exact ratio varies by machine.
+
+## 2026-12-09 — Chapter 1.10 plan (approved automatically)
+
+Plan: course/plans/chapter-1.10.md. Sections (book/01-javascript-typescript/): 1.10.1
+Why this matters, objectives and prerequisites; 1.10.2 Static types, annotations and
+inference; 1.10.3 Structural typing, object types and tuples; 1.10.4 Unions,
+intersections and narrowing; 1.10.5 Discriminated unions and exhaustiveness checks;
+1.10.6 any, unknown, assertions and satisfies; 1.10.7 Function types and overloads;
+1.10.8 Branded types: nominal typing by intersection; 1.10.9 Guided lab: branded ids
+and the order lifecycle; 1.10.10 Common mistakes and debugging clinic; 1.10.11
+Exercises; 1.10.12 Interview questions; 1.10.13 Self-check quiz; 1.10.14 Summary,
+cheat sheet and further reading; 1.10.15 Answer Key.
+
+- Default anatomy mapping with seven core sections (15 sections, two more than Chapter
+  1.9) because the Part plan gives this chapter ten term rows; one core section per
+  topic. No deviation from course/plans/part-01.md. Core ceilings are 480, 480, 460,
+  440, 460, 420, 420 (3,160 words) to fit the 6,600 budget; the plan lists the order
+  of cuts if a section does not fit (shorten step 9, then step 8, never the broken-code
+  step). Total ceiling 6,560.
+- Term placement: static type, annotation, inference, widening, literal type and
+  `as const` in 1.10.2; structural typing, excess property check, object types,
+  `interface` vs `type`, optional/`readonly`, tuples in 1.10.3; unions, intersections,
+  narrowing, control-flow analysis in 1.10.4; discriminated unions, `never` and the
+  exhaustiveness check in 1.10.5; `any`, `unknown`, `as`, `!`, `satisfies` in 1.10.6;
+  function types and overloads in 1.10.7; branded types, `@ts-expect-error` and type
+  tests in 1.10.8. Type guards (user-written predicates) and assertion functions stay
+  1.12's, named only; generics, `Record`/utility types, `keyof`/`typeof` types stay
+  1.11's, glossed inline with forward references (the `satisfies Record<Status,
+  string>` examples gloss `Record`).
+- Ownership moves: none. Checked 2026-12-09: no Part 02 glossary row defines a 1.10
+  term (only "action (reducer sense)" uses the words "discriminated union"; there is
+  no row for type guard, narrowing, `never` or structural typing). Section 2.4.7's
+  prose definition of "type guard" and Section 2.3.4's two-sentence explanation of the
+  `never` check keep their text and meaning. Reference fixes: glossary rows "Result
+  type (errors as values)" and "`Object.create`" say "Chapter 1.10" and are changed to
+  section numbers by the 1.10.5 and 1.10.6 writers.
+- Promises: every "Chapter 1.10" citation found on 2026-12-09 (62 hits in 52 files plus
+  two wrapped hits in Section 2.3.4) is mapped to a section in the plan's "Promises"
+  table: 1.1.1 box, 1.2.3, 1.3.3, 1.3.8, 1.3.9, 1.3.13, 1.4.2, 1.4.3, 1.4.4, 1.4.5,
+  1.4.8 (twice), 1.5.3, 1.5.8, 1.6.5, 1.7.4, 1.7.13, 1.7.14, 1.8.4, 1.9.2, 1.9.3,
+  1.9.6, 1.9.7, 1.9.13, acme-orders/src/lib/lru-cache.mts, the matching examples
+  files, and Part 02 (2.1.1, 2.1.4, 2.3.1, 2.3.4, 2.3.5, 2.5.1, 2.8.3). For the Part
+  01 review: turn each "Chapter 1.10" into the section number named in the table; add
+  "(Section 1.10.6)" at the first Part 02 use of `satisfies` (2.2.4, 2.2.6, 2.3.6,
+  2.7.8, 2.8.3, 2.8.7, 2.11.6) and of `as unknown as` (2.1.2, 2.8.4); check Section
+  1.4.3's claim that tsc types `[]` as `never[]` (the 1.10.5 writer probes
+  `reveal([])`).
+- Toolchain: compiler output is the heart of the chapter, so (a) every error message
+  comes from examples/1.10/broken/ (own tsconfig, as 1.9) and is captured with
+  `npx tsc -p examples/1.10/broken | grep -A <n> '<stem>.mts(.*TS<code>' | fold -s
+  -w 90`, where `-A n` prints exactly the message's indented explanation lines (the
+  writer checks the next line is not part of it); (b) inferred and narrowed types are
+  shown with a small tool, examples/1.10/tools/reveal.mts, that uses the compiler API
+  of the installed `typescript` package (`ts.createProgram`, `getTypeChecker`,
+  `getTypeAtLocation`, `typeToString`; present in typescript.d.ts; not documented on
+  typescriptlang.org, so the text cites the package's typings) and prints `line N:
+  <expression>: <type>` for each `reveal(expr)` call (prototype run 2026-12-09, same
+  output twice); (c) type tests use `// @ts-expect-error`, checked by `npm run
+  typecheck` and `npm run typecheck:examples`, while `node --test` runs only the
+  run-time part of a test file.
+- Exercise starters (lesson of review 1.1, item 10, adapted to type-level exercises):
+  every starter in examples/1.10/exercises/ type-checks and runs, so
+  `npm run typecheck:examples` stays green; where the flaw is a type that is too loose,
+  the reader adds the `@ts-expect-error` lines the exercise names and sees tsc go red
+  until the types are tight. Starters: ex-parse-order.mts, ex-refund-state.mts,
+  ex-narrowing-bugs/, ex-satisfies-config/ (four; the independent exercises have none).
+- Lab: creates acme-orders/src/domain/ids.mts (`TenantId`, `OrderId`, `Sku` brands;
+  loose validating constructors, the only `as` assertions of the lab),
+  src/orders/order-state.mts (`OrderState`, `OrderEvent`, `Transition`, `transition`,
+  `describeState`, a `never` check in each switch) and their tests (with type tests);
+  changes order.mts (holds an `OrderState`; `ship` added; `cancel` gains an optional
+  reason; branded ids), order-index.mts, order-number.mts, plus the compile-driven
+  ripple the Part plan's change list does not name (pricing.mts `PricedLine.sku`,
+  import-orders.mts boundary, src/index.mts exports of the three constructors and
+  types, bench-pricing.mts, and about a dozen tests; the public export list in
+  src/index.test.mts is updated). Prototype 2026-12-09, deleted: ids.mts and
+  order-state.mts type-check; `npm test` 194 with a two-test draft (baseline 192);
+  branding `Order.id`, `Order.tenantId` and `PricedLine.sku` alone gave 29 errors in 10
+  files, and 56 errors in 11 test/bench files once order-index.mts, order-number.mts
+  and import-orders.mts followed (none in other source files). A strict id pattern was
+  tried and rejected: existing tests use ids with spaces, quotes and a line break (a
+  CSV test), and format rules are Chapter 1.12's schema work. Note for the 1.11 plan:
+  `Transition` is the concrete Result of Section 1.7.4 and the three brand
+  constructors repeat one pattern; Chapter 1.11 replaces them with `Result<T, E>` and
+  a `Brand` helper.
+- Budget 6,560 prose words (Part plan 6,600): 1.10.1 340, core 3,160, lab 520, clinic
+  300, exercises 230, interview 990 (10 questions, 72-78-word answers), quiz 130,
+  summary 190, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+- Versions (checked 2026-12-09, typescriptlang.org pages "Last updated: Dec 07, 2026",
+  nodejs.org/api/typescript.html): TypeScript 6.0.3 pin stands; `strict` defaults to
+  true since 6.0; `satisfies` 4.9; narrowing preserved in closures 5.4; inferred type
+  predicates 5.5; `erasableSyntaxOnly` 5.8; Node.js type stripping stable since
+  v25.2.0 / v24.12.0. One bullet added to course/versions.md "Runtime facts".
+- Lessons of the Chapter 1.1-1.9 reviews applied: starters for every fix-or-extend
+  exercise; an inline-explanation table covering syntax, compiler codes and jargon
+  (including `grep -A n` and each TS code at first use); later-owned terms only with
+  the allowed line and a forward reference; solution and lab tests never import demo
+  output; quiz and Answer Key cite saved files only; interview answers sized to 1,000
+  words; prose lines at most 90 characters and none starting "1. "; shell notation per
+  GUIDE.md section 3; every tool or package named exists (typescript, node:test; Zod
+  and typescript-eslint named only as forward references, and Zod's `.brand()` only if
+  verified on zod.dev); versions facts verified on the day.
+- Chapter 1.10 status: planned. Next stays 1.10.1.
+
 ## 2026-12-04 — Section 3.1.6 lab: create-next-app 16.4.6 template defaults
 
 - The scaffold generated by `create-next-app@16.4.6` (template `app`, --no-tailwind,
@@ -6029,3 +6167,530 @@ quiz; 1.9.12 Summary, cheat sheet and further reading; 1.9.13 Answer Key.
 - Fixtures: `examples/3.1/broken/two-roots`, `examples/3.1/broken/missing-default`,
   `examples/3.1/broken/ts-page`.
 
+## 2026-12-09 — Section 1.10.6 (any, unknown, assertions and satisfies)
+
+- The planned one-table comparison of the five forms was left out for the 460-word
+  ceiling; each form is defined in the opening paragraphs and shown in a run.
+- The plan's "annotation loses which keys exist" wording does not hold for
+  `Record<Status, ...>` (all keys stay known). The annotation-versus-`satisfies`
+  example uses value types instead (`Width` is `string | number`): the annotation keeps
+  `Width`, `satisfies` keeps `number` (reveal output in the section).
+- `Object.create(proto)` is shown with reveal (`any`) and the annotated-`row` acceptance
+  uses the `JSON.parse` result; the glossary `Object.create` row has no "Chapter 1.10"
+  text to change (grep).
+
+2026-12-09 Section 1.10.8 (branded types): `unique symbol` brands and a generic `Brand<T, B>`
+helper are not named (word ceiling 420); Zod `.brand()` verified on zod.dev/api and named
+with Chapter 1.12. Plan items left out for the ceiling: Array/spread what-ifs and the
+`brand-erased.mts` file (the erased facts print from brand.mts). `@ts-ignore` is named
+once, with the TypeScript 3.9 release-notes reason (read 2026-12-09).
+
+2026-12-09 Section 1.10.9 (guided lab): API as the chapter plan, with these refinements.
+`checked` throws ValidationError for blank, padded or over-64-character text (loose by
+design, existing tests use ids such as `A-1 "rush"`). `transition` refuses with the
+Section 1.3.8 message form; `place()` keeps its plain `Error` for an empty draft before
+calling `#apply`; `cancel` of a cancelled order returns the same state (keeps the first
+reason); `Order` gained `state`, `ship(trackingNumber)` and `cancel(reason = "cancelled")`
+but `OrderSnapshot` is unchanged. Ripple: 56 errors in 11 files measured again after the
+five source modules changed (matches the prototype); fixed by wrapping literals. The
+lab's pasted `shipped` and ripple errors are stage outputs (not reproducible from the
+finished tree) and the text says so. `npm test`: 206 (192 + 14: ids 5, order-state 6,
+order 3).
+
+2026-12-09 Section 1.10.15 (answer key): solutions live in examples/1.10/solutions/ (one
+`.mts` module without demo output plus a `.test.mts` per exercise; Challenges 1-2 in
+folders). Red results for starters and the union-overload probe live in
+examples/1.10/solutions/broken/ (own tsconfig; excluded from `npm run typecheck:examples`
+by the new `"*/solutions/broken/**"` entry in examples/tsconfig.json, as for quiz/broken).
+Test runs are pasted with `sed` removing durations; every command run twice, identical.
+
+## 2026-12-09 — Chapter 1.10 review resolutions
+
+Decided by the orchestrator for the author (reviews/chapter-1.10.md, "Resolved").
+
+- A: the 1.10.9 mid-lab outputs (step 4's two errors, step 6's 56 errors) stay as they
+  are. Step 6 gains a recipe, verified 2026-12-09 in a scratch clone of the finished tree
+  (56 errors in the same 11 files, first four lines identical): from `acme-orders/`,
+  `git checkout 10e2a42~1 -- ':(glob)src/**/*.test.mts' src/perf/bench-pricing.mts`
+  (10e2a42 is the lab commit; the text says it is for a scratch copy, not the reader's
+  tree). 1.10.9 prose trimmed by 27 words to stay at 517 (ceiling 520).
+- B: each first-use error code gets a one-line explanation as a trailing comment on the
+  error line of its example (comments do not count as prose; output unchanged, columns
+  re-checked by running tsc): TS2322 (let-literal.mts), TS2345 (widening-object.mts),
+  TS7006 (implicit-any.mts), TS7034/TS7005 (empty-array.mts), TS18048
+  (narrowing-closure.mts), TS18047 (typeof-object-null.mts). No ceiling was raised.
+- C: the 1.4.5/1.4.8 promise ("a computed string needs a type assertion") is kept in
+  Section 1.10.8 with examples/1.10/computed-string.mts and its broken twin (tsc TS2769
+  without the assertion, `1.05` with it); 1.10.8 prose 419 (ceiling 420). The 1.9.x lines
+  that expected the `gc` check of Section 1.9.2 as the narrowing example are not edited
+  (Chapter 1.9 untouched); cross-Part list item for the Part 01 review: in Chapter 1.9,
+  where text says "inside the if TypeScript knows" and the plan expected the Section
+  1.9.2 `gc` example, either point to Section 1.10.4's examples or rewrite the 1.10.4
+  citation.
+- Other review fixes (1-11) applied as listed in the review file: reveal line numbers
+  (1.10.2), line wraps (1.10.4), Object Types citation and saved probe
+  examples/1.10/readonly-compat.mts (1.10.3; arrays are TS4104), no postfix `!` in
+  function-types.mts and a `this` parameter added there (1.10.7; probed with node and
+  tsc), the four `###` subsections of 1.10.7, glosses for Enums, generics and
+  declaration files, the `tsc` flags in 1.10.15, any-unknown.mts cited in quiz answer 2,
+  "stable `createProgram` API" (1.10.2), and the glossary rows `strict`/`strictNullChecks`,
+  `index signature` and `reveal`.
+
+## 2026-12-09 — Chapter 1.11 plan (approved automatically)
+
+Plan: course/plans/chapter-1.11.md. Sections (book/01-javascript-typescript/): 1.11.1
+Why this matters, objectives and prerequisites; 1.11.2 Generic functions: type
+parameters and inference; 1.11.3 Constraints, defaults and generic types; 1.11.4 keyof,
+typeof and indexed access types; 1.11.5 Conditional types, infer and the
+type-extraction utilities; 1.11.6 Mapped types and the object utility types; 1.11.7
+Template literal and recursive types; 1.11.8 Variance, const type parameters and
+NoInfer; 1.11.9 Guided lab: Result, a typed event bus and generic utilities; 1.11.10
+Common mistakes and debugging clinic; 1.11.11 Exercises; 1.11.12 Interview questions;
+1.11.13 Self-check quiz; 1.11.14 Summary, cheat sheet and further reading; 1.11.15
+Answer Key.
+
+- Default anatomy mapping with seven core sections (15 sections, as Chapter 1.10), one
+  per topic. No deviation from course/plans/part-01.md. Core ceilings 470, 450, 430,
+  470, 460, 430, 400 (3,110 words); total ceiling 6,520 (Part plan 6,600). Order by
+  dependency: conditional types and `infer` (1.11.5) come before mapped types (1.11.6)
+  because `Omit` is `Pick` plus `Exclude` and key filtering uses a conditional; this
+  swaps the sequence of two rows of part-01.md section 3 and changes no ownership. Cut
+  order if a section does not fit: shorten step 9, then step 8, then the second
+  what-if; never the broken-code step.
+- Term placement: generic, type parameter and type-argument inference in 1.11.2;
+  constraint and default type argument in 1.11.3; `keyof`, `typeof` (type operator) and
+  indexed access in 1.11.4; conditional type, `infer`, distributive conditional types and
+  the utilities `Exclude`, `Extract`, `NonNullable`, `ReturnType`, `Parameters`,
+  `Awaited` in 1.11.5; mapped types and `Partial`, `Required`, `Readonly`, `Pick`, `Omit`,
+  `Record` in 1.11.6; template literal and recursive types in 1.11.7; variance, `const`
+  type parameters and `NoInfer` in 1.11.8.
+- Ownership moves: none. Checked 2026-12-09: no Part 02 glossary row defines a 1.11 term
+  (no row for generic, type parameter, utility type, `keyof`, mapped or conditional type,
+  `Awaited`, `ReturnType`, `Omit` or `Record`; "higher-order component (HOC)" and "render
+  props (render prop)" only use `Omit`, `ComponentType<P>` and "generic components").
+  Part 02 text is unchanged. Reference fixes for the Part 01 review: glossary rows
+  "Result type (errors as values)" and "LRU cache (bounded cache)" and "function
+  composition (`pipe`)" gain section numbers (the lab writer does it); Part 02
+  chapter-level citations become section numbers: 2.4.6 line 87 (1.11.2), 2.5.5 line 249
+  (1.11.3), 2.5.6 lines 49 (1.11.2) and 118 (1.11.6), 2.3.12 line 314 and 2.3.8 line 33
+  (1.11.3), 2.3.4 lines 286-312 (TS2558 "Expected 2 type arguments", 1.11.3); the
+  prerequisite lists 2.4.1, 2.5.1 and 2.6.1 keep the chapter number; add "(Section
+  1.11.x)" at the first Part 02 use of `ReturnType<typeof ...>` (2.9.4-2.9.7, 2.10.4,
+  2.10.8, 2.6.13; Section 1.11.5), `Parameters<typeof ...>` (2.4.13; 1.11.5), `Partial`,
+  `Pick`, `Omit`, `Record` and `Partial<Record<keyof Values, string>>` (2.8.3, 2.11.3,
+  2.10.4, 2.10.8, 2.9.13, 2.6.6; 1.11.6) and `ComponentProps<"a">` (2.1.4, 2.4.4,
+  2.11.7, 2.11.8; named in 1.11.5's trade-offs). Chapter 1 text citing "Chapter 1.11":
+  1.2.6, 1.2.8, 1.2.14, 1.3.3, 1.3.7, 1.3.8, 1.3.14, 1.4.5, 1.4.8, 1.5.7, 1.6.3, 1.6.7,
+  1.6.8, 1.7.4, 1.7.8, 1.9.3, 1.9.4, 1.9.7, 1.10.1, 1.10.4, 1.10.6, 1.10.7, 1.10.9,
+  1.10.14, the acme-orders/src comments and the examples comments: each is mapped to a
+  section in the plan's "Promises" table (the Part 01 review turns the chapter numbers
+  into section numbers).
+- Promises worth naming: the generic `pipe` (1.2.6: 1.11.2 shows inference through two
+  steps, the lab ships three overloads plus a rest fallback); the generic `retry`
+  (1.7.6, noted 2026-12-02); `Result<T, E>` (1.7.4, 1.10.5: 1.11.3 and the lab);
+  `mapWithLimit` and the LRU cache (1.6.x, 1.9.3: the lab); `Proxy<T>` (1.3.8: 1.11.3
+  constraint `extends object` and 1.11.8 variance of `ProxyHandler`); `Record<Status,
+  string>` lookups (1.10.4/1.10.6/1.10.14: 1.11.6); `ReturnType`/`Parameters` (Part 02
+  and 1.10.7: 1.11.5); `Promise<T>`, `Map<K, V>`, `WeakMap<K, V>`, `Generator<...>`
+  readings (1.11.2); the "string pattern type" of `Intl.NumberFormat.format` (1.4.5,
+  1.4.8, 1.10.8: it is `StringNumericLiteral`, a template literal type, lib.es2023.intl
+  .d.ts line 54; 1.11.7); a `Brand` helper and `Transition` as `Result` (1.10 review and
+  plan: the lab); `OrderStatus` derived from `OrderState` (1.10.9: 1.11.4 and the lab);
+  the typed event bus notifying `OrderIndex` (1.5.7: `keepIndexFresh`).
+- Lab additions beyond the Part plan's change list (additive; existing tests unchanged
+  except the two noted), decided in automatic mode: retry.mts (`retry<T>`, the 1.7
+  note), pipe.mts and pricing.mts (generic `pipe`, `Step<In, Out = In>`, `AmountStep`
+  moves to pricing.mts), ids.mts (`Brand`, one `as` in `makeId`), order-state.mts
+  (`Transition` is `Result<OrderState, ValidationError>`; order-state.test.mts uses
+  `.value`), order.mts (`OrderStatus = OrderState["status"]`), import-orders.mts
+  (`ImportError extends AppError<"IMPORT_STOPPED">`), lru-cache.test.mts and
+  bench-pricing.mts (explicit type arguments on `new LruCache<string, PriceList>(...)`),
+  src/index.mts and index.test.mts (exports). `PriceList` stays in lru-cache.mts (the
+  2026-12-03 note proposed moving it; no teaching value). The bus constrains
+  `Events extends object`, not `Record<string, unknown>` (an interface fails the latter:
+  TS2344, probe). Prototype 2026-12-09, reverted: `npx tsc` clean, `npm test` 206 pass,
+  `npm run typecheck` pass; `new LruCache(2)` fails to infer K and V (type arguments
+  needed), a `pipe(...spread)` call fails against overloads alone (TS2556), so the rest
+  overload exists. Tests planned: about 22 new (206 -> about 228).
+- Toolchain: examples/1.11/tools/reveal.mts copies the 1.10 tool and adds the
+  `InTypeAlias` format flag (expands one alias level; `Partial<O>` otherwise prints its
+  name) and `revealType<T>()` calls (type arguments, `getTypeFromTypeNode`); both
+  prototype-verified; the API names are in typescript.d.ts. Errors from
+  examples/1.11/broken/ with `grep -A n` as in 1.10. An `Equal<A, B>` helper (mutual
+  `extends` in tuples) is used for type tests. Exercise starters that do not compile live
+  in examples/1.11/exercises/broken/<name>/ with their own tsconfig.json, and examples/
+  tsconfig.json gains the exclude entry `"*/exercises/broken/**"` (written by the
+  1.11.11 writer; probed 2026-12-09: the root check ignores such a folder with the entry
+  and fails without it). Starters that only type-check too loosely stay in
+  examples/1.11/exercises/ and the solutions' type tests turn red or green, as 1.10.
+- Probed facts the plan relies on (TypeScript 6.0.3, 2026-12-09; the writers re-run
+  each): `first([])` is `undefined`; `Omit` on a union collapses it to the common keys;
+  `IsString<string | number>` is `boolean`, `IsString<never>` is `never`; `Count<999>`
+  compiles and `Count<1000>` is TS2589; method syntax is bivariant so `out T` with
+  `put(value: T)` is not flagged, `put: (value: T) => void` is TS2636; `Dog[]` is
+  accepted as `Animal[]`; `emit` with a union-typed event name does not check the
+  pairing; Node.js 26.14.0 runs all generic, variance and type-level syntax by erasing
+  it. Pages read: Handbook Generics, Keyof, Typeof, Indexed Access, Conditional, Mapped,
+  Template Literal, Utility Types, Functions (guidelines), release notes 4.1, 4.5, 4.7,
+  4.9, 5.0, 5.4, 6.0 (all HTTP 200, "Last updated: Dec 07, 2026").
+- Exercise starters (lesson of reviews 1.1-1.10): ex-pluck.mts, ex-result-helpers.mts,
+  ex-route-table.mts (type-check and run), exercises/broken/ex-deep-types/ (compile
+  errors); the two independent exercises have none.
+- Budget 6,520 prose words (Part plan 6,600): 1.11.1 330, core 3,110, lab 540, clinic
+  300, exercises 230, interview 990 (10 questions, 72-78-word answers), quiz 130,
+  summary 190, Answer Key 700 (ceiling 770). Section budgets are ceilings.
+
+## 2026-12-09: Section 1.11.2 (generic functions)
+
+- `new Map()` with nothing to infer from is `Map<any, any>` on TypeScript 6.0.3 (reveal),
+  not `unknown` as the chapter plan guessed; Section 1.11.2 shows `any`. `first([])` has
+  `T = never` (probed). Both are in the section's text and outputs.
+- The 1.3.8 `new Proxy<OrderSnapshot>` promise gets a one-clause pick-up in 1.11.2 (explicit
+  type argument); its constraint (`T extends object`) stays in 1.11.3 as the plan maps it.
+- examples/1.11/ created: tools/reveal.mts (adds `revealType<T>()` and
+  `TypeFormatFlags.InTypeAlias`), broken/tsconfig.json, generic-basics.mts,
+  builtin-generics.mts, pipe-infer.mts, broken/pair.mts, broken/explicit-arg.mts.
+  Glossary: generic, type-argument inference, contextual typing (one row each).
+
+## 2026-12-09 Section 1.11.3 written
+
+- Word ceiling 450 left no room for the `withHistory` what-if (Section 2.3.12 promise);
+  it stays for the exercises and the Answer Key, as the plan allows.
+- The Thenable what-if is kept (examples/1.11/thenable.mts, `then<U>` matching
+  `PromiseLike<T>`; awaits to `number`). The `Proxy` constraint promise of Section
+  1.3.8 is kept here; the `ProxyHandler<object>` variance question stays in 1.11.8.
+- examples/1.11/ gained constraints.mts, result.mts, thenable.mts and broken/
+  constraint.mts, unconstrained.mts, arity.mts, proxy.mts.
+
+## 2026-12-09 Section 1.11.4 written
+
+- `typeof load("a")` gives TS1005 only on TypeScript 6.0.3 (the plan expected TS1005 and
+  TS1109). A syntax error stops type errors in that program (probed), so the file sits in
+  broken/syntax/ and is run with `--ignoreConfig --strict`.
+- `keyof` of a type alias prints as the alias (`keyof Row`), so that reveal was dropped;
+  `keyof Record<string, number>` is `string` (probed). `isErrorCode` was not written: a
+  type predicate belongs to Chapter 1.12.
+- examples/1.11/ gained keyof-typeof.mts, order-status.mts, broken/get-bad-key.mts,
+  keyof-missing.mts, syntax/typeof-call.mts.
+
+## 2026-12-09 Section 1.11.5 written
+
+- The plan's `logged<F>` wrapper was dropped: calling `f(...args)` inside it needed an
+  `as` assertion (the plan allows `as` only in the lab's `makeId`) and the section is at
+  its word ceiling. `Parameters` is shown with a saved argument list instead
+  (derive-from-function.mts). The instantiation expression is not named.
+- Probed on TypeScript 6.0.3: `ReturnType` of an overloaded function is the last
+  signature (equal.mts, `Equal` is true); `IsString<never>` is `never`; `NonNullable<string
+  | null | undefined>` prints `string`. TS2590 was not probed: it concerns union size
+  and belongs to 1.11.7 if shown at all. `ComponentProps` in @types/react uses `infer
+  Props` (grep), so the section says so.
+- `Equal<A, B>` is defined in Section 1.11.5 (examples/1.11/equal.mts); 1.11.6 onward
+  uses it. examples/1.11/ gained conditional.mts, derive-from-function.mts, equal.mts,
+  broken/exclude-arg.mts, broken/equal-mismatch.mts.
+
+## 2026-12-09 Section 1.11.6 (mapped types and object utility types)
+
+- Written at 439 prose words (ceiling 460). Dropped from the plan to fit the ceiling:
+  the TS2353 extra-key line and a `readonly` write error (both already shown in 1.10.3).
+  The `Opt`/`Req`/`RO` equals-the-built-in claims are `Equal` lines in mapped.mts rather
+  than printed `Partial`/`Required`/`Readonly` reveals. examples/1.11/ gained mapped.mts,
+  order-types.mts, omit-union.mts, broken/mapped-key.mts and broken/pick-missing.mts.
+- `readonly-write` probe (TS2540) was run and deleted; not cited.
+
+## 2026-12-09 Section 1.11.7 (template literal and recursive types)
+
+- Written at 421 prose words (ceiling 430). Dropped to fit: the TS2590 what-if (probed:
+  a template of seven 0-9 blanks, ten million members, prints TS2590 "Expression
+  produces a union type that is too complex to represent"; no limit number is claimed),
+  the Map half of the `DeepReadonly` what-if (probed in a scratch file: `get` is also
+  TS2349) and `Getters` prose. examples/1.11/ gained template.mts, recursive.mts,
+  broken/event-name.mts, broken/json-undefined.mts, broken/deep-readonly.mts and
+  broken/deep.mts.
+- Probes that agreed with the plan: `Count<999>` compiles and `Count<1000>` is TS2589 on
+  6.0.3; `Paths`, `Split`, `Getters` and the six-member union printed as planned.
+  New: the `EventName` union prints as `"order.placed" | "order.draft" | "order.shipped"`
+  (the compiler's order, not the source order); `DeepReadonly` over `Date` leaves
+  `getTime` uncallable (TS2349 with one indented line).
+
+## 2026-12-09: Section 1.11.8 (variance, const type parameters, NoInfer)
+
+- Plan guesses corrected by probes on 6.0.3: (1) `ProxyHandler<object>` is accepted
+  both ways against `ProxyHandler<Animal>` because its traps are methods (bivariant);
+  the text explains it with method bivariance, not `in`. (2) The lab's
+  `unwrapOr<T, E>(result: Result<T, E>, fallback: NoInfer<T>)` rejects
+  `unwrapOr(failed, "none")` even without `NoInfer` (`T` is fixed by `result`), so
+  1.11.8 demonstrates `NoInfer` with `setStatus(allowed: readonly T[], status:
+  NoInfer<T>)`; the lab writer may add `NoInfer` to `unwrapOr` as documentation only and
+  must not claim it changes the result. (3) A `const` of union type is narrowed on
+  assignment, so examples take `Result` as a parameter. (4) `<const T extends string[]>`
+  with `["a", "b"]` is `["a", "b"]` on 6.0.3, not `string[]` as in the 5.0 notes.
+- An `in T` annotation makes method syntax strict (broken/variance-assign.mts TS2322).
+- route-table.mts is not written; `routes` lives in const-param.mts. The Challenge 2
+  exercise writer starts from a loose `routes` there.
+
+## 2026-12-09: Section 1.11.9 (lab: Result, a typed event bus and generic utilities)
+
+- `unwrapOr` keeps `fallback: NoInfer<T>` and the type test uses a literal union
+  (`Result<"draft" | "placed", string>` with fallback `"shipped"`): there `NoInfer`
+  matters (removing it makes the `@ts-expect-error` unused, TS2578, probed), unlike the
+  `"none"` for a `Result<number>` case of the 1.11.8 note, which fails either way.
+- Plan prototype followed: `PriceList` stays in lru-cache.mts; `AmountStep` is
+  `Step<number>` in pricing.mts; `pipe` has three overloads plus a rest form;
+  `makeId` holds the only `as`. New tests: 25 (the plan said about 22). `index.mts`
+  exports the values `ok`, `err`, `createOrderEvents`; `build:core` and the CommonJS
+  consumer test pass.
+- The ripple recipe uses the parent commit 437a5a3 (the 1.11.8 commit) and four files.
+- `announce` emits under a computed name; clinic item 3 (1.11.10) must show that a
+  mismatched payload compiles there. The scratch-test command of Step 4 (`sed` deleting
+  the `@ts-expect-error` lines) is reproducible from the finished tree.
+- Glossary rows "Result type", "LRU cache" and "function composition" now point to
+  Sections 1.11.3 and 1.11.9; no new terms.
+
+## 2026-12-09: Section 1.11.11 exercise starters
+
+- Guided 1, Guided 2 and Challenge 2 starters are folders with a print-free module and a
+  `*-demo.mts`, so a solution test never imports a module that prints (decision
+  2026-12-02). Challenge 2 pairs `defineRoutes` (`const` type parameter) with a new
+  `menu(names, active)` for `NoInfer`: probing showed `name: keyof R` plus a default of the
+  same type rejects a typo even without `NoInfer`, whereas a list of names plus a default
+  of the element type needs it. `examples/tsconfig.json` excludes `*/exercises/broken/**`.
+- Solutions were throwaway; their sources and real outputs are in the chapter plan
+  ("Notes by the 1.11.11 writer") for the 1.11.15 writer to re-create and keep.
+
+## 2026-12-09 — Section 1.11.15 (Answer Key)
+
+- Solutions live in examples/1.11/solutions/; red results against starters are in
+  examples/1.11/solutions/broken/<name>/ (own tsconfig.json, excluded from the root check
+  by `*/solutions/broken/**`). Independent exercises have no starter, so only a green run
+  is shown. `routes-loose/` keeps the only NoInfer claim (run: without it the `"hme"`
+  typo compiles).
+- The answer-key page is generated from a template that runs each command, so every
+  pasted output is a real run.
+
+## 2026-12-09 — Chapter 1.11 review resolutions
+
+- A (author delegated to the orchestrator): TS2590 is shown as a fourth case in Section
+  1.11.10, from examples/1.11/broken/union-too-big.mts (five digit unions, 100,000
+  members), real `tsc -p examples/1.11/broken` output pasted with a reproducible grep. It
+  stays outside `npm run typecheck:examples`. 1.11.10 is 296 of 300 words; no ceiling
+  change.
+- B: Section 1.11.4 says `keyof { [k: string]: number }` is `string | number` (numeric
+  keys), unlike `keyof Record<string, number>`; backed by line 35 of keyof-typeof.mts
+  (reveal run). 1.11.4 is 368 of 430 words.
+- C: the 1.11.8 `::: version` callout keeps the observed 6.0.3 result (`["a", "b"]`)
+  against the 5.0 notes (`string[]`) and states only that no release note naming the
+  change was found.
+- Clarification of the "Section 1.11.8" note (2) above (appended, not a rewrite):
+  `unwrapOr` rejecting a fallback outside the result's type holds for `Result<number>`
+  with fallback `"none"` (TS2345 with plain `T` and with `NoInfer<T>`). For
+  `Result<"draft" | "placed", string>` with fallback `"shipped"`, plain `T` compiles
+  (`T` widens) and `NoInfer<T>` gives TS2345, so the literal-union case needs `NoInfer`.
+
+## 2026-12-09 — Chapter 1.12 plan (approved automatically)
+
+Plan: course/plans/chapter-1.12.md. Sections (book/01-javascript-typescript/): 1.12.1
+Why this matters, objectives and prerequisites; 1.12.2 tsconfig and the strict family;
+1.12.3 Modules, target and lib; 1.12.4 Type stripping, erasable syntax and isolated
+modules; 1.12.5 Declaration files and DefinitelyTyped; 1.12.6 Declaration emit and
+isolatedDeclarations; 1.12.7 Trust boundaries, type guards and assertion functions;
+1.12.8 Runtime validation with Zod schemas; 1.12.9 Guided lab: validated order input, a
+legacy tax module and declaration emit; 1.12.10 Common mistakes and debugging clinic;
+1.12.11 Exercises; 1.12.12 Interview questions; 1.12.13 Self-check quiz; 1.12.14
+Summary, cheat sheet and further reading; 1.12.15 Answer Key.
+
+- Default anatomy mapping with seven core sections (15 sections, as Chapters 1.10 and
+  1.11). No deviation from course/plans/part-01.md. Core ceilings 430, 420, 410, 440,
+  380, 450, 530 (3,060 words); total ceiling 6,490 (Part plan 6,600). Cut order if a
+  section does not fit: shorten step 9, then step 8, then the second what-if; never the
+  broken-code step; in 1.12.8 the `.brand()` and `discriminatedUnion` what-ifs go to one
+  sentence first.
+- Term placement: tsconfig, strict family, `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes` in 1.12.2; `module`/`moduleResolution` and `target`/`lib`
+  in 1.12.3; type stripping, `erasableSyntaxOnly`, `verbatimModuleSyntax`,
+  `isolatedModules` (and `paths`) in 1.12.4; declaration files, `declare module`,
+  `declare global`, module augmentation, DefinitelyTyped, `skipLibCheck`, `types` in
+  1.12.5; declaration emit and `isolatedDeclarations` in 1.12.6; type guard (type
+  predicate), assertion function, trust boundary, runtime validation and "parse, don't
+  validate" in 1.12.7 (hand-written checks before the library, so the schema section
+  starts from the limit of guards); schema and Zod in 1.12.8. The Part plan's one row
+  "tsconfig" is split across 1.12.2-1.12.4; ownership is unchanged.
+- Ownership moves: the glossary row "schema" (2.8.6) moves to 1.12.8 with its meaning
+  kept and "(refresher: Section 2.8.6)" appended (Part plan section 3, decision
+  2026-11-26); Part 02 text unchanged. "Standard Schema", "issue (Zod)" and "schema
+  validation in forms" stay with 2.8.6 and are cited; the row "coercion" (2.8.6) is
+  renamed "coercion (schema sense)" by the Part 01 review (Part plan). The row "type
+  guard" (1.10.4) gains the section 1.12.7 (the 1.12.7 writer).
+- Reference fixes for the Part 01 review (the Part 01 review turns each chapter-level
+  "Chapter 1.12" citation into the section number): 1.1.1:54 and 1.1.8:102 (1.12.4);
+  1.2.3:254 (1.12.2); 1.3.3:279 (1.12.8); 1.3.5:183 (1.12.4); 1.3.8:386,
+  run-plugin.test.mts:30, 1.4.5:126, examples/1.4/money-round.mts:35 (1.12.2); 1.4.2:188
+  (1.12.7); 1.4.3:306 (1.12.8); 1.4.5:346 (1.12.8); 1.4.7:305 (1.12.8); 1.5.1:10,
+  1.5.7:378, 1.6.1:10, 1.7.8:117 (1.12.3); 1.6.8:524 (1.12.9); 1.7.2:251 (1.12.7);
+  1.7.4:55 (1.12.7); 1.8.5:86 and examples/1.8/cjs/esm-imports-cjs.mts:7 (1.12.5);
+  1.8.6:137 (1.12.6), :173 (1.12.4), :281 (1.12.3); 1.8.8:261 (1.12.2), :376 (1.12.9);
+  1.10.1:23, 1.10.2:193 (1.12.4) and :198, 1.10.3:209, 1.10.4:32 (1.12.7), 1.10.5:154,
+  1.10.6:110, 1.10.8:13, :20, :138 (1.12.8), 1.10.9:16, :25, :346 (1.12.9), 1.10.12:98,
+  1.10.15:29 (1.12.7/1.12.8); 1.11.1:29, 1.11.3:229, 1.11.6:139 and :222, 1.11.7:184,
+  1.11.14 comment, 1.11.15:67 (1.12.7/1.12.8). Part 02: 2.4.1:47-48, 2.6.1:46-47,
+  2.8.1:49-50, 2.8.6:45 (1.12.8); 2.4.6:258, 2.4.7:168, 2.6.3:371, 2.6.7:439 (1.12.7).
+  Glossary rows citing Chapter 1.12 (interop, module resolution, package.json
+  `exports`, prototype pollution, TS `private`...) get section numbers.
+- Lab (probed 2026-12-09, prototype deleted): Zod 4.6.7 is already a dependency of
+  acme-orders and the root, so no install and no lockfile change. The schema
+  (`order-input.mts`) types the supplier row with `z.infer`; `FeedPage.orders` becomes
+  `readonly unknown[]` so the single compile error is in import-orders.mts; the legacy
+  `.mjs` + `.d.mts` gets a consumer (`regional-tax.mts`) beyond the Part plan's file
+  list; `tsconfig.json` gains `isolatedModules` and `noFallthroughCasesInSwitch` only
+  (zero errors in all four type-check projects), because `exactOptionalPropertyTypes`
+  (5 errors in web), `noImplicitOverride` (3 + 3), `noImplicitReturns` (3 in React
+  examples) and `noPropertyAccessFromIndexSignature` (28 in web) would need changes under
+  web/ or in Part 02 examples, which Part 01 must not touch; they are measured and
+  taught instead. `isolatedDeclarations` is not enabled in tsconfig.build.json (3
+  TS9010 in ids.mts and 2 in order-input.mts: Zod schema constants conflict with it);
+  the errors are shown in 1.12.6 and the clinic. `build:core` marks `zod` external (the
+  1.8 note): 15.77 kB without Zod, 182.19 kB bundled, 16.62 kB external.
+- Toolchain findings (probes 2026-12-09): `tsc --showConfig` prints only set options, so
+  TypeScript 6.0 defaults are proved by effect; `tsc --init` on 6.0.3 writes a starter
+  stricter than the defaults (`module: nodenext`, `target: esnext`, `types: []`,
+  `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `isolatedModules`,
+  `skipLibCheck`...); `--experimental-transform-types` was removed in Node.js 26.0.0
+  (nodejs.org/api/typescript.html); declaration emit keeps import specifiers verbatim
+  (`.mts`, `#lib/...`), so emitted files from this repository resolve only here;
+  `rewriteRelativeImportExtensions` does not rewrite them and reports TS2877 for `#`
+  imports; Zod schema constants referenced by an exported `z.infer` type fail
+  `isolatedDeclarations` even when not exported. github.com and lexi-lambda.github.io are
+  blocked in the planning session: DefinitelyTyped is cited through the Handbook page
+  and "Parse, don't validate" by title and author unless the writer can fetch it.
+- Lessons of the Chapter 1.1-1.11 reviews applied: starters under
+  examples/1.12/exercises/ (three compile-error folders under exercises/broken/, three
+  loose or new-code files); config folders under examples/1.12/configs/ excluded by a
+  new `*/configs/**` entry (the 1.12.2 writer adds it); an inline-explanation table that
+  includes every option name, jargon word and TS error code; every compiler error from a
+  real `tsc` run on 6.0.3 with a reproducible command; every Zod claim from a real run on
+  4.6.7 and read on zod.dev the same day; writers leave 10-20 words under each ceiling;
+  interview answers 72-78 words; prose lines at most 90 characters; test files never
+  import demo modules; quiz and Answer Key cite saved files only.
+
+## 2026-12-10: Section 1.12.2 (tsconfig and the strict family)
+
+- `*/configs/**` added to the `exclude` of examples/tsconfig.json. The folder
+  examples/1.12/configs/strict-family/ fails on purpose (eight strict-family errors,
+  one per flag, incl. `strictBuiltinIteratorReturn`: `step.value` of a finished
+  iterator result is `undefined`, TS2322); it has no `strict` line, so the 6.0 default is
+  proved by effect. Code-to-flag mapping lives in code comments, the table in the text
+  names flag and what it stops.
+- Dropped to meet the 430-word ceiling: TS5112 and `--ignoreConfig`, TS18003 (`include`
+  matching nothing), the `tsc --init` demo and a per-line tour of acme-orders/tsconfig.json.
+  1.12.3 or a later section may pick up TS5112/`--ignoreConfig` (1.12.3 uses
+  `--ignoreConfig` for the target emit and must gloss it there).
+- `grep -c` is glossed in 1.12.2 (first use), not in 1.12.9. Mistake chosen: a project
+  outside `include` (web beside acme-orders/tsconfig.json), diagnosed with `--listFilesOnly
+  | grep -c`; the `@ts-nocheck` mistake was not used.
+- `exactOptionalPropertyTypes` re-measured on the finished tree: acme-orders 0, web 5
+  (TS2379 x4 in web/src/api/client.ts, TS2375 x1 in catalog/ProductList.tsx).
+  `noImplicitOverride` is not taught in 1.12.2.
+
+## 2026-12-10, Section 1.12.3
+
+- `--ignoreConfig` and TS5112 were cut from 1.12.2, so 1.12.3 glosses them at first use.
+- TS5097 and the `.ts`-without-`"type": "module"` what-if were left out (word ceiling);
+  `paths` stays with 1.12.4 (plan map). The default `moduleResolution` is shown by
+  effect (configs/default accepts the extensionless import), not by name.
+
+## 2026-12-10 Section 1.12.5
+
+- `export =` is taught only in a `.d.cts` (run); `import x = require()`, the `declare
+  module "x"` shorthand and the package.json `exports` `types` condition are left out
+  (not run here; 1.12.6 owns the last).
+
+## 2026-12-10 Section 1.12.7
+
+- Alexis King's essay page (lexi-lambda.github.io) is blocked in this environment (HTTP
+  403): named by title and author, no link, with a clause saying it was not verified.
+- What-if (c) and (d) of the plan: only (d) kept as one sentence (no run needed).
+
+## 2026-12-10 Section 1.12.8
+
+- The glossary row "schema" moved from 2.8.6 to 1.12.8 with its meaning kept and
+  "(refresher: Section 2.8.6)" appended; the text of Section 2.8.6 is unchanged. Rows
+  "Standard Schema", "issue (Zod)" and "schema validation in forms" stay at 2.8.6.
+- Part 01 review reference fixes (turn chapter citations into sections): "Chapter 1.12"
+  in 1.10.8 (`.brand()`: Section 1.12.8), 1.10.9 and acme-orders/src/domain/ids.mts
+  (format rules: Sections 1.12.8-1.12.9), 1.4.3 (`z.coerce.number()` and validation:
+  Section 1.12.8), 1.4.2 and 1.6.8 (`typeof` checks, validation: Section 1.12.7), 1.7.4
+  (parse, don't validate: Section 1.12.7), 1.10.6 (supplier row: Sections 1.12.7 and
+  1.12.8); Part 02 text keeps "Chapter 1.12". Rename "coercion" (2.8.6) to "coercion
+  (schema sense)" with a pointer to "type coercion (JavaScript sense)" (1.4.3).
+- `z.prettifyError` prints non-ASCII marks, so it is not shown; `__proto__` and
+  `.optional()` what-ifs and `z.iso.date()` were dropped for the 530-word ceiling.
+
+## 2026-12-10: Section 1.12.9 lab
+
+- `FeedPage.orders` and `createSupplierFeed` take `readonly unknown[]` (public API
+  change); the mid-lab recipe rewinds only import-orders.mts to the pre-lab commit
+  a57c1d8. Options added: `isolatedModules`, `noFallthroughCasesInSwitch` (TS7029,
+  read on typescriptlang.org 2026-12-10). Measured: exactOptionalPropertyTypes 5 in
+  web, noImplicitOverride 3 in src and 3 in web, noPropertyAccessFromIndexSignature 28
+  in web; isolatedDeclarations 5 (TS9010). 22 new tests (plan said about 18).
+
+## 2026-12-10 Section 1.12.15 answer key
+
+- Solutions live in examples/1.12/solutions/ (folders for module groups, file pairs for
+  the two new-code exercises); the only kept red capture is
+  solutions/broken/parse-dont-validate/ (starter plus the solution test, own
+  tsconfig.json). The compile-error starters (Guided 1, Guided 2, Challenge 1) show
+  their own `tsc -p examples/1.12/exercises/broken/<name>` output, listed with
+  `grep -oE` (file, position, code) to keep the key short.
+- The appended-enum follow-up of Guided 1 is shown from the saved
+  examples/1.12/broken/enum.mts, not from a throwaway edit of the solution.
+- The TS2835 follow-up of Guided 2 is cited to the nodenext config of Section 1.12.3
+  (no new file); the plan note's throwaway probe is not pasted.
+
+## 2026-12-10 Chapter 1.12 review resolutions
+
+- 1.12.2: the `noUncheckedIndexedAccess false` count is filtered to `unchecked.mts(`
+  (prints 0), because the folder holds nine unrelated errors; example files unchanged.
+- 1.12.15 Guided 2: reworded, not extended with a new test. A too-narrow card
+  (`number` for `number | undefined`) passes `tsc` and the test; only a reader
+  comparing card and code catches it.
+- 1.12.6: the full `--traceResolution` output (two lines, incl. `dist/helper.d.mts`) is
+  pasted; a "Performance, security and testing" subsection was added and
+  `z.ZodType<Line>` glossed inline (372 words, ceiling 380).
+- 1.12.3: `allowImportingTsExtensions` is allowed only with `noEmit` or
+  `emitDeclarationOnly`.
+- GUIDE.md and the 1.12.9 lab: `npm --prefix web-next ci` is part of setup, because
+  `npm run typecheck` in acme-orders also checks web-next (fixes every lab since 1.11).
+- 1.12.8 and glossary row 302: "refresher: Section 2.8.6" became a forward reference
+  ("Section 2.8.6 returns to this").
+- Quiz answer 6 cites Section 1.12.4 for `paths`; 1.12.2 include wording matches the real
+  tsconfig; prose lines over 90 characters were re-wrapped.
+
+## 2026-12-10 Part 01 review
+
+- Decided in fully automatic mode (author delegated decisions); findings in
+  reviews/part-01.md. No ownership moves: the Part plan's contested items stand (side
+  effect 1.2.5, bundle and chunk 1.8.7, schema 1.12.8, type guard 1.10.4 + 1.12.7).
+- Cross-Part items resolved: the Chapter 1.9 narrowing citations ("inside the if
+  TypeScript knows") point to Section 1.10.4 (the `gc` example of 1.9.2 stays);
+  2.7.6 and 2.1.7 point to Sections 1.8.7 and 1.8.4; 2.1.6 to 1.2.5; 2.8.6 to 1.12.8;
+  glossary row "coercion" renamed "coercion (schema sense)" with a pointer to 1.4.3;
+  the 1.3.8 listing and acme-orders/src/orders/order.mts say plain errors are wrapped
+  in coded error classes at the import boundary (Section 1.7.8); read-only-view.mts
+  cites Section 1.9.4.
+- Chapter-level "Chapter 1.11"/"Chapter 1.12" citations in Part 01 (book, examples
+  comments, acme-orders comments, glossary) and in Part 02 (2.3.12, 2.4.1, 2.4.6, 2.4.7,
+  2.5.5, 2.5.6, 2.6.1, 2.6.3, 2.6.7, 2.8.1 and examples/2.3/solutions/ex-undoable.ts)
+  became section numbers, following the lists in "Chapter 1.11 plan" and "Chapter 1.12
+  plan". Where a code comment would pass 90 characters the wording was tightened
+  (1.4.5 `money-round.mts`). Kept at chapter level: titles, "Chapter 1.11 covers
+  type-level programming" and similar whole-chapter pointers, and the Part 02
+  prerequisite lists for 1.11.
+- Not applied (Part 02 chapters sit at 6,950-7,000 words): "add (Section 1.11.x) at the
+  first use" of `ReturnType`, `Parameters`, `Partial`/`Pick`/`Omit`/`Record` and
+  `ComponentProps` in Part 02, and the 2.3.4/2.3.8 TS2558 citations (those files carry
+  no "Chapter 1.11" text). Listed under "Needs author decision" in reviews/part-01.md.
+- Refactor note for web/src/domain/ added to acme-orders/README.md (Part 01 changed
+  nothing under web/: `git diff 90baa67..HEAD -- acme-orders/web` is empty).
+- Part 01 totals: 12 chapters, 169 sections, 76,390 prose words (budget 78,600, -2.8%);
+  Part 02 prose words changed by +3 in 2.1 and +3 in 2.7 only. PDF step skipped (no
+  Pandoc or LaTeX).

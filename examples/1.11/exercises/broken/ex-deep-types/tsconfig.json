@@ -1,0 +1,6 @@
+{
+  "//": "Starter of Challenge 1, Section 1.11.11 (tsc -p examples/1.11/exercises/broken/ex-deep-types). Not part of npm run typecheck:examples.",
+  "extends": "../../../../tsconfig.json",
+  "include": ["*.mts"],
+  "exclude": []
+}

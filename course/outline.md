@@ -142,8 +142,53 @@ Status of each chapter lives in course/progress.md, not here.
   - 1.9.12 Summary, cheat sheet and further reading (summary) -> 1.9.12-summary.md
   - 1.9.13 Answer Key (answer key) -> 1.9.13-answer-key.md
 - 1.10 TypeScript Foundations: Structural Typing, Inference & Narrowing
+  - 1.10.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.10.01-why-this-matters.md
+  - 1.10.2 Static types, annotations and inference (core) -> 1.10.02-types-and-inference.md
+  - 1.10.3 Structural typing, object types and tuples (core) -> 1.10.03-structural-typing.md
+  - 1.10.4 Unions, intersections and narrowing (core) -> 1.10.04-unions-and-narrowing.md
+  - 1.10.5 Discriminated unions and exhaustiveness checks (core) -> 1.10.05-discriminated-unions.md
+  - 1.10.6 any, unknown, assertions and satisfies (core) -> 1.10.06-any-unknown-assertions.md
+  - 1.10.7 Function types and overloads (core) -> 1.10.07-function-types-overloads.md
+  - 1.10.8 Branded types: nominal typing by intersection (core) -> 1.10.08-branded-types.md
+  - 1.10.9 Guided lab: branded ids and the order lifecycle (guided lab) -> 1.10.09-lab-ids-order-state.md
+  - 1.10.10 Common mistakes and debugging clinic (debugging clinic) -> 1.10.10-debugging-clinic.md
+  - 1.10.11 Exercises (exercises) -> 1.10.11-exercises.md
+  - 1.10.12 Interview questions (interview) -> 1.10.12-interview.md
+  - 1.10.13 Self-check quiz (quiz) -> 1.10.13-quiz.md
+  - 1.10.14 Summary, cheat sheet and further reading (summary) -> 1.10.14-summary.md
+  - 1.10.15 Answer Key (answer key) -> 1.10.15-answer-key.md
 - 1.11 Generics & Type-Level Programming
+  - 1.11.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.11.01-why-this-matters.md
+  - 1.11.2 Generic functions: type parameters and inference (core) -> 1.11.02-generic-functions.md
+  - 1.11.3 Constraints, defaults and generic types (core) -> 1.11.03-constraints-generic-types.md
+  - 1.11.4 keyof, typeof and indexed access types (core) -> 1.11.04-keyof-typeof-indexed-access.md
+  - 1.11.5 Conditional types, infer and the type-extraction utilities (core) -> 1.11.05-conditional-types-infer.md
+  - 1.11.6 Mapped types and the object utility types (core) -> 1.11.06-mapped-utility-types.md
+  - 1.11.7 Template literal and recursive types (core) -> 1.11.07-template-literal-recursive.md
+  - 1.11.8 Variance, const type parameters and NoInfer (core) -> 1.11.08-variance-const-noinfer.md
+  - 1.11.9 Guided lab: Result, a typed event bus and generic utilities (guided lab) -> 1.11.09-lab-result-event-bus.md
+  - 1.11.10 Common mistakes and debugging clinic (debugging clinic) -> 1.11.10-debugging-clinic.md
+  - 1.11.11 Exercises (exercises) -> 1.11.11-exercises.md
+  - 1.11.12 Interview questions (interview) -> 1.11.12-interview.md
+  - 1.11.13 Self-check quiz (quiz) -> 1.11.13-quiz.md
+  - 1.11.14 Summary, cheat sheet and further reading (summary) -> 1.11.14-summary.md
+  - 1.11.15 Answer Key (answer key) -> 1.11.15-answer-key.md
 - 1.12 TypeScript in Practice: tsconfig, Declaration Files & Runtime Validation
+  - 1.12.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 1.12.01-why-this-matters.md
+  - 1.12.2 tsconfig and the strict family (core) -> 1.12.02-tsconfig-strict.md
+  - 1.12.3 Modules, target and lib (core) -> 1.12.03-module-target-lib.md
+  - 1.12.4 Type stripping, erasable syntax and isolated modules (core) -> 1.12.04-type-stripping-erasable.md
+  - 1.12.5 Declaration files and DefinitelyTyped (core) -> 1.12.05-declaration-files.md
+  - 1.12.6 Declaration emit and isolatedDeclarations (core) -> 1.12.06-declaration-emit.md
+  - 1.12.7 Trust boundaries, type guards and assertion functions (core) -> 1.12.07-type-guards-trust-boundary.md
+  - 1.12.8 Runtime validation with Zod schemas (core) -> 1.12.08-zod-schemas.md
+  - 1.12.9 Guided lab: validated order input, a legacy tax module and declaration emit (guided lab) -> 1.12.09-lab-validated-order-input.md
+  - 1.12.10 Common mistakes and debugging clinic (debugging clinic) -> 1.12.10-debugging-clinic.md
+  - 1.12.11 Exercises (exercises) -> 1.12.11-exercises.md
+  - 1.12.12 Interview questions (interview) -> 1.12.12-interview.md
+  - 1.12.13 Self-check quiz (quiz) -> 1.12.13-quiz.md
+  - 1.12.14 Summary, cheat sheet and further reading (summary) -> 1.12.14-summary.md
+  - 1.12.15 Answer Key (answer key) -> 1.12.15-answer-key.md
 
 ## Part 02 — React (book/02-react/)
 

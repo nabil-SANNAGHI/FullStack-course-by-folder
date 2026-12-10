@@ -1,0 +1,5 @@
+// Section 1.12.5: the module has no declaration file, so its import is implicitly any.
+{
+  "extends": "../../../../acme-orders/tsconfig.json",
+  "include": ["*.mts"]
+}

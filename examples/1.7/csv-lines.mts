@@ -8,7 +8,7 @@ interface OrderLine {
   readonly unitPrice: number; // integer minor units
 }
 
-// Concrete for now; Chapter 1.11 writes one generic Result for every success type.
+// Concrete for now; Section 1.11.3 writes one generic Result for every success type.
 type LineResult =
   | { readonly ok: true; readonly line: OrderLine }
   | { readonly ok: false; readonly error: ValidationError };

@@ -1,0 +1,10 @@
+// Section 1.12.4: "paths" maps @lib/* for tsc only; Node.js ignores this file.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": { "@lib/*": ["./lib/*"] }
+  },
+  "include": ["*.mts", "lib/*.mts"]
+}

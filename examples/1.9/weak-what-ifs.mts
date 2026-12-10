@@ -4,7 +4,8 @@ import { collect } from "./gc-helper.mts";
 const totals = new WeakMap<object, number>();
 
 // What if the key is a string, or a registered symbol (Symbol.for)? TypeScript rejects
-// both (TS2345), so Reflect.apply (Section 1.3.7) calls set() without that check.
+// both (TS2345), so Reflect.apply (Section 1.3.7; like f.apply, Section 1.2.3) calls
+// set() without that check.
 for (const key of ["A-1", Symbol.for("A-1")]) {
   try {
     Reflect.apply(totals.set, totals, [key, 1_250]);

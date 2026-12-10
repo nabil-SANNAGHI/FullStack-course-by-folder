@@ -10,7 +10,7 @@ interface Settings {
 
 function setup() {
   const target: Settings = { currency: "EUR", shipping: { feeMinor: 495 } };
-  // the type argument tells TypeScript what the proxy looks like (Chapter 1.11)
+  // the type argument tells TypeScript what the proxy looks like (Section 1.11.3)
   return { target, view: new Proxy<Settings>(target, readOnlyHandler) };
 }
 

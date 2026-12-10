@@ -1,0 +1,5 @@
+// Section 1.12.5: run with and without --skipLibCheck.
+{
+  "extends": "../../../../acme-orders/tsconfig.json",
+  "include": ["*.mts"]
+}

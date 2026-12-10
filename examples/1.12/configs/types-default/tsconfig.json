@@ -1,0 +1,8 @@
+// Section 1.12.12: no "types" line on purpose; TypeScript 6.0 defaults it to [].
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "noEmit": true
+  },
+  "include": ["*.mts"]
+}

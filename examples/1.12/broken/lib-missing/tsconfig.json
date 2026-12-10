@@ -1,0 +1,10 @@
+// Section 1.12.3: a lib list that is too small on purpose (no "dom", no ES2026 APIs).
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "lib": ["es2025"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["*.mts"]
+}

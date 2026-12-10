@@ -15,8 +15,12 @@ export default defineConfig({
       fileName: "index", // dist/core/index.js
     },
     // Options passed on to Rolldown, Vite's bundler. "[name].js" names a chunk after
-    // its module, with no content hash: no browser caches a library's files. Chapter
-    // 1.12 may add `external` here (modules left as imports, not bundled).
-    rolldownOptions: { output: { chunkFileNames: "[name].js" } },
+    // its module, with no content hash: no browser caches a library's files.
+    // `external` leaves "zod" as an import (Section 1.12.9): it is in `dependencies`,
+    // so a consumer installs it, and two copies would break `instanceof ZodError`.
+    rolldownOptions: {
+      external: ["zod"],
+      output: { chunkFileNames: "[name].js" },
+    },
   },
 });

@@ -1,0 +1,10 @@
+// Section 1.12.12: strict alone does not turn on noUncheckedIndexedAccess.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "noEmit": true,
+    "strict": true,
+    "types": []
+  },
+  "include": ["*.mts"]
+}

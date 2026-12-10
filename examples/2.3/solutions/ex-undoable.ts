@@ -1,5 +1,5 @@
 // file: examples/2.3/solutions/ex-undoable.ts
-// A generic reducer wrapper (generics: Chapter 1.11) that adds undo and redo.
+// A generic reducer wrapper (generics: Section 1.11.3) that adds undo and redo.
 export type History<S> = Readonly<{
   past: readonly S[];
   present: S;

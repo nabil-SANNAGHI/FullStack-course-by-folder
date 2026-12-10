@@ -70,6 +70,37 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   CLDR 48.0, Unicode 17.0, time zone data 2026e; full ICU is the default build
   (https://nodejs.org/api/intl.html). Temporal is enabled by default since Node.js 26.0.0
   (https://nodejs.org/en/blog/release/v26.0.0).
+- TypeScript 6.0.3 features used in Chapter 1.10 (checked 2026-12-09 on
+  typescriptlang.org release notes; pages show "Last updated: Dec 07, 2026"): `strict`
+  defaults to true since 6.0 (acme-orders sets it explicitly); `satisfies` since 4.9;
+  narrowing preserved in closures after the last assignment since 5.4; inferred type
+  predicates since 5.5; `erasableSyntaxOnly` since 5.8. Node.js type stripping (stable
+  since v25.2.0 and v24.12.0, nodejs.org/api/typescript.html) runs `as`, `satisfies`,
+  `!`, overload signatures and `@ts-expect-error` lines (probe 2026-12-09).
+- TypeScript 6.0.3 features used in Chapter 1.11 (checked 2026-12-09 on
+  typescriptlang.org Handbook and release notes; pages show "Last updated: Dec 07,
+  2026"): template literal types, key remapping (`as`) and recursive conditional types
+  since 4.1; `Awaited` and tail-recursion elimination on conditional types since 4.5;
+  `in`/`out` variance annotations and instantiation expressions since 4.7; `const`
+  type parameters since 5.0; `NoInfer` since 5.4. Node.js 26.14.0 type stripping runs
+  generic functions and classes, `<const T>`, `in out` annotations, overload lists,
+  instantiation expressions and conditional, mapped and template literal type aliases
+  (probe 2026-12-09). Probe: `Count<999>` (tail-recursive conditional type) compiles
+  and `Count<1000>` is TS2589 on 6.0.3.
+- TypeScript 6.0.3, Node.js 26.14.0 and Zod 4.6.7 facts used in Chapter 1.12 (checked
+  2026-12-09 on typescriptlang.org release notes 5.0, 5.5, 5.7, 5.8 and 6.0, the tsconfig
+  reference and the Declaration Files pages, nodejs.org/api/typescript.html and
+  zod.dev): 6.0 defaults (`strict` true, `module` esnext, `target` current-year ES,
+  `types` `[]`, `rootDir` the config's folder; `tsc --showConfig` shows only set
+  options, so defaults are proved by effect); `verbatimModuleSyntax` since 5.0,
+  `isolatedDeclarations` and inferred type predicates since 5.5,
+  `rewriteRelativeImportExtensions` since 5.7, `erasableSyntaxOnly` since 5.8; Node.js
+  type stripping is Stability 2 (stable) since v25.2.0 and v24.12.0 and
+  `--experimental-transform-types` was removed in v26.0.0; Zod `z.object` strips
+  unknown keys, `z.int()` is a safe integer, `.brand()` is static only; `z.infer` is an alias of `z.output`; `import { z }` and
+  `import * as z` both work (zod.dev Basic usage, Defining schemas, read 2026-12-10;
+  Section 1.12.8 runs). Zod 4.6.7 is
+  already in the root devDependencies and in acme-orders `dependencies`.
 - Collections and iterators on 26.14.0 (checked 2026-12-02, Chapter 1.5 plan): ES2025
   Set methods and iterator helpers run; `Iterator.concat`, `Map.prototype.getOrInsert`
   and `getOrInsertComputed` exist; `Iterator.prototype.chunks`, `windows`, `includes`,

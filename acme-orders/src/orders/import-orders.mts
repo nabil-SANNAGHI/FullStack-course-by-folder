@@ -2,6 +2,8 @@
 // The nightly supplier import: pulls the feed one page at a time (retrying a page
 // that failed for now), turns each supplier row into a placed Order and saves at
 // most `concurrency` orders at once. The first failure stops the rest.
+import { sku, tenantId } from "../domain/ids.mts";
+import type { OrderId, TenantId } from "../domain/ids.mts";
 import { parseMoney } from "../domain/money.mts";
 import { mapWithLimit } from "#lib/concurrency.mts";
 import { AppError, ValidationError, errorMessage } from "#lib/errors.mts";
@@ -9,11 +11,15 @@ import type { KeyedLock } from "#lib/lock.mts";
 import { retry } from "#lib/retry.mts";
 import type { RetryOptions } from "#lib/retry.mts";
 import { Order } from "./order.mts";
-import type { FeedPage, SupplierFeed, SupplierOrder } from "./supplier-feed.mts";
+import { parseSupplierOrder } from "./order-input.mts";
+import type { SupplierOrder } from "./order-input.mts";
+import type { FeedPage, SupplierFeed } from "./supplier-feed.mts";
 
 const NO_RETRY: RetryOptions = { attempts: 1, baseDelayMs: 0, maxDelayMs: 0 };
 
-// Lazy: the next page is fetched only when the consumer pulls past the last row.
+// Lazy: the next page is fetched only when the consumer pulls past the last row. Each
+// row is `unknown` until parseSupplierOrder has checked it (Section 1.12.9); a bad row
+// throws its ValidationError, which stops the import as any first failure does.
 export async function* supplierOrders(
   feed: SupplierFeed,
   retryOptions: RetryOptions = NO_RETRY,
@@ -22,19 +28,24 @@ export async function* supplierOrders(
   do {
     const from = cursor; // a const per page: the closure keeps this page's cursor
     const page: FeedPage = await retry(() => feed.fetchPage(from), retryOptions);
-    yield* page.orders;
+    for (const raw of page.orders) {
+      const row = parseSupplierOrder(raw);
+      if (!row.ok) throw row.error;
+      yield row.value;
+    }
     cursor = page.nextCursor;
   } while (cursor !== undefined);
 }
 
 // Order and parseMoney throw built-in errors (Section 1.3.8). At this boundary they
-// become a coded ValidationError that keeps the original as its cause.
-export function toOrder(row: SupplierOrder, id: string): Order {
+// become a coded ValidationError that keeps the original as its cause. This is also
+// where the supplier's plain strings become branded ids (Section 1.10.9).
+export function toOrder(row: SupplierOrder, id: OrderId): Order {
   try {
-    const order = new Order(id, row.tenantId, row.currency);
+    const order = new Order(id, tenantId(row.tenantId), row.currency);
     for (const line of row.lines) {
       order.addLine({
-        sku: line.sku,
+        sku: sku(line.sku),
         quantity: line.quantity,
         unitPriceMinor: parseMoney(line.unitPrice, row.currency).amountMinor,
       });
@@ -48,7 +59,7 @@ export function toOrder(row: SupplierOrder, id: string): Order {
 
 // The partial-failure report: the orders saved before the stop, and the first
 // failure as the cause.
-export class ImportError extends AppError {
+export class ImportError extends AppError<"IMPORT_STOPPED"> {
   name = "ImportError";
   readonly saved: readonly Order[];
 
@@ -61,7 +72,7 @@ export class ImportError extends AppError {
 // Dependencies passed in at the edge (Section 1.2.8): tests pass fakes.
 export interface ImportOptions {
   readonly concurrency: number; // at most this many saves in flight
-  readonly nextId: (tenantId: string) => string; // createTenantOrderNumbers (1.1.8)
+  readonly nextId: (tenantId: TenantId) => OrderId; // createTenantOrderNumbers (1.1.8)
   // The signal aborts when the import stops; a store passes it on (Part 06).
   readonly save: (order: Order, signal: AbortSignal) => Promise<void>;
   readonly signal?: AbortSignal | undefined; // the caller's way to cancel
@@ -82,7 +93,7 @@ export async function importOrders(
     return await mapWithLimit(pages, options.concurrency, async (row) => {
       try {
         // the id is taken before the first await (Section 1.6.7)
-        const order = toOrder(row, options.nextId(row.tenantId));
+        const order = toOrder(row, options.nextId(tenantId(row.tenantId)));
         try {
           await options.save(order, signal);
         } catch (error: unknown) {

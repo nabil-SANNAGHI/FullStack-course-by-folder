@@ -10,7 +10,7 @@ export interface OrderLine {
   readonly quantity: number;
 }
 
-// One line's outcome: concrete here, until Chapter 1.11 makes Result generic.
+// One line's outcome: concrete here, until Section 1.11.3 makes Result generic.
 export type LineResult =
   | { readonly ok: true; readonly line: OrderLine }
   | { readonly ok: false; readonly error: ValidationError };

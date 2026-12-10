@@ -1,0 +1,13 @@
+{
+  "//": "Starter of Challenge 1, Section 1.12.11 (tsc -p examples/1.12/exercises/broken/ex-isolated). Not part of npm run typecheck:examples.",
+  "extends": "../../../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "isolatedDeclarations": true,
+    "outDir": "../../../../../build/ex-isolated"
+  },
+  "include": ["index.mts"],
+  "exclude": []
+}

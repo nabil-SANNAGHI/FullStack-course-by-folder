@@ -1,0 +1,10 @@
+// Section 1.12.4: verbatimModuleSyntax on. Meant to fail (tsc -p examples/1.12/broken/import-type).
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["*.mts"]
+}

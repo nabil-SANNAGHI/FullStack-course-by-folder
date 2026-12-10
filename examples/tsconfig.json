@@ -7,6 +7,10 @@
   ],
   "exclude": [
     "2.*/**",
-    "*/broken/**"
+    "*/broken/**",
+    "*/configs/**",
+    "*/exercises/broken/**",
+    "*/quiz/broken/**",
+    "*/solutions/broken/**"
   ]
 }

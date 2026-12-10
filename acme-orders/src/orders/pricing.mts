@@ -3,13 +3,17 @@
 // reads the clock or logs, through the deps it is given. Amounts are integer minor
 // units; quotes are Money in the policy's currency (Section 1.4.5). A promotion takes
 // a fixed amount off, then a percentage rounded half to even.
+import type { Sku } from "../domain/ids.mts";
 import { BASIS_POINTS_PER_UNIT, money, roundHalfEven } from "../domain/money.mts";
 import type { Money } from "../domain/money.mts";
 import { pipe } from "#lib/pipe.mts";
-import type { AmountStep } from "#lib/pipe.mts";
+import type { Step } from "#lib/pipe.mts";
+
+// A step takes an amount in integer minor units and returns a new amount.
+export type AmountStep = Step<number>;
 
 export interface PricedLine {
-  readonly sku: string;
+  readonly sku: Sku;
   readonly quantity: number; // a non-negative integer
   readonly unitPriceMinor: number; // a non-negative integer
 }

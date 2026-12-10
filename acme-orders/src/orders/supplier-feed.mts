@@ -2,22 +2,12 @@
 // A simulated supplier API: it returns orders in pages, after fake network latency.
 // The cursor says where the next page starts. Here it is an offset written as text;
 // a real API's cursor is opaque text you pass back unread (API pagination: Chapter 7.2).
-
-export interface SupplierLine {
-  readonly sku: string;
-  readonly quantity: number;
-  readonly unitPrice: string; // decimal text such as "12.50" (parseMoney, Section 1.4.8)
-}
-
-export interface SupplierOrder {
-  readonly ref: string; // the supplier's reference, not an Acme order number
-  readonly tenantId: string;
-  readonly currency: string;
-  readonly lines: readonly SupplierLine[];
-}
+// The rows are `unknown`: this is the trust boundary (Section 1.12.7). The types of a
+// checked row are in order-input.mts, where the Zod schemas that check it live.
+export type { SupplierLine, SupplierOrder } from "./order-input.mts";
 
 export interface FeedPage {
-  readonly orders: readonly SupplierOrder[];
+  readonly orders: readonly unknown[]; // what the wire sent; unchecked
   readonly nextCursor: string | undefined; // undefined: this was the last page
 }
 
@@ -32,7 +22,7 @@ export interface FeedOptions {
 }
 
 export function createSupplierFeed(
-  orders: readonly SupplierOrder[],
+  orders: readonly unknown[],
   options: FeedOptions,
 ): SupplierFeed {
   let requests = 0;

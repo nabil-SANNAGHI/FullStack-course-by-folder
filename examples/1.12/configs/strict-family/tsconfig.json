@@ -1,0 +1,10 @@
+// file: examples/1.12/configs/strict-family/tsconfig.json
+// Section 1.12.2: no "strict" line on purpose; TypeScript 6.0 turns it on by default.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["*.mts"]
+}

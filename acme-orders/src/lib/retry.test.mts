@@ -5,6 +5,8 @@ import type { FeedPage } from "../orders/supplier-feed.mts";
 import { AppError, ValidationError } from "./errors.mts";
 import { backoffDelay, retry } from "./retry.mts";
 
+type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+
 const down = new AppError("SUPPLIER_UNAVAILABLE", "503 from supplier", {
   retryable: true,
 });
@@ -68,4 +70,13 @@ test("a bad attempts value rejects with RangeError before any call", async () =>
   const options = { attempts: 0, baseDelayMs: 0, maxDelayMs: 0 };
   await assert.rejects(retry(operation, options), RangeError);
   assert.equal(calls(), 0);
+});
+
+// Section 1.11.9: retry is generic, so the result type is whatever the operation gives.
+test("retry returns the operation's own type: a number", async () => {
+  const options = { attempts: 2, baseDelayMs: 0, maxDelayMs: 0 };
+  const value = await retry(async (attempt) => attempt * 10, options);
+  const exact: Equal<typeof value, number> = true; // type test: harmless to run
+  assert.equal(exact, true);
+  assert.equal(value, 10);
 });

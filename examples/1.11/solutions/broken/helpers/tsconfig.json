@@ -1,0 +1,6 @@
+{
+  "//": "Red result of the starter against the solution tests of Section 1.11.15 (tsc -p examples/1.11/solutions/broken/helpers). Not part of npm run typecheck:examples.",
+  "extends": "../../../../tsconfig.json",
+  "include": ["*.mts"],
+  "exclude": []
+}

@@ -1,0 +1,6 @@
+{
+  "//": "Red result of the Challenge 2 starter against the solution tests of Section 1.12.15 (tsc -p examples/1.12/solutions/broken/parse-dont-validate). Not part of npm run typecheck:examples.",
+  "extends": "../../../../tsconfig.json",
+  "include": ["*.mts"],
+  "exclude": []
+}

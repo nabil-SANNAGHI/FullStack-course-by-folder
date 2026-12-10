@@ -1,0 +1,6 @@
+// Section 1.12.5: types is empty, so global names from @types/node are unknown.
+{
+  "extends": "../../../../acme-orders/tsconfig.json",
+  "compilerOptions": { "types": [] },
+  "include": ["*.mts"]
+}

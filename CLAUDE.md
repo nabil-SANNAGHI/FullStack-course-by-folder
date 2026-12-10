@@ -72,6 +72,25 @@ End:
 7. Commit with the message "Section X.Y.Z: title". Push after each finished chapter
    (not each section) and notify the author; see write-chapter section 4, step 6.
 
+## Usage limits (orchestrator rule)
+
+No tool reports how much quota is left, so a "10% left" check is impossible. Instead:
+
+1. Treat an agent error with `rate_limit` / HTTP 429 as a pause, not a failure. The
+   message names the reset time (for example "resets 3:50am (UTC)"). Its work so far is
+   saved; do not start a replacement agent.
+2. Commit nothing half-done and change nothing else while paused. Record the reset time
+   and the agent to resume in your next message to the author.
+3. Wait with `ScheduleWakeup` (or `send_later`) for the reset time plus 5 minutes.
+   Never poll in a loop.
+4. When woken, probe first: launch a tiny agent (model haiku, prompt "reply OK"). If it
+   fails with a rate limit, read the new reset time and go back to step 3. Only when the
+   probe succeeds, resume the stopped agent with `SendMessage` so it continues from its
+   saved work.
+5. Before launching a long agent (chapter plan, review, answer key), run the same probe.
+   If a limit is hit mid-chapter, finish nothing partial: resume from the log in
+   course/progress.md.
+
 ## Environment
 
 - Node.js 26 (see .nvmrc; `nvm use`). TypeScript 6.0.3. Run .mts files with

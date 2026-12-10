@@ -1,0 +1,10 @@
+{
+  "//": "Starter of Guided 1, Section 1.12.11 (tsc -p examples/1.12/exercises/broken/ex-strict-flags). Not part of npm run typecheck:examples.",
+  "extends": "../../../../tsconfig.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true
+  },
+  "include": ["*.mts"],
+  "exclude": []
+}

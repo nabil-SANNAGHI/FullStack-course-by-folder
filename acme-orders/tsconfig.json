@@ -4,6 +4,8 @@
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,

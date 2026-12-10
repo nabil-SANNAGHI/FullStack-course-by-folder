@@ -1,0 +1,13 @@
+{
+  "//": "Solution of Challenge 1, Section 1.12.15 (tsc -p examples/1.12/solutions/ex-isolated). Emits build/ex-isolated, which is git-ignored.",
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "isolatedDeclarations": true,
+    "outDir": "../../../../build/ex-isolated"
+  },
+  "include": ["index.mts"],
+  "exclude": []
+}

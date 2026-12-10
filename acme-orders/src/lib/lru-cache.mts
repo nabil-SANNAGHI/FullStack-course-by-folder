@@ -1,8 +1,8 @@
 // file: acme-orders/src/lib/lru-cache.mts
 // A bounded cache of tenant price lists with least-recently-used (LRU) eviction
 // (Section 1.9.3). A Map iterates in insertion order (Section 1.5.3), so the first key
-// is the least recently used one. Concrete types until Chapter 1.11 makes the key and
-// value types parameters.
+// is the least recently used one. Generic since Section 1.11.9: K is the key type and
+// V the value type.
 
 // One tenant's prices: SKU -> unit price in integer minor units (Section 1.4.5).
 // ReadonlyMap is TypeScript's type for a Map without set, delete and clear.
@@ -14,9 +14,9 @@ export interface CacheStats {
   readonly evictions: number;
 }
 
-export class LruCache {
+export class LruCache<K, V> {
   readonly capacity: number;
-  readonly #entries = new Map<string, PriceList>(); // oldest first, newest last
+  readonly #entries = new Map<K, V>(); // oldest first, newest last
   #hits = 0;
   #misses = 0;
   #evictions = 0;
@@ -33,7 +33,7 @@ export class LruCache {
   }
 
   // A hit makes the key the newest; a miss is counted and returns undefined.
-  get(key: string): PriceList | undefined {
+  get(key: K): V | undefined {
     const value = this.#entries.get(key);
     if (value === undefined) {
       this.#misses += 1;
@@ -45,13 +45,13 @@ export class LruCache {
     return value;
   }
 
-  set(key: string, value: PriceList): void {
+  set(key: K, value: V): void {
     this.#entries.delete(key); // an existing key moves to the end, not evicting
     this.#entries.set(key, value);
     if (this.#entries.size > this.capacity) {
       const oldest = this.#entries.keys().next(); // { value, done } (Section 1.5.4)
       if (!oldest.done) {
-        // Inside the if, TypeScript knows value is a string (Chapter 1.10).
+        // Inside the if, TypeScript knows value is a K (Section 1.10.4).
         this.#entries.delete(oldest.value);
         this.#evictions += 1;
       }
@@ -59,7 +59,7 @@ export class LruCache {
   }
 
   // Returns the cached list, or calls load once, keeps the result and returns it.
-  getOrLoad(key: string, load: (key: string) => PriceList): PriceList {
+  getOrLoad(key: K, load: (key: K) => V): V {
     const cached = this.get(key);
     if (cached !== undefined) return cached;
     const loaded = load(key);
@@ -68,11 +68,11 @@ export class LruCache {
   }
 
   // For a price change: the next getOrLoad loads the new list.
-  delete(key: string): boolean {
+  delete(key: K): boolean {
     return this.#entries.delete(key);
   }
 
-  keys(): string[] {
+  keys(): K[] {
     return [...this.#entries.keys()]; // least recently used first
   }
 
