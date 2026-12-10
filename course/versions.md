@@ -97,7 +97,9 @@ npm metadata for typescript-eslint and @nestjs/cli (above).
   `rewriteRelativeImportExtensions` since 5.7, `erasableSyntaxOnly` since 5.8; Node.js
   type stripping is Stability 2 (stable) since v25.2.0 and v24.12.0 and
   `--experimental-transform-types` was removed in v26.0.0; Zod `z.object` strips
-  unknown keys, `z.int()` is a safe integer, `.brand()` is static only. Zod 4.6.7 is
+  unknown keys, `z.int()` is a safe integer, `.brand()` is static only; `z.infer` is an alias of `z.output`; `import { z }` and
+  `import * as z` both work (zod.dev Basic usage, Defining schemas, read 2026-12-10;
+  Section 1.12.8 runs). Zod 4.6.7 is
   already in the root devDependencies and in acme-orders `dependencies`.
 - Collections and iterators on 26.14.0 (checked 2026-12-02, Chapter 1.5 plan): ES2025
   Set methods and iterator helpers run; `Iterator.concat`, `Map.prototype.getOrInsert`

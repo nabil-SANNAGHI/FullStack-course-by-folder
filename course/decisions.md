@@ -6608,3 +6608,18 @@ Summary, cheat sheet and further reading; 1.12.15 Answer Key.
 - Alexis King's essay page (lexi-lambda.github.io) is blocked in this environment (HTTP
   403): named by title and author, no link, with a clause saying it was not verified.
 - What-if (c) and (d) of the plan: only (d) kept as one sentence (no run needed).
+
+## 2026-12-10 Section 1.12.8
+
+- The glossary row "schema" moved from 2.8.6 to 1.12.8 with its meaning kept and
+  "(refresher: Section 2.8.6)" appended; the text of Section 2.8.6 is unchanged. Rows
+  "Standard Schema", "issue (Zod)" and "schema validation in forms" stay at 2.8.6.
+- Part 01 review reference fixes (turn chapter citations into sections): "Chapter 1.12"
+  in 1.10.8 (`.brand()`: Section 1.12.8), 1.10.9 and acme-orders/src/domain/ids.mts
+  (format rules: Sections 1.12.8-1.12.9), 1.4.3 (`z.coerce.number()` and validation:
+  Section 1.12.8), 1.4.2 and 1.6.8 (`typeof` checks, validation: Section 1.12.7), 1.7.4
+  (parse, don't validate: Section 1.12.7), 1.10.6 (supplier row: Sections 1.12.7 and
+  1.12.8); Part 02 text keeps "Chapter 1.12". Rename "coercion" (2.8.6) to "coercion
+  (schema sense)" with a pointer to "type coercion (JavaScript sense)" (1.4.3).
+- `z.prettifyError` prints non-ASCII marks, so it is not shown; `__proto__` and
+  `.optional()` what-ifs and `z.iso.date()` were dropped for the 530-word ceiling.
