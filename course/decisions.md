@@ -7241,3 +7241,23 @@ The author delegated the six "needs author decision" items to the orchestrator.
   `setsid` call forks there, so the recorded pid is not the server's); inside `bash
   script.sh` it works. Probes must be run as scripts. check-refs lists Section 7.7 as
   missing like other Part 07 and later targets (7.1, 7.3, 8.4, 9.3 in 3.7.4 and 3.7.5).
+
+## 2026-12-11 — Section 3.7.7 findings
+
+- Fixture `examples/3.7/draft/` (routes copied into `handlers-app` by `probe-draft.sh`,
+  port 3177, `DRAFT_SECRET` exported by the probe); output `examples/3.7/draft-probe-output.txt`.
+- Bypass cookie across builds, resolved as an observation: same value with `.next` kept
+  (build A and B), new value after `rm -rf .next`. The installed
+  `dist/build/preview-key-utils.js` reads and writes `.next/cache/.previewinfo` (14-day
+  expiry at build time; no file when running in Docker). The shipped `draft-mode.md` says
+  each `next build` generates a new value; the book reports both and picks no side.
+- Observed, contradicting Section 3.2.5 and the glossary row "request-time API": reading
+  `draftMode()` does not make a route `ƒ` (a `GET` handler and a page both built `○` and
+  answered `isEnabled` true with the cookie). Not edited in 3.2.5; flagged in the 3.7.7
+  version box and for the chapter review.
+- Plan fact 6 ("~500 ms after the response") was the callback's own 500 ms sleep: the
+  callback started about 2 to 4 ms after the handler returned; the client waited ~5 to 11 ms.
+- Under draft mode a `"use cache"` read and a cached page re-ran on every request and
+  the plain copy was not replaced; `x-nextjs-cache` still said `HIT` on those responses
+  (cause not investigated). `enable()` inside a cache scope not run.
+- 3.7.7 prose is 450 words (target 420, ceiling 462); chapter running total 2,994.

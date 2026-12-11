@@ -1,0 +1,121 @@
+$ export DRAFT_SECRET=demo-secret-not-real   # a fixture value, not a secret
+$ npm run build   # route table, then the lines the build itself logged
+Route (app)             Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/after-live
+├ ○ /api/after-static
+├ ○ /api/cached                 1m      1h
+├ ƒ /api/draft/disable
+├ ƒ /api/draft/enable
+├ ƒ /api/draft/staff
+├ ○ /api/draft/status
+├ ○ /api/hello
+├ ○ /banner
+└ ○ /preview                    1m      1h
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+STATIC-HANDLER-RUNNING
+STATIC-HANDLER-RUNNING
+STATIC-AFTER-RAN
+STATIC-AFTER-RAN
+$ API=localhost:3177/api
+--- the guard
+$ curl -si $API/draft/enable | tr -d '\r' | grep -iE '^(HTTP|set-cookie)|^[{]'
+HTTP/1.1 401 Unauthorized
+{"error":"unauthorised"}
+$ curl -si "$API/draft/enable?secret=wrong" | tr -d '\r' |
+  grep -iE '^(HTTP|set-cookie)|^[{]'
+HTTP/1.1 401 Unauthorized
+{"error":"unauthorised"}
+$ curl -si "$API/draft/enable?secret=$DRAFT_SECRET" | tr -d '\r' |
+  grep -iE '^(HTTP|set-cookie)|^[{]'
+HTTP/1.1 200 OK
+set-cookie: __prerender_bypass=d6f80ae5d18189d12ed33f39f36881bb; Path=/; Secure;
+HttpOnly; SameSite=none
+{"draft":"enabled"}
+$ COOKIE=$(curl -si "$API/draft/enable?secret=$DRAFT_SECRET" |
+    grep -io '__prerender_bypass=[0-9a-f]*')
+--- the staff guard (the 3.6.7 session stub)
+$ curl -s -o /dev/null -w '%{http_code}\n' $API/draft/staff
+401
+$ curl -s -o /dev/null -w '%{http_code}\n' -H 'Cookie: session=tok-bo' $API/draft/staff
+403
+$ curl -sw '\n' -H 'Cookie: session=tok-ana' $API/draft/staff
+{"draft":"enabled","by":"ana"}
+--- reading the cookie back
+$ curl -sw '\n' $API/draft/status
+{"isEnabled":false}
+$ curl -sw '\n' -H 'Cookie: __prerender_bypass=abc' $API/draft/status
+{"isEnabled":false}
+$ curl -sw '\n' -H "Cookie: $COOKIE" $API/draft/status
+{"isEnabled":true}
+$ curl -si -H "Cookie: $COOKIE" $API/draft/disable | tr -d '\r' |
+  grep -iE '^set-cookie'
+set-cookie: __prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure;
+HttpOnly; SameSite=none
+--- a cached read, with and without the cookie
+$ curl -sw '\n' $API/cached; curl -sw '\n' $API/cached
+{"pid":8282,"run":1}
+{"pid":8282,"run":1}
+$ curl -sw '\n' -H "Cookie: $COOKIE" $API/cached
+{"pid":8317,"run":1}
+$ curl -sw '\n' -H "Cookie: $COOKIE" $API/cached
+{"pid":8317,"run":2}
+$ curl -sw '\n' $API/cached
+{"pid":8282,"run":1}
+$ curl -sI $API/cached | tr -d '\r' | grep -iE '^(cache-control|x-nextjs-cache)'
+x-nextjs-cache: HIT
+cache-control: s-maxage=60, stale-while-revalidate=3540
+$ curl -sI -H "Cookie: $COOKIE" $API/cached | tr -d '\r' |
+  grep -iE '^(cache-control|x-nextjs-cache)'
+x-nextjs-cache: HIT
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+--- a prerendered page
+$ PAGE=localhost:3177/preview
+$ curl -s $PAGE | grep -o 'pid [0-9]* run [0-9]*' | head -1
+pid 8282 run 1
+$ curl -s -H "Cookie: $COOKIE" $PAGE | grep -o 'pid [0-9]* run [0-9]*' | head -1
+pid 8317 run 1
+$ curl -s -H "Cookie: $COOKIE" $PAGE | grep -o 'pid [0-9]* run [0-9]*' | head -1
+pid 8317 run 2
+$ curl -s $PAGE | grep -o 'pid [0-9]* run [0-9]*' | head -1
+pid 8282 run 1
+$ curl -sI $PAGE | tr -d '\r' | grep -iE '^(cache-control|x-nextjs-cache)'
+x-nextjs-cache: HIT
+Cache-Control: s-maxage=60, stale-while-revalidate=3540
+$ curl -sI -H "Cookie: $COOKIE" $PAGE | tr -d '\r' |
+  grep -iE '^(cache-control|x-nextjs-cache)'
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+x-nextjs-cache: HIT
+$ grep -E 'EXECUTED' server.log
+READ-EXECUTED pid PID run 1
+READ-EXECUTED pid PID run 2
+READ-EXECUTED pid PID run 3
+HEADLINE-EXECUTED pid PID run 1
+HEADLINE-EXECUTED pid PID run 2
+HEADLINE-EXECUTED pid PID run 3
+--- a page that reads draftMode()
+$ BANNER=localhost:3177/banner
+$ curl -s $BANNER | grep -o 'draft mode.*</p>'
+draft mode: <!-- -->false</p>
+$ curl -s -H "Cookie: $COOKIE" $BANNER | grep -o 'draft mode.*</p>'
+draft mode: <!-- -->true</p>
+--- after()
+$ curl -s -o /dev/null -w 'response in %{time_total} s\n' $API/after-live
+response in 0.011289 s
+$ curl -s -o /dev/null $API/after-static
+$ curl -s -o /dev/null $API/after-static
+$ grep -E 'AFTER|HANDLER' server.log
+HANDLER-RETURNING +3 ms
+AFTER-STARTED +4 ms
+AFTER-DONE +505 ms
+--- the bypass cookie across builds
+build A (above): d6f80ae5d18189d12ed33f39f36881bb
+$ ls -a .next/cache | grep previewinfo
+.previewinfo
+build B, .next kept:  d6f80ae5d18189d12ed33f39f36881bb
+build C, .next removed: a977b11d6687630f23a4197fecae04d0
