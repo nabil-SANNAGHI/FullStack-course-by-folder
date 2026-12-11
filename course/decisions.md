@@ -6928,3 +6928,17 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
   the value is plain JSON in `$ACTION_n:1`, so it is untrusted; it was replayed with curl.
 - 3.6.3 had no literal "later in 3.6" sentence in the book (only in decisions.md); a short
   parenthetical pointing to Section 3.6.7 was added where it discusses captured variables.
+
+## 2026-12-11 — Section 3.6.8
+
+- New fixture `examples/3.6/invalidate-app` (own package.json, `cacheComponents: true`, node_modules
+  hard-linked from actions-app; it needs a separate app because `cacheComponents` rejects the
+  `dynamic` segment config that actions-app routes use). Output in
+  `examples/3.6/invalidate-probe-output.txt` (read counts are deterministic; fresh server per run).
+- `refresh()` is owned and defined here, with "client router" and "write, then invalidate" (glossary
+  rows). Observed on 16.4.6: with JavaScript on, only `refresh()`, `updateTag` and `revalidatePath`
+  put the route in the action response; `revalidateTag(tag, "max")` does not; `refresh()` leaves
+  the `"use cache"` value stale for later requests.
+- The 3.5.5 "one more recompute" after `updateTag` reproduces only on the no-JavaScript document
+  `POST` (also `revalidateTag` shows it one request later); it does not occur with JavaScript on.
+  Cause not found (nextjs.org unreachable, source not read); 3.6.8 says so. 3.5.5 is not edited.
