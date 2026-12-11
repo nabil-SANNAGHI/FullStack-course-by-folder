@@ -6860,3 +6860,15 @@ named in the text; every behaviour claim below was also observed with `next buil
   path (`Next-Action` header, Flight body) was not run and is not claimed.
 - Server Action and Action ID are defined here (Part plan ownership); the origin check and
   sequential dispatch are cited from the installed guide, flagged in a version callout.
+
+## 2026-12-11 — Section 3.6.3
+
+- The fixture `examples/3.6/actions-app` gains `app/seam/` (file-level action, Client Component
+  caller, inline action with a captured variable) and `probe-seam.sh`; the two broken variants
+  live in `examples/3.6/broken/` and the probe copies them in as temporary routes. Output is
+  saved in `examples/3.6/seam-probe-output.txt` (Action IDs and build times vary per build).
+- Defines "server reference" and the `"use server"` directive. The bound-argument form
+  (`.bind`) stays with its Part plan owner later in 3.6; this section only shows a captured
+  variable. Closure encryption is cited from the installed docs and only the absence of the
+  plain value was observed; flagged in a version callout.
+

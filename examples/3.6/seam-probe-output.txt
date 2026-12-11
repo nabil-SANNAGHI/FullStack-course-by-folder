@@ -1,0 +1,29 @@
+$ npm run build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 66ms
+✓ Compiled successfully in 3.0s
+✓ Generating static pages using 3 workers (2/2) in 125ms
+┌ ƒ /
+├ ○ /_not-found
+└ ƒ /seam
+○  (Static)   prerendered as static content
+$ grep -rl MARGIN-FLOOR .next/static     # client files
+$ grep -rl MARGIN-FLOOR .next/server --include=*.js     # server files
+.next/server/chunks/ssr/[root-of-the-server]__<hash>._.js
+$ grep -rhoE "createServerReference.{0,60}reserve" .next/static
+createServerReference)("40b4f2283fe0...",t.callServer,void 0,t.findSourceMapURL,"reserve"
+$ curl -s localhost:3162/seam | grep -c WAREHOUSE-EAST-7
+0
+$ curl -s localhost:3162/seam | grep -o "name=\"[$]ACTION[^\"]*\""
+name="$ACTION_ID_40b4f228..."
+name="$ACTION_REF_2"
+name="$ACTION_2:1"
+name="$ACTION_2:0"
+name="$ACTION_2:2"
+$ next build   # "use server" inside a Client Component
+./app/broken-inline/page.tsx:6:5
+Error: It is not allowed to define inline "use server" annotated Server Actions in Client 
+$ next build   # a "use server" file that exports a non-function
+./app/broken-sync/sync-export.ts:4:1
+Error: Only async functions are allowed to be exported in a "use server" file.
+./app/broken-sync/page.tsx:2:1
