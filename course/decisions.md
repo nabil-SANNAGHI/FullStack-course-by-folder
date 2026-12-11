@@ -6904,3 +6904,15 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
 - Defines "validation result state". Observed: the previous state reaches the action in the
   hidden field `$ACTION_1:1` as plain JSON, so it is untrusted input; the book does not use
   the term "bound argument", which stays with 3.6.7. `permalink` was not run.
+
+## 2026-12-11 — Section 3.6.6
+
+- New fixture files in `examples/3.6/actions-app`: `app/pending/` (slow action, `SubmitButton`,
+  `SameComponentForm`, page), `browser-pending.mjs`, `probe-pending.sh`, and
+  `examples/3.6/broken/status-in-server.tsx` (copied in as a temporary route by the probe,
+  which rebuilds the good app afterwards). Output in `examples/3.6/pending-probe-output.txt`
+  (the elapsed time of the JavaScript-off post varies).
+- `useFormStatus` is owned by 2.8.4 and only cross-referenced; 3.6.6 defines "pending state"
+  (glossary row) and tests the "inside a form" rule with the hook in the form's own component.
+  The `useFormStatus` reference page is not shipped in the installed docs; only `forms.md` and
+  `form.md` mention it, so the rest is from real runs. The `bound argument` stays with 3.6.7.
