@@ -6893,3 +6893,14 @@ Decision: Section 3.6.7 (authorisation inside the action) owns it, because the p
 to teach is that a bound value travels through the client and must be treated as
 untrusted input. Section 3.6.8 reuses it. The writer of 3.6.7 must define it there and
 add the glossary row; the chapter review checks the forward reference in 3.6.3.
+
+## 2026-12-11 — Section 3.6.5
+
+- Fixture `examples/3.6/actions-app` gains `app/validate/` (Zod schema, `addLine` action,
+  `LineForm` Client Component, page), `browser-validate.mjs`, `probe-validate.sh`, the broken
+  pair `examples/3.6/broken/no-previous-*`, and `zod` 4.6.7 in its package.json (hard-linked
+  into the git-ignored node_modules from the repository root). Output saved in
+  `examples/3.6/validate-probe-output.txt`.
+- Defines "validation result state". Observed: the previous state reaches the action in the
+  hidden field `$ACTION_1:1` as plain JSON, so it is untrusted input; the book does not use
+  the term "bound argument", which stays with 3.6.7. `permalink` was not run.
