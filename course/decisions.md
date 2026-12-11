@@ -6850,3 +6850,13 @@ named in the text; every behaviour claim below was also observed with `next buil
   Section 3.6.2 only as the chapter topic; React Server Function was already defined in 3.2.4.
 - nextjs.org was unreachable; the version box cites the documentation shipped in
   acme-orders/web-next/node_modules/next/dist/docs (Next.js 16.4.6) and says so.
+
+## 2026-12-11 — Section 3.6.2
+
+- Fixture `examples/3.6/actions-app` (default config, no Cache Components, in-memory cart) is
+  the chapter's Server Action probe; it has its own `node_modules` (hard-linked from
+  examples/3.5/cache-app, git-ignored) and is built with `npm run build`. The probe posts
+  the form with `curl -F` (multipart), the encoding the 3.6 plan requires; the JavaScript
+  path (`Next-Action` header, Flight body) was not run and is not claimed.
+- Server Action and Action ID are defined here (Part plan ownership); the origin check and
+  sequential dispatch are cited from the installed guide, flagged in a version callout.
