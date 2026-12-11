@@ -1,0 +1,27 @@
+$ npm run build   # route table only
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /api/hello
+
+
+○  (Static)  prerendered as static content
+
+$ curl -si localhost:3172/api/hello | tr -d '\r' | grep -iE '^(HTTP|content|cache)|^[{]'
+HTTP/1.1 200 OK
+cache-control: s-maxage=31536000
+content-type: application/json
+{"hello":"acme"}
+$ curl -si -X PUT localhost:3172/api/hello | tr -d '\r' | grep -iE '^(HTTP|allow|Method)'
+HTTP/1.1 405 Method Not Allowed
+Allow: GET
+Allow: HEAD
+Method Not Allowed
+$ curl -sI localhost:3172/api/hello | tr -d '\r' | grep -iE '^(HTTP|content)'
+HTTP/1.1 200 OK
+content-type: application/json
+$ cp -r ../broken/conflict app/conflict && npm run build   # error lines only
+> Build error occurred
+Conflicting route and page at /conflict: route at /conflict/route and page at
+/conflict/page
+exit: 1

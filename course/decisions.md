@@ -7170,3 +7170,16 @@ The author delegated the six "needs author decision" items to the orchestrator.
   change, chapter 3.6 text not edited).
 - Outline gets the 15-section list for 3.7; progress.md status of 3.7 is "planned" and
   "Next:" stays 3.7.1.
+
+## 2026-12-11 — Section 3.7.2 examples
+
+- Fixture `examples/3.7/handlers-app` (cacheComponents and partialPrefetching true; the
+  latter silences a build warning seen without it) is reused by 3.7.3 to 3.7.7; its
+  `node_modules` is hard-linked (`cp -al`) from `examples/3.6/actions-app`.
+- `examples/3.7/probe-lib.sh` is the 3.6 library plus `start_next <port>` (refuses a
+  port that already answers, starts in its own process group), `stop_next` (kills only
+  that group, no `pkill`) and `build_table` (one build, prints the route table).
+- Observed on 16.4.6 (`next start`, curl 8.5.0): a `PUT` to a `GET`-only file answers
+  `405` with two separate `Allow` header lines (`GET`, `HEAD`) and body `Method Not
+  Allowed`; the chapter plan's fact 9 had one `Allow: GET` line. The book prints the
+  observed lines and claims nothing about `OPTIONS` here.

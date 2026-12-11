@@ -1,6 +1,6 @@
 # Progress
 
-Next: 3.7.2 (Parts 01 and 02 are complete; Chapter 3.6 is complete; Chapter 3.7 is in progress)
+Next: 3.7.3 (Parts 01 and 02 are complete; Chapter 3.6 is complete; Chapter 3.7 is in progress)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-11 | 3.7.2 | book/03-nextjs/3.7.02-what-is-a-route-handler.md | Core: motivation, `page.tsx` without UI, defines Route Handler and `route.ts`, `hello` handler built and served (`○`, `s-maxage=31536000`), `PUT` gives `405` with two `Allow` lines (GET, HEAD), `HEAD` `200`, `route.ts` beside `page.tsx` fails the build, comparison table, public-URL note. About 414 prose words (target 430, ceiling 473). Fixture examples/3.7/handlers-app (node_modules hard-linked from 3.6/actions-app), probe-handler.sh and shared examples/3.7/probe-lib.sh (adds start_next/stop_next by process group, build_table), saved output examples/3.7/handler-probe-output.txt (two runs identical). Glossary: Route Handler. |
 | 2026-12-11 | 3.7.1 | book/03-nextjs/3.7.01-why-this-matters.md | Chapter heading, version box, scenario (partner needs JSON; action call is a build-specific POST, 3.6.2), six objectives, prerequisites. 338 words incl. headings (target 320, ceiling 352). No examples, no new glossary terms; forward references to 3.7.2 and 3.7.8 only. |
 | 2026-12-11 | 3.6 review | reviews/chapter-3.6.md | Chapter 3.6 complete: all 26 findings and the 6 author-decision items resolved (see course/decisions.md, 2026-12-11 Chapter 3.6 review resolution). `refresh()` and no-JavaScript qualifiers added per section, glossary and cheat sheet; self-building probes with bounded waits (examples/3.6/probe-lib.sh); `sed` chains replaced by probe-publish.sh and probe-refresh.sh; every probe re-run and its output re-saved; `notFound()`-in-`try` run; further-reading URLs corrected; Chrome and Playwright rows in versions.md; orphan AddToCartButton.tsx deleted; interview answers expanded (3.6.15 ceiling raised to 781); chapter prose 6,947 words; acme-orders 261 tests, typecheck, build, check-book, check-refs, typecheck:examples and site tests pass. |
 | 2026-12-11 | 3.6.15 | book/03-nextjs/3.6.15-summary-answer-key.md | Summary, cheat sheet, caveats (blank no-JavaScript page on routes with Suspense holes; `refresh()` with `partialPrefetching` true; `redirect()` in `try`; untrusted bound arguments; Chrome only; untested items), further reading (nextjs.org URLs not fetched, shipped docs named), full solutions for the six exercises (examples/3.6/solutions, one line in ex-validate.mts re-wrapped to 90 columns), `SOLUTION=1` re-run 16 pass, 12 interview and 9 quiz answers copied from course/plans/answers-3.6.14.md after re-checking each against its saved file (two corrected, see decisions.md); that draft file deleted. Fixed 3.6.7 refs to Sections 8.6 and 8.10 (now Chapter 8.6 and 8.10). Prose 641 words; chapter 6,662. |
