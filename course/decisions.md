@@ -7276,3 +7276,25 @@ The author delegated the six "needs author decision" items to the orchestrator.
   3.7.2/3.7.3 not listed) are earlier sections' `Section` forms for Part 07+ targets.
 - Not run and said so: `next dev`, several instances, Host-header misuse, why Next.js splits
   module copies. 3.7.8 prose is 499 words (target 460, ceiling 506).
+
+## 2026-12-11 — Section 3.7.9 choices
+
+- Header name is `Idempotency-Key` (the task and common practice), not the chapter plan's
+  `x-idempotency-key`; the replay marker is `idempotent-replayed: true`.
+- Replay answers `200` (plan) with the stored body, not the original `201`; a key reused with
+  a different body answers `409` (`422` named as the other choice). An overlapping duplicate
+  awaits the first request's stored promise (and so also gets `200`), rather than a `409`.
+- A claim is `{ fingerprint, reply: Promise }` under `JSON.stringify([tenant, user, key])`;
+  an invalid body never claims; a rejected create deletes its claim; keys over 64 characters
+  are treated like a missing key. The key check sits in the core, so the route's order is
+  401, JSON parse, then core (key, schema, claim).
+- Fixture `examples/3.7/idempotent/` (core `orders.ts`, `orders/route.ts`, `broken/late.ts`
+  and `late/route.ts`, `test/orders.test.ts`), probe port 3179, output
+  `examples/3.7/idempotent-probe-output.txt` (two runs identical; the first line of the two
+  overlapping curls is `201` then `200` in both, the book says it can vary).
+- Probe lesson: two overlapping curls that print the body interleave their output, so the
+  concurrent runs print only `%{http_code}`.
+- Not run: `next dev`, several instances, key expiry, the IETF draft (not fetched; said so).
+- 3.7.9 prose is 439 words incl. headings (target 400, ceiling 440); chapter total 3,932.
+- The 3.7.11 lab can reuse `orders.ts` and the two routes; its `src/api/orders.ts` and
+  `src/orders/orderStore.ts` names come from the chapter plan.
