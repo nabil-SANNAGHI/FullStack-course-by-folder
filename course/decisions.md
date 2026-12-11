@@ -7055,3 +7055,21 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
   because the 400 for an unknown Action ID had no saved output file. No broken quiz code.
 - The section is shorter than the plan (621 words against 980): questions only, no model
   answers, so the plan's figure included answer text that now lives in 3.6.15.
+
+## 2026-12-11 — Section 3.6.15 (Answer Key)
+
+- The Answer Key answers were re-checked against the saved outputs before copying. Two
+  drafted answers changed: interview 7 claimed that without a redirect only `updateTag`
+  showed the new product on a second tab's first reload; lab-publish-probe-output.txt
+  ran only `updateTag` and `revalidateTag` "max" without it, so the answer now says
+  `revalidatePath` was not run that way. Interview 12 said a `Date` and `Set` "arrived
+  as values"; the probe printed ISO text and `["a"]`, so the answer says they arrived
+  without claiming their runtime type. Interview 6 now quotes the page text exactly
+  ("Could not save the order").
+- Answers are condensed to fit the 3.6.15 ceiling (682 words, headings included); each
+  keeps its cited saved file in 3.6.14's plan history (git), not in the book.
+- Solution `ex-validate.mts` was re-wrapped (one line over 90 columns); behaviour
+  unchanged, `SOLUTION=1` tests pass.
+- 3.6.7 cited Sections 8.6 and 8.10; Part 08 numbers chapters only, so both now read
+  "Chapter 8.6" and "Chapter 8.10".
+- `course/plans/answers-3.6.14.md` deleted; its content lives in 3.6.15.

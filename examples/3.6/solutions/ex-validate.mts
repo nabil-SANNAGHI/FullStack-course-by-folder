@@ -34,7 +34,8 @@ export async function signupAction(
   };
   const parsed = signupSchema.safeParse(values);
   if (!parsed.success) {
-    return { status: "invalid", values, errors: z.flattenError(parsed.error).fieldErrors };
+    const errors = z.flattenError(parsed.error).fieldErrors;
+    return { status: "invalid", values, errors };
   }
   return { status: "saved", email: parsed.data.email };
 }
