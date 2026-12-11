@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # file: examples/3.6/actions-app/probe-authz.sh
-# Usage: bash examples/3.6/actions-app/probe-authz.sh   (after `npm run build` here)
+# Usage: bash examples/3.6/actions-app/probe-authz.sh   (it builds first)
 # Reads the hidden fields of /authz, then replays them with a changed bound value,
 # as curl would send a form without a browser. State is in memory, so the order
 # of the steps matters; the server restarts on every run.
 set -u
 cd "$(dirname "$0")"
+source ../probe-lib.sh
+build_quiet
 trap 'pkill -f next-server; true' EXIT
 log=$(mktemp)
 npx next start -p 3170 >"$log" 2>&1 &
-until curl -s -o /dev/null "http://localhost:3170/authz"; do sleep 0.5; done
+wait_for "http://localhost:3170/authz"
 url=http://localhost:3170/authz
 
 fields() { # prints the hidden fields of one form (id: unchecked or checked)

@@ -158,6 +158,16 @@ re-verified. Observed anyway:
   `Promise.try`, `RegExp.escape`, `Map.groupBy`, `Error.isError`, `Float16Array`,
   `Uint8Array.fromBase64` and `Temporal` exist; `Math.sumPrecise` does not.
 
+## Browser tooling used in Chapter 3.6 (checked 2026-12-11)
+
+Tool rows, not project dependencies: both are installed on the session machine and the
+probes under `examples/3.6/` use them through `PLAYWRIGHT_DIR` and `/usr/bin/google-chrome`.
+
+| Tool | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| Chrome for Testing | 158.0.8127.36 | Driven headless by Playwright for the JavaScript on/off runs; `/usr/bin/google-chrome` | `google-chrome --version` printed `Google Chrome for Testing 158.0.8127.36` |
+| Playwright | 1.63.0 | Installed in `/opt/node-tools`, not a dependency of any fixture or of acme-orders; read through `PLAYWRIGHT_DIR=/opt/node-tools/node_modules/playwright` | `node -p "require('/opt/node-tools/node_modules/playwright/package.json').version"` printed `1.63.0` |
+
 ## Not confirmed
 
 - NestJS 12 support for TypeScript 7.1: no official statement found.

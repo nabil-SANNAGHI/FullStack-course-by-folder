@@ -80,6 +80,16 @@ export async function openMissing(_formData: FormData): Promise<void> {
   notFound();
 }
 
+// Wrong: notFound() throws inside the try, so the catch block answers instead.
+export async function openTrapped(_formData: FormData): Promise<void> {
+  try {
+    console.log("openTrapped: calling notFound()");
+    notFound();
+  } catch {
+    console.log("openTrapped: catch block ran");
+  }
+}
+
 export async function boom(_formData: FormData): Promise<void> {
   console.log("boom: throwing");
   throw new Error("database connection lost");

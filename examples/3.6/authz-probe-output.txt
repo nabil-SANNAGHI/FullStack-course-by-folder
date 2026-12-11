@@ -1,7 +1,7 @@
 $ curl -s localhost:3170/authz   # the hidden fields of the unchecked form
 <input type="hidden" name="$ACTION_REF_0"/>
 <input type="hidden" name="$ACTION_0:1" value="["o-1"]"/>
-<input type="hidden" name="$ACTION_0:0" value="{"id":"60f07070a5...","bound":"$@1"}"/>
+<input type="hidden" name="$ACTION_0:0" value="{"id":"60b4d4a952...","bound":"$@1"}"/>
 state: o-1:open o-2:open o-3:open
 $ forge unchecked form: bound value o-1 replaced by o-2, no cookie
 POST -> 200

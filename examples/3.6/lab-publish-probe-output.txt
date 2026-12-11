@@ -1,7 +1,6 @@
 $ cd acme-orders/web-next
-$ npm run build > /dev/null
-$ npm start -- -p 3191
-$ node ../../examples/3.6/lab-publish/browser-publish.mjs
+# run 1: updateTag and redirect, as written
+$ node ../../examples/3.6/lab-publish/browser-publish.mjs full
 browser: 158.0.8127.36
 -- JavaScript on, bo (a shopper) tries to publish
   POST fetch 200; now /backoffice/publish
@@ -26,8 +25,7 @@ browser: 158.0.8127.36
   catalog: [Green tea, Black tea, Ceramic cup, Enamel mug, Brush pen]
   POST document 200; now /backoffice/publish
   visible text after the invalid POST: ""
-$ sed -i 's#updateTag("products")#revalidateTag("products", "max")#' src/shop/actions.ts
-$ npm run build > /dev/null
+# run 2: revalidateTag with "max", redirect kept
 $ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
 browser: 158.0.8127.36
 -- JavaScript on, ana publishes mug-03 while two readers hold /catalog
@@ -38,8 +36,7 @@ browser: 158.0.8127.36
   second tab, no reload: [Green tea, Black tea, Ceramic cup]
   second tab, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
   stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
-$ sed -i 's#updateTag("products")#revalidatePath("/catalog")#' src/shop/actions.ts
-$ npm run build > /dev/null
+# run 3: revalidatePath, redirect kept
 $ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
 browser: 158.0.8127.36
 -- JavaScript on, ana publishes mug-03 while two readers hold /catalog
@@ -50,8 +47,7 @@ browser: 158.0.8127.36
   second tab, no reload: [Green tea, Black tea, Ceramic cup]
   second tab, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
   stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
-$ sed -i 's#redirect("/catalog");#return { status: "idle" };#' src/shop/actions.ts
-$ npm run build > /dev/null
+# run 4: updateTag, no redirect
 $ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
 browser: 158.0.8127.36
 -- JavaScript on, ana publishes mug-03 while two readers hold /catalog
@@ -61,9 +57,7 @@ browser: 158.0.8127.36
   second tab, no reload: [Green tea, Black tea, Ceramic cup]
   second tab, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
   stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
-$ sed -i 's#redirect("/catalog");#return { status: "idle" };#' src/shop/actions.ts
-$ sed -i 's#updateTag("products")#revalidateTag("products", "max")#' src/shop/actions.ts
-$ npm run build > /dev/null
+# run 5: revalidateTag with "max", no redirect
 $ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
 browser: 158.0.8127.36
 -- JavaScript on, ana publishes mug-03 while two readers hold /catalog

@@ -5,6 +5,8 @@
 // `/catalog` and `/product/mug-01`. The shopper's note is read straight from the store
 // on the page, with no cache. Each action must leave the screen of the person who
 // pressed the button correct, and every other reader of the price as well.
+// Assume a fully dynamic route like the fixture of Section 3.6.8: that is the only
+// place `refresh()` was verified; check it on your own route.
 export interface Store {
   price: number;
   note: string;

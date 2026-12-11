@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # file: examples/3.6/clinic-app/probe-trust.sh
-# Usage: bash examples/3.6/clinic-app/probe-trust.sh   (after `npm run build` here)
+# Usage: bash examples/3.6/clinic-app/probe-trust.sh   (it builds first)
 # Mistakes 4 and 5 of Section 3.6.12: a trusted hidden field and a missing
 # authorisation check. Replays the forms with curl, changing what a browser sent.
 set -u
 source "$(dirname "$0")/clinic-lib.sh"
+build_quiet
 start
 
 echo "# 4. a trusted hidden field"

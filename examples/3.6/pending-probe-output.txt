@@ -10,7 +10,7 @@ same: after the action finished: "Add (hook in the form's component)", disabled 
 -- JavaScript off
 child: before click: "Add", disabled false, data-sku none
 child: 500 ms after click: "Add", disabled false, data-sku none
-child: the new document arrived after about 1.7 s
+child: the new document arrived after about 1.6 s
 $ grep slowAdd server.log
 slowAdd: stored MUG-01
 slowAdd: stored MUG-02

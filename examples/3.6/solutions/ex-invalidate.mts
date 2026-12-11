@@ -20,7 +20,8 @@ export function createActions(store: Store, next: Invalidation) {
     },
     async saveNoteAction(formData: FormData): Promise<void> {
       store.note = String(formData.get("note") ?? "");
-      // Nothing cached holds the note, so only this screen is stale: refresh() it.
+      // Nothing cached holds the note, so only this screen is stale: refresh() it. That
+      // was verified on the fully dynamic fixture of Section 3.6.8, not on every route.
       next.refresh();
     },
   };

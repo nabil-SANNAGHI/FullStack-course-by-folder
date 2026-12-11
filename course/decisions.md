@@ -7073,3 +7073,61 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
 - 3.6.7 cited Sections 8.6 and 8.10; Part 08 numbers chapters only, so both now read
   "Chapter 8.6" and "Chapter 8.10".
 - `course/plans/answers-3.6.14.md` deleted; its content lives in 3.6.15.
+
+## 2026-12-11 — Chapter 3.6 review resolution (reviews/chapter-3.6.md)
+
+The author delegated the six "needs author decision" items to the orchestrator.
+
+- Decision 1 (H-1, H-2 qualifiers): kept per section, as compressed sentences, not one
+  shared callout. `refresh()` qualifier (fully dynamic fixture, `instant = false`,
+  `partialPrefetching` unset; on the `partialPrefetching: true` catalog the cart stayed
+  at 0; cause unknown) in 3.6.8 (text and version note), glossary rows `refresh()` and
+  `write, then invalidate`, cheat-sheet row, exercise 4 (text, starter comment, solution
+  comment in examples/3.6 and 3.6.15), quiz 4, interview 7 and answer 7. "Works without
+  JavaScript" qualifier ("on a route without `Suspense` holes", pointing to Sections
+  3.6.10 and 3.6.11) in 3.6.1 objective 2, 3.6.4 (new paragraph after the "page still
+  read 0" paragraph), 3.6.5, 3.6.9, the glossary rows `progressive enhancement (Next.js
+  sense)`, `form action (Next.js sense)`, `validation result state` and `expected error
+  (Server Action)`, the cheat-sheet intro and interview answer 4. 3.6.10 now points
+  forward ("Section 3.6.11 fixes the success case only"). Optional pointers added to the
+  closed Section 3.5.5 (+14 words; Chapter 3.5 prose 6,973, still within 5,500-7,000).
+- Decision 2 (interview answers): answers 1 to 7, 9 and 11 were expanded moderately;
+  8, 10 and 12 stay short. The chapter total (6,947 prose words) is the limit, so the
+  plan target of 3.6.15 was raised from 620 to 710 words (ceiling 781, was 682) in
+  course/plans/chapter-3.6.md. Section 3.6.15 now has 781 words, headings included.
+- Decision 3 (orphan file): `grep -r AddToCartButton` found no import under
+  acme-orders/web-next (only the file itself and the history in Section 3.2.7), so
+  `src/ui/AddToCartButton.tsx` was deleted; tests (261), `npm run typecheck` and
+  `npm run build:web-next` stay green. Section 3.6.10 says that `/cart` stays a
+  placeholder until a later chapter and that the file is deleted. No feature added.
+- Decision 4 (probes): examples/3.6/probe-lib.sh holds `wait_for` (every wait loop gives
+  up after 90 s) and `build_quiet`; every probe sources it and builds before starting a
+  server, so none depends on another's leftovers (clinic probes through clinic-lib.sh).
+  probe-publish.sh now prints `# run N:` titles and carries its own `sed` edits (the
+  printed, non-cumulative `sed` chain in 3.6.11 is gone; the book shows the script's
+  edits). The `refresh()` variants moved to the new probe-refresh.sh, which also edits the
+  `{ revalidatePath, updateTag }` import that 3.6.11 introduced. Every probe was re-run
+  and its saved output file refreshed: seam (untruncated error text, `fold -s -w 88`, new
+  IDs), authz (new bound-id hash), pending (1.6 s), outcomes (new digest 4050177496 and a
+  `notFound()`-inside-`try` run), lab-cart (route table now lists `/backoffice/publish`;
+  261 tests), lab-cart-refresh (new file), lab-publish; the rest were byte-identical.
+- Decision 5: Chrome for Testing 158.0.8127.36 and Playwright 1.63.0 added to
+  course/versions.md as tool rows with the commands that printed them.
+- Decision 6: the 3.6.15 cheat sheet stays a table. House precedent: 3.5.14 uses a
+  `Question | Answer | Where it lives` table for its cheat sheet.
+- M-1: the 3.6.11 rationale now states what was measured (all three calls gave the
+  writer the mug with the redirect, the cause inferred from Section 3.6.8; without the
+  redirect `updateTag` gave the second tab the mug and `revalidateTag` "max" did not;
+  `revalidatePath` was not run that way, so the "only `updateTag`" claim is not made).
+- M-2: further reading uses `getting-started/mutating-data`, `guides/server-actions`,
+  `guides/forms`, the two react.dev hook pages and four API pages, all links the installed
+  docs themselves use. Stated in the book: none was fetched (nextjs.org and react.dev
+  were blocked by the session network).
+- M-4 and M-5: `notFound()` inside `try` was run (fixture action `openTrapped`, form
+  `trapnf`): `200`, and the `catch` ran. 3.6.15 now says claims come from runs or from the
+  shipped docs named below.
+- M-8: 3.6.5 shows the whole `schema.ts`; 3.6.6 shows `slowAdd` and `SameComponentForm`;
+  3.6.9 shows `placeOrder`, `placeTrapped`, `refuseTyped`, `refuseThrown` and
+  `openTrapped` (code is not counted in the word ceilings).
+- Chapter 3.6 prose: 6,947 words; all sections at or under their ceilings (3.6.15
+  against the raised one).

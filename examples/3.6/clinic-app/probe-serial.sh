@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # file: examples/3.6/clinic-app/probe-serial.sh
 # Usage: export PLAYWRIGHT_DIR=/opt/node-tools/node_modules/playwright
-#        bash examples/3.6/clinic-app/probe-serial.sh   (after `npm run build` here)
+#        bash examples/3.6/clinic-app/probe-serial.sh   (it builds first)
 # Mistake 7 of Section 3.6.12: a value that cannot cross the seam, and a "use server"
 # file that exports something that is not an async function.
 set -u
 source "$(dirname "$0")/clinic-lib.sh"
+build_quiet
 broken=../broken
 trap 'rm -rf app/broken-sync; pkill -f next-server; true' EXIT
 rm -rf app/broken-sync
@@ -25,4 +26,3 @@ cp "$broken/sync-export-page.tsx" app/broken-sync/page.tsx
 say "npm run build"
 npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E '^\./app|^Error: ' | fold -s -w 88 | sed "s/ *$//"
 rm -rf app/broken-sync
-npm run build >/dev/null 2>&1   # restore the good build for the other probes

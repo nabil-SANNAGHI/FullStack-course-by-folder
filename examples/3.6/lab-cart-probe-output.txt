@@ -16,12 +16,13 @@ cache"` (does not apply to `connection()`)
 
 Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
 $ npm run build:web-next | sed -n "/^Route/,\$p"
-Route (app)           Revalidate  Expire
+Route (app)              Revalidate  Expire
 ┌ ◐ /
 ├ ◐ /_not-found
 ├ ◐ /backoffice
+├ ◐ /backoffice/publish
 ├ ◐ /cart
-├ ◐ /catalog                  1m      1h
+├ ◐ /catalog                     1m      1h
 ├   /catalog/[sku]
 │ └ ◐ /catalog/[sku]
 └ ◐ /staff/orders
@@ -70,21 +71,3 @@ browser: 158.0.8127.36
 $ curl -s -H "Cookie: tenant=acme; session=tok-ana" localhost:3191/catalog \
     | grep -o "data-cart-count=.[0-9]*."
 data-cart-count="3"
-$ cd web-next
-$ sed -i 's#revalidatePath("/catalog")#refresh()#' src/shop/actions.ts
-$ sed -i 's#{ revalidatePath }#{ refresh }#' src/shop/actions.ts
-$ npm run build > /dev/null && npm start -- -p 3191
-$ node ../../examples/3.6/lab-cart/browser-lab.mjs count
-browser: 158.0.8127.36
--- JavaScript on, bo adds one item
-  POST fetch 200, same document true
-  fields: sku="" quantity="1"  cart: 0
-  messages: [] []  status: [Added 1 x tea-01.]
-$ sed -i 's#partialPrefetching: true#partialPrefetching: false#' next.config.ts
-$ npm run build > /dev/null && npm start -- -p 3191
-$ node ../../examples/3.6/lab-cart/browser-lab.mjs count
-browser: 158.0.8127.36
--- JavaScript on, bo adds one item
-  POST fetch 200, same document true
-  fields: sku="" quantity="1"  cart: 1
-  messages: [] []  status: [Added 1 x tea-01.]

@@ -2,13 +2,14 @@
 # file: examples/3.6/clinic-app/clinic-lib.sh
 # Shared helpers for the probe-*.sh scripts of Section 3.6.12 (source this file).
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+source ../probe-lib.sh
 PORT=3200
 BASE=http://localhost:$PORT
 LOG=$(mktemp)
 
 start() { # start: a fresh `next start` with an empty store
   npx next start -p $PORT >"$LOG" 2>&1 &
-  until curl -s -o /dev/null "$BASE/api/state"; do sleep 0.3; done
+  wait_for "$BASE/api/state"
 }
 stop() { pkill -f next-server; sleep 1; }
 trap 'pkill -f next-server; true' EXIT

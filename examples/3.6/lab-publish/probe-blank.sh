@@ -5,6 +5,7 @@
 # answer a whole document? One build and one fresh server per variant.
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
+source "$here/../probe-lib.sh"
 cd "$here/../../../acme-orders/web-next"
 layout=app/layout.tsx
 page="app/(shop)/catalog/page.tsx"
@@ -16,10 +17,10 @@ restore() { cp "$tmp/layout" "$layout"; cp "$tmp/page" "$page"; cp "$tmp/config"
 trap 'restore; [ "$server" != 0 ] && kill -- -"$server" 2>/dev/null; true' EXIT
 
 variant() { # label, then edits run by the caller before this call
-  npm run build >/dev/null 2>&1
+  build_quiet
   setsid npm start -- -p 3191 >/dev/null 2>&1 &
   server=$!
-  until curl -s -o /dev/null http://localhost:3191/catalog; do sleep 0.5; done
+  wait_for http://localhost:3191/catalog
   printf '%-30s' "$1"
   node "$here/nojs-post.mjs" /catalog
   kill -- -"$server"; server=0; sleep 1

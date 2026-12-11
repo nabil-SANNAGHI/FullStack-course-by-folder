@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # file: examples/3.6/actions-app/probe-validate.sh
-# Usage: bash examples/3.6/actions-app/probe-validate.sh   (after `npm run build` here)
+# Usage: bash examples/3.6/actions-app/probe-validate.sh   (it builds first)
 # Starts `next start`, runs the browser probe against /validate, and prints the
 # server's log lines. Needs Google Chrome and Playwright (see browser-validate.mjs).
 set -u
 cd "$(dirname "$0")"
+source ../probe-lib.sh
+build_quiet
 log=$(mktemp)
 npx next start -p 3165 >"$log" 2>&1 &
 trap 'rm -rf app/broken-state; pkill -f next-server; true' EXIT
-until curl -s -o /dev/null "http://localhost:3165/validate"; do sleep 0.5; done
+wait_for "http://localhost:3165/validate"
 echo '$ node browser-validate.mjs'
 node browser-validate.mjs
 echo '$ grep addLine server.log'

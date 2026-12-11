@@ -11,6 +11,9 @@ Internal Server Error
 HTTP/1.1 500 Internal Server Error
 Content-Type: text/plain
 Internal Server Error
+$ curl -i -F ... localhost:3181/outcomes   # form "trapnf"
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
 $ node browser-outcomes.mjs
 browser: 158.0.8127.36
 JavaScript on, typed form, SKU empty
@@ -44,7 +47,7 @@ JavaScript on, action throws
   now /outcomes, same document true, history entries added 0
   shows: Error boundary | message: Minified React error #441; visit
     https://react.dev/errors/441 for the full message or use the non-minified dev
-    environment for full errors and additional helpful warnings. | digest: 2483585599
+    environment for full errors and additional helpful warnings. | digest: 4050177496
 JavaScript off, typed form, SKU empty
   POST document 200 (text/html; charset=utf-8)
   now /outcomes/typed
@@ -88,6 +91,8 @@ $ grep -E "^(place|open|boom|refuse|⨯ Error)" server.log | uniq -c
       2 ⨯ Error: Unauthorized
       1 refuseThrown: refused, no session
       2 ⨯ Error: Unauthorized
+      1 openTrapped: calling notFound()
+      1 openTrapped: catch block ran
       1 placeOrder: saved o-3
       1 placeTrapped: saved o-4
       1 placeTrapped: catch block ran

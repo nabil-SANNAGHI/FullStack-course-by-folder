@@ -1,0 +1,15 @@
+$ cd acme-orders/web-next
+# run 1: refresh() instead of revalidatePath("/catalog"), partialPrefetching: true
+$ node ../../examples/3.6/lab-cart/browser-lab.mjs count
+browser: 158.0.8127.36
+-- JavaScript on, bo adds one item
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 0
+  messages: [] []  status: [Added 1 x tea-01.]
+# run 2: the same, with partialPrefetching: false
+$ node ../../examples/3.6/lab-cart/browser-lab.mjs count
+browser: 158.0.8127.36
+-- JavaScript on, bo adds one item
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 1
+  messages: [] []  status: [Added 1 x tea-01.]

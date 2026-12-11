@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # file: examples/3.6/clinic-app/probe-double.sh
 # Usage: export PLAYWRIGHT_DIR=/opt/node-tools/node_modules/playwright
-#        bash examples/3.6/clinic-app/probe-double.sh   (after `npm run build` here)
+#        bash examples/3.6/clinic-app/probe-double.sh   (it builds first)
 # Mistake 3 of Section 3.6.12: double submit. Chrome double-clicks three forms, then
 # curl sends two overlapping POSTs to the naive action and to the idempotent one.
 set -u
 source "$(dirname "$0")/clinic-lib.sh"
+build_quiet
 start
 reset() { curl -s -X POST "$BASE/api/reset" >/dev/null; }
 

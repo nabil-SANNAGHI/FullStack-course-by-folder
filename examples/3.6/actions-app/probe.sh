@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # file: examples/3.6/actions-app/probe.sh
-# Usage: bash examples/3.6/actions-app/probe.sh   (after `npm run build` here)
+# Usage: bash examples/3.6/actions-app/probe.sh   (it builds first)
 # Starts `next start` fresh, reads the page, posts the form as a browser without
 # JavaScript would, then posts with an unknown Action ID.
 set -u
 cd "$(dirname "$0")"
+source ../probe-lib.sh
+build_quiet
 log=$(mktemp)
 npx next start -p 3160 >"$log" 2>&1 &
 app=$!
 trap 'kill $app 2>/dev/null; pkill -f next-server; true' EXIT
-until curl -s -o /dev/null "http://localhost:3160/"; do sleep 0.5; done
+wait_for "http://localhost:3160/"
 lines() { grep -o 'data-lines="[0-9]*"'; }
 echo '$ curl -s localhost:3160/'
 page=$(curl -s "http://localhost:3160/")
