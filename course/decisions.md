@@ -7402,3 +7402,14 @@ lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
   6,026, leaving 974 words for 3.7.15 under the 7,000 cap. The 21 answers plus six
   exercise solutions will not fit in 974 prose words unless the Answer Key's code and
   quoted output count as code; the 3.7.15 writer or orchestrator must budget this.
+
+## 2026-12-11 — Section 3.7.15 choices
+
+- 3.7.15 ceiling raised from 770 to 900 prose words (chapter plan row 15 amended); it
+  landed at 895, chapter total 6,923, inside the 6,950 limit set for the chapter.
+- Answers copied from `course/plans/answers-3.7.14.md` were re-verified against the saved
+  outputs; none was contradicted. Dropped as unverifiable from a saved file: the 150 to
+  200 backpressure range, the `Host` reasoning and the "installed source" wording for
+  `.previewinfo`. The draft file was deleted.
+- Further reading: all nine nextjs.org URLs appear as links in the installed docs, so none
+  was changed. Section 3.7.12 now says the tagged read was run in Section 3.7.5.

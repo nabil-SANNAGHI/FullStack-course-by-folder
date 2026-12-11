@@ -127,7 +127,7 @@ request-body size limits; `request.formData()`; webhooks.
 | 12 | Clinic: frozen reads, split stores, build-time throws | 3.7.12-common-mistakes.md | 5 | 350 |
 | 13 | Exercises (6) | 3.7.13-exercises.md | 6 | 210 |
 | 14 | Interview (12) and quiz (9) | 3.7.14-interview-quiz.md | 7, 8 | 960 |
-| 15 | Summary, cheat sheet, answer key | 3.7.15-summary-answer-key.md | 9, 10 | 700 |
+| 15 | Summary, cheat sheet, answer key | 3.7.15-summary-answer-key.md | 9, 10 | 700 (ceiling raised to 900, decisions.md 2026-12-11) |
 
 Total 6,940 prose words. Section ceilings are +10% of the target, but the chapter hard cap
 is 7,000 (course/brief.md): a section writer who lands above target must say so in the
