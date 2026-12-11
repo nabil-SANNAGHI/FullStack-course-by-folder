@@ -7367,3 +7367,26 @@ lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
 - The `RouteContext` `TS2304` case and `force-static` build failure from the plan list
   are left to 3.7.3 and 3.7.5, where they are already run; the 350-word ceiling had no room.
 - Leaked-tick count (five) and the order of two overlapping `curl` lines vary per run.
+
+## 2026-12-11 — Section 3.7.13 choices
+
+- The six exercises follow the orchestrator's task, not the plan's list (a) to (f): error
+  shape (guided), await `params` (guided), idempotent order core (independent), clean
+  stream cancel (independent), static-versus-dynamic classifier (challenge), BFF aggregator
+  that never forwards a secret (challenge). Draft-mode and `after()` exercises are dropped
+  (they need a request and a browser); `after()` timing stays in 3.7.7.
+- Layout: starters and tests in `examples/3.7/exercises/`, solutions in
+  `examples/3.7/solutions/`, `SOLUTION=1` as in 3.6.13. Exercise 2 is a `tsc` check: the
+  starter is `exercises/broken/ex-await-params/` with its own `tsconfig.json` (already
+  excluded from `typecheck:examples` by `*/exercises/broken/**`); its solution is
+  `solutions/ex-await-params/` (a `.ts` file, not in the `.mts` include). The test runs
+  `npx tsc -p` on the folder and also calls `GET` with a plain `Request`.
+- No change to `tsconfig.json` or `examples/tsconfig.react.json`: every starter and
+  solution is `.mts` and uses no JSX; `typecheck:examples` passes.
+- Fakes replace everything Next-bound: injected `Timers`, `Store`, `Upstream`. The
+  classifier works on a `Read` vocabulary taken from the rules of 3.7.5 (a table test), not
+  on a build.
+- The exercises section points to 3.7.15 for solutions (forward reference; the Answer Key
+  must list all six, re-run with `SOLUTION=1`, and note that the starters fail 26 of 37
+  tests). Section 3.7.15's plan row for the exercises list differs from this list.
+- 3.7.13 prose is 230 words incl. headings (plan 210, ceiling 231); chapter total 5,448.

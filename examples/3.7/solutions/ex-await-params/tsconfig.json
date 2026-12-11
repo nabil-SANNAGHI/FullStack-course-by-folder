@@ -1,0 +1,6 @@
+{
+  "//": "Solution of Section 3.7.13 (tsc -p examples/3.7/solutions/ex-await-params).",
+  "extends": "../../../tsconfig.json",
+  "include": ["*.ts"],
+  "exclude": []
+}
