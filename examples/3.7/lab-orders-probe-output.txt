@@ -1,0 +1,49 @@
+$ cd acme-orders
+$ npm run build:web-next | grep -E "api/orders|catalog "
+├ ƒ /api/orders
+├ ◐ /catalog                     1m      1h
+$ export API=localhost:3181/api
+$ export ANA="-b session=tok-ana -b tenant=acme"
+$ export BO="-b session=tok-bo -b tenant=globex"
+$ export TEA='{"sku":"tea-01","quantity":2}'
+$ post() { curl -s -w " %{http_code}\n" $API/orders "$@"; }
+$ show() { curl -si $API/orders "$@" | grep -iE "^(HTTP/|idempotent|\{)"; }
+$ show -d "$TEA" -H 'Idempotency-Key: k-1'
+HTTP/1.1 401 Unauthorized
+$ post -b session=tok-ana -b tenant=globex -d "$TEA" -H 'Idempotency-Key: k-1'
+{"error":{"code":"wrong_tenant","message":"This session belongs to another tenant."}}
+403
+$ post $ANA -d "$TEA"
+{"error":{"code":"missing_key","message":"Send an Idempotency-Key header."}} 400
+$ post $ANA -d '{oops' -H 'Idempotency-Key: k-1'
+{"error":{"code":"invalid_json","message":"The body is not valid JSON."}} 400
+$ show $ANA -d "$TEA" -H 'Idempotency-Key: k-1'
+HTTP/1.1 201 Created
+{"id":"o-1","tenant":"acme","user":"ana","sku":"tea-01","quantity":2,"totalCents":900}
+$ show $ANA -d "$TEA" -H 'Idempotency-Key: k-1'
+HTTP/1.1 200 OK
+idempotent-replayed: true
+{"id":"o-1","tenant":"acme","user":"ana","sku":"tea-01","quantity":2,"totalCents":900}
+$ post $ANA -d '{"sku":"tea-01","quantity":3}' -H 'Idempotency-Key: k-1'
+{"error":{"code":"key_reused","message":"This key was used for another body."}} 409
+$ post $ANA -d '{"sku":"nope-99","quantity":1}' -H 'Idempotency-Key: k-9'
+{"error":{"code":"unknown_product","message":"No product with SKU nope-99."}} 400
+$ for i in 1 2; do curl -s -o /dev/null -w "%{http_code}\n" $API/orders $ANA \
+  -d "$TEA" -H "Idempotency-Key: k-2" & done; wait
+201
+200
+$ curl -s $API/orders $ANA | grep -o '"id":"o-[0-9]*"'
+"id":"o-1"
+"id":"o-2"
+$ curl -s $API/orders $BO
+{"orders":[]}
+$ show
+HTTP/1.1 401 Unauthorized
+$ node ../examples/3.7/lab-orders/browser-live.mjs
+browser: 158.0.8127.36
+tab A before: live=3 server=3
+tab B now /catalog
+tab A after refresh: live=4 server=3
+status: Updated: 4 products
+last live row: Enamel mug $8.90
+console errors: 0

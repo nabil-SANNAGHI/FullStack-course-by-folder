@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { getCartCount } from "../../../src/shop/getCartCount";
+import { listBody } from "../../../src/api/products";
 import { getCatalog } from "../../../src/shop/getCatalog";
+import { LiveCatalog } from "../../../src/ui/LiveCatalog";
 import { AddToCartForm } from "./_components/AddToCartForm";
 
 async function CartCount() {
@@ -25,6 +27,7 @@ export default async function CatalogPage() {
         ))}
       </ul>
       <AddToCartForm products={products} />
+      <LiveCatalog initial={listBody(products).products} />
     </main>
   );
 }

@@ -7329,3 +7329,21 @@ lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
 - Probe leaves `.next` rebuilt from the real tree: a stale run-3 build referenced the
   removed `app/api/direct` and broke `tsc -p web-next` until rebuilt.
 - 3.7.10 prose is 473 words incl. headings (target 430, ceiling 473); chapter total 4,405.
+
+## 2026-12-11 — Section 3.7.11 findings
+
+- Lab B built in `acme-orders/web-next` as planned (see progress log). `npm test` is 275
+  (268 + 7 in `test/orders.test.mts`). The orders `GET` lists the caller's own orders
+  (same tenant and user); `POST` validates before it claims, an unknown SKU is `400`
+  `unknown_product` and claims nothing.
+- Tenant mismatch rule is the 3.6.7 action's: the `session` cookie's tenant must equal the
+  `tenant` cookie (default `public`), so `tok-ana` with no `tenant` cookie is `403`.
+- `LiveCatalog` renders a `<table>`, not a `<ul>`: the saved 3.6.11 probe counts
+  `main li`, and a second list on `/catalog` changed its output (run once, then fixed);
+  after the change `probe-publish.sh` is identical to its saved output and `probe-lab.sh`
+  differs only in the route table. 3.6 chapter text is untouched.
+- Probe lesson: a bare `wait` in a probe that started the server with `&` waits for the
+  server too and hangs; name the curl pids (`wait "${pids[@]}"`).
+- Not run: `next dev`, JavaScript disabled, the failed-fetch branch of `LiveCatalog`,
+  other browsers, several instances. No glossary row added (no new term).
+- 3.7.11 prose is 461 words incl. headings (target 430, ceiling 473); chapter total 4,866.
