@@ -7304,3 +7304,28 @@ The author delegated the six "needs author decision" items to the orchestrator.
 Section 3.7.9 teaches `Idempotency-Key`; the Part 03 plan's 3.8 lab row said
 `x-idempotency-key`. Decision: the whole of Part 03 uses `Idempotency-Key`. The 3.8
 lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
+
+## 2026-12-11 — Section 3.7.10 findings
+
+- Lab A built in `acme-orders/web-next` as planned: `shared(name, make)` in
+  `src/shop/store.ts`, `listProducts.ts` and `cartStore.ts` on it, `src/api/products.ts`,
+  `src/api/health.ts`, three routes, `test/api.test.mts` (7 tests; `npm test` is now 268).
+  Route table: `/api/products` `○ 1m 1h`, `/api/products/[sku]` `ƒ` (reads the `tenant`
+  cookie), `/api/health` `ƒ` (`connection()`). The tenant cookie is read in the `[sku]`
+  handler through `request.cookies` and echoed in the body (nothing tenant-specific is
+  priced yet).
+- Observed, against plan fact 3 as worded: with plain arrays a route that goes through
+  the tagged `getCatalog()` still lists a product the 3.6 action published (the cached
+  read shares the action's copy); only a handler that reads `listProducts()` itself
+  (`/api/direct`, run 2 of `probe-lab.sh`) misses it. The singleton fixes the direct
+  read (run 3). Cause not investigated. Lab B's order and cart reads are direct reads.
+- Both handlers fail outside Next.js (`cacheTag()` is only available with
+  `cacheComponents`; `connection` was called outside a request scope), so the tests call
+  core functions only and assert those two messages.
+- 3.6 probes re-run after the move: `probe-publish.sh` identical to the saved output;
+  `probe-lab.sh` identical apart from the route table (three new `/api` routes and the
+  Static and Dynamic legend lines). 3.6.10's printed route table is therefore older than
+  the app after 3.7.10; no 3.6 section edited (chapter review decides).
+- Probe leaves `.next` rebuilt from the real tree: a stale run-3 build referenced the
+  removed `app/api/direct` and broke `tsc -p web-next` until rebuilt.
+- 3.7.10 prose is 473 words incl. headings (target 430, ceiling 473); chapter total 4,405.
