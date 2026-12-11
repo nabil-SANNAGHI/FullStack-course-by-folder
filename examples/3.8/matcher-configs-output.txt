@@ -1,0 +1,4 @@
+$ for v in lookahead exact star; do grep -h "matcher:" variants/matcher-$v.ts; done
+export const config = { matcher: "/((?!_next/static|_next/image|favicon.ico).*)" };
+export const config = { matcher: "/backoffice" };
+export const config = { matcher: "/backoffice/:path*" };

@@ -7539,3 +7539,15 @@ The author delegated the seven "needs author decision" items to the orchestrator
   file ... Proxy always runs on Node.js runtime."
 - `src/proxy.ts` with `src/app` was not run (only the root `app/` plus `src/proxy.ts`).
 
+
+## 2026-12-11 — Section 3.8.3 (matcher)
+
+- The matcher probe adds pages and a public image by explicit `cp` lines (and removes
+  them in a trap), so the fixture's route table, pasted in 3.8.2, stays unchanged. Probe
+  port 3282; `bash examples/3.8/proxy-app/probe-matcher.sh [table|forms|inline]`.
+- Exact-pattern observation recorded as run: `"/backoffice"` did not run Proxy for
+  `/backoffice/publish` on 16.4.6, against the shipped `proxy.md` source-pattern rule 5.
+  The section reports both and picks no side; later sections use `/backoffice/:path*` or
+  an in-code prefix check (`variants/inline.ts`).
+- `/_next/image` needs an allowed width: `w=16` returns `400` on 16.4.6, the probe uses
+  `w=32`.

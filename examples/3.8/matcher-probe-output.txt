@@ -1,0 +1,59 @@
+$ bash examples/3.8/proxy-app/probe-matcher.sh table
+$ cp -r variants/pages/backoffice app/backoffice
+$ cp -r variants/pages/staff app/staff
+$ mkdir public
+$ cp variants/public/logo.png public/logo.png
+$ cp variants/log.ts proxy.ts
+$ cp variants/matcher-lookahead.ts proxy.ts
+$ cp variants/matcher-exact.ts proxy.ts
+$ cp variants/matcher-star.ts proxy.ts
+URL                                     none   lookahead  /backoffice  /backoffice/:path*
+/                                       200/1  200/1      200/0        200/0
+/backoffice                             200/1  200/1      200/1        200/1
+/backoffice?a=1                         200/1  200/1      200/1        200/1
+/backoffice/                            308/0  308/0      308/0        308/0
+/backoffice/publish                     200/1  200/1      200/0        200/1
+/backoffice2                            404/1  404/1      404/0        404/0
+/BACKOFFICE                             404/1  404/1      404/0        404/0
+/backoffice.json                        404/1  404/1      404/1        404/1
+/staff/orders                           200/1  200/1      200/0        200/0
+/api/health                             200/1  200/1      200/0        200/0
+/favicon.ico                            404/1  404/0      404/0        404/0
+/_next/static/chunks/01t2i9pe5vz2-.js   200/1  200/0      200/0        200/0
+/_next/image?url=%2Flogo.png&w=32&q=75  200/2  200/1      200/0        200/0
+$ bash examples/3.8/proxy-app/probe-matcher.sh forms
+$ cp variants/matcher-forms.ts proxy.ts
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/
+200
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/catalog
+200
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/catalog/x
+404
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/api/health
+200
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/api/health -H x-skip-proxy:1
+200
+$ cat proxy.log
+GET /catalog
+GET /api/health
+$ bash examples/3.8/proxy-app/probe-matcher.sh inline
+$ cp -r variants/pages/backoffice app/backoffice
+$ cp -r variants/pages/staff app/staff
+$ mkdir public
+$ cp variants/public/logo.png public/logo.png
+$ cp variants/inline.ts proxy.ts
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/backoffice
+200
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/backoffice/publish
+200
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/backoffice2
+404
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/backoffice/
+308
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3282/catalog
+200
+$ cat proxy.log
+GET /backoffice guard
+GET /backoffice/publish guard
+GET /backoffice2 skip
+GET /catalog skip
