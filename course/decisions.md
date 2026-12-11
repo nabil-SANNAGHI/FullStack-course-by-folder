@@ -7523,3 +7523,19 @@ The author delegated the seven "needs author decision" items to the orchestrator
   (no form, no `next` parameter); tests `web-next/test/proxy.test.mts`.
 - Outline gets the 15-section list for 3.8; progress.md status of 3.8 is "planned" and
   "Next:" stays 3.8.1.
+
+## 2026-12-11 — Section 3.8.2 (Proxy file, function, runtime)
+
+- Fixture `examples/3.8/proxy-app/` is shared by 3.8.2 to 3.8.10 (pages `/`, `/catalog`,
+  `/sign-in`, route `/api/health`; later sections add `/who`, `/api/echo`, `/api/hit` and
+  their variants). `examples/3.8/probe-lib.sh` is a copy of the 3.7 helper; later 3.8
+  probes extend it. The probe takes a case name (`bash probe-proxy.sh log`), and each
+  book block is one case; the saved file holds all nine, run twice and identical.
+- Progress and timing lines of `next build` are not printed; the printed `$` lines are
+  the exact filters used (`sed`, `fold -s -w 88` for 90-column blocks).
+- Observation wording for later sections: the edge-runtime build error on 16.4.6 reads
+  "Next.js can't recognize the exported `config` field in route. Proxy does not support
+  Edge runtime."; `runtime: "nodejs"` reads "Route segment config is not allowed in Proxy
+  file ... Proxy always runs on Node.js runtime."
+- `src/proxy.ts` with `src/app` was not run (only the root `app/` plus `src/proxy.ts`).
+
