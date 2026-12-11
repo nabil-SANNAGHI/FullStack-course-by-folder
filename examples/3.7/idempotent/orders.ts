@@ -31,7 +31,7 @@ export function makeStore(): OrderStore {
   return { orders: [], claims: new Map() };
 }
 
-// One store per process, shared by every bundle (Section 3.7.8).
+// One store per process, shared by every copy of this module (Section 3.7.8).
 const root = globalThis as typeof globalThis & { __orderStore?: OrderStore };
 root.__orderStore ??= makeStore();
 export const store: OrderStore = root.__orderStore;

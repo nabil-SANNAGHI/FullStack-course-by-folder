@@ -126,8 +126,8 @@ request-body size limits; `request.formData()`; webhooks.
 | 11 | Lab B: orders, 401 and a live catalog | 3.7.11-lab-orders.md | 4 | 430 |
 | 12 | Clinic: frozen reads, split stores, build-time throws | 3.7.12-common-mistakes.md | 5 | 350 |
 | 13 | Exercises (6) | 3.7.13-exercises.md | 6 | 210 |
-| 14 | Interview (12) and quiz (9) | 3.7.14-interview-quiz.md | 7, 8 | 960 |
-| 15 | Summary, cheat sheet, answer key | 3.7.15-summary-answer-key.md | 9, 10 | 700 (ceiling raised to 900, decisions.md 2026-12-11) |
+| 14 | Interview (12) and quiz (9) | 3.7.14-interview-quiz.md | 7, 8 | 560 (was 960 with answers; answers moved to 3.7.15; ceiling 616, decisions.md 2026-12-11 review) |
+| 15 | Summary, cheat sheet, answer key | 3.7.15-summary-answer-key.md | 9, 10 | 850 (was 700; ceiling 935, decisions.md 2026-12-11 review) |
 
 Total 6,940 prose words. Section ceilings are +10% of the target, but the chapter hard cap
 is 7,000 (course/brief.md): a section writer who lands above target must say so in the
@@ -259,7 +259,7 @@ any file edit a probe makes is a script line the book prints.
 9. An idempotent `POST` (400). Motivation: a client times out and retries `POST /api/orders`;
    without a guard the order is created twice (3.6.12 showed the double submit for an
    action). Cross-reference the glossary row `idempotent action` (3.6.12): the same claim
-   rule, now on an HTTP header. Teaches only the mechanics: read `x-idempotency-key`,
+   rule, now on an HTTP header. Teaches only the mechanics: read the `Idempotency-Key` header,
    `400` when missing, claim it before the first `await`, first call `201` with the new
    order, replay `200` with the stored order and an `idempotent-replayed: true` header,
    same key with a different body `409`; semantics of `POST`, `PUT` and safe retries are
@@ -404,18 +404,26 @@ Examples: `examples/3.7/handlers-app/` (fixture for 3.7.2 to 3.7.7 with its own
    browser), which is the legitimate BFF consumer.
 2. Test file extension `.mts` (existing convention) instead of `.mjs`.
 3. Shared in-memory state moves to a `globalThis` singleton (fact 3). This touches two
-   files from 3.6 and must be said in 3.7.10 and in the glossary of the 3.6 stores; the
-   3.6 chapter text is not edited (its probes never mixed route and page layers).
+   files from 3.6 and must be said in 3.7.10 and in the glossary of the 3.6 stores. The
+   3.6 probes never mixed route and page layers, but the review (2026-12-11) found the
+   printed 3.6 route tables, test counts and two code blocks older than the app, so
+   3.6.10 to 3.6.12 gained one-line pointers to 3.7.8, 3.7.10 and 3.7.11.
 4. Chapter budget 6,940 instead of the Part plan's 6,400 (within the 10% rule).
+5. Added by the review (2026-12-11): the Part plan row says "one Route Handler uses Web
+   Streams for a chunked response" in `web-next`. No `web-next` route streams: Web Streams
+   are taught in 3.7.6 on the `handlers-app` fixture only (a streaming export route would
+   cost lab words the chapter does not have). Recorded as the fifth deviation; no route
+   was added.
 
 ## Versions
 
 Rows of course/versions.md the `::: version` box uses: Node.js 26.14.0; Next.js 16.4.6;
 React / react-dom 19.3.1; TypeScript 6.0.3; Zod 4.6.7; Chrome for Testing 158.0.8127.36
 and Playwright 1.63.0 (added in the 3.6 review) only when a browser run is quoted
-(3.7.10 and 3.7.11). No new tool row is expected: curl is a system tool used in the
-3.6 probes without a row; if a section adds any new package, the same session adds its
-versions.md row with the command that printed the version (3.6 review lesson).
+(quoted in 3.7.5, 3.7.8, 3.7.10 and 3.7.11, so the 3.7.1 box lists them). curl 8.5.0 got a
+row in the review (2026-12-11) because 3.7.6 names its version; if a section adds any new
+package, the same session adds its versions.md row with the command that printed the
+version (3.6 review lesson).
 
 Version-sensitive facts to flag with `::: version` in the text: `params` is a `Promise`
 (since 15; the shipped `route.md` marks it `v15.0.0-RC`); `GET` handlers dynamic by

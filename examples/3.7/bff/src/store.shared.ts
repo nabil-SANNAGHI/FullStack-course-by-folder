@@ -3,8 +3,8 @@ export type Product = { sku: string; name: string; priceCents: number };
 
 type State = { products: Product[]; carts: Map<string, number> };
 
-// One copy per server process: the first bundle to load this file creates the state
-// on globalThis, every other bundle finds it there (??= assigns only when missing).
+// One copy per server process: the first copy of this file to load creates the state
+// on globalThis, every other copy finds it there (??= assigns only when missing).
 const root = globalThis as typeof globalThis & { __bffState?: State };
 root.__bffState ??= {
   products: [

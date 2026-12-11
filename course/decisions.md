@@ -7413,3 +7413,61 @@ lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
   `.previewinfo`. The draft file was deleted.
 - Further reading: all nine nextjs.org URLs appear as links in the installed docs, so none
   was changed. Section 3.7.12 now says the tagged read was run in Section 3.7.5.
+
+## 2026-12-11 — Chapter 3.7 review resolution (reviews/chapter-3.7.md)
+
+The author delegated the seven "needs author decision" items to the orchestrator.
+
+- Decision 1 (answers, M-6/M-11): the condensed interview answers are accepted. The 77
+  free words went to the missing follow-up in answer 9 (a `"use cache"` read re-ran on every
+  request with the bypass cookie, `run` 1 and 2, and the next plain request still got the
+  build's copy), the cookie-authenticated `POST` point in answer 2 ("its own origin or CSRF
+  defence"), and a one-clause reason for most quiz answers. To fit, the interview and
+  quiz questions of 3.7.14 lost their hint sentences and the Answer Key lost its solution
+  labels' detail and one sentence of answer 3; 3.7.14 landed at 532 words. Chapter prose is
+  6,979 (cap 7,000, target 6,980). Ceilings: the plan note "the orchestrator raises another
+  section's budget" was used once: 3.7.14 target 960 to 560 (ceiling 616, its answers live
+  in 3.7.15) and 3.7.15 target 700 to 850 (ceiling 935, replacing the 900 of the 3.7.15
+  entry); 3.7.15 landed at 932. Every other section is at or under its plan ceiling
+  (3.7.7 462/462, 3.7.11 473/473, 3.7.8 505/506).
+- Decision 2 (H-1): the review's wording applied at all sites: 3.2.5, 3.2.13, 3.4.7, 3.4.12,
+  glossary rows `request-time API` and `dynamic API`, plus 3.7.7's pointer to the shipped
+  `04-glossary.md` ("Request-time APIs"). 3.4.15 answer 7 no longer lists `draftMode()`.
+  3.2 now 5,994 words (3.2.5 at 456 of 550, 3.2.13 at 218 of 220), 3.4 5,737 (3.4.7 at 630 of
+  715). The `draftMode()` word in the 3.2.13 cheat-sheet code comment (async APIs) stays.
+- Decision 3 (M-9, L-7): one-line pointers in 3.6.10 (route table, 275 tests, `LiveCatalog`
+  on `/catalog`), 3.6.11 (`listProducts.ts`, 275 tests) and 3.6.12 (the `globalThis` store
+  behind `/api/state`, Section 3.7.8); a few words trimmed in 3.6.10 (90-second sentence,
+  Part 08 aside, "wrapped to 88 columns"), 3.6.11 ("Staff land on the catalog.") and 3.6.12 so
+  the sections stay under their ceilings (3.6.11 484/484, 3.6.12 395/396); Chapter 3.6 prose
+  is 6,937. `examples/3.6/lab-cart-probe-output.txt` was not re-saved (its route table is older;
+  3.7.10 and 3.7.11 say how it differs). The decision-log sentence of the chapter plan, "the 3.6
+  chapter text is not edited", is superseded by this entry.
+- Decision 4 (M-8): fifth recorded deviation from the Part plan row 3.7: no `web-next`
+  route uses Web Streams; 3.7.6 teaches them on the `handlers-app` fixture. Recorded in the
+  chapter plan ("Deviations", item 5) and in the Part plan row. No route added.
+- Decision 5 (M-2): each unsupported sentence was deleted or weakened, none needed a run:
+  3.7.4 CSRF (now "documented for Server Actions; none described for Route Handlers, not
+  tested"), 3.7.9 other APIs' `201` and the payment-API/IETF sentence (header name and codes
+  are my choices, no specification consulted), 3.7.5 and 3.7.1 ("until the next build",
+  `frozen` "I never rebuilt"), "bundled apart" and "each bundle" (four places plus the
+  `shared singleton` glossary row and fixture comments) now say separate copies of the module,
+  cause not investigated; 3.7.6 backpressure says "ran ahead ... then stalled"; 3.7.15
+  line 6 says every claim is a run, a shipped doc, or marked as reasoning or not run.
+- Decision 6 (M-4, M-5): short fixture files are printed (list in the review's resolution
+  section); the rest are cited by folder. `npm install` sentence in 3.7.2, a GUIDE.md paragraph
+  on Next.js fixtures, and `need_install` in `examples/3.7/probe-lib.sh`. Checked on a copy
+  of `handlers-app` without `node_modules`: `npm install` 11 s, 0 vulnerabilities, build and
+  `probe-handler.sh` pass; with `node_modules` removed the probe stops with the message.
+- Decision 7 (M-10): curl 8.5.0 row in course/versions.md (source: `curl --version`); the
+  3.7.1 version box lists Chrome for Testing 158.0.8127.36 and Playwright 1.63.0.
+- M-1, M-3, M-6, M-7 and L-1 to L-14 fixed as the review proposed (see the review's
+  Resolution section). Added glossary row `frozen read`; `Web Streams` row says "web
+  standard (WHATWG)"; `NextResponse` row follows M-1. The chapter plan's `x-idempotency-key`
+  leftover now says `Idempotency-Key` (L-14).
+- Verification: no printed output changed. After the fixture-comment edits the probes
+  `probe-bff.sh` and `probe-idempotent.sh` reproduced their saved files byte for byte;
+  `probe-get.sh`, `lab-products/probe-lab.sh` and `lab-orders/probe-orders.sh` differed only in
+  values the text declares as varying (and the `/api/orders` route row the lab-products
+  probe prints at HEAD). acme-orders `npm test` 275, `npm run typecheck`, `npm run
+  build:web-next`, check-book, check-refs, `npm run typecheck:examples` and site tests pass.

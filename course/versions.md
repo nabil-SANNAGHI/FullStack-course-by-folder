@@ -168,6 +168,16 @@ probes under `examples/3.6/` use them through `PLAYWRIGHT_DIR` and `/usr/bin/goo
 | Chrome for Testing | 158.0.8127.36 | Driven headless by Playwright for the JavaScript on/off runs; `/usr/bin/google-chrome` | `google-chrome --version` printed `Google Chrome for Testing 158.0.8127.36` |
 | Playwright | 1.63.0 | Installed in `/opt/node-tools`, not a dependency of any fixture or of acme-orders; read through `PLAYWRIGHT_DIR=/opt/node-tools/node_modules/playwright` | `node -p "require('/opt/node-tools/node_modules/playwright/package.json').version"` printed `1.63.0` |
 
+## Command-line tools quoted in Chapter 3.7 (checked 2026-12-11)
+
+Chapter 3.7 prints `curl` commands and names its version in Section 3.7.6. The Chrome and
+Playwright rows above also cover the browser runs of Sections 3.7.5, 3.7.8, 3.7.10 and
+3.7.11 (listed in the version box of Section 3.7.1).
+
+| Tool | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| curl | 8.5.0 | `/usr/bin/curl` on the session machine (Ubuntu package), not a project dependency; every Chapter 3.7 probe uses it | `curl --version` printed `curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 ...` |
+
 ## Not confirmed
 
 - NestJS 12 support for TypeScript 7.1: no official statement found.

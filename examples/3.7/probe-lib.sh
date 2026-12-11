@@ -17,8 +17,18 @@ wait_for() {
   done
 }
 
+# need_install: stop with a clear message when `npm install` has not been run in the
+# current folder (a fresh clone has no node_modules).
+need_install() {
+  if [ ! -d node_modules/next ]; then
+    echo "node_modules/next is missing in $PWD: run 'npm install' there first" >&2
+    exit 1
+  fi
+}
+
 # build_quiet: `npm run build` in the current folder; print its output only on failure.
 build_quiet() {
+  need_install
   local out
   out=$(mktemp)
   if ! timeout 600 npm run build >"$out" 2>&1; then
@@ -51,6 +61,7 @@ stop_next() {
 # build_table: build once; on success print the route table (from "Route (app)" on),
 # on failure print the last lines and exit 1.
 build_table() {
+  need_install
   local out
   out=$(mktemp)
   if ! timeout 600 npm run build >"$out" 2>&1; then

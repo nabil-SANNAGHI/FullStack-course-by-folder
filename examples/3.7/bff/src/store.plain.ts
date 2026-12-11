@@ -3,7 +3,7 @@ export type Product = { sku: string; name: string; priceCents: number };
 
 type State = { products: Product[]; carts: Map<string, number> };
 
-// A plain module-level object: one copy per bundle that imports this file.
+// A plain module-level object: every separate copy of this module has its own state.
 const state: State = {
   products: [
     { sku: "tea-01", name: "Green tea", priceCents: 450 },

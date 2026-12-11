@@ -4,7 +4,7 @@ export type Product = { sku: string; name: string; priceCents: number };
 type Shared = { products: Product[] };
 
 // One copy per server process, kept on globalThis because the route handlers and the
-// Server Action are bundled separately and a plain module would be copied (Section 3.7.8).
+// Server Action got separate copies of a plain module (Section 3.7.8; cause unknown).
 const shared = globalThis as typeof globalThis & { __getCaching?: Shared };
 shared.__getCaching ??= {
   products: [
