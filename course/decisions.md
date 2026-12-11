@@ -7209,3 +7209,15 @@ The author delegated the six "needs author decision" items to the orchestrator.
 - Observed on 16.4.6: outside Next, `cookies()` rejects with "`cookies` was called outside
   a request scope." and `cacheTag()` throws "`cacheTag()` is only available with the
   `cacheComponents` config." (the plan's fact 13 text lacked the final period).
+
+## 2026-12-11 — Section 3.7.5 choices
+
+- Fixture `examples/3.7/get-caching/` (probe `probe-get.sh`, port 3175). The plan's static
+  example had to be a constant: `new Date()` alone made a `GET` `ƒ` (route `clock`), so the
+  frozen case uses a constant (`static`) and an in-memory array (`frozen`).
+- `updateTag` is callable only from a Server Action (shipped `updateTag.md`), so the
+  tagged-read demo clicks a button in Chrome 158 (Playwright 1.63.0, `PLAYWRIGHT_DIR`,
+  `browser-publish.mjs`); the product list sits on `globalThis` (plan fact 3).
+- Observed on 16.4.6 and not in the plan: the `boom` build error also prints the route
+  and the source line; the `force-static` build error points at `route.ts:2:14`.
+- Not run, so not taught: non-`GET` methods in a prerendered file, `next dev`, CDN.
