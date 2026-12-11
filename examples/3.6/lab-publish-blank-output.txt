@@ -1,0 +1,9 @@
+$ cd acme-orders/web-next
+$ bash ../../examples/3.6/lab-publish/probe-blank.sh
+as built (two holes)          POST 200, 15255 bytes; <html> false; visible chars 0
+no holes                      POST 200, 16191 bytes; <html> true; visible chars 178
+layout hole only              POST 200, 14793 bytes; <html> false; visible chars 0
+cart hole only                POST 200, 14754 bytes; <html> false; visible chars 0
+holes, uncached read          POST 200, 15239 bytes; <html> false; visible chars 0
+holes, instant = false        POST 200, 15267 bytes; <html> false; visible chars 0
+holes, partialPrefetching off POST 200, 8667 bytes; <html> false; visible chars 0

@@ -6986,3 +6986,27 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
 - Whether `revalidatePath("/catalog")` also recomputes the cached `getCatalog` here was not
   measured (3.6.8 saw it do so in its fixture); 3.6.10 says so in its version box.
 
+## 2026-12-11 — Section 3.6.11
+
+- Lab B in web-next: `publishProductAction` ends with `updateTag("products")` then
+  `redirect("/catalog")`. `updateTag` chosen from the 3.6.8 runs (writer sees the write,
+  the tag covers every reader). With the redirect all three calls looked identical in
+  Chrome (the redirect's render recomputes the read); without it only `updateTag` showed
+  the product on a second tab's first reload (`revalidateTag` max was one reload late).
+  3.6.11 states both.
+- `Session` gains `role: "staff" | "shopper"` (ana staff, bo shopper) and `canPublish`;
+  `listProducts` is now an in-memory store with `addProduct`; the catalog is global, not
+  per tenant (as before). Publish success is a redirect, so `PublishState` has no
+  success member. `SubmitButton` got an optional `pendingLabel` (default unchanged).
+  `npm test` runs 261 tests (256 before).
+- Blank no-JavaScript POST (open finding of 3.6.10), bounded experiment: the POST answers
+  200 with only the streamed holes whenever the route's prerendered shell has at least one
+  `Suspense` hole (layout `CurrentTenant` alone, or the page's cart count alone, suffices);
+  with no holes the whole document is returned. Not the cached read, not `instant = false`,
+  not `partialPrefetching`. Source not read (minified bundle); mechanism (resume without the
+  shell) is a hypothesis. `redirect()` after success is a verified workaround: 303 then a
+  full GET (documented in redirecting.md). Invalid input and refusals still answer blank
+  without JavaScript; Chapter 3.4/3.5 style fix for them is not known. 3.6.4's promise holds
+  only for routes without holes or for redirecting outcomes. 3.6.12 (clinic) and the summary
+  must carry this; 3.6.10's blank-page paragraph is not edited (the review can add a pointer).
+

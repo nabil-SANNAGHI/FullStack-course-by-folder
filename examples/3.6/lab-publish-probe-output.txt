@@ -1,0 +1,75 @@
+$ cd acme-orders/web-next
+$ npm run build > /dev/null
+$ npm start -- -p 3191
+$ node ../../examples/3.6/lab-publish/browser-publish.mjs
+browser: 158.0.8127.36
+-- JavaScript on, bo (a shopper) tries to publish
+  POST fetch 200; now /backoffice/publish
+  status: Only staff can publish products.
+-- JavaScript on, ana (staff) sends bad input, then a repeated SKU
+  POST fetch 200; now /backoffice/publish
+  sku-error: Use letters, a dash and two digits, like mug-03.
+  name-error: Name is too short.
+  price-error: Enter a price like 4.50.
+  POST fetch 200; now /backoffice/publish
+  sku-error: This SKU exists.
+-- JavaScript on, ana publishes mug-03 while two readers hold /catalog
+  second tab before: [Green tea, Black tea, Ceramic cup]
+  stranger before: [Green tea, Black tea, Ceramic cup]
+  POST fetch 200; now /catalog
+  writer after: [Green tea, Black tea, Ceramic cup, Enamel mug]
+  second tab, no reload: [Green tea, Black tea, Ceramic cup]
+  second tab, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+  stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+-- JavaScript off, ana publishes pen-04, then sends bad input
+  POST document 303; now /catalog
+  catalog: [Green tea, Black tea, Ceramic cup, Enamel mug, Brush pen]
+  POST document 200; now /backoffice/publish
+  visible text after the invalid POST: ""
+$ sed -i 's#updateTag("products")#revalidateTag("products", "max")#' src/shop/actions.ts
+$ npm run build > /dev/null
+$ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
+browser: 158.0.8127.36
+-- JavaScript on, ana publishes mug-03 while two readers hold /catalog
+  second tab before: [Green tea, Black tea, Ceramic cup]
+  stranger before: [Green tea, Black tea, Ceramic cup]
+  POST fetch 200; now /catalog
+  writer after: [Green tea, Black tea, Ceramic cup, Enamel mug]
+  second tab, no reload: [Green tea, Black tea, Ceramic cup]
+  second tab, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+  stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+$ sed -i 's#updateTag("products")#revalidatePath("/catalog")#' src/shop/actions.ts
+$ npm run build > /dev/null
+$ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
+browser: 158.0.8127.36
+-- JavaScript on, ana publishes mug-03 while two readers hold /catalog
+  second tab before: [Green tea, Black tea, Ceramic cup]
+  stranger before: [Green tea, Black tea, Ceramic cup]
+  POST fetch 200; now /catalog
+  writer after: [Green tea, Black tea, Ceramic cup, Enamel mug]
+  second tab, no reload: [Green tea, Black tea, Ceramic cup]
+  second tab, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+  stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+$ sed -i 's#redirect("/catalog");#return { status: "idle" };#' src/shop/actions.ts
+$ npm run build > /dev/null
+$ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
+browser: 158.0.8127.36
+-- JavaScript on, ana publishes mug-03 while two readers hold /catalog
+  second tab before: [Green tea, Black tea, Ceramic cup]
+  stranger before: [Green tea, Black tea, Ceramic cup]
+  POST fetch 200; now /backoffice/publish
+  second tab, no reload: [Green tea, Black tea, Ceramic cup]
+  second tab, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+  stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
+$ sed -i 's#redirect("/catalog");#return { status: "idle" };#' src/shop/actions.ts
+$ sed -i 's#updateTag("products")#revalidateTag("products", "max")#' src/shop/actions.ts
+$ npm run build > /dev/null
+$ node ../../examples/3.6/lab-publish/browser-publish.mjs publish
+browser: 158.0.8127.36
+-- JavaScript on, ana publishes mug-03 while two readers hold /catalog
+  second tab before: [Green tea, Black tea, Ceramic cup]
+  stranger before: [Green tea, Black tea, Ceramic cup]
+  POST fetch 200; now /backoffice/publish
+  second tab, no reload: [Green tea, Black tea, Ceramic cup]
+  second tab, reloaded: [Green tea, Black tea, Ceramic cup]
+  stranger, reloaded: [Green tea, Black tea, Ceramic cup, Enamel mug]
