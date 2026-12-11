@@ -7010,3 +7010,22 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
   only for routes without holes or for redirecting outcomes. 3.6.12 (clinic) and the summary
   must carry this; 3.6.10's blank-page paragraph is not edited (the review can add a pointer).
 
+## 2026-12-11 — Section 3.6.12
+
+- New fixture `examples/3.6/clinic-app` (own package.json, `node_modules` hard-linked from
+  `actions-app`, `cacheComponents` and `partialPrefetching` true): one route per mistake and
+  `/api/state` (ground truth) and `/api/reset` route handlers. Probes and outputs listed in
+  progress.md; all re-run on 2026-12-11, none reused from earlier sections.
+- Seven mistakes, chosen from the 3.6.7 to 3.6.11 findings. The `refresh()` ignored with
+  `partialPrefetching` finding is not a clinic item: it was not re-run and its cause is
+  unknown (3.6.10 states it).
+- Request id for idempotency is minted in a Client Component after hydration (an effect) and
+  again after each completed submit, so it identifies one intended order. Minting it in
+  `useState` initialiser was not tried (risk of a hydration mismatch on the SSR value).
+  The server claims the id before the first `await`; a real system adds a unique constraint.
+- Observed (not in the book): a no-JavaScript POST to the plain `raiseBroken` form answered a
+  page showing the new price (100) while the next GET still showed the cached 0; the clinic
+  therefore demonstrates mistake 1 with JavaScript on in Chrome, where the page stays at 0.
+- `check-refs` reports 2 broken references that predate this section (3.6.7 cites Sections
+  8.6 and 8.10, which do not exist yet); 3.6.12 adds only a forward reference to Chapter 7.3.
+

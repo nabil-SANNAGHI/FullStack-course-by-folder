@@ -1,0 +1,25 @@
+# 3. double click in Chrome, JavaScript on
+$ node examples/3.6/clinic-app/browser-double.mjs
+browser: 158.0.8127.36
+naive: 2 POST(s) sent; orders ["o-1","o-2"]
+pending: 1 POST(s) sent; orders ["o-1"]
+once: 2 POST(s) sent; orders ["o-1"]; request ids 2 sent, 1 distinct
+# 3. two overlapping POSTs with curl
+# no request id, twice, together
+$ curl -s -o /dev/null -F '$ACTION_ID_...=' localhost:3200/double &
+$ curl -s localhost:3200/api/state
+{"price":0,"orders":["o-1","o-2"],"charges":[],"products":["mug-01","pen-02"]}
+# the same request id, twice, together
+$ curl -s -o /dev/null -F '$ACTION_ID_...=' -F requestId=req-1 \
+    localhost:3200/double &
+$ curl -s localhost:3200/api/state
+{"price":0,"orders":["o-1"],"charges":[],"products":["mug-01","pen-02"]}
+# a new request id, once
+$ curl -s -o /dev/null -w '%{http_code}\n' -F '$ACTION_ID_...=' \
+    -F requestId=req-2 localhost:3200/double
+200
+$ curl -s localhost:3200/api/state
+{"price":0,"orders":["o-1","o-2"],"charges":[],"products":["mug-01","pen-02"]}
+$ grep -E '^orderOnce' server.log
+orderOnce: duplicate request id, ignored
+orderOnce: duplicate request id, ignored

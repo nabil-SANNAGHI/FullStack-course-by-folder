@@ -1,0 +1,35 @@
+# 4. a trusted hidden field
+$ curl -s localhost:3200/trust \
+    | grep -o '<input type="hidden" name="[a-zA-Z]*" value="[^"]*"'
+<input type="hidden" name="sku" value="mug-01"
+<input type="hidden" name="priceCents" value="1200"
+<input type="hidden" name="sku" value="mug-01"
+# hidden price replaced, trusting action
+$ curl -s -o /dev/null -w '%{http_code}\n' -F '$ACTION_ID_...=' \
+    -F sku=mug-01 -F priceCents=1 localhost:3200/trust
+200
+# hidden price replaced, action that looks the price up
+$ curl -s -o /dev/null -w '%{http_code}\n' -F '$ACTION_ID_...=' \
+    -F sku=mug-01 -F priceCents=1 localhost:3200/trust
+200
+$ curl -s localhost:3200/api/state
+{"price":0,"orders":[],"charges":[1,1200],"products":["mug-01","pen-02"]}
+# 5. a guarded page, an unguarded action
+$ curl -s localhost:3200/admin | grep -o 'Staff only' | head -1
+Staff only
+$ curl -s -H 'Cookie: session=tok-staff' localhost:3200/admin \
+    | grep -o '<form id="[a-z]*"'
+<form id="unchecked"
+<form id="checked"
+# no cookie, action that checks
+$ curl -s -o /dev/null -w '%{http_code}\n' -F '$ACTION_ID_...=' \
+    -F sku=mug-01 localhost:3200/admin
+500
+$ curl -s localhost:3200/api/state
+{"price":0,"orders":[],"charges":[1,1200],"products":["mug-01","pen-02"]}
+# no cookie, action that does not check
+$ curl -s -o /dev/null -w '%{http_code}\n' -F '$ACTION_ID_...=' \
+    -F sku=mug-01 localhost:3200/admin
+200
+$ curl -s localhost:3200/api/state
+{"price":0,"orders":[],"charges":[1,1200],"products":["pen-02"]}

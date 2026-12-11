@@ -1,0 +1,8 @@
+# 6. the blank page after a POST without JavaScript
+$ node examples/3.6/clinic-app/browser-blank.mjs
+browser: 158.0.8127.36
+no hole, no redirect: POST 200, <html> true; now /blank/plain; visible text "No hole |
+Save"
+one hole, no redirect: POST 200, <html> false; now /blank/hole; visible text ""
+one hole, redirect() after the write: POST 303, <html> false; now /blank/done; visible
+text "Saved"
