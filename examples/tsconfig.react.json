@@ -12,7 +12,9 @@
   "include": [
     "2.*/**/*.mts",
     "2.*/**/*.ts",
-    "2.*/**/*.tsx"
+    "2.*/**/*.tsx",
+    "3.6/exercises/*.tsx",
+    "3.6/solutions/*.tsx"
   ],
   "exclude": [
     "*/broken/**"

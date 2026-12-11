@@ -7029,3 +7029,20 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
 - `check-refs` reports 2 broken references that predate this section (3.6.7 cites Sections
   8.6 and 8.10, which do not exist yet); 3.6.12 adds only a forward reference to Chapter 7.3.
 
+
+## 2026-12-11 — Section 3.6.13
+
+- Exercises are starters in `examples/3.6/exercises/` (`ex-validate`, `ex-authorise`,
+  `ex-idempotent`, `ex-invalidate`, `ex-redirect` as `.mts`, `ex-pending.tsx`), each with a
+  `*.test.*` that imports the reader's file, or the solution in `examples/3.6/solutions/` when
+  `SOLUTION=1`. The Answer Key (3.6.15) copies the solutions from there. Output in
+  `examples/3.6/exercises-output.txt`.
+- Actions cannot run outside Next.js, so the exercise actions take `updateTag`/`refresh`/
+  `redirect`/`getSession` as parameters and the tests use fakes (the fake `redirect` throws, as
+  the real one does, 3.6.9). Verification is therefore of the logic, not of `next start`; the
+  section says so in a `::: version` callout.
+- `ex-invalidate`: `raisePriceAction` -> `updateTag("price")`; `saveNoteAction` (uncached read)
+  -> `refresh()`, which is already right in the starter. `ex-pending` uses happy-dom and React
+  `act`, pending state observed there, not in Chrome.
+- Root `tsconfig.json` (read by tsx) and `examples/tsconfig.react.json` now also include
+  `examples/3.6/exercises/*` and `examples/3.6/solutions/*` (needed for the JSX test).
