@@ -1,6 +1,6 @@
 # Progress
 
-Next: 3.7.1 (Parts 01 and 02 are complete; Chapter 3.6 is complete)
+Next: 3.7.1 (Parts 01 and 02 are complete; Chapter 3.6 is complete; Chapter 3.7 is planned)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -487,7 +487,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.4 | Data Fetching & Rendering Strategies | complete |
 | 3.5 | Caching: Cache Components, "use cache" & Revalidation | complete |
 | 3.6 | Server Actions & Mutations | complete |
-| 3.7 | Route Handlers & Backend-for-Frontend Patterns | not started |
+| 3.7 | Route Handlers & Backend-for-Frontend Patterns | planned |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | not started |
 | 3.9 | Metadata, SEO, Internationalization, Images & Fonts | not started |
 | 3.10 | Performance & Core Web Vitals | not started |

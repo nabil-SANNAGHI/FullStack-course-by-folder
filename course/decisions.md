@@ -7131,3 +7131,42 @@ The author delegated the six "needs author decision" items to the orchestrator.
   `openTrapped` (code is not counted in the word ceilings).
 - Chapter 3.6 prose: 6,947 words; all sections at or under their ceilings (3.6.15
   against the raised one).
+
+## 2026-12-11 — Chapter 3.7 plan (approved automatically)
+
+- 15 sections (3.7.1-3.7.15), default anatomy mapping with eight core sections: 3.7.2
+  Route Handler, 3.7.3 `NextRequest`/`NextResponse`/`params`, 3.7.4 bodies and errors,
+  3.7.5 `GET` caching, 3.7.6 Web Streams, 3.7.7 draft mode and `after()`, 3.7.8 BFF,
+  3.7.9 idempotent `POST`; labs 3.7.10 and 3.7.11; clinic 3.7.12; exercises 3.7.13;
+  interview and quiz combined in 3.7.14; summary and answer key combined in 3.7.15 (the
+  3.6 shape). Budget 6,940 prose words, +10% section ceilings, hard cap 7,000. The Part
+  plan budget for 3.7 is raised from 6,400 to 6,940 (+8.4%, inside the 10% rule), the
+  same allowance 3.6 received.
+- Terms owned as in the Part plan: Route Handler, BFF, `NextRequest`, `NextResponse`, Web
+  Streams, draft mode. Added to the Part plan term table: `connection()` (3.7.5),
+  `after()` (3.7.7), the `RouteContext` helper (3.7.3). `idempotency key` is not defined
+  here: `idempotent action` stays with 3.6.12, HTTP semantics with 7.1, error design and
+  key lifetime with 7.3, database constraints with 6.7.
+- Verified on Next.js 16.4.6 (scratch copy of web-next, `next build` and `next start`;
+  details and the 13 numbered facts in course/plans/chapter-3.7.md), surprises:
+  (1) with Cache Components a `GET` handler that reads nothing at request time is
+  prerendered (`○`, `s-maxage=31536000`) and an in-memory read is frozen at build time;
+  (2) route-handler and page/action bundles hold separate copies of a module, so
+  module-level stores (3.6's `Map` and array) are NOT shared between a Route Handler and
+  the page or action, fixed by a `globalThis` singleton; (3) a throwing static `GET`
+  fails `next build`; (4) `after()` in a prerendered `GET` runs at build time only;
+  (5) `RouteContext` needs generated types (`TS2304` without `next typegen` or a build);
+  (6) `export const dynamic` in a route fails the build with `cacheComponents`; (7) a
+  `GET`-only file answered `OPTIONS` with `405`, not the automatic `204` the shipped
+  `route.md` describes, and a draft-mode bypass cookie value did not change across three
+  builds although `draft-mode.md` says it does (both reported as observations, not
+  resolved); (8) a Server Component that `fetch`es its own route fails the build with the
+  blocking-prerender error outside Suspense.
+- Deviations from the Part plan lab row 3.7: the catalog and cart Server Components keep
+  calling shared functions instead of `fetch`ing the new routes (surprises 2 and 8, and
+  the shipped BFF guide); a Client Component `LiveCatalog` is the real `fetch` consumer;
+  tests are `web-next/test/api.test.mts` (repository convention) not `.mjs`; 3.6's
+  in-memory stores move onto a `globalThis` singleton in the 3.7.10 lab (no signature
+  change, chapter 3.6 text not edited).
+- Outline gets the 15-section list for 3.7; progress.md status of 3.7 is "planned" and
+  "Next:" stays 3.7.1.

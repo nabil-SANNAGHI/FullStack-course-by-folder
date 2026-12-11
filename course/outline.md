@@ -444,6 +444,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.6.14 Interview questions and self-check quiz (interview) -> 3.6.14-interview-quiz.md
   - 3.6.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.6.15-summary-answer-key.md
 - 3.7 Route Handlers & Backend-for-Frontend Patterns
+  - 3.7.1 Why this matters, objectives and prerequisites -> 3.7.01-why-this-matters.md
+  - 3.7.2 What a Route Handler is (core) -> 3.7.02-what-is-a-route-handler.md
+  - 3.7.3 `NextRequest`, `NextResponse` and `params` (core) -> 3.7.03-next-request-response.md
+  - 3.7.4 Bodies, validation and error responses (core) -> 3.7.04-bodies-errors.md
+  - 3.7.5 `GET` handlers: prerendered or per request (core) -> 3.7.05-get-caching.md
+  - 3.7.6 Web Streams and streaming responses (core) -> 3.7.06-web-streams.md
+  - 3.7.7 Draft mode and `after()` (core) -> 3.7.07-draft-mode-after.md
+  - 3.7.8 Backend-for-Frontend: use it, and when not to (core) -> 3.7.08-bff.md
+  - 3.7.9 An idempotent `POST` (core) -> 3.7.09-idempotent-post.md
+  - 3.7.10 Guided lab: products and health routes (guided lab) -> 3.7.10-lab-products-health.md
+  - 3.7.11 Guided lab: orders, 401 and a live catalog (guided lab) -> 3.7.11-lab-orders.md
+  - 3.7.12 Common mistakes and debugging clinic (debugging clinic) -> 3.7.12-common-mistakes.md
+  - 3.7.13 Exercises (exercises) -> 3.7.13-exercises.md
+  - 3.7.14 Interview questions and self-check quiz (interview) -> 3.7.14-interview-quiz.md
+  - 3.7.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.7.15-summary-answer-key.md
 - 3.8 Proxy (Middleware), Authentication & Multi-Tenant Routing
 - 3.9 Metadata, SEO, Internationalization, Images & Fonts
 - 3.10 Performance & Core Web Vitals
