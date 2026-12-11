@@ -7221,3 +7221,23 @@ The author delegated the six "needs author decision" items to the orchestrator.
 - Observed on 16.4.6 and not in the plan: the `boom` build error also prints the route
   and the source line; the `force-static` build error points at `route.ts:2:14`.
 - Not run, so not taught: non-`GET` methods in a prerendered file, `next dev`, CDN.
+
+## 2026-12-11 — Section 3.7.6 examples
+
+- Fixture `examples/3.7/streams/` (routes copied into `handlers-app` by `probe-stream.sh`
+  and removed again); `stamp.sh` prints milliseconds since the request per line so the
+  chunk spacing is in the saved output. Port 3176.
+- Observed on 16.4.6 (`next start`, curl 8.5.0): a gzip request got no `Content-Encoding`
+  for `application/x-ndjson` but gzip for `text/plain`, chunk spacing kept (cause not
+  investigated, stated as such); a stream route with timers and no `connection()` was `ƒ`
+  anyway, so the book only says `connection()` makes the handler run per request.
+  A `pull` that throws after enqueueing twice at once delivers no lines (the queue is
+  discarded), so the `boom` route waits 300 ms between pulls; the client then gets two
+  lines and a broken connection. A leaked `setInterval` that calls `enqueue` after the
+  client left logs `uncaughtException` per tick; the server stayed up.
+- Backpressure is shown (about 200 of 1,000 pulls for a 1 MB/s curl) because it ran; the
+  stalled count varies (150 to 200 in scratch runs), so the book says "about 200".
+- Ad hoc runs of `start_next` from the interactive tool shell leave a server behind (the
+  `setsid` call forks there, so the recorded pid is not the server's); inside `bash
+  script.sh` it works. Probes must be run as scripts. check-refs lists Section 7.7 as
+  missing like other Part 07 and later targets (7.1, 7.3, 8.4, 9.3 in 3.7.4 and 3.7.5).

@@ -1,0 +1,82 @@
+$ npm run build   # route table only
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/boom
+├ ƒ /api/export
+├ ○ /api/hello
+├ ƒ /api/leak
+├ ƒ /api/pressure
+├ ƒ /api/text
+├ ƒ /api/watch
+└ ƒ /api/whole
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ bash examples/3.7/streams/stamp.sh localhost:3176/api/export
+   33 ms  {"sku":"tea-01","name":"Green tea","priceCents":450}
+  333 ms  {"sku":"cup-02","name":"Cup","priceCents":900}
+  634 ms  {"sku":"mug-03","name":"Mug","priceCents":1200}
+$ bash examples/3.7/streams/stamp.sh localhost:3176/api/whole
+  917 ms  {"sku":"tea-01"}
+  917 ms  {"sku":"cup-02"}
+  917 ms  {"sku":"mug-03"}
+$ curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip' localhost:3176/api/export |
+  tr -d '\r' | grep -iE '^(content-type|content-encoding|transfer-encoding)'
+content-type: application/x-ndjson
+Transfer-Encoding: chunked
+$ curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip' localhost:3176/api/text |
+  tr -d '\r' | grep -iE '^(content-type|content-encoding|transfer-encoding)'
+content-type: text/plain
+Content-Encoding: gzip
+Transfer-Encoding: chunked
+$ bash examples/3.7/streams/stamp.sh --compressed localhost:3176/api/text
+   13 ms  {"sku":"tea-01","name":"Green tea","priceCents":450}
+  314 ms  {"sku":"cup-02","name":"Cup","priceCents":900}
+  614 ms  {"sku":"mug-03","name":"Mug","priceCents":1200}
+$ bash examples/3.7/streams/stamp.sh --max-time 1 localhost:3176/api/watch
+  319 ms  {"tick":1}
+  619 ms  {"tick":2}
+  922 ms  {"tick":3}
+$ grep -E 'tick|SIGNAL|CANCELLED' server.log
+watch tick 1
+watch tick 2
+watch tick 3
+SIGNAL-ABORTED
+STREAM-CANCELLED
+$ bash examples/3.7/streams/stamp.sh --max-time 1 localhost:3176/api/leak
+  313 ms  {"tick":1}
+  615 ms  {"tick":2}
+  915 ms  {"tick":3}
+$ grep -E 'leak tick|uncaught' server.log
+leak tick 1
+leak tick 2
+leak tick 3
+leak tick 4
+⨯ uncaughtException:  TypeError: Invalid state: Controller is already closed
+leak tick 5
+⨯ uncaughtException:  TypeError: Invalid state: Controller is already closed
+leak tick 6
+⨯ uncaughtException:  TypeError: Invalid state: Controller is already closed
+leak tick 7
+⨯ uncaughtException:  TypeError: Invalid state: Controller is already closed
+leak tick 8
+⨯ uncaughtException:  TypeError: Invalid state: Controller is already closed
+$ curl -sNi -w '\ncurl exit code %{exitcode}\n' localhost:3176/api/boom |
+  tr -d '\r' | grep -E '^(HTTP|[{]|curl)'
+HTTP/1.1 200 OK
+{"line":1}
+{"line":2}
+curl exit code 18
+$ grep -E 'secret|pipe' server.log
+⨯ Error: failed to pipe response
+  [cause]: Error: secret detail
+$ curl -s --limit-rate 1m --max-time 2 localhost:3176/api/pressure -o /dev/null
+$ grep -E '^pull' server.log | tail -1
+pull 200
+$ curl -s localhost:3176/api/pressure -o /dev/null -w '%{size_download} bytes\n'
+65536000 bytes
+$ grep -E '^pull' server.log | tail -1
+pull 1000
