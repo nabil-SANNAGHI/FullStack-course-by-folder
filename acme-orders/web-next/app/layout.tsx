@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { cookies } from "next/headers";
-import { TenantBadge } from "../src/ui/TenantBadge";
+import { Suspense } from "react";
+import { CurrentTenant } from "../src/ui/CurrentTenant";
+import { Skeleton } from "../src/ui/Skeleton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,16 +10,13 @@ export const metadata: Metadata = {
   description: "Order from Acme",
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const tenant = (await cookies()).get("tenant")?.value ?? "public";
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <TenantBadge tenant={tenant} />
+        <Suspense fallback={<Skeleton label="Tenant..." />}>
+          <CurrentTenant />
+        </Suspense>
         {children}
       </body>
     </html>

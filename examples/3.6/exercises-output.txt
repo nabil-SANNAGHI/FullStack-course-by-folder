@@ -1,0 +1,9 @@
+$ export T=examples/3.6/exercises
+$ node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 16
+ℹ pass 3
+ℹ fail 13
+$ SOLUTION=1 node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0

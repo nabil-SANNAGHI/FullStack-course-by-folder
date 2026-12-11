@@ -1,0 +1,33 @@
+$ node browser-validate.mjs
+browser: 158.0.8127.36
+-- JavaScript off: invalid, then valid
+hidden fields before: $ACTION_REF_1 $ACTION_1:0 $ACTION_1:1 $ACTION_KEY
+  $ACTION_1:1 holds: {"status":"idle"}
+POST document -> 200
+fields: sku="A" quantity="0"
+messages: [Enter a SKU of at least 3 characters.] [Order at least 1.]
+status: []
+hidden fields after an invalid post: $ACTION_REF_1 $ACTION_1:0 $ACTION_1:1 $ACTION_KEY
+  $ACTION_1:1 holds: {"status":"invalid","values":{"sku":"A","quantity":"0"}}
+POST document -> 200
+fields: sku="" quantity="1"
+messages: [] []
+status: [Added. Lines: 1]
+-- JavaScript on: invalid, then valid
+POST fetch -> 200
+fields: sku="A" quantity="0"
+messages: [Enter a SKU of at least 3 characters.] [Order at least 1.]
+status: []
+same document: true
+POST fetch -> 200
+fields: sku="" quantity="1"
+messages: [] []
+status: [Added. Lines: 2]
+$ grep addLine server.log
+addLine: previous idle, invalid
+addLine: previous invalid, stored MUG-01 x2
+addLine: previous idle, invalid
+addLine: previous invalid, stored MUG-01 x2
+$ npx tsc --noEmit   # a form whose action lacks the previous-state parameter
+app/broken-state/BrokenForm.tsx(9,46): error TS2769: No overload matches this call.
+        Type 'LineState' is not assignable to type 'FormData'.

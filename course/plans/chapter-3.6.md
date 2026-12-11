@@ -37,9 +37,11 @@ invalidate in one request; the `web-next` adoption of Cache Components deferred 
 | 12 | Clinic: silent failures and double submits | 360 |
 | 13 | Exercises (6) | 220 |
 | 14 | Interview (12) and quiz (9) | 980 |
-| 15 | Summary, cheat sheet, answer key | 620 |
+| 15 | Summary, cheat sheet, answer key | 710 |
 
-Total ~6,950. Ceilings, +10%.
+Total ~6,950. Ceilings, +10%. Revised 2026-12-11 (review resolution): section 15 target
+raised from 620 to 710 words (ceiling 781) for fuller interview answers; the measured
+chapter total is 6,947 prose words, within the 6,950 limit set for the raise.
 
 ## Lab
 

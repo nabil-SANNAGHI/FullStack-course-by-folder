@@ -1,0 +1,23 @@
+$ node browser-pending.mjs
+browser: 158.0.8127.36
+-- JavaScript on
+child: before click: "Add", disabled false, data-sku none
+child: 500 ms after click: "Adding...", disabled true, data-sku MUG-01
+child: after the action finished: "Add", disabled false, data-sku none
+same: before click: "Add (hook in the form's component)", disabled false
+same: 500 ms after click: "Add (hook in the form's component)", disabled false
+same: after the action finished: "Add (hook in the form's component)", disabled false
+-- JavaScript off
+child: before click: "Add", disabled false, data-sku none
+child: 500 ms after click: "Add", disabled false, data-sku none
+child: the new document arrived after about 1.6 s
+$ grep slowAdd server.log
+slowAdd: stored MUG-01
+slowAdd: stored MUG-02
+slowAdd: stored MUG-01
+$ npm run build   # with a Server Component that calls useFormStatus
+./app/broken-status/page.tsx:2:10
+Error: You're importing a module that depends on `useFormStatus` into a React Server 
+Component module. This API is only available in Client Components. To fix, mark the 
+file (or its parent) with the `"use client"` directive.
+    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client

@@ -1,0 +1,26 @@
+$ curl -s localhost:3170/authz   # the hidden fields of the unchecked form
+<input type="hidden" name="$ACTION_REF_0"/>
+<input type="hidden" name="$ACTION_0:1" value="["o-1"]"/>
+<input type="hidden" name="$ACTION_0:0" value="{"id":"60b4d4a952...","bound":"$@1"}"/>
+state: o-1:open o-2:open o-3:open
+$ forge unchecked form: bound value o-1 replaced by o-2, no cookie
+POST -> 200
+state: o-1:open o-2:cancelled o-3:open
+$ forge checked form: o-1 replaced by o-2, no cookie
+POST -> 500
+state: o-1:open o-2:cancelled o-3:open
+$ forge checked form: o-3 (acme, owner cy) as ada
+POST -> 500
+state: o-1:open o-2:cancelled o-3:open
+$ forge checked form: o-2 (globex) as ada, with a forged tenant=globex cookie
+POST -> 500
+state: o-1:open o-2:cancelled o-3:open
+$ forge checked form: o-1 (ada own order) as ada
+POST -> 200
+state: o-1:cancelled o-2:cancelled o-3:open
+$ grep -E "cancel(Un)?[Cc]hecked" server.log
+cancelUnchecked: o-2 (bob) cancelled
+cancelChecked: refused, no session
+cancelChecked: refused, ada does not own o-3
+cancelChecked: refused, ada cannot see o-2
+cancelChecked: o-1 cancelled by ada

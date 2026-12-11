@@ -6839,3 +6839,295 @@ named in the text; every behaviour claim below was also observed with `next buil
    fully re-sorted alphabetically (rows unchanged); draft mode forward reference fixed (see 1);
    3.1.7 now points at Chapter 3.6 for input validation, 3.1.8 at Chapter 3.11 for secrets;
    web-next/`web/src/domain` note added to the plan (see 2).
+
+## 2026-12-11 — Section 3.6.1 and the Chapter 3.6 outline list
+
+- course/outline.md gets the 15-section list of Chapter 3.6 exactly as in the approved
+  course/plans/chapter-3.6.md (rows 14 and 15 combine interview with quiz and summary with
+  answer key, because the plan budgets them as one section each); file names
+  3.6.02-what-is-a-server-action.md ... 3.6.15-summary-answer-key.md.
+- 3.6.1 defines no glossary term. It names Server Action ahead of its definition in
+  Section 3.6.2 only as the chapter topic; React Server Function was already defined in 3.2.4.
+- nextjs.org was unreachable; the version box cites the documentation shipped in
+  acme-orders/web-next/node_modules/next/dist/docs (Next.js 16.4.6) and says so.
+
+## 2026-12-11 — Section 3.6.2
+
+- Fixture `examples/3.6/actions-app` (default config, no Cache Components, in-memory cart) is
+  the chapter's Server Action probe; it has its own `node_modules` (hard-linked from
+  examples/3.5/cache-app, git-ignored) and is built with `npm run build`. The probe posts
+  the form with `curl -F` (multipart), the encoding the 3.6 plan requires; the JavaScript
+  path (`Next-Action` header, Flight body) was not run and is not claimed.
+- Server Action and Action ID are defined here (Part plan ownership); the origin check and
+  sequential dispatch are cited from the installed guide, flagged in a version callout.
+
+## 2026-12-11 — Section 3.6.3
+
+- The fixture `examples/3.6/actions-app` gains `app/seam/` (file-level action, Client Component
+  caller, inline action with a captured variable) and `probe-seam.sh`; the two broken variants
+  live in `examples/3.6/broken/` and the probe copies them in as temporary routes. Output is
+  saved in `examples/3.6/seam-probe-output.txt` (Action IDs and build times vary per build).
+- Defines "server reference" and the `"use server"` directive. The bound-argument form
+  (`.bind`) stays with its Part plan owner later in 3.6; this section only shows a captured
+  variable. Closure encryption is cited from the installed docs and only the absence of the
+  plain value was observed; flagged in a version callout.
+
+
+## 2026-12-11 — Section 3.6.4
+
+- New fixture files in `examples/3.6/actions-app`: `app/forms/` (page, `form-actions.ts`,
+  `LocalForm.tsx`), `probe-forms.sh`, `browser-probe.mjs`, `show-tags.sed`; output in
+  `examples/3.6/forms-probe-output.txt`. The browser probe uses real Chrome through Playwright
+  (PLAYWRIGHT_DIR env var; Playwright is not a dependency of the fixture).
+- Observed fact for later sections: with JavaScript on, a Server Action that only mutates
+  returns its result and no re-rendered route (page read 0 until reload); the no-JavaScript
+  `POST` returns a whole document and so shows the new state. 3.6.8 must show the fix
+  (`refresh()`, `updateTag`, `revalidatePath`) and re-run this with the JavaScript-on browser.
+- Bound arguments (`.bind`) have no section in the approved plan; not covered in 3.6.4.
+
+## 2026-12-11 Chapter 3.6: where "bound argument" is taught (orchestrator)
+
+The Part plan gives "bound argument" (`.bind` on a Server Action) to Chapter 3.6, but
+the approved chapter plan has no section for it and 3.6.3 deferred it "later in 3.6".
+Decision: Section 3.6.7 (authorisation inside the action) owns it, because the point
+to teach is that a bound value travels through the client and must be treated as
+untrusted input. Section 3.6.8 reuses it. The writer of 3.6.7 must define it there and
+add the glossary row; the chapter review checks the forward reference in 3.6.3.
+
+## 2026-12-11 — Section 3.6.5
+
+- Fixture `examples/3.6/actions-app` gains `app/validate/` (Zod schema, `addLine` action,
+  `LineForm` Client Component, page), `browser-validate.mjs`, `probe-validate.sh`, the broken
+  pair `examples/3.6/broken/no-previous-*`, and `zod` 4.6.7 in its package.json (hard-linked
+  into the git-ignored node_modules from the repository root). Output saved in
+  `examples/3.6/validate-probe-output.txt`.
+- Defines "validation result state". Observed: the previous state reaches the action in the
+  hidden field `$ACTION_1:1` as plain JSON, so it is untrusted input; the book does not use
+  the term "bound argument", which stays with 3.6.7. `permalink` was not run.
+
+## 2026-12-11 — Section 3.6.6
+
+- New fixture files in `examples/3.6/actions-app`: `app/pending/` (slow action, `SubmitButton`,
+  `SameComponentForm`, page), `browser-pending.mjs`, `probe-pending.sh`, and
+  `examples/3.6/broken/status-in-server.tsx` (copied in as a temporary route by the probe,
+  which rebuilds the good app afterwards). Output in `examples/3.6/pending-probe-output.txt`
+  (the elapsed time of the JavaScript-off post varies).
+- `useFormStatus` is owned by 2.8.4 and only cross-referenced; 3.6.6 defines "pending state"
+  (glossary row) and tests the "inside a form" rule with the hook in the form's own component.
+  The `useFormStatus` reference page is not shipped in the installed docs; only `forms.md` and
+  `form.md` mention it, so the rest is from real runs. The `bound argument` stays with 3.6.7.
+
+## 2026-12-11 — Section 3.6.7
+
+- Fixture `examples/3.6/actions-app` gains `app/authz/` (store, `getSession` reading a
+  `session` cookie through `cookies()`, two actions, page) and `probe-authz.sh`; output in
+  `examples/3.6/authz-probe-output.txt`. The web-next lab has no session helper (only the
+  tenant cookie in the layout), so the fixture defines a cookie-to-session map with fixed
+  tokens and says real tokens are random (8.6).
+- "bound argument" defined here (glossary row). Observed: with `.bind` in a Server Component
+  the value is plain JSON in `$ACTION_n:1`, so it is untrusted; it was replayed with curl.
+- 3.6.3 had no literal "later in 3.6" sentence in the book (only in decisions.md); a short
+  parenthetical pointing to Section 3.6.7 was added where it discusses captured variables.
+
+## 2026-12-11 — Section 3.6.8
+
+- New fixture `examples/3.6/invalidate-app` (own package.json, `cacheComponents: true`, node_modules
+  hard-linked from actions-app; it needs a separate app because `cacheComponents` rejects the
+  `dynamic` segment config that actions-app routes use). Output in
+  `examples/3.6/invalidate-probe-output.txt` (read counts are deterministic; fresh server per run).
+- `refresh()` is owned and defined here, with "client router" and "write, then invalidate" (glossary
+  rows). Observed on 16.4.6: with JavaScript on, only `refresh()`, `updateTag` and `revalidatePath`
+  put the route in the action response; `revalidateTag(tag, "max")` does not; `refresh()` leaves
+  the `"use cache"` value stale for later requests.
+- The 3.5.5 "one more recompute" after `updateTag` reproduces only on the no-JavaScript document
+  `POST` (also `revalidateTag` shows it one request later); it does not occur with JavaScript on.
+  Cause not found (nextjs.org unreachable, source not read); 3.6.8 says so. 3.5.5 is not edited.
+
+## 2026-12-11 — Section 3.6.9
+
+- New fixture files in `examples/3.6/actions-app`: `app/outcomes/` (plain-form page for curl,
+  `typed/` Client forms with `useActionState`, `orders/[id]`, `error.tsx`, `not-found.tsx`),
+  `browser-outcomes.mjs`, `probe-outcomes.sh`; output in `examples/3.6/outcomes-probe-output.txt`
+  (identical across two runs, including the error digest). The probe strips carriage returns
+  from curl headers and wraps long browser lines so the pasted block is the full output.
+- Defines "expected error (Server Action)", "unexpected error (Server Action)", `redirect()`
+  and `notFound()` (Part plan owner 3.6). The 3.6.7 `500`s are the thrown-error path; the
+  book now says to return a result for anything a real user can reach and throw for bugs and
+  forged requests.
+- Observed and recorded, cause unknown: with JavaScript off, `notFound()` in an action served
+  Next.js's default 404 page, not the segment `not-found.tsx` (served with JavaScript on).
+  The React error code 441 text was not looked up (react.dev unreachable); the book calls it
+  a generic React error and does not quote its meaning.
+
+## 2026-12-11 — Section 3.6.10
+
+- web-next adopts Cache Components: `cacheComponents` and `partialPrefetching` both `true`
+  (3.5.2: true for a new project). The root layout is no longer `async`; the cookie read is
+  `src/ui/CurrentTenant.tsx` inside `Suspense` (rule of 3.5.7). All routes are now `◐`.
+- The 3.4.8 `loadShopData` loader and `src/products/getCartCount.ts` are deleted: the catalog
+  read is cached and static, the cart count is a per-shopper `Suspense` hole. The cart store,
+  session map (fixed tokens `tok-ana`/acme, `tok-bo`/globex, as in 3.6.7) and `getCartCount`
+  live in `src/shop/`. `zod` 4.6.7 is a web-next dependency.
+- First tests in web-next: `web-next/test/cart.test.mts` (schema and cart store only; actions
+  need a Next request context). The acme-orders `test` and `test:compiled` globs now include
+  `web-next/test`; `npm test` runs 256 tests (253 before).
+- The lab uses `revalidatePath("/catalog")`, not `refresh()`. Observed on 16.4.6 with
+  `cacheComponents: true` and `partialPrefetching: true`: `refresh()` in the action returns the
+  route (count visible in the payload) but the page kept the old count; with
+  `partialPrefetching: false` it updated. Cause not found; 3.6.8 observed `refresh()` working in
+  a fixture without `partialPrefetching`. 3.6.8 is not edited; chapter review should decide
+  whether it needs a pointer.
+- Observed and recorded, cause unknown: on a Cache Components route with Suspense holes the
+  no-JavaScript document POST answers only the streamed holes (no shell), so the browser shows
+  a blank page although the write succeeded. `export const instant = false` on the page did not
+  change it (not in the book). This contradicts the progressive-enhancement promise of 3.6.4 for
+  such routes; 3.6.10 says so, and Lab B (3.6.11), the clinic (3.6.12) and the summary need to
+  carry the caveat. Needs author attention.
+- Whether `revalidatePath("/catalog")` also recomputes the cached `getCatalog` here was not
+  measured (3.6.8 saw it do so in its fixture); 3.6.10 says so in its version box.
+
+## 2026-12-11 — Section 3.6.11
+
+- Lab B in web-next: `publishProductAction` ends with `updateTag("products")` then
+  `redirect("/catalog")`. `updateTag` chosen from the 3.6.8 runs (writer sees the write,
+  the tag covers every reader). With the redirect all three calls looked identical in
+  Chrome (the redirect's render recomputes the read); without it only `updateTag` showed
+  the product on a second tab's first reload (`revalidateTag` max was one reload late).
+  3.6.11 states both.
+- `Session` gains `role: "staff" | "shopper"` (ana staff, bo shopper) and `canPublish`;
+  `listProducts` is now an in-memory store with `addProduct`; the catalog is global, not
+  per tenant (as before). Publish success is a redirect, so `PublishState` has no
+  success member. `SubmitButton` got an optional `pendingLabel` (default unchanged).
+  `npm test` runs 261 tests (256 before).
+- Blank no-JavaScript POST (open finding of 3.6.10), bounded experiment: the POST answers
+  200 with only the streamed holes whenever the route's prerendered shell has at least one
+  `Suspense` hole (layout `CurrentTenant` alone, or the page's cart count alone, suffices);
+  with no holes the whole document is returned. Not the cached read, not `instant = false`,
+  not `partialPrefetching`. Source not read (minified bundle); mechanism (resume without the
+  shell) is a hypothesis. `redirect()` after success is a verified workaround: 303 then a
+  full GET (documented in redirecting.md). Invalid input and refusals still answer blank
+  without JavaScript; Chapter 3.4/3.5 style fix for them is not known. 3.6.4's promise holds
+  only for routes without holes or for redirecting outcomes. 3.6.12 (clinic) and the summary
+  must carry this; 3.6.10's blank-page paragraph is not edited (the review can add a pointer).
+
+## 2026-12-11 — Section 3.6.12
+
+- New fixture `examples/3.6/clinic-app` (own package.json, `node_modules` hard-linked from
+  `actions-app`, `cacheComponents` and `partialPrefetching` true): one route per mistake and
+  `/api/state` (ground truth) and `/api/reset` route handlers. Probes and outputs listed in
+  progress.md; all re-run on 2026-12-11, none reused from earlier sections.
+- Seven mistakes, chosen from the 3.6.7 to 3.6.11 findings. The `refresh()` ignored with
+  `partialPrefetching` finding is not a clinic item: it was not re-run and its cause is
+  unknown (3.6.10 states it).
+- Request id for idempotency is minted in a Client Component after hydration (an effect) and
+  again after each completed submit, so it identifies one intended order. Minting it in
+  `useState` initialiser was not tried (risk of a hydration mismatch on the SSR value).
+  The server claims the id before the first `await`; a real system adds a unique constraint.
+- Observed (not in the book): a no-JavaScript POST to the plain `raiseBroken` form answered a
+  page showing the new price (100) while the next GET still showed the cached 0; the clinic
+  therefore demonstrates mistake 1 with JavaScript on in Chrome, where the page stays at 0.
+- `check-refs` reports 2 broken references that predate this section (3.6.7 cites Sections
+  8.6 and 8.10, which do not exist yet); 3.6.12 adds only a forward reference to Chapter 7.3.
+
+
+## 2026-12-11 — Section 3.6.13
+
+- Exercises are starters in `examples/3.6/exercises/` (`ex-validate`, `ex-authorise`,
+  `ex-idempotent`, `ex-invalidate`, `ex-redirect` as `.mts`, `ex-pending.tsx`), each with a
+  `*.test.*` that imports the reader's file, or the solution in `examples/3.6/solutions/` when
+  `SOLUTION=1`. The Answer Key (3.6.15) copies the solutions from there. Output in
+  `examples/3.6/exercises-output.txt`.
+- Actions cannot run outside Next.js, so the exercise actions take `updateTag`/`refresh`/
+  `redirect`/`getSession` as parameters and the tests use fakes (the fake `redirect` throws, as
+  the real one does, 3.6.9). Verification is therefore of the logic, not of `next start`; the
+  section says so in a `::: version` callout.
+- `ex-invalidate`: `raisePriceAction` -> `updateTag("price")`; `saveNoteAction` (uncached read)
+  -> `refresh()`, which is already right in the starter. `ex-pending` uses happy-dom and React
+  `act`, pending state observed there, not in Chrome.
+- Root `tsconfig.json` (read by tsx) and `examples/tsconfig.react.json` now also include
+  `examples/3.6/exercises/*` and `examples/3.6/solutions/*` (needed for the JSX test).
+
+## 2026-12-11 — Section 3.6.14
+
+- Interview and quiz share one file (`3.6.14-interview-quiz.md`) as the outline lists; questions
+  only, answers drafted in `course/plans/answers-3.6.14.md` for the 3.6.15 Answer Key.
+- One run was added, `examples/3.6/quiz/action-id-probe-output.txt` (3.6.2's probe re-run),
+  because the 400 for an unknown Action ID had no saved output file. No broken quiz code.
+- The section is shorter than the plan (621 words against 980): questions only, no model
+  answers, so the plan's figure included answer text that now lives in 3.6.15.
+
+## 2026-12-11 — Section 3.6.15 (Answer Key)
+
+- The Answer Key answers were re-checked against the saved outputs before copying. Two
+  drafted answers changed: interview 7 claimed that without a redirect only `updateTag`
+  showed the new product on a second tab's first reload; lab-publish-probe-output.txt
+  ran only `updateTag` and `revalidateTag` "max" without it, so the answer now says
+  `revalidatePath` was not run that way. Interview 12 said a `Date` and `Set` "arrived
+  as values"; the probe printed ISO text and `["a"]`, so the answer says they arrived
+  without claiming their runtime type. Interview 6 now quotes the page text exactly
+  ("Could not save the order").
+- Answers are condensed to fit the 3.6.15 ceiling (682 words, headings included); each
+  keeps its cited saved file in 3.6.14's plan history (git), not in the book.
+- Solution `ex-validate.mts` was re-wrapped (one line over 90 columns); behaviour
+  unchanged, `SOLUTION=1` tests pass.
+- 3.6.7 cited Sections 8.6 and 8.10; Part 08 numbers chapters only, so both now read
+  "Chapter 8.6" and "Chapter 8.10".
+- `course/plans/answers-3.6.14.md` deleted; its content lives in 3.6.15.
+
+## 2026-12-11 — Chapter 3.6 review resolution (reviews/chapter-3.6.md)
+
+The author delegated the six "needs author decision" items to the orchestrator.
+
+- Decision 1 (H-1, H-2 qualifiers): kept per section, as compressed sentences, not one
+  shared callout. `refresh()` qualifier (fully dynamic fixture, `instant = false`,
+  `partialPrefetching` unset; on the `partialPrefetching: true` catalog the cart stayed
+  at 0; cause unknown) in 3.6.8 (text and version note), glossary rows `refresh()` and
+  `write, then invalidate`, cheat-sheet row, exercise 4 (text, starter comment, solution
+  comment in examples/3.6 and 3.6.15), quiz 4, interview 7 and answer 7. "Works without
+  JavaScript" qualifier ("on a route without `Suspense` holes", pointing to Sections
+  3.6.10 and 3.6.11) in 3.6.1 objective 2, 3.6.4 (new paragraph after the "page still
+  read 0" paragraph), 3.6.5, 3.6.9, the glossary rows `progressive enhancement (Next.js
+  sense)`, `form action (Next.js sense)`, `validation result state` and `expected error
+  (Server Action)`, the cheat-sheet intro and interview answer 4. 3.6.10 now points
+  forward ("Section 3.6.11 fixes the success case only"). Optional pointers added to the
+  closed Section 3.5.5 (+14 words; Chapter 3.5 prose 6,973, still within 5,500-7,000).
+- Decision 2 (interview answers): answers 1 to 7, 9 and 11 were expanded moderately;
+  8, 10 and 12 stay short. The chapter total (6,947 prose words) is the limit, so the
+  plan target of 3.6.15 was raised from 620 to 710 words (ceiling 781, was 682) in
+  course/plans/chapter-3.6.md. Section 3.6.15 now has 781 words, headings included.
+- Decision 3 (orphan file): `grep -r AddToCartButton` found no import under
+  acme-orders/web-next (only the file itself and the history in Section 3.2.7), so
+  `src/ui/AddToCartButton.tsx` was deleted; tests (261), `npm run typecheck` and
+  `npm run build:web-next` stay green. Section 3.6.10 says that `/cart` stays a
+  placeholder until a later chapter and that the file is deleted. No feature added.
+- Decision 4 (probes): examples/3.6/probe-lib.sh holds `wait_for` (every wait loop gives
+  up after 90 s) and `build_quiet`; every probe sources it and builds before starting a
+  server, so none depends on another's leftovers (clinic probes through clinic-lib.sh).
+  probe-publish.sh now prints `# run N:` titles and carries its own `sed` edits (the
+  printed, non-cumulative `sed` chain in 3.6.11 is gone; the book shows the script's
+  edits). The `refresh()` variants moved to the new probe-refresh.sh, which also edits the
+  `{ revalidatePath, updateTag }` import that 3.6.11 introduced. Every probe was re-run
+  and its saved output file refreshed: seam (untruncated error text, `fold -s -w 88`, new
+  IDs), authz (new bound-id hash), pending (1.6 s), outcomes (new digest 4050177496 and a
+  `notFound()`-inside-`try` run), lab-cart (route table now lists `/backoffice/publish`;
+  261 tests), lab-cart-refresh (new file), lab-publish; the rest were byte-identical.
+- Decision 5: Chrome for Testing 158.0.8127.36 and Playwright 1.63.0 added to
+  course/versions.md as tool rows with the commands that printed them.
+- Decision 6: the 3.6.15 cheat sheet stays a table. House precedent: 3.5.14 uses a
+  `Question | Answer | Where it lives` table for its cheat sheet.
+- M-1: the 3.6.11 rationale now states what was measured (all three calls gave the
+  writer the mug with the redirect, the cause inferred from Section 3.6.8; without the
+  redirect `updateTag` gave the second tab the mug and `revalidateTag` "max" did not;
+  `revalidatePath` was not run that way, so the "only `updateTag`" claim is not made).
+- M-2: further reading uses `getting-started/mutating-data`, `guides/server-actions`,
+  `guides/forms`, the two react.dev hook pages and four API pages, all links the installed
+  docs themselves use. Stated in the book: none was fetched (nextjs.org and react.dev
+  were blocked by the session network).
+- M-4 and M-5: `notFound()` inside `try` was run (fixture action `openTrapped`, form
+  `trapnf`): `200`, and the `catch` ran. 3.6.15 now says claims come from runs or from the
+  shipped docs named below.
+- M-8: 3.6.5 shows the whole `schema.ts`; 3.6.6 shows `slowAdd` and `SameComponentForm`;
+  3.6.9 shows `placeOrder`, `placeTrapped`, `refuseTyped`, `refuseThrown` and
+  `openTrapped` (code is not counted in the word ceilings).
+- Chapter 3.6 prose: 6,947 words; all sections at or under their ceilings (3.6.15
+  against the raised one).

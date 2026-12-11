@@ -1,0 +1,22 @@
+$ curl -s localhost:3164/forms > forms.html
+$ grep -oE '<(form|input|button)[^>]*>' forms.html | sed -E -f show-tags.sed
+<form action="" encType="multipart/form-data" method="POST">
+<input type="hidden" name="$ACTION_ID_..."/>
+<input name="sku" value="MUG-01"/>
+<button type="submit">
+<button type="submit" name="$ACTION_ID_..." formAction="">
+<form action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)">
+<input name="note" value="hello"/>
+<button type="submit">
+$ node browser-probe.mjs
+browser: 158.0.8127.36
+-- JavaScript off: Add
+POST document -> 200 | Cart lines: 1
+-- JavaScript off: Remove last
+POST document -> 200 | Cart lines: 0
+-- JavaScript off: Log note (local function)
+POSTs sent: 0
+-- JavaScript on: Add
+POST fetch, Next-Action header -> 200 | Cart lines: 0
+same document: true
+after reload: Cart lines: 1

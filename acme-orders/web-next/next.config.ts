@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  cacheComponents: false,
+  cacheComponents: true,
+  partialPrefetching: true,
   turbopack: { root: import.meta.dirname },
 };
 

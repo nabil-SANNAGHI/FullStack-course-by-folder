@@ -1,0 +1,22 @@
+# 1. a write with no invalidation
+$ node examples/3.6/clinic-app/browser-silent.mjs
+browser: 158.0.8127.36
+page at load: price 0
+broken: page after click price 0; after reload price 0; server price 100
+fixed: page after click price 200; after reload price 200; server price 200
+# 2. redirect() inside try
+# redirect inside try
+$ curl -si -F '$ACTION_ID_...=' localhost:3200/trap \
+    | grep -iE '^(HTTP|location)'
+HTTP/1.1 200 OK
+$ curl -s localhost:3200/api/state
+{"price":200,"orders":["o-1"],"charges":[],"products":["mug-01","pen-02"]}
+# redirect after try
+$ curl -si -F '$ACTION_ID_...=' localhost:3200/trap \
+    | grep -iE '^(HTTP|location)'
+HTTP/1.1 303 See Other
+Location: /trap/done
+$ curl -s localhost:3200/api/state
+{"price":200,"orders":["o-1","o-2"],"charges":[],"products":["mug-01","pen-02"]}
+$ grep -E '^(placeTrapped|placeFixed)' server.log
+placeTrapped: catch block ran

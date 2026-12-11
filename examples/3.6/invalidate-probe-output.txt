@@ -1,0 +1,41 @@
+$ node browser-invalidate.mjs "write only"
+POST 200, route in response: false, extra router GETs: 0
+after click: cached price 100 (read 1) | live price 100
+request 1 later: cached price 100 (read 1) | live price 101
+request 2 later: cached price 100 (read 1) | live price 101
+$ node browser-invalidate.mjs "refresh"
+POST 200, route in response: true, extra router GETs: 0
+after click: cached price 100 (read 1) | live price 101
+request 1 later: cached price 100 (read 1) | live price 101
+request 2 later: cached price 100 (read 1) | live price 101
+$ node browser-invalidate.mjs "updateTag"
+POST 200, route in response: true, extra router GETs: 0
+after click: cached price 101 (read 2) | live price 101
+request 1 later: cached price 101 (read 2) | live price 101
+request 2 later: cached price 101 (read 2) | live price 101
+$ node browser-invalidate.mjs "revalidateTag max"
+POST 200, route in response: false, extra router GETs: 0
+after click: cached price 100 (read 1) | live price 100
+request 1 later: cached price 100 (read 1) | live price 101
+request 2 later: cached price 101 (read 2) | live price 101
+$ node browser-invalidate.mjs "revalidatePath"
+POST 200, route in response: true, extra router GETs: 0
+after click: cached price 101 (read 2) | live price 101
+request 1 later: cached price 101 (read 2) | live price 101
+request 2 later: cached price 101 (read 2) | live price 101
+$ node browser-invalidate.mjs "updateTag" js-off
+after click: cached price 101 (read 2) | live price 101
+request 1 later: cached price 101 (read 3) | live price 101
+request 2 later: cached price 101 (read 3) | live price 101
+server log:
+cached read 1 computed
+cached read 2 computed
+cached read 3 computed
+$ node browser-invalidate.mjs "revalidateTag max" js-off
+after click: cached price 101 (read 2) | live price 101
+request 1 later: cached price 101 (read 2) | live price 101
+request 2 later: cached price 101 (read 3) | live price 101
+server log:
+cached read 1 computed
+cached read 2 computed
+cached read 3 computed

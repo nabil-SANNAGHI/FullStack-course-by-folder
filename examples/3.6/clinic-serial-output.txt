@@ -1,0 +1,23 @@
+# 7. a returned value that cannot be serialised
+$ node examples/3.6/clinic-app/browser-serial.mjs
+browser: 158.0.8127.36
+okValue: got {"at":"1970-01-01T00:00:00.000Z","tags":["a"]}
+badFunction: threw Minified React error #441; visit https://react.dev/errors/441 for
+the full message or use the non-minified dev environment for full errors and additional
+helpful warnings.
+badClass: threw Minified React error #441; visit https://react.dev/errors/441 for the
+full message or use the non-minified dev environment for full errors and additional
+helpful warnings.
+$ grep Error server.log
+⨯ Error: Functions cannot be passed directly to Client Components unless you
+explicitly expose it by marking it with "use server". Or maybe you meant to call this
+function rather than return it.
+⨯ Error: Only plain objects, and a few built-ins, can be passed to Client Components
+from Server Components. Classes or null prototypes are not supported.
+# 7. a non-async export from a "use server" file
+$ npm run build
+Error: Turbopack build failed with 2 errors:
+./app/broken-sync/sync-export.ts:4:1
+Error: Only async functions are allowed to be exported in a "use server" file.
+./app/broken-sync/page.tsx:2:1
+Error: Export price doesn't exist in target module
