@@ -1,6 +1,6 @@
 # Progress
 
-Next: Part 03 / 3.6 (Parts 01 and 02 are complete)
+Next: Part 03 / 3.6.2 (Parts 01 and 02 are complete)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-11 | 3.6.1 | book/03-nextjs/3.6.01-why-this-matters.md | Chapter heading, version box (Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, Node.js 26.14.0; facts from the docs shipped in acme-orders/web-next/node_modules/next/dist/docs, 07-mutating-data.md, read 2026-12-11, nextjs.org unreachable), scenario (the 3.2.7 button count that resets on navigation), 6 objectives, prerequisites (3.2.4, 3.5.5, 2.8.3, 2.8.4); outline section list for 3.6 added from the approved plan (15 sections as in the plan; 14 holds interview and quiz, 15 holds summary, cheat sheet and answer key); 361 prose words (plan 330, ceiling 363); no terms, no examples; check-book ok, check-refs 0 broken |
 | 2026-12-04 | 3.1.1 | book/03-nextjs/3.1.01-why-this-matters.md | Chapter heading, version box (Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, Node 26.13.1; project-structure and release-notes references fetched 2026-12-04), scenario (Pages Router vs three concrete needs: new landing, streamed staff view, hidden /admin/*), 6 objectives, prerequisites (Part 02 2.1, 2.5, 2.7); 582 prose words (plan target 400; over by design to cover the cross-reference list); no terms, no examples |
 | 2026-12-04 | 3.1.2 | book/03-nextjs/3.1.02-app-router.md | App Router defined (stable since 13.4), file-convention table, hello app (page/layout/loading/not-found) built with next 16.4.6, route table and curl HTML pasted, index.tsx variation (route silently disappears, no build error), trade-offs; 768 prose words (budget 700); examples/3.1/hello, examples/3.1/broken/missing-page; terms: App Router (Next.js sense), page.tsx, layout.tsx, loading.tsx, error.tsx, not-found.tsx |
 | 2026-12-04 | 3.1.3 | book/03-nextjs/3.1.03-route-segments-and-layouts.md | Route segment/nested layout/root layout definitions; layouts app (root + blog layout) build table, data-layout curl order, client navigation state preservation; broken/no-html: build passes and Next injects `<html lang="en">` (version callout); 697 prose words (budget 700); examples/3.1/layouts, examples/3.1/broken/no-html; terms: route segment, nested layout, root layout |
@@ -470,7 +471,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.3 | Layouts, Loading, Error & Not-Found UI | complete |
 | 3.4 | Data Fetching & Rendering Strategies | complete |
 | 3.5 | Caching: Cache Components, "use cache" & Revalidation | complete |
-| 3.6 | Server Actions & Mutations | not started |
+| 3.6 | Server Actions & Mutations | in progress |
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | not started |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | not started |
 | 3.9 | Metadata, SEO, Internationalization, Images & Fonts | not started |

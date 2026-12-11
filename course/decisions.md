@@ -6839,3 +6839,14 @@ named in the text; every behaviour claim below was also observed with `next buil
    fully re-sorted alphabetically (rows unchanged); draft mode forward reference fixed (see 1);
    3.1.7 now points at Chapter 3.6 for input validation, 3.1.8 at Chapter 3.11 for secrets;
    web-next/`web/src/domain` note added to the plan (see 2).
+
+## 2026-12-11 — Section 3.6.1 and the Chapter 3.6 outline list
+
+- course/outline.md gets the 15-section list of Chapter 3.6 exactly as in the approved
+  course/plans/chapter-3.6.md (rows 14 and 15 combine interview with quiz and summary with
+  answer key, because the plan budgets them as one section each); file names
+  3.6.02-what-is-a-server-action.md ... 3.6.15-summary-answer-key.md.
+- 3.6.1 defines no glossary term. It names Server Action ahead of its definition in
+  Section 3.6.2 only as the chapter topic; React Server Function was already defined in 3.2.4.
+- nextjs.org was unreachable; the version box cites the documentation shipped in
+  acme-orders/web-next/node_modules/next/dist/docs (Next.js 16.4.6) and says so.

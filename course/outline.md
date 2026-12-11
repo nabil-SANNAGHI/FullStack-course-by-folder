@@ -428,6 +428,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.5.14 Summary, cheat sheet and further reading (summary) -> 3.5.14-summary.md
   - 3.5.15 Answer Key (answer key) -> 3.5.15-answer-key.md
 - 3.6 Server Actions & Mutations
+  - 3.6.1 Why this matters, objectives and prerequisites -> 3.6.01-why-this-matters.md
+  - 3.6.2 What a Server Action is (core) -> 3.6.02-what-is-a-server-action.md
+  - 3.6.3 `"use server"` and the client/server seam (core) -> 3.6.03-use-server.md
+  - 3.6.4 Form actions and progressive enhancement (core) -> 3.6.04-form-actions.md
+  - 3.6.5 `useActionState`: validation results (core) -> 3.6.05-use-action-state.md
+  - 3.6.6 `useFormStatus` and pending UI (core) -> 3.6.06-use-form-status.md
+  - 3.6.7 Authorisation inside the action (core) -> 3.6.07-authorisation.md
+  - 3.6.8 Write, then invalidate (core) -> 3.6.08-write-then-invalidate.md
+  - 3.6.9 Errors, redirects and `notFound` in actions (core) -> 3.6.09-errors-redirects.md
+  - 3.6.10 Guided lab: the cart action in `web-next` (guided lab) -> 3.6.10-lab-cart-action.md
+  - 3.6.11 Guided lab: publishing a product and invalidating (guided lab) -> 3.6.11-lab-publish.md
+  - 3.6.12 Common mistakes and debugging clinic (debugging clinic) -> 3.6.12-common-mistakes.md
+  - 3.6.13 Exercises (exercises) -> 3.6.13-exercises.md
+  - 3.6.14 Interview questions and self-check quiz (interview) -> 3.6.14-interview-quiz.md
+  - 3.6.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.6.15-summary-answer-key.md
 - 3.7 Route Handlers & Backend-for-Frontend Patterns
 - 3.8 Proxy (Middleware), Authentication & Multi-Tenant Routing
 - 3.9 Metadata, SEO, Internationalization, Images & Fonts
