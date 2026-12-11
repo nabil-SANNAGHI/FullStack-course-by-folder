@@ -7298,3 +7298,9 @@ The author delegated the six "needs author decision" items to the orchestrator.
 - 3.7.9 prose is 439 words incl. headings (target 400, ceiling 440); chapter total 3,932.
 - The 3.7.11 lab can reuse `orders.ts` and the two routes; its `src/api/orders.ts` and
   `src/orders/orderStore.ts` names come from the chapter plan.
+
+## 2026-12-11 Chapter 3.7: header name is `Idempotency-Key` (orchestrator)
+
+Section 3.7.9 teaches `Idempotency-Key`; the Part 03 plan's 3.8 lab row said
+`x-idempotency-key`. Decision: the whole of Part 03 uses `Idempotency-Key`. The 3.8
+lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
