@@ -6916,3 +6916,15 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
   (glossary row) and tests the "inside a form" rule with the hook in the form's own component.
   The `useFormStatus` reference page is not shipped in the installed docs; only `forms.md` and
   `form.md` mention it, so the rest is from real runs. The `bound argument` stays with 3.6.7.
+
+## 2026-12-11 — Section 3.6.7
+
+- Fixture `examples/3.6/actions-app` gains `app/authz/` (store, `getSession` reading a
+  `session` cookie through `cookies()`, two actions, page) and `probe-authz.sh`; output in
+  `examples/3.6/authz-probe-output.txt`. The web-next lab has no session helper (only the
+  tenant cookie in the layout), so the fixture defines a cookie-to-session map with fixed
+  tokens and says real tokens are random (8.6).
+- "bound argument" defined here (glossary row). Observed: with `.bind` in a Server Component
+  the value is plain JSON in `$ACTION_n:1`, so it is untrusted; it was replayed with curl.
+- 3.6.3 had no literal "later in 3.6" sentence in the book (only in decisions.md); a short
+  parenthetical pointing to Section 3.6.7 was added where it discusses captured variables.
