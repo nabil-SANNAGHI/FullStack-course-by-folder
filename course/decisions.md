@@ -6884,3 +6884,12 @@ named in the text; every behaviour claim below was also observed with `next buil
   `POST` returns a whole document and so shows the new state. 3.6.8 must show the fix
   (`refresh()`, `updateTag`, `revalidatePath`) and re-run this with the JavaScript-on browser.
 - Bound arguments (`.bind`) have no section in the approved plan; not covered in 3.6.4.
+
+## 2026-12-11 Chapter 3.6: where "bound argument" is taught (orchestrator)
+
+The Part plan gives "bound argument" (`.bind` on a Server Action) to Chapter 3.6, but
+the approved chapter plan has no section for it and 3.6.3 deferred it "later in 3.6".
+Decision: Section 3.6.7 (authorisation inside the action) owns it, because the point
+to teach is that a bound value travels through the client and must be treated as
+untrusted input. Section 3.6.8 reuses it. The writer of 3.6.7 must define it there and
+add the glossary row; the chapter review checks the forward reference in 3.6.3.
