@@ -7046,3 +7046,12 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
   `act`, pending state observed there, not in Chrome.
 - Root `tsconfig.json` (read by tsx) and `examples/tsconfig.react.json` now also include
   `examples/3.6/exercises/*` and `examples/3.6/solutions/*` (needed for the JSX test).
+
+## 2026-12-11 — Section 3.6.14
+
+- Interview and quiz share one file (`3.6.14-interview-quiz.md`) as the outline lists; questions
+  only, answers drafted in `course/plans/answers-3.6.14.md` for the 3.6.15 Answer Key.
+- One run was added, `examples/3.6/quiz/action-id-probe-output.txt` (3.6.2's probe re-run),
+  because the 400 for an unknown Action ID had no saved output file. No broken quiz code.
+- The section is shorter than the plan (621 words against 980): questions only, no model
+  answers, so the plan's figure included answer text that now lives in 3.6.15.

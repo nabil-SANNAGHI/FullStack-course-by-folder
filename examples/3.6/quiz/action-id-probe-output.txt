@@ -1,0 +1,12 @@
+$ curl -s localhost:3160/
+data-lines="0"
+<form action="" encType="multipart/form-data" method="POST">
+$ACTION_ID_40da9b00d8a...
+$ curl -s -w ' %{http_code}' -F '$ACTION_ID_...=' -F sku=MUG-01 localhost:3160/
+data-lines="1" 200 
+$ curl -s localhost:3160/
+data-lines="1"
+$ curl -s -o /dev/null -w '%{http_code}' -F '$ACTION_ID_deadbeef=' localhost:3160/
+400
+$ grep addToCart server.log
+addToCart ran on the server: MUG-01
