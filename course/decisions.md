@@ -7390,3 +7390,15 @@ lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
   must list all six, re-run with `SOLUTION=1`, and note that the starters fail 26 of 37
   tests). Section 3.7.15's plan row for the exercises list differs from this list.
 - 3.7.13 prose is 230 words incl. headings (plan 210, ceiling 231); chapter total 5,448.
+
+## 2026-12-11 — Section 3.7.14 choices
+
+- Questions only (12 interview, 9 quiz); the answers draft is `course/plans/answers-3.7.14.md`
+  and the 3.7.15 writer copies it, then deletes it. Every quiz item reuses an existing
+  saved output, so no `examples/3.7/quiz/` folder was created.
+- Section 3.7.12 says the tagged-read fix was "not re-run here"; 3.7.5 did run it
+  (`tagged` in `get-probe-output.txt`). The answers draft cites 3.7.5.
+- 3.7.14 prose is 578 words incl. headings (the plan's 960 included answers); chapter total
+  6,026, leaving 974 words for 3.7.15 under the 7,000 cap. The 21 answers plus six
+  exercise solutions will not fit in 974 prose words unless the Answer Key's code and
+  quoted output count as code; the 3.7.15 writer or orchestrator must budget this.
