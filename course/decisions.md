@@ -6942,3 +6942,20 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
 - The 3.5.5 "one more recompute" after `updateTag` reproduces only on the no-JavaScript document
   `POST` (also `revalidateTag` shows it one request later); it does not occur with JavaScript on.
   Cause not found (nextjs.org unreachable, source not read); 3.6.8 says so. 3.5.5 is not edited.
+
+## 2026-12-11 — Section 3.6.9
+
+- New fixture files in `examples/3.6/actions-app`: `app/outcomes/` (plain-form page for curl,
+  `typed/` Client forms with `useActionState`, `orders/[id]`, `error.tsx`, `not-found.tsx`),
+  `browser-outcomes.mjs`, `probe-outcomes.sh`; output in `examples/3.6/outcomes-probe-output.txt`
+  (identical across two runs, including the error digest). The probe strips carriage returns
+  from curl headers and wraps long browser lines so the pasted block is the full output.
+- Defines "expected error (Server Action)", "unexpected error (Server Action)", `redirect()`
+  and `notFound()` (Part plan owner 3.6). The 3.6.7 `500`s are the thrown-error path; the
+  book now says to return a result for anything a real user can reach and throw for bugs and
+  forged requests.
+- Observed and recorded, cause unknown: with JavaScript off, `notFound()` in an action served
+  Next.js's default 404 page, not the segment `not-found.tsx` (served with JavaScript on).
+  The React error code 441 text was not looked up (react.dev unreachable); the book calls it
+  a generic React error and does not quote its meaning.
+

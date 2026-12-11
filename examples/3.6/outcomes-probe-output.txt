@@ -1,0 +1,104 @@
+$ curl -i -F ... localhost:3181/outcomes   # form "place", then "missing"
+HTTP/1.1 303 See Other
+Location: /outcomes/orders/o-2
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8
+0
+$ curl -i -F ... localhost:3181/outcomes   # form "boom", then "thrown"
+HTTP/1.1 500 Internal Server Error
+Content-Type: text/plain
+Internal Server Error
+HTTP/1.1 500 Internal Server Error
+Content-Type: text/plain
+Internal Server Error
+$ node browser-outcomes.mjs
+browser: 158.0.8127.36
+JavaScript on, typed form, SKU empty
+  POST fetch 200 (text/x-component)
+  now /outcomes/typed, same document true, history entries added 0
+  shows: Place | SKU is required | Place (redirect in try) | Refuse by returning
+JavaScript on, typed form, SKU FAIL
+  POST fetch 200 (text/x-component)
+  now /outcomes/typed, same document true, history entries added 0
+  shows: Place | Could not save the order | Place (redirect in try) | Refuse by
+    returning
+JavaScript on, typed form, SKU MUG-05
+  POST fetch 200 (/outcomes/orders/o-3;push)
+  now /outcomes/orders/o-3, same document true, history entries added 1
+  shows: Order o-3: MUG-05
+JavaScript on, redirect inside try
+  POST fetch 200 (text/x-component)
+  now /outcomes/typed, same document true, history entries added 0
+  shows: Place | Place (redirect in try) | Could not save the order | Refuse by
+    returning
+JavaScript on, refusal returned
+  POST fetch 200 (text/x-component)
+  now /outcomes/typed, same document true, history entries added 0
+  shows: Place | Place (redirect in try) | Refuse by returning | Sign in first
+JavaScript on, notFound() in the action
+  POST fetch 404 (text/x-component)
+  now /outcomes, same document true, history entries added 0
+  shows: Outcomes: not found
+JavaScript on, action throws
+  POST fetch 500 (text/x-component)
+  now /outcomes, same document true, history entries added 0
+  shows: Error boundary | message: Minified React error #441; visit
+    https://react.dev/errors/441 for the full message or use the non-minified dev
+    environment for full errors and additional helpful warnings. | digest: 2483585599
+JavaScript off, typed form, SKU empty
+  POST document 200 (text/html; charset=utf-8)
+  now /outcomes/typed
+  shows: Place | SKU is required | Place (redirect in try) | Refuse by returning
+JavaScript off, typed form, SKU FAIL
+  POST document 200 (text/html; charset=utf-8)
+  now /outcomes/typed
+  shows: Place | Could not save the order | Place (redirect in try) | Refuse by
+    returning
+JavaScript off, typed form, SKU MUG-05
+  POST document 303 (/outcomes/orders/o-5)
+  now /outcomes/orders/o-5
+  shows: Order o-5: MUG-05
+JavaScript off, redirect inside try
+  POST document 200 (text/html; charset=utf-8)
+  now /outcomes/typed
+  shows: Place | Place (redirect in try) | Could not save the order | Refuse by
+    returning
+JavaScript off, refusal returned
+  POST document 200 (text/html; charset=utf-8)
+  now /outcomes/typed
+  shows: Place | Place (redirect in try) | Refuse by returning | Sign in first
+JavaScript off, notFound() in the action
+  POST document 404 (text/html; charset=utf-8)
+  now /outcomes
+  shows: 404 | This page could not be found.
+JavaScript off, action throws
+  POST document 500 (text/plain)
+  now /outcomes
+  shows: Internal Server Error
+$ curl -s localhost:3181/outcomes   # the orders at the end
+Orders: o-1 o-2 o-3 o-4 o-5 o-6
+$ grep -E "^(place|open|boom|refuse|⨯ Error)" server.log | uniq -c
+      1 placePlain: saved o-2
+      2 openMissing: calling notFound()
+      1 boom: throwing
+      2 ⨯ Error: database connection lost
+      1 boom: throwing
+      2 ⨯ Error: database connection lost
+      1 refuseThrown: refused, no session
+      2 ⨯ Error: Unauthorized
+      1 refuseThrown: refused, no session
+      2 ⨯ Error: Unauthorized
+      1 placeOrder: saved o-3
+      1 placeTrapped: saved o-4
+      1 placeTrapped: catch block ran
+      1 refuseTyped: refused, no session
+      1 openMissing: calling notFound()
+      1 boom: throwing
+      1 ⨯ Error: database connection lost
+      1 placeOrder: saved o-5
+      1 placeTrapped: saved o-6
+      1 placeTrapped: catch block ran
+      1 refuseTyped: refused, no session
+      1 openMissing: calling notFound()
+      1 boom: throwing
+      2 ⨯ Error: database connection lost
