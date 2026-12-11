@@ -1,0 +1,63 @@
+$ npx tsc --noEmit
+exit: 0
+$ npx tsx --test --test-reporter=spec test/lines.test.ts |
+  sed 's/ ([0-9.]*ms)//' | grep -E '^(✔|✖|ℹ (tests|pass|fail))'
+✔ no cookie gives 401 before the body is read
+✔ malformed JSON gives 400 invalid_json
+✔ a bad field gives 400 with field messages
+✔ another tenant gives 403 and an unknown sku 404
+✔ a good body gives 201 and the parsed line
+✔ a thrown failure gives a generic 500 body
+✔ the core function runs with plain arguments
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+exit: 0
+$ npx tsx --test --test-reporter=spec test/outside.test.ts |
+  grep -E '^(cookies|cacheTag)|^ℹ (pass|fail)'
+cookies(): `cookies` was called outside a request scope.
+cacheTag(): `cacheTag()` is only available with the `cacheComponents` config.
+ℹ pass 2
+ℹ fail 0
+exit: 0
+$ npm run build   # route table only
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/hello
+├ ƒ /api/lines
+└ ƒ /api/naive
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/lines -b session=tok-ana -d '{'
+{"error":{"code":"invalid_json","message":"The body is not valid JSON."}} 400
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/lines -b session=tok-ana \
+  -d '{"tenant":"acme","sku":"x","quantity":0}'
+{"error":{"code":"invalid_body","message":"The body has invalid
+fields.","fields":{"sku":["Choose a product."],"quantity":["Order at least 1."]}}} 400
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/lines -b session=tok-ana \
+  -d '{"tenant":"acme","sku":"tea-01","quantity":2}'
+{"tenant":"acme","sku":"tea-01","quantity":2} 201
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/lines -d '{}'
+{"error":{"code":"unauthorized","message":"Sign in first."}} 401
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/lines -b session=tok-ana \
+  -d '{"tenant":"globex","sku":"tea-01","quantity":1}'
+{"error":{"code":"forbidden","message":"Not your tenant."}} 403
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/lines -b session=tok-ana \
+  -d '{"tenant":"acme","sku":"zzz-99","quantity":1}'
+{"error":{"code":"not_found","message":"No product zzz-99."}} 404
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/lines -b session=tok-ana \
+  -d '{"tenant":"acme","sku":"down-00","quantity":1}'
+{"error":{"code":"internal","message":"Something went wrong."}} 500
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/naive -d '{'
+ 500
+$ curl -s -w ' %{http_code}\n' localhost:3174/api/naive \
+  -d '{"tenant":"acme","sku":"down-00","quantity":1}'
+ 500
+$ grep -E 'SyntaxError|ECONNREFUSED' server.log
+lines: unexpected failure Error: connect ECONNREFUSED 10.0.0.5:5432
+⨯ SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+⨯ Error: connect ECONNREFUSED 10.0.0.5:5432

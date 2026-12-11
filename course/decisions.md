@@ -7195,3 +7195,17 @@ The author delegated the six "needs author decision" items to the orchestrator.
   read `params` (`items/[id]`, `typed/[id]`) are `ƒ`. `Number("abc")` makes `/api/items/abc`
   answer `404`. Not run: `next dev`, `request.cookies.set`, `getAll`, `delete`, `has`.
 
+
+## 2026-12-11 — Section 3.7.4 choices
+
+- Error shape for Route Handlers in this book: `{ error: { code, message, fields? } }`;
+  validation failure is `400` (stated as a convention, `422` named as the other).
+- Order of checks in a handler: `401` before the body is read, then JSON parse, schema,
+  `403`, `404`; a catch-all returns a generic `500` body and logs the real error.
+- Examples under examples/3.7/bodies/ are `.ts` (routes use the `@/` alias and `next/*`
+  imports), so the probe copies them into the handlers-app fixture and type-checks there;
+  they are outside `npm run typecheck:examples`. Tests run with `tsx --test` (the runner
+  of `npm test` in acme-orders); `node --test` alone was not tried on `next/server`.
+- Observed on 16.4.6: outside Next, `cookies()` rejects with "`cookies` was called outside
+  a request scope." and `cacheTag()` throws "`cacheTag()` is only available with the
+  `cacheComponents` config." (the plan's fact 13 text lacked the final period).
