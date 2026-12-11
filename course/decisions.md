@@ -7261,3 +7261,18 @@ The author delegated the six "needs author decision" items to the orchestrator.
   the plain copy was not replaced; `x-nextjs-cache` still said `HIT` on those responses
   (cause not investigated). `enable()` inside a cache scope not run.
 - 3.7.7 prose is 450 words (target 420, ceiling 462); chapter running total 2,994.
+
+## 2026-12-11 — Section 3.7.8 findings
+
+- Fixture `examples/3.7/bff/` (copied into `handlers-app` by `probe-bff.sh`, port 3178);
+  output `examples/3.7/bff-probe-output.txt` (two runs identical). The plan's fact 3 and
+  fact 12 were re-run and held: plain module store gives route 2 / page 0 and, after a
+  Chrome 158 action click, page 1 / route 2; a `globalThis` singleton gives 2 / 2, then 3 / 3.
+- The probe uses a purpose-built `store.plain.ts`/`store.shared.ts` pair rather than
+  web-next; the web-next change is 3.7.10's.
+- Glossary rows added: BFF, `shared singleton (globalThis)` (the plan left this optional).
+- `Section 3.8` is wrong form for a chapter-level pointer: used `Chapter 3.8` (check-refs).
+  Existing check-refs "broken" items (3.7.4: Section 7.1, 7.3, 8.4; 3.7.5: 9.3; 3.7.6: 7.7;
+  3.7.2/3.7.3 not listed) are earlier sections' `Section` forms for Part 07+ targets.
+- Not run and said so: `next dev`, several instances, Host-header misuse, why Next.js splits
+  module copies. 3.7.8 prose is 499 words (target 460, ceiling 506).

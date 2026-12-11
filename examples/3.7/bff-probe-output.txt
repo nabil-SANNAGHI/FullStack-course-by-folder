@@ -1,0 +1,91 @@
+$ API=localhost:3178/api
+=== store.plain.ts
+$ npm run build   # route table only
+Route (app)        Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/bump
+├ ƒ /api/count
+├ ○ /api/hello
+├ ƒ /api/overview
+├ ƒ /api/products
+├ ◐ /cart
+├ ○ /direct                1m      1h
+└ ◐ /selffetch
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ curl -sw '\n' -X POST $API/bump
+{"wrote":2}
+$ curl -sw '\n' $API/count
+{"count":2}
+$ curl -s localhost:3178/cart | grep -oP '(?<=Cart count: <!-- -->)[0-9]+'
+0
+$ node ../bff/browser-cart.mjs 3178
+before click: Cart count: 0
+action POST answered 200
+after click: Cart count: 1
+$ curl -sw '\n' $API/count
+{"count":2}
+=== store.shared.ts
+$ npm run build   # route table only
+Route (app)        Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/bump
+├ ƒ /api/count
+├ ○ /api/hello
+├ ƒ /api/overview
+├ ƒ /api/products
+├ ◐ /cart
+├ ○ /direct                1m      1h
+└ ◐ /selffetch
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ curl -sw '\n' -X POST $API/bump
+{"wrote":2}
+$ curl -sw '\n' $API/count
+{"count":2}
+$ curl -s localhost:3178/cart | grep -oP '(?<=Cart count: <!-- -->)[0-9]+'
+2
+$ node ../bff/browser-cart.mjs 3178
+before click: Cart count: 2
+action POST answered 200
+after click: Cart count: 3
+$ curl -sw '\n' $API/count
+{"count":3}
+=== self-fetch against a direct call (store.shared.ts build)
+$ curl -s localhost:3178/direct | grep -oP '(?<=direct call: <!-- -->)[0-9]+'
+2
+$ grep -c ROUTE-RAN server.log   # after /direct
+0
+$ curl -s localhost:3178/selffetch | grep -oP '(?<=self-fetch: <!-- -->)[0-9]+'
+2
+$ grep -c ROUTE-RAN server.log   # after /selffetch
+1
+=== a BFF route: aggregate, trim, keep the key
+$ curl -s -o /dev/null -w '%{http_code} %{size_download} bytes\n' $API/overview
+401 0 bytes
+$ curl -s -H 'Cookie: session=tok-ana' $API/overview
+{"products":[{"name":"Green tea","price":"4.50","inStock":true},{"name":"Ceramic
+cup","price":"12.00","inStock":false}]}
+$ curl -s -H 'Cookie: session=tok-ana' $API/overview | grep -c "$UPSTREAM_KEY"
+0
+=== the self-fetch page outside Suspense
+$ npm run build   # with app/selffetch-broken added; error lines only
+exit: 1
+Error: Route "/selffetch-broken": Next.js encountered uncached or runtime data during
+prerendering.
+  - Start the app in development mode by running `next dev`, then open
+"/selffetch-broken" in your browser to investigate the error.
+Error occurred prerendering page "/selffetch-broken". Read more:
+https://nextjs.org/docs/messages/prerender-error
+Export encountered an error on /selffetch-broken/page: /selffetch-broken, exiting the
+build.
