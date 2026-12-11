@@ -6872,3 +6872,15 @@ named in the text; every behaviour claim below was also observed with `next buil
   variable. Closure encryption is cited from the installed docs and only the absence of the
   plain value was observed; flagged in a version callout.
 
+
+## 2026-12-11 — Section 3.6.4
+
+- New fixture files in `examples/3.6/actions-app`: `app/forms/` (page, `form-actions.ts`,
+  `LocalForm.tsx`), `probe-forms.sh`, `browser-probe.mjs`, `show-tags.sed`; output in
+  `examples/3.6/forms-probe-output.txt`. The browser probe uses real Chrome through Playwright
+  (PLAYWRIGHT_DIR env var; Playwright is not a dependency of the fixture).
+- Observed fact for later sections: with JavaScript on, a Server Action that only mutates
+  returns its result and no re-rendered route (page read 0 until reload); the no-JavaScript
+  `POST` returns a whole document and so shows the new state. 3.6.8 must show the fix
+  (`refresh()`, `updateTag`, `revalidatePath`) and re-run this with the JavaScript-on browser.
+- Bound arguments (`.bind`) have no section in the approved plan; not covered in 3.6.4.
