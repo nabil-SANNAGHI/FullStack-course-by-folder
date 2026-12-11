@@ -1,6 +1,6 @@
 # Progress
 
-Next: 3.7.1 (Parts 01 and 02 are complete; Chapter 3.6 is complete; Chapter 3.7 is planned)
+Next: 3.7.2 (Parts 01 and 02 are complete; Chapter 3.6 is complete; Chapter 3.7 is in progress)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-11 | 3.7.1 | book/03-nextjs/3.7.01-why-this-matters.md | Chapter heading, version box, scenario (partner needs JSON; action call is a build-specific POST, 3.6.2), six objectives, prerequisites. 338 words incl. headings (target 320, ceiling 352). No examples, no new glossary terms; forward references to 3.7.2 and 3.7.8 only. |
 | 2026-12-11 | 3.6 review | reviews/chapter-3.6.md | Chapter 3.6 complete: all 26 findings and the 6 author-decision items resolved (see course/decisions.md, 2026-12-11 Chapter 3.6 review resolution). `refresh()` and no-JavaScript qualifiers added per section, glossary and cheat sheet; self-building probes with bounded waits (examples/3.6/probe-lib.sh); `sed` chains replaced by probe-publish.sh and probe-refresh.sh; every probe re-run and its output re-saved; `notFound()`-in-`try` run; further-reading URLs corrected; Chrome and Playwright rows in versions.md; orphan AddToCartButton.tsx deleted; interview answers expanded (3.6.15 ceiling raised to 781); chapter prose 6,947 words; acme-orders 261 tests, typecheck, build, check-book, check-refs, typecheck:examples and site tests pass. |
 | 2026-12-11 | 3.6.15 | book/03-nextjs/3.6.15-summary-answer-key.md | Summary, cheat sheet, caveats (blank no-JavaScript page on routes with Suspense holes; `refresh()` with `partialPrefetching` true; `redirect()` in `try`; untrusted bound arguments; Chrome only; untested items), further reading (nextjs.org URLs not fetched, shipped docs named), full solutions for the six exercises (examples/3.6/solutions, one line in ex-validate.mts re-wrapped to 90 columns), `SOLUTION=1` re-run 16 pass, 12 interview and 9 quiz answers copied from course/plans/answers-3.6.14.md after re-checking each against its saved file (two corrected, see decisions.md); that draft file deleted. Fixed 3.6.7 refs to Sections 8.6 and 8.10 (now Chapter 8.6 and 8.10). Prose 641 words; chapter 6,662. |
 | 2026-12-11 | 3.6.12 | book/03-nextjs/3.6.12-common-mistakes.md | Clinic, seven mistakes each run for real in new fixture examples/3.6/clinic-app (`cacheComponents` and `partialPrefetching` true; own node_modules hard-linked from actions-app; probe-silent.sh, probe-double.sh, probe-trust.sh, probe-blank.sh, probe-serial.sh with browser-*.mjs and clinic-lib.sh); outputs examples/3.6/clinic-{silent,double,trust,blank,serial}-output.txt, all re-run on 2026-12-11. Observed on 16.4.6: (1) write with no invalidation leaves the page at 0 even after reload while the server holds 100, `updateTag` fixes it; (2) `redirect()` in `try` answers 200 and the `catch` runs, outside `try` 303; (3) double click makes 2 orders, a disabled pending button 1 `POST`, two overlapping curl POSTs still 2 orders, a client-minted request id claimed before the first `await` gives 1 (2 POSTs, 1 distinct id); (4) hidden `priceCents` forged to 1 charged 1 cent, SKU lookup charged 1200; (5) guarded page, unchecked action removed a product with no cookie, checked action 500; (6) no-JS POST on a route with a Suspense hole answers no `<html>`, empty page, `redirect()` gives 303 and "Saved", no hole gives the whole page; (7) a function or class instance returned from an action fails with generic React error #441 in the browser and the real text in the server log, a non-async export from a `"use server"` file stops `next build` (Only async functions are allowed...). Not run: other browsers, `next dev`, several instances, a database constraint, `refresh()` ignored with `partialPrefetching`, a fix for invalid input without JavaScript on a route with holes. Terms: silent failure, double submit, idempotent action. Prose 394 words (plan 360, ceiling 396). |
@@ -487,7 +488,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.4 | Data Fetching & Rendering Strategies | complete |
 | 3.5 | Caching: Cache Components, "use cache" & Revalidation | complete |
 | 3.6 | Server Actions & Mutations | complete |
-| 3.7 | Route Handlers & Backend-for-Frontend Patterns | planned |
+| 3.7 | Route Handlers & Backend-for-Frontend Patterns | in progress |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | not started |
 | 3.9 | Metadata, SEO, Internationalization, Images & Fonts | not started |
 | 3.10 | Performance & Core Web Vitals | not started |
