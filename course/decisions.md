@@ -7347,3 +7347,23 @@ lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
 - Not run: `next dev`, JavaScript disabled, the failed-fetch branch of `LiveCatalog`,
   other browsers, several instances. No glossary row added (no new term).
 - 3.7.11 prose is 461 words incl. headings (target 430, ceiling 473); chapter total 4,866.
+
+## 2026-12-11 — Section 3.7.12 choices
+
+- Eight mistakes, all re-run in one probe, `examples/3.7/clinic/probe-clinic.sh` (port
+  3181, output `examples/3.7/clinic-probe-output.txt`): one build serves mistakes 1 to 6;
+  mistake 7 is `tsc`, mistake 8 and the build-time throw are two failing builds. New
+  fixture files only for what the earlier fixtures lacked (`add`, `boom-fixed`,
+  `leak-fixed`, `after-fixed`, `params/[id]`, counter plain and shared, `/direct`, a
+  self-fetch page); the rest are copied from get-caching, streams, idempotent, draft and
+  broken.
+- The route-versus-page split is shown with `curl` only (a route write, a page read) and
+  a module-load log line carrying a random copy id; no Chrome run, so the action-write
+  direction of 3.7.8 is not repeated.
+- The tagged-read fix for the frozen route is named with a pointer to 3.7.5 and flagged
+  "not re-run here" (`updateTag` needs a browser-run action). Not shown: an unguarded
+  draft-mode route and the `401`-versus-leak case (3.7.8 and 3.7.7 cover the guarded
+  forms); the book says the draft case was not run.
+- The `RouteContext` `TS2304` case and `force-static` build failure from the plan list
+  are left to 3.7.3 and 3.7.5, where they are already run; the 350-word ceiling had no room.
+- Leaked-tick count (five) and the order of two overlapping `curl` lines vary per run.
