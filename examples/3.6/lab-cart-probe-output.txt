@@ -1,0 +1,90 @@
+$ cd acme-orders
+$ npm run build:web-next 2>&1 | sed -n "/^Error: Route/,/^Learn/p" | fold -s -w 88
+Error: Route "/_not-found": Next.js encountered uncached or runtime data during
+prerendering.
+
+`fetch(...)`, `cookies()`, `headers()`, `params`, `searchParams`, or `connection()`
+accessed outside of `<Suspense>` prevents the route from being prerendered, blocking
+the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data
+access
+  - [cache] For uncached data (`fetch`, database calls): cache the access with `"use
+cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+$ npm run build:web-next | sed -n "/^Route/,\$p"
+Route (app)           Revalidate  Expire
+┌ ◐ /
+├ ◐ /_not-found
+├ ◐ /backoffice
+├ ◐ /cart
+├ ◐ /catalog                  1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+└ ◐ /staff/orders
+
+
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+
+$ grep -o "Tenant\.\.\.\|Cart: \.\.\.\|Green tea" web-next/.next/server/app/catalog.html
+Tenant...
+Cart: ...
+Green tea
+$ curl -s -H "Cookie: tenant=acme; session=tok-ana" localhost:3191/catalog \
+    | grep -o "data-cart-count=.[0-9]*."
+data-cart-count="0"
+$ node ../examples/3.6/lab-cart/browser-lab.mjs
+browser: 158.0.8127.36
+-- JavaScript on, no session
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 0
+  messages: [] []  status: [Sign in first.]
+-- JavaScript on, ana (acme)
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 0
+  messages: [Choose a product.] []  status: []
+  POST fetch 200, same document true
+  fields: sku="" quantity="0"  cart: 0
+  messages: [] [Order at least 1.]  status: []
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 2
+  messages: [] []  status: [Added 2 x tea-01.]
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 2
+  messages: [Unknown product.] []  status: []
+-- JavaScript on, ana with a globex tenant cookie
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 2
+  messages: [] []  status: [This session belongs to another tenant.]
+-- JavaScript on, pending state (POST held 800 ms)
+  during: "Adding..." disabled true
+  after: "Add to cart" disabled false
+-- JavaScript off, bo adds one item
+  POST document 200; visible text after the POST: ""
+  no POST
+  fields: sku="" quantity="1"  cart: 1
+  messages: [] []  status: []
+$ curl -s -H "Cookie: tenant=acme; session=tok-ana" localhost:3191/catalog \
+    | grep -o "data-cart-count=.[0-9]*."
+data-cart-count="3"
+$ cd web-next
+$ sed -i 's#revalidatePath("/catalog")#refresh()#' src/shop/actions.ts
+$ sed -i 's#{ revalidatePath }#{ refresh }#' src/shop/actions.ts
+$ npm run build > /dev/null && npm start -- -p 3191
+$ node ../../examples/3.6/lab-cart/browser-lab.mjs count
+browser: 158.0.8127.36
+-- JavaScript on, bo adds one item
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 0
+  messages: [] []  status: [Added 1 x tea-01.]
+$ sed -i 's#partialPrefetching: true#partialPrefetching: false#' next.config.ts
+$ npm run build > /dev/null && npm start -- -p 3191
+$ node ../../examples/3.6/lab-cart/browser-lab.mjs count
+browser: 158.0.8127.36
+-- JavaScript on, bo adds one item
+  POST fetch 200, same document true
+  fields: sku="" quantity="1"  cart: 1
+  messages: [] []  status: [Added 1 x tea-01.]

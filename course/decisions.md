@@ -6959,3 +6959,30 @@ add the glossary row; the chapter review checks the forward reference in 3.6.3.
   The React error code 441 text was not looked up (react.dev unreachable); the book calls it
   a generic React error and does not quote its meaning.
 
+## 2026-12-11 — Section 3.6.10
+
+- web-next adopts Cache Components: `cacheComponents` and `partialPrefetching` both `true`
+  (3.5.2: true for a new project). The root layout is no longer `async`; the cookie read is
+  `src/ui/CurrentTenant.tsx` inside `Suspense` (rule of 3.5.7). All routes are now `◐`.
+- The 3.4.8 `loadShopData` loader and `src/products/getCartCount.ts` are deleted: the catalog
+  read is cached and static, the cart count is a per-shopper `Suspense` hole. The cart store,
+  session map (fixed tokens `tok-ana`/acme, `tok-bo`/globex, as in 3.6.7) and `getCartCount`
+  live in `src/shop/`. `zod` 4.6.7 is a web-next dependency.
+- First tests in web-next: `web-next/test/cart.test.mts` (schema and cart store only; actions
+  need a Next request context). The acme-orders `test` and `test:compiled` globs now include
+  `web-next/test`; `npm test` runs 256 tests (253 before).
+- The lab uses `revalidatePath("/catalog")`, not `refresh()`. Observed on 16.4.6 with
+  `cacheComponents: true` and `partialPrefetching: true`: `refresh()` in the action returns the
+  route (count visible in the payload) but the page kept the old count; with
+  `partialPrefetching: false` it updated. Cause not found; 3.6.8 observed `refresh()` working in
+  a fixture without `partialPrefetching`. 3.6.8 is not edited; chapter review should decide
+  whether it needs a pointer.
+- Observed and recorded, cause unknown: on a Cache Components route with Suspense holes the
+  no-JavaScript document POST answers only the streamed holes (no shell), so the browser shows
+  a blank page although the write succeeded. `export const instant = false` on the page did not
+  change it (not in the book). This contradicts the progressive-enhancement promise of 3.6.4 for
+  such routes; 3.6.10 says so, and Lab B (3.6.11), the clinic (3.6.12) and the summary need to
+  carry the caveat. Needs author attention.
+- Whether `revalidatePath("/catalog")` also recomputes the cached `getCatalog` here was not
+  measured (3.6.8 saw it do so in its fixture); 3.6.10 says so in its version box.
+
