@@ -504,7 +504,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.5 | Caching: Cache Components, "use cache" & Revalidation | complete |
 | 3.6 | Server Actions & Mutations | complete |
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | complete |
-| 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | not started |
+| 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | planned |
 | 3.9 | Metadata, SEO, Internationalization, Images & Fonts | not started |
 | 3.10 | Performance & Core Web Vitals | not started |
 | 3.11 | Deployment, Self-Hosting & Production Security | not started |

@@ -7471,3 +7471,55 @@ The author delegated the seven "needs author decision" items to the orchestrator
   values the text declares as varying (and the `/api/orders` route row the lab-products
   probe prints at HEAD). acme-orders `npm test` 275, `npm run typecheck`, `npm run
   build:web-next`, check-book, check-refs, `npm run typecheck:examples` and site tests pass.
+
+## 2026-12-11 — Chapter 3.8 plan (approved automatically)
+
+- 15 sections (3.8.1-3.8.15), default anatomy mapping with nine core sections: 3.8.2
+  Proxy (file, function, runtime), 3.8.3 matcher, 3.8.4 `next`/rewrite/redirect/respond,
+  3.8.5 request headers and cookies, 3.8.6 order, prefetch, Server Actions and cost,
+  3.8.7 what Proxy deliberately does not run (`use cache`, `use server`, `fetch` caching),
+  3.8.8 authentication and the optimistic check, 3.8.9 Proxy is not the authorisation
+  boundary, 3.8.10 multi-tenant routing; one guided lab (3.8.11, not two: the lab is
+  one proxy file, one stub and one layout, and the saved words go to the core
+  sections), clinic 3.8.12, exercises 3.8.13, interview and quiz combined in 3.8.14,
+  summary and answer key combined in 3.8.15 (the 3.7 shape). Budget 6,890 prose words,
+  +10% section ceilings, hard cap 7,000. The Part plan budget for 3.8 is raised from
+  6,400 to 6,890 (+7.7%, inside the 10% rule).
+- Terms owned as in the Part plan: Proxy (Next.js) and `proxy.ts`, matcher,
+  `NextResponse.redirect`/`rewrite`, optimistic check, multi-tenant routing. The glossary
+  already has `Proxy` for the JavaScript object (1.3.7), so the new row is `Proxy
+  (Next.js)`. Added to the Part plan table (no glossary rows existed): `forwarded request
+  header` (3.8.5), `authentication` and `authorisation` (3.8.8, one plain sentence each,
+  depth in Chapters 8.6, 8.8 and 8.10), `session` and `session stub` (3.8.8), `secure
+  check` (3.8.8), `tenant`, `multi-tenancy`, `tenant resolution` (3.8.10).
+- Verified on Next.js 16.4.6 (scratch copy of web-next, `next build` and `next start`,
+  curl, one Chrome 158 run; 16 numbered facts in course/plans/chapter-3.8.md),
+  surprises: (1) `middleware.ts` still builds with a deprecation warning, both files fail
+  the build, `proxy.ts` exporting `middleware()` fails, and `src/proxy.ts` beside a
+  root `app/` is silently ignored; (2) `config.runtime` of any value fails the build
+  (Node.js only); (3) the shipped doc says an exact matcher pattern also matches
+  sub-paths, but `matcher: "/backoffice"` did not run for `/backoffice/publish`
+  (reported as an observation, docs differ); (4) `NextResponse.next({ headers })` put the
+  header on the client response and the page also read it (docs say client only; teach
+  `request: { headers }`); (5) a rewrite without the `request` option loses forwarded
+  headers; (6) `nextUrl.hostname` ignores the `Host` header (`localhost`), so subdomain
+  tenancy reads `headers.get("host")`; (7) with Cache Components, a layout-only
+  `redirect()` gate answers `200` with a meta refresh, the page still runs and its
+  output is in the streamed payload sent to the anonymous client; (8) a real bypass: an
+  action guarded only by a `/backoffice` prefix ran with no cookie when posted to
+  `/staff/orders`, a second page of the same route group that imports it; (9) `"use
+  cache"`, `"use server"` and `fetch` cache options have no effect in Proxy (counters
+  1,2,3,4, no error); (10) Proxy runs for prefetches and Server Action `POST`s and cannot
+  tell a prefetch (RSC headers and `_rsc` are stripped); a 150 ms proxy slowed a
+  prerendered `HIT` route from 4 ms to 155 ms.
+- Deviations from the Part plan lab row 3.8: matcher is the negative-lookahead form
+  instead of `/_shop/:path*` (no `/_shop` URL exists, route groups are not in URLs) with
+  the narrow forms taught on a fixture; header is `Idempotency-Key` (2026-12-11
+  decision); `src/auth/session.ts` holds the pure token lookup, `getSession()` and
+  `getTenant()` stay in `src/shop/session.ts`, and `getTenant()` now reads `x-tenant-id`
+  (a behaviour change to a 3.6 file; earlier probes that browse `/backoffice` without a
+  cookie are re-run in the lab and get a one-line pointer, old outputs are not
+  rewritten); extra files `src/auth/rules.ts` and a static `app/sign-in/page.tsx`
+  (no form, no `next` parameter); tests `web-next/test/proxy.test.mts`.
+- Outline gets the 15-section list for 3.8; progress.md status of 3.8 is "planned" and
+  "Next:" stays 3.8.1.
