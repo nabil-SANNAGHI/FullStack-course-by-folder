@@ -1,0 +1,130 @@
+$ export API=localhost:3181/api
+# serve the build
+$ npm run build > build.log
+$ grep -E '/api/(frozen|live)$' build.log
+├ ○ /api/frozen
+├ ƒ /api/live
+# 1. a frozen read
+$ curl -si $API/frozen | tr -d '\r' | grep -iE '^(x-nextjs-cache|cache-control)'
+x-nextjs-cache: HIT
+cache-control: s-maxage=31536000
+$ curl -sw '\n' -X POST $API/add
+{"added":"mug-03"}
+$ curl -s $API/frozen | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '; echo
+"sku":"tea-01" "sku":"cup-02"
+$ curl -s $API/live | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '; echo
+"sku":"tea-01" "sku":"cup-02" "sku":"mug-03"
+# 2. two copies of one module
+$ curl -sw '\n' -X POST $API/plain/bump
+{"wrote":1}
+$ curl -sw '\n' $API/plain/count
+{"count":1,"copy":"6b64"}
+$ curl -s localhost:3181/plain | grep -o 'page: count [0-9]*, copy [a-z0-9]*' |
+  head -1
+page: count 0, copy f4ff
+$ grep -E 'counter.plain loaded' server.log
+counter.plain loaded, copy 6b64
+counter.plain loaded, copy f4ff
+$ curl -sw '\n' -X POST $API/shared/bump
+{"wrote":1}
+$ curl -sw '\n' $API/shared/count
+{"count":1,"copy":"d4cf"}
+$ curl -s localhost:3181/shared | grep -o 'page: count [0-9]*, copy [a-z0-9]*' |
+  head -1
+page: count 1, copy d4cf
+$ grep -E 'counter.shared loaded' server.log
+counter.shared loaded, state d4cf
+counter.shared loaded, state d4cf
+# 3. a handler that throws
+$ curl -s -w ' %{http_code} bytes:%{size_download}\n' $API/boom-conn
+ 500 bytes:0
+$ grep -E 'secret detail' server.log | head -1
+⨯ Error: secret detail
+$ curl -s -w ' %{http_code}\n' $API/boom-fixed
+{"error":{"code":"internal","message":"Something went wrong."}} 500
+$ grep boom-fixed server.log
+boom-fixed: unexpected failure Error: secret detail
+# 4. a stream that outlives its client
+$ bash examples/3.7/streams/stamp.sh --max-time 1 $API/leak
+  311 ms  {"tick":1}
+  611 ms  {"tick":2}
+  912 ms  {"tick":3}
+$ grep -E 'leak tick|uncaught' server.log | head -6
+leak tick 1
+leak tick 2
+leak tick 3
+leak tick 4
+⨯ uncaughtException:  TypeError: Invalid state: Controller is already closed
+leak tick 5
+$ grep -c uncaught server.log
+5
+$ bash examples/3.7/streams/stamp.sh --max-time 1 $API/leak-fixed
+  311 ms  {"tick":1}
+  611 ms  {"tick":2}
+  911 ms  {"tick":3}
+$ grep 'fixed tick' server.log
+fixed tick 1
+fixed tick 2
+fixed tick 3
+$ grep -c uncaught server.log
+5
+# 5. an idempotency key recorded after an await
+$ curl -s -o /dev/null -w '%{http_code}\n' $API/late -b session=tok-bo \
+  -H 'Idempotency-Key: k-1' -d '{"sku":"tea-01","quantity":2}' &
+curl -s -o /dev/null -w '%{http_code}\n' $API/late -b session=tok-bo \
+  -H 'Idempotency-Key: k-1' -d '{"sku":"tea-01","quantity":2}' &
+wait
+201
+201
+$ curl -s -b session=tok-bo $API/orders | grep -o '"id":"o-[0-9]*"'
+"id":"o-1"
+"id":"o-2"
+$ curl -s -o /dev/null -w '%{http_code}\n' $API/orders -b session=tok-ana \
+  -H 'Idempotency-Key: k-1' -d '{"sku":"tea-01","quantity":2}' &
+curl -s -o /dev/null -w '%{http_code}\n' $API/orders -b session=tok-ana \
+  -H 'Idempotency-Key: k-1' -d '{"sku":"tea-01","quantity":2}' &
+wait
+200
+201
+$ curl -s -b session=tok-ana $API/orders | grep -o '"id":"o-[0-9]*"'
+"id":"o-3"
+# 6. after() in a prerendered GET
+$ grep -E 'STATIC' build.log
+STATIC-HANDLER-RUNNING
+STATIC-HANDLER-RUNNING
+STATIC-AFTER-RAN
+STATIC-AFTER-RAN
+$ curl -s -o /dev/null $API/after-static
+curl -s -o /dev/null $API/after-fixed
+$ grep -E 'STATIC|LIVE' server.log
+LIVE-HANDLER-RUNNING
+LIVE-AFTER-RAN
+# fixes that need no probe of their own
+$ curl -sw '\n' $API/params/7
+{"id":"7"}
+$ curl -s localhost:3181/direct | grep -o 'direct call: [0-9]* products' |
+  head -1
+direct call: 3 products
+# 7. params used without await
+$ npx tsc --noEmit
+app/api/noawait/[id]/route.ts(7,11): error TS2339: Property 'id' does not exist on type
+'Promise<{ id: string; }>'.
+# 8. a Server Component that fetches its own route
+$ npm run build   # with app/selffetch added; error lines only
+exit: 1
+Error: Route "/selffetch": Next.js encountered uncached or runtime data during
+prerendering.
+  - Start the app in development mode by running `next dev`, then open "/selffetch" in
+your browser to investigate the error.
+Error occurred prerendering page "/selffetch". Read more:
+https://nextjs.org/docs/messages/prerender-error
+Export encountered an error on /selffetch/page: /selffetch, exiting the build.
+# 3 (build). a throwing handler that reads nothing per request
+$ npm run build   # with app/api/boom added; error lines only
+exit: 1
+Error occurred prerendering page "/api/boom". Read more:
+https://nextjs.org/docs/messages/prerender-error
+Error: secret detail
+    at <unknown> (app/api/boom/route.ts:3:9)
+> 3 |   throw new Error("secret detail");
+Export encountered an error on /api/boom/route: /api/boom, exiting the build.

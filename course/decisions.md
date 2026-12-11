@@ -7131,3 +7131,343 @@ The author delegated the six "needs author decision" items to the orchestrator.
   `openTrapped` (code is not counted in the word ceilings).
 - Chapter 3.6 prose: 6,947 words; all sections at or under their ceilings (3.6.15
   against the raised one).
+
+## 2026-12-11 — Chapter 3.7 plan (approved automatically)
+
+- 15 sections (3.7.1-3.7.15), default anatomy mapping with eight core sections: 3.7.2
+  Route Handler, 3.7.3 `NextRequest`/`NextResponse`/`params`, 3.7.4 bodies and errors,
+  3.7.5 `GET` caching, 3.7.6 Web Streams, 3.7.7 draft mode and `after()`, 3.7.8 BFF,
+  3.7.9 idempotent `POST`; labs 3.7.10 and 3.7.11; clinic 3.7.12; exercises 3.7.13;
+  interview and quiz combined in 3.7.14; summary and answer key combined in 3.7.15 (the
+  3.6 shape). Budget 6,940 prose words, +10% section ceilings, hard cap 7,000. The Part
+  plan budget for 3.7 is raised from 6,400 to 6,940 (+8.4%, inside the 10% rule), the
+  same allowance 3.6 received.
+- Terms owned as in the Part plan: Route Handler, BFF, `NextRequest`, `NextResponse`, Web
+  Streams, draft mode. Added to the Part plan term table: `connection()` (3.7.5),
+  `after()` (3.7.7), the `RouteContext` helper (3.7.3). `idempotency key` is not defined
+  here: `idempotent action` stays with 3.6.12, HTTP semantics with 7.1, error design and
+  key lifetime with 7.3, database constraints with 6.7.
+- Verified on Next.js 16.4.6 (scratch copy of web-next, `next build` and `next start`;
+  details and the 13 numbered facts in course/plans/chapter-3.7.md), surprises:
+  (1) with Cache Components a `GET` handler that reads nothing at request time is
+  prerendered (`○`, `s-maxage=31536000`) and an in-memory read is frozen at build time;
+  (2) route-handler and page/action bundles hold separate copies of a module, so
+  module-level stores (3.6's `Map` and array) are NOT shared between a Route Handler and
+  the page or action, fixed by a `globalThis` singleton; (3) a throwing static `GET`
+  fails `next build`; (4) `after()` in a prerendered `GET` runs at build time only;
+  (5) `RouteContext` needs generated types (`TS2304` without `next typegen` or a build);
+  (6) `export const dynamic` in a route fails the build with `cacheComponents`; (7) a
+  `GET`-only file answered `OPTIONS` with `405`, not the automatic `204` the shipped
+  `route.md` describes, and a draft-mode bypass cookie value did not change across three
+  builds although `draft-mode.md` says it does (both reported as observations, not
+  resolved); (8) a Server Component that `fetch`es its own route fails the build with the
+  blocking-prerender error outside Suspense.
+- Deviations from the Part plan lab row 3.7: the catalog and cart Server Components keep
+  calling shared functions instead of `fetch`ing the new routes (surprises 2 and 8, and
+  the shipped BFF guide); a Client Component `LiveCatalog` is the real `fetch` consumer;
+  tests are `web-next/test/api.test.mts` (repository convention) not `.mjs`; 3.6's
+  in-memory stores move onto a `globalThis` singleton in the 3.7.10 lab (no signature
+  change, chapter 3.6 text not edited).
+- Outline gets the 15-section list for 3.7; progress.md status of 3.7 is "planned" and
+  "Next:" stays 3.7.1.
+
+## 2026-12-11 — Section 3.7.2 examples
+
+- Fixture `examples/3.7/handlers-app` (cacheComponents and partialPrefetching true; the
+  latter silences a build warning seen without it) is reused by 3.7.3 to 3.7.7; its
+  `node_modules` is hard-linked (`cp -al`) from `examples/3.6/actions-app`.
+- `examples/3.7/probe-lib.sh` is the 3.6 library plus `start_next <port>` (refuses a
+  port that already answers, starts in its own process group), `stop_next` (kills only
+  that group, no `pkill`) and `build_table` (one build, prints the route table).
+- Observed on 16.4.6 (`next start`, curl 8.5.0): a `PUT` to a `GET`-only file answers
+  `405` with two separate `Allow` header lines (`GET`, `HEAD`) and body `Method Not
+  Allowed`; the chapter plan's fact 9 had one `Allow: GET` line. The book prints the
+  observed lines and claims nothing about `OPTIONS` here.
+
+## 2026-12-11 — Section 3.7.3 examples
+
+- The 3.7.3 routes live in `examples/3.7/next-request/` and the probe copies them into
+  the `handlers-app` fixture and removes them again, so the 3.7.2 route table stays
+  one route. `RouteContext` is shown but the book types `params` by hand (explicit
+  `Context` type), so a fresh clone passes `tsc` with no build.
+- Observed on 16.4.6: `npx next typegen` takes no `--experimental-next-config-strip-types`
+  flag (it errors on it); plain `npx next typegen` generated the types. `GET` routes that
+  read `params` (`items/[id]`, `typed/[id]`) are `ƒ`. `Number("abc")` makes `/api/items/abc`
+  answer `404`. Not run: `next dev`, `request.cookies.set`, `getAll`, `delete`, `has`.
+
+
+## 2026-12-11 — Section 3.7.4 choices
+
+- Error shape for Route Handlers in this book: `{ error: { code, message, fields? } }`;
+  validation failure is `400` (stated as a convention, `422` named as the other).
+- Order of checks in a handler: `401` before the body is read, then JSON parse, schema,
+  `403`, `404`; a catch-all returns a generic `500` body and logs the real error.
+- Examples under examples/3.7/bodies/ are `.ts` (routes use the `@/` alias and `next/*`
+  imports), so the probe copies them into the handlers-app fixture and type-checks there;
+  they are outside `npm run typecheck:examples`. Tests run with `tsx --test` (the runner
+  of `npm test` in acme-orders); `node --test` alone was not tried on `next/server`.
+- Observed on 16.4.6: outside Next, `cookies()` rejects with "`cookies` was called outside
+  a request scope." and `cacheTag()` throws "`cacheTag()` is only available with the
+  `cacheComponents` config." (the plan's fact 13 text lacked the final period).
+
+## 2026-12-11 — Section 3.7.5 choices
+
+- Fixture `examples/3.7/get-caching/` (probe `probe-get.sh`, port 3175). The plan's static
+  example had to be a constant: `new Date()` alone made a `GET` `ƒ` (route `clock`), so the
+  frozen case uses a constant (`static`) and an in-memory array (`frozen`).
+- `updateTag` is callable only from a Server Action (shipped `updateTag.md`), so the
+  tagged-read demo clicks a button in Chrome 158 (Playwright 1.63.0, `PLAYWRIGHT_DIR`,
+  `browser-publish.mjs`); the product list sits on `globalThis` (plan fact 3).
+- Observed on 16.4.6 and not in the plan: the `boom` build error also prints the route
+  and the source line; the `force-static` build error points at `route.ts:2:14`.
+- Not run, so not taught: non-`GET` methods in a prerendered file, `next dev`, CDN.
+
+## 2026-12-11 — Section 3.7.6 examples
+
+- Fixture `examples/3.7/streams/` (routes copied into `handlers-app` by `probe-stream.sh`
+  and removed again); `stamp.sh` prints milliseconds since the request per line so the
+  chunk spacing is in the saved output. Port 3176.
+- Observed on 16.4.6 (`next start`, curl 8.5.0): a gzip request got no `Content-Encoding`
+  for `application/x-ndjson` but gzip for `text/plain`, chunk spacing kept (cause not
+  investigated, stated as such); a stream route with timers and no `connection()` was `ƒ`
+  anyway, so the book only says `connection()` makes the handler run per request.
+  A `pull` that throws after enqueueing twice at once delivers no lines (the queue is
+  discarded), so the `boom` route waits 300 ms between pulls; the client then gets two
+  lines and a broken connection. A leaked `setInterval` that calls `enqueue` after the
+  client left logs `uncaughtException` per tick; the server stayed up.
+- Backpressure is shown (about 200 of 1,000 pulls for a 1 MB/s curl) because it ran; the
+  stalled count varies (150 to 200 in scratch runs), so the book says "about 200".
+- Ad hoc runs of `start_next` from the interactive tool shell leave a server behind (the
+  `setsid` call forks there, so the recorded pid is not the server's); inside `bash
+  script.sh` it works. Probes must be run as scripts. check-refs lists Section 7.7 as
+  missing like other Part 07 and later targets (7.1, 7.3, 8.4, 9.3 in 3.7.4 and 3.7.5).
+
+## 2026-12-11 — Section 3.7.7 findings
+
+- Fixture `examples/3.7/draft/` (routes copied into `handlers-app` by `probe-draft.sh`,
+  port 3177, `DRAFT_SECRET` exported by the probe); output `examples/3.7/draft-probe-output.txt`.
+- Bypass cookie across builds, resolved as an observation: same value with `.next` kept
+  (build A and B), new value after `rm -rf .next`. The installed
+  `dist/build/preview-key-utils.js` reads and writes `.next/cache/.previewinfo` (14-day
+  expiry at build time; no file when running in Docker). The shipped `draft-mode.md` says
+  each `next build` generates a new value; the book reports both and picks no side.
+- Observed, contradicting Section 3.2.5 and the glossary row "request-time API": reading
+  `draftMode()` does not make a route `ƒ` (a `GET` handler and a page both built `○` and
+  answered `isEnabled` true with the cookie). Not edited in 3.2.5; flagged in the 3.7.7
+  version box and for the chapter review.
+- Plan fact 6 ("~500 ms after the response") was the callback's own 500 ms sleep: the
+  callback started about 2 to 4 ms after the handler returned; the client waited ~5 to 11 ms.
+- Under draft mode a `"use cache"` read and a cached page re-ran on every request and
+  the plain copy was not replaced; `x-nextjs-cache` still said `HIT` on those responses
+  (cause not investigated). `enable()` inside a cache scope not run.
+- 3.7.7 prose is 450 words (target 420, ceiling 462); chapter running total 2,994.
+
+## 2026-12-11 — Section 3.7.8 findings
+
+- Fixture `examples/3.7/bff/` (copied into `handlers-app` by `probe-bff.sh`, port 3178);
+  output `examples/3.7/bff-probe-output.txt` (two runs identical). The plan's fact 3 and
+  fact 12 were re-run and held: plain module store gives route 2 / page 0 and, after a
+  Chrome 158 action click, page 1 / route 2; a `globalThis` singleton gives 2 / 2, then 3 / 3.
+- The probe uses a purpose-built `store.plain.ts`/`store.shared.ts` pair rather than
+  web-next; the web-next change is 3.7.10's.
+- Glossary rows added: BFF, `shared singleton (globalThis)` (the plan left this optional).
+- `Section 3.8` is wrong form for a chapter-level pointer: used `Chapter 3.8` (check-refs).
+  Existing check-refs "broken" items (3.7.4: Section 7.1, 7.3, 8.4; 3.7.5: 9.3; 3.7.6: 7.7;
+  3.7.2/3.7.3 not listed) are earlier sections' `Section` forms for Part 07+ targets.
+- Not run and said so: `next dev`, several instances, Host-header misuse, why Next.js splits
+  module copies. 3.7.8 prose is 499 words (target 460, ceiling 506).
+
+## 2026-12-11 — Section 3.7.9 choices
+
+- Header name is `Idempotency-Key` (the task and common practice), not the chapter plan's
+  `x-idempotency-key`; the replay marker is `idempotent-replayed: true`.
+- Replay answers `200` (plan) with the stored body, not the original `201`; a key reused with
+  a different body answers `409` (`422` named as the other choice). An overlapping duplicate
+  awaits the first request's stored promise (and so also gets `200`), rather than a `409`.
+- A claim is `{ fingerprint, reply: Promise }` under `JSON.stringify([tenant, user, key])`;
+  an invalid body never claims; a rejected create deletes its claim; keys over 64 characters
+  are treated like a missing key. The key check sits in the core, so the route's order is
+  401, JSON parse, then core (key, schema, claim).
+- Fixture `examples/3.7/idempotent/` (core `orders.ts`, `orders/route.ts`, `broken/late.ts`
+  and `late/route.ts`, `test/orders.test.ts`), probe port 3179, output
+  `examples/3.7/idempotent-probe-output.txt` (two runs identical; the first line of the two
+  overlapping curls is `201` then `200` in both, the book says it can vary).
+- Probe lesson: two overlapping curls that print the body interleave their output, so the
+  concurrent runs print only `%{http_code}`.
+- Not run: `next dev`, several instances, key expiry, the IETF draft (not fetched; said so).
+- 3.7.9 prose is 439 words incl. headings (target 400, ceiling 440); chapter total 3,932.
+- The 3.7.11 lab can reuse `orders.ts` and the two routes; its `src/api/orders.ts` and
+  `src/orders/orderStore.ts` names come from the chapter plan.
+
+## 2026-12-11 Chapter 3.7: header name is `Idempotency-Key` (orchestrator)
+
+Section 3.7.9 teaches `Idempotency-Key`; the Part 03 plan's 3.8 lab row said
+`x-idempotency-key`. Decision: the whole of Part 03 uses `Idempotency-Key`. The 3.8
+lab row in course/plans/part-03.md is amended; the 3.8 writers must use it.
+
+## 2026-12-11 — Section 3.7.10 findings
+
+- Lab A built in `acme-orders/web-next` as planned: `shared(name, make)` in
+  `src/shop/store.ts`, `listProducts.ts` and `cartStore.ts` on it, `src/api/products.ts`,
+  `src/api/health.ts`, three routes, `test/api.test.mts` (7 tests; `npm test` is now 268).
+  Route table: `/api/products` `○ 1m 1h`, `/api/products/[sku]` `ƒ` (reads the `tenant`
+  cookie), `/api/health` `ƒ` (`connection()`). The tenant cookie is read in the `[sku]`
+  handler through `request.cookies` and echoed in the body (nothing tenant-specific is
+  priced yet).
+- Observed, against plan fact 3 as worded: with plain arrays a route that goes through
+  the tagged `getCatalog()` still lists a product the 3.6 action published (the cached
+  read shares the action's copy); only a handler that reads `listProducts()` itself
+  (`/api/direct`, run 2 of `probe-lab.sh`) misses it. The singleton fixes the direct
+  read (run 3). Cause not investigated. Lab B's order and cart reads are direct reads.
+- Both handlers fail outside Next.js (`cacheTag()` is only available with
+  `cacheComponents`; `connection` was called outside a request scope), so the tests call
+  core functions only and assert those two messages.
+- 3.6 probes re-run after the move: `probe-publish.sh` identical to the saved output;
+  `probe-lab.sh` identical apart from the route table (three new `/api` routes and the
+  Static and Dynamic legend lines). 3.6.10's printed route table is therefore older than
+  the app after 3.7.10; no 3.6 section edited (chapter review decides).
+- Probe leaves `.next` rebuilt from the real tree: a stale run-3 build referenced the
+  removed `app/api/direct` and broke `tsc -p web-next` until rebuilt.
+- 3.7.10 prose is 473 words incl. headings (target 430, ceiling 473); chapter total 4,405.
+
+## 2026-12-11 — Section 3.7.11 findings
+
+- Lab B built in `acme-orders/web-next` as planned (see progress log). `npm test` is 275
+  (268 + 7 in `test/orders.test.mts`). The orders `GET` lists the caller's own orders
+  (same tenant and user); `POST` validates before it claims, an unknown SKU is `400`
+  `unknown_product` and claims nothing.
+- Tenant mismatch rule is the 3.6.7 action's: the `session` cookie's tenant must equal the
+  `tenant` cookie (default `public`), so `tok-ana` with no `tenant` cookie is `403`.
+- `LiveCatalog` renders a `<table>`, not a `<ul>`: the saved 3.6.11 probe counts
+  `main li`, and a second list on `/catalog` changed its output (run once, then fixed);
+  after the change `probe-publish.sh` is identical to its saved output and `probe-lab.sh`
+  differs only in the route table. 3.6 chapter text is untouched.
+- Probe lesson: a bare `wait` in a probe that started the server with `&` waits for the
+  server too and hangs; name the curl pids (`wait "${pids[@]}"`).
+- Not run: `next dev`, JavaScript disabled, the failed-fetch branch of `LiveCatalog`,
+  other browsers, several instances. No glossary row added (no new term).
+- 3.7.11 prose is 461 words incl. headings (target 430, ceiling 473); chapter total 4,866.
+
+## 2026-12-11 — Section 3.7.12 choices
+
+- Eight mistakes, all re-run in one probe, `examples/3.7/clinic/probe-clinic.sh` (port
+  3181, output `examples/3.7/clinic-probe-output.txt`): one build serves mistakes 1 to 6;
+  mistake 7 is `tsc`, mistake 8 and the build-time throw are two failing builds. New
+  fixture files only for what the earlier fixtures lacked (`add`, `boom-fixed`,
+  `leak-fixed`, `after-fixed`, `params/[id]`, counter plain and shared, `/direct`, a
+  self-fetch page); the rest are copied from get-caching, streams, idempotent, draft and
+  broken.
+- The route-versus-page split is shown with `curl` only (a route write, a page read) and
+  a module-load log line carrying a random copy id; no Chrome run, so the action-write
+  direction of 3.7.8 is not repeated.
+- The tagged-read fix for the frozen route is named with a pointer to 3.7.5 and flagged
+  "not re-run here" (`updateTag` needs a browser-run action). Not shown: an unguarded
+  draft-mode route and the `401`-versus-leak case (3.7.8 and 3.7.7 cover the guarded
+  forms); the book says the draft case was not run.
+- The `RouteContext` `TS2304` case and `force-static` build failure from the plan list
+  are left to 3.7.3 and 3.7.5, where they are already run; the 350-word ceiling had no room.
+- Leaked-tick count (five) and the order of two overlapping `curl` lines vary per run.
+
+## 2026-12-11 — Section 3.7.13 choices
+
+- The six exercises follow the orchestrator's task, not the plan's list (a) to (f): error
+  shape (guided), await `params` (guided), idempotent order core (independent), clean
+  stream cancel (independent), static-versus-dynamic classifier (challenge), BFF aggregator
+  that never forwards a secret (challenge). Draft-mode and `after()` exercises are dropped
+  (they need a request and a browser); `after()` timing stays in 3.7.7.
+- Layout: starters and tests in `examples/3.7/exercises/`, solutions in
+  `examples/3.7/solutions/`, `SOLUTION=1` as in 3.6.13. Exercise 2 is a `tsc` check: the
+  starter is `exercises/broken/ex-await-params/` with its own `tsconfig.json` (already
+  excluded from `typecheck:examples` by `*/exercises/broken/**`); its solution is
+  `solutions/ex-await-params/` (a `.ts` file, not in the `.mts` include). The test runs
+  `npx tsc -p` on the folder and also calls `GET` with a plain `Request`.
+- No change to `tsconfig.json` or `examples/tsconfig.react.json`: every starter and
+  solution is `.mts` and uses no JSX; `typecheck:examples` passes.
+- Fakes replace everything Next-bound: injected `Timers`, `Store`, `Upstream`. The
+  classifier works on a `Read` vocabulary taken from the rules of 3.7.5 (a table test), not
+  on a build.
+- The exercises section points to 3.7.15 for solutions (forward reference; the Answer Key
+  must list all six, re-run with `SOLUTION=1`, and note that the starters fail 26 of 37
+  tests). Section 3.7.15's plan row for the exercises list differs from this list.
+- 3.7.13 prose is 230 words incl. headings (plan 210, ceiling 231); chapter total 5,448.
+
+## 2026-12-11 — Section 3.7.14 choices
+
+- Questions only (12 interview, 9 quiz); the answers draft is `course/plans/answers-3.7.14.md`
+  and the 3.7.15 writer copies it, then deletes it. Every quiz item reuses an existing
+  saved output, so no `examples/3.7/quiz/` folder was created.
+- Section 3.7.12 says the tagged-read fix was "not re-run here"; 3.7.5 did run it
+  (`tagged` in `get-probe-output.txt`). The answers draft cites 3.7.5.
+- 3.7.14 prose is 578 words incl. headings (the plan's 960 included answers); chapter total
+  6,026, leaving 974 words for 3.7.15 under the 7,000 cap. The 21 answers plus six
+  exercise solutions will not fit in 974 prose words unless the Answer Key's code and
+  quoted output count as code; the 3.7.15 writer or orchestrator must budget this.
+
+## 2026-12-11 — Section 3.7.15 choices
+
+- 3.7.15 ceiling raised from 770 to 900 prose words (chapter plan row 15 amended); it
+  landed at 895, chapter total 6,923, inside the 6,950 limit set for the chapter.
+- Answers copied from `course/plans/answers-3.7.14.md` were re-verified against the saved
+  outputs; none was contradicted. Dropped as unverifiable from a saved file: the 150 to
+  200 backpressure range, the `Host` reasoning and the "installed source" wording for
+  `.previewinfo`. The draft file was deleted.
+- Further reading: all nine nextjs.org URLs appear as links in the installed docs, so none
+  was changed. Section 3.7.12 now says the tagged read was run in Section 3.7.5.
+
+## 2026-12-11 — Chapter 3.7 review resolution (reviews/chapter-3.7.md)
+
+The author delegated the seven "needs author decision" items to the orchestrator.
+
+- Decision 1 (answers, M-6/M-11): the condensed interview answers are accepted. The 77
+  free words went to the missing follow-up in answer 9 (a `"use cache"` read re-ran on every
+  request with the bypass cookie, `run` 1 and 2, and the next plain request still got the
+  build's copy), the cookie-authenticated `POST` point in answer 2 ("its own origin or CSRF
+  defence"), and a one-clause reason for most quiz answers. To fit, the interview and
+  quiz questions of 3.7.14 lost their hint sentences and the Answer Key lost its solution
+  labels' detail and one sentence of answer 3; 3.7.14 landed at 532 words. Chapter prose is
+  6,979 (cap 7,000, target 6,980). Ceilings: the plan note "the orchestrator raises another
+  section's budget" was used once: 3.7.14 target 960 to 560 (ceiling 616, its answers live
+  in 3.7.15) and 3.7.15 target 700 to 850 (ceiling 935, replacing the 900 of the 3.7.15
+  entry); 3.7.15 landed at 932. Every other section is at or under its plan ceiling
+  (3.7.7 462/462, 3.7.11 473/473, 3.7.8 505/506).
+- Decision 2 (H-1): the review's wording applied at all sites: 3.2.5, 3.2.13, 3.4.7, 3.4.12,
+  glossary rows `request-time API` and `dynamic API`, plus 3.7.7's pointer to the shipped
+  `04-glossary.md` ("Request-time APIs"). 3.4.15 answer 7 no longer lists `draftMode()`.
+  3.2 now 5,994 words (3.2.5 at 456 of 550, 3.2.13 at 218 of 220), 3.4 5,737 (3.4.7 at 630 of
+  715). The `draftMode()` word in the 3.2.13 cheat-sheet code comment (async APIs) stays.
+- Decision 3 (M-9, L-7): one-line pointers in 3.6.10 (route table, 275 tests, `LiveCatalog`
+  on `/catalog`), 3.6.11 (`listProducts.ts`, 275 tests) and 3.6.12 (the `globalThis` store
+  behind `/api/state`, Section 3.7.8); a few words trimmed in 3.6.10 (90-second sentence,
+  Part 08 aside, "wrapped to 88 columns"), 3.6.11 ("Staff land on the catalog.") and 3.6.12 so
+  the sections stay under their ceilings (3.6.11 484/484, 3.6.12 395/396); Chapter 3.6 prose
+  is 6,937. `examples/3.6/lab-cart-probe-output.txt` was not re-saved (its route table is older;
+  3.7.10 and 3.7.11 say how it differs). The decision-log sentence of the chapter plan, "the 3.6
+  chapter text is not edited", is superseded by this entry.
+- Decision 4 (M-8): fifth recorded deviation from the Part plan row 3.7: no `web-next`
+  route uses Web Streams; 3.7.6 teaches them on the `handlers-app` fixture. Recorded in the
+  chapter plan ("Deviations", item 5) and in the Part plan row. No route added.
+- Decision 5 (M-2): each unsupported sentence was deleted or weakened, none needed a run:
+  3.7.4 CSRF (now "documented for Server Actions; none described for Route Handlers, not
+  tested"), 3.7.9 other APIs' `201` and the payment-API/IETF sentence (header name and codes
+  are my choices, no specification consulted), 3.7.5 and 3.7.1 ("until the next build",
+  `frozen` "I never rebuilt"), "bundled apart" and "each bundle" (four places plus the
+  `shared singleton` glossary row and fixture comments) now say separate copies of the module,
+  cause not investigated; 3.7.6 backpressure says "ran ahead ... then stalled"; 3.7.15
+  line 6 says every claim is a run, a shipped doc, or marked as reasoning or not run.
+- Decision 6 (M-4, M-5): short fixture files are printed (list in the review's resolution
+  section); the rest are cited by folder. `npm install` sentence in 3.7.2, a GUIDE.md paragraph
+  on Next.js fixtures, and `need_install` in `examples/3.7/probe-lib.sh`. Checked on a copy
+  of `handlers-app` without `node_modules`: `npm install` 11 s, 0 vulnerabilities, build and
+  `probe-handler.sh` pass; with `node_modules` removed the probe stops with the message.
+- Decision 7 (M-10): curl 8.5.0 row in course/versions.md (source: `curl --version`); the
+  3.7.1 version box lists Chrome for Testing 158.0.8127.36 and Playwright 1.63.0.
+- M-1, M-3, M-6, M-7 and L-1 to L-14 fixed as the review proposed (see the review's
+  Resolution section). Added glossary row `frozen read`; `Web Streams` row says "web
+  standard (WHATWG)"; `NextResponse` row follows M-1. The chapter plan's `x-idempotency-key`
+  leftover now says `Idempotency-Key` (L-14).
+- Verification: no printed output changed. After the fixture-comment edits the probes
+  `probe-bff.sh` and `probe-idempotent.sh` reproduced their saved files byte for byte;
+  `probe-get.sh`, `lab-products/probe-lab.sh` and `lab-orders/probe-orders.sh` differed only in
+  values the text declares as varying (and the `/api/orders` route row the lab-products
+  probe prints at HEAD). acme-orders `npm test` 275, `npm run typecheck`, `npm run
+  build:web-next`, check-book, check-refs, `npm run typecheck:examples` and site tests pass.

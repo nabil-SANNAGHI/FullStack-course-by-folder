@@ -111,6 +111,14 @@ Inside each chapter folder:
 - `broken/`: code that fails to compile on purpose, to show a real compiler error.
   Check it with `npx tsc -p examples/2.1/broken` (errors are expected).
 
+Next.js fixtures (a folder with its own `package.json`, such as
+`examples/3.5/cache-app` or `examples/3.7/handlers-app`) have no `node_modules` in a
+fresh clone. Run `npm install` once inside the fixture folder, then run its probe from
+the repository root. Every Chapter 3.7 probe builds in `examples/3.7/handlers-app`
+(the other 3.7 fixtures are copied into it), and stops with a message when its
+`node_modules` is missing. Probes that drive Chrome need `PLAYWRIGHT_DIR` set to a
+Playwright install, as the section names.
+
 Type-check all examples (except `broken/`):
 
 ```bash

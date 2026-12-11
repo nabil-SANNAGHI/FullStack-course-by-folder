@@ -1,0 +1,73 @@
+$ cd acme-orders
+$ npm run build:web-next | sed -n "/^Route/,\$p"
+Route (app)              Revalidate  Expire
+┌ ◐ /
+├ ◐ /_not-found
+├ ƒ /api/health
+├ ○ /api/products                1m      1h
+├ ƒ /api/products/[sku]
+├ ◐ /backoffice
+├ ◐ /backoffice/publish
+├ ◐ /cart
+├ ◐ /catalog                     1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+└ ◐ /staff/orders
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ export API=localhost:3180/api
+$ curl -si $API/products | grep -iE '^(HTTP/|content-type|cache-control|x-nextjs)'
+HTTP/1.1 200 OK
+x-nextjs-cache: HIT
+cache-control: s-maxage=60, stale-while-revalidate=3540
+content-type: application/json
+$ curl -s $API/products | grep -o '{"sku[^}]*}'
+{"sku":"tea-01","name":"Green tea","priceCents":450}
+{"sku":"tea-02","name":"Black tea","priceCents":520}
+{"sku":"cup-02","name":"Ceramic cup","priceCents":1200}
+$ curl -s -b tenant=acme $API/products/tea-01
+{"product":{"sku":"tea-01","name":"Green tea","priceCents":450},"tenant":"acme"}
+$ curl -s -w ' %{http_code}\n' $API/products/nope-99
+{"error":{"code":"not_found","message":"No product with SKU nope-99."}} 404
+$ for i in 1 2; do curl -s $API/health; echo; sleep 2; done
+{"status":"ok","uptimeSeconds":0,"at":"2026-12-11T18:24:43.955Z"}
+{"status":"ok","uptimeSeconds":2,"at":"2026-12-11T18:24:45.967Z"}
+$ node ../examples/3.7/lab-products/browser-publish.mjs
+browser: 158.0.8127.36
+POST 200
+now /catalog
+$ curl -s $API/products | grep -o '"sku":"[^"]*"'
+"sku":"tea-01"
+"sku":"tea-02"
+"sku":"cup-02"
+"sku":"mug-03"
+$ curl -s localhost:3180/catalog | grep -o 'Enamel mug' | uniq
+Enamel mug
+# run 2: plain-array listProducts.ts (Section 3.6), plus /api/direct
+$ npm run build:web-next | grep -E 'api/(products|direct)'
+├ ƒ /api/direct
+├ ○ /api/products                1m      1h
+├ ƒ /api/products/[sku]
+$ node ../examples/3.7/lab-products/browser-publish.mjs | grep -E "^(POST|now)"
+POST 200
+now /catalog
+$ curl -s $API/products | grep -o '"sku":"[^"]*"' | tail -1
+"sku":"mug-03"
+$ curl -s $API/direct | grep -o '"sku":"[^"]*"' | tail -1
+"sku":"cup-02"
+# run 3: shared singleton listProducts.ts, plus /api/direct
+$ npm run build:web-next | grep -E 'api/(products|direct)'
+├ ƒ /api/direct
+├ ○ /api/products                1m      1h
+├ ƒ /api/products/[sku]
+$ node ../examples/3.7/lab-products/browser-publish.mjs | grep -E "^(POST|now)"
+POST 200
+now /catalog
+$ curl -s $API/products | grep -o '"sku":"[^"]*"' | tail -1
+"sku":"mug-03"
+$ curl -s $API/direct | grep -o '"sku":"[^"]*"' | tail -1
+"sku":"mug-03"

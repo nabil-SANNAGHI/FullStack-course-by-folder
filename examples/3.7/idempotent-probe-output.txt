@@ -1,0 +1,82 @@
+$ npx tsc --noEmit
+exit: 0
+$ npx tsx --test --test-reporter=spec test/orders.test.ts |
+  sed 's/ ([0-9.]*ms)//' | grep -E '^(✔|✖|ℹ (tests|pass|fail))'
+✔ a missing or empty key gives 400
+✔ the first call gives 201 and a replay gives 200 with the same order
+✔ the same key with another body gives 409 and no order
+✔ a new key makes a new order
+✔ keys are scoped per tenant and user
+✔ two overlapping calls with one key make one order
+✔ an invalid body does not claim the key
+✔ a failed attempt releases the key
+✔ the route sets idempotent-replayed on a replay only
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+exit: 0
+$ npm run build   # route table only
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/hello
+├ ƒ /api/late
+└ ƒ /api/orders
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ export API=localhost:3179/api
+$ order() { curl -si $API/orders -b "session=$1" -H "Idempotency-Key: $2" -d "$3" |
+  grep -iE "^(HTTP/|idempotent-replayed|\{)"; }
+$ curl -s -w ' %{http_code}\n' $API/orders -b session=tok-ana \
+  -d '{"sku":"tea-01","quantity":2}'
+{"error":{"code":"missing_key","message":"Send an Idempotency-Key header."}} 400
+$ order tok-ana k-1 '{"sku":"tea-01","quantity":2}'
+HTTP/1.1 201 Created
+{"id":"o-1","tenant":"acme","sku":"tea-01","quantity":2}
+$ order tok-ana k-1 '{"sku":"tea-01","quantity":2}'
+HTTP/1.1 200 OK
+idempotent-replayed: true
+{"id":"o-1","tenant":"acme","sku":"tea-01","quantity":2}
+$ order tok-ana k-1 '{"sku":"tea-01","quantity":3}'
+HTTP/1.1 409 Conflict
+{"error":{"code":"key_reused","message":"This key was used for another body."}}
+$ order tok-ana k-2 '{"sku":"tea-01","quantity":2}'
+HTTP/1.1 201 Created
+{"id":"o-2","tenant":"acme","sku":"tea-01","quantity":2}
+$ order tok-bo k-1 '{"sku":"tea-01","quantity":2}'
+HTTP/1.1 201 Created
+{"id":"o-3","tenant":"globex","sku":"tea-01","quantity":2}
+$ curl -s -b session=tok-ana $API/orders | grep -o '"id":"o-[0-9]*"'
+"id":"o-1"
+"id":"o-2"
+$ curl -s -o /dev/null -w '%{http_code}\n' $API/orders -b session=tok-ana \
+  -H 'Idempotency-Key: k-3' -d '{"sku":"tea-01","quantity":2}' &
+curl -s -o /dev/null -w '%{http_code}\n' $API/orders -b session=tok-ana \
+  -H 'Idempotency-Key: k-3' -d '{"sku":"tea-01","quantity":2}' &
+wait
+201
+200
+$ curl -s -b session=tok-ana $API/orders | grep -o '"id":"o-[0-9]*"'
+"id":"o-1"
+"id":"o-2"
+"id":"o-4"
+$ curl -s -o /dev/null -w '%{http_code}\n' $API/late -b session=tok-bo \
+  -H 'Idempotency-Key: late-1' -d '{"sku":"tea-01","quantity":2}' &
+curl -s -o /dev/null -w '%{http_code}\n' $API/late -b session=tok-bo \
+  -H 'Idempotency-Key: late-1' -d '{"sku":"tea-01","quantity":2}' &
+wait
+201
+201
+$ curl -s -b session=tok-bo $API/orders | grep -o '"id":"o-[0-9]*"'
+"id":"o-3"
+"id":"o-5"
+"id":"o-6"
+# stop the server, start it again (next start), then replay k-1
+$ order tok-ana k-1 '{"sku":"tea-01","quantity":2}'
+HTTP/1.1 201 Created
+{"id":"o-1","tenant":"acme","sku":"tea-01","quantity":2}
+$ curl -s -b session=tok-ana $API/orders | grep -o '"id":"o-[0-9]*"'
+"id":"o-1"

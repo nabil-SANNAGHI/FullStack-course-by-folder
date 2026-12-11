@@ -1,0 +1,46 @@
+$ npx tsc --noEmit
+app/api/typed/[id]/route.ts(6,8): error TS2304: Cannot find name 'RouteContext'.
+exit: 2
+$ npx next typegen
+Generating route types...
+✓ Types generated successfully
+exit: 0
+$ npx tsc --noEmit
+exit: 0
+$ npx tsc --noEmit
+app/api/noawait/[id]/route.ts(7,11): error TS2339: Property 'id' does not exist on type
+'Promise<{ id: string; }>'.
+exit: 2
+$ npm run build   # route table only
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/hello
+├ ƒ /api/items/[id]
+├ ƒ /api/search
+├ ƒ /api/typed/[id]
+└ ƒ /api/whoami
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ curl -w '\n' -s 'localhost:3173/api/search?q=mug'
+{"path":"/api/search","q":"mug"}
+$ curl -si -H 'Cookie: tenant=acme' localhost:3173/api/whoami | tr -d '\r' |
+  grep -iE '^(HTTP|content-type|set-cookie)|^[{]'
+HTTP/1.1 200 OK
+content-type: application/json
+set-cookie: seen=1; Path=/; HttpOnly
+{"fromRequest":"acme","fromHelper":"acme"}
+$ curl -w '\n' -s localhost:3173/api/items/1
+{"id":"1","name":"pen"}
+$ curl -si localhost:3173/api/items/7 | tr -d '\r' |
+  grep -iE '^(HTTP|content-type)|^[{]'
+HTTP/1.1 404 Not Found
+content-type: application/json
+{"error":"no such item"}
+$ curl -w '\n' -s localhost:3173/api/typed/5
+{"id":"5"}
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3173/api/items/abc
+404

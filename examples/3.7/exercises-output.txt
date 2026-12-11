@@ -1,0 +1,12 @@
+$ export T=examples/3.7/exercises
+$ node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 37
+ℹ pass 11
+ℹ fail 26
+$ SOLUTION=1 node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 37
+ℹ pass 37
+ℹ fail 0
+$ node --import tsx --test $T/ex-await-params.test.mts 2>&1 |
+  grep -oE "error TS[0-9]+: .*"
+error TS2339: Property 'id' does not exist on type 'Promise<{ id: string; }>'.

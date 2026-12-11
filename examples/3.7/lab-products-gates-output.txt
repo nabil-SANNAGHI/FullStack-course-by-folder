@@ -1,0 +1,9 @@
+$ git log --oneline -1 a4488f9
+a4488f9 Chapter 3.6 complete
+$ cd acme-orders
+$ npm run typecheck > /dev/null && echo typecheck ok
+typecheck ok
+$ npm test | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 268
+ℹ pass 268
+ℹ fail 0

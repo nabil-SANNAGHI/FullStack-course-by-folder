@@ -1,5 +1,7 @@
+import { shared } from "./store";
+
 // One cart per tenant and user, kept in memory (a database arrives in Part 06).
-const carts = new Map<string, Map<string, number>>();
+const carts = shared("carts", () => new Map<string, Map<string, number>>());
 
 function cartOf(tenant: string, user: string): Map<string, number> {
   const key = `${tenant}/${user}`;

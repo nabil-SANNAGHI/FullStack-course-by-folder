@@ -1,0 +1,89 @@
+$ npm run build   # route table only
+Route (app)      Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /api/cached          1m      1h
+├ ƒ /api/clock
+├ ƒ /api/conn
+├ ƒ /api/cookie
+├ ○ /api/frozen
+├ ○ /api/hello
+├ ƒ /api/live
+├ ƒ /api/random
+├ ƒ /api/search
+├ ○ /api/static
+└ ○ /api/tagged          1m      1h
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ curl -si localhost:3175/api/static | tr -d '\r' |
+  grep -iE '^(HTTP|cache-control|x-nextjs-cache)|^[{]'
+HTTP/1.1 200 OK
+x-nextjs-cache: HIT
+cache-control: s-maxage=31536000
+{"route":"static","greeting":"hello"}
+$ curl -sw '\n' localhost:3175/api/static; curl -sw '\n' localhost:3175/api/static
+{"route":"static","greeting":"hello"}
+{"route":"static","greeting":"hello"}
+$ curl -sw '\n' localhost:3175/api/random; curl -sw '\n' localhost:3175/api/random
+{"route":"random","n":0.48258909176837894}
+{"route":"random","n":0.49726395487275465}
+$ curl -sw '\n' localhost:3175/api/cached; curl -sw '\n' localhost:3175/api/cached
+{"route":"cached","at":"2026-12-11T17:45:37.111Z"}
+{"route":"cached","at":"2026-12-11T17:45:37.111Z"}
+$ curl -si localhost:3175/api/cached | tr -d '\r' | grep -iE '^cache-control'
+cache-control: s-maxage=60, stale-while-revalidate=3540
+$ curl -sw '\n' localhost:3175/api/clock; curl -sw '\n' localhost:3175/api/clock
+{"route":"clock","at":"2026-12-11T17:45:38.591Z"}
+{"route":"clock","at":"2026-12-11T17:45:38.603Z"}
+$ curl -sw '\n' localhost:3175/api/conn; curl -sw '\n' localhost:3175/api/conn
+{"route":"conn","at":"2026-12-11T17:45:38.624Z"}
+{"route":"conn","at":"2026-12-11T17:45:38.637Z"}
+$ curl -sw '\n' 'localhost:3175/api/search?q=a'
+{"route":"search","q":"a"}
+$ curl -sw '\n' 'localhost:3175/api/search?q=b'
+{"route":"search","q":"b"}
+$ curl -sw '\n' -H 'Cookie: tenant=acme' localhost:3175/api/cookie
+{"route":"cookie","tenant":"acme"}
+--- before the publish
+$ curl -s localhost:3175/api/frozen | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '
+"sku":"tea-01" "sku":"cup-02" 
+$ curl -s localhost:3175/api/live | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '
+"sku":"tea-01" "sku":"cup-02" 
+$ curl -s localhost:3175/api/tagged | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '
+"sku":"tea-01" "sku":"cup-02" 
+$ node examples/3.7/get-caching/browser-publish.mjs 3175
+action POST answered 200
+--- after the publish
+$ curl -s localhost:3175/api/frozen | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '
+"sku":"tea-01" "sku":"cup-02" 
+$ curl -s localhost:3175/api/live | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '
+"sku":"tea-01" "sku":"cup-02" "sku":"mug-03" 
+$ curl -s localhost:3175/api/tagged | grep -o '"sku":"[a-z0-9-]*"' | tr '\n' ' '
+"sku":"tea-01" "sku":"cup-02" "sku":"mug-03" 
+$ npm run build   # with app/api/boom added; error lines only
+exit: 1
+Error occurred prerendering page "/api/boom". Read more:
+https://nextjs.org/docs/messages/prerender-error
+Error: secret detail
+    at <unknown> (app/api/boom/route.ts:3:9)
+> 3 |   throw new Error("secret detail");
+Export encountered an error on /api/boom/route: /api/boom, exiting the build.
+$ npm run build   # with app/api/force-static added; error lines only
+exit: 1
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./app/api/force-static/route.ts:2:14
+Error: Route segment config "dynamic" is not compatible with
+`nextConfig.cacheComponents`. Please remove it.
+Ecmascript file had an error
+$ npm run build   # with app/api/boom-conn added; route line only
+exit: 0
+├ ƒ /api/boom-conn
+$ curl -s -w ' %{http_code} bytes:%{size_download}\n' localhost:3175/api/boom-conn
+ 500 bytes:0
+$ grep -E 'secret detail' server.log | head -1
+⨯ Error: secret detail
