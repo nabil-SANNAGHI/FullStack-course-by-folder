@@ -7183,3 +7183,15 @@ The author delegated the six "needs author decision" items to the orchestrator.
   `405` with two separate `Allow` header lines (`GET`, `HEAD`) and body `Method Not
   Allowed`; the chapter plan's fact 9 had one `Allow: GET` line. The book prints the
   observed lines and claims nothing about `OPTIONS` here.
+
+## 2026-12-11 — Section 3.7.3 examples
+
+- The 3.7.3 routes live in `examples/3.7/next-request/` and the probe copies them into
+  the `handlers-app` fixture and removes them again, so the 3.7.2 route table stays
+  one route. `RouteContext` is shown but the book types `params` by hand (explicit
+  `Context` type), so a fresh clone passes `tsc` with no build.
+- Observed on 16.4.6: `npx next typegen` takes no `--experimental-next-config-strip-types`
+  flag (it errors on it); plain `npx next typegen` generated the types. `GET` routes that
+  read `params` (`items/[id]`, `typed/[id]`) are `ƒ`. `Number("abc")` makes `/api/items/abc`
+  answer `404`. Not run: `next dev`, `request.cookies.set`, `getAll`, `delete`, `has`.
+
