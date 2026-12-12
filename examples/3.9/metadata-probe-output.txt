@@ -1,0 +1,119 @@
+== base ==
+$ cp variants/layout-plain.tsx app/layout.tsx
+$ cp variants/page-plain.tsx app/catalog/[sku]/page.tsx
+$ curl -s localhost:3381/catalog/tea-01 \
+> | grep -o '<title>[^<]*</title>\|<meta name="description"[^>]*>'
+<title>Acme Orders</title>
+<meta name="description" content="Order from Acme"/>
+
+== generate ==
+$ cp variants/layout-plain.tsx app/layout.tsx
+$ cp variants/page-generate.tsx app/catalog/[sku]/page.tsx
+$ curl -s localhost:3381/catalog/tea-01 \
+> | grep -o '<title>[^<]*</title>\|<meta name="description"[^>]*>'
+<title>Green tea</title>
+<meta name="description" content="Buy Green tea for 450 cents."/>
+
+== template ==
+$ cp variants/layout-template.tsx app/layout.tsx
+$ cp variants/page-generate.tsx app/catalog/[sku]/page.tsx
+$ curl -s localhost:3381/catalog/tea-01 \
+> | grep -o '<title>[^<]*</title>\|<meta name="description"[^>]*>'
+<title>Green tea | Acme Orders</title>
+<meta name="description" content="Buy Green tea for 450 cents."/>
+$ curl -s localhost:3381/ \
+> | grep -o '<title>[^<]*</title>\|<meta name="description"[^>]*>'
+<title>Acme Orders</title>
+<meta name="description" content="Order from Acme"/>
+
+== absolute ==
+$ cp variants/layout-template.tsx app/layout.tsx
+$ cp variants/page-absolute.tsx app/catalog/[sku]/page.tsx
+$ curl -s localhost:3381/catalog/tea-01 \
+> | grep -o '<title>[^<]*</title>\|<meta name="description"[^>]*>'
+<title>Green tea</title>
+<meta name="description" content="Order from Acme"/>
+
+== merge ==
+$ cp variants/layout-template.tsx app/layout.tsx
+$ cp variants/page-absolute.tsx app/catalog/[sku]/page.tsx
+$ curl -s localhost:3381/ | grep -o '<meta property="og:[^>]*>'
+<meta property="og:title" content="Acme Orders"/>
+<meta property="og:description" content="Order from Acme"/>
+<meta property="og:site_name" content="Acme Orders"/>
+$ curl -s localhost:3381/catalog/tea-01 | grep -o '<meta property="og:[^>]*>'
+<meta property="og:title" content="Green tea"/>
+<meta property="og:description" content="Order from Acme"/>
+
+== unknown ==
+$ cp variants/layout-template.tsx app/layout.tsx
+$ cp variants/page-generate.tsx app/catalog/[sku]/page.tsx
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3381/catalog/nope
+200
+$ curl -s localhost:3381/catalog/nope \
+> | grep -o '<title>[^<]*</title>\|<meta name="description"[^>]*>'
+<title>Not found | Acme Orders</title>
+<meta name="description" content="Order from Acme"/>
+
+== both ==
+$ cp variants/layout-template.tsx app/layout.tsx
+$ cp variants/page-both.tsx app/catalog/[sku]/page.tsx
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sed -n '/^> Build error/,$p' \
+> | fold -s -w 88 | sed 's/ *$//'
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./app/catalog/[sku]/page.tsx:6:23
+Error: "metadata" and "generateMetadata" cannot be exported at the same time, please
+keep one of them. Read more:
+https://nextjs.org/docs/app/api-reference/file-conventions/metadata
+  4 | export const metadata: Metadata = { title: "Static" };
+  5 |
+> 6 | export async function generateMetadata(): Promise<Metadata> {
+    |                       ^^^^^^^^^^^^^^^^
+  7 |   return { title: "Dynamic" };
+  8 | }
+  9 |
+
+Ecmascript file had an error
+
+
+    at ignore-listed frames
+exit: 1
+
+== client ==
+$ cp variants/layout-template.tsx app/layout.tsx
+$ cp variants/page-client.tsx app/catalog/[sku]/page.tsx
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sed -n '/^> Build error/,$p' \
+> | fold -s -w 88 | sed 's/ *$//'
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./app/catalog/[sku]/page.tsx:6:14
+Error: You are attempting to export "metadata" from a component marked with "use
+client", which is disallowed. "metadata" must be resolved on the server before the page
+component is rendered. Keep your page as a Server Component and move Client Component
+logic to a separate file. Read more:
+https://nextjs.org/docs/app/api-reference/functions/generate-metadata#why-generatemetada
+ta-is-server-component-only
+  4 | import type { Metadata } from "next";
+  5 |
+> 6 | export const metadata: Metadata = { title: "From a Client Component" };
+    |              ^^^^^^^^
+  7 |
+  8 | export default function SkuPage() {
+  9 |   return <h1>Client page</h1>;
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./app/catalog/[sku]/page.tsx [Client Component Browser]
+    ./app/catalog/[sku]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/catalog/[sku]/page.tsx [Client Component SSR]
+    ./app/catalog/[sku]/page.tsx [Server Component]
+
+
+    at ignore-listed frames
+exit: 1
+

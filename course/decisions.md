@@ -7818,3 +7818,11 @@ into head and search files, then assets.
    Chapter 8.5), fallback font adjustment, localization, message catalogue,
    `Accept-Language`; `locale` gets its first glossary row in 3.9.9.
 6. Ports for 3.9 probes start at 3381. Scratch runs left no server running.
+7. 2026-12-12, Section 3.9.2: the `meta-app` fixture (`examples/3.9/meta-app/`) has no
+   `layout.tsx` and no `generateMetadata`-bearing page committed; the probe copies
+   `variants/layout-*.tsx` and `variants/page-*.tsx` in by explicit `cp` lines and
+   restores `variants/page-plain.tsx` on exit. Variants import the product list through
+   the `@/src/products` alias so they type-check in `variants/` and in `app/`. A
+   `loading.tsx` under `app/catalog/` is part of the fixture (3.5.7 blocking prerender).
+   Tags are picked out with `grep -o`, not read as `<head>`, because placement is 3.9.3.
+
