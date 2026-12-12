@@ -116,7 +116,7 @@ Route (app)
 ○  (Static)  prerendered as static content
 
 $ bash examples/3.8/proxy-app/probe-proxy.sh src
-$ mkdir src
+$ mkdir -p src
 $ cp variants/log.ts src/proxy.ts
 $ npm run build 2>&1 | sed -n '/^⚠/,/Learn more/p;/^Route (app)/,$p'
 Route (app)
