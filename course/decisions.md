@@ -7551,3 +7551,17 @@ The author delegated the seven "needs author decision" items to the orchestrator
   an in-code prefix check (`variants/inline.ts`).
 - `/_next/image` needs an allowed width: `w=16` returns `400` on 16.4.6, the probe uses
   `w=32`.
+
+## 2026-12-12 — Section 3.8.4 (answering: next, rewrite, redirect, respond)
+
+- One variant (`answers.ts`) holds all four answers behind a five-path matcher; the
+  guard checks only that a `session` cookie exists (the optimistic check of 3.8.8) and
+  redirects with `302` on purpose. Probe port 3283; `bash examples/3.8/proxy-app/
+  probe-answers.sh [rewrite|redirect|guard|respond|loop|browser|browser-loop]`; the
+  two browser cases need `PLAYWRIGHT_DIR` (used `/opt/node-tools/node_modules/playwright`)
+  and print Chrome 158 results to `examples/3.8/answers-browser-output.txt`.
+- The redirect-loop pitfall now has a Chrome 158 run as well as curl: `page.goto` failed
+  with `net::ERR_TOO_MANY_REDIRECTS` (the plan listed it as not run).
+- `/api/echo` (handler logs to `handler.log`) lives in `variants/api/echo/` and is copied
+  in by the probe; 3.8.5 may reuse it. `308` was not run and is flagged in the box.
+
