@@ -1,0 +1,79 @@
+== refusals ==
+$ cp variants/config-default.ts next.config.ts
+$ source ask.sh
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 image/webp
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=640&q=80'
+400 
+"q" parameter (quality) of 80 is not allowed
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=700&q=75'
+400 
+"w" parameter (width) of 700 is not allowed
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=640'
+400 
+"q" parameter (quality) is required
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=3840&q=75'
+200 image/webp
+$ ask 'url=%2Fproducts%2Ftea-01.jpg%3Fv%3D2&w=640&q=75'
+400 
+"url" parameter is not allowed
+$ ask 'url=%2Fproducts%2Fnope.jpg&w=640&q=75'
+404 
+"url" parameter is valid but internal response is invalid
+$ ask 'url=%2Ffavicon.ico&w=640&q=75'
+404 
+"url" parameter is valid but internal response is invalid
+
+== local ==
+$ cp variants/config-local.ts next.config.ts
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 image/webp
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=640&q=60'
+200 image/webp
+$ ask 'url=%2Fproducts%2Ftea-01.jpg&w=640&q=80'
+400 
+"q" parameter (quality) of 80 is not allowed
+$ ask 'url=%2Ffavicon.ico&w=640&q=75'
+400 
+"url" parameter is not allowed
+$ ask 'url=%2Fproducts%2Ftea-01.jpg%3Fv%3D2&w=640&q=75'
+400 
+"url" parameter is not allowed
+
+== remote ==
+$ cp variants/config-default.ts next.config.ts
+$ ask 'url=https%3A%2F%2Fexample.com%2Fa.jpg&w=640&q=75'
+400 
+"url" parameter is not allowed
+$ cp variants/page-remote.tsx app/shop/page.tsx
+$ curl -s localhost:3386/shop | node summarize-img.mts
+remote: sizes=none size=300x200
+  srcSet widths (2): 384 1x,640 2x
+  src w=640 q=75 loading=lazy
+$ curl -s localhost:3386/shop | grep -o 'url=[^&]*' | sort -u
+url=https%3A%2F%2Fimages.example.com%2Ftea.jpg
+$ ask 'url=https%3A%2F%2Fimages.example.com%2Ftea.jpg&w=384&q=75'
+400 
+"url" parameter is not allowed
+
+== localip ==
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:3387/tea.jpg
+200 image/jpeg
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3387/other.jpg
+404
+-- dangerouslyAllowLocalIP not set (false)
+$ cp variants/config-remote.ts next.config.ts
+$ ask 'url=http%3A%2F%2F127.0.0.1%3A3387%2Ftea.jpg&w=640&q=75'
+400 
+"url" parameter is not allowed
+$ ask 'url=https%3A%2F%2Fexample.com%2Fa.jpg&w=640&q=75'
+400 
+"url" parameter is not allowed
+-- dangerouslyAllowLocalIP: true
+$ cp variants/config-remote-ip.ts next.config.ts
+$ ask 'url=http%3A%2F%2F127.0.0.1%3A3387%2Ftea.jpg&w=640&q=75'
+200 image/webp
+$ ask 'url=https%3A%2F%2Fexample.com%2Fa.jpg&w=640&q=75'
+400 
+"url" parameter is not allowed
+
