@@ -7928,3 +7928,5 @@ Quiz
 8. `/favicon.ico`: `400` `"url" parameter is not allowed`; `q=60`: `200 image/webp`;
    `q=80`: `400` `"q" parameter (quality) of 80 is not allowed`. 3.9.7.
 9. Flag false: `400`; `true`: `200 image/webp`; `example.com`: `400` in both runs. 3.9.7.
+
+19. 2026-12-12, Section 3.9.15: answers copied from the 3.9.14 intended-answers block after checking each against the cited section's printed run; two were corrected (interview 8, AVIF `Accept` string; interview 11, no plan-only reasons). Wording kept neutral where docs and runs differ (3.9.6 string `src`, 3.9.8 preload `Link` header). Chapter 3.9 status: drafted; chapter review is next (reviews/chapter-3.9.md). Glossary `fill` row aligned to the book text (no `position: absolute` claim).
