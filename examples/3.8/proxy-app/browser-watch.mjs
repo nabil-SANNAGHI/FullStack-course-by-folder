@@ -8,7 +8,9 @@ const dir = process.env.PLAYWRIGHT_DIR ?? "playwright";
 const { chromium } = createRequire(import.meta.url)(dir);
 const [port, mode] = process.argv.slice(2);
 const base = `http://localhost:${port}`;
-const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome",
+});
 console.log(`browser: ${browser.version()}`);
 const context = await browser.newContext();
 if (mode === "action") {

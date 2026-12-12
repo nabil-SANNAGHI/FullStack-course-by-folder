@@ -1,8 +1,8 @@
 $ export T=examples/3.8/exercises
 $ node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
 ℹ tests 23
-ℹ pass 12
-ℹ fail 11
+ℹ pass 11
+ℹ fail 12
 $ SOLUTION=1 node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
 ℹ tests 23
 ℹ pass 23
@@ -15,5 +15,16 @@ exit: 1
 $ bash $T/ex-gap/probe-gap.sh examples/3.8/solutions/ex-gap/proxy.ts
 POST /backoffice/danger -> 302
 POST /staff/orders -> 302
+action ran: 0 time(s)
+exit: 0
+$ SECURE=1 bash $T/ex-gap/probe-gap.sh examples/3.8/solutions/ex-gap/proxy.ts
+POST /backoffice/danger -> 200
+POST /staff/orders -> 200
+action ran: 2 time(s)
+exit: 1
+$ SECURE=1 bash $T/ex-gap/probe-gap.sh examples/3.8/solutions/ex-gap/proxy.ts \
+>   examples/3.8/solutions/ex-gap/actions.ts
+POST /backoffice/danger -> 500
+POST /staff/orders -> 500
 action ran: 0 time(s)
 exit: 0

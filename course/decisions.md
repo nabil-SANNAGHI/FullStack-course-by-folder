@@ -7752,3 +7752,28 @@ none (as 3.8.3 does); quiz Q4 drops the muddled log parenthesis; Q9 adds why (ho
 Exercise solutions: the cheat sheet is a `text` block, not a list (3.6 review L-13);
 short solutions are shown whole, `ex-matcher.mts` and `ex-gap/proxy.ts` as excerpts that
 cite the file. Chapter 3.8 status set to drafted (review next).
+
+## 2026-12-12 — Chapter 3.8 review resolution (reviews/chapter-3.8.md)
+
+All 32 findings handled; the four author-decision items were delegated, defaults taken:
+
+1. Closed chapters: edited for wording and pointers only, no re-runs, saved outputs
+   untouched (3.1.10 pointer, 3.2.13 cheat-sheet comment, 3.6.10/3.6.11 pointers). Reason:
+   the 3.7 review set the same precedent and the alternative leaves a wrong comment.
+2. Exercise 5: `SECURE=1` second part added. `probe-gap.sh [proxy [actions]]` posts as
+   `session=tok-bo` (passes Proxy's shape check) and exits 0 only if the action never ran;
+   `ex-gap/actions.ts` is the starter, `solutions/ex-gap/actions.ts` calls `requireStaff`.
+   A fixed proxy alone now fails (action ran twice); both fixes pass. Exercise 4's
+   starter also drops `PUT` (starter tests now 11 of 23 pass; solutions 23 of 23).
+3. Word budget: 3.8.3 ceiling raised to 530 (matcher loop and pattern-builder text);
+   trims in 3.8.1, 3.8.2, 3.8.6, 3.8.11, 3.8.12, 3.8.15 and the 3.8.15 caveat list merged
+   into one paragraph. Chapter 3.8 ends at 6,998 (cap 7,000); Chapter 3.6 trimmed to 6,998.
+4. M-12: not investigated further; 3.8.11 and 3.6.10 say the route the blocking-prerender
+   error names can differ between runs (`/_not-found` or `/cart`).
+
+Other decisions: M-4 explanation uses `getMiddlewareMatchers` (internal function, labelled
+not public API; re-run here, every cell reproduced). `fails open` is defined in 3.8.9, the
+section that teaches it. 3.8.2 states that only the first `$ bash` line of a probe block is
+typed. Browser scripts read `CHROME_PATH` (default unchanged). L-7 (answer-key bullet share)
+is met by merging the caveats; L-14 (typecheck coverage of `.ts` fixtures) is the same
+accepted limitation as Chapter 3.7: no change.

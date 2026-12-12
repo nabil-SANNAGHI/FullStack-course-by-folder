@@ -6,7 +6,9 @@ import { createRequire } from "node:module";
 const dir = process.env.PLAYWRIGHT_DIR ?? "playwright";
 const { chromium } = createRequire(import.meta.url)(dir);
 const base = `http://localhost:${process.argv[2]}`;
-const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome",
+});
 console.log(`browser: ${browser.version()}`);
 for (const path of process.argv.slice(3)) {
   const page = await browser.newPage();

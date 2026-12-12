@@ -18,3 +18,11 @@ echo "exit: $?"
 echo '$ bash $T/ex-gap/probe-gap.sh examples/3.8/solutions/ex-gap/proxy.ts'
 bash "$T/ex-gap/probe-gap.sh" examples/3.8/solutions/ex-gap/proxy.ts
 echo "exit: $?"
+echo '$ SECURE=1 bash $T/ex-gap/probe-gap.sh examples/3.8/solutions/ex-gap/proxy.ts'
+SECURE=1 bash "$T/ex-gap/probe-gap.sh" examples/3.8/solutions/ex-gap/proxy.ts
+echo "exit: $?"
+echo '$ SECURE=1 bash $T/ex-gap/probe-gap.sh examples/3.8/solutions/ex-gap/proxy.ts \'
+echo '>   examples/3.8/solutions/ex-gap/actions.ts'
+SECURE=1 bash "$T/ex-gap/probe-gap.sh" examples/3.8/solutions/ex-gap/proxy.ts \
+  examples/3.8/solutions/ex-gap/actions.ts
+echo "exit: $?"

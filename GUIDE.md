@@ -117,7 +117,10 @@ fresh clone. Run `npm install` once inside the fixture folder, then run its prob
 the repository root. Every Chapter 3.7 probe builds in `examples/3.7/handlers-app`
 (the other 3.7 fixtures are copied into it), and stops with a message when its
 `node_modules` is missing. Probes that drive Chrome need `PLAYWRIGHT_DIR` set to a
-Playwright install, as the section names.
+Playwright install, as the section names; the Chapter 3.8 browser scripts read the
+Chrome binary from `CHROME_PATH` (default `/usr/bin/google-chrome`). The Chapter 3.8
+fixture is `examples/3.8/proxy-app` (same `npm install` rule), and its probes need
+`curl` and `jq`.
 
 Type-check all examples (except `broken/`):
 
