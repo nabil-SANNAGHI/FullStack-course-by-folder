@@ -190,6 +190,18 @@ files are committed; readers do not need it). The Inter file is committed under
 | Inter font file (`latin` subset, woff2) | v21, 48,368 bytes, SHA-256 `7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90`; SIL OFL 1.1 | Downloaded 2026-12-12 from `https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2` (the stylesheet request needs a desktop Chrome `User-Agent` to list woff2 URLs) | `curl -s -o i.woff2 URL` answered 200; `sha256sum` and `wc -c` printed the values here |
 | next-intl | 4.17.2 (named, not installed) | npm `modified` 2026-12-10; peer ranges include `next` `^16.0.0` and `react` `^19.0.0` | `npm view next-intl version time.modified peerDependencies --json` on 2026-12-12 |
 
+## Tools named in Chapter 3.10 (checked 2026-12-12)
+
+None is a project dependency. Chrome for Testing, Playwright and curl keep their rows
+above. Lighthouse is installed into a temporary directory by each probe. `web-vitals` is
+named and read from an `npm pack` tarball; Next.js bundles its own compiled copy, whose
+`package.json` carries no version, so the book claims none for it.
+
+| Tool | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| Lighthouse | 13.8.0 | engines node `>=22.19`; installed per run in `mktemp -d`, never in the repo | `npm view lighthouse version engines.node` printed `13.8.0` and `>=22.19` |
+| web-vitals | 6.2.3 (named, not installed) | Apache-2.0; thresholds and attribution read from the tarball | `npm view web-vitals version license` printed `6.2.3` and `Apache-2.0` |
+
 ## Not confirmed
 
 - NestJS 12 support for TypeScript 7.1: no official statement found.
