@@ -8069,3 +8069,28 @@ sections, two labs ("measure and record", then "change and re-measure").
   prints the build output through `tail -n 15 | fold -s -w 88 | sed 's/ *$//'`.
 - Glossary rows added: `useReportWebVitals`, `Web Vitals attribution` (with `onLCP`,
   `onINP`, `onCLS`).
+
+
+## 2026-12-12 — Section 3.10.4 (Lab data: Lighthouse, throttling, noise and budgets)
+
+- Lighthouse 13.8.0 is installed inside each probe into a `mktemp -d` and removed on exit;
+  it is never a dependency of `acme-orders`, of the fixture or of the repository root.
+  `probe-lighthouse.sh` (port 3483) and `probe-preload.sh` (port 3484) copy
+  `examples/3.10/lh-summary.mjs` into that folder; the fixture changes (`zod-split`,
+  `no-preload`) live in `examples/3.10/variants/` and are copied in and restored on exit.
+- Every Lighthouse figure is a set of 5 runs with median and range in both modes. The plan's
+  fact 16 numbers did not all hold: simulate LCP spreads over about 0.9 to
+  1.9 s in every saved set (cause not investigated), and devtools scores were 0.93 to 0.96.
+  The section prints what the saved runs printed.
+- The preload what-if was run in both modes with the shipped page and a `no-preload`
+  variant in the same probe: simulate did not separate them (ranges overlap), devtools did
+  (1,351 against 2,666 ms). No mode is picked. The "both levers off" state stays not run.
+- The budget limit (650,000 bytes for `/catalog`) is the author's choice between the
+  measured 583,662 (`zod-split`) and 695,619 (shipped); the cause of the difference is
+  left to 3.10.5 (plan fact 4). The budget script sums raw script bytes (not gzip).
+- `bf-cache` is reported with its two protocol reasons as Lighthouse printed them; the
+  section says the `no-store` header is shown in 3.10.5 (forward reference).
+- Not fetched: web.dev scoring and the TBT definition (TBT wording is the author's, flagged
+  in the version box). Glossary rows: Lighthouse, simulated throttling, applied
+  throttling, performance score, performance budget.
+

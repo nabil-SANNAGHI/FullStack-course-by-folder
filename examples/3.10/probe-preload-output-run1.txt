@@ -1,0 +1,31 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-12
+lighthouse: 13.8.0
+html with preload link: 1
+--- shipped (preload), simulate
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.99, range 0.97 to 1
+lcp: median 1357, range 910 to 1867
+tbt: median 120, range 67 to 198
+cls: median 0.0251, range 0.0021 to 0.0251
+--- shipped (preload), devtools
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.94, range 0.93 to 0.96
+lcp: median 1377, range 1317 to 1406
+tbt: median 285, range 235 to 318
+cls: median 0, range 0 to 0
+$ cp ../variants/no-preload/ProductImage.tsx src/ui/ProductImage.tsx
+build: passed
+html with preload link: 0
+--- no preload, simulate
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.99, range 0.98 to 0.99
+lcp: median 1724, range 1644 to 1864
+tbt: median 112, range 98 to 141
+cls: median 0.0021, range 0.0021 to 0.0251
+--- no preload, devtools
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.92, range 0.89 to 0.93
+lcp: median 2677, range 2627 to 2702
+tbt: median 244, range 212 to 305
+cls: median 0, range 0 to 0

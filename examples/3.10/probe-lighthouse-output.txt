@@ -1,0 +1,66 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-12
+$ mktemp -d && cd that folder
+$ npm install lighthouse@13.8.0
+$ npx lighthouse --version
+13.8.0
+$ sed -n 420,424p node_modules/lighthouse/core/config/default-config.js
+        {id: 'first-contentful-paint', weight: 10, group: 'metrics', acronym: 'FCP'},
+        {id: 'largest-contentful-paint', weight: 25, group: 'metrics', acronym: 'LCP'},
+        {id: 'total-blocking-time', weight: 30, group: 'metrics', acronym: 'TBT'},
+        {id: 'cumulative-layout-shift', weight: 25, group: 'metrics', acronym: 'CLS'},
+        {id: 'speed-index', weight: 10, group: 'metrics', acronym: 'SI'},
+$ CHROME_PATH=/usr/bin/google-chrome npx lighthouse \
+    http://localhost:3483/catalog/tea-01 --only-categories=performance \
+    --chrome-flags="--headless=new --no-sandbox" --quiet \
+    --output=json --output-path=simulate-1.json
+$ node lh-summary.mjs simulate-*.json --detail
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: score 0.94 LCP 1749 ms TBT 266 ms CLS 0.0021
+run 2: score 0.95 LCP 1362 ms TBT 266 ms CLS 0.0021
+run 3: score 0.99 LCP 1876 ms TBT 110 ms CLS 0.0251
+run 4: score 0.99 LCP 912 ms TBT 114 ms CLS 0.0021
+run 5: score 0.99 LCP 1140 ms TBT 106 ms CLS 0.0021
+score: median 0.99, range 0.94 to 0.99
+lcp: median 1362, range 912 to 1876
+tbt: median 114, range 106 to 266
+cls: median 0.0021, range 0.0021 to 0.0251
+benchmarkIndex 2077.5, runWarnings 0
+audit total-blocking-time: 0.82 (numeric)
+audit max-potential-fid: 0.24 (numeric)
+audit unused-javascript: 0.5 (metricSavings)
+audit bf-cache: 0 (binary)
+audit lcp-discovery-insight: 0 (numeric)
+audit legacy-javascript-insight: 0.5 (metricSavings)
+audit network-dependency-tree-insight: 0 (numeric)
+audit render-blocking-insight: 0 (metricSavings)
+bf-cache reason: MainResourceHasCacheControlNoStore
+bf-cache reason: JsNetworkRequestReceivedCacheControlNoStoreResource
+lcp-discovery priorityHinted: false
+lcp-discovery requestDiscoverable: true
+lcp-discovery eagerlyLoaded: true
+$ CHROME_PATH=/usr/bin/google-chrome npx lighthouse \
+    http://localhost:3483/catalog/tea-01 --only-categories=performance \
+    --chrome-flags="--headless=new --no-sandbox" --quiet \
+    --throttling-method=devtools \
+    --output=json --output-path=devtools-1.json
+$ node lh-summary.mjs devtools-*.json
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: score 0.93 LCP 1327 ms TBT 309 ms CLS 0
+run 2: score 0.95 LCP 1355 ms TBT 240 ms CLS 0
+run 3: score 0.95 LCP 1346 ms TBT 262 ms CLS 0
+run 4: score 0.94 LCP 1339 ms TBT 300 ms CLS 0
+run 5: score 0.94 LCP 1343 ms TBT 266 ms CLS 0
+score: median 0.94, range 0.93 to 0.95
+lcp: median 1343, range 1327 to 1355
+tbt: median 266, range 240 to 309
+cls: median 0, range 0 to 0
+$ node budget.mjs http://localhost:3483 /catalog 650000; echo "exit code: $?"
+/catalog: 695619 bytes, budget 650000: OVER
+exit code: 1
+$ cp ../variants/zod-split/state.ts src/shop/state.ts
+$ cp ../variants/zod-split/AddToCartForm.tsx app/\(shop\)/catalog/_components/
+build: passed
+$ node budget.mjs http://localhost:3483 /catalog 650000; echo "exit code: $?"
+/catalog: 583662 bytes, budget 650000: within
+exit code: 0
