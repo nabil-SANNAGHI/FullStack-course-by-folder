@@ -1,0 +1,9 @@
+$ node examples/3.10/rate.mts
+LCP 476 -> good
+LCP 2500 -> good
+LCP 2600 -> needs-improvement
+LCP 4001 -> poor
+INP 312 -> needs-improvement
+CLS 0.0021 -> good
+CLS 0.25 -> needs-improvement
+TTFB 800 -> good

@@ -1,0 +1,23 @@
+$ bash examples/3.10/thresholds.sh
+$ npm pack web-vitals@6.2.3 --silent
+web-vitals-6.2.3.tgz
+$ tar xzf web-vitals-6.2.3.tgz
+$ grep -h "Thresholds: Metric" package/src/on*.ts
+export const CLSThresholds: MetricRatingThresholds = [0.1, 0.25];
+export const FCPThresholds: MetricRatingThresholds = [1800, 3000];
+export const INPThresholds: MetricRatingThresholds = [200, 500];
+export const LCPThresholds: MetricRatingThresholds = [2500, 4000];
+export const TTFBThresholds: MetricRatingThresholds = [800, 1800];
+$ sed -n "/const getRating/,/^};/p" package/src/lib/bindReporter.ts
+const getRating = (
+  value: number,
+  thresholds: MetricRatingThresholds,
+): MetricType['rating'] => {
+  if (value > thresholds[1]) {
+    return 'poor';
+  }
+  if (value > thresholds[0]) {
+    return 'needs-improvement';
+  }
+  return 'good';
+};

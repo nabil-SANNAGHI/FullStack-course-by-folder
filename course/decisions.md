@@ -8022,3 +8022,18 @@ sections, two labs ("measure and record", then "change and re-measure").
    what the extra `other`-typed requests after a double click were, a hand computation
    of a layout-shift value (0.0030 by the formula against 0.0021 observed).
 8. Ports for 3.10 probes start at 3481. Scratch runs left no server running.
+
+## 2026-12-12 — Section 3.10.2 (Core Web Vitals, field data and lab data)
+
+- Fixture `examples/3.10/perf-app/` created now (copy of the tracked `web-next` files at
+  the 3.9 state, without `test/`; `node_modules` hard-linked with `cp -al`; package name
+  `perf-app`); the book's `npm install` sentence for it is in 3.10.2. Shared `examples/3.10/probe-lib.sh` copied from 3.9. Port 3481
+  used by `probe-vitals.sh`. Later sections add `variants/` and drivers beside `vitals.mjs`.
+- The plan's fact 9 said CLS on the product page was 0.0021 in every Playwright run. Two
+  probe runs of `vitals.mjs` gave 0.0251 in 4 of 10 unthrottled runs (0 of 10 throttled);
+  those runs also had the larger LCPs (340 to 384 ms). Reported as observed, no cause
+  claimed; 3.10.7 re-measures with more runs and must not repeat "always 0.0021".
+- Thresholds table dropped from the section to stay inside the word ceiling: the printed
+  `thresholds.sh` output carries the same five pairs. `rate()` boundary rule (equal to a
+  bound gets the better rating) is the `getRating` source, printed.
+
