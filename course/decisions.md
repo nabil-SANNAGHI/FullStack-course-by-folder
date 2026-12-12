@@ -7683,3 +7683,62 @@ The author delegated the seven "needs author decision" items to the orchestrator
 - `probe-proxy.sh` reset fixed (removes `src/proxy.ts`, not `src`; `mkdir -p src`).
   The saved `proxy-probe-output.txt` and 3.8.2 still print `$ mkdir src` for the `src`
   case; the rest of that case's output is identical. Left for the chapter reviewer.
+
+## 2026-12-12 Section 3.8.14 intended answers (for the 3.8.15 writer)
+
+Questions only in 3.8.14 (about 420 words, plan 540). Intended answers, with support:
+
+Interview
+1. 16.0.0 renamed Middleware to Proxy, file `proxy.ts`, export `proxy` (or default), Node.js
+   only; route table still prints `ƒ Proxy (Middleware)`. `middleware.ts` builds with a
+   deprecation warning; both files fail the build ("Both middleware file ... and proxy
+   file ... are detected"). 3.8.2.
+2. Project root beside `app/`; `src/proxy.ts` beside `app/` builds, is ignored: no `Proxy`
+   line in the table, no log, `200`. 3.8.2.
+3. Always Node.js: `config.runtime` (even "nodejs") fails the build; `node:fs` works;
+   not run during `next build`. `"use cache"`, `"use server"` and `fetch` cache options
+   have no effect: counters 1,2,3,4, manifest `node: {}`, fetch hits 1..4. 3.8.2, 3.8.7.
+4. Anyone (`/backoffice` did not run Proxy for `/backoffice/publish` on 16.4.6; docs
+   differ); log shows no line; fix `/backoffice/:path*` or an inline path check. 3.8.3.
+5. Proxy does not run, so every check there is skipped: fails open. A client-sent
+   `x-tenant-id: globex` reached `/api/open` unchanged. 3.8.3, 3.8.5, 3.8.9.
+6. Rewrite: `200`, no `Location`, URL unchanged; redirect: `3xx` (default `307`) plus
+   `Location`, address bar changes. Config `redirects` answer first, Proxy never saw
+   `/go`; rewrites run after Proxy, which sees the original path. 3.8.4, 3.8.6.
+7. Copy headers, `set` `x-tenant-id` (overwrites a client value), pass
+   `NextResponse.next({ request: { headers } })`; matcher must cover every reader. A
+   rewrite without `request` lost it (`tenant=none`); with it `acme`. `next({ headers })`
+   leaked it to the client. 3.8.5.
+8. Anyone can type a cookie; `session=anything` got `200`; `decide` passes it,
+   `sessionFromToken` returns null. Optimistic = shape only, no lookup, in Proxy; secure =
+   store lookup next to the data (`requireStaff`). 3.8.8, 3.8.9.
+9. `200 OK` with `<meta http-equiv="refresh" ... /sign-in>`, the page ran
+   (`BACKOFFICE-PAGE-RAN` once) and `secret-total 4242` is in the body (twice). With Proxy
+   in front: `302`, no page run, 0 matches. 3.8.8.
+10. Guard on `/backoffice` only; `/staff/orders` in the same route group imports the
+    action; POST with Action ID: `302 /sign-in` vs `200` and `WIPE-ACTION-RAN`. Fix: check
+    in the action (`requireStaff`, DAL), keep the proxy; test: post the ID to every
+    importing page. Also add the prefix in the lab. 3.8.9, 3.8.11.
+11. Every matched request pays: `0.155 s` vs `0.003 s` with a 150 ms wait, `HIT`
+    unchanged. No: `rsc`, `next-router-prefetch` are `null`, no `_rsc`; so no side
+    effects, no database call, narrow matcher. 3.8.6.
+12. Subdomain: `Host` (not `nextUrl.hostname`), separate origins, needs wildcard DNS and
+    TLS; path prefix: rewrite keeping the header, no DNS, shared origin; cookie: one URL
+    for all, a link opens the sender's tenant. It says which tenant was asked for, not who
+    asks; handler compares `session.tenant` (`403 wrong tenant`, `401` without session).
+    3.8.10.
+
+Quiz
+1. No `ƒ Proxy (Middleware)` line; `200`, no log. 3.8.2.
+2. `1, 2, 3, 4`; the manifest `"node": {}` and `"edge": {}` (nothing registered). 3.8.7.
+3. `/backoffice/publish` `200/0` and `200/1`; `/backoffice/` `308/0` both; `/backoffice2`
+   `404/0` both. 3.8.3.
+4. `/catalog/x`: no; `/api/health`: yes; with the header: no (log only `GET /catalog` and
+   `GET /api/health` for the two matched ones). 3.8.3.
+5. `/lost` `tenant=none`; `/kept` `tenant=acme`. 3.8.5.
+6. `/api/tenant` `{"tenant":"public"}` (no cookie, overwritten); `/api/open`
+   `{"tenant":"globex"}`. 3.8.5.
+7. `/backoffice/danger` `302` to `/sign-in`, no `action.log`; `/staff/orders` `200`,
+   `action.log` holds `WIPE-ACTION-RAN`. 3.8.9.
+8. `500` to the client; server log `refused 403`; no `action.log`. 3.8.9.
+9. `403`, `{"error":"wrong tenant"}`. 3.8.10.
