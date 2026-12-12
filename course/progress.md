@@ -539,7 +539,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | complete |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | complete |
 | 3.9 | Metadata, SEO, Internationalization, Images & Fonts | complete |
-| 3.10 | Performance & Core Web Vitals | planned |
+| 3.10 | Performance & Core Web Vitals | in progress |
 | 3.11 | Deployment, Self-Hosting & Production Security | not started |
 
 ### Part 04 — Node.js
