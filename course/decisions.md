@@ -7655,3 +7655,16 @@ The author delegated the seven "needs author decision" items to the orchestrator
 - Test titles carry the prefixes `rules:` and `proxy:` so `gates.sh` can show them with
   one `grep`.
 
+
+## 2026-12-12 — Section 3.8.12 (clinic: gaps, loops, lost headers)
+
+- Six mistakes, not the plan's seven: `headers()` outside `<Suspense>` (build error) and
+  the spoofed `x-tenant-id` are one-sentence pointers to 3.8.5 (already run there); the
+  bypass is a pointer to 3.8.9 after re-running its probe and diffing against the saved
+  output. The heading is the outline title (Common mistakes and debugging clinic).
+- The clinic probe reuses the fixture variants (`loop`, `auth-all`, `rewrite`, `slow`,
+  `auth`, `log`) and adds one, `variants/gap.ts` (the 3.8.8 guard behind
+  `matcher: "/backoffice"`). Defines one term, "fails open".
+- Known hazard, not fixed here: `probe-proxy.sh` removes `src` on reset, which would
+  delete the tracked `proxy-app/src/auth`; the chapter reviewer should change it to
+  `src/proxy.ts` (and re-run 3.8.2's `src` case, whose `mkdir src` then needs `mkdir -p`).

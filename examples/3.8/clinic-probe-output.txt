@@ -1,0 +1,58 @@
+$ bash examples/3.8/proxy-app/probe-clinic.sh gap
+$ cp -r variants/pages/backoffice app/backoffice
+$ cp variants/gap.ts proxy.ts
+$ curl -si localhost:3291/backoffice | grep -iE '^(HTTP|location)'
+HTTP/1.1 302 Found
+location: /sign-in
+$ curl -si localhost:3291/backoffice/publish | grep -iE '^(HTTP|location)'
+HTTP/1.1 200 OK
+$ cp variants/auth.ts proxy.ts
+$ curl -si localhost:3291/backoffice | grep -iE '^(HTTP|location)'
+HTTP/1.1 302 Found
+location: /sign-in
+$ curl -si localhost:3291/backoffice/publish | grep -iE '^(HTTP|location)'
+HTTP/1.1 302 Found
+location: /sign-in
+$ bash examples/3.8/proxy-app/probe-clinic.sh loop
+$ cp variants/loop.ts proxy.ts
+$ curl -sL --max-redirs 6 -o /dev/null -w '%{http_code} %{num_redirects}\n' \
+> localhost:3291/catalog; echo "exit: $?"
+302 6
+exit: 47
+$ cp variants/auth-all.ts proxy.ts
+$ curl -sL --max-redirs 6 -o /dev/null -w '%{http_code} %{num_redirects}\n' \
+> localhost:3291/catalog; echo "exit: $?"
+200 1
+exit: 0
+$ bash examples/3.8/proxy-app/probe-clinic.sh lost
+$ cp -r variants/pages/who app/who
+$ cp variants/rewrite.ts proxy.ts
+$ curl -s -b tenant=acme localhost:3291/lost \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=none seen=none
+$ curl -s -b tenant=acme localhost:3291/kept \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=acme seen=none
+$ bash examples/3.8/proxy-app/probe-clinic.sh cost
+$ cp variants/slow.ts proxy.ts
+$ bash time-routes.sh localhost:3291/catalog 3
+0.165557
+0.155008
+0.155996
+$ bash time-routes.sh localhost:3291/api/health 3
+0.016550
+0.003072
+0.002336
+$ cp variants/auth.ts proxy.ts
+$ bash time-routes.sh localhost:3291/catalog 3
+0.007578
+0.003652
+0.003211
+$ bash examples/3.8/proxy-app/probe-clinic.sh ignored
+$ cp variants/log.ts src/proxy.ts
+$ npm run build 2>&1 | sed -n '/^Route (app)/,$p' | grep -E 'Proxy|catalog'
+├ ○ /catalog
+$ mv src/proxy.ts proxy.ts
+$ npm run build 2>&1 | sed -n '/^Route (app)/,$p' | grep -E 'Proxy|catalog'
+├ ○ /catalog
+ƒ Proxy (Middleware)
