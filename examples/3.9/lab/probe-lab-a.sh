@@ -55,6 +55,8 @@ echo '$ curl -s -o card.png $U$IMG; identify -format "%m %wx%h\n" card.png'
 curl -s -o "$card" "$U$IMG"; identify -format '%m %wx%h\n' "$card"
 echo '$ curl -s -o /dev/null -w "%{http_code}\n" $U${IMG/tea-01/nope}'
 curl -s -o /dev/null -w '%{http_code}\n' "$U${IMG/tea-01/nope}"
+echo '$ curl -s -o /dev/null -w "%{http_code}\n" $U/catalog/tea-01/opengraph-image'
+curl -s -o /dev/null -w '%{http_code}\n' "$U/catalog/tea-01/opengraph-image"
 
 echo '# Proxy: same bytes with a tenant cookie and a forged x-tenant-id (cmp is silent)'
 echo "\$ X='-b tenant=globex -H x-tenant-id:evil'"

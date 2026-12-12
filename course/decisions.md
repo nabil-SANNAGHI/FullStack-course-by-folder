@@ -7930,3 +7930,27 @@ Quiz
 9. Flag false: `400`; `true`: `200 image/webp`; `example.com`: `400` in both runs. 3.9.7.
 
 19. 2026-12-12, Section 3.9.15: answers copied from the 3.9.14 intended-answers block after checking each against the cited section's printed run; two were corrected (interview 8, AVIF `Accept` string; interview 11, no plan-only reasons). Wording kept neutral where docs and runs differ (3.9.6 string `src`, 3.9.8 preload `Link` header). Chapter 3.9 status: drafted; chapter review is next (reviews/chapter-3.9.md). Glossary `fill` row aligned to the book text (no `position: absolute` claim).
+
+## 2026-12-12 — Chapter 3.9 review resolution (reviews/chapter-3.9.md)
+
+All 30 findings fixed; the three author-decision items were delegated, defaults taken:
+
+1. Closed chapters: wording and pointers only (3.1.6 sentence, 3.6.10 and 3.6.11
+   pointers, 3.8.11 line re-wrap), no re-runs of their probes, saved outputs untouched;
+   3.6 stays at 6,998 and 3.8 at 6,997 words. 3.6.10 had no "current" claim, so it
+   gained a Chapter 3.9 entry in its where-added chain instead of a replaced number.
+2. Lab outputs: `examples/3.9/lab/gates.sh` with `lab-gates-output.txt` (typecheck, seo
+   and i18n tests, 293 total, font sha256). 3.9.10 shows the typecheck and `seo:` lines;
+   the count (293) is printed in 3.9.11; the 288 is stated as the count at 3.9.10's step.
+3. Twitter tags: one sentence in 3.9.4 (Next.js emits `twitter:card` and `twitter:image`
+   beside `og:*`; seen in HTML, what X does is untested); clinic shows both matches;
+   exercise 1 is "override the generated card fields" (tests unchanged).
+
+Other decisions: M-5 is explained by a run (`probe-og.sh group`: the same file under a
+route group `(g)` gets a path suffix and a bare-path `404`; the shipped source comment in
+`get-metadata-route.js` says the same), so 3.9.4 and 3.9.10 state it as observed. The
+unknown-SKU claim follows Section 3.3.6 (`200` with `noindex`). The lab page no longer
+`await`s the synchronous `getProduct`. Ceilings raised: 3.9.4 485, 3.9.6 590, 3.9.15 810;
+the chapter ends at 6,985 (cap 7,000). The card hash of the lab changed to
+`ded62c11e5c4ddc7` because the comment edit changed the file the hash is built from.
+

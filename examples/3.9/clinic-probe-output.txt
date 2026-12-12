@@ -3,13 +3,15 @@ $ cp variants/layout-plain.tsx app/layout.tsx
 $ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
 $ cp variants/og-image.tsx app/catalog/[sku]/opengraph-image.tsx
 $ curl -s localhost:3393/catalog/tea-01 \
-> | grep -o 'content="[^"]*opengraph-image[^"]*"' | head -1
+> | grep -o 'content="[^"]*opengraph-image[^"]*"'
+content="http://localhost:3393/catalog/tea-01/opengraph-image?a9ad534fe19e579c"
 content="http://localhost:3393/catalog/tea-01/opengraph-image?a9ad534fe19e579c"
 $ cp variants/layout-base.tsx app/layout.tsx
 $ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
 $ cp variants/og-image.tsx app/catalog/[sku]/opengraph-image.tsx
 $ curl -s localhost:3393/catalog/tea-01 \
-> | grep -o 'content="[^"]*opengraph-image[^"]*"' | head -1
+> | grep -o 'content="[^"]*opengraph-image[^"]*"'
+content="https://shop.example.com/catalog/tea-01/opengraph-image?a9ad534fe19e579c"
 content="https://shop.example.com/catalog/tea-01/opengraph-image?a9ad534fe19e579c"
 
 == flex ==

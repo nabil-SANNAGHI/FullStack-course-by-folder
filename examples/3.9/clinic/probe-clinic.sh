@@ -28,9 +28,9 @@ run() { echo "\$ $*"; "$@"; }
 show() { echo "\$ $1"; eval "$1"; }
 ogurl() {  # ogurl: the og:image URL of the product page
   echo "\$ curl -s localhost:$MP/catalog/tea-01 \\"
-  echo "> | grep -o 'content=\"[^\"]*opengraph-image[^\"]*\"' | head -1"
+  echo "> | grep -o 'content=\"[^\"]*opengraph-image[^\"]*\"'"
   curl -s "localhost:$MP/catalog/tea-01" \
-    | grep -o 'content="[^"]*opengraph-image[^"]*"' | head -1
+    | grep -o 'content="[^"]*opengraph-image[^"]*"'
 }
 place() {  # place <layout> <image>: layout, og-style page and image file
   run cp "variants/$1.tsx" app/layout.tsx

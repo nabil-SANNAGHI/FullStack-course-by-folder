@@ -59,7 +59,7 @@ case_bare() {
 }
 case_optimizer() {
   page hero; setu
-  show "ls -l public/products/tea-01.jpg | cut -d' ' -f5,9"
+  show "stat -c '%s %n' public/products/tea-01.jpg"
   heads 'image/webp'
   heads 'image/webp'
   fetch 'image/webp'

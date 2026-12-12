@@ -12,7 +12,7 @@ type Props = { params: Promise<{ sku: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { sku } = await params;
-  return productMetadata(await getProduct(sku));
+  return productMetadata(getProduct(sku));
 }
 
 // Reads the request (locale), so it lives inside the <Suspense> below.
@@ -32,7 +32,7 @@ async function Details({ sku, cents }: { sku: string; cents: number }) {
 
 export default async function SkuPage({ params }: Props) {
   const { sku } = await params;
-  const product = await getProduct(sku);
+  const product = getProduct(sku);
   if (!product) notFound();
   return (
     <main>

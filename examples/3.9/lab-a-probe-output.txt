@@ -47,7 +47,7 @@ $ curl -s $P | grep -o '<meta property="og:[^>]*>' | grep -v '"og:image"'
 <meta property="og:image:alt" content="Acme Orders product card"/>
 $ curl -s $P | grep -o '"og:image" content="[^"]*' | sed 's/.*="//' | tr '?' '\n'
 https://shop.example.com/catalog/tea-01/opengraph-image-14t1q6
-23a793d4e2bc0844
+ded62c11e5c4ddc7
 $ curl -s $P | grep -o '{"@context[^<]*'
 {"@context":"https://schema.org","@type":"Product","name":"Green tea","sku":"tea-01"}
 $ curl -s $P | grep -o '</head>\|<title>' | tr '\n' ' '; echo
@@ -88,6 +88,8 @@ $ curl -s -o card.png $U$IMG; identify -format "%m %wx%h\n" card.png
 PNG 1200x630
 $ curl -s -o /dev/null -w "%{http_code}\n" $U${IMG/tea-01/nope}
 200
+$ curl -s -o /dev/null -w "%{http_code}\n" $U/catalog/tea-01/opengraph-image
+404
 # Proxy: same bytes with a tenant cookie and a forged x-tenant-id (cmp is silent)
 $ X='-b tenant=globex -H x-tenant-id:evil'
 $ cmp <(curl -s $U/robots.txt) <(curl -s $X $U/robots.txt) && echo identical

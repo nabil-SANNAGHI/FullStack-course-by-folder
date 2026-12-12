@@ -82,3 +82,17 @@ $ IMG='localhost:3383/catalog/tea-01/opengraph-image?70ff71996528deca'
 $ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$IMG"
 200 image/png
 
+== group ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
+$ cp variants/og-image.tsx app/catalog/[sku]/opengraph-image.tsx
+$ mkdir -p app/(g)/promo/[sku]
+$ cp variants/page-og.tsx app/(g)/promo/[sku]/page.tsx
+$ cp variants/og-image.tsx app/(g)/promo/[sku]/opengraph-image.tsx
+$ cp app/catalog/loading.tsx app/(g)/promo/loading.tsx
+$ npm run build | grep -F opengraph-image
+├ ƒ /catalog/[sku]/opengraph-image
+└ ƒ /promo/[sku]/opengraph-image-7wyuzm
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3383/promo/tea-01/opengraph-image
+404
+

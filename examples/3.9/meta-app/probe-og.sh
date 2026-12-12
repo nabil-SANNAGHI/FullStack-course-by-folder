@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/3.9/meta-app/probe-og.sh
 # Usage: bash examples/3.9/meta-app/probe-og.sh [case]   (no case: run all cases)
-# Cases: field nobase base broken fixed
+# Cases: field nobase base broken fixed group
 # Section 3.9.4: Open Graph tags from generateMetadata, the metadataBase warning, the
 # opengraph-image file convention and an ImageResponse that fails. curl only; the hash
 # in the image path comes from the build and is read back from the page's own tag.
@@ -12,9 +12,10 @@ source ../probe-lib.sh
 PORT=3383
 CAT='app/catalog/[sku]/page.tsx'
 OGF='app/catalog/[sku]/opengraph-image.tsx'
-trap 'stop_next; rm -rf app/layout.tsx "$OGF" server.log card.png .next; cp variants/page-plain.tsx "$CAT"' EXIT
+GRP='app/(g)'
+trap 'stop_next; rm -rf app/layout.tsx "$OGF" "$GRP" server.log card.png .next; cp variants/page-plain.tsx "$CAT"' EXIT
 
-reset() { stop_next; rm -rf .next app/layout.tsx "$OGF" server.log card.png
+reset() { stop_next; rm -rf .next app/layout.tsx "$OGF" "$GRP" server.log card.png
   cp variants/page-plain.tsx "$CAT"; }
 run() { echo "\$ $*"; "$@"; }
 show() { echo "\$ $1"; eval "$1"; }
@@ -80,7 +81,17 @@ case_fixed() {
   show "curl -s -o /dev/null -w '%{http_code} %{content_type}\\n' \"\$IMG\""
 }
 
-if [ $# -gt 0 ]; then cases=("$@"); else cases=(field nobase base broken fixed); fi
+case_group() {  # the same card file inside a route group gets a path suffix
+  place layout-base page-og og-image
+  run mkdir -p 'app/(g)/promo/[sku]'
+  run cp variants/page-og.tsx 'app/(g)/promo/[sku]/page.tsx'
+  run cp variants/og-image.tsx 'app/(g)/promo/[sku]/opengraph-image.tsx'
+  run cp app/catalog/loading.tsx 'app/(g)/promo/loading.tsx'
+  table; start_next "$PORT"
+  show "curl -s -o /dev/null -w '%{http_code}\n' localhost:$PORT/promo/tea-01/opengraph-image"
+}
+
+if [ $# -gt 0 ]; then cases=("$@"); else cases=(field nobase base broken fixed group); fi
 for c in "${cases[@]}"; do
   reset
   echo "== $c =="

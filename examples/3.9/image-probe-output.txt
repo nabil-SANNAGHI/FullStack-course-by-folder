@@ -42,7 +42,7 @@ $ grep -ci -e warn -e error server.log
 == optimizer ==
 $ cp variants/page-hero.tsx app/shop/page.tsx
 $ U='localhost:3385/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
-$ ls -l public/products/tea-01.jpg | cut -d' ' -f5,9
+$ stat -c '%s %n' public/products/tea-01.jpg
 52271 public/products/tea-01.jpg
 $ curl -si -H 'Accept: image/webp' "$U" \
 > | grep -ai -e '^HTTP' -e '^content-' -e '^vary' -e '^cache-control' \

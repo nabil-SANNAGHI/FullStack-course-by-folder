@@ -122,6 +122,12 @@ Chrome binary from `CHROME_PATH` (default `/usr/bin/google-chrome`). The Chapter
 fixture is `examples/3.8/proxy-app` (same `npm install` rule), and its probes need
 `curl` and `jq`.
 
+Chapter 3.9 uses four fixtures: `examples/3.9/meta-app`, `image-app`, `font-app` and
+`i18n-app` (run `npm install` in each; the exercise tests and `ex-allow` also use
+`image-app`). `probe-font.sh google` needs network access to Google Fonts; its `local`
+and dead-proxy cases do not. ImageMagick is needed only to re-run `make-images.sh`, and
+`bash examples/3.9/lab/gates.sh` prints the lab test totals.
+
 Type-check all examples (except `broken/`):
 
 ```bash
