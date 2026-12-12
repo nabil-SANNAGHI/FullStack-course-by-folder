@@ -7954,3 +7954,71 @@ unknown-SKU claim follows Section 3.3.6 (`200` with `noindex`). The lab page no 
 the chapter ends at 6,985 (cap 7,000). The card hash of the lab changed to
 `ded62c11e5c4ddc7` because the comment edit changed the file the hash is built from.
 
+
+## 2026-12-12 — Chapter 3.10 plan (course/plans/chapter-3.10.md, approved automatically)
+
+Section list (15, budget 6,560 prose words, Part plan 6,400, +2.5%, inside the 10% rule;
+hard cap 7,000): 3.10.1 why this matters (280); 3.10.2 Core Web Vitals, field and lab
+data (480); 3.10.3 field data, `useReportWebVitals` and `web-vitals` (480); 3.10.4 lab
+data, Lighthouse, throttling, noise, budgets (500); 3.10.5 what the first load ships
+(460); 3.10.6 LCP, the hero request (460); 3.10.7 CLS, reserve the space (410); 3.10.8
+INP, the main thread, yielding, `next/script` (450); 3.10.9 shipping less JavaScript,
+islands, `next/dynamic`, prefetch (480); 3.10.10 guided lab A, reporter and baseline
+ledger (430); 3.10.11 guided lab B, two reductions and the LCP flow (460); 3.10.12 clinic
+(290); 3.10.13 exercises (200); 3.10.14 interview (12) and quiz (9), questions only
+(480); 3.10.15 summary, cheat sheet, answer key (700). Same shape as 3.9: eight core
+sections, two labs ("measure and record", then "change and re-measure").
+
+1. Lighthouse can run offline here: `npm view lighthouse version` is 13.8.0 (engines node
+   `>=22.19`), a temporary-directory install takes 4 s, and `CHROME_PATH=/usr/bin/
+   google-chrome npx lighthouse ... --only-categories=performance` runs in about 6 s
+   against `next start` on loopback. Decision: the chapter uses real Lighthouse runs
+   (not a hand-recorded score), installed per run into `mktemp -d` by the probe, never a
+   dependency of `acme-orders` or `web-next`. Both the default `simulate` throttling and
+   `--throttling-method=devtools` are reported, because they disagreed: on the product
+   page LCP was 1.3 s (devtools) with the 3.9 `preload` and 2.6 s without, while
+   `simulate` gave 1.4 to 1.9 s and 1.7 to 1.8 s.
+2. The reporter is `useReportWebVitals` from `next/web-vitals` (it ships in Next.js
+   16.4.6 and wraps a compiled `web-vitals`), so no dependency is added. The npm package
+   `web-vitals` 6.2.3 is named (`onLCP`, `onINP`, `onCLS`, `web-vitals/attribution`) and
+   its attribution build is run once from an `npm pack` tarball injected by Playwright,
+   because `experimental.webVitalsAttribution` produced `metric.attribution === null`
+   on 16.4.6. Thresholds come from the tarball's `src/on*.ts` (LCP 2500/4000 ms, INP
+   200/500 ms, CLS 0.1/0.25, FCP 1800/3000 ms, TTFB 800/1800 ms); web.dev and
+   developer.chrome.com answered 403, so the 75th-percentile rule and the metric
+   definitions are stated as web.dev guidance, not fetched.
+3. The Part plan's "LCP 2.8 s to 1.2 s" is a target. Measured: `preload` alone moves the
+   product page from 2.6 s to 1.3 s (Lighthouse applied throttling, 3 runs each) and from
+   about 950 ms to 475 ms (Playwright CDP throttle, 4 and 5 runs); the Cache Components
+   static shell moves it from about 765 ms to 475 ms (Playwright) and from 1.4 s to 1.3 s
+   (Lighthouse). The ledger records the measured rows and says whether the target was
+   reached; the state with both levers off was not run.
+4. Deviations from the Part plan row 3.10 (listed in the chapter plan): the reporter file
+   uses `next/web-vitals`; the DevTools hydration view is described and the real
+   Playwright request list is pasted; Lighthouse scores are saved runs; "two re-render /
+   re-fetch reductions" becomes one re-fetch reduction (`singleFlight` on `LiveCatalog`:
+   two clicks gave 2 fetches, now 1), one payload reduction (Zod out of the `/catalog`
+   client chunk: -111,957 raw bytes) and one Lighthouse-driven CLS change, because a
+   render counter found no wasted re-render to fix (the 2.10 rule). Three small files
+   are added beyond the Part plan's creates column: `src/perf/formatMetric.ts`,
+   `src/perf/singleFlight.ts`, `src/shop/state.ts`.
+5. Facts the plan found that shape the text: `next build` prints no First Load JS column
+   in 16.4.6 (sizes come from `.next/static/chunks`; `next analyze --output` works
+   offline, Turbopack only); a route with no Client Component of its own still ships
+   about 580 KB raw; the product page also downloads the `/catalog` chunks through the
+   header `<Link>` prefetch; the PPR page is served with `Cache-Control: private,
+   no-cache, no-store`, which Lighthouse reports as blocking the back/forward cache;
+   `FOOTER` is the one layout-shift source (0.0021) and Lighthouse reports 0.025 or
+   0.002 for it depending on the run; a 300 ms click handler gives INP 312 ms and a
+   yield before the work gives 16 ms while still blocking the thread afterwards.
+6. Terms added to the Part plan table (taught only in 3.10): layout shift, field data,
+   lab data, `useReportWebVitals`, Lighthouse, simulated throttling, applied throttling,
+   performance score, JavaScript payload, `next analyze`, LCP element, LCP breakdown, long
+   task, yielding, `next/script` strategy, client island, `next/dynamic`. The Part
+   plan's "RUM vs Synthetics" is taught as two rows (`RUM`, `synthetic monitoring`).
+7. Not verified and not to be taught as fact: `next dev` behaviour, real devices and
+   networks, field data, the interactive analyzer, `reactCompiler` in `web-next`,
+   `worker` strategy, `sendBeacon` to a real endpoint, why a route is prefetched twice,
+   what the extra `other`-typed requests after a double click were, a hand computation
+   of a layout-shift value (0.0030 by the formula against 0.0021 observed).
+8. Ports for 3.10 probes start at 3481. Scratch runs left no server running.

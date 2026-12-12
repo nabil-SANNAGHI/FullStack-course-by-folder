@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 3.10 (Performance & Core Web Vitals); first step: the chapter plan (course/plans/chapter-3.10.md, to be approved before any section). Parts 01 and 02 are complete; Chapters 3.6, 3.7, 3.8 and 3.9 are complete.
+Next: Chapter 3.10 section 3.10.1 (Why this matters, objectives and prerequisites). The chapter plan course/plans/chapter-3.10.md is approved (automatic, 2026-12-12); sections 3.10.1 to 3.10.15 follow it in order, one subagent per section. Parts 01 and 02 are complete; Chapters 3.6, 3.7, 3.8 and 3.9 are complete.
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -538,7 +538,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | complete |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | complete |
 | 3.9 | Metadata, SEO, Internationalization, Images & Fonts | complete |
-| 3.10 | Performance & Core Web Vitals | not started |
+| 3.10 | Performance & Core Web Vitals | planned |
 | 3.11 | Deployment, Self-Hosting & Production Security | not started |
 
 ### Part 04 — Node.js
