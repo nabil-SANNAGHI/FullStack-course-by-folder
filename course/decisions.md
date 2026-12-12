@@ -7591,3 +7591,9 @@ The author delegated the seven "needs author decision" items to the orchestrator
   `next-router-prefetch` and `_rsc`; Proxy saw `null` for both headers and no query.
   Request counts vary, so the section prints unique shapes and says so.
 - `/api/hit` was not added (no section so far needs it; 3.8.7 must still add it, dynamic).
+
+## 2026-12-12 — Section 3.8.7 (what Proxy does not run)
+
+- `/api/hit` lives in `variants/api/hit/` (dynamic through `await connection()`, counts per `via` query value); `variants/api/hit-plain/` is the frozen contrast (a plain `GET` counter is prerendered: `○`, same count on every request). Probe port 3287, `bash examples/3.8/proxy-app/probe-directives.sh [route|proxy]`.
+- The directives are tested inline in `proxy.ts` (not imported from a module, as the plan's scratch run did); the box says directive modules imported into Proxy were not re-run. The shipped warning against shared modules or globals between Proxy and the app is cited, not tested.
+- Wording: the plan's "deliberately does not run" is kept as the section title; the text says the docs state "no effect" and give only the missing directive transform as the reason, and claims no design intent. New glossary row: `directive transform` (3.8.7).
