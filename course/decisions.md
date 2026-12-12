@@ -7742,3 +7742,13 @@ Quiz
    `action.log` holds `WIPE-ACTION-RAN`. 3.8.9.
 8. `500` to the client; server log `refused 403`; no `action.log`. 3.8.9.
 9. `403`, `{"error":"wrong tenant"}`. 3.8.10.
+
+## 2026-12-12 Section 3.8.15 written
+
+Answer key copied from the 3.8.14 intended-answers block after checking each answer
+against its cited section (3.8.2 to 3.8.10); no answer needed correcting. Wording changes
+only: interview Q4 names the shipped `proxy.md` and the 16.4.6 run side by side and picks
+none (as 3.8.3 does); quiz Q4 drops the muddled log parenthesis; Q9 adds why (host wins).
+Exercise solutions: the cheat sheet is a `text` block, not a list (3.6 review L-13);
+short solutions are shown whole, `ex-matcher.mts` and `ex-gap/proxy.ts` as excerpts that
+cite the file. Chapter 3.8 status set to drafted (review next).
