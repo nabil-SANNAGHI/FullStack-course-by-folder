@@ -7614,3 +7614,15 @@ The author delegated the seven "needs author decision" items to the orchestrator
   inside `web-next` (TS5097 there), so its writer must not copy the fixture's imports.
 - The layout-only gate fixture (`variants/pages/gated/`) answers the question 3.8.1 posed:
   `200`, meta refresh, the page ran, its total was in the body. 3.8.9 may reuse it.
+
+## 2026-12-12 — Section 3.8.9 (Proxy is not the authorisation boundary)
+
+- The bypass is a `curl` POST with the Action ID and `[]` (header `Content-Type:
+  text/plain;charset=UTF-8`, as a browser form sends); a form-encoded body gave `404`
+  and no body gave `500`, so the printed command includes both. No browser run.
+- The fixed action throws `Refused(401|403)` from `src/auth/dal.ts`; the client sees HTTP
+  `500` and the status is in the server log. A returned status object cannot be a
+  `<form action>` (TS2322), so the 3.6.7 result form is not used here. The Route Handler
+  and matcher-fix runs of the plan are not repeated (cross-references only).
+- `jq` reads the Action ID in the probe (present in this container); said in the box.
+- Reconciled 3.1.10 ("request path"): one sentence in 3.8.9, no edit to 3.1.10.
