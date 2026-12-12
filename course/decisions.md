@@ -7825,4 +7825,4 @@ into head and search files, then assets.
    the `@/src/products` alias so they type-check in `variants/` and in `app/`. A
    `loading.tsx` under `app/catalog/` is part of the fixture (3.5.7 blocking prerender).
    Tags are picked out with `grep -o`, not read as `<head>`, because placement is 3.9.3.
-
+8. 2026-12-12, Section 3.9.3: the Cache Components `generateMetadata` runs use a new fixture page `app/about/page.tsx` copied from `variants/about-*.tsx` (probe `probe-streaming.sh`, port 3382; reset removes `app/about`). The `web-next` observation of chapter-plan fact 3 is shown on the fixture (`layout-hole.tsx`) and the lab build is left to 3.9.10. The `"use cache"` fix is run on a title with no request data.

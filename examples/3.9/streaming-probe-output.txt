@@ -1,0 +1,114 @@
+== placement ==
+$ cp variants/layout-template.tsx app/layout.tsx
+$ cp variants/page-generate.tsx app/catalog/[sku]/page.tsx
+$ curl -s -D - -o /dev/null localhost:3382/catalog/tea-01
+HTTP/1.1 200 OK
+x-nextjs-postponed: 1
+$ curl -s -A curl/8.5.0 localhost:3382/catalog/tea-01 \
+> | grep -o '<title>[^<]*</title>\|</head>'
+</head>
+<title>Green tea | Acme Orders</title>
+$ curl -s -A Googlebot/2.1 localhost:3382/catalog/tea-01 \
+> | grep -o '<title>[^<]*</title>\|</head>'
+</head>
+<title>Green tea | Acme Orders</title>
+$ curl -s -A facebookexternalhit/1.1 localhost:3382/catalog/tea-01 \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>Green tea | Acme Orders</title>
+</head>
+
+== blocked ==
+$ cp variants/layout-plain.tsx app/layout.tsx
+$ mkdir app/about
+$ cp variants/about-headers.tsx app/about/page.tsx
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' \
+> | sed -n '/^Route /,/^Learn/p'
+Route "/about": Next.js encountered uncached or runtime data in `generateMetadata()`.
+
+This route's metadata is blocked, but the rest of its content can be prerendered.
+
+Ways to fix this:
+  - [static] Use a static metadata export instead of `generateMetadata()`
+  - [cache] Cache the metadata with `"use cache"` in `generateMetadata()` (does not
+apply to `connection()`)
+  - [dynamic] Render a marker component that calls `await connection()` inside
+`<Suspense>` on the page
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-runtime
+
+== static ==
+$ cp variants/layout-plain.tsx app/layout.tsx
+$ mkdir app/about
+$ cp variants/about-static.tsx app/about/page.tsx
+$ npm run build | grep -F '/about'
+├ ○ /about
+$ curl -s -A curl/8.5.0 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+$ curl -s -A Googlebot/2.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+$ curl -s -A facebookexternalhit/1.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+
+== cache ==
+$ cp variants/layout-plain.tsx app/layout.tsx
+$ mkdir app/about
+$ cp variants/about-cache.tsx app/about/page.tsx
+$ npm run build | grep -F '/about'
+├ ○ /about                   15m      1y
+$ curl -s -A curl/8.5.0 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+$ curl -s -A Googlebot/2.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+$ curl -s -A facebookexternalhit/1.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+
+== marker ==
+$ cp variants/layout-plain.tsx app/layout.tsx
+$ mkdir app/about
+$ cp variants/about-marker.tsx app/about/page.tsx
+$ npm run build | grep -F '/about'
+├ ◐ /about
+$ curl -s -A curl/8.5.0 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+</head>
+<title>About acme</title>
+$ curl -s -A Googlebot/2.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+</head>
+<title>About acme</title>
+$ curl -s -A facebookexternalhit/1.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+
+== hole ==
+$ cp variants/layout-hole.tsx app/layout.tsx
+$ mkdir app/about
+$ cp variants/about-headers.tsx app/about/page.tsx
+$ npm run build | grep -F '/about'
+├ ◐ /about
+$ curl -s -A curl/8.5.0 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+</head>
+<title>About acme</title>
+$ curl -s -A Googlebot/2.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+</head>
+<title>About acme</title>
+$ curl -s -A facebookexternalhit/1.1 localhost:3382/about \
+> | grep -o '<title>[^<]*</title>\|</head>'
+<title>About acme</title>
+</head>
+
