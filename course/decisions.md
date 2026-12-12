@@ -7836,3 +7836,95 @@ into head and search files, then assets.
 16. 2026-12-12, Section 3.9.11: lab B on `web-next` with probe `examples/3.9/lab/probe-lab-b.sh` (port 3392). `pickLocale(cookie, acceptLanguage)` takes both inputs (plan: cookie rule in `getLocale`) so the cookie rule is testable; `Details` inside the existing `<Suspense>` renders price label and availability label, and the fallback stays English (a fallback cannot read the request); the plan's "availability fallback" is read that way. Route table unchanged from 3.9.10 (build passes, no blocking-prerender error). The proxy lets `/products/*.jpg` through and excludes `_next/image` (3.8.3); bytes are identical with a forged `x-tenant-id`. `<html lang>` stays `en`. Chapter plan fact 9 (2,204 bytes) is replaced by this lab's own 1,002 (different gradient, as 3.9.6). Glossary: no rows.
 17. 2026-12-12, Section 3.9.12: clinic has five re-run cases (nobase, flex, sitemap, blocked, quality) in one probe `examples/3.9/clinic/probe-clinic.sh` that drives the fixtures of 3.9.3-3.9.7 by explicit `cp`; the font-offline, `sizes`, `dangerouslyAllowLocalIP` and merge cases stay pointers to the sections that ran them. `ask.sh` takes `ASK_PORT` so a second probe can use its own port. New variant `config-q80.ts` is the fix for the refused quality.
 18. 2026-12-12, Section 3.9.13: five exercises are pure `node --test` files and the sixth is a build probe (`ex-allow/probe-allow.sh`, port 3395) over `examples/3.9/image-app`; the sizes test renders real `next/image` through `createRequire` pointing at the image-app fixture, so no new dependency under `examples/`. Starters use local types instead of `next`'s `Metadata`/`MetadataRoute`.
+
+## 2026-12-12 Section 3.9.14 intended answers (for the 3.9.15 writer)
+
+Questions only in 3.9.14 (about 421 prose words, plan 500). Intended answers, with support;
+all outputs are the ones printed in the cited sections (Next.js 16.4.6, Node.js 26.14.0,
+`next build` then `next start`, curl, `User-Agent` strings only, no real crawler).
+
+Interview
+1. Static `metadata` where the text needs no data (no per-request call); `generateMetadata`
+   (async, gets `params` and `searchParams` as promises plus `parent`) where it does; both
+   in one file fail the build (`"metadata" and "generateMetadata" cannot be exported at the
+   same time`). Follow-up: objects merge shallowly; the page's `openGraph` replaced the
+   layout's, so `og:site_name` was gone on `/catalog/tea-01` but present on `/`. 3.9.2.
+2. Plain curl and `Googlebot/2.1`: after `</head>` (inside `<body>`, `x-nextjs-postponed:
+   1`); `facebookexternalhit/1.1`: inside `<head>`. HTML-limited bot: a client whose
+   `User-Agent` matches the shipped list and cannot run JavaScript; Next.js waits and puts
+   the tags in `<head>`. Not tested: any real crawler or browser; the shipped docs say
+   Googlebot runs JavaScript; `htmlLimitedBots` named, not run. 3.9.3.
+3. `Route "/about": Next.js encountered uncached or runtime data in
+   `generateMetadata()``; fixes `[static]` static `metadata`, `[cache]` `"use cache"` (not
+   for `connection()`), `[dynamic]` a marker calling `await connection()` inside
+   `<Suspense>`. `web-next` builds without it because its root layout already has a dynamic
+   hole (the `hole` run, `◐ /about`), so the page was not otherwise fully prerenderable.
+   3.9.3.
+4. Relative URLs need an absolute origin; without `metadataBase` the `og:image` was
+   `http://localhost:3383/catalog/tea-01/opengraph-image?...` plus a one-line warning, which
+   no preview reader can reach; with `new URL("https://shop.example.com")` it was the shop
+   origin. Two children without `display: "flex"`: `curl` prints `000` (connection closed),
+   log `failed to pipe response` with the cause `Expected <div> to have explicit "display:
+   flex" ...`; with `flex` it answers `200 image/png`. 3.9.4.
+5. No: the file is public text that names the paths (anyone with `curl` reads them); the
+   secure check is 3.8.9. A static `sitemap.ts` is `○`, computed at build: `tea-03` appended
+   afterwards was absent (four `<loc>`); `await connection()` first makes it `ƒ` and the next
+   request lists five. 3.9.5.
+6. `fill` with no `sizes`: `100vw`, eight `deviceSizes`; `sizes="480px"`: fifteen widths
+   (seven `imageSizes` added); `width={300} height={188}`: `384 1x, 640 2x`, `src` `w=640`
+   and the attributes reserve the box. `preload` adds `<link rel="preload" as="image">` with
+   `imageSrcSet` and `imageSizes`; the `<img>` has no `loading` attribute. Use it on one
+   image. 3.9.6.
+7. The optimizer fetches a URL and returns bytes, so without lists it is an open proxy and
+   the road to SSRF (Chapter 8.5). `localPatterns`, `remotePatterns`, `qualities`,
+   `dangerouslyAllowLocalIP`. `example.com` with no pattern: `400` before any fetch. A
+   matching pattern for `127.0.0.1:3387` still gave `400 "url" parameter is not allowed`
+   with the flag false and `200 image/webp` with `true`; the text is identical to a pattern
+   miss, so it does not say which check refused. A fixture, never lab code. 3.9.7.
+8. `q=80` is not in `qualities` (default `[75]`); `w=700` is neither a device nor an image
+   size; `w=3840` is in `deviceSizes`, and the allow-list does not look at the source width
+   (1600). Default `formats` is WebP only: `Accept: image/avif` alone returned
+   `image/jpeg` (2,815 bytes); with `formats: ["image/avif", "image/webp"]` the AVIF
+   request returned `image/avif`. 3.9.6, 3.9.7.
+9. Self-hosting: the visitor's browser never contacts the font host, hashed name,
+   `Cache-Control: public, max-age=31536000, immutable`, no `gstatic` in the CSS. Fallback
+   adjustment: a second `@font-face` (`Inter Fallback`, `local(Arial)`, `size-adjust:
+   107.12%`, `*-override`) so the swap moves little. `next/font/google` fetches at build:
+   with a dead proxy the build exits 1 (`Failed to fetch Inter from Google Fonts ...`);
+   `next/font/local` built with the proxy closed (one file, no `unicode-range`). 3.9.8.
+10. Path: in the link, prerenders `/en` and `/ja`, `/fr` is `404` through `hasLocale` and
+    `notFound()`; `hreflang` named, not run. Cookie: invisible in the link and a
+    request-time read; `cookies()` in the root layout fails the build (3.5.7,
+    `blocking-prerender-dynamic`). `next/root-params` `lang()`: async getter for the
+    dynamic segment above the root layout, used for `<html lang>` and the dictionary.
+    3.9.9.
+11. Named only: `npm install next-intl --dry-run` added 28 packages and removed 1, with two
+    install scripts (`@parcel/watcher`, `@swc/core`); peers cover Next 16; it adds plurals,
+    ICU message syntax and routing helpers; never installed or run. Decision and reasons in
+    the 3.9 plan entry (this file, 2026-12-12). The lab uses two JSON files, `t` (locale,
+    then `en`, then the key) and `pickLocale`, keeps `<html lang="en">` and localizes inside
+    `<Suspense>` (3.9.11). 3.9.9.
+12. By `q`, drops `q=0`, breaks ties by position, default `en`: `"ja-JP,ja;q=0.9,en;q=0.8"`
+    `ja`; `"fr-FR,fr;q=0.9"` `en`; `"ja;q=0, en"` `en`; empty and `null` `en`. In the
+    fixture nothing negotiates (`/` is `404`, `Accept-Language: ja` on `/en` answers `200`
+    unchanged); the guide does it in Proxy with a redirect, not run. 3.9.9.
+
+Quiz
+1. Static `metadata` export; `"use cache"` in `generateMetadata()`; a marker with
+   `await connection()` inside `<Suspense>`. `[cache]` does not apply to `connection()`.
+   3.9.3.
+2. Plain curl: after `</head>`; `Googlebot/2.1`: after; `facebookexternalhit/1.1`: before
+   (inside `<head>`). 3.9.3.
+3. Fifteen against eight; extra `32, 48, 64, 96, 128, 256, 384`. 3.9.6.
+4. `384 1x, 640 2x`; `src` `w=640 q=75`. 3.9.6.
+5. `q=80`: `400` `"q" parameter (quality) of 80 is not allowed`; `w=700`: `400` `"w"
+   parameter (width) of 700 is not allowed`; no `q`: `400` `"q" parameter (quality) is
+   required`; `w=3840&q=75`: `200 image/webp`; `?v=2`: `400` `"url" parameter is not
+   allowed`. 3.9.7.
+6. Four; five. 3.9.5.
+7. `http://localhost:3383` (the port of that run); the log holds `metadataBase property in
+   metadata export is not set for resolving social open graph or twitter images, using
+   "http://localhost:3383"`. 3.9.4.
+8. `/favicon.ico`: `400` `"url" parameter is not allowed`; `q=60`: `200 image/webp`;
+   `q=80`: `400` `"q" parameter (quality) of 80 is not allowed`. 3.9.7.
+9. Flag false: `400`; `true`: `200 image/webp`; `example.com`: `400` in both runs. 3.9.7.
