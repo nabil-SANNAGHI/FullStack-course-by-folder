@@ -11,9 +11,9 @@ set -o pipefail
 cd "$(dirname "$0")"
 source ../probe-lib.sh
 PORT=3281
-trap 'stop_next; rm -rf middleware.ts proxy.ts src proxy.log server.log .next' EXIT
+trap 'stop_next; rm -rf middleware.ts proxy.ts src/proxy.ts proxy.log server.log .next' EXIT
 
-reset() { stop_next; rm -rf .next middleware.ts proxy.ts src proxy.log server.log; }
+reset() { stop_next; rm -rf .next middleware.ts proxy.ts src/proxy.ts proxy.log server.log; }
 
 ok_build() {  # build must pass: print the warning block (if any) and the route table
   local cmd="npm run build 2>&1 | sed -n '/^⚠/,/Learn more/p;/^Route (app)/,\$p'"
@@ -62,7 +62,7 @@ case_wrong_name() { run cp variants/legacy.ts proxy.ts; bad_build; }
 case_default() { run cp variants/default-export.ts proxy.ts; ok_build; }
 case_typed() { run cp variants/typed.ts proxy.ts; ok_build; }
 case_src() {
-  run mkdir src
+  run mkdir -p src
   run cp variants/log.ts src/proxy.ts
   ok_build
   start_next "$PORT"

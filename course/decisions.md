@@ -7668,3 +7668,18 @@ The author delegated the seven "needs author decision" items to the orchestrator
 - Known hazard, not fixed here: `probe-proxy.sh` removes `src` on reset, which would
   delete the tracked `proxy-app/src/auth`; the chapter reviewer should change it to
   `src/proxy.ts` (and re-run 3.8.2's `src` case, whose `mkdir src` then needs `mkdir -p`).
+
+## 2026-12-12 — Section 3.8.13 (exercises)
+
+- Exercise (d) starts from its own `ex-writes.mts` (the lab's `rejectsWrite` without
+  `DELETE`), as the 3.8.11 entry required. Exercise (b) tests a small model of the
+  matcher (`runsProxy`), not a build; the section's box says so. Exercise (e) is a real
+  build: `examples/3.8/exercises/ex-gap/probe-gap.sh [proxy-file]` (port 3293) uses the
+  3.8.9 unsafe-action pages of `proxy-app`; the starter `proxy.ts` guards only
+  `/backoffice`, so `/staff/orders` ran the action.
+- No tsconfig glob was added: the starters are `.mts` files already covered by
+  `examples/tsconfig.json` (`**/*.mts`); the `.ts` proxy files under `ex-gap/` import
+  `next/server` and are not type-checked, like the `proxy-app/variants`.
+- `probe-proxy.sh` reset fixed (removes `src/proxy.ts`, not `src`; `mkdir -p src`).
+  The saved `proxy-probe-output.txt` and 3.8.2 still print `$ mkdir src` for the `src`
+  case; the rest of that case's output is identical. Left for the chapter reviewer.
