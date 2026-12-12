@@ -1,0 +1,68 @@
+$ bash examples/3.8/proxy-app/probe-order.sh order
+$ cp variants/next-config-order.ts next.config.ts
+$ cp variants/order.ts proxy.ts
+$ curl -si localhost:3286/go | grep -iE "^(HTTP|location)"
+HTTP/1.1 307 Temporary Redirect
+location: /catalog
+$ curl -s localhost:3286/b4 | grep -o '<h1>[^<]*</h1>'
+<h1>Catalog</h1>
+$ curl -s localhost:3286/af | grep -o '<h1>[^<]*</h1>'
+<h1>Catalog</h1>
+$ cat proxy.log
+GET /b4
+GET /af
+$ grep -c '^GET /go$' proxy.log
+0
+$ bash examples/3.8/proxy-app/probe-order.sh prefetch
+$ cp -r variants/pages/links app/links
+$ cp -r variants/pages/note app/note
+$ cp variants/watch.ts proxy.ts
+$ node browser-watch.mjs 3286 prefetch
+browser: 158.0.8127.36
+browser sent: GET /catalog rsc=1 prefetch=1 _rsc=true
+browser sent: GET /note rsc=1 prefetch=1 _rsc=true
+browser sent: GET /sign-in rsc=1 prefetch=1 _rsc=false
+browser sent: GET /sign-in rsc=1 prefetch=1 _rsc=true
+after clicking Note: /sign-in
+$ sort proxy.log | uniq -c
+      2 GET /catalog rsc=null prefetch=null
+      1 GET /note rsc=null prefetch=null
+$ bash examples/3.8/proxy-app/probe-order.sh action
+$ cp -r variants/pages/note app/note
+$ cp variants/watch.ts proxy.ts
+$ node browser-watch.mjs 3286 action
+browser: 158.0.8127.36
+browser sent: POST /note next-action=sent
+$ cat proxy.log
+GET /note rsc=null prefetch=null
+POST /note rsc=null prefetch=null
+$ cat action.log
+NOTE-SAVED
+$ curl -si -X POST -H "Next-Action: $(cat action-id.txt)" localhost:3286/note \
+> | grep -iE '^(HTTP|location)'
+HTTP/1.1 302 Found
+location: /sign-in
+$ cat action.log
+NOTE-SAVED
+$ bash examples/3.8/proxy-app/probe-order.sh cost
+$ cp variants/slow.ts proxy.ts
+$ curl -si localhost:3286/catalog | grep -iE '^(HTTP|x-nextjs-cache|cache-control)'
+HTTP/1.1 200 OK
+x-nextjs-cache: HIT
+Cache-Control: s-maxage=31536000
+$ curl -si localhost:3286/api/health | grep -iE '^(HTTP|x-nextjs-cache|cache-control)'
+HTTP/1.1 200 OK
+x-nextjs-cache: HIT
+cache-control: s-maxage=31536000
+$ bash time-routes.sh localhost:3286/catalog
+0.155373
+0.155631
+0.154704
+0.155245
+0.154768
+$ bash time-routes.sh localhost:3286/api/health
+0.003492
+0.003202
+0.002583
+0.002554
+0.002786

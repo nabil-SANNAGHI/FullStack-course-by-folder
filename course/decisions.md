@@ -7579,3 +7579,15 @@ The author delegated the seven "needs author decision" items to the orchestrator
   `GET` counter could be prerendered).
 - The hostname fact (plan fact 15) is taught briefly here with one run; 3.8.10 owns
   subdomain resolution and should cite it instead of re-teaching it.
+
+## 2026-12-12 — Section 3.8.6 (order, prefetch, Server Actions and cost)
+
+- Order is shown with a config `redirects`/`rewrites` variant copied over `next.config.ts`
+  by an explicit `cp` line; `probe-order.sh` backs up and restores the original config.
+  The prefetch and action cases share `variants/watch.ts` and the `/note` page (form with
+  a Server Action); the cost case uses one build: `slow.ts` matches only `/catalog`, and
+  the unmatched `/api/health` is the baseline. Probe port 3286.
+- Prefetch observation (Chrome 158, `next start`): the browser sent `rsc`,
+  `next-router-prefetch` and `_rsc`; Proxy saw `null` for both headers and no query.
+  Request counts vary, so the section prints unique shapes and says so.
+- `/api/hit` was not added (no section so far needs it; 3.8.7 must still add it, dynamic).
