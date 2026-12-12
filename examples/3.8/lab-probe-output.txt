@@ -1,0 +1,75 @@
+$ cd acme-orders
+$ npm run build:web-next | sed -n "/^Route/,\$p"
+Route (app)              Revalidate  Expire
+┌ ◐ /
+├ ◐ /_not-found
+├ ƒ /api/health
+├ ƒ /api/orders
+├ ○ /api/products                1m      1h
+├ ƒ /api/products/[sku]
+├ ◐ /backoffice
+├ ◐ /backoffice/publish
+├ ◐ /cart
+├ ◐ /catalog                     1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ◐ /sign-in
+└ ◐ /staff/orders
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ export U=localhost:3281
+$ h() { grep -iE "^(HTTP|location)"; }
+$ curl -si $U/old-products | h
+HTTP/1.1 200 OK
+$ curl -s $U/old-products | grep -o "<h1>[^<]*"
+<h1>Catalog
+$ curl -si $U/backoffice | h
+HTTP/1.1 302 Found
+location: /sign-in
+$ curl -si -b session=tok-ana $U/backoffice | h
+HTTP/1.1 200 OK
+$ curl -si -b session=anything $U/backoffice | h
+HTTP/1.1 200 OK
+$ curl -s -b session=anything $U/backoffice | grep -o "http-equiv=.refresh.[^>]*"
+http-equiv="refresh" content="1;url=/sign-in"/
+$ curl -si $U/staff/orders | h
+HTTP/1.1 302 Found
+location: /sign-in
+$ curl -si $U/sign-in | h
+HTTP/1.1 200 OK
+$ curl -si $U/catalog | h
+HTTP/1.1 200 OK
+$ curl -si $U/ | h
+HTTP/1.1 200 OK
+$ export API=$U/api
+$ export ANA="-b session=tok-ana -b tenant=acme"
+$ export TEA='{"sku":"tea-01","quantity":1}'
+$ post() { curl -s -w " %{http_code}\n" $API/orders -d "$TEA" "$@"; }
+$ post
+{"error":{"code":"missing_key","message":"Send an Idempotency-Key header."}} 400
+$ post $ANA
+{"error":{"code":"missing_key","message":"Send an Idempotency-Key header."}} 400
+$ post -H 'Idempotency-Key: k-1'
+ 401
+$ post -H 'Idempotency-Key: k-1' -b session=tok-ana -b tenant=globex
+{"error":{"code":"wrong_tenant","message":"This session belongs to another tenant."}} 403
+$ post -H 'Idempotency-Key: k-2' $ANA -H 'x-tenant-id: globex'
+{"id":"o-1","tenant":"acme","user":"ana","sku":"tea-01","quantity":1,"totalCents":450} 201
+$ node ../examples/3.8/lab/browser-lab.mjs
+browser: 158.0.8127.36
+-- /catalog, Add to cart, three cookie sets
+  Tenant: acme: Added 1 x tea-01.
+  Tenant: globex: This session belongs to another tenant.
+  Tenant: public: Sign in first.
+-- an anonymous visitor opens /backoffice
+  ends on /sign-in: Sign in
+-- ana publishes mug-03 through the form of Section 3.6.11
+  now /catalog: [Green tea, Black tea, Ceramic cup, Enamel mug]
+-- /old-products keeps its address
+  /old-products: Catalog

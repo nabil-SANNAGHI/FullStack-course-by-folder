@@ -7639,3 +7639,19 @@ The author delegated the seven "needs author decision" items to the orchestrator
   Server Action. Port 3290, `bash examples/3.8/proxy-app/probe-tenant.sh`.
 - The comparison table of the plan became one prose paragraph (trade-offs reasoned, not
   run; the box says so). SEO is not claimed (Chapter 3.9 owns it).
+
+## 2026-12-12 — Section 3.8.11 (guided lab: Proxy, session stub and backoffice)
+
+- The lab's proxy checks the session cookie by shape only (`isWellFormed`, as 3.8.8's
+  optimistic check), not with `sessionFromToken`, so a forged cookie passes Proxy and is
+  stopped by the layout `Gate`. `rejectsWrite` covers `POST`, `PUT`, `PATCH` and `DELETE`
+  as the plan says; exercise 3.8.13(d) must start from a lab-shaped rule that does not
+  already include `DELETE` (use a separate starter under `examples/3.8/exercises/`).
+- The 401 design of 3.7.11 stays: the handler answers an empty `401` (and its own `403`);
+  Proxy leaves `/api` alone for sessions. 3.7.11 and 3.7.8 got one-sentence edits.
+- Earlier behaviour: `getTenant()` reads `x-tenant-id` (Proxy); `CurrentTenant.tsx`
+  (the badge) still reads the cookie directly and was not changed. The 3.7 `bff` and
+  `draft` probes copy `session.ts`, so they also copy `src/auth/session.ts` now.
+- Test titles carry the prefixes `rules:` and `proxy:` so `gates.sh` can show them with
+  one `grep`.
+

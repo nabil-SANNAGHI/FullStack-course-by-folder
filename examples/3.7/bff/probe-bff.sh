@@ -15,6 +15,7 @@ cleanup() {
   rm -rf app/api/bump app/api/count app/api/products app/api/overview
   rm -rf app/cart app/direct app/selffetch app/selffetch-broken
   rm -rf src server.log build.log .next tsconfig.tsbuildinfo
+  rm -rf auth
 }
 trap cleanup EXIT
 cleanup
@@ -25,6 +26,9 @@ cp -r ../bff/pages/direct app/direct
 cp -r ../bff/pages/selffetch app/selffetch
 cp ../bff/src/catalog.ts ../bff/src/upstream.ts src/
 cp ../../../acme-orders/web-next/src/shop/session.ts src/session.ts
+# session.ts imports ../auth/session since Section 3.8.11: copy that file beside src.
+mkdir -p auth
+cp ../../../acme-orders/web-next/src/auth/session.ts auth/session.ts
 
 call() {  # call <command>: print it as typed, then run it (output folded to 88)
   echo "\$ $1"

@@ -1,0 +1,16 @@
+$ cd acme-orders
+$ npm run typecheck > /dev/null && echo typecheck ok
+typecheck ok
+$ npm test | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 281
+ℹ pass 281
+ℹ fail 0
+$ npm test | grep -E "^✔ (rules|proxy): "
+✔ rules: the backoffice and staff prefixes are protected, nothing else (0.779025ms)
+✔ rules: optimistic check is shape only; the lookup knows tokens (0.238308ms)
+✔ rules: a missing or odd tenant cookie means public (0.127338ms)
+✔ rules: only writes to /api/orders need a key (0.083668ms)
+✔ proxy: sends an anonymous visitor to sign-in with a 302 (3.843135ms)
+✔ proxy: answers a keyless order write with the 3.7.9 error body (2.419093ms)
+$ npm run build:web-next > /dev/null && echo build ok
+build ok

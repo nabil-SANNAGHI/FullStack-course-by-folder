@@ -16,6 +16,7 @@ cleanup() {
   stop_next
   rm -rf app/api/draft app/api/cached app/api/after-static app/api/after-live
   rm -rf app/preview app/banner src server.log build.log .next tsconfig.tsbuildinfo
+  rm -rf auth
 }
 trap cleanup EXIT
 cleanup
@@ -28,6 +29,9 @@ cp ../draft/routes/preview/page.tsx app/preview/page.tsx
 cp ../draft/routes/banner/page.tsx app/banner/page.tsx
 cp ../draft/src/priced.ts ../draft/src/headline.ts src/
 cp ../../../acme-orders/web-next/src/shop/session.ts src/session.ts
+# session.ts imports ../auth/session since Section 3.8.11: copy that file beside src.
+mkdir -p auth
+cp ../../../acme-orders/web-next/src/auth/session.ts auth/session.ts
 
 build_log() {  # build into build.log; exit with the last lines when it fails
   if ! timeout 600 npm run build >build.log 2>&1; then
