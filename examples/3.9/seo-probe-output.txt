@@ -1,0 +1,95 @@
+== files ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/robots.ts app/robots.ts
+$ cp variants/sitemap-static.ts app/sitemap.ts
+$ npm run build | grep -e robots -e sitemap
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+$ curl -si localhost:3384/robots.txt \
+> | grep -i '^HTTP\|^content-type\|^cache-control\|^x-nextjs' | tr -d '\r'
+HTTP/1.1 200 OK
+x-nextjs-cache: HIT
+cache-control: public, max-age=0, must-revalidate
+content-type: text/plain
+$ curl -s localhost:3384/robots.txt
+User-Agent: *
+Allow: /
+Disallow: /backoffice
+Disallow: /staff
+Disallow: /api
+
+Sitemap: https://shop.example.com/sitemap.xml
+$ curl -si localhost:3384/sitemap.xml \
+> | grep -i '^HTTP\|^content-type\|^cache-control\|^x-nextjs' | tr -d '\r'
+HTTP/1.1 200 OK
+x-nextjs-cache: HIT
+cache-control: public, max-age=0, must-revalidate
+content-type: application/xml
+$ curl -s localhost:3384/sitemap.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://shop.example.com/catalog</loc>
+<changefreq>daily</changefreq>
+</url>
+<url>
+<loc>https://shop.example.com/catalog/tea-01</loc>
+</url>
+<url>
+<loc>https://shop.example.com/catalog/tea-02</loc>
+</url>
+<url>
+<loc>https://shop.example.com/catalog/cup-02</loc>
+</url>
+</urlset>
+$ curl -s localhost:3384/sitemap.xml | grep -o '<loc>[^<]*</loc>'
+<loc>https://shop.example.com/catalog</loc>
+<loc>https://shop.example.com/catalog/tea-01</loc>
+<loc>https://shop.example.com/catalog/tea-02</loc>
+<loc>https://shop.example.com/catalog/cup-02</loc>
+
+== frozen ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/sitemap-static.ts app/sitemap.ts
+$ npm run build | grep -e robots -e sitemap
+└ ○ /sitemap.xml
+$ echo tea-03 >> data/published.txt
+$ curl -s localhost:3384/sitemap.xml | grep -o '<loc>[^<]*</loc>'
+<loc>https://shop.example.com/catalog</loc>
+<loc>https://shop.example.com/catalog/tea-01</loc>
+<loc>https://shop.example.com/catalog/tea-02</loc>
+<loc>https://shop.example.com/catalog/cup-02</loc>
+
+== dynamic ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/sitemap-dynamic.ts app/sitemap.ts
+$ npm run build | grep -e robots -e sitemap
+└ ƒ /sitemap.xml
+$ curl -si localhost:3384/sitemap.xml \
+> | grep -i '^HTTP\|^content-type\|^cache-control\|^x-nextjs' | tr -d '\r'
+HTTP/1.1 200 OK
+cache-control: public, max-age=0, must-revalidate
+content-type: application/xml
+$ curl -s localhost:3384/sitemap.xml | grep -o '<loc>[^<]*</loc>'
+<loc>https://shop.example.com/catalog</loc>
+<loc>https://shop.example.com/catalog/tea-01</loc>
+<loc>https://shop.example.com/catalog/tea-02</loc>
+<loc>https://shop.example.com/catalog/cup-02</loc>
+$ echo tea-03 >> data/published.txt
+$ curl -s localhost:3384/sitemap.xml | grep -o '<loc>[^<]*</loc>'
+<loc>https://shop.example.com/catalog</loc>
+<loc>https://shop.example.com/catalog/tea-01</loc>
+<loc>https://shop.example.com/catalog/tea-02</loc>
+<loc>https://shop.example.com/catalog/cup-02</loc>
+<loc>https://shop.example.com/catalog/tea-03</loc>
+
+== page ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/page-seo.tsx app/catalog/[sku]/page.tsx
+$ curl -s localhost:3384/catalog/tea-01 | grep -o '<link rel="canonical"[^>]*>'
+<link rel="canonical" href="https://shop.example.com/catalog/tea-01"/>
+$ curl -s localhost:3384/catalog/tea-01 | grep -o '<script type="application/ld+json">'
+<script type="application/ld+json">
+$ curl -s localhost:3384/catalog/tea-01 | grep -o '{"@context[^<]*'
+{"@context":"https://schema.org","@type":"Product","name":"Green tea"}
+

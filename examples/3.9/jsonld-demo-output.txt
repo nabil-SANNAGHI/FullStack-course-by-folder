@@ -1,0 +1,3 @@
+JSON.stringify: {"@type":"Product","name":"Tea</script><b>x"}
+jsonLdString:   {"@type":"Product","name":"Tea\u003c/script>\u003cb>x"}
+parsed back:    Tea</script><b>x
