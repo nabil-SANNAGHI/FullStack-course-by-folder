@@ -1,0 +1,102 @@
+== variants ==
+$ cp variants/page-variants.tsx app/shop/page.tsx
+$ curl -s localhost:3385/shop | node summarize-img.mts
+a-fill: sizes=100vw size=none
+  srcSet widths (8): 640,750,828,1080,1200,1920,2048,3840
+  src w=3840 q=75 loading=lazy
+b-fill-sizes: sizes=480px size=none
+  srcSet widths (15): 32,48,64,96,128,256,384,640,750,828,1080,1200,1920,2048,3840
+  src w=3840 q=75 loading=lazy
+c-width-height: sizes=none size=300x188
+  srcSet widths (2): 384 1x,640 2x
+  src w=640 q=75 loading=lazy
+
+== hero ==
+$ cp variants/page-hero.tsx app/shop/page.tsx
+$ curl -s localhost:3385/shop | grep -o '<link rel="preload" as="image"[^>]*>' \
+> | sed 's/&amp;/\&/g; s/ imageS/\n  imageS/g; s/\([0-9]w\), /\1,\n  /g'
+<link rel="preload" as="image"
+  imageSrcSet="/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75 640w,
+  /_next/image?url=%2Fproducts%2Ftea-01.jpg&w=750&q=75 750w,
+  /_next/image?url=%2Fproducts%2Ftea-01.jpg&w=828&q=75 828w,
+  /_next/image?url=%2Fproducts%2Ftea-01.jpg&w=1080&q=75 1080w,
+  /_next/image?url=%2Fproducts%2Ftea-01.jpg&w=1200&q=75 1200w,
+  /_next/image?url=%2Fproducts%2Ftea-01.jpg&w=1920&q=75 1920w,
+  /_next/image?url=%2Fproducts%2Ftea-01.jpg&w=2048&q=75 2048w,
+  /_next/image?url=%2Fproducts%2Ftea-01.jpg&w=3840&q=75 3840w"
+  imageSizes="(max-width: 768px) 100vw, 480px"/>
+$ curl -s localhost:3385/shop | node summarize-img.mts
+hero: sizes=(max-width: 768px) 100vw, 480px size=none
+  srcSet widths (8): 640,750,828,1080,1200,1920,2048,3840
+  src w=3840 q=75 loading=none
+
+== bare ==
+$ cp variants/page-bare.tsx app/shop/page.tsx
+$ curl -s localhost:3385/shop | node summarize-img.mts
+bare: sizes=100vw size=none
+  srcSet widths (8): 640,750,828,1080,1200,1920,2048,3840
+  src w=3840 q=75 loading=lazy
+$ grep -ci -e warn -e error server.log
+0
+
+== optimizer ==
+$ cp variants/page-hero.tsx app/shop/page.tsx
+$ U='localhost:3385/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+$ ls -l public/products/tea-01.jpg | cut -d' ' -f5,9
+52271 public/products/tea-01.jpg
+$ curl -si -H 'Accept: image/webp' "$U" \
+> | grep -ai -e '^HTTP' -e '^content-' -e '^vary' -e '^cache-control' \
+> -e '^x-nextjs' | tr -d '\r'
+HTTP/1.1 200 OK
+Vary: Accept
+Cache-Control: public, max-age=14400, must-revalidate
+Content-Type: image/webp
+Content-Disposition: attachment; filename="tea-01.webp"
+Content-Security-Policy: script-src 'none'; frame-src 'none'; sandbox;
+X-Nextjs-Cache: MISS
+Content-Length: 1002
+$ curl -si -H 'Accept: image/webp' "$U" \
+> | grep -ai -e '^HTTP' -e '^content-' -e '^vary' -e '^cache-control' \
+> -e '^x-nextjs' | tr -d '\r'
+HTTP/1.1 200 OK
+Vary: Accept
+Cache-Control: public, max-age=14400, must-revalidate
+Content-Type: image/webp
+Content-Disposition: attachment; filename="tea-01.webp"
+Content-Security-Policy: script-src 'none'; frame-src 'none'; sandbox;
+X-Nextjs-Cache: HIT
+Content-Length: 1002
+$ curl -s -o /dev/null -H 'Accept: image/webp' "$U" \
+> -w '%{http_code} %{content_type} %{size_download}\n'
+200 image/webp 1002
+$ curl -s -H 'Accept: image/webp' "$U" \
+> | identify -format '%m %wx%h\n' -
+WEBP 640x400
+$ find .next/cache/images -type f | wc -l
+1
+
+== formats ==
+$ cp variants/page-hero.tsx app/shop/page.tsx
+$ U='localhost:3385/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+-- default config
+$ curl -s -o /dev/null -H 'Accept: image/avif' "$U" \
+> -w '%{http_code} %{content_type} %{size_download}\n'
+200 image/jpeg 2815
+$ curl -s -o /dev/null -H 'Accept: image/png' "$U" \
+> -w '%{http_code} %{content_type} %{size_download}\n'
+200 image/jpeg 2815
+$ curl -s -o /dev/null -H 'Accept: image/avif,image/webp,*/*' "$U" \
+> -w '%{http_code} %{content_type} %{size_download}\n'
+200 image/webp 1002
+$ cp variants/config-avif.ts next.config.ts
+-- formats: avif, webp
+$ curl -s -o /dev/null -H 'Accept: image/avif,image/webp,*/*' "$U" \
+> -w '%{http_code} %{content_type} %{size_download}\n'
+200 image/avif 529
+$ curl -s -o /dev/null -H 'Accept: image/webp' "$U" \
+> -w '%{http_code} %{content_type} %{size_download}\n'
+200 image/webp 1002
+$ curl -s -o /dev/null -H 'Accept: image/png' "$U" \
+> -w '%{http_code} %{content_type} %{size_download}\n'
+200 image/jpeg 2815
+
