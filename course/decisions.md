@@ -7597,3 +7597,20 @@ The author delegated the seven "needs author decision" items to the orchestrator
 - `/api/hit` lives in `variants/api/hit/` (dynamic through `await connection()`, counts per `via` query value); `variants/api/hit-plain/` is the frozen contrast (a plain `GET` counter is prerendered: `○`, same count on every request). Probe port 3287, `bash examples/3.8/proxy-app/probe-directives.sh [route|proxy]`.
 - The directives are tested inline in `proxy.ts` (not imported from a module, as the plan's scratch run did); the box says directive modules imported into Proxy were not re-run. The shipped warning against shared modules or globals between Proxy and the app is cited, not tested.
 - Wording: the plan's "deliberately does not run" is kept as the section title; the text says the docs state "no effect" and give only the missing directive transform as the reason, and claims no design intent. New glossary row: `directive transform` (3.8.7).
+
+
+## 2026-12-12 — Section 3.8.8 (authentication and the optimistic check)
+
+- The optimistic check is presence plus shape of the `session` cookie (`isWellFormed`),
+  never a lookup, so a forged value passes (`-b session=anything` reached `/backoffice`
+  with `200`). This replaces the plan's "a forged token (302)" run: the unit test shows
+  `decide` allowing `anything` while `sessionFromToken` returns `null`; the real refusal
+  is 3.8.9's. `tok-ana` and `tok-bo` stay fixtures (3.6.7).
+- `decide(pathname, token, guarded = isProtected)` returns early for `/sign-in`, so the
+  loop of 3.8.4 cannot return even when `guarded` covers every path (`auth-all.ts`, run).
+  The loop itself is not re-run here; 3.8.4 owns it.
+- Fixture tests run with plain `node --test` (`.ts` imports, `allowImportingTsExtensions`
+  in `proxy-app/tsconfig.json`); the 3.8.11 lab keeps extensionless imports and `tsx`
+  inside `web-next` (TS5097 there), so its writer must not copy the fixture's imports.
+- The layout-only gate fixture (`variants/pages/gated/`) answers the question 3.8.1 posed:
+  `200`, meta refresh, the page ran, its total was in the body. 3.8.9 may reuse it.
