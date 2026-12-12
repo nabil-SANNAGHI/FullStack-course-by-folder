@@ -1,0 +1,98 @@
+$ cd acme-orders
+$ npm run build:web-next | sed -n "/^Route/,\$p"
+Route (app)                                Revalidate  Expire
+┌ ◐ /
+├ ◐ /_not-found
+├ ƒ /api/health
+├ ƒ /api/orders
+├ ○ /api/products                                  1m      1h
+├ ƒ /api/products/[sku]
+├ ◐ /backoffice
+├ ◐ /backoffice/publish
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ○ /robots.txt
+├ ◐ /sign-in
+├ ƒ /sitemap.xml
+└ ◐ /staff/orders
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ export U=localhost:3391
+$ export P=$U/catalog/tea-01
+$ curl -s $P | grep -o '<title>[^<]*\|<meta name="description"[^>]*>'
+<title>Green tea | Acme Orders
+<meta name="description" content="Buy Green tea for 450 cents."/>
+$ curl -s $P | grep -o '<link rel="canonical"[^>]*>'
+<link rel="canonical" href="https://shop.example.com/catalog/tea-01"/>
+$ curl -s $U/catalog | grep -o '<title>[^<]*'
+<title>Acme Orders
+$ curl -s $U/catalog/nope | grep -o '<title>[^<]*'
+<title>Not found | Acme Orders
+$ curl -s $P | grep -o '<meta property="og:[^>]*>' | grep -v '"og:image"'
+<meta property="og:title" content="Green tea"/>
+<meta property="og:description" content="Buy Green tea for 450 cents."/>
+<meta property="og:site_name" content="Acme Orders"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Acme Orders product card"/>
+$ curl -s $P | grep -o '"og:image" content="[^"]*' | sed 's/.*="//' | tr '?' '\n'
+https://shop.example.com/catalog/tea-01/opengraph-image-14t1q6
+23a793d4e2bc0844
+$ curl -s $P | grep -o '{"@context[^<]*'
+{"@context":"https://schema.org","@type":"Product","name":"Green tea","sku":"tea-01"}
+$ curl -s $P | grep -o '</head>\|<title>' | tr '\n' ' '; echo
+</head> <title> 
+$ curl -s -A facebookexternalhit/1.1 $P | grep -o '</head>\|<title>' | tr '\n' ' '; echo
+<title> </head> 
+$ h() { grep -i "^HTTP\|^content-type\|^cache-control\|^x-nextjs" | tr -d "\r"; }
+$ curl -si $U/robots.txt | h
+HTTP/1.1 200 OK
+x-nextjs-cache: HIT
+cache-control: public, max-age=0, must-revalidate
+content-type: text/plain
+$ curl -s $U/robots.txt
+User-Agent: *
+Allow: /
+Disallow: /backoffice
+Disallow: /staff
+Disallow: /api
+
+Sitemap: https://shop.example.com/sitemap.xml
+$ curl -si $U/sitemap.xml | h
+HTTP/1.1 200 OK
+cache-control: public, max-age=0, must-revalidate
+content-type: application/xml
+$ curl -s $U/sitemap.xml | grep -o '<loc>[^<]*</loc>'
+<loc>https://shop.example.com/catalog</loc>
+<loc>https://shop.example.com/catalog/tea-01</loc>
+<loc>https://shop.example.com/catalog/tea-02</loc>
+<loc>https://shop.example.com/catalog/cup-02</loc>
+$ IMG=$(curl -s $P | grep -o "\"og:image\" content=\"[^\"]*" | sed "s#.*com##")
+$ echo $IMG | sed "s/?.*//"
+/catalog/tea-01/opengraph-image-14t1q6
+$ curl -s -D - -o /dev/null $U$IMG | h
+HTTP/1.1 200 OK
+cache-control: public, max-age=0, must-revalidate
+content-type: image/png
+$ curl -s -o card.png $U$IMG; identify -format "%m %wx%h\n" card.png
+PNG 1200x630
+$ curl -s -o /dev/null -w "%{http_code}\n" $U${IMG/tea-01/nope}
+200
+# Proxy: same bytes with a tenant cookie and a forged x-tenant-id (cmp is silent)
+$ X='-b tenant=globex -H x-tenant-id:evil'
+$ cmp <(curl -s $U/robots.txt) <(curl -s $X $U/robots.txt) && echo identical
+identical
+$ cmp <(curl -s $U/sitemap.xml) <(curl -s $X $U/sitemap.xml) && echo identical
+identical
+$ cmp <(curl -s $U$IMG) <(curl -s $X $U$IMG) && echo identical
+identical
