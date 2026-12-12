@@ -1,0 +1,27 @@
+$ export T=examples/3.9/exercises
+$ node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 22
+ℹ pass 8
+ℹ fail 14
+$ SOLUTION=1 node --import tsx --test "$T/*.test.*" 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 22
+ℹ pass 22
+ℹ fail 0
+$ bash $T/ex-allow/probe-allow.sh
+/products/tea-01.jpg q=75 -> 200 (wanted 200)
+/banners/sale.jpg q=75 -> 400 (wanted 200)
+/banners/sale.jpg?v=2 q=75 -> 400 (wanted 400)
+/favicon.ico q=75 -> 400 (wanted 400)
+/banners/sale.jpg q=90 -> 400 (wanted 200)
+/banners/sale.jpg q=80 -> 400 (wanted 400)
+mismatches: 2
+exit: 1
+$ bash $T/ex-allow/probe-allow.sh examples/3.9/solutions/ex-allow/next.config.ts
+/products/tea-01.jpg q=75 -> 200 (wanted 200)
+/banners/sale.jpg q=75 -> 200 (wanted 200)
+/banners/sale.jpg?v=2 q=75 -> 400 (wanted 400)
+/favicon.ico q=75 -> 400 (wanted 400)
+/banners/sale.jpg q=90 -> 200 (wanted 200)
+/banners/sale.jpg q=80 -> 400 (wanted 400)
+mismatches: 0
+exit: 0
