@@ -1,0 +1,104 @@
+$ bash examples/3.8/proxy-app/probe-headers.sh read
+$ cp -r variants/pages/who app/who
+$ cp -r variants/api/tenant app/api/tenant
+$ cp -r variants/api/tenant app/api/open
+$ cp variants/tenant.ts proxy.ts
+$ npm run build 2>&1 | sed -n '/^Route (app)/,$p'
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ƒ /api/open
+├ ƒ /api/tenant
+├ ○ /catalog
+├ ○ /sign-in
+└ ◐ /who
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ curl -s -b tenant=acme localhost:3285/who \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=acme seen=1
+$ curl -s localhost:3285/who \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=public seen=1
+$ curl -si -b tenant=acme localhost:3285/who | grep -ic '^x-tenant-id'
+0
+$ curl -s -b tenant=globex localhost:3285/api/tenant
+{"tenant":"globex"}
+$ curl -s localhost:3285/api/tenant
+{"tenant":"public"}
+$ bash examples/3.8/proxy-app/probe-headers.sh spoof
+$ cp -r variants/pages/who app/who
+$ cp -r variants/api/tenant app/api/tenant
+$ cp -r variants/api/tenant app/api/open
+$ cp variants/tenant.ts proxy.ts
+$ curl -s -H 'x-tenant-id: globex' -b tenant=acme localhost:3285/who \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=acme seen=1
+$ curl -s -H 'x-tenant-id: globex' localhost:3285/api/tenant
+{"tenant":"public"}
+$ curl -s -H 'x-tenant-id: globex' localhost:3285/api/open
+{"tenant":"globex"}
+$ curl -s localhost:3285/api/open
+{"tenant":null}
+$ bash examples/3.8/proxy-app/probe-headers.sh cookie
+$ cp -r variants/pages/who app/who
+$ cp -r variants/api/tenant app/api/tenant
+$ cp -r variants/api/tenant app/api/open
+$ cp variants/tenant.ts proxy.ts
+$ curl -si -c jar localhost:3285/who \
+> | grep -ioE "^set-cookie[^[:cntrl:]]*|tenant=[a-z]+ seen=[a-z0-9]+" | uniq
+Set-Cookie: seen=1; Path=/; HttpOnly
+tenant=public seen=1
+$ curl -si -b jar -c jar localhost:3285/who \
+> | grep -ioE "^set-cookie[^[:cntrl:]]*|tenant=[a-z]+ seen=[a-z0-9]+" | uniq
+tenant=public seen=1
+$ bash examples/3.8/proxy-app/probe-headers.sh wrong
+$ cp -r variants/pages/who app/who
+$ cp variants/wrong.ts proxy.ts
+$ curl -si -b tenant=acme localhost:3285/who | grep -i '^x-tenant-id'
+x-tenant-id: acme
+$ curl -s -b tenant=acme localhost:3285/who \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=acme seen=none
+$ bash examples/3.8/proxy-app/probe-headers.sh rewrite
+$ cp -r variants/pages/who app/who
+$ cp variants/rewrite.ts proxy.ts
+$ curl -s -b tenant=acme localhost:3285/lost \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=none seen=none
+$ curl -s -b tenant=acme localhost:3285/kept \
+> | grep -o "tenant=[a-z]* seen=[a-z0-9]*" | uniq
+tenant=acme seen=none
+$ bash examples/3.8/proxy-app/probe-headers.sh nosusp
+$ cp -r variants/pages/nosusp app/nosusp
+$ cp variants/tenant.ts proxy.ts
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' \
+> | sed -n '/^Error: Route/,/^Learn more/p' | fold -s -w 90 | sed 's/ *$//'
+Error: Route "/nosusp": Next.js encountered uncached or runtime data during prerendering.
+
+`fetch(...)`, `cookies()`, `headers()`, `params`, `searchParams`, or `connection()`
+accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the
+page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [cache] For uncached data (`fetch`, database calls): cache the access with `"use
+cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+build exit status: 1
+$ bash examples/3.8/proxy-app/probe-headers.sh host
+$ cp -r variants/api/host app/api/host
+$ cp variants/host.ts proxy.ts
+$ curl -s localhost:3285/api/host
+{"fromUrl":"localhost","fromHost":"localhost:3285"}
+$ curl -s acme.localhost:3285/api/host
+{"fromUrl":"localhost","fromHost":"acme.localhost:3285"}

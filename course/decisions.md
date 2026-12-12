@@ -7565,3 +7565,17 @@ The author delegated the seven "needs author decision" items to the orchestrator
 - `/api/echo` (handler logs to `handler.log`) lives in `variants/api/echo/` and is copied
   in by the probe; 3.8.5 may reuse it. `308` was not run and is flagged in the box.
 
+
+## 2026-12-12 — Section 3.8.5 (passing data on: forwarded request headers and cookies)
+
+- Fixture additions: `variants/tenant.ts`, `wrong.ts`, `rewrite.ts`, `host.ts`,
+  `variants/pages/{who,nosusp}`, `variants/api/{tenant,host}`; `api/tenant` is copied
+  twice (as `api/open` too) so one handler shows a route inside and one outside the
+  matcher. Probe port 3285, `bash examples/3.8/proxy-app/probe-headers.sh [read|spoof|
+  cookie|wrong|rewrite|nosusp|host]`; long pipelines are printed on two lines with a
+  backslash, as a reader would type them, to keep code lines at 90 characters.
+- The `/who` page prints `tenant=<x-tenant-id> seen=<cookie>`; `/api/hit` was not added
+  (not needed here; 3.8.7 must add it and make the route dynamic, because a plain
+  `GET` counter could be prerendered).
+- The hostname fact (plan fact 15) is taught briefly here with one run; 3.8.10 owns
+  subdomain resolution and should cite it instead of re-teaching it.
