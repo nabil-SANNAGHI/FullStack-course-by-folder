@@ -1,0 +1,32 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-12
+$ mkdir -p src/perf app/api/vitals
+$ cp ../variants/beacon/WebVitalsReporter.tsx src/perf/WebVitalsReporter.tsx
+$ cp ../variants/beacon/route.ts app/api/vitals/route.ts
+$ cp ../variants/reporter/layout.tsx app/layout.tsx
+build: passed
+$ node beacon.mjs http://localhost:3482/catalog
+$ grep "^vitals" server.log
+vitals text/plain;charset=UTF-8 FCP 148 /catalog
+vitals text/plain;charset=UTF-8 TTFB 28.6 /catalog
+vitals text/plain;charset=UTF-8 LCP 148 /catalog
+vitals text/plain;charset=UTF-8 INP 16 /catalog
+vitals text/plain;charset=UTF-8 CLS 0 /catalog
+$ cp ../variants/server-hook/layout.tsx app/layout.tsx
+$ npm run build 2>&1 | tail -n 15 | fold -s -w 88 | sed 's/ *$//'
+  Generating static pages using 3 workers (0/16) ...
+Error occurred prerendering page "/_not-found". Read more:
+https://nextjs.org/docs/messages/prerender-error
+TypeError: (0 , d.useEffect) is not a function
+    at <unknown> (app/layout.tsx:27:3)
+  25 |
+  26 | export default function RootLayout({ children }: { children: ReactNode }) {
+> 27 |   useReportWebVitals(report);
+     |   ^
+  28 |   return (
+  29 |     <html lang="en" className={inter.className}>
+  30 |       <body> {
+  digest: '1355435205'
+}
+Export encountered an error on /_not-found/page: /_not-found, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

@@ -8037,3 +8037,35 @@ sections, two labs ("measure and record", then "change and re-measure").
   `thresholds.sh` output carries the same five pairs. `rate()` boundary rule (equal to a
   bound gets the better rating) is the `getRating` source, printed.
 
+
+## 2026-12-12 — Section 3.10.3 (Field data: `useReportWebVitals` and `web-vitals`)
+
+- Variant files live in `examples/3.10/variants/<name>/` (not `perf-app/variants/` as the
+  chapter plan says): `next build` type-checks every `.ts`/`.tsx` under the fixture, and
+  the `server-hook` variant must fail. Probes copy them in with explicit `cp` lines and
+  restore `app/layout.tsx` and `next.config.ts` on exit. Three probes instead of one
+  (`probe-reporter.sh`, `probe-attribution.sh`, `probe-beacon.sh`, port 3482) so each
+  output block in the book is one contiguous saved file.
+- Plan fact 5 re-run: reporter adds +10,232 raw / +3,451 gzip bytes (gzip by zlib, not
+  `gzip -c`; the plan said 3,470). LCP is reported after the first click, not at load;
+  INP and CLS are reported when the page is hidden. Headless Chrome here would not hide
+  the page, so `reporter.mjs`, `attr.mjs` and `beacon.mjs` set `document.visibilityState`
+  and fire `visibilitychange` themselves; the section says so and claims nothing about a
+  real hide or a real unload. That untrusted event gives no LCP (`onLCP.ts` line 213
+  checks `event.isTrusted`), so a real click is sent first wherever LCP is wanted.
+- Plan fact 6 differs from the run: with `experimental.webVitalsAttribution` the metric
+  has no `attribution` key at all (the plan said `null`: the reporter used `?? null`);
+  the section prints `"no field"` and reports both the doc and the run. Playwright's
+  `addInitScript({ path })` did not expose the `var webVitals` of the IIFE build, so
+  `attr.mjs` injects `content` plus `window.webVitals = webVitals`.
+- CLS: all 10 saved loads of `probe-attribution` gave 0.0021 (3.10.2's 0.0251 did not
+  recur in the saved runs; earlier unsaved scratch runs had 0.0251 in a first load).
+  Still unexplained; 3.10.7 must keep measuring with many runs and not claim a cause.
+- Not run, stated in the text: duplicate reports from an inline callback, the `fetch`
+  `keepalive` fallback, a beacon on a real unload, a real page hide,
+  `instrumentation-client`, a vendor.
+- Build error for a hook in a Server Component is `TypeError: (0 , d.useEffect) is not a
+  function` while prerendering `/_not-found`, not a "Client Component" message; the book
+  prints the build output through `tail -n 15 | fold -s -w 88 | sed 's/ *$//'`.
+- Glossary rows added: `useReportWebVitals`, `Web Vitals attribution` (with `onLCP`,
+  `onINP`, `onCLS`).
