@@ -178,6 +178,18 @@ Playwright rows above also cover the browser runs of Sections 3.7.5, 3.7.8, 3.7.
 | --- | --- | --- | --- |
 | curl | 8.5.0 | `/usr/bin/curl` on the session machine (Ubuntu package), not a project dependency; every Chapter 3.7 probe uses it | `curl --version` printed `curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 ...` |
 
+## Tools and files named in Chapter 3.9 (checked 2026-12-12)
+
+None is a project dependency. ImageMagick makes the lab's three product JPEGs once (the
+files are committed; readers do not need it). The Inter file is committed under
+`src/fonts/`. `next-intl` is named in Section 3.9.9 and never installed.
+
+| Item | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| ImageMagick | 6.9.12-98 (Q16) | `/usr/bin/convert` on the session machine (Ubuntu package, legacy 6.x line: the command is `convert`, not `magick`) | `convert -version` printed `Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org` |
+| Inter font file (`latin` subset, woff2) | v21, 48,368 bytes, SHA-256 `7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90`; SIL OFL 1.1 | Downloaded 2026-12-12 from `https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2` (the stylesheet request needs a desktop Chrome `User-Agent` to list woff2 URLs) | `curl -s -o i.woff2 URL` answered 200; `sha256sum` and `wc -c` printed the values here |
+| next-intl | 4.17.2 (named, not installed) | npm `modified` 2026-12-10; peer ranges include `next` `^16.0.0` and `react` `^19.0.0` | `npm view next-intl version time.modified peerDependencies --json` on 2026-12-12 |
+
 ## Not confirmed
 
 - NestJS 12 support for TypeScript 7.1: no official statement found.
