@@ -1,0 +1,28 @@
+$ bash examples/3.8/proxy-app/probe-tenant.sh
+$ cp -r variants/pages/who app/who
+$ cp -r variants/api/tenant-data app/api/tenant-data
+$ cp variants/tenant-host.ts proxy.ts
+$ curl -s -H 'Host: acme.localhost:3290' localhost:3290/who \
+> | grep -o "tenant=[a-z]*" | uniq
+tenant=acme
+$ curl -s localhost:3290/t/globex/who \
+> | grep -o "tenant=[a-z]*" | uniq
+tenant=globex
+$ curl -s -H 'Host: globex.localhost:3290' -b tenant=acme localhost:3290/who \
+> | grep -o "tenant=[a-z]*" | uniq
+tenant=globex
+$ curl -s -H 'x-tenant-id: globex' -H 'Host: acme.localhost:3290' localhost:3290/who \
+> | grep -o "tenant=[a-z]*" | uniq
+tenant=acme
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3290/t/globex/who
+200
+-- routing is not authorisation
+$ curl -s -H 'Host: acme.localhost:3290' -b session=tok-ana \
+>   localhost:3290/api/tenant-data
+{"tenant":"acme","orders":3}
+$ curl -s -H 'Host: globex.localhost:3290' -b session=tok-ana \
+>   localhost:3290/api/tenant-data
+{"error":"wrong tenant"}
+$ curl -s -H 'Host: globex.localhost:3290' \
+>   localhost:3290/api/tenant-data
+{"error":"sign in"}

@@ -1,0 +1,55 @@
+$ bash examples/3.8/proxy-app/probe-directives.sh route
+$ cp -r variants/api/hit app/api/hit
+$ cp -r variants/api/hit-plain app/api/hit-plain
+$ npm run build 2>&1 | sed -n '/^Route (app)/,$p'
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ƒ /api/hit
+├ ○ /api/hit-plain
+├ ○ /catalog
+└ ○ /sign-in
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ curl -s localhost:3287/api/hit-plain; echo; curl -s localhost:3287/api/hit-plain; echo
+{"count":2}
+{"count":2}
+$ curl -s localhost:3287/api/hit; echo; curl -s localhost:3287/api/hit; echo
+{"via":"direct","count":1}
+{"via":"direct","count":2}
+$ bash examples/3.8/proxy-app/probe-directives.sh proxy
+$ cp -r variants/api/hit app/api/hit
+$ cp variants/directives.ts proxy.ts
+$ npm run build 2>&1 | sed -n '/^Route (app)/,$p'
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ƒ /api/hit
+├ ○ /catalog
+└ ○ /sign-in
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ npm run build > build.log 2>&1; echo "exit $?"
+exit 0
+$ grep -ciE "warn|error" build.log
+0
+$ grep -E '"(node|edge)"' .next/server/server-reference-manifest.json
+  "node": {},
+  "edge": {},
+$ bash count-routes.sh localhost:3287/catalog
+x-force-cache: 1 x-revalidate: 1 x-use-cache: 1 x-use-server: 1
+x-force-cache: 2 x-revalidate: 2 x-use-cache: 2 x-use-server: 2
+x-force-cache: 3 x-revalidate: 3 x-use-cache: 3 x-use-server: 3
+x-force-cache: 4 x-revalidate: 4 x-use-cache: 4 x-use-server: 4
+$ curl -s 'localhost:3287/api/hit?via=force'; echo
+{"via":"force","count":5}

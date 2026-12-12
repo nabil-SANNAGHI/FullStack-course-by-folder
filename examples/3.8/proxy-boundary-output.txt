@@ -1,0 +1,54 @@
+$ bash examples/3.8/proxy-app/probe-boundary.sh bypass
+$ cp variants/prefix-guard.ts proxy.ts
+$ cp -r variants/pages/gated "app/(backoffice)"
+$ cp -r variants/pages/unsafe/. "app/(backoffice)"
+$ ID=$(jq -r '.node | keys[0]' .next/server/server-reference-manifest.json)
+$ curl -si -X POST -H "Next-Action: $ID" -d '[]' \
+    -H 'Content-Type: text/plain;charset=UTF-8' \
+    localhost:3289/backoffice/danger \
+> | grep -E '^(HTTP|location)'
+HTTP/1.1 302 Found
+location: /sign-in
+$ cat action.log 2>/dev/null || echo '(no action.log)'
+(no action.log)
+$ curl -si -X POST -H "Next-Action: $ID" -d '[]' \
+    -H 'Content-Type: text/plain;charset=UTF-8' \
+    localhost:3289/staff/orders \
+> | grep -E '^(HTTP|location)'
+HTTP/1.1 200 OK
+$ cat action.log
+WIPE-ACTION-RAN
+$ bash examples/3.8/proxy-app/probe-boundary.sh fixed
+$ cp variants/prefix-guard.ts proxy.ts
+$ cp -r variants/pages/gated "app/(backoffice)"
+$ cp -r variants/pages/unsafe/. "app/(backoffice)"
+$ cp variants/pages/safe/actions.ts "app/(backoffice)/actions.ts"
+$ ID=$(jq -r '.node | keys[0]' .next/server/server-reference-manifest.json)
+$ curl -si -X POST -H "Next-Action: $ID" -d '[]' \
+    -H 'Content-Type: text/plain;charset=UTF-8' \
+    localhost:3289/staff/orders \
+> | grep -E '^(HTTP|location)'
+HTTP/1.1 500 Internal Server Error
+$ curl -si -X POST -H "Next-Action: $ID" -d '[]' \
+    -H 'Content-Type: text/plain;charset=UTF-8' \
+    -b session=anything localhost:3289/staff/orders \
+> | grep -E '^(HTTP|location)'
+HTTP/1.1 500 Internal Server Error
+$ curl -si -X POST -H "Next-Action: $ID" -d '[]' \
+    -H 'Content-Type: text/plain;charset=UTF-8' \
+    -b session=tok-bo localhost:3289/staff/orders \
+> | grep -E '^(HTTP|location)'
+HTTP/1.1 500 Internal Server Error
+$ grep -o 'refused [0-9]*' server.log
+refused 401
+refused 401
+refused 403
+$ cat action.log 2>/dev/null || echo '(no action.log)'
+(no action.log)
+$ curl -si -X POST -H "Next-Action: $ID" -d '[]' \
+    -H 'Content-Type: text/plain;charset=UTF-8' \
+    -b session=tok-ana localhost:3289/staff/orders \
+> | grep -E '^(HTTP|location)'
+HTTP/1.1 200 OK
+$ cat action.log 2>/dev/null || echo '(no action.log)'
+WIPE-ACTION-RAN

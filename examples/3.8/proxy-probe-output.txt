@@ -1,0 +1,169 @@
+$ bash examples/3.8/proxy-app/probe-proxy.sh log
+$ cp variants/log.ts proxy.ts
+$ npm run build 2>&1 | sed -n '/^⚠/,/Learn more/p;/^Route (app)/,$p'
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ○ /catalog
+└ ○ /sign-in
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)  prerendered as static content
+
+$ ls proxy.log
+ls: cannot access 'proxy.log': No such file or directory
+$ rm proxy.log   # the first line came from the probe start-up poll of /
+$ for p in / /catalog /api/health /nope
+> do curl -so /dev/null -w "%{http_code} $p\n" localhost:3281$p; done
+200 /
+200 /catalog
+200 /api/health
+404 /nope
+$ cat proxy.log
+GET /
+GET /catalog
+GET /api/health
+GET /nope
+$ bash examples/3.8/proxy-app/probe-proxy.sh legacy
+$ cp variants/legacy.ts middleware.ts
+$ npm run build 2>&1 | sed -n '/^⚠/,/Learn more/p;/^Route (app)/,$p'
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ○ /catalog
+└ ○ /sign-in
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)  prerendered as static content
+
+$ bash examples/3.8/proxy-app/probe-proxy.sh both
+$ cp variants/log.ts proxy.ts
+$ cp variants/legacy.ts middleware.ts
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sed -n '/^> Build error/,$p' \
+> | fold -s -w 88 | sed 's/ *$//'
+> Build error occurred
+Error: Both middleware file "./middleware.ts" and proxy file "./proxy.ts" are detected.
+Please use "./proxy.ts" only. Learn more:
+https://nextjs.org/docs/messages/middleware-to-proxy
+    at ignore-listed frames
+exit: 1
+$ bash examples/3.8/proxy-app/probe-proxy.sh wrong-name
+$ cp variants/legacy.ts proxy.ts
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sed -n '/^> Build error/,$p' \
+> | fold -s -w 88 | sed 's/ *$//'
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./proxy.ts
+Error: Proxy is missing expected function export name
+This function is what Next.js runs for every request handled by this proxy (previously
+called middleware).
+
+Why this happens:
+- You are migrating from `middleware` to `proxy`, but haven't updated the exported
+function.
+- The file exists but doesn't export a function.
+- The export is not a function (e.g., an object or constant).
+- There's a syntax error preventing the export from being recognized.
+
+To fix it:
+- Ensure this file has either a default or "proxy" function export.
+
+Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+
+    at ignore-listed frames
+exit: 1
+$ bash examples/3.8/proxy-app/probe-proxy.sh default
+$ cp variants/default-export.ts proxy.ts
+$ npm run build 2>&1 | sed -n '/^⚠/,/Learn more/p;/^Route (app)/,$p'
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ○ /catalog
+└ ○ /sign-in
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)  prerendered as static content
+
+$ bash examples/3.8/proxy-app/probe-proxy.sh typed
+$ cp variants/typed.ts proxy.ts
+$ npm run build 2>&1 | sed -n '/^⚠/,/Learn more/p;/^Route (app)/,$p'
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ○ /catalog
+└ ○ /sign-in
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)  prerendered as static content
+
+$ bash examples/3.8/proxy-app/probe-proxy.sh src
+$ mkdir -p src
+$ cp variants/log.ts src/proxy.ts
+$ npm run build 2>&1 | sed -n '/^⚠/,/Learn more/p;/^Route (app)/,$p'
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/health
+├ ○ /catalog
+└ ○ /sign-in
+
+
+○  (Static)  prerendered as static content
+
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:3281/catalog
+200
+$ ls proxy.log
+ls: cannot access 'proxy.log': No such file or directory
+$ bash examples/3.8/proxy-app/probe-proxy.sh edge
+$ cp variants/runtime-edge.ts proxy.ts
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sed -n '/^> Build error/,$p' \
+> | fold -s -w 88 | sed 's/ *$//'
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./proxy.ts:8:14
+Error: Next.js can't recognize the exported `config` field in route. Proxy does not
+support Edge runtime.
+  6 | }
+  7 |
+> 8 | export const config = { runtime: "edge" };
+    |              ^^^^^^
+  9 |
+
+The exported configuration object in a source file needs to have a very specific format
+from which some properties can be statically parsed at compiled-time.
+
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config
+
+
+    at <unknown>
+(https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config)
+exit: 1
+$ bash examples/3.8/proxy-app/probe-proxy.sh nodejs
+$ cp variants/runtime-nodejs.ts proxy.ts
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | sed -n '/^> Build error/,$p' \
+> | fold -s -w 88 | sed 's/ *$//'
+> Build error occurred
+Error: Route segment config is not allowed in Proxy file at "./proxy.ts". Proxy always
+runs on Node.js runtime. Learn more:
+https://nextjs.org/docs/messages/middleware-to-proxy
+    at ignore-listed frames
+exit: 1

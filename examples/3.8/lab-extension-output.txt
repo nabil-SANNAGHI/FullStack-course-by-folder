@@ -1,0 +1,4 @@
+$ cp ../examples/3.8/broken/lab-extension.mts web-next/test/
+$ npx tsc -p web-next | grep TS5097 | fold -s -w 88
+web-next/test/lab-extension.mts(4,23): error TS5097: An import path can only end with a
+'.ts' extension when 'allowImportingTsExtensions' is enabled.

@@ -1,0 +1,16 @@
+$ bash examples/3.8/proxy-app/probe-answers.sh browser
+$ cp -r variants/pages/backoffice app/backoffice
+$ cp -r variants/api/echo app/api/echo
+$ cp variants/answers.ts proxy.ts
+$ node browser-urls.mjs 3283 /old-products /go /backoffice
+browser: 158.0.8127.36
+/old-products -> /old-products shows "Catalog"
+/go -> /catalog shows "Catalog"
+/backoffice -> /sign-in shows "Sign in (stub)"
+$ bash examples/3.8/proxy-app/probe-answers.sh browser-loop
+$ cp -r variants/pages/backoffice app/backoffice
+$ cp -r variants/api/echo app/api/echo
+$ cp variants/loop.ts proxy.ts
+$ node browser-urls.mjs 3283 /backoffice
+browser: 158.0.8127.36
+/backoffice -> Error: page.goto: net::ERR_TOO_MANY_REDIRECTS at http://localhost:3283/backoffice

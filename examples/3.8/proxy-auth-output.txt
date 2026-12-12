@@ -1,0 +1,58 @@
+$ bash examples/3.8/proxy-app/probe-auth.sh test
+$ node --test src/auth/auth.test.mts
+✔ an anonymous visitor to the backoffice is sent to sign-in (1.310068ms)
+✔ sign-in is never redirected, even when every path is guarded (0.14658ms)
+✔ the optimistic check passes a forged token; the lookup does not (0.164613ms)
+✔ a value that is not shaped like a token fails the check (0.177699ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.001474
+$ bash examples/3.8/proxy-app/probe-auth.sh optimistic
+$ cp -r variants/pages/gated "app/(backoffice)"
+$ cp variants/auth.ts proxy.ts
+$ curl -si localhost:3288/backoffice | grep -iE '^(HTTP|location)'
+HTTP/1.1 302 Found
+location: /sign-in
+$ curl -si -b session=tok-ana localhost:3288/backoffice | grep -iE '^(HTTP|location)'
+HTTP/1.1 200 OK
+$ curl -si -b session=anything localhost:3288/backoffice | grep -iE '^(HTTP|location)'
+HTTP/1.1 200 OK
+$ curl -si -b 'session=two words' localhost:3288/backoffice | grep -iE '^(HTTP|location)'
+HTTP/1.1 302 Found
+location: /sign-in
+$ bash examples/3.8/proxy-app/probe-auth.sh layout
+$ cp -r variants/pages/gated "app/(backoffice)"
+$ curl -si localhost:3288/backoffice > page.txt
+$ grep -iE '^(HTTP|location)' page.txt
+HTTP/1.1 200 OK
+$ grep -o 'http-equiv="refresh"[^>]*' page.txt
+http-equiv="refresh" content="1;url=/sign-in"/
+$ grep -c 'secret-total 4242' page.txt
+2
+$ grep -c BACKOFFICE-PAGE-RAN server.log
+1
+$ cp variants/auth.ts proxy.ts
+$ curl -si localhost:3288/backoffice > page.txt
+$ grep -iE '^(HTTP|location)' page.txt
+HTTP/1.1 302 Found
+location: /sign-in
+$ grep -c 'secret-total 4242' page.txt
+0
+$ grep -c BACKOFFICE-PAGE-RAN server.log
+0
+$ bash examples/3.8/proxy-app/probe-auth.sh everything
+$ cp variants/auth-all.ts proxy.ts
+$ curl -sL --max-redirs 6 -o /dev/null \
+    -w '%{http_code} %{url_effective}\n' localhost:3288/catalog
+200 http://localhost:3288/sign-in
+$ curl -sL --max-redirs 6 -o /dev/null \
+    -w '%{http_code} %{url_effective}\n' localhost:3288/sign-in
+200 http://localhost:3288/sign-in
+$ curl -sL --max-redirs 6 -o /dev/null -w '%{http_code}\n' \
+    -b session=tok-ana localhost:3288/catalog
+200

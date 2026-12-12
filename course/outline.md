@@ -460,6 +460,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.7.14 Interview questions and self-check quiz (interview) -> 3.7.14-interview-quiz.md
   - 3.7.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.7.15-summary-answer-key.md
 - 3.8 Proxy (Middleware), Authentication & Multi-Tenant Routing
+  - 3.8.1 Why this matters, objectives and prerequisites -> 3.8.01-why-this-matters.md
+  - 3.8.2 What Proxy is: file, function, runtime (core) -> 3.8.02-what-is-proxy.md
+  - 3.8.3 The matcher: which requests run Proxy (core) -> 3.8.03-matcher.md
+  - 3.8.4 Answering: `next`, rewrite, redirect, respond (core) -> 3.8.04-rewrite-redirect-respond.md
+  - 3.8.5 Passing data on: request headers and cookies (core) -> 3.8.05-headers-cookies.md
+  - 3.8.6 Order, prefetch, Server Actions and cost (core) -> 3.8.06-order-prefetch-cost.md
+  - 3.8.7 What Proxy deliberately does not run (core) -> 3.8.07-what-proxy-does-not-run.md
+  - 3.8.8 Authentication and the optimistic check (core) -> 3.8.08-authentication-optimistic.md
+  - 3.8.9 Proxy is not the authorisation boundary (core) -> 3.8.09-not-the-boundary.md
+  - 3.8.10 Multi-tenant routing (core) -> 3.8.10-multi-tenant-routing.md
+  - 3.8.11 Guided lab: Proxy, session stub and backoffice (guided lab) -> 3.8.11-lab-proxy-backoffice.md
+  - 3.8.12 Common mistakes and debugging clinic (debugging clinic) -> 3.8.12-common-mistakes.md
+  - 3.8.13 Exercises (exercises) -> 3.8.13-exercises.md
+  - 3.8.14 Interview questions and self-check quiz (interview) -> 3.8.14-interview-quiz.md
+  - 3.8.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.8.15-summary-answer-key.md
 - 3.9 Metadata, SEO, Internationalization, Images & Fonts
 - 3.10 Performance & Core Web Vitals
 - 3.11 Deployment, Self-Hosting & Production Security

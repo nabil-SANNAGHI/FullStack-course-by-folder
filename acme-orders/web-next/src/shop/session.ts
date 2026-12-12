@@ -1,20 +1,16 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { sessionFromToken, type Session } from "../auth/session";
 
-export type Session = { user: string; tenant: string; role: "staff" | "shopper" };
+export type { Session };
 
-// Fixed tokens keep the lab small; a real session id is random (Section 8.6).
-const SESSIONS = new Map<string, Session>([
-  ["tok-ana", { user: "ana", tenant: "acme", role: "staff" }],
-  ["tok-bo", { user: "bo", tenant: "globex", role: "shopper" }],
-]);
-
+// Set by proxy.ts from the tenant cookie (Section 3.8.11); "public" where Proxy
+// did not run.
 export async function getTenant(): Promise<string> {
-  return (await cookies()).get("tenant")?.value ?? "public";
+  return (await headers()).get("x-tenant-id") ?? "public";
 }
 
 export async function getSession(): Promise<Session | null> {
-  const token = (await cookies()).get("session")?.value;
-  return token === undefined ? null : (SESSIONS.get(token) ?? null);
+  return sessionFromToken((await cookies()).get("session")?.value);
 }
 
 // The permission rule, kept pure so a test can call it without a request.

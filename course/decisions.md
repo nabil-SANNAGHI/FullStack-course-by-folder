@@ -7471,3 +7471,309 @@ The author delegated the seven "needs author decision" items to the orchestrator
   values the text declares as varying (and the `/api/orders` route row the lab-products
   probe prints at HEAD). acme-orders `npm test` 275, `npm run typecheck`, `npm run
   build:web-next`, check-book, check-refs, `npm run typecheck:examples` and site tests pass.
+
+## 2026-12-11 — Chapter 3.8 plan (approved automatically)
+
+- 15 sections (3.8.1-3.8.15), default anatomy mapping with nine core sections: 3.8.2
+  Proxy (file, function, runtime), 3.8.3 matcher, 3.8.4 `next`/rewrite/redirect/respond,
+  3.8.5 request headers and cookies, 3.8.6 order, prefetch, Server Actions and cost,
+  3.8.7 what Proxy deliberately does not run (`use cache`, `use server`, `fetch` caching),
+  3.8.8 authentication and the optimistic check, 3.8.9 Proxy is not the authorisation
+  boundary, 3.8.10 multi-tenant routing; one guided lab (3.8.11, not two: the lab is
+  one proxy file, one stub and one layout, and the saved words go to the core
+  sections), clinic 3.8.12, exercises 3.8.13, interview and quiz combined in 3.8.14,
+  summary and answer key combined in 3.8.15 (the 3.7 shape). Budget 6,890 prose words,
+  +10% section ceilings, hard cap 7,000. The Part plan budget for 3.8 is raised from
+  6,400 to 6,890 (+7.7%, inside the 10% rule).
+- Terms owned as in the Part plan: Proxy (Next.js) and `proxy.ts`, matcher,
+  `NextResponse.redirect`/`rewrite`, optimistic check, multi-tenant routing. The glossary
+  already has `Proxy` for the JavaScript object (1.3.7), so the new row is `Proxy
+  (Next.js)`. Added to the Part plan table (no glossary rows existed): `forwarded request
+  header` (3.8.5), `authentication` and `authorisation` (3.8.8, one plain sentence each,
+  depth in Chapters 8.6, 8.8 and 8.10), `session` and `session stub` (3.8.8), `secure
+  check` (3.8.8), `tenant`, `multi-tenancy`, `tenant resolution` (3.8.10).
+- Verified on Next.js 16.4.6 (scratch copy of web-next, `next build` and `next start`,
+  curl, one Chrome 158 run; 16 numbered facts in course/plans/chapter-3.8.md),
+  surprises: (1) `middleware.ts` still builds with a deprecation warning, both files fail
+  the build, `proxy.ts` exporting `middleware()` fails, and `src/proxy.ts` beside a
+  root `app/` is silently ignored; (2) `config.runtime` of any value fails the build
+  (Node.js only); (3) the shipped doc says an exact matcher pattern also matches
+  sub-paths, but `matcher: "/backoffice"` did not run for `/backoffice/publish`
+  (reported as an observation, docs differ); (4) `NextResponse.next({ headers })` put the
+  header on the client response and the page also read it (docs say client only; teach
+  `request: { headers }`); (5) a rewrite without the `request` option loses forwarded
+  headers; (6) `nextUrl.hostname` ignores the `Host` header (`localhost`), so subdomain
+  tenancy reads `headers.get("host")`; (7) with Cache Components, a layout-only
+  `redirect()` gate answers `200` with a meta refresh, the page still runs and its
+  output is in the streamed payload sent to the anonymous client; (8) a real bypass: an
+  action guarded only by a `/backoffice` prefix ran with no cookie when posted to
+  `/staff/orders`, a second page of the same route group that imports it; (9) `"use
+  cache"`, `"use server"` and `fetch` cache options have no effect in Proxy (counters
+  1,2,3,4, no error); (10) Proxy runs for prefetches and Server Action `POST`s and cannot
+  tell a prefetch (RSC headers and `_rsc` are stripped); a 150 ms proxy slowed a
+  prerendered `HIT` route from 4 ms to 155 ms.
+- Deviations from the Part plan lab row 3.8: matcher is the negative-lookahead form
+  instead of `/_shop/:path*` (no `/_shop` URL exists, route groups are not in URLs) with
+  the narrow forms taught on a fixture; header is `Idempotency-Key` (2026-12-11
+  decision); `src/auth/session.ts` holds the pure token lookup, `getSession()` and
+  `getTenant()` stay in `src/shop/session.ts`, and `getTenant()` now reads `x-tenant-id`
+  (a behaviour change to a 3.6 file; earlier probes that browse `/backoffice` without a
+  cookie are re-run in the lab and get a one-line pointer, old outputs are not
+  rewritten); extra files `src/auth/rules.ts` and a static `app/sign-in/page.tsx`
+  (no form, no `next` parameter); tests `web-next/test/proxy.test.mts`.
+- Outline gets the 15-section list for 3.8; progress.md status of 3.8 is "planned" and
+  "Next:" stays 3.8.1.
+
+## 2026-12-11 — Section 3.8.2 (Proxy file, function, runtime)
+
+- Fixture `examples/3.8/proxy-app/` is shared by 3.8.2 to 3.8.10 (pages `/`, `/catalog`,
+  `/sign-in`, route `/api/health`; later sections add `/who`, `/api/echo`, `/api/hit` and
+  their variants). `examples/3.8/probe-lib.sh` is a copy of the 3.7 helper; later 3.8
+  probes extend it. The probe takes a case name (`bash probe-proxy.sh log`), and each
+  book block is one case; the saved file holds all nine, run twice and identical.
+- Progress and timing lines of `next build` are not printed; the printed `$` lines are
+  the exact filters used (`sed`, `fold -s -w 88` for 90-column blocks).
+- Observation wording for later sections: the edge-runtime build error on 16.4.6 reads
+  "Next.js can't recognize the exported `config` field in route. Proxy does not support
+  Edge runtime."; `runtime: "nodejs"` reads "Route segment config is not allowed in Proxy
+  file ... Proxy always runs on Node.js runtime."
+- `src/proxy.ts` with `src/app` was not run (only the root `app/` plus `src/proxy.ts`).
+
+
+## 2026-12-11 — Section 3.8.3 (matcher)
+
+- The matcher probe adds pages and a public image by explicit `cp` lines (and removes
+  them in a trap), so the fixture's route table, pasted in 3.8.2, stays unchanged. Probe
+  port 3282; `bash examples/3.8/proxy-app/probe-matcher.sh [table|forms|inline]`.
+- Exact-pattern observation recorded as run: `"/backoffice"` did not run Proxy for
+  `/backoffice/publish` on 16.4.6, against the shipped `proxy.md` source-pattern rule 5.
+  The section reports both and picks no side; later sections use `/backoffice/:path*` or
+  an in-code prefix check (`variants/inline.ts`).
+- `/_next/image` needs an allowed width: `w=16` returns `400` on 16.4.6, the probe uses
+  `w=32`.
+
+## 2026-12-12 — Section 3.8.4 (answering: next, rewrite, redirect, respond)
+
+- One variant (`answers.ts`) holds all four answers behind a five-path matcher; the
+  guard checks only that a `session` cookie exists (the optimistic check of 3.8.8) and
+  redirects with `302` on purpose. Probe port 3283; `bash examples/3.8/proxy-app/
+  probe-answers.sh [rewrite|redirect|guard|respond|loop|browser|browser-loop]`; the
+  two browser cases need `PLAYWRIGHT_DIR` (used `/opt/node-tools/node_modules/playwright`)
+  and print Chrome 158 results to `examples/3.8/answers-browser-output.txt`.
+- The redirect-loop pitfall now has a Chrome 158 run as well as curl: `page.goto` failed
+  with `net::ERR_TOO_MANY_REDIRECTS` (the plan listed it as not run).
+- `/api/echo` (handler logs to `handler.log`) lives in `variants/api/echo/` and is copied
+  in by the probe; 3.8.5 may reuse it. `308` was not run and is flagged in the box.
+
+
+## 2026-12-12 — Section 3.8.5 (passing data on: forwarded request headers and cookies)
+
+- Fixture additions: `variants/tenant.ts`, `wrong.ts`, `rewrite.ts`, `host.ts`,
+  `variants/pages/{who,nosusp}`, `variants/api/{tenant,host}`; `api/tenant` is copied
+  twice (as `api/open` too) so one handler shows a route inside and one outside the
+  matcher. Probe port 3285, `bash examples/3.8/proxy-app/probe-headers.sh [read|spoof|
+  cookie|wrong|rewrite|nosusp|host]`; long pipelines are printed on two lines with a
+  backslash, as a reader would type them, to keep code lines at 90 characters.
+- The `/who` page prints `tenant=<x-tenant-id> seen=<cookie>`; `/api/hit` was not added
+  (not needed here; 3.8.7 must add it and make the route dynamic, because a plain
+  `GET` counter could be prerendered).
+- The hostname fact (plan fact 15) is taught briefly here with one run; 3.8.10 owns
+  subdomain resolution and should cite it instead of re-teaching it.
+
+## 2026-12-12 — Section 3.8.6 (order, prefetch, Server Actions and cost)
+
+- Order is shown with a config `redirects`/`rewrites` variant copied over `next.config.ts`
+  by an explicit `cp` line; `probe-order.sh` backs up and restores the original config.
+  The prefetch and action cases share `variants/watch.ts` and the `/note` page (form with
+  a Server Action); the cost case uses one build: `slow.ts` matches only `/catalog`, and
+  the unmatched `/api/health` is the baseline. Probe port 3286.
+- Prefetch observation (Chrome 158, `next start`): the browser sent `rsc`,
+  `next-router-prefetch` and `_rsc`; Proxy saw `null` for both headers and no query.
+  Request counts vary, so the section prints unique shapes and says so.
+- `/api/hit` was not added (no section so far needs it; 3.8.7 must still add it, dynamic).
+
+## 2026-12-12 — Section 3.8.7 (what Proxy does not run)
+
+- `/api/hit` lives in `variants/api/hit/` (dynamic through `await connection()`, counts per `via` query value); `variants/api/hit-plain/` is the frozen contrast (a plain `GET` counter is prerendered: `○`, same count on every request). Probe port 3287, `bash examples/3.8/proxy-app/probe-directives.sh [route|proxy]`.
+- The directives are tested inline in `proxy.ts` (not imported from a module, as the plan's scratch run did); the box says directive modules imported into Proxy were not re-run. The shipped warning against shared modules or globals between Proxy and the app is cited, not tested.
+- Wording: the plan's "deliberately does not run" is kept as the section title; the text says the docs state "no effect" and give only the missing directive transform as the reason, and claims no design intent. New glossary row: `directive transform` (3.8.7).
+
+
+## 2026-12-12 — Section 3.8.8 (authentication and the optimistic check)
+
+- The optimistic check is presence plus shape of the `session` cookie (`isWellFormed`),
+  never a lookup, so a forged value passes (`-b session=anything` reached `/backoffice`
+  with `200`). This replaces the plan's "a forged token (302)" run: the unit test shows
+  `decide` allowing `anything` while `sessionFromToken` returns `null`; the real refusal
+  is 3.8.9's. `tok-ana` and `tok-bo` stay fixtures (3.6.7).
+- `decide(pathname, token, guarded = isProtected)` returns early for `/sign-in`, so the
+  loop of 3.8.4 cannot return even when `guarded` covers every path (`auth-all.ts`, run).
+  The loop itself is not re-run here; 3.8.4 owns it.
+- Fixture tests run with plain `node --test` (`.ts` imports, `allowImportingTsExtensions`
+  in `proxy-app/tsconfig.json`); the 3.8.11 lab keeps extensionless imports and `tsx`
+  inside `web-next` (TS5097 there), so its writer must not copy the fixture's imports.
+- The layout-only gate fixture (`variants/pages/gated/`) answers the question 3.8.1 posed:
+  `200`, meta refresh, the page ran, its total was in the body. 3.8.9 may reuse it.
+
+## 2026-12-12 — Section 3.8.9 (Proxy is not the authorisation boundary)
+
+- The bypass is a `curl` POST with the Action ID and `[]` (header `Content-Type:
+  text/plain;charset=UTF-8`, as a browser form sends); a form-encoded body gave `404`
+  and no body gave `500`, so the printed command includes both. No browser run.
+- The fixed action throws `Refused(401|403)` from `src/auth/dal.ts`; the client sees HTTP
+  `500` and the status is in the server log. A returned status object cannot be a
+  `<form action>` (TS2322), so the 3.6.7 result form is not used here. The Route Handler
+  and matcher-fix runs of the plan are not repeated (cross-references only).
+- `jq` reads the Action ID in the probe (present in this container); said in the box.
+- Reconciled 3.1.10 ("request path"): one sentence in 3.8.9, no edit to 3.1.10.
+
+## 2026-12-12 — Section 3.8.10 (multi-tenant routing)
+
+- The three resolvers live in one pure file, `src/auth/tenant.ts` (fixture; the 3.8.11
+  lab keeps its own `resolveTenant(cookieValue)` and must not copy the `.ts` import
+  extensions). Precedence in the fixture is host, path, cookie, `public`; a name pattern
+  (`^[a-z][a-z0-9-]{0,30}$`) rejects odd host or path text. Only `localhost` is accepted
+  as the base domain.
+- `Host` is set by `curl -H 'Host: acme.localhost:PORT'`, not `--resolve`. The
+  routing-versus-authorisation runs use a handler (`variants/api/tenant-data`), not a
+  Server Action. Port 3290, `bash examples/3.8/proxy-app/probe-tenant.sh`.
+- The comparison table of the plan became one prose paragraph (trade-offs reasoned, not
+  run; the box says so). SEO is not claimed (Chapter 3.9 owns it).
+
+## 2026-12-12 — Section 3.8.11 (guided lab: Proxy, session stub and backoffice)
+
+- The lab's proxy checks the session cookie by shape only (`isWellFormed`, as 3.8.8's
+  optimistic check), not with `sessionFromToken`, so a forged cookie passes Proxy and is
+  stopped by the layout `Gate`. `rejectsWrite` covers `POST`, `PUT`, `PATCH` and `DELETE`
+  as the plan says; exercise 3.8.13(d) must start from a lab-shaped rule that does not
+  already include `DELETE` (use a separate starter under `examples/3.8/exercises/`).
+- The 401 design of 3.7.11 stays: the handler answers an empty `401` (and its own `403`);
+  Proxy leaves `/api` alone for sessions. 3.7.11 and 3.7.8 got one-sentence edits.
+- Earlier behaviour: `getTenant()` reads `x-tenant-id` (Proxy); `CurrentTenant.tsx`
+  (the badge) still reads the cookie directly and was not changed. The 3.7 `bff` and
+  `draft` probes copy `session.ts`, so they also copy `src/auth/session.ts` now.
+- Test titles carry the prefixes `rules:` and `proxy:` so `gates.sh` can show them with
+  one `grep`.
+
+
+## 2026-12-12 — Section 3.8.12 (clinic: gaps, loops, lost headers)
+
+- Six mistakes, not the plan's seven: `headers()` outside `<Suspense>` (build error) and
+  the spoofed `x-tenant-id` are one-sentence pointers to 3.8.5 (already run there); the
+  bypass is a pointer to 3.8.9 after re-running its probe and diffing against the saved
+  output. The heading is the outline title (Common mistakes and debugging clinic).
+- The clinic probe reuses the fixture variants (`loop`, `auth-all`, `rewrite`, `slow`,
+  `auth`, `log`) and adds one, `variants/gap.ts` (the 3.8.8 guard behind
+  `matcher: "/backoffice"`). Defines one term, "fails open".
+- Known hazard, not fixed here: `probe-proxy.sh` removes `src` on reset, which would
+  delete the tracked `proxy-app/src/auth`; the chapter reviewer should change it to
+  `src/proxy.ts` (and re-run 3.8.2's `src` case, whose `mkdir src` then needs `mkdir -p`).
+
+## 2026-12-12 — Section 3.8.13 (exercises)
+
+- Exercise (d) starts from its own `ex-writes.mts` (the lab's `rejectsWrite` without
+  `DELETE`), as the 3.8.11 entry required. Exercise (b) tests a small model of the
+  matcher (`runsProxy`), not a build; the section's box says so. Exercise (e) is a real
+  build: `examples/3.8/exercises/ex-gap/probe-gap.sh [proxy-file]` (port 3293) uses the
+  3.8.9 unsafe-action pages of `proxy-app`; the starter `proxy.ts` guards only
+  `/backoffice`, so `/staff/orders` ran the action.
+- No tsconfig glob was added: the starters are `.mts` files already covered by
+  `examples/tsconfig.json` (`**/*.mts`); the `.ts` proxy files under `ex-gap/` import
+  `next/server` and are not type-checked, like the `proxy-app/variants`.
+- `probe-proxy.sh` reset fixed (removes `src/proxy.ts`, not `src`; `mkdir -p src`).
+  The saved `proxy-probe-output.txt` and 3.8.2 still print `$ mkdir src` for the `src`
+  case; the rest of that case's output is identical. Left for the chapter reviewer.
+
+## 2026-12-12 Section 3.8.14 intended answers (for the 3.8.15 writer)
+
+Questions only in 3.8.14 (about 420 words, plan 540). Intended answers, with support:
+
+Interview
+1. 16.0.0 renamed Middleware to Proxy, file `proxy.ts`, export `proxy` (or default), Node.js
+   only; route table still prints `ƒ Proxy (Middleware)`. `middleware.ts` builds with a
+   deprecation warning; both files fail the build ("Both middleware file ... and proxy
+   file ... are detected"). 3.8.2.
+2. Project root beside `app/`; `src/proxy.ts` beside `app/` builds, is ignored: no `Proxy`
+   line in the table, no log, `200`. 3.8.2.
+3. Always Node.js: `config.runtime` (even "nodejs") fails the build; `node:fs` works;
+   not run during `next build`. `"use cache"`, `"use server"` and `fetch` cache options
+   have no effect: counters 1,2,3,4, manifest `node: {}`, fetch hits 1..4. 3.8.2, 3.8.7.
+4. Anyone (`/backoffice` did not run Proxy for `/backoffice/publish` on 16.4.6; docs
+   differ); log shows no line; fix `/backoffice/:path*` or an inline path check. 3.8.3.
+5. Proxy does not run, so every check there is skipped: fails open. A client-sent
+   `x-tenant-id: globex` reached `/api/open` unchanged. 3.8.3, 3.8.5, 3.8.9.
+6. Rewrite: `200`, no `Location`, URL unchanged; redirect: `3xx` (default `307`) plus
+   `Location`, address bar changes. Config `redirects` answer first, Proxy never saw
+   `/go`; rewrites run after Proxy, which sees the original path. 3.8.4, 3.8.6.
+7. Copy headers, `set` `x-tenant-id` (overwrites a client value), pass
+   `NextResponse.next({ request: { headers } })`; matcher must cover every reader. A
+   rewrite without `request` lost it (`tenant=none`); with it `acme`. `next({ headers })`
+   leaked it to the client. 3.8.5.
+8. Anyone can type a cookie; `session=anything` got `200`; `decide` passes it,
+   `sessionFromToken` returns null. Optimistic = shape only, no lookup, in Proxy; secure =
+   store lookup next to the data (`requireStaff`). 3.8.8, 3.8.9.
+9. `200 OK` with `<meta http-equiv="refresh" ... /sign-in>`, the page ran
+   (`BACKOFFICE-PAGE-RAN` once) and `secret-total 4242` is in the body (twice). With Proxy
+   in front: `302`, no page run, 0 matches. 3.8.8.
+10. Guard on `/backoffice` only; `/staff/orders` in the same route group imports the
+    action; POST with Action ID: `302 /sign-in` vs `200` and `WIPE-ACTION-RAN`. Fix: check
+    in the action (`requireStaff`, DAL), keep the proxy; test: post the ID to every
+    importing page. Also add the prefix in the lab. 3.8.9, 3.8.11.
+11. Every matched request pays: `0.155 s` vs `0.003 s` with a 150 ms wait, `HIT`
+    unchanged. No: `rsc`, `next-router-prefetch` are `null`, no `_rsc`; so no side
+    effects, no database call, narrow matcher. 3.8.6.
+12. Subdomain: `Host` (not `nextUrl.hostname`), separate origins, needs wildcard DNS and
+    TLS; path prefix: rewrite keeping the header, no DNS, shared origin; cookie: one URL
+    for all, a link opens the sender's tenant. It says which tenant was asked for, not who
+    asks; handler compares `session.tenant` (`403 wrong tenant`, `401` without session).
+    3.8.10.
+
+Quiz
+1. No `ƒ Proxy (Middleware)` line; `200`, no log. 3.8.2.
+2. `1, 2, 3, 4`; the manifest `"node": {}` and `"edge": {}` (nothing registered). 3.8.7.
+3. `/backoffice/publish` `200/0` and `200/1`; `/backoffice/` `308/0` both; `/backoffice2`
+   `404/0` both. 3.8.3.
+4. `/catalog/x`: no; `/api/health`: yes; with the header: no (log only `GET /catalog` and
+   `GET /api/health` for the two matched ones). 3.8.3.
+5. `/lost` `tenant=none`; `/kept` `tenant=acme`. 3.8.5.
+6. `/api/tenant` `{"tenant":"public"}` (no cookie, overwritten); `/api/open`
+   `{"tenant":"globex"}`. 3.8.5.
+7. `/backoffice/danger` `302` to `/sign-in`, no `action.log`; `/staff/orders` `200`,
+   `action.log` holds `WIPE-ACTION-RAN`. 3.8.9.
+8. `500` to the client; server log `refused 403`; no `action.log`. 3.8.9.
+9. `403`, `{"error":"wrong tenant"}`. 3.8.10.
+
+## 2026-12-12 Section 3.8.15 written
+
+Answer key copied from the 3.8.14 intended-answers block after checking each answer
+against its cited section (3.8.2 to 3.8.10); no answer needed correcting. Wording changes
+only: interview Q4 names the shipped `proxy.md` and the 16.4.6 run side by side and picks
+none (as 3.8.3 does); quiz Q4 drops the muddled log parenthesis; Q9 adds why (host wins).
+Exercise solutions: the cheat sheet is a `text` block, not a list (3.6 review L-13);
+short solutions are shown whole, `ex-matcher.mts` and `ex-gap/proxy.ts` as excerpts that
+cite the file. Chapter 3.8 status set to drafted (review next).
+
+## 2026-12-12 — Chapter 3.8 review resolution (reviews/chapter-3.8.md)
+
+All 32 findings handled; the four author-decision items were delegated, defaults taken:
+
+1. Closed chapters: edited for wording and pointers only, no re-runs, saved outputs
+   untouched (3.1.10 pointer, 3.2.13 cheat-sheet comment, 3.6.10/3.6.11 pointers). Reason:
+   the 3.7 review set the same precedent and the alternative leaves a wrong comment.
+2. Exercise 5: `SECURE=1` second part added. `probe-gap.sh [proxy [actions]]` posts as
+   `session=tok-bo` (passes Proxy's shape check) and exits 0 only if the action never ran;
+   `ex-gap/actions.ts` is the starter, `solutions/ex-gap/actions.ts` calls `requireStaff`.
+   A fixed proxy alone now fails (action ran twice); both fixes pass. Exercise 4's
+   starter also drops `PUT` (starter tests now 11 of 23 pass; solutions 23 of 23).
+3. Word budget: 3.8.3 ceiling raised to 530 (matcher loop and pattern-builder text);
+   trims in 3.8.1, 3.8.2, 3.8.6, 3.8.11, 3.8.12, 3.8.15 and the 3.8.15 caveat list merged
+   into one paragraph. Chapter 3.8 ends at 6,998 (cap 7,000); Chapter 3.6 trimmed to 6,998.
+4. M-12: not investigated further; 3.8.11 and 3.6.10 say the route the blocking-prerender
+   error names can differ between runs (`/_not-found` or `/cart`).
+
+Other decisions: M-4 explanation uses `getMiddlewareMatchers` (internal function, labelled
+not public API; re-run here, every cell reproduced). `fails open` is defined in 3.8.9, the
+section that teaches it. 3.8.2 states that only the first `$ bash` line of a probe block is
+typed. Browser scripts read `CHROME_PATH` (default unchanged). L-7 (answer-key bullet share)
+is met by merging the caveats; L-14 (typecheck coverage of `.ts` fixtures) is the same
+accepted limitation as Chapter 3.7: no change.

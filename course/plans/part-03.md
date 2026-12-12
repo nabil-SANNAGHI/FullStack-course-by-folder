@@ -100,6 +100,7 @@ not teach it.
 | Proxy (formerly Middleware); `proxy.ts`; matcher; `NextResponse.redirect/rewrite` | 3.8 | none (until 3.8 the reader will not see the file name change) |
 | optimistic check; session lookup at the edge | 3.8 | 3.6 |
 | multi-tenant routing (subdomain or path) | 3.8 | 2.5 tenant context (cross-reference only) |
+| `forwarded request header`; `authentication`, `authorisation`, `session`, `session stub`, `secure check`; `tenant`, `multi-tenancy`, `tenant resolution` | 3.8 (added 2026-12-11; 3.8.5, 3.8.8, 3.8.10; glossary row for the object is `Proxy (Next.js)`, 1.3.7 keeps `Proxy`) | none |
 | metadata API (`metadata`, `generateMetadata`, `openGraph`, `twitter`) | 3.9 | none |
 | sitemap; `robots.txt`; `sitemap.ts`; `robots.ts` | 3.9 | none |
 | `next/image` (incl. `remotePatterns`, `localPatterns`, `sizes`) | 3.9 | none |
@@ -240,7 +241,7 @@ within 10% of its budget.
 | 3.5 | 6,800 |
 | 3.6 | 6,800 |
 | 3.7 | 6,940 (raised from 6,400 on 2026-12-11, see decisions.md) |
-| 3.8 | 6,400 |
+| 3.8 | 6,400 (raised to 6,890 on 2026-12-11, see course/plans/chapter-3.8.md) |
 | 3.9 | 6,400 |
 | 3.10 | 6,400 |
 | 3.11 | 6,400 |
