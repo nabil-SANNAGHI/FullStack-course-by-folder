@@ -7626,3 +7626,16 @@ The author delegated the seven "needs author decision" items to the orchestrator
   and matcher-fix runs of the plan are not repeated (cross-references only).
 - `jq` reads the Action ID in the probe (present in this container); said in the box.
 - Reconciled 3.1.10 ("request path"): one sentence in 3.8.9, no edit to 3.1.10.
+
+## 2026-12-12 — Section 3.8.10 (multi-tenant routing)
+
+- The three resolvers live in one pure file, `src/auth/tenant.ts` (fixture; the 3.8.11
+  lab keeps its own `resolveTenant(cookieValue)` and must not copy the `.ts` import
+  extensions). Precedence in the fixture is host, path, cookie, `public`; a name pattern
+  (`^[a-z][a-z0-9-]{0,30}$`) rejects odd host or path text. Only `localhost` is accepted
+  as the base domain.
+- `Host` is set by `curl -H 'Host: acme.localhost:PORT'`, not `--resolve`. The
+  routing-versus-authorisation runs use a handler (`variants/api/tenant-data`), not a
+  Server Action. Port 3290, `bash examples/3.8/proxy-app/probe-tenant.sh`.
+- The comparison table of the plan became one prose paragraph (trade-offs reasoned, not
+  run; the box says so). SEO is not claimed (Chapter 3.9 owns it).
