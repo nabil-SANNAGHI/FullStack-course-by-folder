@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 3.9 (Metadata, SEO, Internationalization, Images & Fonts); first step: the chapter plan (course/plans/chapter-3.9.md). Parts 01 and 02 are complete; Chapters 3.6, 3.7 and 3.8 are complete
+Next: Chapter 3.9 section 3.9.1 (the chapter plan course/plans/chapter-3.9.md is approved; first section: Why this matters, objectives and prerequisites). Parts 01 and 02 are complete; Chapters 3.6, 3.7 and 3.8 are complete
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -521,7 +521,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.6 | Server Actions & Mutations | complete |
 | 3.7 | Route Handlers & Backend-for-Frontend Patterns | complete |
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | complete |
-| 3.9 | Metadata, SEO, Internationalization, Images & Fonts | not started |
+| 3.9 | Metadata, SEO, Internationalization, Images & Fonts | planned |
 | 3.10 | Performance & Core Web Vitals | not started |
 | 3.11 | Deployment, Self-Hosting & Production Security | not started |
 

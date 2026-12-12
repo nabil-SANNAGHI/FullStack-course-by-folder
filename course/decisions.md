@@ -7777,3 +7777,44 @@ section that teaches it. 3.8.2 states that only the first `$ bash` line of a pro
 typed. Browser scripts read `CHROME_PATH` (default unchanged). L-7 (answer-key bullet share)
 is met by merging the caveats; L-14 (typecheck coverage of `.ts` fixtures) is the same
 accepted limitation as Chapter 3.7: no change.
+
+## 2026-12-12 — Chapter 3.9 plan (course/plans/chapter-3.9.md, approved automatically)
+
+Section list (15, budget 6,660 prose words, Part plan 6,400, +4.1%, inside the 10% rule;
+hard cap 7,000): 3.9.1 why this matters (300); 3.9.2 metadata API (480); 3.9.3 streaming
+metadata and Cache Components (440); 3.9.4 Open Graph and `opengraph-image` (420); 3.9.5
+`robots.ts`, `sitemap.ts`, canonical URL, JSON-LD (470); 3.9.6 `next/image` (520); 3.9.7
+image allow-lists, qualities, local IPs (440); 3.9.8 `next/font` (430); 3.9.9
+internationalization (480); 3.9.10 guided lab A, metadata and SEO files (480); 3.9.11
+guided lab B, image, font and messages (480); 3.9.12 clinic (300); 3.9.13 exercises (200);
+3.9.14 interview (12) and quiz (9), questions only (500); 3.9.15 summary, cheat sheet,
+answer key (720). Deviation from the default mapping: eight core sections and two short
+labs (3.8 had nine and one), because the chapter has five technologies and the lab splits
+into head and search files, then assets.
+
+1. next-intl (the open question of Part plan section 9): named only, not installed.
+   `npm install next-intl --dry-run` on 2026-12-12 added 28 packages and warned of two
+   packages with install scripts (`@parcel/watcher`, `@swc/core`); version 4.17.2, peers
+   cover Next 16 and React 19. It brings a `next.config` plugin and routing conventions
+   that collide with the 3.8 `proxy.ts` matcher and the 3.5.7 blocking-prerender rule, and
+   the lab need is two JSON files and a 40-line lookup. The lab uses `src/i18n/en.json`,
+   `ja.json`, a pure `messages.ts` and a `getLocale()` read in `<Suspense>`.
+2. The `[lang]` root-parameter pattern (`next/root-params`, shipped guide) was run in a
+   fixture (`/en` and `/ja` prerendered, `/fr` 404, `<html lang>` per locale) and is taught
+   there; it is not applied to `web-next` because every route, the proxy guards and the
+   3.1 to 3.8 outputs would move. The lab keeps `<html lang="en">` and says so.
+3. Lab font is `next/font/local` (Inter latin woff2 committed, SIL OFL licence file
+   beside it), not `next/font/google`, although the Part plan row said one Google font.
+   Google fonts were reachable here (fonts.googleapis.com, fonts.gstatic.com; nextjs.org
+   answered 403) and the Google form is taught and run in a fixture, with the real failure
+   text from a build with a dead `HTTPS_PROXY`. Reason: every `next build` would need the
+   internet, which breaks offline CI and the Chapter 3.11 Docker build.
+4. The lab sitemap is dynamic (`await connection()`): the static form is frozen at build
+   and misses products published later (3.6.11).
+5. Terms added to the Part plan table (taught only in 3.9): `metadataBase`,
+   `title.template`, streaming metadata, HTML-limited bot, Open Graph, `ImageResponse`,
+   file-based metadata, canonical URL, structured data (JSON-LD), image optimizer, `srcset`
+   and `sizes`, `fill` and `preload` (the props), `qualities`, SSRF (one paragraph, depth in
+   Chapter 8.5), fallback font adjustment, localization, message catalogue,
+   `Accept-Language`; `locale` gets its first glossary row in 3.9.9.
+6. Ports for 3.9 probes start at 3381. Scratch runs left no server running.

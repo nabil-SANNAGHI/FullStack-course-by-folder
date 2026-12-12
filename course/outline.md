@@ -476,6 +476,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.8.14 Interview questions and self-check quiz (interview) -> 3.8.14-interview-quiz.md
   - 3.8.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.8.15-summary-answer-key.md
 - 3.9 Metadata, SEO, Internationalization, Images & Fonts
+  - 3.9.1 Why this matters, objectives and prerequisites -> 3.9.01-why-this-matters.md
+  - 3.9.2 The metadata API: `metadata` and `generateMetadata` (core) -> 3.9.02-metadata-api.md
+  - 3.9.3 Where the tags land: streaming metadata and Cache Components (core) -> 3.9.03-streaming-metadata.md
+  - 3.9.4 Social previews: Open Graph and `opengraph-image` (core) -> 3.9.04-open-graph-image.md
+  - 3.9.5 Search files: `robots.ts`, `sitemap.ts`, canonical URL, JSON-LD (core) -> 3.9.05-robots-sitemap-jsonld.md
+  - 3.9.6 `next/image`: the optimizer, `sizes`, `fill`, `preload` (core) -> 3.9.06-next-image.md
+  - 3.9.7 Who may be optimized: patterns, qualities, local IPs (core) -> 3.9.07-image-allowlists.md
+  - 3.9.8 `next/font`: self-hosting, `swap` and the fallback face (core) -> 3.9.08-next-font.md
+  - 3.9.9 Internationalization: locales, messages, `[lang]` (core) -> 3.9.09-internationalization.md
+  - 3.9.10 Guided lab A: product metadata, social image, robots, sitemap (guided lab) -> 3.9.10-lab-metadata-seo.md
+  - 3.9.11 Guided lab B: product image, font and messages (guided lab) -> 3.9.11-lab-image-font-messages.md
+  - 3.9.12 Common mistakes and debugging clinic (debugging clinic) -> 3.9.12-common-mistakes.md
+  - 3.9.13 Exercises (exercises) -> 3.9.13-exercises.md
+  - 3.9.14 Interview questions and self-check quiz (interview) -> 3.9.14-interview-quiz.md
+  - 3.9.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.9.15-summary-answer-key.md
 - 3.10 Performance & Core Web Vitals
 - 3.11 Deployment, Self-Hosting & Production Security
 
