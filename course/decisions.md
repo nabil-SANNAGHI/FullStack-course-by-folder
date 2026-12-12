@@ -7777,3 +7777,248 @@ section that teaches it. 3.8.2 states that only the first `$ bash` line of a pro
 typed. Browser scripts read `CHROME_PATH` (default unchanged). L-7 (answer-key bullet share)
 is met by merging the caveats; L-14 (typecheck coverage of `.ts` fixtures) is the same
 accepted limitation as Chapter 3.7: no change.
+
+## 2026-12-12 — Chapter 3.9 plan (course/plans/chapter-3.9.md, approved automatically)
+
+Section list (15, budget 6,660 prose words, Part plan 6,400, +4.1%, inside the 10% rule;
+hard cap 7,000): 3.9.1 why this matters (300); 3.9.2 metadata API (480); 3.9.3 streaming
+metadata and Cache Components (440); 3.9.4 Open Graph and `opengraph-image` (420); 3.9.5
+`robots.ts`, `sitemap.ts`, canonical URL, JSON-LD (470); 3.9.6 `next/image` (520); 3.9.7
+image allow-lists, qualities, local IPs (440); 3.9.8 `next/font` (430); 3.9.9
+internationalization (480); 3.9.10 guided lab A, metadata and SEO files (480); 3.9.11
+guided lab B, image, font and messages (480); 3.9.12 clinic (300); 3.9.13 exercises (200);
+3.9.14 interview (12) and quiz (9), questions only (500); 3.9.15 summary, cheat sheet,
+answer key (720). Deviation from the default mapping: eight core sections and two short
+labs (3.8 had nine and one), because the chapter has five technologies and the lab splits
+into head and search files, then assets.
+
+1. next-intl (the open question of Part plan section 9): named only, not installed.
+   `npm install next-intl --dry-run` on 2026-12-12 added 28 packages and warned of two
+   packages with install scripts (`@parcel/watcher`, `@swc/core`); version 4.17.2, peers
+   cover Next 16 and React 19. It brings a `next.config` plugin and routing conventions
+   that collide with the 3.8 `proxy.ts` matcher and the 3.5.7 blocking-prerender rule, and
+   the lab need is two JSON files and a 40-line lookup. The lab uses `src/i18n/en.json`,
+   `ja.json`, a pure `messages.ts` and a `getLocale()` read in `<Suspense>`.
+2. The `[lang]` root-parameter pattern (`next/root-params`, shipped guide) was run in a
+   fixture (`/en` and `/ja` prerendered, `/fr` 404, `<html lang>` per locale) and is taught
+   there; it is not applied to `web-next` because every route, the proxy guards and the
+   3.1 to 3.8 outputs would move. The lab keeps `<html lang="en">` and says so.
+3. Lab font is `next/font/local` (Inter latin woff2 committed, SIL OFL licence file
+   beside it), not `next/font/google`, although the Part plan row said one Google font.
+   Google fonts were reachable here (fonts.googleapis.com, fonts.gstatic.com; nextjs.org
+   answered 403) and the Google form is taught and run in a fixture, with the real failure
+   text from a build with a dead `HTTPS_PROXY`. Reason: every `next build` would need the
+   internet, which breaks offline CI and the Chapter 3.11 Docker build.
+4. The lab sitemap is dynamic (`await connection()`): the static form is frozen at build
+   and misses products published later (3.6.11).
+5. Terms added to the Part plan table (taught only in 3.9): `metadataBase`,
+   `title.template`, streaming metadata, HTML-limited bot, Open Graph, `ImageResponse`,
+   file-based metadata, canonical URL, structured data (JSON-LD), image optimizer, `srcset`
+   and `sizes`, `fill` and `preload` (the props), `qualities`, SSRF (one paragraph, depth in
+   Chapter 8.5), fallback font adjustment, localization, message catalogue,
+   `Accept-Language`; `locale` gets its first glossary row in 3.9.9.
+6. Ports for 3.9 probes start at 3381. Scratch runs left no server running.
+7. 2026-12-12, Section 3.9.2: the `meta-app` fixture (`examples/3.9/meta-app/`) has no
+   `layout.tsx` and no `generateMetadata`-bearing page committed; the probe copies
+   `variants/layout-*.tsx` and `variants/page-*.tsx` in by explicit `cp` lines and
+   restores `variants/page-plain.tsx` on exit. Variants import the product list through
+   the `@/src/products` alias so they type-check in `variants/` and in `app/`. A
+   `loading.tsx` under `app/catalog/` is part of the fixture (3.5.7 blocking prerender).
+   Tags are picked out with `grep -o`, not read as `<head>`, because placement is 3.9.3.
+8. 2026-12-12, Section 3.9.3: the Cache Components `generateMetadata` runs use a new fixture page `app/about/page.tsx` copied from `variants/about-*.tsx` (probe `probe-streaming.sh`, port 3382; reset removes `app/about`). The `web-next` observation of chapter-plan fact 3 is shown on the fixture (`layout-hole.tsx`) and the lab build is left to 3.9.10. The `"use cache"` fix is run on a title with no request data.
+9. 2026-12-12, Section 3.9.4: probe `probe-og.sh` (port 3383) with new variants in `examples/3.9/meta-app/variants/` (`layout-base` adds `metadataBase`, `page-og`, `og-image`, `og-image-broken` with a `<div>` of two spans and no flex, `og-image-fixed`). The `og:image` URL on 16.4.6 is `.../opengraph-image?<hash>` with no path suffix and the bare path answers 200; the chapter plan (facts 4 and 5) said suffix `-14t1q6` and 404. The section prints the run and says the query hash varies; later sections must not repeat the plan's suffix. `twitter` cards not run; canonical left to 3.9.5.
+10. 2026-12-12, Section 3.9.5: probe `probe-seo.sh` (port 3384) with new variants `robots.ts`, `sitemap-static.ts`, `sitemap-dynamic.ts`, `page-seo.tsx` in `examples/3.9/meta-app/variants/`. The sitemap reads SKUs from `data/published.txt` through `src/published.ts` so the frozen-at-build trap can be shown by appending a line after the build (the fixture's `getProduct` list is fixed). The JSON-LD escaper is `src/jsonLd.ts`, run by `examples/3.9/jsonld-demo.mts` on a name with `</script>`. Canonical rendering from plan fact 4 shown here. Chapter plan facts 6 and 7 reproduced as stated; no proxy in the fixture.
+11. 2026-12-12, Section 3.9.6: fixture `examples/3.9/image-app/` (probe `probe-image.sh`, port 3385, output `examples/3.9/image-probe-output.txt`). Chapter plan facts 8 and 9 reproduced in shape (8, 15 and 2 `srcset` entries, MISS then HIT, headers, `formats` behaviour); byte counts replaced because the lab gradient differs (webp 1,002, avif 529, jpeg 2,815 at `w=640`; source 52,271). Optimizer requests use an `Accept` header set by curl; no browser. Shipped `image.md` says `width` and `height` are required for a string `src` (line 108); the run rendered without them and the section reports both. `fill` without a positioned parent, `unoptimized` and `next dev` not run. `LCP` is not defined in 3.9.6 (the glossary has no row; Chapter 3.10 owns it), layout shift is a one-clause forward reference.
+12. 2026-12-12, Section 3.9.7: probe `probe-allow.sh` (port 3386, fixture image server on `127.0.0.1:3387`) with variants `config-local`, `config-remote`, `config-remote-ip`, `page-remote` in `examples/3.9/image-app/variants/`. Chapter plan facts 10 and 11 reproduced in shape; one difference: under the default config (no `localPatterns`) `/favicon.ico` answers `404`, not `400`, because every local path is allowed; the `400` appears only with `localPatterns` (the plan only stated the second). The 400 text is `"url" parameter is not allowed` for both a pattern miss and a private-address refusal (observed). Error bodies print an empty content type (`400 `) via `ask.sh`. Shipped `image.md` says an out-of-list `quality` prop is coerced to the closest allowed value, while a hand-written `q=80` URL gets `400`; not run for the prop, the section only teaches the URL.
+13. 2026-12-12, Section 3.9.8: fixture `examples/3.9/font-app/` with `variants/layout-google.tsx` and `layout-local.tsx`, probe `probe-font.sh` (port 3388). The committed woff2 and its OFL licence text sit under the fixture's `src/fonts/` (the lab repeats them under `web-next/src/fonts/`; 3.9.11 owns that copy). The Google run is dated 2026-12-12 and the dead-proxy failure is shown with both proxy variables set to a closed port. Chapter plan facts 12 and 13 reproduced exactly. The chapter plan said the preload is a `Link` header and the shipped docs say a head tag: the section reports both. Glossary rows for `next/font`, `font-display`, font subsetting and fallback font adjustment added; self-hosting, `@font-face` and variable font are defined inline without rows.
+14. 2026-12-12, Section 3.9.9: fixture `examples/3.9/i18n-app/` (probe `probe-i18n.sh`, port 3389; `probe-nextintl.sh`). Chapter plan fact 14 reproduced (`/en` and `/ja` prerendered, `/fr` 404); added runs: `/` is 404 and `Accept-Language` is ignored on `/en`, and a `cookies()` read in the `[lang]` root layout fails the build (the 3.5.7 rule). Locale negotiation in Proxy is named from the shipped guide and not run. The pure `messages.ts` in the fixture (`isLocale`, `t`, `pickLocale`) is the model for the lab's `web-next/src/i18n/messages.ts` (3.9.11 owns that copy). The next-intl dry run is re-run in a scratch copy with the installed tree hard-linked: 28 packages added, two install scripts, 4.17.2; in a manifest-only copy it prints 56 (it counts next and react), so the section quotes the 28 run with its command. Glossary: `root parameter` added as a sixth row beside the five planned.
+15. 2026-12-12, Section 3.9.10: lab A written on `web-next` with probe `examples/3.9/lab/probe-lab-a.sh` (port 3391). Build, route table and curl matrix reproduce plan facts 2, 4, 5 and 6 (title `Green tea | Acme Orders`, absolute canonical and `og:image`, `○ /robots.txt`, `ƒ /sitemap.xml`, `ƒ /catalog/[sku]/opengraph-image-14t1q6`; `/catalog/[sku]` stays `◐`, no blocking-prerender error). The seventh test (`proxy()` returns 200 and no `location` for `/robots.txt`, `/sitemap.xml` and the card path) was added to record the 3.8 proxy check; the proxy passes these routes through and alters nothing visible, so the matcher is unchanged. JSON-LD has `name` and `sku` only (no `offers`: the app has no currency). Only Section 3.8.11 got a pointer to the new route-table lines; earlier labs keep their own day's state.
+16. 2026-12-12, Section 3.9.11: lab B on `web-next` with probe `examples/3.9/lab/probe-lab-b.sh` (port 3392). `pickLocale(cookie, acceptLanguage)` takes both inputs (plan: cookie rule in `getLocale`) so the cookie rule is testable; `Details` inside the existing `<Suspense>` renders price label and availability label, and the fallback stays English (a fallback cannot read the request); the plan's "availability fallback" is read that way. Route table unchanged from 3.9.10 (build passes, no blocking-prerender error). The proxy lets `/products/*.jpg` through and excludes `_next/image` (3.8.3); bytes are identical with a forged `x-tenant-id`. `<html lang>` stays `en`. Chapter plan fact 9 (2,204 bytes) is replaced by this lab's own 1,002 (different gradient, as 3.9.6). Glossary: no rows.
+17. 2026-12-12, Section 3.9.12: clinic has five re-run cases (nobase, flex, sitemap, blocked, quality) in one probe `examples/3.9/clinic/probe-clinic.sh` that drives the fixtures of 3.9.3-3.9.7 by explicit `cp`; the font-offline, `sizes`, `dangerouslyAllowLocalIP` and merge cases stay pointers to the sections that ran them. `ask.sh` takes `ASK_PORT` so a second probe can use its own port. New variant `config-q80.ts` is the fix for the refused quality.
+18. 2026-12-12, Section 3.9.13: five exercises are pure `node --test` files and the sixth is a build probe (`ex-allow/probe-allow.sh`, port 3395) over `examples/3.9/image-app`; the sizes test renders real `next/image` through `createRequire` pointing at the image-app fixture, so no new dependency under `examples/`. Starters use local types instead of `next`'s `Metadata`/`MetadataRoute`.
+
+## 2026-12-12 Section 3.9.14 intended answers (for the 3.9.15 writer)
+
+Questions only in 3.9.14 (about 421 prose words, plan 500). Intended answers, with support;
+all outputs are the ones printed in the cited sections (Next.js 16.4.6, Node.js 26.14.0,
+`next build` then `next start`, curl, `User-Agent` strings only, no real crawler).
+
+Interview
+1. Static `metadata` where the text needs no data (no per-request call); `generateMetadata`
+   (async, gets `params` and `searchParams` as promises plus `parent`) where it does; both
+   in one file fail the build (`"metadata" and "generateMetadata" cannot be exported at the
+   same time`). Follow-up: objects merge shallowly; the page's `openGraph` replaced the
+   layout's, so `og:site_name` was gone on `/catalog/tea-01` but present on `/`. 3.9.2.
+2. Plain curl and `Googlebot/2.1`: after `</head>` (inside `<body>`, `x-nextjs-postponed:
+   1`); `facebookexternalhit/1.1`: inside `<head>`. HTML-limited bot: a client whose
+   `User-Agent` matches the shipped list and cannot run JavaScript; Next.js waits and puts
+   the tags in `<head>`. Not tested: any real crawler or browser; the shipped docs say
+   Googlebot runs JavaScript; `htmlLimitedBots` named, not run. 3.9.3.
+3. `Route "/about": Next.js encountered uncached or runtime data in
+   `generateMetadata()``; fixes `[static]` static `metadata`, `[cache]` `"use cache"` (not
+   for `connection()`), `[dynamic]` a marker calling `await connection()` inside
+   `<Suspense>`. `web-next` builds without it because its root layout already has a dynamic
+   hole (the `hole` run, `◐ /about`), so the page was not otherwise fully prerenderable.
+   3.9.3.
+4. Relative URLs need an absolute origin; without `metadataBase` the `og:image` was
+   `http://localhost:3383/catalog/tea-01/opengraph-image?...` plus a one-line warning, which
+   no preview reader can reach; with `new URL("https://shop.example.com")` it was the shop
+   origin. Two children without `display: "flex"`: `curl` prints `000` (connection closed),
+   log `failed to pipe response` with the cause `Expected <div> to have explicit "display:
+   flex" ...`; with `flex` it answers `200 image/png`. 3.9.4.
+5. No: the file is public text that names the paths (anyone with `curl` reads them); the
+   secure check is 3.8.9. A static `sitemap.ts` is `○`, computed at build: `tea-03` appended
+   afterwards was absent (four `<loc>`); `await connection()` first makes it `ƒ` and the next
+   request lists five. 3.9.5.
+6. `fill` with no `sizes`: `100vw`, eight `deviceSizes`; `sizes="480px"`: fifteen widths
+   (seven `imageSizes` added); `width={300} height={188}`: `384 1x, 640 2x`, `src` `w=640`
+   and the attributes reserve the box. `preload` adds `<link rel="preload" as="image">` with
+   `imageSrcSet` and `imageSizes`; the `<img>` has no `loading` attribute. Use it on one
+   image. 3.9.6.
+7. The optimizer fetches a URL and returns bytes, so without lists it is an open proxy and
+   the road to SSRF (Chapter 8.5). `localPatterns`, `remotePatterns`, `qualities`,
+   `dangerouslyAllowLocalIP`. `example.com` with no pattern: `400` before any fetch. A
+   matching pattern for `127.0.0.1:3387` still gave `400 "url" parameter is not allowed`
+   with the flag false and `200 image/webp` with `true`; the text is identical to a pattern
+   miss, so it does not say which check refused. A fixture, never lab code. 3.9.7.
+8. `q=80` is not in `qualities` (default `[75]`); `w=700` is neither a device nor an image
+   size; `w=3840` is in `deviceSizes`, and the allow-list does not look at the source width
+   (1600). Default `formats` is WebP only: `Accept: image/avif` alone returned
+   `image/jpeg` (2,815 bytes); with `formats: ["image/avif", "image/webp"]` the AVIF
+   request returned `image/avif`. 3.9.6, 3.9.7.
+9. Self-hosting: the visitor's browser never contacts the font host, hashed name,
+   `Cache-Control: public, max-age=31536000, immutable`, no `gstatic` in the CSS. Fallback
+   adjustment: a second `@font-face` (`Inter Fallback`, `local(Arial)`, `size-adjust:
+   107.12%`, `*-override`) so the swap moves little. `next/font/google` fetches at build:
+   with a dead proxy the build exits 1 (`Failed to fetch Inter from Google Fonts ...`);
+   `next/font/local` built with the proxy closed (one file, no `unicode-range`). 3.9.8.
+10. Path: in the link, prerenders `/en` and `/ja`, `/fr` is `404` through `hasLocale` and
+    `notFound()`; `hreflang` named, not run. Cookie: invisible in the link and a
+    request-time read; `cookies()` in the root layout fails the build (3.5.7,
+    `blocking-prerender-dynamic`). `next/root-params` `lang()`: async getter for the
+    dynamic segment above the root layout, used for `<html lang>` and the dictionary.
+    3.9.9.
+11. Named only: `npm install next-intl --dry-run` added 28 packages and removed 1, with two
+    install scripts (`@parcel/watcher`, `@swc/core`); peers cover Next 16; it adds plurals,
+    ICU message syntax and routing helpers; never installed or run. Decision and reasons in
+    the 3.9 plan entry (this file, 2026-12-12). The lab uses two JSON files, `t` (locale,
+    then `en`, then the key) and `pickLocale`, keeps `<html lang="en">` and localizes inside
+    `<Suspense>` (3.9.11). 3.9.9.
+12. By `q`, drops `q=0`, breaks ties by position, default `en`: `"ja-JP,ja;q=0.9,en;q=0.8"`
+    `ja`; `"fr-FR,fr;q=0.9"` `en`; `"ja;q=0, en"` `en`; empty and `null` `en`. In the
+    fixture nothing negotiates (`/` is `404`, `Accept-Language: ja` on `/en` answers `200`
+    unchanged); the guide does it in Proxy with a redirect, not run. 3.9.9.
+
+Quiz
+1. Static `metadata` export; `"use cache"` in `generateMetadata()`; a marker with
+   `await connection()` inside `<Suspense>`. `[cache]` does not apply to `connection()`.
+   3.9.3.
+2. Plain curl: after `</head>`; `Googlebot/2.1`: after; `facebookexternalhit/1.1`: before
+   (inside `<head>`). 3.9.3.
+3. Fifteen against eight; extra `32, 48, 64, 96, 128, 256, 384`. 3.9.6.
+4. `384 1x, 640 2x`; `src` `w=640 q=75`. 3.9.6.
+5. `q=80`: `400` `"q" parameter (quality) of 80 is not allowed`; `w=700`: `400` `"w"
+   parameter (width) of 700 is not allowed`; no `q`: `400` `"q" parameter (quality) is
+   required`; `w=3840&q=75`: `200 image/webp`; `?v=2`: `400` `"url" parameter is not
+   allowed`. 3.9.7.
+6. Four; five. 3.9.5.
+7. `http://localhost:3383` (the port of that run); the log holds `metadataBase property in
+   metadata export is not set for resolving social open graph or twitter images, using
+   "http://localhost:3383"`. 3.9.4.
+8. `/favicon.ico`: `400` `"url" parameter is not allowed`; `q=60`: `200 image/webp`;
+   `q=80`: `400` `"q" parameter (quality) of 80 is not allowed`. 3.9.7.
+9. Flag false: `400`; `true`: `200 image/webp`; `example.com`: `400` in both runs. 3.9.7.
+
+19. 2026-12-12, Section 3.9.15: answers copied from the 3.9.14 intended-answers block after checking each against the cited section's printed run; two were corrected (interview 8, AVIF `Accept` string; interview 11, no plan-only reasons). Wording kept neutral where docs and runs differ (3.9.6 string `src`, 3.9.8 preload `Link` header). Chapter 3.9 status: drafted; chapter review is next (reviews/chapter-3.9.md). Glossary `fill` row aligned to the book text (no `position: absolute` claim).
+
+## 2026-12-12 — Chapter 3.9 review resolution (reviews/chapter-3.9.md)
+
+All 30 findings fixed; the three author-decision items were delegated, defaults taken:
+
+1. Closed chapters: wording and pointers only (3.1.6 sentence, 3.6.10 and 3.6.11
+   pointers, 3.8.11 line re-wrap), no re-runs of their probes, saved outputs untouched;
+   3.6 stays at 6,998 and 3.8 at 6,997 words. 3.6.10 had no "current" claim, so it
+   gained a Chapter 3.9 entry in its where-added chain instead of a replaced number.
+2. Lab outputs: `examples/3.9/lab/gates.sh` with `lab-gates-output.txt` (typecheck, seo
+   and i18n tests, 293 total, font sha256). 3.9.10 shows the typecheck and `seo:` lines;
+   the count (293) is printed in 3.9.11; the 288 is stated as the count at 3.9.10's step.
+3. Twitter tags: one sentence in 3.9.4 (Next.js emits `twitter:card` and `twitter:image`
+   beside `og:*`; seen in HTML, what X does is untested); clinic shows both matches;
+   exercise 1 is "override the generated card fields" (tests unchanged).
+
+Other decisions: M-5 is explained by a run (`probe-og.sh group`: the same file under a
+route group `(g)` gets a path suffix and a bare-path `404`; the shipped source comment in
+`get-metadata-route.js` says the same), so 3.9.4 and 3.9.10 state it as observed. The
+unknown-SKU claim follows Section 3.3.6 (`200` with `noindex`). The lab page no longer
+`await`s the synchronous `getProduct`. Ceilings raised: 3.9.4 485, 3.9.6 590, 3.9.15 810;
+the chapter ends at 6,985 (cap 7,000). The card hash of the lab changed to
+`ded62c11e5c4ddc7` because the comment edit changed the file the hash is built from.
+
+
+## 2026-12-12 — Chapter 3.10 plan (course/plans/chapter-3.10.md, approved automatically)
+
+Section list (15, budget 6,560 prose words, Part plan 6,400, +2.5%, inside the 10% rule;
+hard cap 7,000): 3.10.1 why this matters (280); 3.10.2 Core Web Vitals, field and lab
+data (480); 3.10.3 field data, `useReportWebVitals` and `web-vitals` (480); 3.10.4 lab
+data, Lighthouse, throttling, noise, budgets (500); 3.10.5 what the first load ships
+(460); 3.10.6 LCP, the hero request (460); 3.10.7 CLS, reserve the space (410); 3.10.8
+INP, the main thread, yielding, `next/script` (450); 3.10.9 shipping less JavaScript,
+islands, `next/dynamic`, prefetch (480); 3.10.10 guided lab A, reporter and baseline
+ledger (430); 3.10.11 guided lab B, two reductions and the LCP flow (460); 3.10.12 clinic
+(290); 3.10.13 exercises (200); 3.10.14 interview (12) and quiz (9), questions only
+(480); 3.10.15 summary, cheat sheet, answer key (700). Same shape as 3.9: eight core
+sections, two labs ("measure and record", then "change and re-measure").
+
+1. Lighthouse can run offline here: `npm view lighthouse version` is 13.8.0 (engines node
+   `>=22.19`), a temporary-directory install takes 4 s, and `CHROME_PATH=/usr/bin/
+   google-chrome npx lighthouse ... --only-categories=performance` runs in about 6 s
+   against `next start` on loopback. Decision: the chapter uses real Lighthouse runs
+   (not a hand-recorded score), installed per run into `mktemp -d` by the probe, never a
+   dependency of `acme-orders` or `web-next`. Both the default `simulate` throttling and
+   `--throttling-method=devtools` are reported, because they disagreed: on the product
+   page LCP was 1.3 s (devtools) with the 3.9 `preload` and 2.6 s without, while
+   `simulate` gave 1.4 to 1.9 s and 1.7 to 1.8 s.
+2. The reporter is `useReportWebVitals` from `next/web-vitals` (it ships in Next.js
+   16.4.6 and wraps a compiled `web-vitals`), so no dependency is added. The npm package
+   `web-vitals` 6.2.3 is named (`onLCP`, `onINP`, `onCLS`, `web-vitals/attribution`) and
+   its attribution build is run once from an `npm pack` tarball injected by Playwright,
+   because `experimental.webVitalsAttribution` produced `metric.attribution === null`
+   on 16.4.6. Thresholds come from the tarball's `src/on*.ts` (LCP 2500/4000 ms, INP
+   200/500 ms, CLS 0.1/0.25, FCP 1800/3000 ms, TTFB 800/1800 ms); web.dev and
+   developer.chrome.com answered 403, so the 75th-percentile rule and the metric
+   definitions are stated as web.dev guidance, not fetched.
+3. The Part plan's "LCP 2.8 s to 1.2 s" is a target. Measured: `preload` alone moves the
+   product page from 2.6 s to 1.3 s (Lighthouse applied throttling, 3 runs each) and from
+   about 950 ms to 475 ms (Playwright CDP throttle, 4 and 5 runs); the Cache Components
+   static shell moves it from about 765 ms to 475 ms (Playwright) and from 1.4 s to 1.3 s
+   (Lighthouse). The ledger records the measured rows and says whether the target was
+   reached; the state with both levers off was not run.
+4. Deviations from the Part plan row 3.10 (listed in the chapter plan): the reporter file
+   uses `next/web-vitals`; the DevTools hydration view is described and the real
+   Playwright request list is pasted; Lighthouse scores are saved runs; "two re-render /
+   re-fetch reductions" becomes one re-fetch reduction (`singleFlight` on `LiveCatalog`:
+   two clicks gave 2 fetches, now 1), one payload reduction (Zod out of the `/catalog`
+   client chunk: -111,957 raw bytes) and one Lighthouse-driven CLS change, because a
+   render counter found no wasted re-render to fix (the 2.10 rule). Three small files
+   are added beyond the Part plan's creates column: `src/perf/formatMetric.ts`,
+   `src/perf/singleFlight.ts`, `src/shop/state.ts`.
+5. Facts the plan found that shape the text: `next build` prints no First Load JS column
+   in 16.4.6 (sizes come from `.next/static/chunks`; `next analyze --output` works
+   offline, Turbopack only); a route with no Client Component of its own still ships
+   about 580 KB raw; the product page also downloads the `/catalog` chunks through the
+   header `<Link>` prefetch; the PPR page is served with `Cache-Control: private,
+   no-cache, no-store`, which Lighthouse reports as blocking the back/forward cache;
+   `FOOTER` is the one layout-shift source (0.0021) and Lighthouse reports 0.025 or
+   0.002 for it depending on the run; a 300 ms click handler gives INP 312 ms and a
+   yield before the work gives 16 ms while still blocking the thread afterwards.
+6. Terms added to the Part plan table (taught only in 3.10): layout shift, field data,
+   lab data, `useReportWebVitals`, Lighthouse, simulated throttling, applied throttling,
+   performance score, JavaScript payload, `next analyze`, LCP element, LCP breakdown, long
+   task, yielding, `next/script` strategy, client island, `next/dynamic`. The Part
+   plan's "RUM vs Synthetics" is taught as two rows (`RUM`, `synthetic monitoring`).
+7. Not verified and not to be taught as fact: `next dev` behaviour, real devices and
+   networks, field data, the interactive analyzer, `reactCompiler` in `web-next`,
+   `worker` strategy, `sendBeacon` to a real endpoint, why a route is prefetched twice,
+   what the extra `other`-typed requests after a double click were, a hand computation
+   of a layout-shift value (0.0030 by the formula against 0.0021 observed).
+8. Ports for 3.10 probes start at 3481. Scratch runs left no server running.

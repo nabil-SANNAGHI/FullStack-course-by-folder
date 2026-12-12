@@ -1,0 +1,19 @@
+$ node --test src/i18n/messages.test.mts
+"ja-JP,ja;q=0.9,en;q=0.8" -> ja
+"en-US,en;q=0.9" -> en
+"fr-FR,fr;q=0.9,ja;q=0.5" -> ja
+"fr-FR,fr;q=0.9" -> en
+"ja;q=0, en" -> en
+"" -> en
+null -> en
+✔ t returns the catalogue string for the locale (0.71462ms)
+✔ en and ja have the same keys (0.567269ms)
+✔ pickLocale reads Accept-Language (0.908173ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.885852

@@ -476,7 +476,37 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.8.14 Interview questions and self-check quiz (interview) -> 3.8.14-interview-quiz.md
   - 3.8.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.8.15-summary-answer-key.md
 - 3.9 Metadata, SEO, Internationalization, Images & Fonts
+  - 3.9.1 Why this matters, objectives and prerequisites -> 3.9.01-why-this-matters.md
+  - 3.9.2 The metadata API: `metadata` and `generateMetadata` (core) -> 3.9.02-metadata-api.md
+  - 3.9.3 Where the tags land: streaming metadata and Cache Components (core) -> 3.9.03-streaming-metadata.md
+  - 3.9.4 Social previews: Open Graph and `opengraph-image` (core) -> 3.9.04-open-graph-image.md
+  - 3.9.5 Search files: `robots.ts`, `sitemap.ts`, canonical URL, JSON-LD (core) -> 3.9.05-robots-sitemap-jsonld.md
+  - 3.9.6 `next/image`: the optimizer, `sizes`, `fill`, `preload` (core) -> 3.9.06-next-image.md
+  - 3.9.7 Who may be optimized: patterns, qualities, local IPs (core) -> 3.9.07-image-allowlists.md
+  - 3.9.8 `next/font`: self-hosting, `swap` and the fallback face (core) -> 3.9.08-next-font.md
+  - 3.9.9 Internationalization: locales, messages, `[lang]` (core) -> 3.9.09-internationalization.md
+  - 3.9.10 Guided lab A: product metadata, social image, robots, sitemap (guided lab) -> 3.9.10-lab-metadata-seo.md
+  - 3.9.11 Guided lab B: product image, font and messages (guided lab) -> 3.9.11-lab-image-font-messages.md
+  - 3.9.12 Common mistakes and debugging clinic (debugging clinic) -> 3.9.12-common-mistakes.md
+  - 3.9.13 Exercises (exercises) -> 3.9.13-exercises.md
+  - 3.9.14 Interview questions and self-check quiz (interview) -> 3.9.14-interview-quiz.md
+  - 3.9.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.9.15-summary-answer-key.md
 - 3.10 Performance & Core Web Vitals
+  - 3.10.1 Why this matters, objectives and prerequisites -> 3.10.01-why-this-matters.md
+  - 3.10.2 Core Web Vitals, field data and lab data (core) -> 3.10.02-core-web-vitals.md
+  - 3.10.3 Field data: `useReportWebVitals` and `web-vitals` (core) -> 3.10.03-field-data.md
+  - 3.10.4 Lab data: Lighthouse, throttling, noise and budgets (core) -> 3.10.04-lab-lighthouse.md
+  - 3.10.5 What the first load ships: HTML, hydration, chunks (core) -> 3.10.05-first-load.md
+  - 3.10.6 LCP: the hero request (core) -> 3.10.06-lcp.md
+  - 3.10.7 CLS: reserve the space (core) -> 3.10.07-cls.md
+  - 3.10.8 INP: the main thread, yielding and `next/script` (core) -> 3.10.08-inp-main-thread.md
+  - 3.10.9 Shipping less JavaScript: islands, `next/dynamic`, prefetch (core) -> 3.10.09-less-javascript.md
+  - 3.10.10 Guided lab A: the reporter and the baseline ledger (guided lab) -> 3.10.10-lab-reporter-baseline.md
+  - 3.10.11 Guided lab B: two reductions and the LCP flow (guided lab) -> 3.10.11-lab-reductions-lcp.md
+  - 3.10.12 Common mistakes and debugging clinic (debugging clinic) -> 3.10.12-common-mistakes.md
+  - 3.10.13 Exercises (exercises) -> 3.10.13-exercises.md
+  - 3.10.14 Interview questions and self-check quiz (interview) -> 3.10.14-interview-quiz.md
+  - 3.10.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.10.15-summary-answer-key.md
 - 3.11 Deployment, Self-Hosting & Production Security
 
 ## Part 04 — Node.js (book/04-nodejs/)

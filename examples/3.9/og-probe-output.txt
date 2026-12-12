@@ -1,0 +1,98 @@
+== field ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
+$ curl -s localhost:3383/catalog/tea-01 \
+> | grep -o '<meta property="og:[^>]*>' | fold -s -w 88 | sed 's/ *$//'
+<meta property="og:title" content="Green tea"/>
+<meta property="og:description" content="Buy Green tea for 450 cents."/>
+<meta property="og:type" content="website"/>
+
+== nobase ==
+$ cp variants/layout-plain.tsx app/layout.tsx
+$ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
+$ cp variants/og-image.tsx app/catalog/[sku]/opengraph-image.tsx
+$ npm run build | grep -F opengraph-image
+└ ƒ /catalog/[sku]/opengraph-image
+$ curl -s localhost:3383/catalog/tea-01 \
+> | grep -o '<meta property="og:[^>]*>' | fold -s -w 88 | sed 's/ *$//'
+<meta property="og:title" content="Green tea"/>
+<meta property="og:description" content="Buy Green tea for 450 cents."/>
+<meta property="og:image"
+content="http://localhost:3383/catalog/tea-01/opengraph-image?a9ad534fe19e579c"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Acme Orders product card"/>
+<meta property="og:type" content="website"/>
+$ grep -F metadataBase server.log | fold -s -w 88 | sed 's/ *$//'
+⚠ metadataBase property in metadata export is not set for resolving social open graph
+or twitter images, using "http://localhost:3383". See
+https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+
+== base ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
+$ cp variants/og-image.tsx app/catalog/[sku]/opengraph-image.tsx
+$ npm run build | grep -F opengraph-image
+└ ƒ /catalog/[sku]/opengraph-image
+$ curl -s localhost:3383/catalog/tea-01 \
+> | grep -o '<meta property="og:[^>]*>' | fold -s -w 88 | sed 's/ *$//'
+<meta property="og:title" content="Green tea"/>
+<meta property="og:description" content="Buy Green tea for 450 cents."/>
+<meta property="og:image"
+content="https://shop.example.com/catalog/tea-01/opengraph-image?a9ad534fe19e579c"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Acme Orders product card"/>
+<meta property="og:type" content="website"/>
+$ IMG='localhost:3383/catalog/tea-01/opengraph-image?a9ad534fe19e579c'
+$ curl -s -D - -o /dev/null "$IMG" | grep -i '^HTTP\|^content-type\|^cache-control'
+HTTP/1.1 200 OK
+cache-control: public, max-age=0, must-revalidate
+content-type: image/png
+$ curl -s -o card.png "$IMG"; identify -format '%m %wx%h %b\n' card.png
+PNG 1200x630 27670B
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3383/catalog/tea-01/opengraph-image
+200
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "${IMG/tea-01/nope}"
+200 image/png
+
+== broken ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
+$ cp variants/og-image-broken.tsx app/catalog/[sku]/opengraph-image.tsx
+$ npm run build | grep -F opengraph-image
+└ ƒ /catalog/[sku]/opengraph-image
+$ IMG='localhost:3383/catalog/tea-01/opengraph-image?5932eaa7f7771a2c'
+$ curl -s -o /dev/null -w '%{http_code}\n' "$IMG"
+000
+$ grep -i -e error -e failed server.log | fold -s -w 88 | sed 's/ *$//'
+⨯ Error: failed to pipe response
+  [cause]: Error: Expected <div> to have explicit "display: flex", "display: contents",
+or "display: none" if it has more than one child node.
+
+== fixed ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
+$ cp variants/og-image-fixed.tsx app/catalog/[sku]/opengraph-image.tsx
+$ npm run build | grep -F opengraph-image
+└ ƒ /catalog/[sku]/opengraph-image
+$ IMG='localhost:3383/catalog/tea-01/opengraph-image?70ff71996528deca'
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$IMG"
+200 image/png
+
+== group ==
+$ cp variants/layout-base.tsx app/layout.tsx
+$ cp variants/page-og.tsx app/catalog/[sku]/page.tsx
+$ cp variants/og-image.tsx app/catalog/[sku]/opengraph-image.tsx
+$ mkdir -p app/(g)/promo/[sku]
+$ cp variants/page-og.tsx app/(g)/promo/[sku]/page.tsx
+$ cp variants/og-image.tsx app/(g)/promo/[sku]/opengraph-image.tsx
+$ cp app/catalog/loading.tsx app/(g)/promo/loading.tsx
+$ npm run build | grep -F opengraph-image
+├ ƒ /catalog/[sku]/opengraph-image
+└ ƒ /promo/[sku]/opengraph-image-7wyuzm
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3383/promo/tea-01/opengraph-image
+404
+

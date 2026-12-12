@@ -1,0 +1,23 @@
+$ npm view next-intl version
+4.17.2
+$ npm view next-intl peerDependencies --json
+{
+  "next": "^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0",
+  "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || >=19.0.0-rc <19.0.0 || ^19.0.0",
+  "@types/react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+}
+$ npm install next-intl --dry-run 2>&1 | grep -v '^add ' | fold -s -w 88 | sed 's/ *$//'
+remove zod 4.6.7
+
+added 28 packages, and removed 1 package in 2s
+
+15 packages are looking for funding
+  run `npm fund` for details
+npm warn install-scripts 2 packages have install scripts not yet covered by
+allowScripts:
+npm warn install-scripts   @parcel/watcher@2.6.0 (install: node
+scripts/build-from-source.js)
+npm warn install-scripts   @swc/core@1.16.30 (postinstall: node postinstall.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm
+install-scripts approve <pkg>` to allow.

@@ -1,0 +1,47 @@
+== params ==
+$ cp variants/layout-root-params.tsx 'app/[lang]/layout.tsx'
+Route (app)
+┌ ○ /_not-found
+└   /[lang]
+  ├ ◐ /[lang]
+  ├ ○ /en
+  └ ○ /ja
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+
+$ curl -s localhost:3389/en | grep -o '<html[^>]*>\|<button>[^<]*</button>'
+<html lang="en">
+<button>Add to cart</button>
+$ curl -s localhost:3389/ja | grep -o '<html[^>]*>\|<button>[^<]*</button>'
+<html lang="ja">
+<button>カートに入れる</button>
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3389/fr
+404
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:3389/
+404
+$ curl -s -o /dev/null -w '%{http_code}\n' -H 'Accept-Language: ja' localhost:3389/en
+200
+
+== cookies ==
+$ cp variants/layout-cookies.tsx 'app/[lang]/layout.tsx'
+$ npm run build > build.log 2>&1; echo "exit status: $?"
+exit status: 1
+$ fold -s -w 88 build.log | sed 's/ *$//' | sed -n '/^Error: Route/,/^Learn more/p'
+Error: Route "/[lang]": Next.js encountered uncached or runtime data during
+prerendering.
+
+`fetch(...)`, `cookies()`, `headers()`, `params`, `searchParams`, or `connection()`
+accessed outside of `<Suspense>` prevents the route from being prerendered, blocking
+the page load and leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data
+access
+  - [cache] For uncached data (`fetch`, database calls): cache the access with `"use
+cache"` (does not apply to `connection()`)
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic
+

@@ -1,0 +1,125 @@
+$ cd acme-orders
+$ npm run build:web-next | sed -n "/^Route/,\$p"
+Route (app)                                Revalidate  Expire
+┌ ◐ /
+├ ◐ /_not-found
+├ ƒ /api/health
+├ ƒ /api/orders
+├ ○ /api/products                                  1m      1h
+├ ƒ /api/products/[sku]
+├ ◐ /backoffice
+├ ◐ /backoffice/publish
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ○ /robots.txt
+├ ◐ /sign-in
+├ ƒ /sitemap.xml
+└ ◐ /staff/orders
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ export U=localhost:3392
+$ export P=$U/catalog/tea-01
+$ img() { curl -s $P | grep -o "<img[^>]*>"; }
+$ img | grep -o 'sizes="[^"]*"'
+sizes="(max-width: 768px) 100vw, 480px"
+$ img | grep -o ' [0-9]*w[,"]' | tr -d '," ' | tr '\n' ' '; echo
+640w 750w 828w 1080w 1200w 1920w 2048w 3840w 
+$ img | grep -o 'src="[^"]*"'
+src="/_next/image?url=%2Fproducts%2Ftea-01.jpg&amp;w=3840&amp;q=75"
+$ img | grep -c 'loading='
+0
+$ curl -s $P | grep -o '<link rel="preload" as="image"' | wc -l
+1
+# The optimizer
+$ h() { grep -ai "^HTTP\|^content-type\|^cache-control\|^x-nextjs" | tr -d "\r"; }
+$ O="$U/_next/image?url=%2Fproducts%2Ftea-01.jpg"
+$ curl -s -D - -o /dev/null -H "Accept: image/webp" "$O&w=640&q=75" | h
+HTTP/1.1 200 OK
+Cache-Control: public, max-age=14400, must-revalidate
+Content-Type: image/webp
+X-Nextjs-Cache: MISS
+$ curl -s -D - -o /dev/null -H "Accept: image/webp" "$O&w=640&q=75" | h | tail -1
+X-Nextjs-Cache: HIT
+$ curl -s -H "Accept: image/webp" "$O&w=640&q=75" | wc -c
+1002
+$ curl -s $U/products/tea-01.jpg | wc -c
+52271
+$ I="$U/_next/image?url="
+$ curl -s -w ' %{http_code}\n' "$O&w=700&q=75"
+"w" parameter (width) of 700 is not allowed 400
+$ curl -s -w ' %{http_code}\n' "$O&w=640&q=80"
+"q" parameter (quality) of 80 is not allowed 400
+$ curl -s -w ' %{http_code}\n' "$O%3Fv%3D2&w=640&q=75"
+"url" parameter is not allowed 400
+$ curl -s -w ' %{http_code}\n' "${I}%2Ffavicon.ico&w=640&q=75"
+"url" parameter is not allowed 400
+$ curl -s -w ' %{http_code}\n' "${I}%2Fproducts%2Fnope.jpg&w=640&q=75"
+"url" parameter is valid but internal response is invalid 404
+# The font
+$ cd web-next
+$ curl -s $P | grep -o '<html[^>]*>'
+<html lang="en" class="W5Tdgq_className">
+$ curl -sI $P | grep -i '^link:' | tr -d '\r' | tr ';' '\n'
+link: </_next/static/media/Inter_latin-s.p.420__ss3dhcn3.woff2>
+ rel=preload
+ as="font"
+ crossorigin=""
+ type="font/woff2"
+$ css=$(ls .next/static/chunks/*.css)
+$ grep -o '@font-face{[^}]*}' $css | tr ';' '\n'
+@font-face{font-family:inter
+src:url(../media/Inter_latin-s.p.420__ss3dhcn3.woff2)format("woff2")
+font-display:swap
+font-weight:100 900}
+@font-face{font-family:inter Fallback
+src:local(Arial)
+ascent-override:89.79%
+descent-override:22.36%
+line-gap-override:0.0%
+size-adjust:107.89%}
+$ F=$(curl -sI $P | grep -io "</[^>]*woff2" | tr -d "<")
+$ curl -s -D - -o /dev/null $U$F | h; curl -s $U$F | wc -c
+HTTP/1.1 200 OK
+Cache-Control: public, max-age=31536000, immutable
+Content-Type: font/woff2
+48368
+$ cd ..
+# The locale
+$ s() { sed "s/<!-- -->//g"; }
+$ m() { s | grep -o "<p>[^<]*</p>\|ready\">[^<]*\|<html lang=\"[a-z]*\""; }
+$ curl -s $P | m
+<html lang="en"
+<p>Price: 450 cents</p>
+ready">In stock
+$ curl -s -H "Accept-Language: ja-JP,ja;q=0.9,en;q=0.8" $P | m
+<html lang="en"
+<p>価格: 450 cents</p>
+ready">在庫あり
+$ curl -s -b locale=ja $P | m
+<html lang="en"
+<p>価格: 450 cents</p>
+ready">在庫あり
+$ curl -s -b locale=en -H "Accept-Language: ja" $P | m
+<html lang="en"
+<p>Price: 450 cents</p>
+ready">In stock
+$ curl -s -b locale=fr -H "Accept-Language: ja" $P | m | tail -2
+<p>価格: 450 cents</p>
+ready">在庫あり
+$ curl -s -b locale=ja $U/catalog/tea-02 | m | tail -2
+<p>価格: 520 cents</p>
+ready">受注生産
+# Proxy: same bytes with a tenant cookie and a forged x-tenant-id
+$ X='-b tenant=globex -H x-tenant-id:evil'
+$ J=$U/products/tea-01.jpg
+$ cmp <(curl -s $J) <(curl -s $X $J) && echo identical
+identical

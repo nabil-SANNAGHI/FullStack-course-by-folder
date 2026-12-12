@@ -1,0 +1,5 @@
+$ node intl-demo.mts
+node v26.14.0 icu 78.3 cldr 48.0
+en-US | 1,234,567.891 | ¥1,200 | Monday, March 9, 2026 at 12:30 AM
+ja-JP | 1,234,567.891 | ￥1,200 | 2026年3月9日月曜日 0:30
+[ 'ja-JP' ]
