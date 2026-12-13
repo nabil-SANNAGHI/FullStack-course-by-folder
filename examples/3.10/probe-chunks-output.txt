@@ -1,0 +1,39 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-13
+build: passed
+$ grep -l ZodError .next/static/chunks/*.js | xargs wc -c
+112083 .next/static/chunks/0hnoxtdczagsk.js
+$ grep -n 'schema' 'app/(shop)/catalog/_components/AddToCartForm.tsx'
+5:import { initialAddToCartState } from "../../../../src/shop/schema";
+$ node reqs.mjs http://localhost:3486/catalog/tea-01 0hnoxtdczagsk.js
+document 1, font 1, stylesheet 1, script 12, image 1, fetch ?_rsc= 6, other 1
+_rsc: / x2, /cart x2, /catalog x2
+requested 0hnoxtdczagsk.js: yes
+$ node reqs.mjs http://localhost:3486/cart 0hnoxtdczagsk.js
+document 1, font 1, stylesheet 1, script 11, other 1, fetch ?_rsc= 4
+_rsc: / x2, /catalog x2
+requested 0hnoxtdczagsk.js: yes
+$ node budget.mjs http://localhost:3486 /catalog 650000; echo "exit code: $?"
+/catalog: 695619 bytes, budget 650000: OVER
+exit code: 1
+$ npx next analyze --output --snapshot before >/dev/null 2>&1; echo "exit code: $?"
+exit code: 0
+$ npx next analyze export --snapshot before --route /catalog | node analyze-zod.mjs
+3032 records, 1 client chunks with zod
+  2uxf10btvyotc.js
+$ npx next analyze export --snapshot before --route /cart | node analyze-zod.mjs
+2826 records, 0 client chunks with zod
+$ cp ../variants/zod-split/state.ts src/shop/state.ts
+$ cp ../variants/zod-split/AddToCartForm.tsx app/\(shop\)/catalog/_components/
+build: passed
+$ node reqs.mjs http://localhost:3486/catalog/tea-01 0hnoxtdczagsk.js
+document 1, font 1, stylesheet 1, script 11, image 1, fetch ?_rsc= 6, other 1
+_rsc: / x2, /cart x2, /catalog x2
+requested 0hnoxtdczagsk.js: no
+$ node budget.mjs http://localhost:3486 /catalog 650000; echo "exit code: $?"
+/catalog: 583662 bytes, budget 650000: within
+exit code: 0
+$ npx next analyze --output --snapshot after >/dev/null 2>&1; echo "exit code: $?"
+exit code: 0
+$ npx next analyze export --snapshot after --route /catalog | node analyze-zod.mjs
+2988 records, 0 client chunks with zod

@@ -8094,3 +8094,21 @@ sections, two labs ("measure and record", then "change and re-measure").
   in the version box). Glossary rows: Lighthouse, simulated throttling, applied
   throttling, performance score, performance budget.
 
+## 2026-12-13: Section 3.10.5 (What the first load ships)
+
+- Answers the two forward references of 3.10.4: the `Cache-Control: private, no-cache,
+  no-store, max-age=0, must-revalidate` header is printed (curl, product page) next to
+  `x-nextjs-prerender: 1`; the shipped `self-hosting.md` says dynamic pages get that
+  header, so the doc and the run are both reported and no side is picked. The bf-cache
+  link is only the header name Lighthouse printed (`MainResourceHasCacheControlNoStore`);
+  its second reason (`JsNetworkRequestReceivedCacheControlNoStoreResource`) is not
+  explained. The 650,000 limit of 3.10.4 sits between 583,662 and 695,619; the 111,957
+  difference is the 112,083-byte Zod chunk (value import in `AddToCartForm.tsx`).
+- Probes `probe-html.sh` (port 3485) and `probe-chunks.sh` (port 3486), drivers
+  `html-stream.mjs`, `reqs.mjs`, `analyze-zod.mjs`; `reqs.mjs` prints the `_rsc`
+  requests as sorted counts because their order varied between runs; `next analyze` is
+  shown with its output discarded and `export` filtered by `analyze-zod.mjs`.
+- Not claimed: why a route is prefetched twice; that header `Link` prefetching is the
+  cause of the Zod chunk on other pages (the run shows request yes before and no after
+  the split, consistent with it).
+
