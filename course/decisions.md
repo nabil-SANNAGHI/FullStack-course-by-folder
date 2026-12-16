@@ -8515,3 +8515,15 @@ validate").
    `--health-cmd`, because that container shows the point: health `healthy`, host `000`.
 3. Fix diffs are real `diff -u` output where files exist (cases 3 and 4) and hand-written
    `docker run` diffs where the fix is a flag (cases 1 and 2).
+
+## 2026-12-16: Section 3.11.13 (Exercises)
+
+1. `ex-headers` is checked by a unit test on `headers()` of the exercise's own
+   `next.config.ts` (typed locally, since `next` is not installed beside `examples/`),
+   not on `acme-orders/web-next`; `run-all.sh` also builds the solution and prints the
+   real response header. `acme-orders` is never touched.
+2. `ex-env` checks the `<p>` of the HTML body. On the starter, the route is `◐` and the
+   same response's RSC payload held the run-time value; a headless Chrome page showed
+   the run-time value (one run, not saved). Reported in the progress log, no side taken.
+3. `ex-ignore`'s solution is the fixture's own `.dockerignore`; its starter keeps only
+   `*.log`.
