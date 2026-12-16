@@ -8112,3 +8112,16 @@ sections, two labs ("measure and record", then "change and re-measure").
   cause of the Zod chunk on other pages (the run shows request yes before and no after
   the split, consistent with it).
 
+
+## 2026-12-16: Section 3.10.6 (LCP: the hero request)
+
+- New probe `probe-lcp.sh` (port 3487), driver `lcp-parts.mjs`, variants `fetch-priority`
+  and `dynamic`; both probe runs saved. No throttling mode is called the truth: applied
+  throttling and the CDP throttle separated the preload states, simulated throttling did not.
+- The `fetchPriority` variant still produced one `<link rel="preload" as="image">`; the
+  shipped `image.md` says not to combine the props. Both are printed, no side picked.
+- The plan's dynamic figure (760 to 772 ms) was not reproduced: the variant removes
+  `<Suspense>` as well, giving about 980 ms, so the section does not claim the static
+  shell's effect. "Both levers off" stays not run. The "LCP 2.8 s to 1.2 s" target is not
+  promised.
+- Glossary rows: LCP element, LCP breakdown.
