@@ -508,6 +508,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.10.14 Interview questions and self-check quiz (interview) -> 3.10.14-interview-quiz.md
   - 3.10.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.10.15-summary-answer-key.md
 - 3.11 Deployment, Self-Hosting & Production Security
+  - 3.11.1 Why this matters, objectives and prerequisites -> 3.11.01-why-this-matters.md
+  - 3.11.2 Self-hosting: `next start`, output tracing and `standalone` (core) -> 3.11.02-self-hosting-standalone.md
+  - 3.11.3 A container for it: the multi-stage Dockerfile (core) -> 3.11.03-container-build.md
+  - 3.11.4 Configuration at build time and at run time (core) -> 3.11.04-environment-variables.md
+  - 3.11.5 Secrets: `server-only`, taint and failing early (core) -> 3.11.05-secrets.md
+  - 3.11.6 Security headers: `headers()` and Proxy (core) -> 3.11.06-security-headers.md
+  - 3.11.7 Content Security Policy under Cache Components (core) -> 3.11.07-csp.md
+  - 3.11.8 Where the cache lives: `cacheMaxMemorySize` and `cacheHandlers` (core) -> 3.11.08-cache-storage.md
+  - 3.11.9 More than one instance: build ID, deployment ID, a reverse proxy (core) -> 3.11.09-many-instances.md
+  - 3.11.10 Guided lab A: build, standalone and the image (guided lab) -> 3.11.10-lab-image.md
+  - 3.11.11 Guided lab B: headers, validated environment, server-only (guided lab) -> 3.11.11-lab-headers-env.md
+  - 3.11.12 Common mistakes and debugging clinic (debugging clinic) -> 3.11.12-common-mistakes.md
+  - 3.11.13 Exercises (exercises) -> 3.11.13-exercises.md
+  - 3.11.14 Interview questions and self-check quiz (interview) -> 3.11.14-interview-quiz.md
+  - 3.11.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.11.15-summary-answer-key.md
 
 ## Part 04 — Node.js (book/04-nodejs/)
 

@@ -8320,3 +8320,95 @@ run shows; report both sides where run and docs disagree; no overstatement; word
   the 3.10.15 caveat about it was removed.
 - Hover with `prefetch={false}`: the shipped `link.md` (App Router) says never, on
   entering the viewport or on hover; not run.
+
+## 2026-12-16 — Chapter 3.11 plan (course/plans/chapter-3.11.md, approved automatically)
+
+Section list (15, budget 6,510 prose words, Part plan 6,400, +1.7%, inside the 10% rule;
+hard cap 7,000): 3.11.1 why this matters (260); 3.11.2 self-hosting, `next start`,
+output tracing, `standalone` (500); 3.11.3 a container for it, the multi-stage Dockerfile
+(480); 3.11.4 configuration at build time and at run time (440); 3.11.5 secrets,
+`server-only`, taint, failing early (470); 3.11.6 security headers, `headers()` and
+Proxy (430); 3.11.7 Content Security Policy under Cache Components (510); 3.11.8 where
+the cache lives, `cacheMaxMemorySize` and `cacheHandlers` (450); 3.11.9 more than one
+instance, build ID, deployment ID, a reverse proxy (450); 3.11.10 guided lab A, build,
+standalone and the image (450); 3.11.11 guided lab B, headers, validated environment,
+`server-only` (460); 3.11.12 clinic (300); 3.11.13 exercises (190); 3.11.14 interview (12)
+and quiz (9), questions only (440); 3.11.15 summary, cheat sheet, answer key (680). Same
+shape as 3.9 and 3.10: eight core sections, two labs ("build and ship", then "secure and
+validate").
+
+1. Docker: `docker --version` is 29.9.3 and the client exists, but no daemon runs
+   (`failed to connect to the docker API at unix:///var/run/docker.sock`). A rootful
+   `dockerd --data-root ... --exec-root ... -H unix://<dir>/d.sock` started by hand in 3 s,
+   pulled `node:26.14.0-bookworm-slim` and `nginx:stable-alpine`, built the three-stage
+   image and ran it. Decision: the chapter uses real Docker builds and runs (not a
+   "linted and read" Dockerfile); the book says the daemon was started by hand, the probes
+   stop with one line and the `dockerd` command when `docker info` fails, and a reader
+   without Docker can follow the by-hand steps of 3.11.2 (same folder as the `runner`
+   stage). The sandbox's TLS interception makes `npm ci` fail inside a build
+   (`SELF_SIGNED_CERT_IN_CHAIN`); the Dockerfile has `ARG BASE_IMAGE` and the probe builds a
+   base image that trusts the egress CA only when `NODE_EXTRA_CA_CERTS` names a file
+   (GUIDE.md, not the book's main flow).
+2. Security headers go in `next.config.ts` through `headers()`, not in `proxy.ts` (the Part
+   plan row said Proxy). Runs: `headers()` reached a page, an API route, a `public` file,
+   a static chunk, the image URL, a 404 and the proxy's own `400` and `302`; a header set
+   in Proxy missed the chunk, the image URL (matcher, 3.8.3) and both early returns.
+   `proxy.ts` is unchanged by the chapter; Proxy is run in 3.11.6 as the alternative.
+3. CSP has no per-request nonce. The shipped Proxy recipe on this app (Cache Components,
+   `◐` routes) gave 26 scripts on `/catalog`, 14 with a nonce, 12 console violations and a
+   page that never became interactive; the shipped doc says PPR is incompatible with
+   nonce CSP. The lab policy is `script-src 'self' 'unsafe-inline'` through `headers()`
+   (0 violations on four pages), with its limits stated; `'self'` alone gives 14
+   inline-script violations; report-only shows them without blocking; `experimental.sri`
+   adds `integrity` attributes and leaves the inline violations (interactivity of that run
+   to be printed by the 3.11.7 writer). No number is claimed for the cost of dynamic
+   rendering.
+4. Base image pinned `node:26.14.0-bookworm-slim` through `ARG NODE_VERSION`: the floating
+   `node:26-bookworm-slim` is v26.15.0 on 2026-12-16, versions.md pins 26.14.0. Image 415 MB
+   against 1.22 GB for a single stage; `docker stop` 0.22 s exit 143 against 0.72 s exit 1
+   for `npm start`.
+5. `output: "standalone"` is 46 MB and 1,476 files with eleven packages against 378 MB of
+   `node_modules`. `next build --debug` prints no trace (7 extra lines: a redirect block):
+   the book reads `.next/*.nft.json`. A computed `readFile` path gives the Turbopack
+   warning "Dynamic filesystem access causes tracing of the whole project" and a standalone
+   folder that contains `app/`, `src/`, `test/`, `scripts/` and the lock file;
+   `outputFileTracingExcludes` removes three of them. No attempt produced an untraced
+   file, so the book does not claim one.
+6. `server-only` makes the build fail (two errors, import traces, "Pages Router" wording
+   quoted as misleading, no package installed); a plain `process.env.X` in a Client
+   Component builds and reads empty; `NEXT_PUBLIC_X` is inlined. The Part plan's "probed
+   `next build` failure when the secret leaks" is true only with `server-only`.
+7. `register` in `instrumentation.ts` that throws leaves the process running and every
+   request `500` (it does not exit): "fail fast" needs the health check. The lab's
+   `readEnv` is strict only when `APP_ENV=production`, so earlier probes and builds with no
+   variables keep working.
+8. `allowImportingTsExtensions` must be added to `web-next/tsconfig.json` when
+   `next.config.ts` imports a `.ts` file (TS5097 and a failed `next build` otherwise).
+9. Cache storage: `cacheMaxMemorySize: 0` stops `"use cache"` results being kept; a file
+   handler shared by two instances gives one value and a shared invalidation; the default
+   handler gives two values and a stale second instance; with only a `remote` handler the
+   `"use cache"` value differs per instance and the `"use cache: remote"` value is shared.
+   Redis and `refreshTags` against a real shared store are not run.
+10. nginx 1.30.9 did not delay a five-tick stream with default settings or with
+    `proxy_buffering off`; with `gzip on` the first byte took 1.507 s (direct 0.003 s) and
+    `X-Accel-Buffering: no` sent by Next.js through `headers()` brought it back to 0.007 s.
+    The 24 KB product page showed no difference. Next.js sends no such header itself.
+11. Terms added to the Part plan table (taught only in 3.11): image, container, layer,
+    multi-stage build, `.dockerignore`, `NEXT_PUBLIC_` variable, build-time vs run-time
+    configuration, Data Access Layer, taint, `register` (instrumentation), fail fast, HSTS,
+    `poweredByHeader`, Content Security Policy, nonce, `'unsafe-inline'`, report-only mode,
+    cache handler, soft tag, build ID, `deploymentId`, version skew, reverse proxy. The Part
+    plan's "1.10 env vars" prerequisite does not exist (1.10 is TypeScript foundations); 3.11.4
+    defines environment variables in one sentence and cross-references 1.12.7 and Chapter 4.8.
+12. Budget 6,510 against 6,400 (+1.7%); added files beyond the Part plan creates column:
+    `src/security/headers.ts`, `src/config/env.ts`, `src/config/serverEnv.ts`,
+    `instrumentation.ts`, `test/security.test.mts`, and the `tsconfig.json` option.
+13. Not verified and not to be taught as fact: HSTS handling in browsers (specification),
+    a Kubernetes rollout, the Server Actions decrypt failure between builds, `after()` draining,
+    `sharp` memory, Redis handlers, rootless or ARM Docker, taint beyond one string, SRI
+    interactivity (rerun), Windows. Lesson from the plan's own scratch: a doubled
+    `node_modules` (a `tar` exclude that did not match, then `cp -al` into an existing
+    folder) produced a broken `standalone` output; fixtures check `ls node_modules | wc -l`
+    (24) and that `node_modules/node_modules` does not exist.
+14. Ports for 3.11 probes start at 3501 (scratch used 3501 to 3524). Scratch runs left no
+    server, container or nginx running; the hand-started `dockerd` is stopped by pid.
