@@ -8448,3 +8448,13 @@ validate").
    The sandbox's TLS-intercepting proxy needs `acme-node-ca` through `ARG BASE_IMAGE`;
    the failure without it is saved in the probe output.
 
+## 2026-12-16: Section 3.11.5 (Secrets: `server-only`, taint and failing early)
+
+1. The plan's "Data Access Layer" glossary row is not added: the row `data access layer`
+   exists (3.6.7, run in 3.8.9); 3.11.5 cross-references it and the DTO row (3.7.10).
+2. Plan fact 8 is corrected: with the variable set at build, a plain `process.env.X` in a
+   Client Component builds, and the server render writes the value into the prerendered
+   HTML; only the browser chunk is free of it. The book states the observed run and says
+   no browser was run.
+3. The shipped `instrumentation.md` ("must complete before the server is ready") and the
+   run (process alive, health 500) disagree; the book reports both and picks no side.
