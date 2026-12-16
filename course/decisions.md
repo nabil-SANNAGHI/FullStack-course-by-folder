@@ -8185,3 +8185,9 @@ sections, two labs ("measure and record", then "change and re-measure").
   byte weight 248,689 to 216,311, score 0.93 to 0.94 with overlapping ranges. Tests 296 to
   299. `examples/3.10/variants/lab-b-before/` holds the four files the probe swaps back;
   `lh-summary.mjs` gained `--weight`. Glossary: `single-flight`.
+
+- 2026-12-16, Section 3.10.13: the LCP exercise measures with `lcp-parts.mjs --slow` (3.10.6)
+  instead of `attr.mjs`: unthrottled `attr.mjs` gave load delays of 34 to 63 ms with and
+  without `preload` (within noise), the throttled run gives about 40 versus 630 ms. The CLS
+  exercise asks for the values of 10 loads, not a guaranteed 0, because the early 0.0251
+  shift remained in 2 of 10 unthrottled loads of the solution. No new terms.

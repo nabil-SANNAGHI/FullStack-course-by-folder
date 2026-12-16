@@ -1,0 +1,90 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+=== 1. classify five numbers (no server)
+$ node --test examples/3.10/exercises/ex-rate/ex-rate.test.mts 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+$ SOLUTION=1 node --test examples/3.10/exercises/ex-rate/ex-rate.test.mts 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+$ node examples/3.10/solutions/ex-rate/ex-rate.mts
+LCP 2500 good
+LCP 4001 poor
+CLS 0.25 needs-improvement
+INP 200 good
+TTFB 801 needs-improvement
+=== 2. the starters (the shipped app plus the starter files)
+$ cp examples/3.10/exercises/ex-zod/PublishForm.tsx examples/3.10/perf-app/app/(backoffice)/backoffice/publish/PublishForm.tsx
+$ cp examples/3.10/exercises/ex-zod/publishSchema.ts examples/3.10/perf-app/src/shop/publishSchema.ts
+$ cp examples/3.10/exercises/ex-prefetch/layout.tsx examples/3.10/perf-app/app/(shop)/layout.tsx
+$ cp examples/3.10/exercises/ex-cls/page.tsx examples/3.10/perf-app/app/(shop)/catalog/[sku]/page.tsx
+--- Zod split
+$ node examples/3.10/exercises/ex-zod/check-zod.mjs http://localhost:3499 examples/3.10/perf-app
+status 200: 11 scripts, 694161 bytes, 1 with ZodError
+--- /cart budget test
+$ node --test examples/3.10/exercises/ex-budget/ex-budget.test.mts 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 3
+ℹ pass 1
+ℹ fail 2
+$ SOLUTION=1 node --test examples/3.10/exercises/ex-budget/ex-budget.test.mts 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+$ node route-bytes.mjs http://localhost:3499 /cart /catalog
+/cart: 10 scripts, 581026 raw, 179660 gzip
+/catalog: 12 scripts, 695619 raw, 212810 gzip
+--- requests of /catalog, prefetch as shipped
+$ node reqs.mjs http://localhost:3499/catalog
+document 1, font 1, stylesheet 1, script 11, other 1, fetch ?_rsc= 8
+_rsc: / x2, /cart x2, /catalog/cup-02 x1, /catalog/tea-01 x2, /catalog/tea-02 x1
+--- LCP parts on /catalog/tea-02, throttled: the starter, then the solution script
+$ bash examples/3.10/exercises/ex-lcp/measure.sh http://localhost:3499/catalog/tea-02 3
+TODO: measure http://localhost:3499/catalog/tea-02 (3 runs)
+$ bash examples/3.10/solutions/ex-lcp/measure.sh http://localhost:3499/catalog/tea-02 3
+run 1: LCP  488 = TTFB  153 + load delay   37 + load time  180 + render delay  118
+run 2: LCP  492 = TTFB  152 + load delay   36 + load time  181 + render delay  124
+run 3: LCP  508 = TTFB  155 + load delay   41 + load time  185 + render delay  127
+--- CLS of /catalog/tea-01, the shipped one-line fallback
+$ node cls-runs.mjs http://localhost:3499/catalog/tea-01 10 | sed -n '1,4p'
+10 loads, unthrottled: CLS value -> loads
+  0.0021: 9
+  0.0251: 1
+  9 loads, shifts at 613 to 637 ms:
+=== 3. the solutions
+$ cp examples/3.10/solutions/ex-zod/publishSchema.ts examples/3.10/perf-app/src/shop/publishSchema.ts
+$ cp examples/3.10/solutions/ex-zod/publishState.ts examples/3.10/perf-app/src/shop/publishState.ts
+$ cp examples/3.10/solutions/ex-zod/PublishForm.tsx examples/3.10/perf-app/app/(backoffice)/backoffice/publish/PublishForm.tsx
+$ cp examples/3.10/solutions/ex-prefetch/layout.tsx examples/3.10/perf-app/app/(shop)/layout.tsx
+$ cp examples/3.10/solutions/ex-cls/page.tsx examples/3.10/perf-app/app/(shop)/catalog/[sku]/page.tsx
+--- Zod split
+$ node examples/3.10/exercises/ex-zod/check-zod.mjs http://localhost:3499 examples/3.10/perf-app
+status 200: 10 scripts, 582245 bytes, 0 with ZodError
+--- requests of /catalog, Link prefetch={false} on Cart
+$ node reqs.mjs http://localhost:3499/catalog
+document 1, font 1, stylesheet 1, script 11, fetch ?_rsc= 6, other 1
+_rsc: / x2, /catalog/cup-02 x1, /catalog/tea-01 x2, /catalog/tea-02 x1
+--- CLS of /catalog/tea-01, the fallback of the same shape
+$ node cls-runs.mjs http://localhost:3499/catalog/tea-01 10
+10 loads, unthrottled: CLS value -> loads
+  0.0000: 8
+  0.0251: 2
+  8 loads:
+    no shift
+  2 loads, shifts at 53 to 58 ms:
+    0.0251 FOOTER y 85.0 to 510.4
+$ node cls-runs.mjs http://localhost:3499/catalog/tea-01 10 --slow
+10 loads, throttled: CLS value -> loads
+  0.0000: 10
+  10 loads:
+    no shift
+=== 4. LCP parts without the hero preload (starters otherwise)
+$ cp examples/3.10/variants/no-preload/ProductImage.tsx examples/3.10/perf-app/src/ui/ProductImage.tsx
+$ bash examples/3.10/solutions/ex-lcp/measure.sh http://localhost:3499/catalog/tea-02 3
+run 1: LCP 1028 = TTFB  153 + load delay  643 + load time  221 + render delay   11
+run 2: LCP  992 = TTFB  152 + load delay  626 + load time  199 + render delay   14
+run 3: LCP  996 = TTFB  153 + load delay  616 + load time  208 + render delay   20
+=== 5. nothing left behind
+$ git -C /home/user/FullStack-course-by-folder status --short acme-orders examples/3.10/perf-app
+changed files: 0
