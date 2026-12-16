@@ -8505,3 +8505,13 @@ validate").
    only `next.config.ts` needs `allowImportingTsExtensions`.
 4. Probe output is wrapped for display (`fold`, one `sed`) so code lines stay at 90
    characters; the section says so.
+
+## 2026-12-16: Section 3.11.12 (Clinic)
+
+1. The clinic reuses the `deploy-app` fixture and its variants (`variants/csp/*`,
+   `variants/data`, `variants/standalone`) instead of copying them; `examples/3.11/clinic/`
+   holds only the new files (two route files and `debug.sh`).
+2. The four debugging commands are run against the `HOSTNAME=localhost` container with a
+   `--health-cmd`, because that container shows the point: health `healthy`, host `000`.
+3. Fix diffs are real `diff -u` output where files exist (cases 3 and 4) and hand-written
+   `docker run` diffs where the fix is a flag (cases 1 and 2).
