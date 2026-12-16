@@ -8484,3 +8484,13 @@ validate").
 2. The `x-deployment-id` mismatch is not taught as a server `307`: the `307` is the
    `_rsc` redirect. The section says the server answers `200` and the browser decides.
 
+## 2026-12-16: Section 3.11.10 (Guided lab A)
+
+1. `scripts/probe.sh` against the lab build gives seven `ok` and three `FAIL`, not the
+   plan's six and four: the lab sets `poweredByHeader: false`, so `no X-Powered-By`
+   already passes. The section says so; Lab B turns the other three `ok`.
+2. The lab's probe lives at `examples/3.11/probe-lab-a.sh` (beside the other 3.11
+   probes and `probe-lib.sh`); `examples/3.11/lab/` holds the gate script and output.
+3. GUIDE.md gets the sandbox CA base image paragraph (`ARG BASE_IMAGE`, `acme-node-ca`)
+   flagged by the 3.11.3 writer.
+

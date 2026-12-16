@@ -136,6 +136,18 @@ real `acme-orders/web-next` (it restores `app/layout.tsx` and removes `.next` on
 the others use `examples/3.10/perf-app` (run `npm install` there first). Timings differ
 from machine to machine.
 
+Chapter 3.11 probes (`examples/3.11/probe-*.sh`) build `examples/3.11/deploy-app` (run
+`npm install` there first) or, for `probe-lab-a.sh`, the real `acme-orders/web-next`
+(it restores `next.config.ts` and removes `.next`, `.env.local`, its containers and its
+images on exit). The container probes need a running Docker daemon and stop with one
+line when `docker info` fails. In the sandbox that wrote the book, an egress proxy
+re-signs TLS, so `npm ci` inside a build fails with `SELF_SIGNED_CERT_IN_CHAIN`. The
+probes then build a base image (`acme-node-ca`: the node image plus the certificate in
+`NODE_EXTRA_CA_CERTS`) and pass it with `--build-arg BASE_IMAGE=acme-node-ca`; the
+Dockerfiles take it through `ARG BASE_IMAGE`. On a normal machine the variable is
+unset, the probes use `node:26.14.0-bookworm-slim` and your own `docker build` needs no
+argument.
+
 Type-check all examples (except `broken/`):
 
 ```bash
