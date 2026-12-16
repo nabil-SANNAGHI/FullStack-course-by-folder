@@ -208,3 +208,16 @@ named and read from an `npm pack` tarball; Next.js bundles its own compiled copy
 - The release date of TypeScript 7.1 stable: not announced in the sources checked.
 - Next.js 16.4 release notes were not read; the version comes from the npm registry
   only. Read the Next.js blog before Part 03.
+
+## Tools named in Chapter 3.11 (checked 2026-12-16)
+
+None is a project dependency. Docker runs against a daemon started by hand in the
+session container (its own socket); a reader's Docker Desktop or service needs none of
+that. Output saved in `examples/3.11/versions-output.txt`.
+
+| Tool | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| Docker Engine and CLI | 29.9.3 (API 1.56, build 5457199) | Chapter 3.11 image and container runs | `docker version --format '{{.Server.Version}}'` printed `29.9.3` |
+| Docker Buildx (BuildKit) | 0.39.0 | `ARG` versus secret mounts, layer cache | `docker buildx version` printed `github.com/docker/buildx v0.39.0 360040a...` |
+| `node:26.14.0-bookworm-slim` | digest `sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c`; Node v26.14.0, npm 11.21.3, Debian 12.15, user `node` uid 1000 | The floating `node:26-bookworm-slim` printed v26.15.0 on 2026-12-16, so the book pins the full tag | `docker image inspect --format '{{index .RepoDigests 0}}'`; `docker run --rm IMAGE node -v` |
+| nginx | 1.30.9 (`nginx:stable-alpine`, digest `sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce`) | Used only in Section 3.11.9 | `docker run --rm nginx:stable-alpine nginx -v` printed `nginx version: nginx/1.30.9` |
