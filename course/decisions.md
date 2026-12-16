@@ -8458,3 +8458,12 @@ validate").
    no browser was run.
 3. The shipped `instrumentation.md` ("must complete before the server is ready") and the
    run (process alive, health 500) disagree; the book reports both and picks no side.
+
+## 2026-12-16: Section 3.11.7 (Content Security Policy under Cache Components)
+
+1. The CSP runs use five fixture variants under `examples/3.11/deploy-app/variants/csp/`
+   (`ns` Proxy nonce, `in`, `self`, `ro`, `sri`); the Proxy variant imports the rules
+   through the `@/src/auth/rules` alias because `next build` type-checks `variants/`.
+2. Nonces are counted in the served HTML, not the DOM (Chrome hides the attribute).
+3. The shipped guide ("PPR is incompatible with nonce-based CSP") and the run agree; the
+   book names no cost for giving up the static shell because none was measured.
