@@ -8474,3 +8474,13 @@ validate").
    labelled not production-grade; ports 3510 to 3512 are used (plan: 3511, 3512).
 2. Redis, `refreshTags` and `getExpiration` against a real shared store stay unverified and
    are flagged in the section's version box.
+
+## 2026-12-16: Section 3.11.9 (More than one instance)
+
+1. Streaming through nginx is taught with a `compress: false` build as well as the
+   default build, because the default build showed no buffering with `gzip on`
+   (Next.js already compresses); the plan's single-case claim is replaced by the two
+   observed cases.
+2. The `x-deployment-id` mismatch is not taught as a server `307`: the `307` is the
+   `_rsc` redirect. The section says the server answers `200` and the browser decides.
+
