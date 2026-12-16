@@ -8278,3 +8278,45 @@ quotes `probe-vitals-output.txt` (unthrottled median 68 ms) and lists the 3.10.2
 3.10.6 prose "96 ms" as a conflict for the review pass. Further-reading paths are under
 `acme-orders/web-next/node_modules/next/dist/docs/01-app/` (checked to exist). Section
 is 956 prose words, over the 700 target, within the 1,000 cap; chapter 6,923.
+
+## 2026-12-16 Chapter 3.10 review fixes
+
+The author delegated every decision to the fix agent. Rules applied: teach only what a
+run shows; report both sides where run and docs disagree; no overstatement; word caps.
+
+1. Target (review item 1, M-5): the book states no LCP target (the Part plan's 2.8 s to
+   1.2 s). It was never reached and appears nowhere else; the lab ends with its measured
+   rows. The three "the plan's earlier figure" sentences were deleted from the book.
+2. One-sentence "Mistakes" and "Trade-off" lines in 3.10.4 to 3.10.9 (review item 2,
+   L-14): accepted as in 3.9 L-6. The 7,000-word cap leaves no room for a full
+   broken-code walkthrough per section; 3.10.3 and the clinic carry the full form.
+3. The 0.0251 shift (review item 3, M-2): print the saved evidence, hedged, claim no
+   cause. 3.10.11 now says state d gave 0.0251 in all 20 loads (10 per probe run,
+   `probe-lab-b-output*.txt`); 3.10.7 marks "the footer precedes `<main>`" as a guess,
+   untested, and the same-size fallback as the fix for the 0.0021 shift only. The
+   unsaved "5 and 3" counts were deleted.
+4. ex-prefetch and ex-cls (review item 4): accepted as verified by run output and diff,
+   as 3.10.15 states; no new test (a `node:test` over a browser run would be as flaky
+   as the 0.0251 count it would assert).
+5. M-1 resolved by a real run: `probe-hide.sh` (beacon variant, server log; the console
+   of a leaving page never reaches Playwright). With no click, a scripted hide gave LCP
+   in 0 of 10 loads while the pages were open; navigating away (real, trusted hide) gave
+   10 of 10; closing a page also finalizes LCP. A second tab and focus-emulation changes
+   did not hide a Playwright-driven tab (not in the book). The clinic and quiz 7 now
+   teach "the test reporter's faked hide is ignored", not a symptom a user meets.
+6. 296 tests (M-8): reproduced by putting the committed Lab A `perf.test.mts` (commit
+   8484143) back for one run (`examples/3.10/lab-gates.sh a`); outputs saved as
+   `lab-a-gates-output.txt` and `lab-b-gates-output.txt`.
+
+3.10.14 intended answers, changed by the fixes (the rest are unchanged):
+
+- Interview 8: "Roughly the slowest interaction"; the rest as before.
+- Interview 9: `/` 580,634 raw bytes in 9 scripts, cause not isolated; the lab reporter
+  added 10,414 bytes (10,232 in the fixture of 3.10.3).
+- Quiz 7 (question now says "with a scripted page hide ... what did a real hide do?"):
+  0 of 10 at a scripted hide, `onLCP` ignores untrusted events, a click is trusted, a
+  real hide gave 10 of 10 (3.10.3, 3.10.12, `probe-hide-output.txt`).
+- 3.10.2 unthrottled LCP median is 68 ms in the printed run (96 ms in the first run);
+  the 3.10.15 caveat about it was removed.
+- Hover with `prefetch={false}`: the shipped `link.md` (App Router) says never, on
+  entering the viewport or on hover; not run.

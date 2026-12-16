@@ -2,10 +2,11 @@
 // Section 3.10.3: when does the reporter print each metric? One page load per run in
 // headless Chrome. Phases: "load" (1.5 s after the load event), "click" (after one
 // click on "Refresh prices"), "hidden" (after the page is made to look hidden).
-// Headless Chrome here never hid the page (bringToFront, minimizing the window and
-// navigating away all left or reported nothing), so the script sets
-// document.visibilityState to "hidden" and fires "visibilitychange" itself: the
-// signal web-vitals listens for. The browser did not hide anything.
+// Headless Chrome here never hid the page for bringToFront or a second tab, and a page
+// that navigates away hides (real) but its console messages never reach Playwright.
+// So this script sets document.visibilityState to "hidden" and fires
+// "visibilitychange" itself: the signal web-vitals listens for, but untrusted, so
+// onLCP ignores it. The browser did not hide anything. hide.mjs does it for real.
 // Usage: node reporter.mjs <url> <runs> <click|noclick>
 // Needs PLAYWRIGHT_DIR and CHROME_PATH, as vitals.mjs does.
 import { createRequire } from "node:module";
