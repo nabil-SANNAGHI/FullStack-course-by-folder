@@ -8157,4 +8157,10 @@ sections, two labs ("measure and record", then "change and re-measure").
   probe runs), devtools 0 in 10 of 10; with the fix simulate gave 0.0251 in 3 of 5 (first
   run) and 0 in 5 of 5 (second), devtools 0 in 10 of 10. The section says "different loads with different paint
   timing" is an untested guess. No hand computation of the shift value is taught.
-
+- 2026-12-16, Section 3.10.10: the ledger lives at `acme-orders/web-next/scripts/perf-notes.md`
+  (plan path) and uses the state labels `a0` (after Chapter 3.9, no reporter) and `a` (with
+  the reporter); Section 3.10.11 adds rows `b`, `c` and so on. `formatMetric.ts` computes the
+  rating itself from the thresholds of Section 3.10.2 instead of echoing the library's
+  `rating` field, so the rule is unit-tested; the two were not compared in a run. The probe
+  `probe-lab-a.sh` uses the `examples/3.10/perf-app` drivers by path against the real
+  project and restores the layout on exit.

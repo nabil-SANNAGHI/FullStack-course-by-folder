@@ -128,6 +128,14 @@ Chapter 3.9 uses four fixtures: `examples/3.9/meta-app`, `image-app`, `font-app`
 and dead-proxy cases do not. ImageMagick is needed only to re-run `make-images.sh`, and
 `bash examples/3.9/lab/gates.sh` prints the lab test totals.
 
+Chapter 3.10 probes (`examples/3.10/probe-*.sh`) build first and stop with one line if
+`CHROME_PATH` is not executable. They need Chrome, `PLAYWRIGHT_DIR` (as above), `curl` and
+network access to the npm registry: the Lighthouse probes install `lighthouse@13.8.0` into
+a temporary folder on each run and never into the project. `probe-lab-a.sh` works on the
+real `acme-orders/web-next` (it restores `app/layout.tsx` and removes `.next` on exit);
+the others use `examples/3.10/perf-app` (run `npm install` there first). Timings differ
+from machine to machine.
+
 Type-check all examples (except `broken/`):
 
 ```bash
