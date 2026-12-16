@@ -177,6 +177,7 @@ Playwright rows above also cover the browser runs of Sections 3.7.5, 3.7.8, 3.7.
 | Tool | Pinned | Notes | Source command |
 | --- | --- | --- | --- |
 | curl | 8.5.0 | `/usr/bin/curl` on the session machine (Ubuntu package), not a project dependency; every Chapter 3.7 probe uses it | `curl --version` printed `curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 ...` |
+| jq | 1.7 | `/usr/bin/jq` on the session machine, not a project dependency; Section 3.8.9 reads the Server Action ID from `server-reference-manifest.json` with it (install: `apt-get install jq`) | `jq --version` printed `jq-1.7` |
 
 ## Tools and files named in Chapter 3.9 (checked 2026-12-12)
 

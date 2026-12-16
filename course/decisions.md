@@ -8627,3 +8627,51 @@ Author delegated all decisions. Review: reviews/chapter-3.11.md; all 28 findings
 7. Word budget: 6,976 prose words, 24 under the cap; no further additions to 3.11 without
    cuts.
 
+
+## 2026-12-16 — Part 03 final review: decisions (delegated by the author)
+
+Source: reviews/part-03-final.md (1 High, 8 Medium, 13 Low). The author delegated every
+decision; these entries apply them.
+
+1. H-1 (3.6 lab arc): decided to RECORD the deviation, not to write content. Chapter 3.6
+   is at 6,998 of 7,000 words. Not delivered: `updateQuantity`, `checkoutOrder` with the
+   Part 02 checkout schema, `redirect('/cart/thanks')`, `CheckoutForm.tsx`, the
+   `useOptimistic` "Adding..." pill, `web-next/test/forms.test.mjs`, a real `/cart` page,
+   and the shared `web/src/domain/` reuse (`web-next` imports nothing from
+   `acme-orders/web`). Delivered: `addToCartAction`, `publishProductAction`, Zod used
+   directly, `test/cart.test.mts` and `publish.test.mts`. Part plan row 3.6 and the
+   section 6 domain sentences are amended (supersedes the 2026-12-10 note that the reuse
+   "is decided in the 3.6 lab"). `useOptimistic` in Next.js: no outline chapter fits
+   (2.8.5 teaches the hook; Part 09.9 is rendering strategies and budgets), so it is an
+   accepted gap (Part plan section 11).
+2. M-1: Part plan rows 3.6, 3.8-3.11, the budget table (actual words from
+   `node scripts/word-count.mjs`) and the term table (3.9-3.11 terms) amended to the
+   chapter plans' deviations. 3.9-3.11 end 9.0-9.2% above their 6,400 Part budget (chapter
+   plans 6,660, 6,560, 6,510): accepted deviation (L-10), inside the 10% rule and the
+   7,000 cap.
+3. M-2: "frozen at build" now carries a pointer to Section 3.11.4 ("HTML markup") in
+   3.4.7, 3.4.10, 3.4.15 and 3.7.15. Word counts after: 3.4 5,758; 3.7 6,985 (cap 6,986).
+4. M-3: `acme-orders/web-next/app/(backoffice)/page.tsx` is KEPT; no acme-orders code
+   changes. It resolves to `/` beside `app/page.tsx`, builds silently and is never
+   served (3.3.9 records the observation). 3.1.10 interview answer 6 now says a group
+   page for `/` beside `app/page.tsx` did not fail (Section 3.3.9).
+5. M-4: sources convention: Part 03 further-reading lists in 3.2.13, 3.3.14, 3.4.14 and
+   3.5.14 now say "not fetched" and that the links are those of the installed docs;
+   3.1.12 says "fetched on 2026-12-04 and not re-checked since".
+6. M-5 (Server Action `Origin` check, CSRF) and M-6 (`useRouter`, `usePathname`,
+   `useSearchParams`, `router.refresh()`, client Router Cache): accepted gaps, listed in
+   Part plan section 11. M-5 could be taught in Chapter 8.4; no outline chapter owns M-6.
+   No prose added.
+7. M-7 (Part 02 2.6.8 prints `calls: 2`, a clean run prints `calls: 1`): confirmed by the
+   review, NOT changed here; left OPEN for a Part 02 pass (re-paste the real output or
+   explain the change).
+8. M-8: `/home/user/FullStack-course-by-folder/node_modules/node_modules` (untracked,
+   git-ignored, dated 2026-12-12, breaks Part 02 React examples with "Invalid hook call")
+   was NOT deleted: not knowingly created in this session. The author can remove it with
+   `rm -rf /home/user/FullStack-course-by-folder/node_modules/node_modules`.
+9. Low: fixed L-1 (`readEnv` re-pointed to 3.11.5; rows `prerender; build-time render`
+   and `session lookup` added; `Permissions-Policy` stays at 3.11.13, the exercise that
+   defines it, 3.11.6 only lists it under "not run"), L-3, L-4, L-5, L-8, L-9, L-12.
+   Accepted (Part plan amended, no prose): L-2, L-6, L-7 (TanStack comparison, `next
+   build --webpack`, `viewport`), L-10, L-11, L-13.
+10. Part 03 is marked complete in course/progress.md; Next: Part 04 plan.

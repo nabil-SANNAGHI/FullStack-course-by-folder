@@ -113,6 +113,9 @@ not teach it.
 | container build for Next.js; multi-stage Dockerfile | 3.11 | none |
 | security headers via Proxy and `headers()` | 3.11 | 3.8 |
 | secrets (Next.js, server-only) | 3.11 | 8.11 |
+| message catalogue; localization; `Accept-Language` (added 2026-12-16; taught in 3.9, not in the original table) | 3.9 | none |
+| performance ledger; TBT (added 2026-12-16) | 3.10 | none |
+| nonce; `'strict-dynamic'`; SRI; CDN; `ARG`; BuildKit (added 2026-12-16) | 3.11 | 8.3 (CSP), 9.3 (CDN) |
 
 Owned outside Part 03 and used here: rendering, reconciliation, Suspense, error
 boundary, useOptimistic, useActionState, useFormStatus, schema validation with Standard
@@ -208,6 +211,8 @@ count, and a shared import would have forced a tsconfig and bundling decision be
 chapter that needs it. The reuse (Money, the checkout schema from
 `web/src/checkout/schema.ts`) is decided in the 3.6 lab, by a relative import or by the
 `web-next/src/acme-shared/` re-export file; no new file is added under `acme-orders/web`.
+Closed 2026-12-16 (final review H-1): the reuse was never made; see the amended closing
+sentence below and decisions.md.
 
 | Chapter | Lab adds | Creates / changes | Needs from earlier |
 | --- | --- | --- | --- |
@@ -216,16 +221,18 @@ chapter that needs it. The reuse (Money, the checkout schema from
 | 3.3 | Layouts: nested `app/(shop)/layout.tsx` for the storefront chrome (header, footer); `app/(backoffice)/layout.tsx` for staff; `app/(shop)/loading.tsx` with a `<Skeleton />` only; `app/(shop)/error.tsx` (must be a Client Component); `not-found.tsx` from layout placement; `default.tsx` for one parallel slot. | creates `web-next/app/(backoffice)/page.tsx` placeholder, `web-next/app/(shop)/error.tsx`, `web-next/app/(shop)/loading.tsx`, `web-next/app/(backoffice)/staff/orders/page.tsx`, `web-next/src/ui/Skeleton.tsx`; changes shop layout | 3.1, 3.2 |
 | 3.4 | Data fetching and rendering: a route that reads `searchParams` for a category filter and is statically rendered by default; a forced-dynamic route with `cookies()` that opts out of static rendering; a mixed page that prerenders a static shell and reads recent orders in a `<Suspense>` boundary; a request-time "Last viewed" tick (re-reads on every request without leaking the data into the prerender). | creates `web-next/app/(shop)/catalog/page.tsx` (with typed `searchParams`), `web-next/app/(backoffice)/staff/orders/[orderId]/page.tsx`, `web-next/src/orders/getOrder.ts`, `web-next/src/orders/recentOrders.ts`; new `web-next/src/render/static-or-dynamic.md` short reference | 3.1-3.3 |
 | 3.5 | Amended 2026-12-10 to match the delivered chapter and decisions.md (2026-12-04): Cache Components is taught in the fixtures `examples/3.5/cache-app` and `examples/3.5/config-app` (`cacheComponents: true`, `"use cache"` with `cacheTag`, `revalidateTag` profiles, `revalidatePath`, a Server Action that calls `updateTag`, the `◐` shell, the cache key, the in-memory cache restart, `"use cache: private"` and `"use cache: remote"`, and the segment-config probes), each with a `probe*.sh` script. `web-next` is not changed in 3.5: its root layout reads the tenant cookie, which hits the blocking-prerender rule, so the adoption moves to 3.6. `cacheHandlers` and `cacheMaxMemorySize` move to 3.11. | creates `examples/3.5/cache-app/*` and `examples/3.5/config-app/*` (no files under `web-next/` in 3.5) | 3.4 |
-| 3.6 | One Server Action per flow: `addToCart` (bound `productId`); `updateQuantity`; `checkoutOrder` with the Acme Zod `Standard Schema` (re-imported from `web/src/checkout/schema.ts`); `redirect('/cart/thanks')`; `updateTag('cart:tenant:<id>')` after write; one form is plain HTML (`<form action={addToCart}>`); one form uses `useActionState` for inline errors; one uses `useOptimistic` for the "Adding..." pill in the catalog; `revalidatePath('/shop/catalog')` after a price change. Adds a 3-step e2e walkthrough: bind -> submit -> invalidation. Also adopts Cache Components in `web-next` (moved from 3.5): `cacheComponents` and `partialPrefetching` in `next.config.ts`, the root-layout tenant cookie read wrapped in `<Suspense>`, `"use cache"` with `cacheLife` and `cacheTag` on the product reads (`web-next/src/cache/*`), the `updateTag` action, and `refresh()` (owned here). | creates `web-next/app/actions.ts`, `web-next/app/(shop)/catalog/_components/CatalogForm.tsx`, `web-next/app/(shop)/cart/_components/CheckoutForm.tsx`, `web-next/src/checkout/checkoutAction.ts`; deletes the preview Action added in 3.5; tests in `web-next/test/forms.test.mjs` | 3.2, 3.3, 3.5 |
+| 3.6 | Amended 2026-12-16 to what was delivered (final review H-1, decisions.md 2026-12-16): one Server Action per flow, `addToCartAction` (a bound argument) and `publishProductAction` (staff publish with authorisation inside the action), with `useActionState` inline errors, `useFormStatus`, `redirect()` / `notFound()`, `updateTag` / `revalidatePath` after the write; Zod used directly. Also adopts Cache Components in `web-next` (moved from 3.5): `cacheComponents` and `partialPrefetching`, the tenant cookie read in `<Suspense>`, `"use cache"` with `cacheLife` and `cacheTag` on the product reads, and `refresh()` (owned here). NOT delivered: `updateQuantity`, `checkoutOrder` (with the Part 02 checkout schema), `redirect('/cart/thanks')`, `CheckoutForm.tsx`, the `useOptimistic` "Adding..." pill, `web-next/test/forms.test.mjs`; `/cart` stays a placeholder. | creates `web-next/src/shop/actions.ts`, `src/shop/schema.ts`, `src/shop/publishSchema.ts`, the staff publish form, `src/cache/*`; tests `web-next/test/cart.test.mts` and `publish.test.mts`; deletes the preview Action added in 3.5 | 3.2, 3.3, 3.5 |
 | 3.7 | A `route.ts` to back the storefront: `GET /api/products` (JSON), `POST /api/orders` (idempotency-key aware), `GET /api/health` for the 3.11 probe; one Route Handler uses Web Streams for a chunked response; one returns a 404 with `NextResponse.json`; one uses a request-time `cookies()` to read the tenant; an empty 401 example explains why a Route Handler is not the place for end-user authentication (links to 3.8). | creates `web-next/app/api/products/route.ts`, `web-next/app/api/orders/route.ts`, `web-next/app/api/health/route.ts`; switches the catalog and cart hydration calls to use plain `fetch` against those routes for the in-process backend; tests in `web-next/test/api.test.mjs` (amended 2026-12-11: `api.test.mts`; the catalog and cart Server Components keep calling shared functions, a Client Component consumes the routes; shared in-memory state moves to a `globalThis` singleton; no `web-next` route uses Web Streams (fifth deviation, review 2026-12-11); see course/plans/chapter-3.7.md) | 3.4, 3.6 |
-| 3.8 | `proxy.ts` at the project root: matcher for `/_shop/:path*` and `/api/orders/:path*`; reads the cookie, rejects writes without `Idempotency-Key`, sets `x-tenant-id` header for the App Router; rewrites `/old-products` to `/catalog` for one path; a 302 redirect for unauthenticated `/backoffice` requests to `/sign-in`; one section explains "deliberately does not run 'use cache' and 'use server'" with reference to Next.js docs. Sign-in route is a stub (real session authentication belongs to 8.6 and 8.8). | creates `web-next/proxy.ts`, `web-next/src/auth/session.ts` (cookie-only stub); changes `app/(backoffice)/layout.tsx` to call `redirect('/sign-in')` if unauthenticated | 3.3, 3.7 |
-| 3.9 | Metadata API: `metadata`, `generateMetadata` per product, OpenGraph image, `robots.ts` and `sitemap.ts`; `next/image` for the product hero with `sizes` and `<Image fill>`; one `dangerouslyAllowLocalIP` example showing why it is off by default; `next/font` for one Google font with `display: 'swap'` and a `font-display: swap` CSS check; i18n via `next-intl` (named only, one install line, two `messages/en.json` / `messages/ja.json` files, no full i18n tour). | creates `web-next/app/(shop)/catalog/[sku]/opengraph-image.tsx`, `web-next/app/robots.ts`, `web-next/app/sitemap.ts`, `web-next/src/i18n/en.json`, `web-next/src/i18n/ja.json`, `web-next/src/ui/ProductImage.tsx`; changes layout to use `next/font` | 3.2, 3.3 |
-| 3.10 | Performance tour: server-rendered HTML on first load (curl), client-side hydration visible in DevTools Network (described, not pasted); `web-vitals` reporting in a tiny `WebVitalsReporter.tsx` Client Component; Lighthouse-driven changes scoped to this chapter (manual score from a recorded run); two re-render / re-fetch reductions, citing the rule from Chapter 2.10 ("measure, then fix what measured"); a flow that goes from LCP 2.8s to LCP 1.2s through the changes documented in 3.5, 3.6, 3.9. | creates `web-next/src/perf/WebVitalsReporter.tsx`, `web-next/scripts/perf-notes.md` (ledger only); no new dependencies installed in acme-orders | 3.5, 3.6, 3.9 |
-| 3.11 | Production deploy: `npm run build:web-next`; output trace (`next build --experimental-next-config-strip-types --debug`); `standalone` output; a tiny Dockerfile for `node:26-bookworm-slim`; smoke test (`curl` against `next start --port 3001`); security headers via `proxy.ts` (`Strict-Transport-Security`, `Content-Security-Policy`, `Referrer-Policy`); secrets in `.env.local` (probed `next build` failure when the secret leaks into a Client Component bundle). | creates `acme-orders/web-next/Dockerfile`, `acme-orders/web-next/.dockerignore`, `acme-orders/web-next/scripts/probe.sh`; changes `proxy.ts` to set the security headers; one follow-up: bad header named via the official `next start` docs | 3.5, 3.6, 3.8 |
+| 3.8 | Amended 2026-12-16 (chapter-3.8.md deviations): `proxy.ts` at the project root with the negative-lookahead matcher `/((?!_next/static|_next/image|favicon.ico).*)` (there is no `/_shop` URL; narrow matchers are taught on fixtures); reads the cookie, rejects writes to `/api/orders` without `Idempotency-Key`, sets `x-tenant-id` for the App Router; rewrites `/old-products` to `/catalog`; a 302 for unauthenticated `/backoffice` requests to `/sign-in`; one section on what Proxy deliberately does not run. The sign-in route is a static stub (real authentication is Chapters 8.6 and 8.8). | creates `web-next/proxy.ts`, `web-next/src/auth/session.ts` (pure token lookup), `src/auth/rules.ts`, `app/sign-in/page.tsx`; `getSession()` and `getTenant()` stay in `src/shop/session.ts` (`getTenant()` now reads the proxy header); no change to `app/(backoffice)/layout.tsx` | 3.3, 3.7 |
+| 3.9 | Amended 2026-12-16 (chapter-3.9.md deviations): `metadata`, `generateMetadata` per product, OpenGraph image, `robots.ts`, dynamic `sitemap.ts`; `next/image` for the product hero (`sizes`, `<Image fill>`, `localPatterns`); `dangerouslyAllowLocalIP` shown on a fixture; `next/font/local` in the lab (Google font taught and run in a fixture, it needs the internet at build); i18n with `next-intl` named and NOT installed: `src/i18n/en.json` and `ja.json` read by a hand-written lookup, the `[lang]` pattern on a fixture. | creates `web-next/app/(shop)/catalog/[sku]/opengraph-image.tsx`, `app/robots.ts`, `app/sitemap.ts`, `src/i18n/*`, `src/fonts/*`, `src/seo/*`, `src/ui/ProductImage.tsx`; changes the layout to use `next/font` | 3.2, 3.3 |
+| 3.10 | Amended 2026-12-16 (chapter-3.10.md deviations): performance tour with real measurements: server-rendered HTML on first load (curl), the request list pasted from Playwright (hydration not shown in DevTools); `WebVitalsReporter.tsx` uses `useReportWebVitals` from `next/web-vitals` (the npm `web-vitals` package is used once from a temporary directory for attribution, not installed); Lighthouse 13.8.0 runs from a temporary directory; one re-fetch reduction (`singleFlight`), one payload reduction (Zod split), one CLS change; no re-render reduction (the counter found none). The "LCP 2.8 s to 1.2 s" flow is a measured ledger, not a promise. | creates `web-next/src/perf/WebVitalsReporter.tsx`, `src/perf/formatMetric.ts`, `src/perf/singleFlight.ts`, `src/shop/state.ts`, `scripts/perf-notes.md`; no new dependencies | 3.5, 3.6, 3.9 |
+| 3.11 | Amended 2026-12-16 (chapter-3.11.md deviations): `npm run build:web-next`; output trace read from `.next/*.nft.json` (`--debug` prints none in 16.4.6); `standalone` output; a three-stage Dockerfile on `node:26.14.0-bookworm-slim` through `ARG NODE_VERSION`; smoke probes on ports from 3501 against `next start`, the standalone folder and the container; security headers through `headers()` in `next.config.ts` (Proxy shown as the alternative and its misses run); CSP `script-src 'self' 'unsafe-inline'`, no per-request nonce; secrets: the build fails only with `import "server-only"`; env and secrets, `instrumentation.ts`, cache handlers and `cacheMaxMemorySize`. | creates `acme-orders/web-next/Dockerfile`, `.dockerignore`, `scripts/probe.sh`, `src/security/headers.ts`, `src/config/env.ts`, `src/config/serverEnv.ts`, `instrumentation.ts`, `test/security.test.mts`; `proxy.ts` is NOT changed | 3.5, 3.6, 3.8 |
 
 After every chapter, `npm test` and `npm run typecheck` in `acme-orders/` pass. The
-running project now has two apps that share `web/src/domain/`: the Vite/React staff app
-from Part 02 and the Next.js storefront from Part 03.
+running project now has two apps: the Vite/React staff app from Part 02 and the Next.js
+storefront from Part 03. Amended 2026-12-16: they do NOT share `web/src/domain/`;
+`web-next` has its own `src/products`, `src/shop` and Zod schemas and imports nothing from
+`acme-orders/web` (decisions.md 2026-12-16, final review H-1).
 
 ## 7. Word budget (prose words)
 
@@ -242,10 +249,16 @@ within 10% of its budget.
 | 3.6 | 6,800 |
 | 3.7 | 6,940 (raised from 6,400 on 2026-12-11, see decisions.md) |
 | 3.8 | 6,400 (raised to 6,890 on 2026-12-11, see course/plans/chapter-3.8.md) |
-| 3.9 | 6,400 |
-| 3.10 | 6,400 |
-| 3.11 | 6,400 |
+| 3.9 | 6,400 (chapter plan 6,660; amended 2026-12-16) |
+| 3.10 | 6,400 (chapter plan 6,560; amended 2026-12-16) |
+| 3.11 | 6,400 (chapter plan 6,510; amended 2026-12-16) |
 | Total | 73,000 |
+
+Actual prose words (`node scripts/word-count.mjs`, 2026-12-16): 3.1 6,957; 3.2 5,994;
+3.3 5,940; 3.4 5,737; 3.5 6,973; 3.6 6,998; 3.7 6,986; 3.8 6,997; 3.9 6,985; 3.10 6,987;
+3.11 6,976; Part total 73,530 (+0.7%). 3.9 to 3.11 end 9.0-9.2% above the 6,400 above
+because two lab sections and the measured runs needed the room; each is inside the 10%
+rule and the 7,000 cap (accepted deviation, decisions.md 2026-12-16).
 
 Part 03 is 11 chapters (the same as Part 02); the difference is mostly 3.5 (Cache
 Components) and 3.6 (Server Actions), which are new since Part 02 was started. Review
@@ -326,3 +339,19 @@ To verify at chapter time (Decisions, logged by each chapter's writer):
   the import via a relative path. If the writer finds a typecheck collision between
   the two tsconfigs, a single `web-next/src/acme-shared/` re-export shell can
   reroute the imports without touching Part 02.
+
+## 11. Not covered in Part 03 (accepted gaps, 2026-12-16, final review)
+
+No later outline chapter owns these; each is recorded, not taught, and no prose was added.
+
+- `useOptimistic` in Next.js (the "Adding..." pill; plan row 3.6). Chapter 2.8.5 teaches
+  the hook; there is no outline chapter for its Next.js use, so it is an accepted gap.
+- Server Action origin protection and CSRF (`Origin` against host, `serverActions.
+  allowedOrigins`, `bodySizeLimit`). Could be taught in Chapter 8.4 (CSRF, CORS, cookies
+  and the same-origin policy), which 3.7 and 3.8 already point to.
+- Client navigation: `useRouter`, `usePathname`, `useSearchParams` (and its Suspense
+  rule), `router.refresh()` and the client Router Cache. No outline chapter owns them
+  (9.9 Frontend Architecture is about rendering strategies and budgets); accepted gap.
+- Unmet plan items, dropped: the TanStack Query comparison (plan section 8 / 3.4), the
+  single mention of `next build --webpack` (section 5), `viewport` / `generateViewport`
+  (3.9), the empty `proxy.ts` forward reference in 3.1.

@@ -1,3 +1,5 @@
+FINAL review: see reviews/part-03-final.md (2026-12-16, covers 3.1-3.11). This file is the interim record and is not edited further.
+
 # Part 03 Review (INTERIM, chapters 3.1-3.5) - Next.js
 
 Date: 2026-12-10. INTERIM: scope is book/03-nextjs chapters 3.1-3.5 (72 section files),
