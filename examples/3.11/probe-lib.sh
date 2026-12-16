@@ -71,3 +71,20 @@ build_table() {
   fi
   sed 's/\x1b\[[0-9;]*m//g' "$out" | sed -n '/^Route (app)/,$p'
 }
+
+# need_docker: stop with one line when the Docker daemon does not answer.
+need_docker() {
+  if ! docker info >/dev/null 2>&1; then
+    echo "no Docker daemon: start Docker (in the sandbox of this book: dockerd --data-root D" \
+      "--exec-root E -H unix://D/d.sock, then export DOCKER_HOST=unix://D/d.sock)" >&2
+    exit 1
+  fi
+}
+
+# free_port <port>: stop when something already answers on the loopback port.
+free_port() {
+  if curl -s -o /dev/null --max-time 1 "http://127.0.0.1:$1/"; then
+    echo "port $1 is already in use; stop that server first" >&2
+    exit 1
+  fi
+}

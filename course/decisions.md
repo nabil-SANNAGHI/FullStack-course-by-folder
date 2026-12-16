@@ -8430,3 +8430,21 @@ validate").
    `outputFileTracingIncludes` were not run.
 4. Probe commands print `$CHUNK` as a variable (chunk file names change between
    builds); `.next` size is not printed (63 or 64 MB between runs).
+
+## 2026-12-16: Section 3.11.3 (A container for it: the multi-stage Dockerfile)
+
+1. The plan's "28 lines" Dockerfile is 27 lines (no `HEALTHCHECK`; the health check is
+   shown with `--health-cmd` only, so the Dockerfile instruction is marked not run).
+2. The one-stage image is 1,158 MB in this run against the plan's 1.22 GB. The shipped
+   probe keeps a `.dockerignore`, which the scratch may not have had; the difference was
+   not investigated, so the book prints this run's number.
+3. Memory figures from `docker stats` (77 to 87 MiB for both images) differ from the
+   plan (63 and 90 MiB); the book makes no memory claim. The `--read-only` run did not
+   print the plan's `Failed to update prerender cache` line; the book says "four error
+   lines" and prints what the run printed.
+4. The probe prints the Node.js version of the image (the host shell has Node 22.23.5,
+   not 26; the docker probes do not use the host Node).
+5. Docker runs need the daemon; `need_docker` stops with one line when it is missing.
+   The sandbox's TLS-intercepting proxy needs `acme-node-ca` through `ARG BASE_IMAGE`;
+   the failure without it is saved in the probe output.
+

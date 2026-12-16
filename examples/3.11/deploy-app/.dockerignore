@@ -1,0 +1,9 @@
+# file: examples/3.11/deploy-app/.dockerignore
+node_modules
+.next
+.git
+.env*
+*.log
+Dockerfile
+.dockerignore
+variants
