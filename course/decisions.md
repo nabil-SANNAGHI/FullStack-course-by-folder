@@ -8467,3 +8467,10 @@ validate").
 2. Nonces are counted in the served HTML, not the DOM (Chrome hides the attribute).
 3. The shipped guide ("PPR is incompatible with nonce-based CSP") and the run agree; the
    book names no cost for giving up the static shell because none was measured.
+
+## 2026-12-16: Section 3.11.8 (Where the cache lives)
+
+1. The file-based cache handler is a fixture in `.cjs` (Next.js loads it by path) and is
+   labelled not production-grade; ports 3510 to 3512 are used (plan: 3511, 3512).
+2. Redis, `refreshTags` and `getExpiration` against a real shared store stay unverified and
+   are flagged in the section's version box.

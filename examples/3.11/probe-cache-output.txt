@@ -1,0 +1,60 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+
+## cacheMaxMemorySize: 0, three requests
+request 1: stamp:21937@21:34:57.098
+request 2: stamp:21937@21:34:57.111
+request 3: stamp:21937@21:34:57.122
+
+## cacheMaxMemorySize: 1024, three requests
+request 1: stamp:22066@21:35:05.684
+request 2: stamp:22066@21:35:05.684
+request 3: stamp:22066@21:35:05.684
+
+## cacheMaxMemorySize: 50 * 1024 * 1024 (default), three requests
+request 1: stamp:22197@21:35:14.517
+request 2: stamp:22197@21:35:14.517
+request 3: stamp:22197@21:35:14.517
+
+## default handler, two instances A (3510) and B (3511)
+A: stamp:22197@21:35:14.517
+B: stamp:22230@21:35:15.155
+POST /api/revalidate on A
+A: stamp:22197@21:35:15.182
+B: stamp:22230@21:35:15.155
+
+## file handler, build log (handler lines only)
+get miss
+set 174 bytes tags=products
+get hit
+
+## file handler, one instance, then revalidate
+request 1: stamp:22372@21:35:23.916
+request 2: stamp:22372@21:35:23.916
+POST /api/revalidate
+request 3: stamp:22372@21:35:23.959
+request 4: stamp:22372@21:35:23.959
+(handler lines at run time)
+get miss
+set 31 bytes tags=products
+get hit
+updateTags products
+get miss (tag products )
+set 31 bytes tags=products
+get hit
+
+## file handler shared by two instances A (3511) and B (3512)
+A: stamp:22415@21:35:25.159
+B: stamp:22415@21:35:25.159
+A: stamp:22415@21:35:25.159
+B: stamp:22415@21:35:25.159
+POST /api/revalidate on A
+A: stamp:22415@21:35:25.246
+B: stamp:22415@21:35:25.246
+files in the shared directory: 1 entries
+
+## handler for remote only: local (use cache) and remote (use cache: remote)
+A: local:22583@21:35:34.490  remote:22583@21:35:34.494
+B: local:22601@21:35:34.525  remote:22583@21:35:34.494
+A: local:22583@21:35:34.490  remote:22583@21:35:34.494
+B: local:22601@21:35:34.525  remote:22583@21:35:34.494
