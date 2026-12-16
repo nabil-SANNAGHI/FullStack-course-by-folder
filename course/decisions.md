@@ -8602,3 +8602,28 @@ Quiz:
 
 Not asked, but available to the answer key: read-only container (3.11.3, 3.11.12) answers
 200 with 4 matching log lines until two `tmpfs` mounts.
+
+## 2026-12-16: Chapter 3.11 review fixes
+
+Author delegated all decisions. Review: reviews/chapter-3.11.md; all 28 findings applied.
+
+1. H-1: teach what a browser shows. The HTML markup of a prerendered read keeps the build
+   value; the RSC payload of the same response and Chrome 158 (after hydration, React
+   error #418) show the run-time value. Saved in `examples/3.11/probe-env-browser-output.txt`
+   (two identical runs). The rule "frozen at build" is no longer taught for server reads.
+2. H-2: Exercise 1 is reworded to the HTML response (what `curl` gets) and keeps its
+   `check-env.mjs`; the version box and 3.11.4 say the starter already shows `run-b` in
+   Chrome. No Chrome check was added (it would need `PLAYWRIGHT_DIR` in the exercise).
+3. L-9: the list share of the answer key (36%) is accepted, as in 3.9.15 and 3.10.15.
+4. The "3.11.14 intended answers" entry above is superseded for answers 1, 3, 4, 5, 7, 9
+   and 12 and quiz answer 5: they now carry "HTML only: no browser opened" (1), "no
+   sources or dev dependencies" (3), the markup/RSC/Chrome statement (4, quiz 5), every
+   route answering 500 (7), "cost of per-request rendering not measured" (9) and the
+   shipped-guide disagreement about nginx buffering (12). 3.11.15 equals this list.
+5. New saved runs: `probe-env-browser.sh` (+ `browser-lines.mjs`, ports 3550, 3551) and an
+   extended `probe-secrets.sh` (routes and log order of a throwing `register`).
+6. Site tooling: `site/lib/markdown/highlight.ts` gained the `docker`, `diff` and `nginx`
+   grammars (the 3.11 fences failed the site test).
+7. Word budget: 6,976 prose words, 24 under the cap; no further additions to 3.11 without
+   cuts.
+

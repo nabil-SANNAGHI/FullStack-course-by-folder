@@ -111,6 +111,12 @@ start_next 3507
 clean <server.log | grep -m1 '^Error:' | fold -s -w 86 | sed '2,$s/^/  /;s/ $//'
 echo '$ curl -s -o /dev/null -w "%{http_code}" /api/health'
 curl -s -o /dev/null -w '%{http_code}\n' localhost:3507/api/health
+echo '$ curl -s -o /dev/null -w "%{http_code}" /catalog /   # two more routes'
+for route in /catalog /; do
+  curl -s -o /dev/null -w '%{http_code}\n' "localhost:3507$route"
+done
+echo '$ grep -n -E "Ready|Failed to prepare" server.log | cut -c1-60   # order in the log'
+clean <server.log | grep -n -E 'Ready|Failed to prepare' | cut -c1-60 | head -4
 echo '$ ps -p <pid>   # is the process still alive?'
 if ps -p "$SERVER_PGID" >/dev/null; then echo "process: alive"; else echo "process: gone"; fi
 stop_next

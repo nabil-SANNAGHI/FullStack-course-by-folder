@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 3.11 review (Deployment, Self-Hosting & Production Security); chapter 3.11 is written, review pending. Chapters 3.6 to 3.10 are complete; Parts 01 and 02 are complete.
+Next: final Part 03 review (reviews/part-03.md is INTERIM). Chapters 3.6 to 3.11 are complete; Parts 01 and 02 are complete.
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-16 | 3.11 review | reviews/chapter-3.11.md | Chapter 3.11 complete: all 28 findings (2 High, 12 Medium, 14 Low) fixed, 3 author-decision items decided (course/decisions.md, 2026-12-16 Chapter 3.11 review fixes), plus one new finding (site highlighter lacked `docker`, `diff`, `nginx`). New saved runs: `examples/3.11/probe-env-browser-output.txt` (Chrome 158: markup `build-a`, RSC payload and browser `run-b`, React error #418) and the extended `probe-secrets-output.txt`. 6,976 prose words. Gates: check-book, check-refs, typechecks, 306 tests, build:web-next, site 14 tests. |
 | 2026-12-16 | 3.11.15 | book/03-nextjs/3.11.15-summary-answer-key.md | Summary (one sentence per core section, closes Part 03, names Chapter 4.11), cheat sheet text block, caveats collected from the 3.11.1 to 3.11.13 version boxes and decisions, further reading (12 shipped doc paths, all verified to exist; nextjs.org not fetched), six exercise solutions (only `ex-headers` has a unit test; others by saved run output or diff; `ex-env` is the HTML body only), 12 interview and 9 quiz answers checked against the saved outputs (`probe-standalone`, `-trace`, `-container`, `-env`, `-secrets`, `-headers`, `-csp`, `-cache`, `-instances`, `exercises-output`). Hedges kept: HTML body vs RSC payload, no browser run, `307` is the `_rsc` redirect, nginx `gzip on` delayed only with `compress: false`, `register` left the process alive (docs differ, unexplained), read-only container gave 200 with log errors. No runs, no new glossary terms, no decisions. Chapter total 6,466 per word-count (cap 7,000). Check-book, check-refs (0 broken), typecheck:examples pass. |
 | 2026-12-16 | 3.11.14 | book/03-nextjs/3.11.14-interview-quiz.md | 12 interview questions each with a follow-up, 9 quiz questions, questions only; every one checked against a printed output in 3.11.2 to 3.11.13 and `examples/3.11/` saved runs. Intended answers (with section and output file) appended to course/decisions.md for 3.11.15. Hedges kept: HTML body only, no browser, `307` is the `_rsc` redirect, nginx gzip delayed only with `compress: false`. No examples run, no terms. 433 prose words incl. headings (target 440); chapter running total 5,682 per word-count (cap 7,000), leaving about 1,318 for section 15 (plan 680). Check-refs: forward ref to 3.11.15. |
 | 2026-12-16 | 3.11.13 | book/03-nextjs/3.11.13-exercises.md | Six exercises, starters in `examples/3.11/exercises/` (`ex-env`, `ex-trace`, `ex-ignore`, `ex-headers`, `ex-secret`, `ex-cache`, each with a check), solutions in `examples/3.11/solutions/` (same names), `run-all.sh` (ports 3532 to 3534, free-checked; builds `deploy-app` per starter and solution; Docker for `ex-ignore`; files restored, `acme-orders` untouched: 0 changed files). Two runs saved: `examples/3.11/exercises-output.txt` and `-run1.txt`; they differ only in `pid@time` stamps. Starters fail, solutions pass: ex-env build-a vs run-b; ex-trace 3 vs 1 data file; ex-headers tests 1/3 vs 3/3 plus the real `Permissions-Policy` response header; ex-secret build passed vs FAILED naming `server-only`; ex-cache 3 different stamps vs 1 (same pid); ex-ignore 360.54MB with `.env.local` present vs 4.40kB without. Findings: (1) `ex-env` starter, route `◐` because the root layout has a dynamic hole: the HTML body says `build-a` (what the check reads) while the RSC payload in the same response holds `run-b`, and headless Chrome showed `run-b` (one run, not saved); 3.11.4's frozen claim was measured on the HTML body only; both reported, no side taken. (2) `ex-headers` test reads `headers()` of the config, not a browser; `next` is not resolvable from `examples/`, so the test types the part it reads. New glossary row: `Permissions-Policy`. 180 prose words incl. headings and box (target 190); chapter total 5,249. Verified only by run output or diff: all six (no unit tests besides ex-headers). |
@@ -571,7 +572,7 @@ Chapter plans: approved automatically (2026-12-04)
 | 3.8 | Proxy (Middleware), Authentication & Multi-Tenant Routing | complete |
 | 3.9 | Metadata, SEO, Internationalization, Images & Fonts | complete |
 | 3.10 | Performance & Core Web Vitals | complete |
-| 3.11 | Deployment, Self-Hosting & Production Security | written, review pending |
+| 3.11 | Deployment, Self-Hosting & Production Security | complete |
 
 ### Part 04 — Node.js
 

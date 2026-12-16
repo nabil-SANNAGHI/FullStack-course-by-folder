@@ -1,0 +1,32 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+
+## Prerendered read: markup, RSC payload, browser
+$ GREETING=build-a NEXT_PUBLIC_LABEL=label-a npm run build
+$ cd "$RUN" && GREETING=run-b node server.js
+$ curl -s localhost:3550/env-probe | sed 's/<!-- -->//g' | grep -o '<p>[a-z]*: [^<]*'
+build: build-a
+public: label-a
+request: run-b
+occurrences in the whole response: build-a=1 run-b=4
+$ node examples/3.11/browser-lines.mjs http://localhost:3550/env-probe
+browser: 158.0.8127.36
+chrome shows: ["build: run-b","public: label-a","request: run-b"]
+react error: React error #418
+$ curl -s localhost:3550/ex-env | sed 's/<!-- -->//g' | grep -o '<p>[a-z]*: [^<]*'
+greeting: build-a
+occurrences in the whole response: build-a=1 run-b=2
+$ node examples/3.11/browser-lines.mjs http://localhost:3550/ex-env
+browser: 158.0.8127.36
+chrome shows: ["greeting: run-b"]
+react error: React error #418
+
+## Plain process.env in a Client Component, server started WITHOUT the variable
+$ PAYMENT_KEY=sk_fake_key_0002 npm run build
+$ next start   # PAYMENT_KEY not set
+$ curl -s localhost:3551/leak | grep -o sk_fake_key_0002 | wc -l
+1
+$ node examples/3.11/browser-lines.mjs http://localhost:3551/leak
+browser: 158.0.8127.36
+chrome shows: ["key: unset"]
+react error: React error #418
