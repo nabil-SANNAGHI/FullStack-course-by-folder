@@ -8527,3 +8527,78 @@ validate").
    the run-time value (one run, not saved). Reported in the progress log, no side taken.
 3. `ex-ignore`'s solution is the fixture's own `.dockerignore`; its starter keeps only
    `*.log`.
+
+## 2026-12-16: 3.11.14 intended answers (for the 3.11.15 writer)
+
+Files are under `examples/3.11/`. All 21 were checked against the section text and the
+saved output. Hedges from the writers (3.11.4, 3.11.5, 3.11.9, 3.11.12, 3.11.13) must
+carry into the answers: no browser was run; the `<p>` of the HTML is the thing measured.
+
+Interview (3.11.14 numbering):
+
+1. Standalone (3.11.2, `probe-standalone-output.txt`): `public` and `.next/static` are not
+   in the folder (the shipped docs: a CDN should serve them); copy them in. Without the
+   copies, `/products/tea-01.jpg`, the chunk and `/_next/image` answered 404; pages and
+   `/api/health` 200 (the HTML only: no browser opened).
+2. Tracing (3.11.2, `probe-trace-output.txt`): literal 112 files, one data file; templated
+   114, three; computed 198 with "Dynamic filesystem access causes tracing of the whole
+   project" and `src`, `test`, `scripts` in the standalone folder. Fix: a literal path.
+3. Multi-stage (3.11.3, `probe-container-output.txt`): 1,158 MB against 415 MB; `runner`
+   copies only standalone, static, public. After one edit `npm ci` was `CACHED`
+   (package files copied before `COPY . .`). One stage keeps npm, sources, dev deps.
+4. Variables (3.11.4, `probe-env-output.txt`): a read in a prerendered render is the
+   build's (`build: build-a` twice; `env-probe.html` holds it); after `connection()` it
+   follows the process (`run-b`, `run-c`); `NEXT_PUBLIC_` is replaced at build (`label-a`
+   in 1 chunk) and public. Say HTML body only; the RSC payload was not measured here.
+5. `ARG` vs secret (3.11.4, same file): `ARG` value in 2 `docker history` lines, secret
+   mount 0, `/run/secrets` absent. The `ARG` stays in the image for anyone who can pull it.
+6. `server-only` vs taint (3.11.5, `probe-secrets-output.txt`): `server-only` fails the
+   build (2 errors, import trace); `tsc` exit 0, so only the build catches it (its message
+   says "Pages Router": misleading). Taint: build passed, 200, 0 occurrences in the HTML,
+   log `Error: Do not pass the payment key to the client.`; guards one original value.
+7. `register` (3.11.5 and 3.11.11, `probe-secrets-output.txt`, `probe-lab-b-output.txt`):
+   the error is logged, yet `process: alive` and `/api/health` 500 (the docs say `register`
+   completes before requests; the run differs, reported not explained). A health check
+   must restart it (Chapter 4.11). Valid values: `register: environment ok`, 200.
+8. `headers()` vs Proxy (3.11.6, `probe-headers-output.txt`): Proxy 4/4 on page, API,
+   `public`, `robots.txt`, 404; 0/4 on static chunk and image (matcher excludes them) and
+   the proxy's own `400` and `302` (return before the `set` line). `headers()` 4/4 on
+   all nine; `poweredByHeader: false` removes `X-Powered-By`.
+9. No nonce CSP (3.11.7, `probe-csp-output.txt`): the shell is prerendered before a
+   request, so it has no per-request nonce; 12 of 26 tags lacked one, 12 violations,
+   refresh dead, routes still `◐`. Cost of per-request rendering not measured. Report-only
+   logged 14 as `info`, blocked nothing, refresh worked. `'unsafe-inline'`: 0 violations
+   but an injected inline script is not stopped (no attack run).
+10. Cache (3.11.8, `probe-cache-output.txt`): in each process's memory; two instances give
+    two pids; after `revalidateTag` on A, B stayed stale (`22230@21:35:15.155`). File
+    handler: same stamp on both, both new after revalidate. `cacheMaxMemorySize: 0` turns
+    the in-memory cache off (three different times, one pid). Redis not run.
+11. IDs (3.11.9, `probe-instances-output.txt`): build ID random per build (21 chars) unless
+    `generateBuildId` (`abc1234` twice); `deploymentId` puts `?dpl=` on assets (22 in
+    `/catalog` HTML). Server never refused `old-one`: `200` with `?_rsc`. The `307` to
+    `?_rsc` is the `_rsc` validation redirect, also for the matching ID; not a skew proof.
+    The mismatch comparison is in the browser: not run.
+12. Stream (3.11.9, same file): default `compress`: `gzip on` changed nothing (ttfb
+    0.011 s). `compress: false` plus `gzip on` and a gzip client: 1.211 s, five ticks
+    together; `add_header` did not help (1.213 s); Next.js sending `X-Accel-Buffering: no`
+    restored 0.011 s and 0.3 s ticks. A 24 KB page hides it.
+
+Quiz:
+
+1. 1,476 files, eleven packages, 46,608 KB; against 24 entries and 378 MB (3.11.2,
+   `probe-standalone-output.txt`).
+2. `/products/tea-01.jpg`, `/_next/<chunk>`, `/_next/image?...` (3.11.2, same file).
+3. 1,158 MB and 415 MB; exit code 143 (0.2 s) (3.11.3, `probe-container-output.txt`).
+4. 360.51 MB without, 4.36 kB with; `.env.local` readable without (3.11.3).
+5. `build: build-a`, `public: label-a`, `request: run-b` (3.11.4, `probe-env-output.txt`).
+6. 5 of 9 with Proxy (page, API, `public`, `robots.txt`, 404); 9 of 9 with `headers()`
+   (3.11.6, `probe-headers-output.txt`).
+7. 12 with the nonce policy; 0 with `script-src 'self' 'unsafe-inline'` (3.11.7,
+   `probe-csp-output.txt`; the lab policy 0 on four pages in 3.11.11, `probe-lab-b-output.txt`).
+8. Three (three requests, three times; default and 1024 gave one) (3.11.8,
+   `probe-cache-output.txt`; the starter of `ex-cache` also gave 3, `exercises-output.txt`).
+9. 1.211 s with `gzip on` and `compress: false` and a gzip client; 0.011 s with
+   `X-Accel-Buffering: no` (3.11.9, `probe-instances-output.txt`).
+
+Not asked, but available to the answer key: read-only container (3.11.3, 3.11.12) answers
+200 with 4 matching log lines until two `tmpfs` mounts.
