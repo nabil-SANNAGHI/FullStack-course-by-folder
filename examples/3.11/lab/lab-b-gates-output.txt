@@ -1,0 +1,19 @@
+date: 2026-12-16, Node.js v26.14.0
+$ cd acme-orders
+$ npm run typecheck > /dev/null && echo typecheck ok
+typecheck ok
+$ npm test | grep -E "^(✔|✖) (headers|csp|env):"
+✔ headers: the list has the five keys, once each
+✔ csp: nothing may frame the page or embed an object
+✔ csp: 'unsafe-eval' appears only in development
+✔ env: development needs no secrets and defaults APP_ENV
+✔ env: production with a short secret fails and names it
+✔ env: the error never contains a value
+✔ env: production with no variables names both; a valid set passes
+$ npm test | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 306
+ℹ pass 306
+ℹ fail 0
+$ npm run build:web-next | grep -E "^▲|^ƒ Proxy"
+▲ Next.js 16.4.6 (Turbopack)
+ƒ Proxy (Middleware)

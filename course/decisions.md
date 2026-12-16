@@ -8494,3 +8494,14 @@ validate").
 3. GUIDE.md gets the sandbox CA base image paragraph (`ARG BASE_IMAGE`, `acme-node-ca`)
    flagged by the 3.11.3 writer.
 
+## 2026-12-16: Section 3.11.11 (Guided lab B)
+
+1. `readEnv` makes the two secrets optional unless `APP_ENV` is `production` (plan fact 10
+   had them always required): with no variable the lab still builds and starts, and the
+   failure run sets `APP_ENV=production`. A present but invalid value fails everywhere.
+2. The container step with `docker run -e ...` is not run in this section (Lab A already
+   ran the image; Lab B's probe uses `next start`, no Docker). The section says so.
+3. `test/security.test.mts` imports without the `.ts` extension, like the other tests, so
+   only `next.config.ts` needs `allowImportingTsExtensions`.
+4. Probe output is wrapped for display (`fold`, one `sed`) so code lines stay at 90
+   characters; the section says so.
