@@ -1,11 +1,13 @@
 // file: examples/3.10/lh-summary.mjs
 // Section 3.10.4: one line per Lighthouse JSON report, then the median and the range.
 // Usage: node lh-summary.mjs <report.json>... [--detail | --brief]
-// --detail lists the audits of the first report; --brief skips the per-run lines.
+// --detail lists the audits of the first report; --brief skips the per-run lines;
+// --weight adds the total byte weight of each run (Section 3.10.11).
 import { readFileSync } from "node:fs";
 
 const detail = process.argv.includes("--detail");
 const brief = process.argv.includes("--brief");
+const weight = process.argv.includes("--weight");
 const files = process.argv.slice(2).filter((f) => !f.startsWith("--"));
 const reports = files.map((f) => JSON.parse(readFileSync(f, "utf8")));
 const median = (xs) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
@@ -29,6 +31,10 @@ for (const key of ["score", "lcp", "tbt", "cls"]) {
   const xs = rows.map((x) => x[key]);
   const range = `${Math.min(...xs)} to ${Math.max(...xs)}`;
   console.log(`${key}: median ${median(xs)}, range ${range}`);
+}
+if (weight) {
+  const xs = reports.map((r) => Math.round(value(r, "total-byte-weight")));
+  console.log(`weight: ${xs.join(", ")} bytes, median ${median(xs)}`);
 }
 if (detail) {
   const r = reports[0];

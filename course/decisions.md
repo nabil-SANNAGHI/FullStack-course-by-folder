@@ -8164,3 +8164,24 @@ sections, two labs ("measure and record", then "change and re-measure").
   `rating` field, so the rule is unit-tested; the two were not compared in a run. The probe
   `probe-lab-a.sh` uses the `examples/3.10/perf-app` drivers by path against the real
   project and restores the layout on exit.
+- 2026-12-16, Section 3.10.11: file named `3.10.11-lab-reductions-lcp.md` as in the plan
+  table. Ledger states: `b` = Lab A plus the three changes, `c` = `b` without `preload`,
+  `d` = `b` without Cache Components, `e` = `b` again (noise control); rows `, 1` are the
+  first probe run. State `d` follows plan fact 8's recipe and so also removes the
+  `"use cache"` of `getCatalog` and the `<Suspense>` of the product details: it changes three
+  things and the run does not separate them; "Cache Components off, `<Suspense>` kept"
+  was not run. Run versus plan fact 8: here `d` doubled the throttled Playwright LCP (972
+  against 492 ms) and the simulated Lighthouse LCP (1,853 against 912 ms) but not the
+  applied one (1,360 against 1,389 ms), where the plan expected a small effect everywhere.
+  Plan fact 7 held: without `preload` 976 against 492 ms (Playwright), 2,656 against 1,389
+  (applied), 1,710 against 912 (simulated); no row reaches the Part plan's 1.2 s.
+- 2026-12-16, Section 3.10.11 (same): plan fact 14 re-run with `perf-app/clicks.mjs`:
+  requests 1, 3, 5 for 1, 2, 3 clicks before (types `fetch` and `other`, the `other` not
+  identified; the plan counted `fetch` only) and 1, 1, 1 after; renders 3 after one click
+  in all runs, 3, 3, 3 and 3, 4, 4 before. The CLS change removed the 0.0021 shift in 48 of 48
+  loads but the early 0.0251 shift remained (1 of 48 `cls-runs` loads, 4 of 40 `vitals`
+  loads of states `b` and `e`); not explained, no fix claimed for it. Plan fact 4 re-run:
+  `/catalog` 706,033 to 594,152 raw (the plan's 111,957 was before the reporter), Lighthouse
+  byte weight 248,689 to 216,311, score 0.93 to 0.94 with overlapping ranges. Tests 296 to
+  299. `examples/3.10/variants/lab-b-before/` holds the four files the probe swaps back;
+  `lh-summary.mjs` gained `--weight`. Glossary: `single-flight`.

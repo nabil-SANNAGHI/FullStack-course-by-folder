@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { addToCartAction } from "../../../../src/shop/actions";
-import { initialAddToCartState } from "../../../../src/shop/schema";
+import { initialAddToCartState } from "../../../../src/shop/state";
 import type { Product } from "../../../../src/products/listProducts";
 import { SubmitButton } from "../../../../src/ui/SubmitButton";
 
