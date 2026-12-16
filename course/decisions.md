@@ -8270,3 +8270,11 @@ Quiz
 9. before, after, lazy (readyState interactive, then complete, complete); `before` and
    `after` had preload links; no `<script src>` for `before.js` in the HTML, a
    `self.__next_s` queue entry instead (3.10.8, `probe-inp-output.txt`).
+
+## 2026-12-16 3.10.15 answer key
+
+Answers re-checked against the saved outputs; all matched the 3.10.14 entry. The section
+quotes `probe-vitals-output.txt` (unthrottled median 68 ms) and lists the 3.10.2 and
+3.10.6 prose "96 ms" as a conflict for the review pass. Further-reading paths are under
+`acme-orders/web-next/node_modules/next/dist/docs/01-app/` (checked to exist). Section
+is 956 prose words, over the 700 target, within the 1,000 cap; chapter 6,923.
