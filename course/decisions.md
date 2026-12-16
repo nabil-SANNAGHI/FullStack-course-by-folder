@@ -8191,3 +8191,82 @@ sections, two labs ("measure and record", then "change and re-measure").
   without `preload` (within noise), the throttled run gives about 40 versus 630 ms. The CLS
   exercise asks for the values of 10 loads, not a guaranteed 0, because the early 0.0251
   shift remained in 2 of 10 unthrottled loads of the solution. No new terms.
+
+## 2026-12-16 3.10.14 intended answers (for the 3.10.15 writer)
+
+Questions only in 3.10.14 (480 prose words). Each answer was checked against the cited
+section and the saved output under `examples/3.10/` (second run unless noted). Copy them
+after re-checking; keep the hedges the sections use.
+
+Interview questions
+
+1. LCP 2,500 / INP 200 / CLS 0.1 ms-or-score bounds for "good" (poor above 4,000 / 500 /
+   0.25). Read from the `web-vitals` 6.2.3 source (`npm pack`); a value equal to a bound
+   gets the better rating. TTFB (800) and FCP (1,800) support them. 3.10.2,
+   `thresholds-output.txt`, `rate-output.txt`.
+2. Field = real users' browsers (RUM): truth, late, noisy. Lab = your controlled setup:
+   repeatable, wrong in nameable ways. The book has lab data only (loopback, headless
+   Chrome 158). One page gave unthrottled median 68 ms and throttled 476 ms, both true
+   and "good". 3.10.2, `probe-vitals-output.txt`. Caution: the 3.10.2 prose says 96 for
+   the unthrottled median while the saved output shows 68 (the 3.10.15 writer: say
+   "unthrottled and throttled medians" and quote the output, not the prose).
+3. The score is a weighted summary (TBT 30, LCP 25, CLS 25, FCP 10, speed index 10), not a
+   metric the browser reports; TBT weighs most. 3.10.4, `probe-lighthouse-output.txt`.
+4. Simulated = full-speed load then an estimate; applied = the browser really slowed.
+   With versus without preload: simulated ranges overlapped (912 to 1,867 vs 1,719 to
+   1,871 ms); applied separated 1,351 from 2,666 ms. A 0.02 score change hides in noise
+   (0.94 to 0.99 across five runs). 3.10.4, `probe-preload-output.txt`.
+5. LCP waits for the largest element: the hero `IMG` on the product page, the `H1` on `/`
+   and `/catalog`. Parts: TTFB, resource load delay, resource load time, element render
+   delay. Without preload the load delay went 41 to 644 ms (run 1), the others barely
+   moved. 3.10.6, `probe-lcp-output.txt`.
+6. Run: `fetchPriority="high"` with `loading="eager"` gave 504 ms (Playwright) and 1,386
+   (applied), near preload, but Next.js still emitted one preload link, so it is not
+   `fetchPriority` alone. The shipped `image.md` says not to combine them; the run shows
+   the link; the book sides with neither. 3.10.6, `probe-lcp-output.txt`.
+7. A shift is an element moving between frames without a user action. Rule: give late
+   content a box of its final size. Shipped footer moved y 474.4 to 510.4 (0.0021);
+   the same-size fallback gave 0 in 18 of 20 loads; a fallback twice as tall shifted the
+   other way, 582.4 to 510.4 (0.0043); `<Image>` with no size reserved nothing (footer
+   266.9 to 508.4, 0.0290). The early 0.0251 shift is unexplained. 3.10.7,
+   `probe-cls-output.txt`.
+8. INP = slowest interaction: input delay + processing + presentation delay. The 300 ms
+   loop gave 304 to 312 ms; after a yield the click took 16 ms or less, but the 300 ms
+   long task still ran and a second click 20 ms later waited 279 to 291 ms. Lower it by
+   splitting work into yielding pieces or removing it. 3.10.8, `probe-inp-output.txt`.
+9. Hedge: the run shows `/` at 580,634 raw bytes (9 scripts) and `/catalog` 695,619;
+   the reason for the base is not isolated in the text. The root layout's reporter added
+   10,232 raw bytes (10,414 in the lab). 3.10.5, `probe-html-output.txt`;
+   3.10.3, `probe-reporter-output.txt`.
+10. A bundler follows imports, so a Client Component pays for everything it imports.
+    `AddToCartForm.tsx` imported a value from `schema.ts`, which imports Zod: one
+    112,083-byte chunk. Moving the constant to `state.ts` cut `/catalog` from 695,619 to
+    583,662 bytes (111,957 fewer). 3.10.5, `probe-chunks-output.txt`; 3.10.9.
+11. Worth it for code a click or scroll may never reach (modal, chart, editor): the
+    panel chunk was requested only after the click, 756,511 to 588,233 bytes. Not when
+    open on load. In a Server Component `dynamic` split nothing (759,839 bytes, chunk at
+    once) and `ssr: false` failed the build. 3.10.9, `probe-less-js-output.txt`.
+12. A budget is a stated limit checked on every change: `budget.mjs` sums the script
+    bytes of a route's HTML and exits 1 over the limit; 650,000 is the author's choice
+    between 583,662 and 695,619. Gzip is nearer the wire (212,813 for `/catalog`).
+    3.10.4, `probe-lighthouse-output.txt`; 3.10.5.
+
+Quiz
+
+1. Resource load delay, 41 to 644 ms (3.10.6, `probe-lcp-output.txt`).
+2. 1, 1 and 1 request (before: 1, 3 and 5) (3.10.11, `probe-lab-b-output.txt`).
+3. Nothing split: 759,839 bytes against 756,511 static, chunk requested before the
+   click (3.10.9, `probe-less-js-output.txt`).
+4. `0hnoxtdczagsk.js`, 112,083 bytes; `/catalog` lost 111,957 bytes (3.10.5,
+   `probe-chunks-output.txt`).
+5. good, needs-improvement, poor; INP 312 is needs-improvement (3.10.2,
+   `rate-output.txt`).
+6. "`ssr: false` is not allowed with `next/dynamic` in Server Components. Please move it
+   into a Client Component." (3.10.9, `probe-less-js-output.txt`).
+7. 0 of 10: `onLCP` ignores untrusted events (`isTrusted`, line 213); a click is trusted
+   (3.10.3, `probe-reporter-output.txt`, `probe-attribution-output.txt`).
+8. Scripts 12 to 10; `_rsc` requests 6 to 4 (the two `/catalog` ones gone); the Zod
+   chunk no longer requested (3.10.9, `probe-less-js-output.txt`).
+9. before, after, lazy (readyState interactive, then complete, complete); `before` and
+   `after` had preload links; no `<script src>` for `before.js` in the HTML, a
+   `self.__next_s` queue entry instead (3.10.8, `probe-inp-output.txt`).
