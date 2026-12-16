@@ -1,0 +1,180 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+=== shipped handler
+$ node inp.mjs http://localhost:3494/catalog 5
+run 1
+  click 1: delay 3 + processing 2 -> duration 16 ms
+  long tasks after the first click: none
+run 2
+  click 1: no entry (under 16 ms)
+  long tasks after the first click: none
+run 3
+  click 1: no entry (under 16 ms)
+  long tasks after the first click: none
+run 4
+  click 1: delay 3 + processing 1 -> duration 16 ms
+  long tasks after the first click: none
+run 5
+  click 1: delay 3 + processing 2 -> duration 16 ms
+  long tasks after the first click: none
+$ node inp.mjs http://localhost:3494/catalog 5 --slow
+run 1
+  click 1: delay 15 + processing 10 -> duration 32 ms
+  long tasks after the first click: none
+run 2
+  click 1: delay 14 + processing 7 -> duration 24 ms
+  long tasks after the first click: none
+run 3
+  click 1: delay 13 + processing 7 -> duration 24 ms
+  long tasks after the first click: none
+run 4
+  click 1: delay 16 + processing 11 -> duration 32 ms
+  long tasks after the first click: none
+run 5
+  click 1: delay 19 + processing 9 -> duration 32 ms
+  long tasks after the first click: none
+$ node inp.mjs http://localhost:3494/catalog 3 --second
+run 1
+  click 1: no entry (under 16 ms)
+  click 2: no entry (under 16 ms)
+  long tasks after the first click: none
+run 2
+  click 1: no entry (under 16 ms)
+  click 2: delay 2 + processing 1 -> duration 16 ms
+  long tasks after the first click: none
+run 3
+  click 1: no entry (under 16 ms)
+  click 2: no entry (under 16 ms)
+  long tasks after the first click: none
+$ cp ../variants/inp-block/LiveCatalog.tsx src/ui/LiveCatalog.tsx
+=== 300 ms busy loop in the handler
+$ node inp.mjs http://localhost:3494/catalog 5
+run 1
+  click 1: delay 4 + processing 302 -> duration 304 ms
+  long tasks after the first click: 303 ms at +5
+run 2
+  click 1: delay 4 + processing 302 -> duration 312 ms
+  long tasks after the first click: 303 ms at +4
+run 3
+  click 1: delay 4 + processing 302 -> duration 312 ms
+  long tasks after the first click: 303 ms at +4
+run 4
+  click 1: delay 3 + processing 302 -> duration 304 ms
+  long tasks after the first click: 303 ms at +3
+run 5
+  click 1: delay 3 + processing 302 -> duration 312 ms
+  long tasks after the first click: 305 ms at +2
+$ node inp.mjs http://localhost:3494/catalog 5 --slow
+run 1
+  click 1: delay 19 + processing 309 -> duration 336 ms
+  long tasks after the first click: 328 ms at +5
+run 2
+  click 1: delay 14 + processing 307 -> duration 328 ms
+  long tasks after the first click: 325 ms at +1
+run 3
+  click 1: delay 11 + processing 304 -> duration 320 ms
+  long tasks after the first click: 308 ms at +10
+run 4
+  click 1: delay 15 + processing 311 -> duration 328 ms
+  long tasks after the first click: 322 ms at +7
+run 5
+  click 1: delay 17 + processing 308 -> duration 328 ms
+  long tasks after the first click: 325 ms at +1
+$ node inp.mjs http://localhost:3494/catalog 3 --second
+run 1
+  click 1: delay 4 + processing 302 -> duration 312 ms
+  click 2: delay 3 + processing 301 -> duration 304 ms
+  long tasks after the first click: 306 ms at +3, 302 ms at +336
+run 2
+  click 1: delay 3 + processing 302 -> duration 312 ms
+  click 2: delay 1 + processing 301 -> duration 304 ms
+  long tasks after the first click: 302 ms at +3, 301 ms at +329
+run 3
+  click 1: delay 4 + processing 302 -> duration 312 ms
+  click 2: delay 1 + processing 301 -> duration 304 ms
+  long tasks after the first click: 303 ms at +5, 301 ms at +331
+$ cp ../variants/inp-yield/LiveCatalog.tsx src/ui/LiveCatalog.tsx
+=== the same loop after a yield
+$ node inp.mjs http://localhost:3494/catalog 5
+run 1
+  click 1: no entry (under 16 ms)
+  long tasks after the first click: 300 ms at +6
+run 2
+  click 1: no entry (under 16 ms)
+  long tasks after the first click: 300 ms at +11
+run 3
+  click 1: no entry (under 16 ms)
+  long tasks after the first click: 300 ms at +10
+run 4
+  click 1: no entry (under 16 ms)
+  long tasks after the first click: 300 ms at +7
+run 5
+  click 1: no entry (under 16 ms)
+  long tasks after the first click: 300 ms at +9
+$ node inp.mjs http://localhost:3494/catalog 5 --slow
+run 1
+  click 1: delay 16 + processing 2 -> duration 24 ms
+  long tasks after the first click: 301 ms at +27
+run 2
+  click 1: delay 11 + processing 5 -> duration 16 ms
+  long tasks after the first click: 301 ms at +21
+run 3
+  click 1: delay 15 + processing 5 -> duration 24 ms
+  long tasks after the first click: 301 ms at +27
+run 4
+  click 1: delay 15 + processing 5 -> duration 24 ms
+  long tasks after the first click: 301 ms at +27
+run 5
+  click 1: delay 12 + processing 5 -> duration 24 ms
+  long tasks after the first click: 301 ms at +26
+$ node inp.mjs http://localhost:3494/catalog 3 --second
+run 1
+  click 1: no entry (under 16 ms)
+  click 2: delay 280 + processing 0 -> duration 280 ms
+  long tasks after the first click: 300 ms at +7, 300 ms at +310
+run 2
+  click 1: no entry (under 16 ms)
+  click 2: delay 281 + processing 1 -> duration 280 ms
+  long tasks after the first click: 300 ms at +7, 300 ms at +311
+run 3
+  click 1: delay 3 + processing 1 -> duration 16 ms
+  click 2: delay 280 + processing 0 -> duration 288 ms
+  long tasks after the first click: 300 ms at +7, 300 ms at +317
+(src/ui/LiveCatalog.tsx is back to the shipped file)
+=== next/script: three strategies in the root layout
+$ mkdir -p public/scripts
+$ cp ../variants/script-order/public/*.js public/scripts/
+$ cp ../variants/script-order/layout.tsx app/layout.tsx
+build: passed
+$ curl -s http://localhost:3494/catalog | grep -o '<link rel="preload"[^>]*scripts[^>]*>'
+<link rel="preload" href="/scripts/before.js" as="script"/>
+<link rel="preload" href="/scripts/after.js" as="script"/>
+$ curl -s http://localhost:3494/catalog | grep -o 'self.__next_s[^<]*' | head -3
+self.__next_s=self.__next_s||[]).push(["/scripts/before.js",{}])
+$ curl -s http://localhost:3494/catalog | grep -c '<script src="/scripts/'
+0
+$ curl -s http://localhost:3494/catalog | grep -o '.\{70\}before.js.\{10\}' | head -3
+7zrnzfmykd4d.js" async=""></script><link rel="preload" href="/scripts/before.js" as="scri
+iv><!--/&--><script>(self.__next_s=self.__next_s||[]).push(["/scripts/before.js",{}])</sc
+authorized\":\"$undefined\"}],[\"$\",\"$Lb\",null,{\"src\":\"/scripts/before.js\",\"strat
+$ node order.mjs http://localhost:3494/catalog 5
+run 1 (loadEventEnd 157 ms)
+  before at 95 ms, readyState interactive
+  after at 173 ms, readyState complete
+  lazy at 266 ms, readyState complete
+run 2 (loadEventEnd 118 ms)
+  before at 79 ms, readyState interactive
+  after at 128 ms, readyState complete
+  lazy at 186 ms, readyState complete
+run 3 (loadEventEnd 133 ms)
+  before at 86 ms, readyState interactive
+  after at 147 ms, readyState complete
+  lazy at 210 ms, readyState complete
+run 4 (loadEventEnd 132 ms)
+  before at 83 ms, readyState interactive
+  after at 143 ms, readyState complete
+  lazy at 207 ms, readyState complete
+run 5 (loadEventEnd 110 ms)
+  before at 65 ms, readyState interactive
+  after at 122 ms, readyState complete
+  lazy at 201 ms, readyState complete
