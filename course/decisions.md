@@ -8412,3 +8412,21 @@ validate").
     (24) and that `node_modules/node_modules` does not exist.
 14. Ports for 3.11 probes start at 3501 (scratch used 3501 to 3524). Scratch runs left no
     server, container or nginx running; the hand-started `dockerd` is stopped by pid.
+
+## 2026-12-16: Section 3.11.2 (Self-hosting: `next start`, output tracing and `standalone`)
+
+1. Fixture `examples/3.11/deploy-app/` (copy of `web-next` sources at the 3.10 state,
+   `node_modules` hard-linked with `cp -al`, 24 entries, no doubled `node_modules`). The
+   copied `test/` folder was replaced by one `test/smoke.test.mts` stand-in so
+   `npm run typecheck:examples` passes and a whole-project trace still has a `test/`
+   folder to sweep in. `variants/` and `trace-reader.mjs` belong to the fixture and are
+   hidden by the reader from the file lists.
+2. Where the run differed from the plan: `next-server.js.nft.json` lists 1,121 files
+   (plan 1,205); the computed-path route trace is 198 files and the standalone folder
+   1,566 files (plan 195 and 1,569); `outputFileTracingExcludes` removes three files
+   (the plan's count of ten came from the copied tests). The book prints the runs.
+3. `next build --debug` was not re-run, so the section makes no claim about it
+   (plan fact 4 stays a plan note). The effect of a missed file at run time and
+   `outputFileTracingIncludes` were not run.
+4. Probe commands print `$CHUNK` as a variable (chunk file names change between
+   builds); `.next` size is not printed (63 or 64 MB between runs).

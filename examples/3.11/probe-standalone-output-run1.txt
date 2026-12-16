@@ -1,0 +1,97 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+$ npm run build   # next.config.ts as shipped
+node_modules: 378 MB
+public: 164 KB
+.next/static: 836 KB
+node_modules entries: 24
+$ cp variants/standalone/next.config.ts next.config.ts
+$ npm run build   # output: "standalone"
+route table: unchanged
+$ ls .next/standalone
+node_modules
+package.json
+server.js
+$ ls .next/standalone/node_modules .next/standalone/node_modules/@next
+.next/standalone/node_modules:
+@img
+@next
+@swc
+client-only
+detect-libc
+next
+react
+react-dom
+semver
+sharp
+styled-jsx
+
+.next/standalone/node_modules/@next:
+env
+$ find .next/standalone -type f | wc -l
+1476
+$ du -sk .next/standalone | awk '{print $1, "KB"}'
+46608 KB
+$ sed -n '1,3p;12,16p' .next/standalone/server.js
+performance.mark('next-start');
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+process.chdir(__dirname)
+
+const currentPort = parseInt(process.env.PORT, 10) || 3000
+const hostname = process.env.HOSTNAME || '0.0.0.0'
+
+$ ls .next/standalone/public .next/standalone/.next/static 2>&1 | head -3
+ls: cannot access '.next/standalone/public': No such file or directory
+ls: cannot access '.next/standalone/.next/static': No such file or directory
+$ cp -r .next/standalone/. "$RUN"
+$ cp -r public "$RUN" && cp -r .next/static "$RUN/.next"
+$ CHUNK=$(ls .next/static/chunks/*.js | head -n 1 | sed "s#^.next/##")
+$ cd "$RUN" && PORT=3501 HOSTNAME=127.0.0.1 node server.js
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3501
+- Network:       http://127.0.0.1:3501
+✓ Ready in 0ms
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3501/api/health'
+200 65
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3501/catalog'
+200 18965
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3501/catalog/tea-01'
+200 24981
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3501/products/tea-01.jpg'
+200 52271
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3501/robots.txt'
+200 124
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3501/nope'
+404 11608
+$ curl -s -o /dev/null -w '%{http_code}\n' \
+    "localhost:3501/_next/$CHUNK"
+200
+$ curl -s -D - -o /dev/null \
+    localhost:3501/_next/$CHUNK | grep -i '^cache-control'
+Cache-Control: public, max-age=31536000, immutable
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' \
+    'localhost:3501/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 image/jpeg
+$ cd "$BARE" && PORT=3502 HOSTNAME=127.0.0.1 node server.js   # no copies
+$ curl -s -o /dev/null -w '%{http_code}\n' \
+    'localhost:3502/api/health'
+200
+$ curl -s -o /dev/null -w '%{http_code}\n' \
+    'localhost:3502/catalog'
+200
+$ curl -s -o /dev/null -w '%{http_code}\n' \
+    'localhost:3502/products/tea-01.jpg'
+404
+$ curl -s -o /dev/null -w '%{http_code}\n' \
+    "localhost:3502/_next/$CHUNK"
+404
+$ curl -s -o /dev/null -w '%{http_code}\n' \
+    'localhost:3502/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+404
