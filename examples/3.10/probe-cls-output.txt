@@ -1,0 +1,158 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+ATTR_JS: web-vitals@6.2.3 dist/web-vitals.attribution.iife.js (npm pack)
+=== routes without the late footer (3 loads each)
+$ node cls-runs.mjs http://localhost:3488/ 3 | head -4
+3 loads, unthrottled: CLS value -> loads
+  0.0000: 3
+  3 loads:
+    no shift
+$ node cls-runs.mjs http://localhost:3488/catalog 3 | head -4
+3 loads, unthrottled: CLS value -> loads
+  0.0000: 3
+  3 loads:
+    no shift
+=== document order in the shipped HTML (byte offset, text)
+$ curl -s localhost:3488/catalog/tea-01 | grep -boE 'Loading|<footer|<main' | head -3
+1514:Loading
+1557:<footer
+5421:<main
+=== attribution build, shipped page (CLS part of run 1)
+$ node attr.mjs http://localhost:3488/catalog/tea-01 1 | sed -n '/^run 1 CLS/,$p'
+run 1 CLS 0.0021
+  largestShiftTarget html.W5Tdgq_className>body>div.shop>footer
+  largestShiftTime 621.9
+  largestShiftValue 0.0021
+  loadState complete
+=== shipped: one-line fallback
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20
+20 loads, unthrottled: CLS value -> loads
+  0.0021: 19
+  0.0251: 1
+  1 loads, shifts at 374 to 670 ms:
+    0.0230 FOOTER y 85.0 to 474.4
+    0.0021 FOOTER y 474.4 to 510.4
+  19 loads, shifts at 613 to 630 ms:
+    0.0021 FOOTER y 474.4 to 510.4
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20 --slow
+20 loads, throttled: CLS value -> loads
+  0.0021: 20
+  20 loads, shifts at 757 to 789 ms:
+    0.0021 FOOTER y 474.4 to 510.4
+$ cp ../variants/cls-fix/page.tsx 'app/(shop)/catalog/[sku]/page.tsx'
+=== fallback that reserves the second line
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20
+20 loads, unthrottled: CLS value -> loads
+  0.0000: 18
+  0.0251: 2
+  2 loads, shifts at 342 to 384 ms:
+    0.0251 FOOTER y 85.0 to 510.4
+  18 loads:
+    no shift
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20 --slow
+20 loads, throttled: CLS value -> loads
+  0.0000: 20
+  20 loads:
+    no shift
+$ cp ../variants/cls-tall/page.tsx 'app/(shop)/catalog/[sku]/page.tsx'
+=== fallback twice as tall as the content
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20
+20 loads, unthrottled: CLS value -> loads
+  0.0043: 18
+  0.0336: 2
+  18 loads, shifts at 614 to 666 ms:
+    0.0043 FOOTER y 582.4 to 510.4
+  2 loads, shifts at 348 to 658 ms:
+    0.0294 FOOTER y 85.0 to 582.4
+    0.0043 FOOTER y 582.4 to 510.4
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20 --slow
+20 loads, throttled: CLS value -> loads
+  0.0043: 20
+  20 loads, shifts at 761 to 793 ms:
+    0.0043 FOOTER y 582.4 to 510.4
+(the product page is back to the shipped file)
+$ cp ../variants/cls-img/ProductImage.tsx src/ui/ProductImage.tsx
+=== image with no width, height or fill
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20
+20 loads, unthrottled: CLS value -> loads
+  0.0021: 11
+  0.0271: 1
+  0.0290: 8
+  8 loads, shifts at 56 to 657 ms:
+    0.0269 FOOTER y 266.9 to 508.4
+           P y 206.9 to 448.4
+    0.0021 FOOTER y 508.4 to 544.4
+  11 loads, shifts at 614 to 633 ms:
+    0.0021 FOOTER y 508.4 to 544.4
+  1 loads, shifts at 350 to 654 ms:
+    0.0250 FOOTER y 85.0 to 508.4
+    0.0021 FOOTER y 508.4 to 544.4
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20 --slow
+20 loads, throttled: CLS value -> loads
+  0.0021: 19
+  0.0290: 1
+  19 loads, shifts at 758 to 797 ms:
+    0.0021 FOOTER y 508.4 to 544.4
+  1 loads, shifts at 590 to 756 ms:
+    0.0269 FOOTER y 266.9 to 508.4
+           P y 206.9 to 448.4
+    0.0021 FOOTER y 508.4 to 544.4
+(src/ui/ProductImage.tsx is back to the shipped file)
+$ cp ../variants/cls-font/globals.css app/globals.css
+=== text in Inter (body font-family removed), adjusted fallback
+$ css=$(find .next/static -name '*.css' | head -1)
+$ grep -c 'font-family' app/globals.css
+0
+$ grep -o '@font-face{[^}]*Fallback[^}]*}' $css | tr ';' '\n'
+@font-face{font-family:inter Fallback
+src:local(Arial)
+ascent-override:89.79%
+descent-override:22.36%
+line-gap-override:0.0%
+size-adjust:107.89%}
+$ grep -o '[A-Za-z0-9_]*className{[^}]*}' $css
+W5Tdgq_className{font-family:inter,inter Fallback}
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20
+20 loads, unthrottled: CLS value -> loads
+  0.0021: 19
+  0.0251: 1
+  19 loads, shifts at 614 to 646 ms:
+    0.0021 FOOTER y 474.4 to 510.4
+  1 loads, shifts at 348 to 664 ms:
+    0.0230 FOOTER y 85.0 to 474.4
+    0.0021 FOOTER y 474.4 to 510.4
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20 --slow
+20 loads, throttled: CLS value -> loads
+  0.0175: 20
+  20 loads, shifts at 756 to 1114 ms:
+    0.0018 FOOTER y 466.4 to 500.4
+    0.0157 MAIN y 61.0 to 65.0
+           FOOTER y 500.4 to 510.4
+           A y 30.0 to 32.0
+           A y 30.0 to 32.0
+$ cp ../variants/cls-font-noadjust/layout.tsx app/layout.tsx
+=== text in Inter, adjustFontFallback: false
+$ css=$(find .next/static -name '*.css' | head -1)
+$ grep -c 'font-family' app/globals.css
+0
+$ grep -o '@font-face{[^}]*Fallback[^}]*}' $css | tr ';' '\n'
+$ grep -o '[A-Za-z0-9_]*className{[^}]*}' $css
+_9wkFrW_className{font-family:inter}
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20
+20 loads, unthrottled: CLS value -> loads
+  0.0021: 18
+  0.0251: 2
+  2 loads, shifts at 346 to 676 ms:
+    0.0230 FOOTER y 85.0 to 474.4
+    0.0021 FOOTER y 474.4 to 510.4
+  18 loads, shifts at 613 to 642 ms:
+    0.0021 FOOTER y 474.4 to 510.4
+$ node cls-runs.mjs http://localhost:3488/catalog/tea-01 20 --slow
+20 loads, throttled: CLS value -> loads
+  0.0175: 20
+  20 loads, shifts at 753 to 1107 ms:
+    0.0018 FOOTER y 466.4 to 500.4
+    0.0157 MAIN y 61.0 to 65.0
+           FOOTER y 500.4 to 510.4
+           A y 30.0 to 32.0
+           A y 30.0 to 32.0

@@ -8125,3 +8125,36 @@ sections, two labs ("measure and record", then "change and re-measure").
   shell's effect. "Both levers off" stays not run. The "LCP 2.8 s to 1.2 s" target is not
   promised.
 - Glossary rows: LCP element, LCP breakdown.
+
+
+## 2026-12-16: Section 3.10.7 (CLS: reserve the space)
+
+- New probes `probe-cls.sh` (port 3488; driver `perf-app/cls-runs.mjs`, 20 fresh loads per
+  state, unthrottled and throttled, printing how many loads had each CLS value and the
+  shift's `sources` rectangles) and `probe-cls-lh.sh` (port 3490; Lighthouse 13.8.0 in a
+  `mktemp -d`, 5 runs per mode); both run twice and saved (`-run1` and final). Variants
+  `cls-fix`, `cls-tall`, `cls-img`, `cls-font`, `cls-font-noadjust` in `examples/3.10/variants/`.
+  The first two `probe-cls.sh` runs (before the driver output was reflowed to 90 columns)
+  are not saved; their counts of the 0.0251 load are quoted in the text as "earlier,
+  unsaved runs" (shipped 5 and 3 of 20; same values otherwise).
+- The 0.0251 loads (open since 3.10.2 and 3.10.4) are explained as observed: the footer's
+  previous rectangle is y 85.0, the footer precedes `<main>` in the HTML (bytes 1,557 and
+  5,421) and the shell holds `loading.tsx`'s one-line skeleton. That a frame painted
+  before `<main>` arrived is the cause is the fit, not a captured frame. They also remain
+  with the reserved-space fallback (the route skeleton is a separate box, not resized).
+- The run did not reproduce the plan's "v-cls 0 twice and 0.0251 once" exactly: 0 in 19 and
+  18 of 20 loads, 0.0251 in 1 and 2. CLS values differ run to run in every unthrottled
+  state; the section reports distributions and never "always".
+- The `next/font` `adjustFontFallback` benefit was not shown: the shipped body font-family
+  (`system-ui`) overrides Inter, so a variant removes it; with and without the option, 20
+  of 20 throttled loads gave 0.0175 (header links 2 px, `main` 4 px). The shipped font doc
+  says the option reduces CLS; the run shows no difference; no side is picked. The
+  container's installed fonts were not inspected.
+- An `<Image>` with no `width`, `height` or `fill` builds without an error on 16.4.6 and
+  reserves nothing (0.0290 in 8 of 20 unthrottled loads); throttled it shifted in 0 and 1
+  of 20 loads (cause not found).
+- Lighthouse CLS for the shipped page: simulate 0.0021 or 0.0251 (3 and 2 of 5, both
+  probe runs), devtools 0 in 10 of 10; with the fix simulate gave 0.0251 in 3 of 5 (first
+  run) and 0 in 5 of 5 (second), devtools 0 in 10 of 10. The section says "different loads with different paint
+  timing" is an untested guess. No hand computation of the shift value is taught.
+
