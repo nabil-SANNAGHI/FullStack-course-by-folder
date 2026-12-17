@@ -1,0 +1,84 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+next: 16.4.6
+$ D=../../examples/3.10/perf-app
+$ P=http://localhost:3496/catalog/tea-01
+# state a0: the layout without the reporter
+$ node $D/route-bytes.mjs http://localhost:3496 / /cart /catalog/tea-01 /catalog
+/: 9 scripts, 580634 raw, 179378 gzip
+/cart: 10 scripts, 581026 raw, 179660 gzip
+/catalog/tea-01: 11 scripts, 595985 raw, 185286 gzip
+/catalog: 12 scripts, 695619 raw, 212813 gzip
+# state a: the layout as the lab left it
+build: passed
+$ node $D/route-bytes.mjs http://localhost:3496 / /cart /catalog/tea-01 /catalog
+/: 9 scripts, 591048 raw, 182899 gzip
+/cart: 10 scripts, 591440 raw, 183181 gzip
+/catalog/tea-01: 11 scripts, 606399 raw, 188807 gzip
+/catalog: 12 scripts, 706033 raw, 216334 gzip
+$ find .next/static/chunks -type f | wc -l
+16
+$ find .next/static/chunks -type f -exec cat {} + | wc -c
+737280
+$ curl -s -o /dev/null -w "%{http_code} %{time_starttransfer} %{time_total}\n" $P
+200 0.005280 0.616697
+$ curl -s -D - -o /dev/null $P | grep -iE "^(x-nextjs|cache)"
+x-nextjs-stale-time: 300
+x-nextjs-prerender: 1
+x-nextjs-postponed: 1
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+$ curl -s $P | wc -c
+24886
+$ curl -s $P | grep -o "<h1>[^<]*</h1>"
+<h1>Green tea</h1>
+$ curl -s $P | grep -o "<link rel=\"preload\" as=\"image\"" | wc -l
+1
+$ node $D/vitals.mjs http://localhost:3496/catalog/tea-01 5
+run 1: TTFB 7 FCP 64 LCP 176 (IMG, good) CLS 0.0021 (good)
+run 2: TTFB 6 FCP 68 LCP 76 (IMG, good) CLS 0.0021 (good)
+run 3: TTFB 9 FCP 48 LCP 100 (IMG, good) CLS 0.0021 (good)
+run 4: TTFB 7 FCP 60 LCP 72 (IMG, good) CLS 0.0021 (good)
+run 5: TTFB 7 FCP 76 LCP 76 (IMG, good) CLS 0.0021 (good)
+5 runs, unthrottled: LCP median 76 ms, min 72, max 176
+$ node $D/vitals.mjs http://localhost:3496/catalog/tea-01 5 --slow
+run 1: TTFB 152 FCP 484 LCP 484 (IMG, good) CLS 0.0021 (good)
+run 2: TTFB 151 FCP 504 LCP 504 (IMG, good) CLS 0.0021 (good)
+run 3: TTFB 153 FCP 508 LCP 508 (IMG, good) CLS 0.0021 (good)
+run 4: TTFB 152 FCP 492 LCP 492 (IMG, good) CLS 0.0021 (good)
+run 5: TTFB 154 FCP 500 LCP 500 (IMG, good) CLS 0.0021 (good)
+5 runs, throttled: LCP median 500 ms, min 484, max 508
+$ node $D/reporter.mjs http://localhost:3496/catalog 3 click
+run 1 load: {"name":"TTFB","value":6.3,"rating":"good","navigationType":"navigate"}
+run 1 load: {"name":"FCP","value":136,"rating":"good","navigationType":"navigate"}
+run 1 click: {"name":"LCP","value":136,"rating":"good","navigationType":"navigate"}
+run 1 hidden: {"name":"INP","value":8,"rating":"good","navigationType":"navigate"}
+run 1 hidden: {"name":"CLS","value":0,"rating":"good","navigationType":"navigate"}
+3 runs, phase load: TTFB 3, FCP 3
+3 runs, phase click: LCP 3
+3 runs, phase hidden: INP 3, CLS 3
+$ mktemp -d && cd that folder
+$ npm install lighthouse@13.8.0
+$ npx lighthouse $P --only-categories=performance \
+    --chrome-flags="--headless=new --no-sandbox" \
+    --throttling-method=simulate
+$ node lh-summary.mjs simulate-*.json
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: score 0.99 LCP 1734 ms TBT 135 ms CLS 0
+run 2: score 0.99 LCP 998 ms TBT 138 ms CLS 0.0021
+run 3: score 0.99 LCP 916 ms TBT 113 ms CLS 0.0021
+score: median 0.99, range 0.99 to 0.99
+lcp: median 998, range 916 to 1734
+tbt: median 135, range 113 to 138
+cls: median 0.0021, range 0 to 0.0021
+$ npx lighthouse $P --only-categories=performance \
+    --chrome-flags="--headless=new --no-sandbox" \
+    --throttling-method=devtools
+$ node lh-summary.mjs devtools-*.json
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: score 0.95 LCP 1340 ms TBT 243 ms CLS 0
+run 2: score 0.95 LCP 1348 ms TBT 250 ms CLS 0
+run 3: score 0.94 LCP 1375 ms TBT 280 ms CLS 0
+score: median 0.95, range 0.94 to 0.95
+lcp: median 1348, range 1340 to 1375
+tbt: median 250, range 243 to 280
+cls: median 0, range 0 to 0

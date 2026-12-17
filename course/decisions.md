@@ -8022,3 +8022,656 @@ sections, two labs ("measure and record", then "change and re-measure").
    what the extra `other`-typed requests after a double click were, a hand computation
    of a layout-shift value (0.0030 by the formula against 0.0021 observed).
 8. Ports for 3.10 probes start at 3481. Scratch runs left no server running.
+
+## 2026-12-12 — Section 3.10.2 (Core Web Vitals, field data and lab data)
+
+- Fixture `examples/3.10/perf-app/` created now (copy of the tracked `web-next` files at
+  the 3.9 state, without `test/`; `node_modules` hard-linked with `cp -al`; package name
+  `perf-app`); the book's `npm install` sentence for it is in 3.10.2. Shared `examples/3.10/probe-lib.sh` copied from 3.9. Port 3481
+  used by `probe-vitals.sh`. Later sections add `variants/` and drivers beside `vitals.mjs`.
+- The plan's fact 9 said CLS on the product page was 0.0021 in every Playwright run. Two
+  probe runs of `vitals.mjs` gave 0.0251 in 4 of 10 unthrottled runs (0 of 10 throttled);
+  those runs also had the larger LCPs (340 to 384 ms). Reported as observed, no cause
+  claimed; 3.10.7 re-measures with more runs and must not repeat "always 0.0021".
+- Thresholds table dropped from the section to stay inside the word ceiling: the printed
+  `thresholds.sh` output carries the same five pairs. `rate()` boundary rule (equal to a
+  bound gets the better rating) is the `getRating` source, printed.
+
+
+## 2026-12-12 — Section 3.10.3 (Field data: `useReportWebVitals` and `web-vitals`)
+
+- Variant files live in `examples/3.10/variants/<name>/` (not `perf-app/variants/` as the
+  chapter plan says): `next build` type-checks every `.ts`/`.tsx` under the fixture, and
+  the `server-hook` variant must fail. Probes copy them in with explicit `cp` lines and
+  restore `app/layout.tsx` and `next.config.ts` on exit. Three probes instead of one
+  (`probe-reporter.sh`, `probe-attribution.sh`, `probe-beacon.sh`, port 3482) so each
+  output block in the book is one contiguous saved file.
+- Plan fact 5 re-run: reporter adds +10,232 raw / +3,451 gzip bytes (gzip by zlib, not
+  `gzip -c`; the plan said 3,470). LCP is reported after the first click, not at load;
+  INP and CLS are reported when the page is hidden. Headless Chrome here would not hide
+  the page, so `reporter.mjs`, `attr.mjs` and `beacon.mjs` set `document.visibilityState`
+  and fire `visibilitychange` themselves; the section says so and claims nothing about a
+  real hide or a real unload. That untrusted event gives no LCP (`onLCP.ts` line 213
+  checks `event.isTrusted`), so a real click is sent first wherever LCP is wanted.
+- Plan fact 6 differs from the run: with `experimental.webVitalsAttribution` the metric
+  has no `attribution` key at all (the plan said `null`: the reporter used `?? null`);
+  the section prints `"no field"` and reports both the doc and the run. Playwright's
+  `addInitScript({ path })` did not expose the `var webVitals` of the IIFE build, so
+  `attr.mjs` injects `content` plus `window.webVitals = webVitals`.
+- CLS: all 10 saved loads of `probe-attribution` gave 0.0021 (3.10.2's 0.0251 did not
+  recur in the saved runs; earlier unsaved scratch runs had 0.0251 in a first load).
+  Still unexplained; 3.10.7 must keep measuring with many runs and not claim a cause.
+- Not run, stated in the text: duplicate reports from an inline callback, the `fetch`
+  `keepalive` fallback, a beacon on a real unload, a real page hide,
+  `instrumentation-client`, a vendor.
+- Build error for a hook in a Server Component is `TypeError: (0 , d.useEffect) is not a
+  function` while prerendering `/_not-found`, not a "Client Component" message; the book
+  prints the build output through `tail -n 15 | fold -s -w 88 | sed 's/ *$//'`.
+- Glossary rows added: `useReportWebVitals`, `Web Vitals attribution` (with `onLCP`,
+  `onINP`, `onCLS`).
+
+
+## 2026-12-12 — Section 3.10.4 (Lab data: Lighthouse, throttling, noise and budgets)
+
+- Lighthouse 13.8.0 is installed inside each probe into a `mktemp -d` and removed on exit;
+  it is never a dependency of `acme-orders`, of the fixture or of the repository root.
+  `probe-lighthouse.sh` (port 3483) and `probe-preload.sh` (port 3484) copy
+  `examples/3.10/lh-summary.mjs` into that folder; the fixture changes (`zod-split`,
+  `no-preload`) live in `examples/3.10/variants/` and are copied in and restored on exit.
+- Every Lighthouse figure is a set of 5 runs with median and range in both modes. The plan's
+  fact 16 numbers did not all hold: simulate LCP spreads over about 0.9 to
+  1.9 s in every saved set (cause not investigated), and devtools scores were 0.93 to 0.96.
+  The section prints what the saved runs printed.
+- The preload what-if was run in both modes with the shipped page and a `no-preload`
+  variant in the same probe: simulate did not separate them (ranges overlap), devtools did
+  (1,351 against 2,666 ms). No mode is picked. The "both levers off" state stays not run.
+- The budget limit (650,000 bytes for `/catalog`) is the author's choice between the
+  measured 583,662 (`zod-split`) and 695,619 (shipped); the cause of the difference is
+  left to 3.10.5 (plan fact 4). The budget script sums raw script bytes (not gzip).
+- `bf-cache` is reported with its two protocol reasons as Lighthouse printed them; the
+  section says the `no-store` header is shown in 3.10.5 (forward reference).
+- Not fetched: web.dev scoring and the TBT definition (TBT wording is the author's, flagged
+  in the version box). Glossary rows: Lighthouse, simulated throttling, applied
+  throttling, performance score, performance budget.
+
+## 2026-12-13: Section 3.10.5 (What the first load ships)
+
+- Answers the two forward references of 3.10.4: the `Cache-Control: private, no-cache,
+  no-store, max-age=0, must-revalidate` header is printed (curl, product page) next to
+  `x-nextjs-prerender: 1`; the shipped `self-hosting.md` says dynamic pages get that
+  header, so the doc and the run are both reported and no side is picked. The bf-cache
+  link is only the header name Lighthouse printed (`MainResourceHasCacheControlNoStore`);
+  its second reason (`JsNetworkRequestReceivedCacheControlNoStoreResource`) is not
+  explained. The 650,000 limit of 3.10.4 sits between 583,662 and 695,619; the 111,957
+  difference is the 112,083-byte Zod chunk (value import in `AddToCartForm.tsx`).
+- Probes `probe-html.sh` (port 3485) and `probe-chunks.sh` (port 3486), drivers
+  `html-stream.mjs`, `reqs.mjs`, `analyze-zod.mjs`; `reqs.mjs` prints the `_rsc`
+  requests as sorted counts because their order varied between runs; `next analyze` is
+  shown with its output discarded and `export` filtered by `analyze-zod.mjs`.
+- Not claimed: why a route is prefetched twice; that header `Link` prefetching is the
+  cause of the Zod chunk on other pages (the run shows request yes before and no after
+  the split, consistent with it).
+
+
+## 2026-12-16: Section 3.10.6 (LCP: the hero request)
+
+- New probe `probe-lcp.sh` (port 3487), driver `lcp-parts.mjs`, variants `fetch-priority`
+  and `dynamic`; both probe runs saved. No throttling mode is called the truth: applied
+  throttling and the CDP throttle separated the preload states, simulated throttling did not.
+- The `fetchPriority` variant still produced one `<link rel="preload" as="image">`; the
+  shipped `image.md` says not to combine the props. Both are printed, no side picked.
+- The plan's dynamic figure (760 to 772 ms) was not reproduced: the variant removes
+  `<Suspense>` as well, giving about 980 ms, so the section does not claim the static
+  shell's effect. "Both levers off" stays not run. The "LCP 2.8 s to 1.2 s" target is not
+  promised.
+- Glossary rows: LCP element, LCP breakdown.
+
+
+## 2026-12-16: Section 3.10.7 (CLS: reserve the space)
+
+- New probes `probe-cls.sh` (port 3488; driver `perf-app/cls-runs.mjs`, 20 fresh loads per
+  state, unthrottled and throttled, printing how many loads had each CLS value and the
+  shift's `sources` rectangles) and `probe-cls-lh.sh` (port 3490; Lighthouse 13.8.0 in a
+  `mktemp -d`, 5 runs per mode); both run twice and saved (`-run1` and final). Variants
+  `cls-fix`, `cls-tall`, `cls-img`, `cls-font`, `cls-font-noadjust` in `examples/3.10/variants/`.
+  The first two `probe-cls.sh` runs (before the driver output was reflowed to 90 columns)
+  are not saved; their counts of the 0.0251 load are quoted in the text as "earlier,
+  unsaved runs" (shipped 5 and 3 of 20; same values otherwise).
+- The 0.0251 loads (open since 3.10.2 and 3.10.4) are explained as observed: the footer's
+  previous rectangle is y 85.0, the footer precedes `<main>` in the HTML (bytes 1,557 and
+  5,421) and the shell holds `loading.tsx`'s one-line skeleton. That a frame painted
+  before `<main>` arrived is the cause is the fit, not a captured frame. They also remain
+  with the reserved-space fallback (the route skeleton is a separate box, not resized).
+- The run did not reproduce the plan's "v-cls 0 twice and 0.0251 once" exactly: 0 in 19 and
+  18 of 20 loads, 0.0251 in 1 and 2. CLS values differ run to run in every unthrottled
+  state; the section reports distributions and never "always".
+- The `next/font` `adjustFontFallback` benefit was not shown: the shipped body font-family
+  (`system-ui`) overrides Inter, so a variant removes it; with and without the option, 20
+  of 20 throttled loads gave 0.0175 (header links 2 px, `main` 4 px). The shipped font doc
+  says the option reduces CLS; the run shows no difference; no side is picked. The
+  container's installed fonts were not inspected.
+- An `<Image>` with no `width`, `height` or `fill` builds without an error on 16.4.6 and
+  reserves nothing (0.0290 in 8 of 20 unthrottled loads); throttled it shifted in 0 and 1
+  of 20 loads (cause not found).
+- Lighthouse CLS for the shipped page: simulate 0.0021 or 0.0251 (3 and 2 of 5, both
+  probe runs), devtools 0 in 10 of 10; with the fix simulate gave 0.0251 in 3 of 5 (first
+  run) and 0 in 5 of 5 (second), devtools 0 in 10 of 10. The section says "different loads with different paint
+  timing" is an untested guess. No hand computation of the shift value is taught.
+- 2026-12-16, Section 3.10.10: the ledger lives at `acme-orders/web-next/scripts/perf-notes.md`
+  (plan path) and uses the state labels `a0` (after Chapter 3.9, no reporter) and `a` (with
+  the reporter); Section 3.10.11 adds rows `b`, `c` and so on. `formatMetric.ts` computes the
+  rating itself from the thresholds of Section 3.10.2 instead of echoing the library's
+  `rating` field, so the rule is unit-tested; the two were not compared in a run. The probe
+  `probe-lab-a.sh` uses the `examples/3.10/perf-app` drivers by path against the real
+  project and restores the layout on exit.
+- 2026-12-16, Section 3.10.11: file named `3.10.11-lab-reductions-lcp.md` as in the plan
+  table. Ledger states: `b` = Lab A plus the three changes, `c` = `b` without `preload`,
+  `d` = `b` without Cache Components, `e` = `b` again (noise control); rows `, 1` are the
+  first probe run. State `d` follows plan fact 8's recipe and so also removes the
+  `"use cache"` of `getCatalog` and the `<Suspense>` of the product details: it changes three
+  things and the run does not separate them; "Cache Components off, `<Suspense>` kept"
+  was not run. Run versus plan fact 8: here `d` doubled the throttled Playwright LCP (972
+  against 492 ms) and the simulated Lighthouse LCP (1,853 against 912 ms) but not the
+  applied one (1,360 against 1,389 ms), where the plan expected a small effect everywhere.
+  Plan fact 7 held: without `preload` 976 against 492 ms (Playwright), 2,656 against 1,389
+  (applied), 1,710 against 912 (simulated); no row reaches the Part plan's 1.2 s.
+- 2026-12-16, Section 3.10.11 (same): plan fact 14 re-run with `perf-app/clicks.mjs`:
+  requests 1, 3, 5 for 1, 2, 3 clicks before (types `fetch` and `other`, the `other` not
+  identified; the plan counted `fetch` only) and 1, 1, 1 after; renders 3 after one click
+  in all runs, 3, 3, 3 and 3, 4, 4 before. The CLS change removed the 0.0021 shift in 48 of 48
+  loads but the early 0.0251 shift remained (1 of 48 `cls-runs` loads, 4 of 40 `vitals`
+  loads of states `b` and `e`); not explained, no fix claimed for it. Plan fact 4 re-run:
+  `/catalog` 706,033 to 594,152 raw (the plan's 111,957 was before the reporter), Lighthouse
+  byte weight 248,689 to 216,311, score 0.93 to 0.94 with overlapping ranges. Tests 296 to
+  299. `examples/3.10/variants/lab-b-before/` holds the four files the probe swaps back;
+  `lh-summary.mjs` gained `--weight`. Glossary: `single-flight`.
+
+- 2026-12-16, Section 3.10.13: the LCP exercise measures with `lcp-parts.mjs --slow` (3.10.6)
+  instead of `attr.mjs`: unthrottled `attr.mjs` gave load delays of 34 to 63 ms with and
+  without `preload` (within noise), the throttled run gives about 40 versus 630 ms. The CLS
+  exercise asks for the values of 10 loads, not a guaranteed 0, because the early 0.0251
+  shift remained in 2 of 10 unthrottled loads of the solution. No new terms.
+
+## 2026-12-16 3.10.14 intended answers (for the 3.10.15 writer)
+
+Questions only in 3.10.14 (480 prose words). Each answer was checked against the cited
+section and the saved output under `examples/3.10/` (second run unless noted). Copy them
+after re-checking; keep the hedges the sections use.
+
+Interview questions
+
+1. LCP 2,500 / INP 200 / CLS 0.1 ms-or-score bounds for "good" (poor above 4,000 / 500 /
+   0.25). Read from the `web-vitals` 6.2.3 source (`npm pack`); a value equal to a bound
+   gets the better rating. TTFB (800) and FCP (1,800) support them. 3.10.2,
+   `thresholds-output.txt`, `rate-output.txt`.
+2. Field = real users' browsers (RUM): truth, late, noisy. Lab = your controlled setup:
+   repeatable, wrong in nameable ways. The book has lab data only (loopback, headless
+   Chrome 158). One page gave unthrottled median 68 ms and throttled 476 ms, both true
+   and "good". 3.10.2, `probe-vitals-output.txt`. Caution: the 3.10.2 prose says 96 for
+   the unthrottled median while the saved output shows 68 (the 3.10.15 writer: say
+   "unthrottled and throttled medians" and quote the output, not the prose).
+3. The score is a weighted summary (TBT 30, LCP 25, CLS 25, FCP 10, speed index 10), not a
+   metric the browser reports; TBT weighs most. 3.10.4, `probe-lighthouse-output.txt`.
+4. Simulated = full-speed load then an estimate; applied = the browser really slowed.
+   With versus without preload: simulated ranges overlapped (912 to 1,867 vs 1,719 to
+   1,871 ms); applied separated 1,351 from 2,666 ms. A 0.02 score change hides in noise
+   (0.94 to 0.99 across five runs). 3.10.4, `probe-preload-output.txt`.
+5. LCP waits for the largest element: the hero `IMG` on the product page, the `H1` on `/`
+   and `/catalog`. Parts: TTFB, resource load delay, resource load time, element render
+   delay. Without preload the load delay went 41 to 644 ms (run 1), the others barely
+   moved. 3.10.6, `probe-lcp-output.txt`.
+6. Run: `fetchPriority="high"` with `loading="eager"` gave 504 ms (Playwright) and 1,386
+   (applied), near preload, but Next.js still emitted one preload link, so it is not
+   `fetchPriority` alone. The shipped `image.md` says not to combine them; the run shows
+   the link; the book sides with neither. 3.10.6, `probe-lcp-output.txt`.
+7. A shift is an element moving between frames without a user action. Rule: give late
+   content a box of its final size. Shipped footer moved y 474.4 to 510.4 (0.0021);
+   the same-size fallback gave 0 in 18 of 20 loads; a fallback twice as tall shifted the
+   other way, 582.4 to 510.4 (0.0043); `<Image>` with no size reserved nothing (footer
+   266.9 to 508.4, 0.0290). The early 0.0251 shift is unexplained. 3.10.7,
+   `probe-cls-output.txt`.
+8. INP = slowest interaction: input delay + processing + presentation delay. The 300 ms
+   loop gave 304 to 312 ms; after a yield the click took 16 ms or less, but the 300 ms
+   long task still ran and a second click 20 ms later waited 279 to 291 ms. Lower it by
+   splitting work into yielding pieces or removing it. 3.10.8, `probe-inp-output.txt`.
+9. Hedge: the run shows `/` at 580,634 raw bytes (9 scripts) and `/catalog` 695,619;
+   the reason for the base is not isolated in the text. The root layout's reporter added
+   10,232 raw bytes (10,414 in the lab). 3.10.5, `probe-html-output.txt`;
+   3.10.3, `probe-reporter-output.txt`.
+10. A bundler follows imports, so a Client Component pays for everything it imports.
+    `AddToCartForm.tsx` imported a value from `schema.ts`, which imports Zod: one
+    112,083-byte chunk. Moving the constant to `state.ts` cut `/catalog` from 695,619 to
+    583,662 bytes (111,957 fewer). 3.10.5, `probe-chunks-output.txt`; 3.10.9.
+11. Worth it for code a click or scroll may never reach (modal, chart, editor): the
+    panel chunk was requested only after the click, 756,511 to 588,233 bytes. Not when
+    open on load. In a Server Component `dynamic` split nothing (759,839 bytes, chunk at
+    once) and `ssr: false` failed the build. 3.10.9, `probe-less-js-output.txt`.
+12. A budget is a stated limit checked on every change: `budget.mjs` sums the script
+    bytes of a route's HTML and exits 1 over the limit; 650,000 is the author's choice
+    between 583,662 and 695,619. Gzip is nearer the wire (212,813 for `/catalog`).
+    3.10.4, `probe-lighthouse-output.txt`; 3.10.5.
+
+Quiz
+
+1. Resource load delay, 41 to 644 ms (3.10.6, `probe-lcp-output.txt`).
+2. 1, 1 and 1 request (before: 1, 3 and 5) (3.10.11, `probe-lab-b-output.txt`).
+3. Nothing split: 759,839 bytes against 756,511 static, chunk requested before the
+   click (3.10.9, `probe-less-js-output.txt`).
+4. `0hnoxtdczagsk.js`, 112,083 bytes; `/catalog` lost 111,957 bytes (3.10.5,
+   `probe-chunks-output.txt`).
+5. good, needs-improvement, poor; INP 312 is needs-improvement (3.10.2,
+   `rate-output.txt`).
+6. "`ssr: false` is not allowed with `next/dynamic` in Server Components. Please move it
+   into a Client Component." (3.10.9, `probe-less-js-output.txt`).
+7. 0 of 10: `onLCP` ignores untrusted events (`isTrusted`, line 213); a click is trusted
+   (3.10.3, `probe-reporter-output.txt`, `probe-attribution-output.txt`).
+8. Scripts 12 to 10; `_rsc` requests 6 to 4 (the two `/catalog` ones gone); the Zod
+   chunk no longer requested (3.10.9, `probe-less-js-output.txt`).
+9. before, after, lazy (readyState interactive, then complete, complete); `before` and
+   `after` had preload links; no `<script src>` for `before.js` in the HTML, a
+   `self.__next_s` queue entry instead (3.10.8, `probe-inp-output.txt`).
+
+## 2026-12-16 3.10.15 answer key
+
+Answers re-checked against the saved outputs; all matched the 3.10.14 entry. The section
+quotes `probe-vitals-output.txt` (unthrottled median 68 ms) and lists the 3.10.2 and
+3.10.6 prose "96 ms" as a conflict for the review pass. Further-reading paths are under
+`acme-orders/web-next/node_modules/next/dist/docs/01-app/` (checked to exist). Section
+is 956 prose words, over the 700 target, within the 1,000 cap; chapter 6,923.
+
+## 2026-12-16 Chapter 3.10 review fixes
+
+The author delegated every decision to the fix agent. Rules applied: teach only what a
+run shows; report both sides where run and docs disagree; no overstatement; word caps.
+
+1. Target (review item 1, M-5): the book states no LCP target (the Part plan's 2.8 s to
+   1.2 s). It was never reached and appears nowhere else; the lab ends with its measured
+   rows. The three "the plan's earlier figure" sentences were deleted from the book.
+2. One-sentence "Mistakes" and "Trade-off" lines in 3.10.4 to 3.10.9 (review item 2,
+   L-14): accepted as in 3.9 L-6. The 7,000-word cap leaves no room for a full
+   broken-code walkthrough per section; 3.10.3 and the clinic carry the full form.
+3. The 0.0251 shift (review item 3, M-2): print the saved evidence, hedged, claim no
+   cause. 3.10.11 now says state d gave 0.0251 in all 20 loads (10 per probe run,
+   `probe-lab-b-output*.txt`); 3.10.7 marks "the footer precedes `<main>`" as a guess,
+   untested, and the same-size fallback as the fix for the 0.0021 shift only. The
+   unsaved "5 and 3" counts were deleted.
+4. ex-prefetch and ex-cls (review item 4): accepted as verified by run output and diff,
+   as 3.10.15 states; no new test (a `node:test` over a browser run would be as flaky
+   as the 0.0251 count it would assert).
+5. M-1 resolved by a real run: `probe-hide.sh` (beacon variant, server log; the console
+   of a leaving page never reaches Playwright). With no click, a scripted hide gave LCP
+   in 0 of 10 loads while the pages were open; navigating away (real, trusted hide) gave
+   10 of 10; closing a page also finalizes LCP. A second tab and focus-emulation changes
+   did not hide a Playwright-driven tab (not in the book). The clinic and quiz 7 now
+   teach "the test reporter's faked hide is ignored", not a symptom a user meets.
+6. 296 tests (M-8): reproduced by putting the committed Lab A `perf.test.mts` (commit
+   8484143) back for one run (`examples/3.10/lab-gates.sh a`); outputs saved as
+   `lab-a-gates-output.txt` and `lab-b-gates-output.txt`.
+
+3.10.14 intended answers, changed by the fixes (the rest are unchanged):
+
+- Interview 8: "Roughly the slowest interaction"; the rest as before.
+- Interview 9: `/` 580,634 raw bytes in 9 scripts, cause not isolated; the lab reporter
+  added 10,414 bytes (10,232 in the fixture of 3.10.3).
+- Quiz 7 (question now says "with a scripted page hide ... what did a real hide do?"):
+  0 of 10 at a scripted hide, `onLCP` ignores untrusted events, a click is trusted, a
+  real hide gave 10 of 10 (3.10.3, 3.10.12, `probe-hide-output.txt`).
+- 3.10.2 unthrottled LCP median is 68 ms in the printed run (96 ms in the first run);
+  the 3.10.15 caveat about it was removed.
+- Hover with `prefetch={false}`: the shipped `link.md` (App Router) says never, on
+  entering the viewport or on hover; not run.
+
+## 2026-12-16 — Chapter 3.11 plan (course/plans/chapter-3.11.md, approved automatically)
+
+Section list (15, budget 6,510 prose words, Part plan 6,400, +1.7%, inside the 10% rule;
+hard cap 7,000): 3.11.1 why this matters (260); 3.11.2 self-hosting, `next start`,
+output tracing, `standalone` (500); 3.11.3 a container for it, the multi-stage Dockerfile
+(480); 3.11.4 configuration at build time and at run time (440); 3.11.5 secrets,
+`server-only`, taint, failing early (470); 3.11.6 security headers, `headers()` and
+Proxy (430); 3.11.7 Content Security Policy under Cache Components (510); 3.11.8 where
+the cache lives, `cacheMaxMemorySize` and `cacheHandlers` (450); 3.11.9 more than one
+instance, build ID, deployment ID, a reverse proxy (450); 3.11.10 guided lab A, build,
+standalone and the image (450); 3.11.11 guided lab B, headers, validated environment,
+`server-only` (460); 3.11.12 clinic (300); 3.11.13 exercises (190); 3.11.14 interview (12)
+and quiz (9), questions only (440); 3.11.15 summary, cheat sheet, answer key (680). Same
+shape as 3.9 and 3.10: eight core sections, two labs ("build and ship", then "secure and
+validate").
+
+1. Docker: `docker --version` is 29.9.3 and the client exists, but no daemon runs
+   (`failed to connect to the docker API at unix:///var/run/docker.sock`). A rootful
+   `dockerd --data-root ... --exec-root ... -H unix://<dir>/d.sock` started by hand in 3 s,
+   pulled `node:26.14.0-bookworm-slim` and `nginx:stable-alpine`, built the three-stage
+   image and ran it. Decision: the chapter uses real Docker builds and runs (not a
+   "linted and read" Dockerfile); the book says the daemon was started by hand, the probes
+   stop with one line and the `dockerd` command when `docker info` fails, and a reader
+   without Docker can follow the by-hand steps of 3.11.2 (same folder as the `runner`
+   stage). The sandbox's TLS interception makes `npm ci` fail inside a build
+   (`SELF_SIGNED_CERT_IN_CHAIN`); the Dockerfile has `ARG BASE_IMAGE` and the probe builds a
+   base image that trusts the egress CA only when `NODE_EXTRA_CA_CERTS` names a file
+   (GUIDE.md, not the book's main flow).
+2. Security headers go in `next.config.ts` through `headers()`, not in `proxy.ts` (the Part
+   plan row said Proxy). Runs: `headers()` reached a page, an API route, a `public` file,
+   a static chunk, the image URL, a 404 and the proxy's own `400` and `302`; a header set
+   in Proxy missed the chunk, the image URL (matcher, 3.8.3) and both early returns.
+   `proxy.ts` is unchanged by the chapter; Proxy is run in 3.11.6 as the alternative.
+3. CSP has no per-request nonce. The shipped Proxy recipe on this app (Cache Components,
+   `◐` routes) gave 26 scripts on `/catalog`, 14 with a nonce, 12 console violations and a
+   page that never became interactive; the shipped doc says PPR is incompatible with
+   nonce CSP. The lab policy is `script-src 'self' 'unsafe-inline'` through `headers()`
+   (0 violations on four pages), with its limits stated; `'self'` alone gives 14
+   inline-script violations; report-only shows them without blocking; `experimental.sri`
+   adds `integrity` attributes and leaves the inline violations (interactivity of that run
+   to be printed by the 3.11.7 writer). No number is claimed for the cost of dynamic
+   rendering.
+4. Base image pinned `node:26.14.0-bookworm-slim` through `ARG NODE_VERSION`: the floating
+   `node:26-bookworm-slim` is v26.15.0 on 2026-12-16, versions.md pins 26.14.0. Image 415 MB
+   against 1.22 GB for a single stage; `docker stop` 0.22 s exit 143 against 0.72 s exit 1
+   for `npm start`.
+5. `output: "standalone"` is 46 MB and 1,476 files with eleven packages against 378 MB of
+   `node_modules`. `next build --debug` prints no trace (7 extra lines: a redirect block):
+   the book reads `.next/*.nft.json`. A computed `readFile` path gives the Turbopack
+   warning "Dynamic filesystem access causes tracing of the whole project" and a standalone
+   folder that contains `app/`, `src/`, `test/`, `scripts/` and the lock file;
+   `outputFileTracingExcludes` removes three of them. No attempt produced an untraced
+   file, so the book does not claim one.
+6. `server-only` makes the build fail (two errors, import traces, "Pages Router" wording
+   quoted as misleading, no package installed); a plain `process.env.X` in a Client
+   Component builds and reads empty; `NEXT_PUBLIC_X` is inlined. The Part plan's "probed
+   `next build` failure when the secret leaks" is true only with `server-only`.
+7. `register` in `instrumentation.ts` that throws leaves the process running and every
+   request `500` (it does not exit): "fail fast" needs the health check. The lab's
+   `readEnv` is strict only when `APP_ENV=production`, so earlier probes and builds with no
+   variables keep working.
+8. `allowImportingTsExtensions` must be added to `web-next/tsconfig.json` when
+   `next.config.ts` imports a `.ts` file (TS5097 and a failed `next build` otherwise).
+9. Cache storage: `cacheMaxMemorySize: 0` stops `"use cache"` results being kept; a file
+   handler shared by two instances gives one value and a shared invalidation; the default
+   handler gives two values and a stale second instance; with only a `remote` handler the
+   `"use cache"` value differs per instance and the `"use cache: remote"` value is shared.
+   Redis and `refreshTags` against a real shared store are not run.
+10. nginx 1.30.9 did not delay a five-tick stream with default settings or with
+    `proxy_buffering off`; with `gzip on` the first byte took 1.507 s (direct 0.003 s) and
+    `X-Accel-Buffering: no` sent by Next.js through `headers()` brought it back to 0.007 s.
+    The 24 KB product page showed no difference. Next.js sends no such header itself.
+11. Terms added to the Part plan table (taught only in 3.11): image, container, layer,
+    multi-stage build, `.dockerignore`, `NEXT_PUBLIC_` variable, build-time vs run-time
+    configuration, Data Access Layer, taint, `register` (instrumentation), fail fast, HSTS,
+    `poweredByHeader`, Content Security Policy, nonce, `'unsafe-inline'`, report-only mode,
+    cache handler, soft tag, build ID, `deploymentId`, version skew, reverse proxy. The Part
+    plan's "1.10 env vars" prerequisite does not exist (1.10 is TypeScript foundations); 3.11.4
+    defines environment variables in one sentence and cross-references 1.12.7 and Chapter 4.8.
+12. Budget 6,510 against 6,400 (+1.7%); added files beyond the Part plan creates column:
+    `src/security/headers.ts`, `src/config/env.ts`, `src/config/serverEnv.ts`,
+    `instrumentation.ts`, `test/security.test.mts`, and the `tsconfig.json` option.
+13. Not verified and not to be taught as fact: HSTS handling in browsers (specification),
+    a Kubernetes rollout, the Server Actions decrypt failure between builds, `after()` draining,
+    `sharp` memory, Redis handlers, rootless or ARM Docker, taint beyond one string, SRI
+    interactivity (rerun), Windows. Lesson from the plan's own scratch: a doubled
+    `node_modules` (a `tar` exclude that did not match, then `cp -al` into an existing
+    folder) produced a broken `standalone` output; fixtures check `ls node_modules | wc -l`
+    (24) and that `node_modules/node_modules` does not exist.
+14. Ports for 3.11 probes start at 3501 (scratch used 3501 to 3524). Scratch runs left no
+    server, container or nginx running; the hand-started `dockerd` is stopped by pid.
+
+## 2026-12-16: Section 3.11.2 (Self-hosting: `next start`, output tracing and `standalone`)
+
+1. Fixture `examples/3.11/deploy-app/` (copy of `web-next` sources at the 3.10 state,
+   `node_modules` hard-linked with `cp -al`, 24 entries, no doubled `node_modules`). The
+   copied `test/` folder was replaced by one `test/smoke.test.mts` stand-in so
+   `npm run typecheck:examples` passes and a whole-project trace still has a `test/`
+   folder to sweep in. `variants/` and `trace-reader.mjs` belong to the fixture and are
+   hidden by the reader from the file lists.
+2. Where the run differed from the plan: `next-server.js.nft.json` lists 1,121 files
+   (plan 1,205); the computed-path route trace is 198 files and the standalone folder
+   1,566 files (plan 195 and 1,569); `outputFileTracingExcludes` removes three files
+   (the plan's count of ten came from the copied tests). The book prints the runs.
+3. `next build --debug` was not re-run, so the section makes no claim about it
+   (plan fact 4 stays a plan note). The effect of a missed file at run time and
+   `outputFileTracingIncludes` were not run.
+4. Probe commands print `$CHUNK` as a variable (chunk file names change between
+   builds); `.next` size is not printed (63 or 64 MB between runs).
+
+## 2026-12-16: Section 3.11.3 (A container for it: the multi-stage Dockerfile)
+
+1. The plan's "28 lines" Dockerfile is 27 lines (no `HEALTHCHECK`; the health check is
+   shown with `--health-cmd` only, so the Dockerfile instruction is marked not run).
+2. The one-stage image is 1,158 MB in this run against the plan's 1.22 GB. The shipped
+   probe keeps a `.dockerignore`, which the scratch may not have had; the difference was
+   not investigated, so the book prints this run's number.
+3. Memory figures from `docker stats` (77 to 87 MiB for both images) differ from the
+   plan (63 and 90 MiB); the book makes no memory claim. The `--read-only` run did not
+   print the plan's `Failed to update prerender cache` line; the book says "four error
+   lines" and prints what the run printed.
+4. The probe prints the Node.js version of the image (the host shell has Node 22.23.5,
+   not 26; the docker probes do not use the host Node).
+5. Docker runs need the daemon; `need_docker` stops with one line when it is missing.
+   The sandbox's TLS-intercepting proxy needs `acme-node-ca` through `ARG BASE_IMAGE`;
+   the failure without it is saved in the probe output.
+
+## 2026-12-16: Section 3.11.5 (Secrets: `server-only`, taint and failing early)
+
+1. The plan's "Data Access Layer" glossary row is not added: the row `data access layer`
+   exists (3.6.7, run in 3.8.9); 3.11.5 cross-references it and the DTO row (3.7.10).
+2. Plan fact 8 is corrected: with the variable set at build, a plain `process.env.X` in a
+   Client Component builds, and the server render writes the value into the prerendered
+   HTML; only the browser chunk is free of it. The book states the observed run and says
+   no browser was run.
+3. The shipped `instrumentation.md` ("must complete before the server is ready") and the
+   run (process alive, health 500) disagree; the book reports both and picks no side.
+
+## 2026-12-16: Section 3.11.7 (Content Security Policy under Cache Components)
+
+1. The CSP runs use five fixture variants under `examples/3.11/deploy-app/variants/csp/`
+   (`ns` Proxy nonce, `in`, `self`, `ro`, `sri`); the Proxy variant imports the rules
+   through the `@/src/auth/rules` alias because `next build` type-checks `variants/`.
+2. Nonces are counted in the served HTML, not the DOM (Chrome hides the attribute).
+3. The shipped guide ("PPR is incompatible with nonce-based CSP") and the run agree; the
+   book names no cost for giving up the static shell because none was measured.
+
+## 2026-12-16: Section 3.11.8 (Where the cache lives)
+
+1. The file-based cache handler is a fixture in `.cjs` (Next.js loads it by path) and is
+   labelled not production-grade; ports 3510 to 3512 are used (plan: 3511, 3512).
+2. Redis, `refreshTags` and `getExpiration` against a real shared store stay unverified and
+   are flagged in the section's version box.
+
+## 2026-12-16: Section 3.11.9 (More than one instance)
+
+1. Streaming through nginx is taught with a `compress: false` build as well as the
+   default build, because the default build showed no buffering with `gzip on`
+   (Next.js already compresses); the plan's single-case claim is replaced by the two
+   observed cases.
+2. The `x-deployment-id` mismatch is not taught as a server `307`: the `307` is the
+   `_rsc` redirect. The section says the server answers `200` and the browser decides.
+
+## 2026-12-16: Section 3.11.10 (Guided lab A)
+
+1. `scripts/probe.sh` against the lab build gives seven `ok` and three `FAIL`, not the
+   plan's six and four: the lab sets `poweredByHeader: false`, so `no X-Powered-By`
+   already passes. The section says so; Lab B turns the other three `ok`.
+2. The lab's probe lives at `examples/3.11/probe-lab-a.sh` (beside the other 3.11
+   probes and `probe-lib.sh`); `examples/3.11/lab/` holds the gate script and output.
+3. GUIDE.md gets the sandbox CA base image paragraph (`ARG BASE_IMAGE`, `acme-node-ca`)
+   flagged by the 3.11.3 writer.
+
+## 2026-12-16: Section 3.11.11 (Guided lab B)
+
+1. `readEnv` makes the two secrets optional unless `APP_ENV` is `production` (plan fact 10
+   had them always required): with no variable the lab still builds and starts, and the
+   failure run sets `APP_ENV=production`. A present but invalid value fails everywhere.
+2. The container step with `docker run -e ...` is not run in this section (Lab A already
+   ran the image; Lab B's probe uses `next start`, no Docker). The section says so.
+3. `test/security.test.mts` imports without the `.ts` extension, like the other tests, so
+   only `next.config.ts` needs `allowImportingTsExtensions`.
+4. Probe output is wrapped for display (`fold`, one `sed`) so code lines stay at 90
+   characters; the section says so.
+
+## 2026-12-16: Section 3.11.12 (Clinic)
+
+1. The clinic reuses the `deploy-app` fixture and its variants (`variants/csp/*`,
+   `variants/data`, `variants/standalone`) instead of copying them; `examples/3.11/clinic/`
+   holds only the new files (two route files and `debug.sh`).
+2. The four debugging commands are run against the `HOSTNAME=localhost` container with a
+   `--health-cmd`, because that container shows the point: health `healthy`, host `000`.
+3. Fix diffs are real `diff -u` output where files exist (cases 3 and 4) and hand-written
+   `docker run` diffs where the fix is a flag (cases 1 and 2).
+
+## 2026-12-16: Section 3.11.13 (Exercises)
+
+1. `ex-headers` is checked by a unit test on `headers()` of the exercise's own
+   `next.config.ts` (typed locally, since `next` is not installed beside `examples/`),
+   not on `acme-orders/web-next`; `run-all.sh` also builds the solution and prints the
+   real response header. `acme-orders` is never touched.
+2. `ex-env` checks the `<p>` of the HTML body. On the starter, the route is `◐` and the
+   same response's RSC payload held the run-time value; a headless Chrome page showed
+   the run-time value (one run, not saved). Reported in the progress log, no side taken.
+3. `ex-ignore`'s solution is the fixture's own `.dockerignore`; its starter keeps only
+   `*.log`.
+
+## 2026-12-16: 3.11.14 intended answers (for the 3.11.15 writer)
+
+Files are under `examples/3.11/`. All 21 were checked against the section text and the
+saved output. Hedges from the writers (3.11.4, 3.11.5, 3.11.9, 3.11.12, 3.11.13) must
+carry into the answers: no browser was run; the `<p>` of the HTML is the thing measured.
+
+Interview (3.11.14 numbering):
+
+1. Standalone (3.11.2, `probe-standalone-output.txt`): `public` and `.next/static` are not
+   in the folder (the shipped docs: a CDN should serve them); copy them in. Without the
+   copies, `/products/tea-01.jpg`, the chunk and `/_next/image` answered 404; pages and
+   `/api/health` 200 (the HTML only: no browser opened).
+2. Tracing (3.11.2, `probe-trace-output.txt`): literal 112 files, one data file; templated
+   114, three; computed 198 with "Dynamic filesystem access causes tracing of the whole
+   project" and `src`, `test`, `scripts` in the standalone folder. Fix: a literal path.
+3. Multi-stage (3.11.3, `probe-container-output.txt`): 1,158 MB against 415 MB; `runner`
+   copies only standalone, static, public. After one edit `npm ci` was `CACHED`
+   (package files copied before `COPY . .`). One stage keeps npm, sources, dev deps.
+4. Variables (3.11.4, `probe-env-output.txt`): a read in a prerendered render is the
+   build's (`build: build-a` twice; `env-probe.html` holds it); after `connection()` it
+   follows the process (`run-b`, `run-c`); `NEXT_PUBLIC_` is replaced at build (`label-a`
+   in 1 chunk) and public. Say HTML body only; the RSC payload was not measured here.
+5. `ARG` vs secret (3.11.4, same file): `ARG` value in 2 `docker history` lines, secret
+   mount 0, `/run/secrets` absent. The `ARG` stays in the image for anyone who can pull it.
+6. `server-only` vs taint (3.11.5, `probe-secrets-output.txt`): `server-only` fails the
+   build (2 errors, import trace); `tsc` exit 0, so only the build catches it (its message
+   says "Pages Router": misleading). Taint: build passed, 200, 0 occurrences in the HTML,
+   log `Error: Do not pass the payment key to the client.`; guards one original value.
+7. `register` (3.11.5 and 3.11.11, `probe-secrets-output.txt`, `probe-lab-b-output.txt`):
+   the error is logged, yet `process: alive` and `/api/health` 500 (the docs say `register`
+   completes before requests; the run differs, reported not explained). A health check
+   must restart it (Chapter 4.11). Valid values: `register: environment ok`, 200.
+8. `headers()` vs Proxy (3.11.6, `probe-headers-output.txt`): Proxy 4/4 on page, API,
+   `public`, `robots.txt`, 404; 0/4 on static chunk and image (matcher excludes them) and
+   the proxy's own `400` and `302` (return before the `set` line). `headers()` 4/4 on
+   all nine; `poweredByHeader: false` removes `X-Powered-By`.
+9. No nonce CSP (3.11.7, `probe-csp-output.txt`): the shell is prerendered before a
+   request, so it has no per-request nonce; 12 of 26 tags lacked one, 12 violations,
+   refresh dead, routes still `◐`. Cost of per-request rendering not measured. Report-only
+   logged 14 as `info`, blocked nothing, refresh worked. `'unsafe-inline'`: 0 violations
+   but an injected inline script is not stopped (no attack run).
+10. Cache (3.11.8, `probe-cache-output.txt`): in each process's memory; two instances give
+    two pids; after `revalidateTag` on A, B stayed stale (`22230@21:35:15.155`). File
+    handler: same stamp on both, both new after revalidate. `cacheMaxMemorySize: 0` turns
+    the in-memory cache off (three different times, one pid). Redis not run.
+11. IDs (3.11.9, `probe-instances-output.txt`): build ID random per build (21 chars) unless
+    `generateBuildId` (`abc1234` twice); `deploymentId` puts `?dpl=` on assets (22 in
+    `/catalog` HTML). Server never refused `old-one`: `200` with `?_rsc`. The `307` to
+    `?_rsc` is the `_rsc` validation redirect, also for the matching ID; not a skew proof.
+    The mismatch comparison is in the browser: not run.
+12. Stream (3.11.9, same file): default `compress`: `gzip on` changed nothing (ttfb
+    0.011 s). `compress: false` plus `gzip on` and a gzip client: 1.211 s, five ticks
+    together; `add_header` did not help (1.213 s); Next.js sending `X-Accel-Buffering: no`
+    restored 0.011 s and 0.3 s ticks. A 24 KB page hides it.
+
+Quiz:
+
+1. 1,476 files, eleven packages, 46,608 KB; against 24 entries and 378 MB (3.11.2,
+   `probe-standalone-output.txt`).
+2. `/products/tea-01.jpg`, `/_next/<chunk>`, `/_next/image?...` (3.11.2, same file).
+3. 1,158 MB and 415 MB; exit code 143 (0.2 s) (3.11.3, `probe-container-output.txt`).
+4. 360.51 MB without, 4.36 kB with; `.env.local` readable without (3.11.3).
+5. `build: build-a`, `public: label-a`, `request: run-b` (3.11.4, `probe-env-output.txt`).
+6. 5 of 9 with Proxy (page, API, `public`, `robots.txt`, 404); 9 of 9 with `headers()`
+   (3.11.6, `probe-headers-output.txt`).
+7. 12 with the nonce policy; 0 with `script-src 'self' 'unsafe-inline'` (3.11.7,
+   `probe-csp-output.txt`; the lab policy 0 on four pages in 3.11.11, `probe-lab-b-output.txt`).
+8. Three (three requests, three times; default and 1024 gave one) (3.11.8,
+   `probe-cache-output.txt`; the starter of `ex-cache` also gave 3, `exercises-output.txt`).
+9. 1.211 s with `gzip on` and `compress: false` and a gzip client; 0.011 s with
+   `X-Accel-Buffering: no` (3.11.9, `probe-instances-output.txt`).
+
+Not asked, but available to the answer key: read-only container (3.11.3, 3.11.12) answers
+200 with 4 matching log lines until two `tmpfs` mounts.
+
+## 2026-12-16: Chapter 3.11 review fixes
+
+Author delegated all decisions. Review: reviews/chapter-3.11.md; all 28 findings applied.
+
+1. H-1: teach what a browser shows. The HTML markup of a prerendered read keeps the build
+   value; the RSC payload of the same response and Chrome 158 (after hydration, React
+   error #418) show the run-time value. Saved in `examples/3.11/probe-env-browser-output.txt`
+   (two identical runs). The rule "frozen at build" is no longer taught for server reads.
+2. H-2: Exercise 1 is reworded to the HTML response (what `curl` gets) and keeps its
+   `check-env.mjs`; the version box and 3.11.4 say the starter already shows `run-b` in
+   Chrome. No Chrome check was added (it would need `PLAYWRIGHT_DIR` in the exercise).
+3. L-9: the list share of the answer key (36%) is accepted, as in 3.9.15 and 3.10.15.
+4. The "3.11.14 intended answers" entry above is superseded for answers 1, 3, 4, 5, 7, 9
+   and 12 and quiz answer 5: they now carry "HTML only: no browser opened" (1), "no
+   sources or dev dependencies" (3), the markup/RSC/Chrome statement (4, quiz 5), every
+   route answering 500 (7), "cost of per-request rendering not measured" (9) and the
+   shipped-guide disagreement about nginx buffering (12). 3.11.15 equals this list.
+5. New saved runs: `probe-env-browser.sh` (+ `browser-lines.mjs`, ports 3550, 3551) and an
+   extended `probe-secrets.sh` (routes and log order of a throwing `register`).
+6. Site tooling: `site/lib/markdown/highlight.ts` gained the `docker`, `diff` and `nginx`
+   grammars (the 3.11 fences failed the site test).
+7. Word budget: 6,976 prose words, 24 under the cap; no further additions to 3.11 without
+   cuts.
+
+
+## 2026-12-16 — Part 03 final review: decisions (delegated by the author)
+
+Source: reviews/part-03-final.md (1 High, 8 Medium, 13 Low). The author delegated every
+decision; these entries apply them.
+
+1. H-1 (3.6 lab arc): decided to RECORD the deviation, not to write content. Chapter 3.6
+   is at 6,998 of 7,000 words. Not delivered: `updateQuantity`, `checkoutOrder` with the
+   Part 02 checkout schema, `redirect('/cart/thanks')`, `CheckoutForm.tsx`, the
+   `useOptimistic` "Adding..." pill, `web-next/test/forms.test.mjs`, a real `/cart` page,
+   and the shared `web/src/domain/` reuse (`web-next` imports nothing from
+   `acme-orders/web`). Delivered: `addToCartAction`, `publishProductAction`, Zod used
+   directly, `test/cart.test.mts` and `publish.test.mts`. Part plan row 3.6 and the
+   section 6 domain sentences are amended (supersedes the 2026-12-10 note that the reuse
+   "is decided in the 3.6 lab"). `useOptimistic` in Next.js: no outline chapter fits
+   (2.8.5 teaches the hook; Part 09.9 is rendering strategies and budgets), so it is an
+   accepted gap (Part plan section 11).
+2. M-1: Part plan rows 3.6, 3.8-3.11, the budget table (actual words from
+   `node scripts/word-count.mjs`) and the term table (3.9-3.11 terms) amended to the
+   chapter plans' deviations. 3.9-3.11 end 9.0-9.2% above their 6,400 Part budget (chapter
+   plans 6,660, 6,560, 6,510): accepted deviation (L-10), inside the 10% rule and the
+   7,000 cap.
+3. M-2: "frozen at build" now carries a pointer to Section 3.11.4 ("HTML markup") in
+   3.4.7, 3.4.10, 3.4.15 and 3.7.15. Word counts after: 3.4 5,758; 3.7 6,985 (cap 6,986).
+4. M-3: `acme-orders/web-next/app/(backoffice)/page.tsx` is KEPT; no acme-orders code
+   changes. It resolves to `/` beside `app/page.tsx`, builds silently and is never
+   served (3.3.9 records the observation). 3.1.10 interview answer 6 now says a group
+   page for `/` beside `app/page.tsx` did not fail (Section 3.3.9).
+5. M-4: sources convention: Part 03 further-reading lists in 3.2.13, 3.3.14, 3.4.14 and
+   3.5.14 now say "not fetched" and that the links are those of the installed docs;
+   3.1.12 says "fetched on 2026-12-04 and not re-checked since".
+6. M-5 (Server Action `Origin` check, CSRF) and M-6 (`useRouter`, `usePathname`,
+   `useSearchParams`, `router.refresh()`, client Router Cache): accepted gaps, listed in
+   Part plan section 11. M-5 could be taught in Chapter 8.4; no outline chapter owns M-6.
+   No prose added.
+7. M-7 (Part 02 2.6.8 prints `calls: 2`, a clean run prints `calls: 1`): confirmed by the
+   review, NOT changed here; left OPEN for a Part 02 pass (re-paste the real output or
+   explain the change).
+8. M-8: `/home/user/FullStack-course-by-folder/node_modules/node_modules` (untracked,
+   git-ignored, dated 2026-12-12, breaks Part 02 React examples with "Invalid hook call")
+   was NOT deleted: not knowingly created in this session. The author can remove it with
+   `rm -rf /home/user/FullStack-course-by-folder/node_modules/node_modules`.
+9. Low: fixed L-1 (`readEnv` re-pointed to 3.11.5; rows `prerender; build-time render`
+   and `session lookup` added; `Permissions-Policy` stays at 3.11.13, the exercise that
+   defines it, 3.11.6 only lists it under "not run"), L-3, L-4, L-5, L-8, L-9, L-12.
+   Accepted (Part plan amended, no prose): L-2, L-6, L-7 (TanStack comparison, `next
+   build --webpack`, `viewport`), L-10, L-11, L-13.
+10. Part 03 is marked complete in course/progress.md; Next: Part 04 plan.

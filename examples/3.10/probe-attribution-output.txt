@@ -1,0 +1,40 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-12
+ATTR_JS: web-vitals@6.2.3 dist/web-vitals.attribution.iife.js (npm pack)
+$ grep -n isTrusted package/src/onLCP.ts
+213:        if (event.isTrusted && !isFinalized) {
+$ node attr.mjs http://localhost:3482/catalog/tea-01 5
+run 1 LCP 180
+  timeToFirstByte 15.3
+  resourceLoadDelay 58.3
+  resourceLoadDuration 85.6
+  elementRenderDelay 20.8
+  target html.W5Tdgq_className>body>div.shop>main>div>img
+  url http://localhost:3482/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75
+run 1 CLS 0.0021
+  largestShiftTarget html.W5Tdgq_className>body>div.shop>footer
+  largestShiftTime 646.3
+  largestShiftValue 0.0021
+  loadState complete
+run 2 LCP 80 = 8.6 + 45.6 + 10.9 + 14.9
+run 2 CLS 0.0021 shift at 622.4 ms
+run 3 LCP 72 = 6.7 + 46.8 + 2.9 + 15.6
+run 3 CLS 0.0021 shift at 629 ms
+run 4 LCP 68 = 6.8 + 28.6 + 6.4 + 26.2
+run 4 CLS 0.0021 shift at 614.7 ms
+run 5 LCP 64 = 5.3 + 31.5 + 3.5 + 23.7
+run 5 CLS 0.0021 shift at 623 ms
+$ mkdir -p src/perf
+$ cp ../variants/attribution/WebVitalsReporter.tsx src/perf/WebVitalsReporter.tsx
+$ cp ../variants/reporter/layout.tsx app/layout.tsx
+$ cp ../variants/attribution/next.config.ts next.config.ts
+build: passed
+$ node reporter.mjs http://localhost:3482/catalog 1 click
+run 1 load: {"name":"FCP","value":152,"attribution":"no field"}
+run 1 load: {"name":"TTFB","value":18,"attribution":"no field"}
+run 1 click: {"name":"LCP","value":152,"attribution":"no field"}
+run 1 hidden: {"name":"INP","value":8,"attribution":"no field"}
+run 1 hidden: {"name":"CLS","value":0,"attribution":"no field"}
+1 runs, phase load: FCP 1, TTFB 1
+1 runs, phase click: LCP 1
+1 runs, phase hidden: INP 1, CLS 1

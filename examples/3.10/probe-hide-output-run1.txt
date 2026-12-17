@@ -1,0 +1,9 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+build: passed (beacon variant)
+$ START_LINE=6 node hide.mjs http://localhost:3500/catalog 10 fake
+10 loads, no click, fake hide, pages still open: CLS 10, FCP 10, TTFB 10
+10 loads, no click, after the browser closed the pages: CLS 10, FCP 10, LCP 10, TTFB 10
+$ START_LINE=46 node hide.mjs http://localhost:3500/catalog 10 away
+10 loads, no click, away hide, pages still open: CLS 10, FCP 10, LCP 10, TTFB 10
+10 loads, no click, after the browser closed the pages: CLS 10, FCP 10, LCP 10, TTFB 10

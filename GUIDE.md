@@ -128,6 +128,26 @@ Chapter 3.9 uses four fixtures: `examples/3.9/meta-app`, `image-app`, `font-app`
 and dead-proxy cases do not. ImageMagick is needed only to re-run `make-images.sh`, and
 `bash examples/3.9/lab/gates.sh` prints the lab test totals.
 
+Chapter 3.10 probes (`examples/3.10/probe-*.sh`) build first and stop with one line if
+`CHROME_PATH` is not executable. They need Chrome, `PLAYWRIGHT_DIR` (as above), `curl` and
+network access to the npm registry: the Lighthouse probes install `lighthouse@13.8.0` into
+a temporary folder on each run and never into the project. `probe-lab-a.sh` works on the
+real `acme-orders/web-next` (it restores `app/layout.tsx` and removes `.next` on exit);
+the others use `examples/3.10/perf-app` (run `npm install` there first). Timings differ
+from machine to machine.
+
+Chapter 3.11 probes (`examples/3.11/probe-*.sh`) build `examples/3.11/deploy-app` (run
+`npm install` there first) or, for `probe-lab-a.sh`, the real `acme-orders/web-next`
+(it restores `next.config.ts` and removes `.next`, `.env.local`, its containers and its
+images on exit). The container probes need a running Docker daemon and stop with one
+line when `docker info` fails. In the sandbox that wrote the book, an egress proxy
+re-signs TLS, so `npm ci` inside a build fails with `SELF_SIGNED_CERT_IN_CHAIN`. The
+probes then build a base image (`acme-node-ca`: the node image plus the certificate in
+`NODE_EXTRA_CA_CERTS`) and pass it with `--build-arg BASE_IMAGE=acme-node-ca`; the
+Dockerfiles take it through `ARG BASE_IMAGE`. On a normal machine the variable is
+unset, the probes use `node:26.14.0-bookworm-slim` and your own `docker build` needs no
+argument.
+
 Type-check all examples (except `broken/`):
 
 ```bash

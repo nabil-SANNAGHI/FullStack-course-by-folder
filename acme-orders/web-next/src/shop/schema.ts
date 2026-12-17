@@ -20,5 +20,3 @@ export type AddToCartState =
   | { status: "invalid"; values: Values; errors: FieldErrors }
   | { status: "refused"; reason: string }
   | { status: "added"; sku: string; quantity: number };
-
-export const initialAddToCartState: AddToCartState = { status: "idle" };

@@ -1,0 +1,128 @@
+machine: 4 cores, Node.js v26.14.0, Docker 29.9.3
+date: 2026-12-16
+# sandbox only: base image = acme-node-ca (node image plus the egress proxy's CA)
+
+## Case 1: HOSTNAME=localhost
+1. what the server says
+$ docker logs acme-clinic-c1 2>&1 | head -n 6
+▲ Next.js 16.4.6
+- Local:         http://localhost:3000
+- Network:       http://localhost:3000
+✓ Ready in <ms>
+✓ Running next.config took <ms>
+2. what answers inside the container
+$ docker exec acme-clinic-c1 node -e 'fetch("http://127.0.0.1:3000/api/health")...
+200
+3. what Docker thinks
+$ docker inspect --format '{{.State.Health.Status}}' acme-clinic-c1
+healthy
+4. what the host sees
+$ curl -sI --max-time 3 localhost:3530/api/health; echo "exit code: $?"
+exit code: 56
+(host, status only)
+000
+(fix: no HOSTNAME override, the image sets 0.0.0.0)
+host:
+200
+inside:
+200
+health: healthy
+
+## Case 2: --read-only without tmpfs
+catalog: 200
+image:   200
+$ docker logs acme-clinic-c1 2>&1 | grep -c -E "ENOENT|Failed|unhandled"
+4
+  code: 'ENOENT',
+⨯ Failed to write image to cache <key> Error: EN
+⨯ unhandledRejection: Error: ENOENT: no such file or directory, mkdir '/app/.next/cach
+(fix: two --tmpfs mounts)
+catalog: 200
+image:   200
+$ docker logs acme-clinic-c1 2>&1 | grep -c -E "ENOENT|Failed|unhandled"
+0
+
+## Case 3: a computed readFile path
+$ npm run build   (computed-route.ts)
+Turbopack build encountered 1 warning:
+./app/api/terms/route.ts:9:31
+Warning: Dynamic filesystem access causes tracing of the whole project
+   7 | export async function GET(): Promise<Response> {
+   8 |   const parts = (process.env.TERMS_PARTS ?? "data/terms.txt").split("/");
+>  9 |   const text = await readFile(path.join(process.cwd(), ...parts), "utf8");
+     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |   return new Response(text);
+  11 | }
+  12 |
+keys: files, fileHashes, symlinks, version, entryHash
+files: 241
+data files: privacy.txt, returns.txt, terms.txt
+standalone files: 1568
+standalone top level:
+  Dockerfile app data next.config.ts package-lock.json
+  package.json proxy.ts public scripts server.js
+  src test tsconfig.json tsconfig.tsbuildinfo
+$ diff -u computed-route.ts literal-route.ts   (code lines only)
+-  const parts = (process.env.TERMS_PARTS ?? "data/terms.txt").split("/");
+-  const text = await readFile(path.join(process.cwd(), ...parts), "utf8");
++  const text = await readFile(path.join(process.cwd(), "data", "terms.txt"), "utf8");
+$ npm run build   (literal-route.ts)
+keys: files, fileHashes, symlinks, version, entryHash
+files: 112
+data files: terms.txt
+standalone files: 1490
+standalone top level:
+  data package.json server.js
+
+## Case 4: a nonce CSP on the Cache Components app
+$ diff -u proxy.ts proxy.nonce.ts   (code lines only)
+-  return NextResponse.next({ request: { headers } });
++  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
++  const policy = [
++    "default-src 'self'",
++    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
++    `style-src 'self' 'nonce-${nonce}'`,
++    "img-src 'self' blob: data:",
++    "font-src 'self'",
++    "object-src 'none'",
++    "base-uri 'self'",
++    "form-action 'self'",
++    "frame-ancestors 'none'",
++  ].join("; ");
++  headers.set("x-nonce", nonce);
++  headers.set("Content-Security-Policy", policy);
++  const response = NextResponse.next({ request: { headers } });
++  response.headers.set("Content-Security-Policy", policy);
++  return response;
+├ ◐ /catalog                                       1m      1h
+$ node csp.mjs http://localhost:3529 /catalog
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=0 console[error=12] events=12 refresh=no update after 3 s
+$ diff -u proxy.nonce.ts proxy.ts   (the fix, part 1: Proxy goes back)
+-  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+-  const policy = [
+-    "default-src 'self'",
+-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
+-    `style-src 'self' 'nonce-${nonce}'`,
+-    "img-src 'self' blob: data:",
+-    "font-src 'self'",
+-    "object-src 'none'",
+-    "base-uri 'self'",
+-    "form-action 'self'",
+-    "frame-ancestors 'none'",
+-  ].join("; ");
+-  headers.set("x-nonce", nonce);
+-  headers.set("Content-Security-Policy", policy);
+-  const response = NextResponse.next({ request: { headers } });
+-  response.headers.set("Content-Security-Policy", policy);
+-  return response;
++  return NextResponse.next({ request: { headers } });
+$ diff -u next.config.ts next.config.fixed.ts   (part 2, grep script-src/headers)
++  "script-src 'self' 'unsafe-inline'",
++  async headers() {
++    const headers = [{ key: "Content-Security-Policy", value: policy }];
++    return [{ source: "/:path*", headers }];
+├ ◐ /catalog                                       1m      1h
+$ node csp.mjs http://localhost:3529 /catalog
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=0 console[none] events=0 refresh=works

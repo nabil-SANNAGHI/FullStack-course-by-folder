@@ -1,0 +1,210 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+next: 16.4.6
+lighthouse: 13.8.0
+=== 1a. before: schema.ts holds the constant, refresh calls fetch itself
+$ node $D/route-bytes.mjs http://localhost:3497 / /cart /catalog/tea-01 /catalog
+/: 9 scripts, 591048 raw, 182899 gzip
+/cart: 10 scripts, 591440 raw, 183181 gzip
+/catalog/tea-01: 11 scripts, 606399 raw, 188807 gzip
+/catalog: 12 scripts, 706033 raw, 216331 gzip
+$ find .next/static/chunks -type f | wc -l
+16
+$ find .next/static/chunks -type f -exec cat {} + | wc -c
+737280
+$ grep -l ZodError .next/static/chunks/*.js | xargs wc -c
+112083 0hnoxtdczagsk.js
+$ node $D/cls-runs.mjs $P 12
+12 loads, unthrottled: CLS value -> loads
+  0.0021: 12
+  12 loads, shifts at 615 to 632 ms:
+    0.0021 FOOTER y 474.4 to 510.4
+$ node $D/cls-runs.mjs $P 12 --slow
+12 loads, throttled: CLS value -> loads
+  0.0021: 12
+  12 loads, shifts at 759 to 806 ms:
+    0.0021 FOOTER y 474.4 to 510.4
+$ lighthouse http://localhost:3497/catalog --throttling-method=devtools (5 runs)
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: score 0.89 LCP 1299 ms TBT 431 ms CLS 0
+run 2: score 0.91 LCP 1279 ms TBT 377 ms CLS 0
+run 3: score 0.91 LCP 1297 ms TBT 383 ms CLS 0
+run 4: score 0.91 LCP 1266 ms TBT 364 ms CLS 0
+run 5: score 0.93 LCP 1263 ms TBT 309 ms CLS 0
+score: median 0.91, range 0.89 to 0.93
+lcp: median 1279, range 1263 to 1299
+tbt: median 377, range 309 to 431
+cls: median 0, range 0 to 0
+weight: 248685, 248684, 248685, 248682, 248682 bytes, median 248684
+=== 1b. before, with a render counter
+$ node $D/clicks.mjs $CAT_URL 1 2 3
+1 clicks: 1 requests (fetch), renders 1 on load, 3 after
+2 clicks: 3 requests (fetch+other), renders 1 on load, 4 after
+3 clicks: 5 requests (fetch+other), renders 1 on load, 4 after
+=== 2a. after: state.ts, singleFlight, the fallback reserves the second line
+$ node $D/route-bytes.mjs http://localhost:3497 / /cart /catalog/tea-01 /catalog
+/: 9 scripts, 591048 raw, 182899 gzip
+/cart: 10 scripts, 591440 raw, 183181 gzip
+/catalog/tea-01: 11 scripts, 606399 raw, 188807 gzip
+/catalog: 11 scripts, 594152 raw, 184436 gzip
+$ find .next/static/chunks -type f | wc -l
+16
+$ find .next/static/chunks -type f -exec cat {} + | wc -c
+730814
+$ grep -l ZodError .next/static/chunks/*.js | xargs wc -c
+106222 0qgov2rx1buv-.js
+$ node $D/cls-runs.mjs $P 12
+12 loads, unthrottled: CLS value -> loads
+  0.0000: 11
+  0.0251: 1
+  11 loads:
+    no shift
+  1 loads, shifts at 369 to 369 ms:
+    0.0251 FOOTER y 85.0 to 510.4
+$ node $D/cls-runs.mjs $P 12 --slow
+12 loads, throttled: CLS value -> loads
+  0.0000: 12
+  12 loads:
+    no shift
+$ lighthouse http://localhost:3497/catalog --throttling-method=devtools (5 runs)
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: score 0.9 LCP 1309 ms TBT 413 ms CLS 0
+run 2: score 0.93 LCP 1290 ms TBT 327 ms CLS 0
+run 3: score 0.94 LCP 1270 ms TBT 281 ms CLS 0
+run 4: score 0.92 LCP 1272 ms TBT 336 ms CLS 0
+run 5: score 0.92 LCP 1254 ms TBT 329 ms CLS 0
+score: median 0.92, range 0.9 to 0.94
+lcp: median 1272, range 1254 to 1309
+tbt: median 329, range 281 to 413
+cls: median 0, range 0 to 0
+weight: 216303, 216305, 216307, 216308, 216310 bytes, median 216307
+=== 2b. after, with a render counter
+$ node $D/clicks.mjs $CAT_URL 1 2 3
+1 clicks: 1 requests (fetch), renders 1 on load, 3 after
+2 clicks: 1 requests (fetch), renders 1 on load, 3 after
+3 clicks: 1 requests (fetch), renders 1 on load, 3 after
+=== 3. the LCP flow on the product page
+=== state b
+$ curl -s $P | grep -o "<link rel=\"preload\" as=\"image\"" | wc -l
+1
+$ curl -s -o /dev/null -w "%{time_starttransfer} %{time_total}\n" $P
+0.006539 0.619397
+$ node $D/vitals.mjs $P 5 --slow
+run 1: TTFB 153 FCP 500 LCP 500 (IMG, good) CLS 0.0000 (good)
+run 2: TTFB 152 FCP 500 LCP 500 (IMG, good) CLS 0.0000 (good)
+run 3: TTFB 152 FCP 496 LCP 496 (IMG, good) CLS 0.0000 (good)
+run 4: TTFB 164 FCP 512 LCP 512 (IMG, good) CLS 0.0000 (good)
+run 5: TTFB 152 FCP 504 LCP 504 (IMG, good) CLS 0.0000 (good)
+5 runs, throttled: LCP median 500 ms, min 496, max 512
+$ node $D/vitals.mjs $P 5
+run 1: TTFB 10 FCP 84 LCP 84 (IMG, good) CLS 0.0000 (good)
+run 2: TTFB 10 FCP 76 LCP 76 (IMG, good) CLS 0.0000 (good)
+run 3: TTFB 15 FCP 84 LCP 376 (IMG, good) CLS 0.0251 (good)
+run 4: TTFB 15 FCP 76 LCP 104 (IMG, good) CLS 0.0251 (good)
+run 5: TTFB 7 FCP 68 LCP 72 (IMG, good) CLS 0.0000 (good)
+5 runs, unthrottled: LCP median 84 ms, min 72, max 376
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=devtools (3 runs)
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.92, range 0.9 to 0.94
+lcp: median 1390, range 1361 to 1396
+tbt: median 334, range 274 to 399
+cls: median 0, range 0 to 0
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=simulate (3 runs)
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.99, range 0.99 to 0.99
+lcp: median 923, range 912 to 1405
+tbt: median 105, range 99 to 129
+cls: median 0, range 0 to 0.0251
+=== state c
+$ curl -s $P | grep -o "<link rel=\"preload\" as=\"image\"" | wc -l
+0
+$ curl -s -o /dev/null -w "%{time_starttransfer} %{time_total}\n" $P
+0.006222 0.614074
+$ node $D/vitals.mjs $P 5 --slow
+run 1: TTFB 153 FCP 500 LCP 980 (IMG, good) CLS 0.0000 (good)
+run 2: TTFB 152 FCP 508 LCP 1020 (IMG, good) CLS 0.0000 (good)
+run 3: TTFB 152 FCP 492 LCP 996 (IMG, good) CLS 0.0000 (good)
+run 4: TTFB 153 FCP 488 LCP 988 (IMG, good) CLS 0.0000 (good)
+run 5: TTFB 153 FCP 492 LCP 996 (IMG, good) CLS 0.0000 (good)
+5 runs, throttled: LCP median 996 ms, min 980, max 1020
+$ node $D/vitals.mjs $P 5
+run 1: TTFB 9 FCP 68 LCP 128 (IMG, good) CLS 0.0251 (good)
+run 2: TTFB 9 FCP 76 LCP 148 (IMG, good) CLS 0.0000 (good)
+run 3: TTFB 7 FCP 72 LCP 76 (IMG, good) CLS 0.0000 (good)
+run 4: TTFB 7 FCP 88 LCP 116 (IMG, good) CLS 0.0000 (good)
+run 5: TTFB 10 FCP 80 LCP 148 (IMG, good) CLS 0.0000 (good)
+5 runs, unthrottled: LCP median 128 ms, min 76, max 148
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=devtools (3 runs)
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.89, range 0.87 to 0.9
+lcp: median 2646, range 2629 to 2701
+tbt: median 333, range 302 to 376
+cls: median 0, range 0 to 0
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=simulate (3 runs)
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.98, range 0.97 to 0.99
+lcp: median 1672, range 1649 to 1872
+tbt: median 163, range 105 to 188
+cls: median 0, range 0 to 0.0251
+=== state d
+$ curl -s $P | grep -o "<link rel=\"preload\" as=\"image\"" | wc -l
+1
+$ curl -s -o /dev/null -w "%{time_starttransfer} %{time_total}\n" $P
+0.019808 0.613103
+$ node $D/vitals.mjs $P 5 --slow
+run 1: TTFB 153 FCP 504 LCP 1004 (IMG, good) CLS 0.0251 (good)
+run 2: TTFB 152 FCP 480 LCP 972 (IMG, good) CLS 0.0251 (good)
+run 3: TTFB 152 FCP 472 LCP 968 (IMG, good) CLS 0.0251 (good)
+run 4: TTFB 153 FCP 476 LCP 988 (IMG, good) CLS 0.0251 (good)
+run 5: TTFB 152 FCP 492 LCP 996 (IMG, good) CLS 0.0251 (good)
+5 runs, throttled: LCP median 988 ms, min 968, max 1004
+$ node $D/vitals.mjs $P 5
+run 1: TTFB 16 FCP 60 LCP 644 (IMG, good) CLS 0.0251 (good)
+run 2: TTFB 14 FCP 72 LCP 636 (IMG, good) CLS 0.0251 (good)
+run 3: TTFB 14 FCP 64 LCP 636 (IMG, good) CLS 0.0251 (good)
+run 4: TTFB 19 FCP 68 LCP 644 (IMG, good) CLS 0.0251 (good)
+run 5: TTFB 10 FCP 60 LCP 632 (IMG, good) CLS 0.0251 (good)
+5 runs, unthrottled: LCP median 636 ms, min 632, max 644
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=devtools (3 runs)
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.94, range 0.93 to 0.96
+lcp: median 1380, range 1367 to 1385
+tbt: median 268, range 230 to 292
+cls: median 0, range 0 to 0
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=simulate (3 runs)
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.98, range 0.98 to 0.99
+lcp: median 1853, range 1804 to 1897
+tbt: median 133, range 68 to 154
+cls: median 0.0251, range 0.0251 to 0.0251
+=== state e
+$ curl -s $P | grep -o "<link rel=\"preload\" as=\"image\"" | wc -l
+1
+$ curl -s -o /dev/null -w "%{time_starttransfer} %{time_total}\n" $P
+0.006752 0.614769
+$ node $D/vitals.mjs $P 5 --slow
+run 1: TTFB 154 FCP 496 LCP 496 (IMG, good) CLS 0.0000 (good)
+run 2: TTFB 153 FCP 500 LCP 500 (IMG, good) CLS 0.0000 (good)
+run 3: TTFB 152 FCP 484 LCP 484 (IMG, good) CLS 0.0000 (good)
+run 4: TTFB 152 FCP 488 LCP 488 (IMG, good) CLS 0.0000 (good)
+run 5: TTFB 152 FCP 496 LCP 496 (IMG, good) CLS 0.0000 (good)
+5 runs, throttled: LCP median 496 ms, min 484, max 500
+$ node $D/vitals.mjs $P 5
+run 1: TTFB 8 FCP 72 LCP 72 (IMG, good) CLS 0.0000 (good)
+run 2: TTFB 10 FCP 76 LCP 76 (IMG, good) CLS 0.0000 (good)
+run 3: TTFB 7 FCP 72 LCP 72 (IMG, good) CLS 0.0000 (good)
+run 4: TTFB 10 FCP 76 LCP 76 (IMG, good) CLS 0.0000 (good)
+run 5: TTFB 6 FCP 80 LCP 88 (IMG, good) CLS 0.0000 (good)
+5 runs, unthrottled: LCP median 76 ms, min 72, max 88
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=devtools (3 runs)
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.93, range 0.93 to 0.95
+lcp: median 1384, range 1377 to 1405
+tbt: median 303, range 258 to 326
+cls: median 0, range 0 to 0
+$ lighthouse http://localhost:3497/catalog/tea-01 --throttling-method=simulate (3 runs)
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+score: median 0.99, range 0.99 to 0.99
+lcp: median 909, range 908 to 912
+tbt: median 130, range 111 to 133
+cls: median 0, range 0 to 0

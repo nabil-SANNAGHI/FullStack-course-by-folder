@@ -1,0 +1,93 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+
+## nonce in proxy.ts (the shipped recipe)
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ◐ /sign-in
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-
+/catalog HTML: 26 script tags, 14 with nonce, 0 with integrity
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=0 console[error=12] events=12 refresh=no update after 3 s
+  first: Loading the script 'http://localhost:3509/_next/static/chunks/1pcw6gskne7pf.js' violates the following Content Security Policy directive: "script-src 
+/catalog/tea-01 status=200 scripts=32 nonce=0 integrity=0 console[error=14] events=14 refresh=n/a
+  first: Loading the script 'http://localhost:3509/_next/static/chunks/1pcw6gskne7pf.js' violates the following Content Security Policy directive: "script-src 
+/cart status=200 scripts=23 nonce=0 integrity=0 console[error=11] events=11 refresh=n/a
+  first: Loading the script 'http://localhost:3509/_next/static/chunks/1pcw6gskne7pf.js' violates the following Content Security Policy directive: "script-src 
+/sign-in status=200 scripts=21 nonce=0 integrity=0 console[error=10] events=10 refresh=n/a
+  first: Loading the script 'http://localhost:3509/_next/static/chunks/1pcw6gskne7pf.js' violates the following Content Security Policy directive: "script-src 
+
+## headers(): script-src 'self' 'unsafe-inline'
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ◐ /sign-in
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe
+/catalog HTML: 26 script tags, 0 with nonce, 0 with integrity
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=0 console[none] events=0 refresh=works
+/catalog/tea-01 status=200 scripts=33 nonce=0 integrity=0 console[none] events=0 refresh=n/a
+/cart status=200 scripts=24 nonce=0 integrity=0 console[none] events=0 refresh=n/a
+/sign-in status=200 scripts=21 nonce=0 integrity=0 console[none] events=0 refresh=n/a
+
+## headers(): script-src 'self'
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ◐ /sign-in
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-
+/catalog HTML: 26 script tags, 0 with nonce, 0 with integrity
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=0 console[error=14] events=14 refresh=no update after 3 s
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/catalog/tea-01 status=200 scripts=32 nonce=0 integrity=0 console[error=19] events=19 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/cart status=200 scripts=23 nonce=0 integrity=0 console[error=12] events=12 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/sign-in status=200 scripts=21 nonce=0 integrity=0 console[error=11] events=11 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+
+## headers(): Content-Security-Policy-Report-Only, script-src 'self'
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ◐ /sign-in
+Content-Security-Policy-Report-Only: default-src 'self'; script-src 's
+/catalog HTML: 26 script tags, 0 with nonce, 0 with integrity
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=0 console[info=14] events=14 refresh=works
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/catalog/tea-01 status=200 scripts=33 nonce=0 integrity=0 console[info=19] events=19 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/cart status=200 scripts=24 nonce=0 integrity=0 console[info=12] events=12 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/sign-in status=200 scripts=21 nonce=0 integrity=0 console[info=11] events=11 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+
+## experimental.sri sha256 and script-src 'self'
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ◐ /sign-in
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-
+/catalog HTML: 26 script tags, 0 with nonce, 8 with integrity
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=8 console[error=14] events=14 refresh=no update after 3 s
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/catalog/tea-01 status=200 scripts=32 nonce=0 integrity=8 console[error=19] events=19 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/cart status=200 scripts=23 nonce=0 integrity=8 console[error=12] events=12 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha
+/sign-in status=200 scripts=21 nonce=0 integrity=8 console[error=11] events=11 refresh=n/a
+  first: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha

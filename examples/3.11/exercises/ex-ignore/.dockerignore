@@ -1,0 +1,4 @@
+# file: examples/3.11/exercises/ex-ignore/.dockerignore
+# Starter: only log files are left out. Cut the build context under 10 kB and keep
+# .env.local out of it (Section 3.11.3).
+*.log

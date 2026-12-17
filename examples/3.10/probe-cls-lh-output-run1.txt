@@ -1,0 +1,38 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+lighthouse: 13.8.0
+=== shipped: one-line fallback
+--- lighthouse simulate, 5 runs
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: CLS 0.0021
+run 2: CLS 0.0021
+run 3: CLS 0.0251
+run 4: CLS 0.0021
+run 5: CLS 0.0251
+cls: median 0.0021, range 0.0021 to 0.0251
+--- lighthouse devtools, 5 runs
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: CLS 0
+run 2: CLS 0
+run 3: CLS 0
+run 4: CLS 0
+run 5: CLS 0
+cls: median 0, range 0 to 0
+$ cp ../variants/cls-fix/page.tsx 'app/(shop)/catalog/[sku]/page.tsx'
+=== fallback that reserves the second line
+--- lighthouse simulate, 5 runs
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: CLS 0.0251
+run 2: CLS 0.0251
+run 3: CLS 0
+run 4: CLS 0.0251
+run 5: CLS 0
+cls: median 0.0251, range 0 to 0.0251
+--- lighthouse devtools, 5 runs
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+run 1: CLS 0
+run 2: CLS 0
+run 3: CLS 0
+run 4: CLS 0
+run 5: CLS 0
+cls: median 0, range 0 to 0

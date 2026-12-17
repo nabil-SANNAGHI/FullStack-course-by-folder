@@ -1,0 +1,7 @@
+$ node scripts/check-book.mjs
+check-book: 470 files checked, no problems.
+$ node scripts/check-refs.mjs
+check-refs: 2932 reference(s), 0 broken, 134 forward.
+$ npm run typecheck:examples
+typecheck-examples: examples/tsconfig.json: ok
+typecheck-examples: examples/tsconfig.react.json: ok

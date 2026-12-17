@@ -11,7 +11,7 @@ import { visit } from "unist-util-visit";
 
 const LANGS = [
   "tsx", "typescript", "javascript", "json", "bash", "css", "html", "sql", "yaml",
-  "markdown",
+  "markdown", "docker", "diff", "nginx",
 ] as const;
 
 // Book fence tag -> Shiki language. "text", "diagram" and "mermaid" stay plain.
@@ -33,6 +33,9 @@ const ALIASES: Record<string, string> = {
   yml: "yaml",
   markdown: "markdown",
   md: "markdown",
+  dockerfile: "docker",
+  diff: "diff",
+  nginx: "nginx",
 };
 const PLAIN = new Set(["", "text", "diagram", "mermaid", "plaintext"]);
 

@@ -1,0 +1,49 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-13
+$ npm run build
+Route (app)                                Revalidate  Expire
+┌ ◐ /
+├ ◐ /_not-found
+├ ƒ /api/health
+├ ƒ /api/orders
+├ ○ /api/products                                  1m      1h
+├ ƒ /api/products/[sku]
+├ ◐ /backoffice
+├ ◐ /backoffice/publish
+├ ◐ /cart
+├ ◐ /catalog                                       1m      1h
+├   /catalog/[sku]
+│ └ ◐ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+├ ○ /robots.txt
+├ ◐ /sign-in
+├ ƒ /sitemap.xml
+└ ◐ /staff/orders
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+$ curl -s -D - -o /dev/null localhost:3485/catalog/tea-01 | grep -iE '^(x-nextjs|cache)'
+x-nextjs-stale-time: 300
+x-nextjs-prerender: 1
+x-nextjs-postponed: 1
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+$ node html-stream.mjs http://localhost:3485/catalog/tea-01
+status 200, 24723 bytes in 17 chunks
+chunk 4, 12 ms: <h1>Green tea</h1>
+chunk 4, 12 ms: rel="preload" as="image"
+chunk 4, 12 ms: data-availability="loading"
+chunk 15, 602 ms: In stock
+$ curl -s -H 'Accept-Encoding: identity' localhost:3485/catalog | wc -c
+19257
+$ curl -s -H 'Accept-Encoding: gzip' localhost:3485/catalog | wc -c
+6997
+$ node route-bytes.mjs http://localhost:3485 / /cart /catalog/tea-01 /catalog
+/: 9 scripts, 580634 raw, 179378 gzip
+/cart: 10 scripts, 581026 raw, 179660 gzip
+/catalog/tea-01: 11 scripts, 595985 raw, 185286 gzip
+/catalog: 12 scripts, 695619 raw, 212813 gzip

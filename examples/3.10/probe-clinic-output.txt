@@ -1,0 +1,52 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+lighthouse: 13.8.0
+=== 1. the catalog got heavier: Zod in a Client Component's chunk
+$ grep -l ZodError .next/static/chunks/*.js | xargs wc -c
+112083 .next/static/chunks/0hnoxtdczagsk.js
+$ node budget.mjs http://localhost:3498 /catalog 650000; echo "exit code: $?"
+/catalog: 695619 bytes, budget 650000: OVER
+exit code: 1
+=== 4a. two clicks in one tick, before
+$ node clicks.mjs http://localhost:3498/catalog 1 2 3 | sed 's/, renders.*//'
+1 clicks: 1 requests (fetch)
+2 clicks: 3 requests (fetch+other)
+3 clicks: 5 requests (fetch+other)
+$ cp ../variants/zod-split/state.ts src/shop/state.ts
+$ cp ../variants/zod-split/AddToCartForm.tsx app/\(shop\)/catalog/_components/
+$ mkdir -p src/perf
+$ cp ../clinic/singleFlight.ts src/perf/singleFlight.ts
+$ cp ../clinic/LiveCatalog.tsx src/ui/LiveCatalog.tsx
+=== 1b. after moving the constant
+$ grep -l ZodError .next/static/chunks/*.js | xargs wc -c
+106222 .next/static/chunks/0vthuvgkmqe3-.js
+$ node budget.mjs http://localhost:3498 /catalog 650000; echo "exit code: $?"
+/catalog: 583738 bytes, budget 650000: within
+exit code: 0
+=== 4b. after single-flight
+$ node clicks.mjs http://localhost:3498/catalog 1 2 3 | sed 's/, renders.*//'
+1 clicks: 1 requests (fetch)
+2 clicks: 1 requests (fetch)
+3 clicks: 1 requests (fetch)
+=== 2. scores: the same page, three runs per method
+$ lighthouse http://localhost:3498/catalog/tea-01 --throttling-method=simulate (3 runs)
+run 1: score 0.96 LCP 1723 ms TBT 230 ms CLS 0.0021
+run 2: score 0.99 LCP 909 ms TBT 140 ms CLS 0.0021
+run 3: score 0.99 LCP 1816 ms TBT 74 ms CLS 0.0251
+score: median 0.99, range 0.96 to 0.99
+$ lighthouse http://localhost:3498/catalog/tea-01 --throttling-method=devtools (3 runs)
+run 1: score 0.95 LCP 1373 ms TBT 261 ms CLS 0
+run 2: score 0.94 LCP 1351 ms TBT 292 ms CLS 0
+run 3: score 0.93 LCP 1365 ms TBT 300 ms CLS 0
+score: median 0.94, range 0.93 to 0.95
+=== 3. the reporter prints no LCP until an input
+$ cp ../variants/reporter/WebVitalsReporter.tsx src/perf/WebVitalsReporter.tsx
+$ cp ../variants/reporter/layout.tsx app/layout.tsx
+$ node reporter.mjs http://localhost:3498/catalog 5 noclick | grep phase
+5 runs, phase load: FCP 5, TTFB 5
+5 runs, phase click: none
+5 runs, phase hidden: CLS 5
+$ node reporter.mjs http://localhost:3498/catalog 5 click | grep phase
+5 runs, phase load: FCP 5, TTFB 5
+5 runs, phase click: LCP 5
+5 runs, phase hidden: INP 5, CLS 5

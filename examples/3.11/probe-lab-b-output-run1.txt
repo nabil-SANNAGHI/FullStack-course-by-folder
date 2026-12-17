@@ -1,0 +1,87 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+next: 16.4.6
+zod: 4.6.7
+
+## The type-check trap
+$ npx tsc -p . --noEmit   (tsconfig.json without allowImportingTsExtensions)
+next.config.ts(2,33): error TS5097: An import path can only end with a '.ts'
+extension when 'allowImportingTsExtensions' is enabled.
+exit code: 2
+$ npx tsc -p . --noEmit   (with it)
+(no output)
+
+## The lab build, next start, no variables
+build: ok (no APP_ENV, no secrets set)
+$ bash scripts/probe.sh http://localhost:3525
+ok   health 200
+ok   catalog 200
+ok   unknown path 404
+ok   static chunk 200
+ok   chunk is immutable
+ok   image optimizer 200
+ok   CSP on a page
+ok   HSTS on a page
+ok   nosniff on chunk
+ok   no X-Powered-By
+exit code: 0
+register lines: register: environment ok|
+$ headers on nine kinds of response (five security headers expected)
+page /catalog          200  5/5  no x-powered-by
+api /api/health        200  5/5  no x-powered-by
+public file            200  5/5  no x-powered-by
+static chunk           200  5/5  no x-powered-by
+image optimizer        200  5/5  no x-powered-by
+robots.txt             200  5/5  no x-powered-by
+404 /nope              404  5/5  no x-powered-by
+proxy 400 (POST)       400  5/5  no x-powered-by
+proxy 302 /backoffice  302  5/5  no x-powered-by
+$ curl -sI /catalog | grep -i content-security-policy
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self';
+object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+$ node csp.mjs (real Chrome, the lab build)
+browser: 158.0.8127.36
+/catalog status=200 scripts=26 nonce=0 integrity=0
+    console[none] events=0 refresh=works
+/catalog/tea-01 status=200 scripts=33 nonce=0 integrity=0
+    console[none] events=0 refresh=n/a
+/cart status=200 scripts=24 nonce=0 integrity=0
+    console[none] events=0 refresh=n/a
+/sign-in status=200 scripts=21 nonce=0 integrity=0
+    console[none] events=0 refresh=n/a
+
+## APP_ENV=production, no other variable
+register lines:
+Error: (hook): Invalid environment: SESSION_SECRET, PAYMENT_KEY
+Failed to prepare server Error: (hook): Invalid environment: SESSION_SECRET, PAYMENT_KEY
+⨯ Failed to preload entries: Error: (hook): Invalid environment: SESSION_SECRET, PAYME
+process: alive
+/api/health: 500
+
+## APP_ENV=production, SESSION_SECRET too short
+register lines:
+Error: (hook): Invalid environment: SESSION_SECRET
+Failed to prepare server Error: (hook): Invalid environment: SESSION_SECRET
+⨯ Failed to preload entries: Error: (hook): Invalid environment: SESSION_SECRET
+value in log: 0
+/api/health: 500
+
+## APP_ENV=production, fake valid values
+register lines:
+register: environment ok
+process: alive
+/api/health: 200
+values in log: 0
+$ bash scripts/probe.sh http://localhost:3528
+ok   health 200
+ok   catalog 200
+ok   unknown path 404
+ok   static chunk 200
+ok   chunk is immutable
+ok   image optimizer 200
+ok   CSP on a page
+ok   HSTS on a page
+ok   nosniff on chunk
+ok   no X-Powered-By
+exit code: 0

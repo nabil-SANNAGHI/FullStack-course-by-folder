@@ -1,0 +1,79 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+=== 1. the Zod chunk, before and after the one-line fix
+$ grep -l ZodError .next/static/chunks/*.js | xargs wc -c
+112083 .next/static/chunks/0hnoxtdczagsk.js
+$ node budget.mjs http://localhost:3495 /catalog 650000; echo "exit code: $?"
+/catalog: 695619 bytes, budget 650000: OVER
+exit code: 1
+$ cp ../variants/zod-split/state.ts src/shop/state.ts
+$ cp ../variants/zod-split/AddToCartForm.tsx app/\(shop\)/catalog/_components/
+$ grep -l ZodError .next/static/chunks/*.js | xargs wc -c
+106222 .next/static/chunks/39g8vhtqj4oen.js
+$ node budget.mjs http://localhost:3495 /catalog 650000; echo "exit code: $?"
+/catalog: 583662 bytes, budget 650000: within
+exit code: 0
+$ node ../variants/less-js/make-data.mjs src/lab/heavyData.ts
+src/lab/heavyData.ts: 12000 strings
+$ mkdir -p 'app/(shop)/lab'
+$ cp ../variants/less-js/HeavyList.tsx ../variants/less-js/page.tsx 'app/(shop)/lab'/
+=== 2. static import in a Client Component
+$ cp ../variants/less-js/static/Panel.tsx 'app/(shop)/lab'/Panel.tsx
+$ grep -l w4242- .next/static/chunks/*.js | xargs wc -c
+173486 .next/static/chunks/38p_3i6jafond.js
+$ node lazy.mjs http://localhost:3495/lab 38p_3i6jafond.js
+scripts before click: 12, 756511 bytes
+chunk requested before click: true
+chunk requested after click: true
+heavy text: 12000 words, first w0-0
+=== 2. next/dynamic in a Client Component
+$ cp ../variants/less-js/dynamic/Panel.tsx 'app/(shop)/lab'/Panel.tsx
+$ grep -l w4242- .next/static/chunks/*.js | xargs wc -c
+173345 .next/static/chunks/2v8yk_udh_09r.js
+$ node lazy.mjs http://localhost:3495/lab 2v8yk_udh_09r.js
+scripts before click: 12, 588233 bytes
+chunk requested before click: false
+chunk requested after click: true
+heavy text: 12000 words, first w0-0
+=== 3. next/dynamic in a Server Component
+$ cp ../variants/less-js/static/Panel.tsx 'app/(shop)/lab'/Panel.tsx
+$ cp ../variants/less-js/server-dynamic/page.tsx 'app/(shop)/lab'/page.tsx
+$ node lazy.mjs http://localhost:3495/lab 38p_3i6jafond.js
+scripts before click: 13, 759839 bytes
+chunk requested before click: true
+chunk requested after click: true
+heavy text: 12000 words, first w0-0
+=== 4. ssr: false in a Server Component
+$ cp ../variants/less-js/ssr-false-server/page.tsx 'app/(shop)/lab'/page.tsx
+build exit code: 1
+
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./app/(shop)/lab/page.tsx:4:19
+Error: `ssr: false` is not allowed with `next/dynamic` in Server Components. Please 
+move it into a Client Component.
+  2 | import dynamic from "next/dynamic";
+  3 |
+> 4 | const HeavyList = dynamic(() => import("./HeavyList"), { ssr: false });
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 |
+  6 | export default function LabPage() {
+--
+=== 5. prefetch of the header link to /catalog (product page, Zod chunk)
+$ node reqs.mjs http://localhost:3495/catalog/tea-01 0hnoxtdczagsk.js
+document 1, font 1, stylesheet 1, script 12, image 1, fetch ?_rsc= 6, other 1
+_rsc: / x2, /cart x2, /catalog x2
+requested 0hnoxtdczagsk.js: yes
+$ node reqs.mjs http://localhost:3495/catalog/tea-01 0hnoxtdczagsk.js
+document 1, font 1, stylesheet 1, script 12, image 1, fetch ?_rsc= 6, other 1
+_rsc: / x2, /cart x2, /catalog x2
+requested 0hnoxtdczagsk.js: yes
+$ cp ../variants/less-js/no-prefetch/layout.tsx 'app/(shop)/layout.tsx'
+$ node reqs.mjs http://localhost:3495/catalog/tea-01 0hnoxtdczagsk.js
+document 1, font 1, stylesheet 1, script 10, image 1, fetch ?_rsc= 4, other 1
+_rsc: / x2, /cart x2
+requested 0hnoxtdczagsk.js: no
+$ node reqs.mjs http://localhost:3495/catalog/tea-01 0hnoxtdczagsk.js
+document 1, font 1, stylesheet 1, script 10, image 1, fetch ?_rsc= 4, other 1
+_rsc: / x2, /cart x2
+requested 0hnoxtdczagsk.js: no

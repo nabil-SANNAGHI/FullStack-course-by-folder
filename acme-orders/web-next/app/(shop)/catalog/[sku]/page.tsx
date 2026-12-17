@@ -42,7 +42,14 @@ export default async function SkuPage({ params }: Props) {
       />
       <h1>{product.name}</h1>
       <ProductImage sku={sku} name={product.name} hero />
-      <Suspense fallback={<p data-availability="loading">Checking...</p>}>
+      <Suspense
+        fallback={
+          <>
+            <p>&nbsp;</p>
+            <p data-availability="loading">Checking...</p>
+          </>
+        }
+      >
         <Details sku={sku} cents={product.priceCents} />
       </Suspense>
     </main>

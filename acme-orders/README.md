@@ -1,11 +1,13 @@
 # Acme Orders
 
 The running project of the course: a multi-tenant ordering platform. Each chapter's
-guided lab extends it. It has a health check (src/) and a Vite + React web app (web/).
+guided lab extends it. It has a health check (src/), a Vite + React web app (web/) and a
+Next.js 16 app (web-next/, Part 03).
 
-- `npm test` runs the node:test suite (`src/` and `web/` tests) through tsx.
-- `npm run typecheck` runs `tsc` on src/ and `tsc -p web` on the web app.
+- `npm test` runs the node:test suite (`src/`, `web/` and `web-next/test` tests) through tsx.
+- `npm run typecheck` runs `tsc` on src/, `tsc -p web` and `tsc -p web-next`.
 - `npm run dev:web` starts the Vite dev server; `npm run build:web` builds web/dist/.
+- `npm run dev:web-next` starts the Next.js dev server; `npm run build:web-next` builds it.
 - `npm run build:core` bundles the core's public API (src/index.mts) into dist/core/.
 - `npm run build:types` emits the core's declaration files (`.d.mts`) into dist/types/.
 - `npm run bench` runs the price-list cache benchmark (src/perf/; not part of npm test).

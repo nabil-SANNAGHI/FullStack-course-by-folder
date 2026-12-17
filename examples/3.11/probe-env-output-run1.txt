@@ -1,0 +1,43 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+$ GREETING=build-a NEXT_PUBLIC_LABEL=label-a npm run build
+- Environments: .env.local
+├ ƒ /api/dotenv
+├ ◐ /env-probe
+$ cd "$RUN" && GREETING=run-b node server.js
+build: build-a
+public: label-a
+request: run-b
+$ cd "$RUN" && GREETING=run-c node server.js
+build: build-a
+public: label-a
+request: run-c
+$ grep -l label-a .next/static/chunks/*.js | wc -l
+1
+$ grep -c build-a .next/server/app/env-probe.html
+1
+$ grep -c run-b .next/server/app/env-probe.html
+0
+
+## A .env.local file
+$ ls -A .next/standalone | grep env
+(nothing)
+$ node server.js   # no .env.local beside it
+{"secret":null}
+$ cp .env.local "$RUN" && node server.js
+{"secret":"fake-dotenv-value"}
+$ DOTENV_VALUE=from-process node server.js   # with the file beside it
+{"secret":"from-process"}
+
+## Build ARG against build secret
+$ docker build -f variants/args/Dockerfile -t acme-arg .
+$ docker history --no-trunc acme-arg | grep -c tok_fake1
+2
+$ docker history --no-trunc --format '{{.CreatedBy}}' acme-arg | grep tok_fake1
+RUN |1 REGISTRY_TOKEN=tok_fake1 /bin/sh -c echo "token bytes: ${#REGISTRY_TOKEN}
+ARG REGISTRY_TOKEN=tok_fake1
+$ docker build --secret id=npm_token,src=tok.txt -f variants/secret/Dockerfile ...
+$ docker history --no-trunc acme-sec | grep -c tok_fake1
+0
+$ docker run --rm acme-sec ls /run/secrets
+ls: cannot access '/run/secrets': No such file or directory

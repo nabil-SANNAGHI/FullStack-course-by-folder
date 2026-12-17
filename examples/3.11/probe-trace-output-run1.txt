@@ -1,0 +1,70 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+$ cp variants/standalone/next.config.ts next.config.ts
+$ cp -r variants/data data
+$ mkdir -p app/api/terms
+$ cp variants/trace-literal/route.ts app/api/terms/route.ts
+build: passed
+$ node trace-reader.mjs .next/next-server.js.nft.json
+keys: files, fileHashes, symlinks, version
+files: 1121
+data files: none
+$ node trace-reader.mjs .next/server/app/api/terms/route.js.nft.json .next/standalone
+keys: files, fileHashes, symlinks, version, entryHash
+files: 112
+data files: terms.txt
+standalone files: 1490
+standalone top level:
+  data package.json server.js
+$ cp variants/trace-dir/route.ts app/api/terms/route.ts
+build: passed
+$ node trace-reader.mjs .next/server/app/api/terms/route.js.nft.json .next/standalone
+keys: files, fileHashes, symlinks, version, entryHash
+files: 114
+data files: privacy.txt, returns.txt, terms.txt
+standalone files: 1492
+standalone top level:
+  data package.json server.js
+$ cp variants/trace-dynamic/route.ts app/api/terms/route.ts
+Turbopack build encountered 1 warning:
+./app/api/terms/route.ts:6:31
+Warning: Dynamic filesystem access causes tracing of the whole project
+  4 | export async function GET(): Promise<Response> {
+  5 |   const parts = (process.env.TERMS_PARTS ?? "data/terms.txt").split("/");
+> 6 |   const text = await readFile(path.join(process.cwd(), ...parts), "utf8");
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 |   return new Response(text);
+  8 | }
+  9 |
+
+build: passed
+$ node trace-reader.mjs .next/server/app/api/terms/route.js.nft.json .next/standalone
+keys: files, fileHashes, symlinks, version, entryHash
+files: 198
+data files: privacy.txt, returns.txt, terms.txt
+standalone files: 1566
+standalone top level:
+  app data next.config.ts package-lock.json package.json
+  proxy.ts public scripts server.js src
+  test tsconfig.json
+$ cp variants/trace-exclude/next.config.ts next.config.ts
+Turbopack build encountered 1 warning:
+./app/api/terms/route.ts:6:31
+Warning: Dynamic filesystem access causes tracing of the whole project
+  4 | export async function GET(): Promise<Response> {
+  5 |   const parts = (process.env.TERMS_PARTS ?? "data/terms.txt").split("/");
+> 6 |   const text = await readFile(path.join(process.cwd(), ...parts), "utf8");
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 |   return new Response(text);
+  8 | }
+  9 |
+
+build: passed
+$ node trace-reader.mjs .next/server/app/api/terms/route.js.nft.json .next/standalone
+keys: files, fileHashes, symlinks, version, entryHash
+files: 195
+data files: privacy.txt, returns.txt, terms.txt
+standalone files: 1563
+standalone top level:
+  app data next.config.ts package.json proxy.ts
+  public server.js src tsconfig.json

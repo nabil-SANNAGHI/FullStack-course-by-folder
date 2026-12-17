@@ -1,0 +1,59 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+
+## two builds of the same source, default settings
+build 1 ID: -iMoEkJlwt3h8tYzRS1ZS (length 21)
+build 2 ID: NjkrSRBmubjICEKhjxZOp (length 21)
+encryption keys: different (length 44 and 44)
+
+## NEXT_SERVER_ACTIONS_ENCRYPTION_KEY set at build time (fake value)
+manifest key equals the variable: yes
+
+## generateBuildId from GIT_SHA, two builds
+build 1 ID: abc1234
+build 2 ID: abc1234
+
+## deploymentId from DEPLOYMENT_ID
+BUILD_ID: CwhQyfl1IbOAOJyWYd21r
+?dpl= occurrences in /catalog HTML: 22
+data-dpl-id: data-dpl-id="dpl-2026-12-16"
+RSC, x-deployment-id: old-one, no _rsc
+  HTTP/1.1 307 Temporary Redirect
+  x-nextjs-deployment-id: dpl-2026-12-16
+  location: /catalog?_rsc
+RSC, x-deployment-id: dpl-2026-12-16, no _rsc
+  HTTP/1.1 307 Temporary Redirect
+  x-nextjs-deployment-id: dpl-2026-12-16
+  location: /catalog?_rsc
+RSC, x-deployment-id: old-one, ?_rsc
+  HTTP/1.1 200 OK
+  x-nextjs-deployment-id: dpl-2026-12-16
+RSC, x-deployment-id: dpl-2026-12-16, ?_rsc
+  HTTP/1.1 200 OK
+  x-nextjs-deployment-id: dpl-2026-12-16
+plain HTML request, x-deployment-id: old-one
+  HTTP/1.1 200 OK
+
+## nginx in front of the 5-tick stream, Next.js with its default compress
+nginx: nginx version: nginx/1.30.9
+X-Accel-Buffering sent by Next.js: 0
+direct (gzip): ttfb 0.010 s; ticks at 0.01 0.31 0.61 0.91 1.21
+nginx default (gzip): ttfb 0.011 s; ticks at 0.01 0.31 0.61 0.91 1.21
+nginx proxy_buffering off (gzip): ttfb 0.010 s; ticks at 0.01 0.31 0.61 0.91 1.21
+nginx gzip on (gzip): ttfb 0.011 s; ticks at 0.01 0.31 0.61 0.91 1.21
+streamed page /catalog/tea-01 (about 24 KB)
+  direct: first byte 0.033596 s
+  nginx default: first byte 0.006838 s
+
+## the same nginx, Next.js with compress: false
+direct (plain): ttfb 0.013 s; ticks at 0.01 0.31 0.61 0.92 1.22
+nginx default (plain): ttfb 0.012 s; ticks at 0.01 0.31 0.61 0.91 1.21
+nginx proxy_buffering off (plain): ttfb 0.012 s; ticks at 0.01 0.31 0.61 0.91 1.21
+nginx gzip on (plain): ttfb 0.010 s; ticks at 0.01 0.31 0.61 0.91 1.21
+nginx gzip on (gzip): ttfb 1.211 s; ticks at 1.21 1.21 1.21 1.21 1.21
+nginx gzip on, add_header (gzip): ttfb 1.213 s; ticks at 1.21 1.21 1.21 1.21 1.21
+
+## compress: false and Next.js sends X-Accel-Buffering: no for /api/ticks
+X-Accel-Buffering sent by Next.js: X-Accel-Buffering: no
+direct (plain): ttfb 0.009 s; ticks at 0.01 0.31 0.61 0.91 1.21
+nginx gzip on (gzip): ttfb 0.011 s; ticks at 0.01 0.31 0.61 0.91 1.21

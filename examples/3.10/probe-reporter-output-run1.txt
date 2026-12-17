@@ -1,0 +1,28 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-12
+$ node route-bytes.mjs http://localhost:3482 /cart /catalog/tea-01
+/cart: 10 scripts, 581026 raw, 179660 gzip
+/catalog/tea-01: 11 scripts, 595985 raw, 185286 gzip
+$ mkdir -p src/perf
+$ cp ../variants/reporter/WebVitalsReporter.tsx src/perf/WebVitalsReporter.tsx
+$ cp ../variants/reporter/layout.tsx app/layout.tsx
+build: passed
+$ node route-bytes.mjs http://localhost:3482 /cart /catalog/tea-01
+/cart: 10 scripts, 591258 raw, 183111 gzip
+/catalog/tea-01: 11 scripts, 606217 raw, 188737 gzip
+$ node reporter.mjs http://localhost:3482/catalog 10 click
+run 1 load: {"name":"FCP","value":172,"rating":"good","navigationType":"navigate"}
+run 1 load: {"name":"TTFB","value":55.8,"rating":"good","navigationType":"navigate"}
+run 1 click: {"name":"LCP","value":172,"rating":"good","navigationType":"navigate"}
+run 1 hidden: {"name":"INP","value":16,"rating":"good","navigationType":"navigate"}
+run 1 hidden: {"name":"CLS","value":0,"rating":"good","navigationType":"navigate"}
+10 runs, phase load: FCP 10, TTFB 10
+10 runs, phase click: LCP 10
+10 runs, phase hidden: INP 10, CLS 10
+$ node reporter.mjs http://localhost:3482/catalog 10 noclick
+run 1 load: {"name":"FCP","value":88,"rating":"good","navigationType":"navigate"}
+run 1 load: {"name":"TTFB","value":11.1,"rating":"good","navigationType":"navigate"}
+run 1 hidden: {"name":"CLS","value":0,"rating":"good","navigationType":"navigate"}
+10 runs, phase load: FCP 10, TTFB 10
+10 runs, phase click: none
+10 runs, phase hidden: CLS 10

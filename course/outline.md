@@ -360,9 +360,9 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.1.7 Dynamic routes: `[slug]`, `[...catchAll]`, `[[...optional]]` and `generateStaticParams` (core) -> 3.1.07-dynamic-segments.md
   - 3.1.8 Common mistakes and debugging clinic (debugging clinic) -> 3.1.08-common-mistakes-and-debugging.md
   - 3.1.9 Exercises (exercises) -> 3.1.09-exercises.md
-  - 3.1.10 Interview questions (interview) -> 3.1.10-interview.md
+  - 3.1.10 Interview questions (interview) -> 3.1.10-interview-questions.md
   - 3.1.11 Self-check quiz (quiz) -> 3.1.11-quiz.md
-  - 3.1.12 Summary, cheat sheet and further reading (summary) -> 3.1.12-summary.md
+  - 3.1.12 Summary, cheat sheet and further reading (summary) -> 3.1.12-summary-and-cheat-sheet.md
   - 3.1.13 Answer Key (answer key) -> 3.1.13-answer-key.md
 - 3.2 Server Components, Client Components & Boundaries
   - 3.2.1 Why this matters, objectives and prerequisites (why this matters; objectives and prerequisites) -> 3.2.01-why-this-matters.md
@@ -499,7 +499,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.10.5 What the first load ships: HTML, hydration, chunks (core) -> 3.10.05-first-load.md
   - 3.10.6 LCP: the hero request (core) -> 3.10.06-lcp.md
   - 3.10.7 CLS: reserve the space (core) -> 3.10.07-cls.md
-  - 3.10.8 INP: the main thread, yielding and `next/script` (core) -> 3.10.08-inp-main-thread.md
+  - 3.10.8 INP: the main thread, yielding and `next/script` (core) -> 3.10.08-inp.md
   - 3.10.9 Shipping less JavaScript: islands, `next/dynamic`, prefetch (core) -> 3.10.09-less-javascript.md
   - 3.10.10 Guided lab A: the reporter and the baseline ledger (guided lab) -> 3.10.10-lab-reporter-baseline.md
   - 3.10.11 Guided lab B: two reductions and the LCP flow (guided lab) -> 3.10.11-lab-reductions-lcp.md
@@ -508,6 +508,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 3.10.14 Interview questions and self-check quiz (interview) -> 3.10.14-interview-quiz.md
   - 3.10.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.10.15-summary-answer-key.md
 - 3.11 Deployment, Self-Hosting & Production Security
+  - 3.11.1 Why this matters, objectives and prerequisites -> 3.11.01-why-this-matters.md
+  - 3.11.2 Self-hosting: `next start`, output tracing and `standalone` (core) -> 3.11.02-self-hosting-standalone.md
+  - 3.11.3 A container for it: the multi-stage Dockerfile (core) -> 3.11.03-container-build.md
+  - 3.11.4 Configuration at build time and at run time (core) -> 3.11.04-environment-variables.md
+  - 3.11.5 Secrets: `server-only`, taint and failing early (core) -> 3.11.05-secrets.md
+  - 3.11.6 Security headers: `headers()` and Proxy (core) -> 3.11.06-security-headers.md
+  - 3.11.7 Content Security Policy under Cache Components (core) -> 3.11.07-csp.md
+  - 3.11.8 Where the cache lives: `cacheMaxMemorySize` and `cacheHandlers` (core) -> 3.11.08-cache-storage.md
+  - 3.11.9 More than one instance: build ID, deployment ID, a reverse proxy (core) -> 3.11.09-many-instances.md
+  - 3.11.10 Guided lab A: build, standalone and the image (guided lab) -> 3.11.10-lab-image.md
+  - 3.11.11 Guided lab B: headers, validated environment, server-only (guided lab) -> 3.11.11-lab-headers-env.md
+  - 3.11.12 Common mistakes and debugging clinic (debugging clinic) -> 3.11.12-common-mistakes.md
+  - 3.11.13 Exercises (exercises) -> 3.11.13-exercises.md
+  - 3.11.14 Interview questions and self-check quiz (interview) -> 3.11.14-interview-quiz.md
+  - 3.11.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 3.11.15-summary-answer-key.md
 
 ## Part 04 — Node.js (book/04-nodejs/)
 

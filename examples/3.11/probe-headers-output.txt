@@ -1,0 +1,40 @@
+machine: 4 cores, Node.js v26.14.0
+date: 2026-12-16
+
+## no security headers set
+page /catalog          200  0/4  x-powered-by: next.js
+api /api/health        200  0/4  no x-powered-by
+public file            200  0/4  no x-powered-by
+static chunk           200  0/4  no x-powered-by
+image optimizer        200  0/4  no x-powered-by
+robots.txt             200  0/4  no x-powered-by
+404 /nope              404  0/4  x-powered-by: next.js
+proxy 400 (POST)       400  0/4  no x-powered-by
+proxy 302 /backoffice  302  0/4  no x-powered-by
+
+## set in proxy.ts on NextResponse.next()
+page /catalog          200  4/4  x-powered-by: next.js
+api /api/health        200  4/4  no x-powered-by
+public file            200  4/4  no x-powered-by
+static chunk           200  0/4  no x-powered-by
+image optimizer        200  0/4  no x-powered-by
+robots.txt             200  4/4  no x-powered-by
+404 /nope              404  4/4  x-powered-by: next.js
+proxy 400 (POST)       400  0/4  no x-powered-by
+proxy 302 /backoffice  302  0/4  no x-powered-by
+
+## set through headers() in next.config.ts, poweredByHeader: false
+page /catalog          200  4/4  no x-powered-by
+api /api/health        200  4/4  no x-powered-by
+public file            200  4/4  no x-powered-by
+static chunk           200  4/4  no x-powered-by
+image optimizer        200  4/4  no x-powered-by
+robots.txt             200  4/4  no x-powered-by
+404 /nope              404  4/4  no x-powered-by
+proxy 400 (POST)       400  4/4  no x-powered-by
+proxy 302 /backoffice  302  4/4  no x-powered-by
+$ curl -sI /catalog | grep -i -E "strict|x-content|referrer|x-frame"
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY

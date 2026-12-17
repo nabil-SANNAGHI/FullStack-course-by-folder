@@ -177,6 +177,7 @@ Playwright rows above also cover the browser runs of Sections 3.7.5, 3.7.8, 3.7.
 | Tool | Pinned | Notes | Source command |
 | --- | --- | --- | --- |
 | curl | 8.5.0 | `/usr/bin/curl` on the session machine (Ubuntu package), not a project dependency; every Chapter 3.7 probe uses it | `curl --version` printed `curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 ...` |
+| jq | 1.7 | `/usr/bin/jq` on the session machine, not a project dependency; Section 3.8.9 reads the Server Action ID from `server-reference-manifest.json` with it (install: `apt-get install jq`) | `jq --version` printed `jq-1.7` |
 
 ## Tools and files named in Chapter 3.9 (checked 2026-12-12)
 
@@ -190,9 +191,34 @@ files are committed; readers do not need it). The Inter file is committed under
 | Inter font file (`latin` subset, woff2) | v21, 48,368 bytes, SHA-256 `7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90`; SIL OFL 1.1 | Downloaded 2026-12-12 from `https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2` (the stylesheet request needs a desktop Chrome `User-Agent` to list woff2 URLs) | `curl -s -o i.woff2 URL` answered 200; `sha256sum` and `wc -c` printed the values here |
 | next-intl | 4.17.2 (named, not installed) | npm `modified` 2026-12-10; peer ranges include `next` `^16.0.0` and `react` `^19.0.0` | `npm view next-intl version time.modified peerDependencies --json` on 2026-12-12 |
 
+## Tools named in Chapter 3.10 (checked 2026-12-12)
+
+None is a project dependency. Chrome for Testing, Playwright and curl keep their rows
+above. Lighthouse is installed into a temporary directory by each probe. `web-vitals` is
+named and read from an `npm pack` tarball; Next.js bundles its own compiled copy, whose
+`package.json` carries no version, so the book claims none for it.
+
+| Tool | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| Lighthouse | 13.8.0 | engines node `>=22.19`; installed per run in `mktemp -d`, never in the repo | `npm view lighthouse version engines.node` printed `13.8.0` and `>=22.19` |
+| web-vitals | 6.2.3 (named, not installed) | Apache-2.0; thresholds and attribution read from the tarball | `npm view web-vitals version license` printed `6.2.3` and `Apache-2.0` |
+
 ## Not confirmed
 
 - NestJS 12 support for TypeScript 7.1: no official statement found.
 - The release date of TypeScript 7.1 stable: not announced in the sources checked.
 - Next.js 16.4 release notes were not read; the version comes from the npm registry
   only. Read the Next.js blog before Part 03.
+
+## Tools named in Chapter 3.11 (checked 2026-12-16)
+
+None is a project dependency. Docker runs against a daemon started by hand in the
+session container (its own socket); a reader's Docker Desktop or service needs none of
+that. Output saved in `examples/3.11/versions-output.txt`.
+
+| Tool | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| Docker Engine and CLI | 29.9.3 (API 1.56, build 5457199) | Chapter 3.11 image and container runs | `docker version --format '{{.Server.Version}}'` printed `29.9.3` |
+| Docker Buildx (BuildKit) | 0.39.0 | `ARG` versus secret mounts, layer cache | `docker buildx version` printed `github.com/docker/buildx v0.39.0 360040a...` |
+| `node:26.14.0-bookworm-slim` | digest `sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c`; Node v26.14.0, npm 11.21.3, Debian 12.15, user `node` uid 1000 | The floating `node:26-bookworm-slim` printed v26.15.0 on 2026-12-16, so the book pins the full tag | `docker image inspect --format '{{index .RepoDigests 0}}'`; `docker run --rm IMAGE node -v` |
+| nginx | 1.30.9 (`nginx:stable-alpine`, digest `sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce`) | Used only in Section 3.11.9 | `docker run --rm nginx:stable-alpine nginx -v` printed `nginx version: nginx/1.30.9` |

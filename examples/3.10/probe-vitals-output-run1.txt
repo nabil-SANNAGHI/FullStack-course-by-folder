@@ -1,0 +1,17 @@
+$ bash examples/3.10/probe-vitals.sh
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-12
+$ node vitals.mjs http://localhost:3481/catalog/tea-01 5
+run 1: TTFB 15 FCP 76 LCP 384 (IMG, good) CLS 0.0251 (good)
+run 2: TTFB 9 FCP 60 LCP 96 (IMG, good) CLS 0.0021 (good)
+run 3: TTFB 8 FCP 48 LCP 340 (IMG, good) CLS 0.0251 (good)
+run 4: TTFB 16 FCP 64 LCP 72 (IMG, good) CLS 0.0021 (good)
+run 5: TTFB 6 FCP 60 LCP 60 (IMG, good) CLS 0.0021 (good)
+5 runs, unthrottled: LCP median 96 ms, min 60, max 384
+$ node vitals.mjs http://localhost:3481/catalog/tea-01 5 --slow
+run 1: TTFB 155 FCP 488 LCP 488 (IMG, good) CLS 0.0021 (good)
+run 2: TTFB 155 FCP 484 LCP 484 (IMG, good) CLS 0.0021 (good)
+run 3: TTFB 151 FCP 484 LCP 484 (IMG, good) CLS 0.0021 (good)
+run 4: TTFB 154 FCP 484 LCP 484 (IMG, good) CLS 0.0021 (good)
+run 5: TTFB 151 FCP 496 LCP 496 (IMG, good) CLS 0.0021 (good)
+5 runs, throttled: LCP median 484 ms, min 484, max 496

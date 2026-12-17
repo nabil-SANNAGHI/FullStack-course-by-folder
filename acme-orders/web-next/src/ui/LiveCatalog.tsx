@@ -2,8 +2,16 @@
 
 import { useState } from "react";
 import type { ProductDto } from "../api/products";
+import { singleFlight } from "../perf/singleFlight";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+// One request for all clicks made while it is in flight (Section 3.10.11).
+const loadProducts = singleFlight(async () => {
+  const response = await fetch("/api/products");
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return ((await response.json()) as { products: ProductDto[] }).products;
+});
 
 // Starts from what the server rendered; the button asks the route for the current list.
 export function LiveCatalog({ initial }: { initial: ProductDto[] }) {
@@ -13,11 +21,9 @@ export function LiveCatalog({ initial }: { initial: ProductDto[] }) {
   async function refresh() {
     setNote("Loading...");
     try {
-      const response = await fetch("/api/products");
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const body = (await response.json()) as { products: ProductDto[] };
-      setProducts(body.products);
-      setNote(`Updated: ${body.products.length} products`);
+      const list = await loadProducts();
+      setProducts(list);
+      setNote(`Updated: ${list.length} products`);
     } catch {
       setNote("Could not refresh prices.");
     }

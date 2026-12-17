@@ -1,0 +1,120 @@
+machine: 4 cores, Node.js v26.14.0, Docker 29.9.3
+date: 2026-12-16
+next: 16.4.6
+
+## The config change
+3a4,5
+>   output: "standalone",
+>   poweredByHeader: false,
+$ diff route-table.before route-table.after
+(no difference)
+routes: 17
+$ ls .next/standalone
+node_modules
+package.json
+server.js
+standalone: 46608 KB, 1476 files
+$ find .next -name ".env*" | wc -l
+0
+
+## By hand: the three folders, node server.js
+$ bash scripts/probe.sh http://localhost:3522
+ok   health 200
+ok   catalog 200
+ok   unknown path 404
+ok   static chunk 200
+ok   chunk is immutable
+ok   image optimizer 200
+FAIL CSP on a page
+FAIL HSTS on a page
+FAIL nosniff on chunk
+ok   no X-Powered-By
+exit code: 1
+
+## The image
+# sandbox only: base image = acme-node-ca (node image plus the egress proxy's CA)
+$ diff <fixture Dockerfile> Dockerfile   (first line, the path comment, ignored)
+(same)
+(.dockerignore same)
+$ docker build -t acme-lab-web .
+build: 19.7 s
+image size: 415 MB
+layers: 9
+$ docker history --format "{{.Size}}  {{.CreatedBy}}" acme-lab-web | head -n 8
+0B  CMD ["node" "server.js"]
+0B  EXPOSE [3000/tcp]
+0B  USER node
+176kB  COPY --chown=node:node /app/public ./public …
+868kB  COPY --chown=node:node /app/.next/static ./.…
+47.7MB  COPY --chown=node:node /app/.next/standalone…
+0B  ENV NODE_ENV=production NEXT_TELEMETRY_DISAB…
+8.19kB  WORKDIR /app
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3523/api/health'
+200 65
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3523/catalog'
+200 18965
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3523/_next/static/chunks/1pcw6gskne7pf.js'
+200 5600
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3523/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 2815
+$ bash scripts/probe.sh http://localhost:3523
+ok   health 200
+ok   catalog 200
+ok   unknown path 404
+ok   static chunk 200
+ok   chunk is immutable
+ok   image optimizer 200
+FAIL CSP on a page
+FAIL HSTS on a page
+FAIL nosniff on chunk
+ok   no X-Powered-By
+exit code: 1
+$ docker exec acme-lab-c1 ls -A /app
+.next
+node_modules
+package.json
+public
+server.js
+$ docker exec acme-lab-c1 find / -name ".env*" -not -path "/proc/*" | wc -l
+0
+$ docker exec acme-lab-c1 id
+uid=1000(node) gid=1000(node) groups=1000(node)
+docker stop: 0.2 s, exit code 143
+
+## Read-only root
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3524/catalog'
+200 18965
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3524/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 2815
+$ docker logs acme-lab-c1 2>&1 | grep -c -E "ENOENT|Failed|unhandled"
+4
+  code: 'ENOENT',
+⨯ Failed to write image to cache <key> Error: EN
+⨯ unhandledRejection: Error: ENOENT: no such file or directory, mkdir '/app/.next/cach
+(with --tmpfs on .next/cache and .next/server/route-cache)
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3524/catalog'
+200 18965
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3524/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 2815
+$ docker logs acme-lab-c1 2>&1 | grep -c -E "ENOENT|Failed|unhandled"
+0
+$ bash scripts/probe.sh http://localhost:3524
+ok   health 200
+ok   catalog 200
+ok   unknown path 404
+ok   static chunk 200
+ok   chunk is immutable
+ok   image optimizer 200
+FAIL CSP on a page
+FAIL HSTS on a page
+FAIL nosniff on chunk
+ok   no X-Powered-By
+exit code: 1

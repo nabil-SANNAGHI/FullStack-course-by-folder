@@ -1,0 +1,117 @@
+machine: 4 cores, Docker 29.9.3, image Node.js v26.14.0
+date: 2026-12-16
+# sandbox only: base image = acme-node-ca (node image plus the egress proxy's CA)
+
+## One stage
+$ cat variants/single-stage/Dockerfile | grep -v '^#'
+ARG BASE_IMAGE=node:26.14.0-bookworm-slim
+FROM ${BASE_IMAGE}
+WORKDIR /app
+COPY . .
+RUN npm ci && npm run build
+CMD ["npm", "start"]
+build: 31.9 s
+image size: 1158 MB
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3503/api/health'
+200 65
+memory: 84.25MiB / 15.71GiB
+docker stop: 0.7 s, exit code 1
+
+## Three stages
+$ cp variants/standalone/next.config.ts next.config.ts
+cold build (--no-cache): 18.4 s
+image size: 415 MB
+$ docker history --format "{{.Size}}  {{.CreatedBy}}" acme-web | head -n 8
+0B  CMD ["node" "server.js"]
+0B  EXPOSE [3000/tcp]
+0B  USER node
+176kB  COPY --chown=node:node /app/public ./public …
+868kB  COPY --chown=node:node /app/.next/static ./.…
+47.7MB  COPY --chown=node:node /app/.next/standalone…
+0B  ENV NODE_ENV=production NEXT_TELEMETRY_DISAB…
+8.19kB  WORKDIR /app
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3503/api/health'
+200 65
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3503/catalog'
+200 18965
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3503/catalog/tea-01'
+200 24981
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3503/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 2815
+$ docker exec acme-c1 id
+uid=1000(node) gid=1000(node) groups=1000(node)
+$ docker exec acme-c1 ps 2>&1 | head -n 1 | cut -c1-88
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": exe
+memory: 82.04MiB / 15.71GiB
+docker stop: 0.2 s, exit code 143
+
+## Layer cache: change one source line, rebuild
+$ echo "// edited" >> proxy.ts
+warm rebuild: 10.1 s
+CACHED  [deps 2/4] WORKDIR /app
+CACHED  [deps 3/4] COPY package.json package-lock.json ./
+CACHED  [deps 4/4] RUN npm ci
+CACHED  [build 3/5] COPY --from=deps /app/node_modules ./node_modules
+ran     [build 4/5] COPY . .
+ran     [build 5/5] RUN npm run build
+ran     [runner 3/5] COPY --from=build --chown=node:node /app/.next/stan
+ran     [runner 4/5] COPY --from=build --chown=node:node /app/.next/stat
+ran     [runner 5/5] COPY --from=build --chown=node:node /app/public ./p
+
+## Floating tag
+$ docker run --rm node:26-bookworm-slim node -v
+v26.15.0
+
+## Build context and .dockerignore
+$ mv .dockerignore .dockerignore.off
+without: transferring context: 360.51MB
+$ docker run --rm acme-ctx cat /ctx/.env.local
+KEY=s3cret
+$ mv .dockerignore.off .dockerignore
+with:    transferring context: 4.36kB
+$ docker run --rm acme-ctx cat /ctx/.env.local 2>&1
+cat: /ctx/.env.local: No such file or directory
+
+## Clinic: HOSTNAME
+(HOSTNAME=localhost) from the host:
+000
+(HOSTNAME=localhost) inside the container:
+200
+
+## Clinic: read-only filesystem
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3504/catalog'
+200 18965
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3504/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 2815
+$ docker logs acme-c1 2>&1 | grep -c -E "ENOENT|Failed|unhandled"
+4
+  code: 'ENOENT',
+⨯ Failed to write image to cache CzxqUIJjCkbopKIT22zaipI7ywGlp0X0WY9i7U-qdFY Error: EN
+⨯ unhandledRejection: Error: ENOENT: no such file or directory, mkdir '/app/.next/cach
+(with --tmpfs on .next/cache and .next/server/route-cache)
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3504/catalog'
+200 18965
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' \
+    'localhost:3504/_next/image?url=%2Fproducts%2Ftea-01.jpg&w=640&q=75'
+200 2815
+$ docker logs acme-c1 2>&1 | grep -c -E "ENOENT|Failed|unhandled"
+0
+$ docker exec acme-c1 touch /app/x 2>&1
+touch: cannot touch '/app/x': Read-only file system
+
+## Health check
+health: healthy
+
+## Sandbox only: the same build with the plain node image
+$ docker build --target deps .   # no BASE_IMAGE argument
+ERROR: failed to build: failed to solve: process "/bin/sh -c npm ci" did not complete su
+npm error code SELF_SIGNED_CERT_IN_CHAIN
+npm error errno SELF_SIGNED_CERT_IN_CHAIN

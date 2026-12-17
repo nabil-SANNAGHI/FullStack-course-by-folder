@@ -1,0 +1,71 @@
+machine: 4 cores, Node.js v26.14.0, Docker 29.9.3
+date: 2026-12-16
+=== 1. ex-env: build with GREETING=build-a, run with GREETING=run-b
+--- starter
+$ node examples/3.11/exercises/ex-env/check-env.mjs http://localhost:3532 run-b
+page says: build-a
+FAIL: wanted run-b
+--- solution
+$ node examples/3.11/exercises/ex-env/check-env.mjs http://localhost:3532 run-b
+page says: run-b
+PASS: read per request
+=== 2. ex-trace: which data files does the standalone folder hold
+--- starter
+$ node examples/3.11/exercises/ex-trace/check-trace.mjs .next/standalone
+data files in the standalone folder: 3 (privacy.txt, returns.txt, terms.txt)
+FAIL: wanted one data file
+--- solution
+$ node examples/3.11/exercises/ex-trace/check-trace.mjs .next/standalone
+data files in the standalone folder: 1 (terms.txt)
+PASS: one data file
+=== 3. ex-headers: Permissions-Policy through headers()
+$ node --test examples/3.11/exercises/ex-headers/ex-headers.test.mts 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 3
+ℹ pass 1
+ℹ fail 2
+$ SOLUTION=1 node --test examples/3.11/exercises/ex-headers/ex-headers.test.mts 2>&1 | grep -E "^ℹ (tests|pass|fail)"
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+$ curl -sI localhost:3533/catalog | tr -d '\r' | grep -i -E '^(permissions|x-frame)'
+X-Frame-Options: DENY
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+=== 4. ex-secret: a Client Component imports a module with the key
+--- starter
+$ node examples/3.11/exercises/ex-secret/check-secret.mjs
+build: passed
+output names server-only: no
+FAIL: the build must fail
+--- solution
+$ node examples/3.11/exercises/ex-secret/check-secret.mjs
+build: FAILED
+output names server-only: yes
+PASS: the import is a build error
+=== 5. ex-cache: a handler whose get returns undefined
+--- starter
+$ node examples/3.11/exercises/ex-cache/check-cache.mjs http://localhost:3534
+request 1: 5941@22:45:54.102
+request 2: 5941@22:45:54.121
+request 3: 5941@22:45:54.127
+different stamps: 3
+--- solution
+$ node examples/3.11/exercises/ex-cache/check-cache.mjs http://localhost:3534
+request 1: 6063@22:46:03.372
+request 2: 6063@22:46:03.372
+request 3: 6063@22:46:03.372
+different stamps: 1
+=== 6. ex-ignore: the build context
+# sandbox only: base image = acme-node-ca (node image plus the egress proxy's CA)
+--- starter
+$ bash examples/3.11/exercises/ex-ignore/check-ignore.sh examples/3.11/deploy-app
+transferring context: 360.54MB
+.env.local in the context: present
+FAIL: context 360540000 bytes (wanted under 10000), .env.local present
+--- solution
+$ bash examples/3.11/exercises/ex-ignore/check-ignore.sh examples/3.11/deploy-app
+transferring context: 4.40kB
+.env.local in the context: absent
+PASS: context under 10 kB, no .env.local
+=== 7. nothing left behind
+$ git -C /home/user/FullStack-course-by-folder status --short acme-orders examples/3.11/deploy-app
+changed files: 0

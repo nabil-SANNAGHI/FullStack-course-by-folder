@@ -1,0 +1,85 @@
+machine: 4 cores, Node.js v26.14.0, Google Chrome for Testing 158.0.8127.36
+date: 2026-12-16
+lighthouse: 13.8.0
+ATTR_JS: web-vitals@6.2.3 dist/web-vitals.attribution.iife.js (npm pack)
+=== element per route (3 throttled runs each, first run and summary)
+$ node vitals.mjs http://localhost:3487/ 3 --slow | sed -n '1p;$p'
+run 1: TTFB 155 FCP 488 LCP 488 (H1, good) CLS 0.0000 (good)
+3 runs, throttled: LCP median 488 ms, min 476, max 504
+$ node vitals.mjs http://localhost:3487/catalog 3 --slow | sed -n '1p;$p'
+run 1: TTFB 154 FCP 480 LCP 480 (H1, good) CLS 0.0000 (good)
+3 runs, throttled: LCP median 492 ms, min 480, max 500
+$ node vitals.mjs http://localhost:3487/catalog/tea-01 3 --slow | sed -n '1p;$p'
+run 1: TTFB 156 FCP 536 LCP 536 (IMG, good) CLS 0.0021 (good)
+3 runs, throttled: LCP median 496 ms, min 492, max 536
+=== shipped: preload
+preload links in html: 1
+img tag: <img decoding="async"/>
+$ node lcp-parts.mjs http://localhost:3487/catalog/tea-01 3 --slow
+run 1: LCP  484 = TTFB  153 + load delay   41 + load time  171 + render delay  119
+run 2: LCP  488 = TTFB  152 + load delay   34 + load time  168 + render delay  134
+run 3: LCP  508 = TTFB  152 + load delay   51 + load time  158 + render delay  147
+$ node vitals.mjs http://localhost:3487/catalog/tea-01 5 --slow | tail -1
+5 runs, throttled: LCP median 496 ms, min 476, max 512
+--- lighthouse simulate, 3 runs
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 1364, range 911 to 1924
+--- lighthouse devtools, 3 runs
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 1357, range 1357 to 1374
+$ cp ../variants/no-preload/ProductImage.tsx src/ui/ProductImage.tsx
+=== no preload
+preload links in html: 0
+img tag: <img loading="lazy" decoding="async"/>
+$ node lcp-parts.mjs http://localhost:3487/catalog/tea-01 3 --slow
+run 1: LCP  992 = TTFB  153 + load delay  644 + load time  179 + render delay   16
+run 2: LCP  976 = TTFB  152 + load delay  631 + load time  178 + render delay   14
+run 3: LCP  972 = TTFB  159 + load delay  626 + load time  173 + render delay   14
+$ node vitals.mjs http://localhost:3487/catalog/tea-01 5 --slow | tail -1
+5 runs, throttled: LCP median 964 ms, min 960, max 1012
+--- lighthouse simulate, 3 runs
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 1823, range 1734 to 1942
+--- lighthouse devtools, 3 runs
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 2684, range 2666 to 2794
+$ cp ../variants/fetch-priority/ProductImage.tsx src/ui/ProductImage.tsx
+=== fetchPriority, no preload prop
+preload links in html: 1
+img tag: <img fetchPriority="high" loading="eager" decoding="async"/>
+$ node lcp-parts.mjs http://localhost:3487/catalog/tea-01 3 --slow
+run 1: LCP  532 = TTFB  153 + load delay   78 + load time  160 + render delay  141
+run 2: LCP  516 = TTFB  152 + load delay   48 + load time  163 + render delay  154
+run 3: LCP  512 = TTFB  152 + load delay   45 + load time  160 + render delay  156
+$ node vitals.mjs http://localhost:3487/catalog/tea-01 5 --slow | tail -1
+5 runs, throttled: LCP median 504 ms, min 496, max 536
+--- lighthouse simulate, 3 runs
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 1791, range 1367 to 1888
+--- lighthouse devtools, 3 runs
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 1386, range 1379 to 1395
+(src/ui/ProductImage.tsx is back to the shipped file)
+$ cp ../variants/dynamic/next.config.ts next.config.ts
+$ cp ../variants/dynamic/getCatalog.ts src/shop/getCatalog.ts
+$ cp ../variants/dynamic/page.tsx 'app/(shop)/catalog/[sku]/page.tsx'
+$ npm run build | grep -E '/catalog/\[sku\]'
+├ ƒ /catalog/[sku]
+├ ƒ /catalog/[sku]/opengraph-image-14t1q6
+$ curl -so /dev/null -w '%{time_starttransfer}\n' http://localhost:3487/catalog/tea-01
+0.030550
+=== no static shell (dynamic)
+preload links in html: 1
+img tag: <img decoding="async"/>
+$ node lcp-parts.mjs http://localhost:3487/catalog/tea-01 3 --slow
+run 1: LCP  980 = TTFB  158 + load delay  632 + load time  179 + render delay   11
+run 2: LCP 1008 = TTFB  152 + load delay  661 + load time  172 + render delay   23
+run 3: LCP  984 = TTFB  152 + load delay  638 + load time  179 + render delay   15
+$ node vitals.mjs http://localhost:3487/catalog/tea-01 5 --slow | tail -1
+5 runs, throttled: LCP median 980 ms, min 972, max 1016
+--- lighthouse simulate, 3 runs
+method simulate: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 1828, range 1800 to 1828
+--- lighthouse devtools, 3 runs
+method devtools: rtt 150 ms, 1638.4 kbps, CPU x4
+lcp: median 1387, range 1382 to 1389
