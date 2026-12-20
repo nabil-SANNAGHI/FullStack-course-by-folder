@@ -1,0 +1,15 @@
+host: LE | bytes: 1234567878563412 | next offset: 8
+readUInt32BE(0): 12345678
+readUInt32LE(0): 78563412
+DataView at 0: 12345678
+DataView at 4, true: 12345678
+DataView at 4, no flag: 78563412
+Uint16Array([1]) bytes: 0100
+232 as BE: 000000e8 | read as LE: 3892314112
+ff ff: -1 65535
+bigint: 9223372036854775813n | number: 9223372036854776000
+readUInt32BE(5) of 8 -> ERR_OUT_OF_RANGE It must be >= 0 and <= 4. Received 5
+write 2 ** 32 -> ERR_OUT_OF_RANGE It must be >= 0 and <= 4294967295. Received 4294967296
+pooled byteOffset > 0: true
+without byteOffset equals 1: false
+with byteOffset: 1 2

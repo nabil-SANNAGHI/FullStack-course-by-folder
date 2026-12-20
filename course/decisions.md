@@ -9326,3 +9326,6 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
 1. `btoa`/`atob` left out: the docs fetches did not reach them (two tries), and the plan allowed the trim. `Uint8Array` base64/hex methods: typeof printed only.
 2. The concat-in-a-loop cost run (fact 14) was not done here (word budget); it remains available to the clinic (4.3.11).
 3. `TextDecoder` `stream: true` was not introduced in 4.3.3; 4.3.4 introduces it.
+
+2026-12-20 (4.3.5):
+1. The pooled-`DataView` pitfall prints booleans (`byteOffset > 0`, `value === 1`), not the garbage value (fact 12: it differs per run). `readDoubleBE`/`swap16` (facts 11) were not included (word budget).
