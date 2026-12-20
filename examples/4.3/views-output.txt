@@ -1,0 +1,22 @@
+ArrayBuffer byteLength: 8
+Uint8Array: 8 8 0 true
+Int32Array: 2 8 4
+Float64Array: 2 16 8
+i32[0] in hex: 4030263 (bytes 99,2,3,4)
+Int32Array(7 bytes) -> RangeError: byte length of Int32Array should be a multiple of 4
+Int32Array(ab, 1) -> RangeError: start offset of Int32Array should be a multiple of 4
+Buffer.from(ab) shares: true | u8[0] = 11
+Buffer.from(string) own block: false
+Buffer.from(u8) copies: true | u8[1] = 2
+Buffer.from(buffer, offset, length) shares: 33
+subarray: 2 3 true u8[2] = 200
+Buffer#slice shares: u8[3] = 201
+Uint8Array#slice copies: u8[0] = 11 | plain[0] = 1
+instanceof Uint8Array: true
+isBuffer(Uint8Array): false
+isView: true true
+wrap: 7 clamp: 255
+write past end: undefined
+JSON Uint8Array: {"0":1,"1":2}
+JSON Buffer: {"type":"Buffer","data":[1,2]}
+equals: true | === : false
