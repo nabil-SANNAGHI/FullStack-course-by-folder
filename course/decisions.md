@@ -8986,3 +8986,21 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
     socket). The libuv docs page was tried once through the proxy (HTTP 403) and is "not
     fetched" in the book; the Node.js `worker_threads`, `cli`, `dns` and `os` pages were
     fetched and read (the plan's Docs section lists what was read).
+
+## 2026-12-20: Chapter 4.1 correction: the default heap limit (NODE_OPTIONS)
+
+1. Section 4.1.3 printed `heap limit 8288 MiB` as the default. The sandbox sets
+   `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`, which overrides the default
+   (8192 plus 96 MiB reported by `heap_size_limit`). With `env -u NODE_OPTIONS` the limit
+   is 2144 MiB (16 GB RAM, 4 CPUs; two runs each); with `--max-old-space-size=64` it is
+   160 MiB with or without the variable (the command-line flag wins); with
+   `NODE_OPTIONS=--max-old-space-size=512` it is 608 MiB.
+2. Fixed: `examples/4.1/probe-v8.sh` runs its heap-limit lines under `env -u NODE_OPTIONS`
+   and adds one line showing `NODE_OPTIONS`'s effect; both saved outputs re-run (only the
+   declared `took` timings changed). 4.1.3 now prints 2144 and says the default depends on
+   the machine's memory and that a `NODE_OPTIONS` setting overrides it. 4.1.3 prose +9
+   words; chapter 6,998 prose words (limit 7,000).
+3. No other 4.1 section, quiz or answer key used 8288 or a number derived from it. The
+   other 4.1 probes do not depend on `NODE_OPTIONS` (the `openssl` hits are the version
+   string only; `--use-openssl-ca` only changes the certificate store). Rule from the 4.2
+   plan stands: probes that print or set memory limits run with `env -u NODE_OPTIONS`.

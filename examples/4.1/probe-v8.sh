@@ -22,9 +22,11 @@ node --v8-pool-size=1 --trace-opt examples/4.1/trace-tiers.mts | grep lineTotal 
 echo "$ node --single-threaded --trace-opt (concurrent?)"
 node --single-threaded --trace-opt examples/4.1/trace-tiers.mts | grep lineTotal \
   | grep -oE "ConcurrencyMode::k[A-Za-z]+|took [0-9., ]+ ms" | tr '\n' ';'; echo
-echo "$ node examples/4.1/heap-limit.mts"
-node examples/4.1/heap-limit.mts
-echo "$ node --max-old-space-size=64 examples/4.1/heap-limit.mts"
-node --max-old-space-size=64 examples/4.1/heap-limit.mts
+echo "$ env -u NODE_OPTIONS node examples/4.1/heap-limit.mts"
+env -u NODE_OPTIONS node examples/4.1/heap-limit.mts
+echo "$ env -u NODE_OPTIONS node --max-old-space-size=64 examples/4.1/heap-limit.mts"
+env -u NODE_OPTIONS node --max-old-space-size=64 examples/4.1/heap-limit.mts
+echo "$ NODE_OPTIONS=--max-old-space-size=512 node examples/4.1/heap-limit.mts"
+NODE_OPTIONS=--max-old-space-size=512 node examples/4.1/heap-limit.mts
 echo "$ node examples/4.1/argv.mts --max-old-space-size=64"
 node examples/4.1/argv.mts --max-old-space-size=64
