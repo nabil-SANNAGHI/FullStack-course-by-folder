@@ -8771,3 +8771,4 @@ pending-callbacks phases as observations, the libuv docs page: HTTP 403).
 8. Probe ports start at 3601 (assignment in the plan). The thread listing reads `/proc`
    and is declared Linux-only in 4.1.1. Probe scripts wait for a specific curl pid (a bare
    `wait` also waits for the server) and kill the server's process group.
+9. 4.1.5 (2026-12-20): the phase demo is a new probe, phases.mts, run from a poll-phase callback (socket connect); plan fact 11 (between.mts) is not used. A socket destroy()'s 'close' was observed after setImmediate, so close callbacks are observed; pending callbacks and idle/prepare are only named from the guide.

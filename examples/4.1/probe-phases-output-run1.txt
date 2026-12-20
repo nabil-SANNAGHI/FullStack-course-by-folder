@@ -1,0 +1,8 @@
+node v26.14.0
+$ node examples/4.1/phases.mts
+-- inside a poll-phase callback --
+not a phase: nextTick
+check: setImmediate
+close: socket 'close'
+timers: setTimeout 0
+poll: readFile callback
