@@ -1,0 +1,56 @@
+node v26.14.0, 4 CPUs
+=== solutions
+$ node examples/4.1/exercises/ex-order/check-order.mjs
+predicted: sync tick promise microtask immediate timeout
+actual:    sync tick promise microtask immediate timeout
+PASS: prediction matches
+exit 0
+$ node examples/4.1/exercises/ex-threads/check-threads.mjs
+before: 7 threads, 0 libuv-worker
+after: 8 threads, 1 libuv-worker
+PASS: one worker appeared (pool size 1)
+exit 0
+$ node examples/4.1/exercises/ex-elu/check-elu.mjs
+sleeping: 0.0004
+spinning: 1.0000
+timerLoop: 0.0055
+PASS: sleeping < timerLoop < spinning
+exit 0
+$ node examples/4.1/exercises/ex-slice/check-slice.mjs
+slice 10 ms: p99 delay 0.8 ms
+PASS: slice 10 ms keeps p99 under 40 ms
+exit 0
+$ node examples/4.1/exercises/ex-alert/check-alert.mjs
+your tests against your isDegraded: pass
+mutant "always false": caught
+mutant "always true": caught
+mutant "ignores utilization": caught
+mutant "ignores p99": caught
+mutant "equal counts as above": caught
+PASS: implementation passes, all five mutants caught
+exit 0
+$ node examples/4.1/exercises/ex-tiers/check-tiers.mjs
+sum: 3009000; bailouts for lineTotal: 0 
+PASS: no bailout for lineTotal
+exit 0
+$ node --test examples/4.1/solutions/ex-alert/alert.test.mts   (summary)
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+$ UV_THREADPOOL_SIZE=1 node examples/4.1/solutions/ex-threads/threads.mts
+before: 7 threads, 0 libuv-worker
+after: 8 threads, 1 libuv-worker
+$ node examples/4.1/solutions/ex-slice/slice.mts 15   (what-if, 3 runs)
+slice 15 ms: p99 delay 15.5 ms
+slice 15 ms: p99 delay 15.5 ms
+slice 15 ms: p99 delay 15.6 ms
+$ node --trace-deopt examples/4.1/exercises/ex-tiers/tiers.mts | grep -c bailout
+3
+$ node --trace-deopt examples/4.1/exercises/ex-tiers/tiers.mts | grep -c 'bailout.*lineTotal'
+1
+$ node --trace-deopt examples/4.1/solutions/ex-tiers/tiers.mts | grep -c bailout
+2
+$ node --trace-deopt examples/4.1/solutions/ex-tiers/tiers.mts | grep -c 'bailout.*lineTotal'
+0
+$ node --trace-deopt examples/4.1/exercises/ex-tiers/tiers.mts | grep 'bailout.*lineTotal' | reasons
+reason: wrong map
