@@ -9087,3 +9087,5 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
    Chapter 4.3 owns it.
 
 4.2.7 (2026-12-20): lost-update counts from saved runs (2.37 to 3.58 million, lower than the plan's 3.65 to 3.95) and atomic cost about four times (plan three) are quoted as saved; wait-notify worker waited 186 ms (plan 172). All waits bounded (5000 ms in the worker, 50 ms on main).
+
+4.2.8 (2026-12-20): section file is 4.2.08-errors-exit-limits.md (plan table name). `w.resourceLimits` read straight after `new Worker` printed -1 for young, old and code range (stack 4); once `online` it printed 96, 2048, 0, 4: the book shows both, the plan's fact 14 only the second. Last sampled heapUsed under a 32 MB limit was 36 MB (plan 23 MB), time about 100 ms (plan 80 to 96): quoted as saved. The NODE_OPTIONS override probe was run once under timeout 20 and finished by itself (ERR_WORKER_OUT_OF_MEMORY, 11 s, 7,504 MB, exit of main 0); it is saved but not a test. A worker's exit code never changes the main process's exit code (main exited 0 in that run). Section 4.2.1's forward reference to the override is satisfied here.
