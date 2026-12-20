@@ -45,3 +45,22 @@ End
   Claude-Session: https://claude.ai/code/session_01Xk5biRZseu56eBbqbrvVR2
 - Do NOT push. On a usage-limit error stop and report the reason and reset time.
 - Final report: file, word count, runs, findings, deviations.
+
+Lessons from the Chapter 4.1 and 4.2 reviews (avoid these findings)
+- Never quote a number from a scratch or unsaved run; if you tried something, save it or
+  leave it out. Derived figures (a rate, a ratio) are shown as arithmetic from saved
+  numbers, or measured and saved.
+- State a cause ("because ...") as fact only when a saved run shows it; otherwise write
+  "fits" or "an inference, not run". When a docs sentence and a run differ, quote both.
+- Wall-clock times that include thread or process start-up are not the cost of the
+  operation: time inside the unit when the claim is about the operation.
+- Define or cross-reference every term at first use (isolate, RSS, typed-array names,
+  mutant, ABI, and so on).
+- Walkthrough text must not explain code the reader cannot see: print it, with a
+  `// file:` title; lab excerpts say where they go and include the imports.
+- Every `text` command block must be runnable as printed (state env vars like
+  SOLUTION=1 or `env -u NODE_OPTIONS` where needed).
+- Check prose lines (not only code) are at most 90 characters.
+- Plan numbers are leads, not facts: they differed from runs in almost every section.
+- Leave headroom: the chapter cap is 7,000 prose words and review fixes add about
+  300; do not exceed your section ceiling.
