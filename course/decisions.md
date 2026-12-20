@@ -9004,3 +9004,15 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
    other 4.1 probes do not depend on `NODE_OPTIONS` (the `openssl` hits are the version
    string only; `--use-openssl-ca` only changes the certificate store). Rule from the 4.2
    plan stands: probes that print or set memory limits run with `env -u NODE_OPTIONS`.
+
+## 2026-12-20: Section 4.2.1
+
+1. Version box shortened from the plan's list (no heap-limit number, no libuv pool
+   size): the box names the 4 CPUs, Linux-only thread listings and the `NODE_OPTIONS`
+   override; the 2144 MiB heap limit lives in the new "Runtime facts checked locally
+   (Chapter 4.2)" block of course/versions.md and is printed by
+   `examples/4.2/probe-versions.sh` (run twice, identical).
+2. The docs facts in that versions.md block (pool size 4, Worker API dates,
+   `availableParallelism` dates) are copied from the Chapter 4.2 plan's reading of the
+   Node.js pages; this section did not re-fetch them (marked in the block).
+3. No plan-versus-run difference found: `nproc`-equivalent 4 and 2144 MiB matched.

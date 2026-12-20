@@ -222,3 +222,18 @@ that. Output saved in `examples/3.11/versions-output.txt`.
 | Docker Buildx (BuildKit) | 0.39.0 | `ARG` versus secret mounts, layer cache | `docker buildx version` printed `github.com/docker/buildx v0.39.0 360040a...` |
 | `node:26.14.0-bookworm-slim` | digest `sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c`; Node v26.14.0, npm 11.21.3, Debian 12.15, user `node` uid 1000 | The floating `node:26-bookworm-slim` printed v26.15.0 on 2026-12-16, so the book pins the full tag | `docker image inspect --format '{{index .RepoDigests 0}}'`; `docker run --rm IMAGE node -v` |
 | nginx | 1.30.9 (`nginx:stable-alpine`, digest `sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce`) | Used only in Section 3.11.9 | `docker run --rm nginx:stable-alpine nginx -v` printed `nginx version: nginx/1.30.9` |
+
+## Runtime facts checked locally (Chapter 4.2, 2026-12-20, Node.js 26.14.0)
+
+- `os.availableParallelism()` printed 4 (`node -p 'require("os").availableParallelism()'`,
+  `examples/4.2/probe-versions.sh`); `os.availableParallelism` was added in v19.4.0 and
+  v18.14.0 (https://nodejs.org/api/os.html, read by the Chapter 4.2 plan).
+- Main-thread heap limit with `NODE_OPTIONS` unset: 2144 MiB (`env -u NODE_OPTIONS node
+  -p 'require("v8").getHeapStatistics().heap_size_limit / 1048576'`, same probe, two
+  runs). The sandbox's `--max-old-space-size=8192` overrides worker `resourceLimits`
+  (https://nodejs.org/api/worker_threads.html, read by the plan; observed in plan fact 14).
+- Default libuv pool size 4 and the in-process caveat: https://nodejs.org/api/cli.html
+  (`UV_THREADPOOL_SIZE`, read 2026-12-20 by the plan; not re-fetched by the 4.2.1 writer).
+- Worker API history from the `worker_threads` page (read by the plan, not re-fetched by
+  the 4.2.1 writer): stable since v12.11.0; `resourceLimits` v13.2.0; `name` option
+  v19.8.0; `threadName` and `cpuUsage` v24.6.0.
