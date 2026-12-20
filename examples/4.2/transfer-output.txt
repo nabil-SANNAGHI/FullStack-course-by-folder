@@ -1,0 +1,11 @@
+copy:
+  worker saw 209715200 bytes, first byte 7
+  round trip 267 ms
+  main byteLength after: 209715200
+transfer:
+  worker saw 209715200 bytes, first byte 7
+  round trip 3 ms
+  main byteLength after: 0 | view.length: 0
+post again -> DataCloneError | An ArrayBuffer is detached and could not be cloned.
+bad list -> DataCloneError | Found invalid value in transferList.
+small view after listing c.buffer: c.length 0

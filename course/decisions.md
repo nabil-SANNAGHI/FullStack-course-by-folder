@@ -9074,3 +9074,14 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
 3. The `Money` example avoids a parameter property (type stripping rejects it:
    `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`); the sender's stack path is printed with the
    working directory replaced by `<cwd>` to stay within 90 columns.
+
+## 2026-12-20 Section 4.2.6 (the transfer list): plan versus run
+
+1. Plan fact 11 timings (copy 254 and 256 ms, transfer 3 and 6 ms) were not quoted; the
+   saved runs gave copy 267 and 258 ms, transfer 3 and 2 ms. The shapes (`byteLength` 0,
+   `view.length` 0, both `DataCloneError` messages, `c.length` 0) reproduced exactly.
+2. The unrun sentence in 4.2.5 ("objects that point at one shared array copy it once per
+   message") is about the clone, not the transfer list, so it was left in 4.2.5 and
+   remains unrun; flagged for the 4.2 review.
+3. "A `Buffer` from the pool is cloned, never moved" is docs-only, marked not run;
+   Chapter 4.3 owns it.
