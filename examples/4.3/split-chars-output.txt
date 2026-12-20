@@ -1,0 +1,8 @@
+per-chunk toString: [ 'fffd', 'fffd', 'fffd' ]
+StringDecoder: [ '""', '"€"' ] 
+TextDecoder stream: €
+concat first: €
+end() with half a character: fffd
+bytes: 3000 | naive length: 1750 U+FFFD: 1250
+StringDecoder length: 1000
+equal to concat: true

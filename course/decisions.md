@@ -9321,3 +9321,8 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
 2. Plan fact 8 differed in form only: the BOM example prints character counts (1, 2, 2),
    not the strings, to keep the BOM visible in the saved output.
 3. `buffer.transcode` was left out of 4.3.3 (word budget); the plan allowed one line.
+
+2026-12-20 (4.3.4):
+1. `btoa`/`atob` left out: the docs fetches did not reach them (two tries), and the plan allowed the trim. `Uint8Array` base64/hex methods: typeof printed only.
+2. The concat-in-a-loop cost run (fact 14) was not done here (word budget); it remains available to the clinic (4.3.11).
+3. `TextDecoder` `stream: true` was not introduced in 4.3.3; 4.3.4 introduces it.
