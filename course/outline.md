@@ -559,6 +559,20 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.2.14 Interview questions and self-check quiz (interview) -> 4.2.14-interview-quiz.md
   - 4.2.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.2.15-summary-answer-key.md
 - 4.3 Buffers, Encodings & Binary Data
+  - 4.3.1 Why this matters, objectives and prerequisites -> 4.3.01-why-this-matters.md
+  - 4.3.2 Bytes in JavaScript: `ArrayBuffer`, typed arrays, views and `Buffer` (core) -> 4.3.02-arraybuffer-views-buffer.md
+  - 4.3.3 Text as bytes: encodings, UTF-8 and `TextEncoder`/`TextDecoder` (core) -> 4.3.03-encodings-utf8.md
+  - 4.3.4 Text on the wire: hex, base64 and base64url, and characters split by chunks (core) -> 4.3.04-hex-base64-chunks.md
+  - 4.3.5 Numbers in bytes: endianness, `readUInt32BE` and `DataView` (core) -> 4.3.05-numbers-endianness.md
+  - 4.3.6 Allocation: `alloc`, `allocUnsafe`, the pool, sizes and memory (core) -> 4.3.06-allocation-pool-memory.md
+  - 4.3.7 Binary framing: the length-prefixed frame and partial reads (core) -> 4.3.07-length-prefixed-frames.md
+  - 4.3.8 Buffers across threads: clone, transfer and the pooled `Buffer` (core) -> 4.3.08-buffers-across-threads.md
+  - 4.3.9 Guided lab A: the order frame codec (guided lab) -> 4.3.09-lab-order-frame.md
+  - 4.3.10 Guided lab B: cursors and `runFrame` on the pool (guided lab) -> 4.3.10-lab-cursor-run-frame.md
+  - 4.3.11 Common mistakes and debugging clinic (debugging clinic) -> 4.3.11-common-mistakes.md
+  - 4.3.12 Exercises (exercises) -> 4.3.12-exercises.md
+  - 4.3.13 Interview questions and self-check quiz (interview) -> 4.3.13-interview-quiz.md
+  - 4.3.14 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.3.14-summary-answer-key.md
 - 4.4 Streams & Backpressure
 - 4.5 File System & Process I/O
 - 4.6 EventEmitter, Async Hooks & AsyncLocalStorage

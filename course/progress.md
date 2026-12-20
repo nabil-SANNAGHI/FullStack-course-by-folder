@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 4.3 plan (read decisions.md "Chapter 4.2 review fixes" point 10 first)
+Next: Section 4.3.1 (Chapter 4.3 is planned: course/plans/chapter-4.3.md, approved)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -621,7 +621,7 @@ Status: planned (Part plan only; chapter plans are written one chapter at a time
 | --- | --- | --- |
 | 4.1 | Node Architecture: V8, libuv & Event Loop Phases | complete |
 | 4.2 | Blocking Code, the Thread Pool & Worker Threads | complete |
-| 4.3 | Buffers, Encodings & Binary Data | not started |
+| 4.3 | Buffers, Encodings & Binary Data | planned |
 | 4.4 | Streams & Backpressure | not started |
 | 4.5 | File System & Process I/O | not started |
 | 4.6 | EventEmitter, Async Hooks & AsyncLocalStorage | not started |

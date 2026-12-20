@@ -9276,3 +9276,38 @@ Fix pass for `reviews/chapter-4.2.md` (32 findings, none rejected). Decisions:
     Pitfalls now says "Chapter 4.3 adds a second input, a transferred frame". 4.3 must define
     `Float64Array` and typed arrays before or when it explains the reply type.
     `course/plans/part-04.md` rows were not edited.
+
+## Chapter 4.3 plan (2026-12-20)
+
+Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
+
+1. Section list: 14 sections (why; `ArrayBuffer`/views/`Buffer`; encodings and UTF-8;
+   hex/base64/base64url and chunk splits; endianness and `DataView`; allocation and
+   pool; length-prefixed frames; buffers across threads; lab A frame codec; lab B
+   cursors and `runFrame`; clinic; exercises; interview and quiz; summary and key).
+   Mapping as 4.1 and 4.2. Budget 6,200 prose words (Part plan 6,400; the cap 7,000 is
+   kept as headroom for review fixes after 6,989 and 6,991 in the last two chapters).
+2. Deviation from the Part plan and the task text: **`Buffer.poolSize` is 65,536 on
+   Node.js 26.14.0** (docs: raised from 8,192 in v26.3.0); the observed pooled
+   `ArrayBuffer` is 65,600 bytes. The chapter says so with `::: version`.
+3. Test baseline is 317 after 4.2 (the Part plan's 306 + tests is superseded); 4.3
+   ends at 329 (Lab A 323, cursor tests 326, pool tests 329; prototype ran 329 of 329
+   three times, typecheck exit 0).
+4. `price-pool.mts`, `price-worker.mts` and `flaky-worker.mts` change (a second entry
+   point `runFrame(frame: ArrayBuffer)` beside `run`, as "Chapter 4.2 review fixes" point
+   10 asked); `run`, `PriceRequest`, the seven 4.2 tests and `price-demo.mts` stay as
+   they are and the new tests go in `price-pool-frame.test.mts`, so the 4.2 probes and
+   saved outputs stay valid. The pool now rejects one job when `postMessage` throws a
+   `DataCloneError` instead of throwing inside a message handler.
+5. The 4.2.6 claim "a pooled Buffer is cloned, never moved" was run: confirmed
+   (`DataCloneError: Cannot transfer object of unsupported type.`); additionally the
+   whole 65,600-byte slab is cloned and the worker receives a `Uint8Array`, not a
+   `Buffer`. 4.2 is closed and not edited (its sentence is correct).
+6. "Binary is faster" is not claimed: `runFrame` was not faster than `run` for the 4.2
+   workload (about 1,100 to 1,160 ms against 960 to 1,110 ms; frame 3x smaller than JSON,
+   built in JavaScript slower than `JSON.stringify`). The lab reports it.
+7. Term amendments: `mojibake`, `DataView`, `base64 / base64url`, `opaque cursor` (17 glossary
+   rows in all). `node:crypto` only named (`randomBytes`, `randomUUID`); `os.endianness()`
+   once with "Chapter 4.5"; `Blob`, `File`, `transcode`, `isUtf8` at most one line each.
+8. The stale-memory demonstration prints counts of non-zero bytes only (never a dump).
+9. Ports 3621 to 3624 reserved, none expected to be used (no server in the chapter).
