@@ -8713,3 +8713,61 @@ approved automatically too. Written on branch `claude/part-04-nodejs` from `main
 7. Environment notes recorded in the plan: Node v26.14.0, Docker 29.9.3 (client; no
    daemon by default, private dockerd on /tmp/dk311), 4 CPUs, nodejs.org reachable;
    plan facts must be re-run by each chapter's plan writer.
+
+## 2026-12-20 — Chapter 4.1 plan (course/plans/chapter-4.1.md, approved automatically)
+
+Approval was automatic by standing delegation from the author (`Status: approved
+(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`; the unreviewed draft
+on `origin/deepiaworkflow` was neither read nor used. Facts were run on Node.js 26.14.0 in
+scratch copies outside the repo (4 CPUs); the plan lists what was run and what is
+unverified (other Node.js versions, Windows and macOS, the close-callbacks and
+pending-callbacks phases as observations, the libuv docs page: HTTP 403).
+
+1. Section list: 15 sections, 6,400 prose words (the Part plan budget): 4.1.1 why this
+   matters; 4.1.2 what Node.js is; 4.1.3 V8 inside Node; 4.1.4 libuv, handles, requests,
+   the thread pool and what keeps the loop alive; 4.1.5 the event loop phases; 4.1.6
+   `setImmediate` and `setTimeout`; 4.1.7 `process.nextTick`, microtasks and starvation;
+   4.1.8 event loop delay and utilization; 4.1.9 a first CPU profile; 4.1.10 lab A (the
+   `server` package, the core import, the scripts); 4.1.11 lab B (the loop probe); 4.1.12
+   clinic; 4.1.13 exercises; 4.1.14 interview and quiz; 4.1.15 summary and answer key.
+   Mapping as 3.10 and 3.11 (seven core sections plus one, two labs, one questions file,
+   one answers file).
+2. Core import decision (Part plan section 6 required it): the `server/` package imports
+   the core by self-reference (`"acme-orders"`, the `exports` map) for the public API and
+   by `#lib/*` (the `imports` map already in `package.json`) for library helpers that
+   `exports` does not publish (`retry`, `lru-cache`, `event-bus`). It never uses a
+   relative path into `../../src`. Evidence (run in a scratch copy of `acme-orders`):
+   all four spellings work under `node` and `tsc -p server`; a relative path compiles and
+   runs, so nothing stops it from reaching internals; a name the public API lacks fails
+   with `SyntaxError ... does not provide an export named` (node) and `TS2724` (tsc); a deep
+   path into `src/` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED` and `TS2307`. A later
+   chapter that needs a core module that is neither exported nor in `lib/` adds a named
+   export to `src/index.mts` and the contract list in `src/index.test.mts` (deliberate,
+   tested) and says so in its plan.
+3. Deviation from Part plan section 3.1: JIT tiers and deoptimisation are not owned by
+   4.1. Section 1.9.5 already teaches them (glossary rows `JIT tiers`, `deoptimization`,
+   `hidden class (shape)`, `inline cache (IC)`). 4.1.3 cross-references 1.9.5 and adds only
+   what is Node-specific (V8 flags pass through, the optimizing compile runs on a worker
+   thread, `--v8-pool-size`, the heap limit forwarded to Chapter 4.11).
+4. Added to the Part plan's 4.1 creates column: `server/test/core-import.test.mts` and
+   `server/bin/loop-demo.mts` (the demonstration needs `createPricer`; examples may not
+   import the core). Test counts: 306 baseline; 307 after 4.1.10; 310 after 4.1.11
+   (prototype run: 310 of 310, `npm run typecheck` clean with `tsc -p server`). The two
+   shared edits are exactly `"typecheck": "tsc && tsc -p web && tsc -p web-next && tsc -p
+   server"` and the test glob `{src,web,web-next/test,server}/**/*.test.*`.
+5. Terms: the Part plan's 4.1 rows (minus JIT tiers) plus handle and request (libuv
+   sense), what keeps the loop alive, `beforeExit` (the Part plan gives `process.on("exit")`
+   to 4.8) and `process.getActiveResourcesInfo` (named). Glossary: the new row is `binding
+   (Node.js sense)` because `binding (let, const, var)` (1.1.3) exists.
+6. The probe's convention: `monitorEventLoopDelay` in its default interval mode records the
+   time between ticks, so an idle loop reads the resolution (10 ms, observed 10.1 ms); the
+   lab probe subtracts it. Observed `reset()` behaviour: a block that starts immediately
+   after `reset()` is not recorded (an inference from runs, not stated by the docs); the
+   lab's test sleeps first. `samplePerIteration` (v26.5.0) is shown once and flagged.
+7. Observations that contradict folk rules are printed as observations (26.14.0, Linux, 4
+   CPUs): `setImmediate` before `setTimeout(0)` from the main module in 39 of 40 runs;
+   `nextTick` before a promise reaction at the top of an ES module; the `readFile`
+   callback before the main module's `setImmediate`.
+8. Probe ports start at 3601 (assignment in the plan). The thread listing reads `/proc`
+   and is declared Linux-only in 4.1.1. Probe scripts wait for a specific curl pid (a bare
+   `wait` also waits for the server) and kill the server's process group.

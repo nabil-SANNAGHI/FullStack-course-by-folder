@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 4.1 plan (course/plans/chapter-4.1.md; Part 04 plan approved automatically 2026-12-20, course/plans/part-04.md). Parts 01, 02 and 03 are complete; Part 03 final review done 2026-12-16 (reviews/part-03-final.md).
+Next: Section 4.1.1 (course/plans/chapter-4.1.md, approved automatically 2026-12-20; Part 04 plan course/plans/part-04.md). Parts 01, 02 and 03 are complete; Part 03 final review done 2026-12-16 (reviews/part-03-final.md).
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-20 | 4.1 plan | course/plans/chapter-4.1.md, course/outline.md, course/decisions.md, course/progress.md | Chapter plan approved automatically: 15 sections, 6,400 prose words (Part plan budget). 23 facts run on Node.js 26.14.0 in scratch copies (threads 7 at start and 11 after a read, 0 pool threads for a socket request; main-module setImmediate first 39 of 40; nextTick then promise order; ELU 0.001 idle and 0.501 half-blocked; delay histogram reads the 10 ms resolution when idle; reset() hides an immediate block; --trace-opt shows kConcurrent compiles; --cpu-prof writes a .cpuprofile; lab prototype 310 of 310 tests and typecheck clean). Core import decision: self-reference plus `#lib/*`, never relative. Deviation: JIT tiers stay with 1.9.5. Unverified: other Node versions, Windows and macOS, close-callbacks and pending-callbacks phases, libuv docs (403). Chapter plan ports start at 3601. |
 | 2026-12-20 | Part 04 plan | course/plans/part-04.md, course/decisions.md, course/versions.md, course/progress.md | Part plan written and approved automatically (standing delegation): chapter order, term ownership, allowed-before-taught, lab arc (acme-orders/server/), budget 70,400, versions re-checked (pins kept). Next: Chapter 4.1 plan |
 | 2026-12-16 | Part 03 final review fixes | course/plans/part-03.md, course/decisions.md, course/glossary.md, course/outline.md, course/versions.md, acme-orders/README.md, reviews/part-03-final.md, book/03-nextjs (3.1.10, 3.1.12, 3.2.13, 3.3.9, 3.3.14, 3.4.7, 3.4.10, 3.4.14, 3.4.15, 3.5.14, 3.7.15, 3.8.6) | Resolved the final review (see its Resolution table): 3.6 lab deviation recorded and the plan amended, Part plan rows 3.8-3.11 and tables amended, pointers to 3.11.4, sources convention, glossary rows and order, outline filenames, README, jq row. Accepted gaps in Part plan section 11. Part 03 complete; Next: Part 04 plan |
 | 2026-12-16 | 3.11 review | reviews/chapter-3.11.md | Chapter 3.11 complete: all 28 findings (2 High, 12 Medium, 14 Low) fixed, 3 author-decision items decided (course/decisions.md, 2026-12-16 Chapter 3.11 review fixes), plus one new finding (site highlighter lacked `docker`, `diff`, `nginx`). New saved runs: `examples/3.11/probe-env-browser-output.txt` (Chrome 158: markup `build-a`, RSC payload and browser `run-b`, React error #418) and the extended `probe-secrets-output.txt`. 6,976 prose words. Gates: check-book, check-refs, typechecks, 306 tests, build:web-next, site 14 tests. |
@@ -585,7 +586,7 @@ Status: planned (Part plan only; chapter plans are written one chapter at a time
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 4.1 | Node Architecture: V8, libuv & Event Loop Phases | not started |
+| 4.1 | Node Architecture: V8, libuv & Event Loop Phases | planned |
 | 4.2 | Blocking Code, the Thread Pool & Worker Threads | not started |
 | 4.3 | Buffers, Encodings & Binary Data | not started |
 | 4.4 | Streams & Backpressure | not started |

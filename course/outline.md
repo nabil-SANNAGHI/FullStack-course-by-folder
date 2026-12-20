@@ -527,6 +527,21 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 04 — Node.js (book/04-nodejs/)
 
 - 4.1 Node Architecture: V8, libuv & Event Loop Phases
+  - 4.1.1 Why this matters, objectives and prerequisites -> 4.1.01-why-this-matters.md
+  - 4.1.2 What Node.js is: V8, libuv, core modules and bindings (core) -> 4.1.02-what-node-is.md
+  - 4.1.3 V8 inside Node: flags, background compiles and the heap limit (core) -> 4.1.03-v8-in-node.md
+  - 4.1.4 libuv: handles, requests, the thread pool and what keeps the loop alive (core) -> 4.1.04-libuv-thread-pool.md
+  - 4.1.5 The event loop phases (core) -> 4.1.05-event-loop-phases.md
+  - 4.1.6 `setImmediate` and `setTimeout` (core) -> 4.1.06-immediate-vs-timeout.md
+  - 4.1.7 `process.nextTick`, microtasks and starving the loop (core) -> 4.1.07-nexttick-microtasks.md
+  - 4.1.8 Event loop delay and utilization (core) -> 4.1.08-loop-delay-utilization.md
+  - 4.1.9 From "the loop is busy" to a cause: a first CPU profile (core) -> 4.1.09-first-profile.md
+  - 4.1.10 Guided lab A: the `server` package, the core import and the scripts (guided lab) -> 4.1.10-lab-skeleton-core-import.md
+  - 4.1.11 Guided lab B: the loop probe, its tests and a demonstration (guided lab) -> 4.1.11-lab-loop-probe.md
+  - 4.1.12 Common mistakes and debugging clinic (debugging clinic) -> 4.1.12-common-mistakes.md
+  - 4.1.13 Exercises (exercises) -> 4.1.13-exercises.md
+  - 4.1.14 Interview questions and self-check quiz (interview) -> 4.1.14-interview-quiz.md
+  - 4.1.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.1.15-summary-answer-key.md
 - 4.2 Blocking Code, the Thread Pool & Worker Threads
 - 4.3 Buffers, Encodings & Binary Data
 - 4.4 Streams & Backpressure
