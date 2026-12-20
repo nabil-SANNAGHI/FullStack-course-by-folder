@@ -9085,3 +9085,5 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
    remains unrun; flagged for the 4.2 review.
 3. "A `Buffer` from the pool is cloned, never moved" is docs-only, marked not run;
    Chapter 4.3 owns it.
+
+4.2.7 (2026-12-20): lost-update counts from saved runs (2.37 to 3.58 million, lower than the plan's 3.65 to 3.95) and atomic cost about four times (plan three) are quoted as saved; wait-notify worker waited 186 ms (plan 172). All waits bounded (5000 ms in the worker, 50 ms on main).

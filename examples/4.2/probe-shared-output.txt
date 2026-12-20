@@ -1,0 +1,28 @@
+$ bash examples/4.2/probe-shared.sh
+run 1
+typeof SharedArrayBuffer: function
+plain +1   got 2904357 of 4000000, lost 1095643 | 46 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 190 ms
+run 2
+typeof SharedArrayBuffer: function
+plain +1   got 2706254 of 4000000, lost 1293746 | 45 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 187 ms
+run 3
+typeof SharedArrayBuffer: function
+plain +1   got 3511579 of 4000000, lost 488421 | 49 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 194 ms
+run 4
+typeof SharedArrayBuffer: function
+plain +1   got 2732593 of 4000000, lost 1267407 | 47 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 206 ms
+run 5
+typeof SharedArrayBuffer: function
+plain +1   got 2524125 of 4000000, lost 1475875 | 45 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 214 ms
+wait-notify
+main: notify woke 1 waiter
+worker: wait returned ok value 42 after 186 ms
+main: wait on a 42 cell expecting 0 -> not-equal
+main: wait expecting 42, timeout 50 -> timed-out
+main was blocked 51 ms
+typeof Atomics.waitAsync: function
