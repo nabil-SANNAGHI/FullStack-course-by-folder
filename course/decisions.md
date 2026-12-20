@@ -8879,3 +8879,10 @@ Quiz (4.1.14 numbering):
 8. 40 of 40 (4.1.6, `probe-immediate-output.txt` and `-run1.txt`: both 40).
 9. `fib:1 876 samples (96.9%)` from `probe-cpu-prof-output.txt` (run 1: 762 of 793, about
    96%); 4.1.9.
+
+## 2026-12-20: Section 4.1.15 (summary and answer key)
+
+- The answer key prints the `lineTotal` bailout line from a saved run (`examples/4.1/tiers-bailout.sh`, output and run 1, identical), with addresses and trailing fields cut by `sed` and the line broken for the 90-character limit; the counts 1 (starter) and 0 (solution) come from the same file. Only the `lineTotal` grep is stable.
+- Q4 of the interview gives the 30-run counts (28 and 2) from `probe-phases-repeat-output.txt`; the top-level ES module against CommonJS order of `nextTick` and promise is not given a single answer (decision 11).
+- The `ex-slice` what-if at 15 ms differs between saved files (15.5 to 29.5 ms); the key says so and gives 10 ms as the solution.
+- Reading list: the libuv design page is the only link marked not fetched; the Maglev post counts as fetched through Section 1.9.5. Code excerpts in the key are limited to `isDegraded` and `makeLine` to stay inside the chapter's size; the other solutions are named files.

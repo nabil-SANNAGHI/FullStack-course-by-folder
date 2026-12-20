@@ -1,0 +1,7 @@
+node v26.14.0
+$ node --trace-deopt <starter> | grep 'bailout.*lineTotal' | sed
+[bailout (kind: deopt-eager, reason: wrong map):
+  begin. deoptimizing <JSFunction lineTotal>
+$ ... | grep -c 'bailout.*lineTotal'   (starter, then solution)
+1
+0
