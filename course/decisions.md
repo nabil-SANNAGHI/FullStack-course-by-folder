@@ -9339,3 +9339,8 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
 1. The toy frame uses a `u32` big endian length (the lab codec's header) instead of the plan's `u16`, so the example shape matches Section 4.3.9; saved as `frame-toy.mts` plus `frame-run.mts` (parser and run split), with a 1,024-byte cap.
 2. The parser concatenates only when held bytes reach the needed count (collect, then concat once); the cost of concat in a loop is still deferred to the clinic 4.3.11.
 3. Seeded random piecings use a small LCG (seed 43) written in the example; the 'every offset' loop is the section's testing advice.
+
+2026-12-20 (4.3.8):
+1. Section 4.2.6 marked 'a pooled Buffer is cloned, never moved' as 'not run' (docs only). Section 4.3.8 runs it (`thread-buffers.mts`, two identical runs) and confirms it; 4.2 is closed and not edited, and 4.3.8 cross-references 4.2.6 instead.
+2. Plan offsets (2,024, 2,344) differ from the run (1,608, 1,864): the pool offset depends on what the script allocated earlier. Only the saved run is quoted.
+3. The 'worker re-wraps with Buffer.from(ab)' and 'detached true for an ArrayBuffer' points are stated from Section 4.2.6 and the worker run; the `detached` property was not re-run here.

@@ -1,0 +1,29 @@
+sender: offset 1608 slab 65600
+clone : {
+  kind: 'Uint8Array',
+  isBuffer: false,
+  length: 5,
+  byteOffset: 1608,
+  bytes: 65600
+}
+after clone, sender length 5
+transfer pooled -> DataCloneError | Cannot transfer object of unsupported type.
+pool after: offset 1864 slab 65600
+own   : {
+  kind: 'Uint8Array',
+  isBuffer: false,
+  length: 16,
+  byteOffset: 0,
+  bytes: 16
+}
+sender after: length 0 byteLength 0
+Buffer in list -> DataCloneError | Found invalid value in transferList.
+view  : {
+  kind: 'Uint8Array',
+  isBuffer: false,
+  length: 5,
+  byteOffset: 10,
+  bytes: 100
+}
+fix   : { kind: 'ArrayBuffer', bytes: 5, text: 'hello' }
+exact after: byteLength 0
