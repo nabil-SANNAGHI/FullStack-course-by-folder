@@ -432,3 +432,53 @@ as "neither" without the one experiment that explains it (F-2); (d) plan fact 3'
   behind (checked: no node process left after the clinic, libuv and loop probes).
 - `git status` was clean after every run in the working tree (all runs were in the
   scratch copy); this file is the only addition.
+
+## Resolution
+
+Fixed 2026-12-20 by the fix agent on `claude/part-04-nodejs`, Node.js 26.14.0 (`node -v`
+printed `v26.14.0`). Each finding was re-run before it was changed; all 32 held (none
+rejected). New saved runs, each run twice (`-output.txt` and `-output-run1.txt`):
+`probe-between` (F-1, F-2), `probe-tty` (F-3), `probe-reset-gap` (F-25),
+`probe-starve-immediate` (F-12), `probe-cpu-prof-short` (F-9). Re-saved after the fixes
+they touch: `probe-lab-a` (F-32), `tiers-bailout` (F-18, F-23), `exercises-output` and
+`solutions/solutions-output` (F-23; the solution's timing numbers changed, the book now
+quotes the new files: `timerLoop` 0.0050, `slice 10 ms` 0.2 ms, 15 ms slices 15.4 to
+29.6). Chapter prose is 6,982 words by `node scripts/word-count.mjs` (cap 7,000); the
+fixes net added 638 words (6,344 before), after tightening older sentences. Every `//
+file:` block in 4.1.x is byte-identical to its file (checked by script, 0 differences),
+acme-orders included.
+
+| Finding | Result | Where | What was done |
+| --- | --- | --- | --- |
+| F-1 | fixed | 4.1.7, `between.mts`, `probe-between.sh`, glossary | Printed the 15-line demo and its output (`timer 1`, `tick from timer 1`, `promise from timer 1`, `timer 2`, then `immediate 1`, its tick, `immediate 2`; two identical runs). Dead reference removed; glossary row now cites the demo. |
+| F-2 | fixed | 4.1.7, 4.1.15 caveats, version box, glossary, `top-await.mts` | Reproduced the flip: `top.mts` prints `nextTick` first, `top-await.mts` (`await 0;` last) prints `promise, microtask, nextTick`, as the process page says. The text no longer says "contradicts"; it gives both outputs, says the module-with-`await` reading is untested, notes that a `-e` module printed `promise` first without `await`, marks it version-sensitive and keeps "rely on neither". |
+| F-3 | fixed | 4.1.4, 4.1.12 case 4, quiz 4, key 4, `liveness.mts`, `stray-interval.mts`, `probe-tty.sh`, glossary `TTYWrap; PipeWrap` | Reproduced with `script -qec` (`cleared: [ 'TTYWrap', 'TTYWrap' ]`). Found the same for a pipe (`PipeWrap`), so both are filtered, with a comment. `probe-tty.sh`: stdout a file `[]`, a pipe `[ 'PipeWrap' ]`, a pseudo-terminal `[ 'TTYWrap' ]`; filtered `liveness.mts` prints the same four lines in all three. Quiz 4 reworded. The clinic probe was not re-run: the filter does not change its piped output, and its saved numbers are quoted. |
+| F-4 | fixed | 4.1.4 | The diagnosis is now a late `unref()`ed timer as in `stray-interval.mts`; `beforeExit` is named as the sign the loop did empty. |
+| F-5 | fixed | 4.1.5 | "an order that is usually the same but is not guaranteed". |
+| F-6 | fixed | 4.1.13, 4.1.15 | `SOLUTION=1` is explained in 4.1.13 (three typed commands) and 4.1.15; the key's commands are printed as typed (`SOLUTION=1 node ...`); starter and solution of `check-tiers` are separate lines. |
+| F-7 | fixed | 4.1.15 | One explanation each: 7 plus 1 threads (pool created at the first read, sized by the variable); `timerLoop` above `sleeping`, `spinning` 1.0; why `immediate` before `timeout` and ticks before promises; slice size follows the delay (the 29.6 value is marked unexplained). |
+| F-8 | fixed | 4.1.3 | Pasted `took 0.001, 0.257, 0.007 ms` (probe-v8-output.txt:11); the three numbers are not read (the book says so; `0.655` in one run); wrapped lines reflowed. |
+| F-9 | fixed | 4.1.2, 4.1.3, 4.1.8, 4.1.9 | 4.1.2 and 4.1.3 got symptom, diagnosis, fix and trade-off (4.1.3 uses `argv.mts`; `--single-threaded` gives `kSynchronous`). 4.1.8's three traps each have a symptom and fix. 4.1.9's short-run mistake is now run: `spin-short.mts` (`fib(20)`) gave 28 samples, `__require:7` 9 (32.1%), `fib` not in the top three; second run 27 and 10. Not added: a realistic Acme Orders example in each of 4.1.2 to 4.1.7 (word budget; the production-shaped examples are 4.1.8, 4.1.11 and 4.1.12). |
+| F-10 | fixed | 4.1.2 to 4.1.9 | Printed in full, with their `// file:` title: `ticks.mts`, `top.mts`, `top-await.mts`, `between.mts`, `starve.mts`, `trace-tiers.mts`, `delay-elu.mts`, `blocked-server.mts`, `spin.mts`, `liveness.mts`, `phases.mts`, `race-io.mts`; an excerpt of `threads.mts`. Still not printed (each is explained by its own output): `timing.mts`, `builtins.mts`, `heap-limit.mts`, `pool.mts`, `net-server.mts`, `unref.mts`, `chunk.mts`, `per-iter.mts`, `top-self.mts`. |
+| F-11 | fixed | 4.1.8, 4.1.15 note 9, glossary | "the block plus up to one resolution" (60.46 and 59.51; 501 ms for a 500 ms block). |
+| F-12 | fixed | 4.1.7, 4.1.15 (cheat sheet, quiz 6, note 7), glossary `starvation` | 30 runs of `starve.mts immediate` printed 9 in 14 and 10 in 16 (second set 16 and 14); "9 or 10" and "about 10" everywhere. |
+| F-13 | fixed | 4.1.8, 4.1.15 note 8, glossary | "How late the loop is"; in interval mode a sample is resolution plus lateness, an idle loop reads about 10 ms, and a probe subtracts it. |
+| F-14 | fixed | 4.1.8 | p99 defined as the value 99% of the samples are at or below; with 24 samples it is the largest, so it equals max. |
+| F-15 | fixed | 4.1.9 | "V8 counts lines from 0, so `:1` is line 2 of `spin.mts`"; `__require` "was not traced". |
+| F-16 | fixed | 4.1.2, glossary `ABI` | ABI defined at first use; `modules` and `napi` explained. |
+| F-17 | fixed | 4.1.4, quiz 4 and key | Quiz asks which of the three `mixed` listed; the text says the book did not find out why the read is absent, and that an active request keeps the loop alive (the `readFile` callback of `phases.mts` ran). A single unsaved run printed `FSReqCallback` in `mixed` once; 50 later runs (30 to a file, 20 to a pipe) never did, so it is not claimed. |
+| F-18 | fixed | 4.1.4 to 4.1.6, 4.1.15 | Blocks that claimed a whole file now are the whole file (`phases.mts`, `race-io.mts` with its import and title suffix, `liveness.mts`); no `(first lines)` or `(the callback)` titles left; the `sed` placeholder is gone from the key and from `tiers-bailout.sh`; the `(once)` suffix is explained as the probe's note. |
+| F-19 | fixed | 4.1.5 | The narration says "the timers" and points to the paragraph that gives both placements (guide diagram, libuv 1.45.0 text). |
+| F-20 | fixed | `acme-orders/server/{src/loop-probe.mts,test/loop-probe.test.mts,bin/loop-demo.mts}` | Added the `// file: acme-orders/...` first line (the `// Usage:` line stays second); typecheck exit 0, `npm test` 310 pass, `node --test server/test/` 4 pass. |
+| F-21 | fixed | 4.1.11 | "639 ms over 40 slices, about 16 ms"; 171 and 335 ms stated, the second "about two slices, not explained". |
+| F-22 | fixed | 4.1.4, 4.1.9, glossary | `starvation (event loop)` row added; `profile` and `thread pool` no longer bold; "a **handle (libuv)** ... a **request (libuv)**" with the glossary row renamed. |
+| F-23 | fixed | `solutions/ex-tiers/tiers.mts`, 4.1.13, 4.1.15 | The solution keeps `?? 0` and the optional field (3 runs: 0 bailouts, sum 3009000); the exercise gives `node --trace-deopt <file> \| grep -c 'bailout.*lineTotal'`. |
+| F-24 | fixed | 4.1.12 | "`setImmediate` polling is still a busy wait; use the cache's own event." |
+| F-25 | fixed | 4.1.8, 4.1.11 Pitfalls, 4.1.12 case 3, glossary, `reset-gap.mts` | 60 ms block after a gap, 20 trials each: 0 of 20 at 0 ms, 19 and 17 of 20 at 1 ms, 20 of 20 from 3 ms (two runs). The text says "within a few milliseconds", not 30; the first-tick explanation is not repeated as a claim. |
+| F-26 | fixed | 4.1.15 | "`readFile` yes, plain sockets no (full list: Chapter 4.2)"; note 7 separates ticks and microtasks (300) from immediates (about 10). |
+| F-27 | fixed | 4.1.3 | "8288 on this machine; the default depends on the memory available". |
+| F-28 | fixed | all 4.1.x | Paragraphs reflowed; no prose line over 90 characters (awk over the 15 files, 0). Code lines were already within 90 (check-book). |
+| F-29 | fixed | 4.1.5 | Figure note is `idle and prepare sit before poll, internal`. |
+| F-30 | fixed | 4.1.1 | The six questions are two sentences' worth of running text; 4.1.14 and 4.1.15 keep their lists, as in earlier chapters. |
+| F-31 | fixed | 4.1.4 | "one without a timer exit at once?". |
+| F-32 | fixed | `probe-lab-a.sh`, both saved outputs | Echo says "five spellings"; step 5 is labelled "(Lab B included)" and prints 310 (it printed 307 before Lab B existed), and 4.1.10 says so. Two runs, identical. |

@@ -8886,3 +8886,30 @@ Quiz (4.1.14 numbering):
 - Q4 of the interview gives the 30-run counts (28 and 2) from `probe-phases-repeat-output.txt`; the top-level ES module against CommonJS order of `nextTick` and promise is not given a single answer (decision 11).
 - The `ex-slice` what-if at 15 ms differs between saved files (15.5 to 29.5 ms); the key says so and gives 10 ms as the solution.
 - Reading list: the libuv design page is the only link marked not fetched; the Maglev post counts as fetched through Section 1.9.5. Code excerpts in the key are limited to `isDegraded` and `makeLine` to stay inside the chapter's size; the other solutions are named files.
+
+## 2026-12-20: Chapter 4.1 review fixes (reviews/chapter-4.1.md, Resolution table)
+
+Supersedes decision 11 of the Chapter 4.1 plan entry (ES module top-level order reported
+as contradicting the docs, no side picked) and decision 9 (`between.mts` dropped).
+
+- `between.mts` is back: the microtask drain after each callback is shown (a tick and a
+  promise queued by `timer 1` run before `timer 2`), not asserted.
+- Top-level order in an ES module is reported as two regimes on 26.14.0: without `await`
+  ticks first, with a top-level `await` promises first (the process page's order). The
+  cause (async module evaluation) is stated as untested; a `-e` module printed `promise`
+  first without `await`, so the book still says to rely on neither.
+- `getActiveResourcesInfo()` depends on where stdout goes: file `[]`, pipe `PipeWrap`,
+  pseudo-terminal `TTYWrap`. The examples filter both names and say why; the quiz asks
+  which of the three resources `mixed` listed. Clinic probe not re-run (the filter does
+  not change its piped output).
+- The reset-trap blind spot is "a few milliseconds" (0 of 20 at 0 ms, 17 to 19 of 20 at
+  1 ms, 20 of 20 from 3 ms, `reset-gap.mts`), not 30 ms; 30 ms stays the lab's safe sleep.
+- Delay definition: how late the loop is; in interval mode the histogram stores the
+  resolution plus the lateness. The maximum is the block plus up to one resolution.
+- Immediate starvation prints 9 or 10 ms (30 runs: 14 and 16); the book says "about 10".
+- `ex-tiers` solution keeps `?? 0` (starter and solution differ only by the factory).
+- `probe-lab-a.sh` step 5 now runs the real project with Lab B, so it prints 310; the
+  scratch copy still prints 307. Lab files carry the `// file:` title line like every
+  other acme-orders file, so book blocks and files are byte-identical.
+- Not added: a realistic Acme Orders example in each of 4.1.2 to 4.1.7 (budget); nine
+  small example files stay unprinted in the book (each is explained by its output).

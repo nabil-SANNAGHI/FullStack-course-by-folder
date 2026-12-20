@@ -1,3 +1,4 @@
+// file: acme-orders/server/bin/loop-demo.mts
 // Usage: node server/bin/loop-demo.mts [sliceSize] [immediate|sleep0]
 import { setTimeout as sleep } from "node:timers/promises";
 import { createPricer, sku } from "acme-orders";

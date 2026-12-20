@@ -1,0 +1,20 @@
+node v26.14.0
+$ node examples/4.1/between.mts
+timer 1
+tick from timer 1
+promise from timer 1
+timer 2
+immediate 1
+tick from immediate 1
+immediate 2
+$ node examples/4.1/top.mts
+nextTick
+promise
+microtask
+$ node examples/4.1/top-await.mts
+promise
+microtask
+nextTick
+$ node --input-type=module -e (promise, then nextTick)
+promise
+nextTick

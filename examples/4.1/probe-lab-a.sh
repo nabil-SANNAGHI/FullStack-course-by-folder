@@ -28,7 +28,7 @@ diff <(grep -v test:compiled before.json) <(grep -v test:compiled package.json) 
   | grep '^[<>]' | cut -c1-96
 npm run typecheck >"$S/typecheck.log" 2>&1; echo "typecheck exit $?"
 npm test 2>&1 | tail_counts
-echo "== 4. four spellings (node, then tsc -p server)"
+echo "== 4. five spellings (node, then tsc -p server)"
 try() {
   printf 'import { %s } from %s;\nconsole.log(typeof %s);\n' "$2" "$1" "$2" \
     > server/test/try.mts
@@ -42,7 +42,7 @@ try '"../../src/index.mts"' createPricer
 try '"#lib/retry.mts"' retry
 try '"acme-orders"' priceOrder
 try '"acme-orders/src/lib/retry.mts"' retry
-echo "== 5. real project"
+echo "== 5. real project (Lab B included)"
 cd "$ROOT/acme-orders"
 npm run typecheck >"$S/typecheck.log" 2>&1; echo "typecheck exit $?"
 npm test 2>&1 | tail_counts

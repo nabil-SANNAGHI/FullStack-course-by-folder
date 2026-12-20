@@ -1,0 +1,9 @@
+node v26.14.0
+$ node examples/4.1/reset-gap.mts
+gap 0 ms: block recorded in 0 of 20 trials
+gap 1 ms: block recorded in 19 of 20 trials
+gap 3 ms: block recorded in 20 of 20 trials
+gap 5 ms: block recorded in 20 of 20 trials
+gap 8 ms: block recorded in 20 of 20 trials
+gap 12 ms: block recorded in 20 of 20 trials
+gap 30 ms: block recorded in 20 of 20 trials

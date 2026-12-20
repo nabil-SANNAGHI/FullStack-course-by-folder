@@ -17,7 +17,7 @@ typecheck exit 0
 ℹ tests 307
 ℹ pass 307
 ℹ fail 0
-== 4. four spellings (node, then tsc -p server)
+== 4. five spellings (node, then tsc -p server)
 -- import { createPricer } from "acme-orders"
 function
 tsc exit 0
@@ -35,8 +35,8 @@ server/test/try.mts(1,10): error TS2724: '"acme-orders"' has no exported member 
 Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './src/lib/retry.mts' is not defined by "exports" in SCRATCH/ao/package.json imported from SCRA
 tsc exit 2
 server/test/try.mts(1,23): error TS2307: Cannot find module 'acme-orders/src/lib/retry.mts' or its corresponding type declarations.
-== 5. real project
+== 5. real project (Lab B included)
 typecheck exit 0
-ℹ tests 307
-ℹ pass 307
+ℹ tests 310
+ℹ pass 310
 ℹ fail 0

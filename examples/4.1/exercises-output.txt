@@ -13,8 +13,8 @@ $ node examples/4.1/exercises/ex-elu/check-elu.mjs
 FAIL: the three workloads must each print a utilization
 exit 1
 $ node examples/4.1/exercises/ex-slice/check-slice.mjs
-slice 600 ms: p99 delay 600.8 ms
-FAIL: p99 600.8 ms is not under 40 ms
+slice 600 ms: p99 delay 599.7 ms
+FAIL: p99 599.7 ms is not under 40 ms
 exit 1
 $ node examples/4.1/exercises/ex-alert/check-alert.mjs
 your tests against your isDegraded: pass
@@ -41,13 +41,13 @@ after: 8 threads, 1 libuv-worker
 PASS: one worker appeared (pool size 1)
 exit 0
 $ node examples/4.1/exercises/ex-elu/check-elu.mjs
-sleeping: 0.0004
+sleeping: 0.0003
 spinning: 1.0000
-timerLoop: 0.0071
+timerLoop: 0.0051
 PASS: sleeping < timerLoop < spinning
 exit 0
 $ node examples/4.1/exercises/ex-slice/check-slice.mjs
-slice 10 ms: p99 delay 0.2 ms
+slice 10 ms: p99 delay 1.3 ms
 PASS: slice 10 ms keeps p99 under 40 ms
 exit 0
 $ node examples/4.1/exercises/ex-alert/check-alert.mjs
@@ -71,15 +71,15 @@ $ UV_THREADPOOL_SIZE=1 node examples/4.1/solutions/ex-threads/threads.mts
 before: 7 threads, 0 libuv-worker
 after: 8 threads, 1 libuv-worker
 $ node examples/4.1/solutions/ex-slice/slice.mts 15   (what-if, 3 runs)
-slice 15 ms: p99 delay 29.5 ms
-slice 15 ms: p99 delay 15.5 ms
-slice 15 ms: p99 delay 29.5 ms
+slice 15 ms: p99 delay 29.6 ms
+slice 15 ms: p99 delay 15.4 ms
+slice 15 ms: p99 delay 29.6 ms
 $ node --trace-deopt examples/4.1/exercises/ex-tiers/tiers.mts | grep -c bailout
-2
+3
 $ node --trace-deopt examples/4.1/exercises/ex-tiers/tiers.mts | grep -c 'bailout.*lineTotal'
 1
 $ node --trace-deopt examples/4.1/solutions/ex-tiers/tiers.mts | grep -c bailout
-1
+2
 $ node --trace-deopt examples/4.1/solutions/ex-tiers/tiers.mts | grep -c 'bailout.*lineTotal'
 0
 $ node --trace-deopt examples/4.1/exercises/ex-tiers/tiers.mts | grep 'bailout.*lineTotal' | reasons

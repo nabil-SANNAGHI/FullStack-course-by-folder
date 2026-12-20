@@ -13,6 +13,9 @@ if (fixed) stop();
 
 // A late check; unref() so the check itself does not keep the process alive.
 setTimeout(() => {
-  console.log("still active:", process.getActiveResourcesInfo());
+  const streams = new Set(["TTYWrap", "PipeWrap"]); // stdout and stderr, not the job
+  const active = process.getActiveResourcesInfo()
+    .filter((type) => !streams.has(type));
+  console.log("still active:", active);
 }, 300).unref();
 process.on("beforeExit", () => console.log("beforeExit: loop is empty, exiting"));

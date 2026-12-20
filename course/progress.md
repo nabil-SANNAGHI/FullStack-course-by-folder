@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 4.1 review
+Next: Chapter 4.2 plan
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-20 | 4.1 review fixes | reviews/chapter-4.1.md (Resolution), book/04-nodejs/4.1.01 to 4.1.15, course/glossary.md, course/decisions.md, acme-orders/server/{src/loop-probe.mts,test/loop-probe.test.mts,bin/loop-demo.mts}, examples/4.1/{between,top-await,reset-gap}.mts, cpu-prof/spin-short.mts, probe-{between,tty,reset-gap,starve-immediate,cpu-prof-short}.sh (+ outputs, run1) | Chapter 4.1 complete: all 32 findings (0 blocker, 10 major, 17 minor, 5 nit) fixed, none rejected (Resolution table). New saved runs: drain between callbacks, ES module top-level order with and without `await`, `getActiveResourcesInfo()` for file, pipe and pseudo-terminal, reset-trap gap scan, short-run profile, immediate starvation 30 runs. `probe-lab-a`, `tiers-bailout`, `exercises-output` and `solutions-output` re-saved. Prose 6,982 (cap 7,000). Gates: check-book, check-refs (0 broken), `typecheck:examples`, acme-orders typecheck and `npm test` 310, `node --test server/test/` 4, site `npm test`. |
 | 2026-12-20 | 4.1.15 Summary, cheat sheet, answer key | book/04-nodejs/4.1.15-summary-answer-key.md, examples/4.1/tiers-bailout.sh (+ output, run1) | Summary, 15-line cheat sheet, caveats from the 4.1.x version boxes, reading links (libuv design marked not fetched), 9 quiz answers, 6 exercise solutions with saved output, 12 interview notes, forward pointers; every answer checked against the saved file it names. `tiers-bailout.sh` run twice (identical): the starter's `lineTotal` bailout line (`wrong map`), counts 1 and 0. The ES-module against CommonJS top-level order is not given a single answer. No glossary terms. 672 prose words (ceiling 682); chapter 6,344 prose, 1,672 code. Next: Chapter 4.1 review |
 | 2026-12-20 | 4.1.14 Interview questions and quiz | book/04-nodejs/4.1.14-interview-quiz.md, examples/4.1/quiz/{order6.mts,probe-quiz.sh} (+ output, run1) | Twelve questions with follow-ups, nine quiz items, questions only; intended answers with sources in course/decisions.md (4.1.14 intended answers). `order6.mts` run twice (identical: S N P T) and 20 more times. No glossary terms. About 447 prose words (target 440). Next: 4.1.15 |
 | 2026-12-20 | 4.1.13 Exercises | book/04-nodejs/4.1.13-exercises.md, examples/4.1/exercises/{ex-order,ex-threads,ex-elu,ex-slice,ex-alert,ex-tiers}/ (starter + check-*.mjs, run-all.sh), examples/4.1/solutions/ (same names), examples/4.1/exercises-output.txt (+ run1), examples/4.1/solutions/solutions-output.txt (+ run1) | Six statements only (answers in 4.1.15); no glossary terms. run-all.sh run twice (starters then solutions) and the solutions-only script run twice; all six starters FAIL, all six solutions PASS; diffs only in declared timings. Real values for 4.1.15 (exercises-output.txt, run 2): ex-order `sync tick promise microtask immediate timeout`; ex-threads `before: 7 threads, 0 libuv-worker`, `after: 8 threads, 1 libuv-worker` (pool size 1); ex-elu sleeping 0.0003 to 0.0004 < timerLoop 0.0055 to 0.0071 < spinning 1.0000 (more wake-ups, each a little work); ex-slice starter p99 600.8 ms, solution slice 10 ms p99 0.2 to 1.7 ms, what-if 15 ms p99 15.4 to 15.8 ms (one run 29.5), 20 ms read 20.5 to 39.8 ms (too near 40 to recommend); ex-alert 5 tests, 5 mutants caught, starter 5 survived; ex-tiers starter `wrong map` (1 bailout for lineTotal), solution 0. ex-tiers re-traced first on 26.14.0: `wrong map` reproduced in 20+ runs for an optional property present in only some objects; `not a Smi` also reproduced (not used). Plain `grep -c bailout` is not stable (3 or 2 on the starter, 2 or 1 on the solution: an extra OSR/feedback bailout of the main module), so the exercise greps `'bailout.*lineTotal'` (1 and 0). ex-alert is placed in examples with the LoopReport type copied; acme-orders untouched. 196 prose words (target 190, ceiling 209). Gates: check-book, check-refs (0 broken; forward 4.1.15), typecheck:examples pass. Next: 4.1.14 |
@@ -601,7 +602,7 @@ Status: planned (Part plan only; chapter plans are written one chapter at a time
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 4.1 | Node Architecture: V8, libuv & Event Loop Phases | written, awaiting review |
+| 4.1 | Node Architecture: V8, libuv & Event Loop Phases | complete |
 | 4.2 | Blocking Code, the Thread Pool & Worker Threads | not started |
 | 4.3 | Buffers, Encodings & Binary Data | not started |
 | 4.4 | Streams & Backpressure | not started |

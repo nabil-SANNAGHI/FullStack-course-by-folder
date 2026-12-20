@@ -1,0 +1,4 @@
+node v26.14.0
+$ node examples/4.1/starve.mts immediate (30 runs, ms counted)
+     14 9
+     16 10

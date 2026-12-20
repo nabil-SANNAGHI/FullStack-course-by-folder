@@ -1,0 +1,9 @@
+node v26.14.0
+$ node --cpu-prof --cpu-prof-dir=examples/4.1/cpu-prof/prof-short spin-short.mts
+6765
+$ node examples/4.1/cpu-prof/top-self.mts examples/4.1/cpu-prof/prof-short
+keys: nodes,startTime,endTime,samples,timeDeltas
+nodes=109 samples=27
+__require:7 10 samples (37.0%)
+(idle):-1 2 samples (7.4%)
+compileForInternalLoader:424 2 samples (7.4%)

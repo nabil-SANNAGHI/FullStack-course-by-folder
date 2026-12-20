@@ -2,14 +2,14 @@
 interface Line {
   readonly quantity: number;
   readonly unitMinor: number;
-  readonly discountMinor: number;
+  readonly discountMinor?: number;
 }
 
 function lineTotal(line: Line): number {
-  return line.quantity * line.unitMinor - line.discountMinor;
+  return line.quantity * line.unitMinor - (line.discountMinor ?? 0);
 }
 
-// One factory: every line has the same three properties, in the same order.
+// One factory: all lines get the same three properties, in the same order.
 function makeLine(quantity: number, unitMinor: number, discountMinor = 0): Line {
   return { quantity, unitMinor, discountMinor };
 }
