@@ -9033,3 +9033,19 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
 4. The "40 to 49 ms against 21 to 27 ms" process-against-thread figure was not quoted:
    no saved run in this section (Chapter 4.9 owns it). `workers-spin.mts` was run, so
    the workers line is quoted (137 and 139 ms) with a forward reference to 4.2.4.
+
+## 2026-12-20: Section 4.2.3
+
+1. Every quoted figure is from `examples/4.2/probe-pool-output.txt` (run 2; run 1 differs
+   only in timings) or `probe-pool-size-output.txt`. Plan figures that no saved run in
+   this section backs (300 MB `readFile` at sizes 1 and 4, the 16-job size-16 what-if) are
+   not quoted. The cores-are-the-limit point is shown instead by size 8 with 8 jobs
+   (all done by 409 ms, about two waves of four cores).
+2. `fs` is not run as a bunch example: `zlib.gzip` (`gzip-bunch.mts`, 8 MB) is, because it
+   is the smaller run; its bunch (size 1: all eight within 36 ms at about 1.4 s) matches
+   plan fact 3. The cause remains an inference ("fits", not run).
+3. `dns.resolve4` ENOTFOUND is `resolve.mts`, saved; observed in a sandbox with no resolver.
+4. Plan fact 6's 16-job case was dropped; the fact 4 numbers reproduced in shape: the read waited 185, 155, 165 and
+   179 ms in four probe runs (the saved run printed 179 and 180 for read and lookup).
+5. `six-bytes.txt` is a committed fixture for the canary read.
+
