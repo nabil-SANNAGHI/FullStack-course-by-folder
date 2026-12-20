@@ -6,9 +6,9 @@ rows from this file.
 
 | Tool | Pinned | Status on 2026-11-17 | Source |
 | --- | --- | --- | --- |
-| Node.js | 26.14.0 | Released 2026-11-30 (verified 2026-12-01). Active LTS "Lithium" since 2026-10-28; maintenance from 2027-10-20; end of life 2029-04-30 | https://nodejs.org/dist/index.json, https://github.com/nodejs/Release |
+| Node.js | 26.14.0 | Released 2026-11-30 (verified 2026-12-01). Active LTS "Lithium" since 2026-10-28; maintenance from 2027-10-20; end of life 2029-04-30. Re-checked 2026-12-20 (Part 04 plan): v26.15.1 (2026-12-17) and v26.15.0 (2026-12-07) exist, V8 unchanged; pin kept at 26.14.0 (installed runtime and the 3.11 image) | https://nodejs.org/dist/index.json, https://github.com/nodejs/Release |
 | TypeScript | 6.0.3 | Latest 6.0 patch (2026-04-16). npm "latest" is 7.0.2; 7.1.0 is beta only | https://www.npmjs.com/package/typescript |
-| @types/node | 26.6.6 | Latest 26.x | https://www.npmjs.com/package/@types/node |
+| @types/node | 26.6.6 | Latest 26.x was 26.6.12 on 2026-12-20 (npm, modified 2026-12-10); pin kept because it is installed and typecheck passes | https://www.npmjs.com/package/@types/node |
 | React / react-dom | 19.3.1 | 19.3 is the latest minor (19.3.0 released 2026-09-09) | https://react.dev/versions, https://www.npmjs.com/package/react |
 | Next.js | 16.4.6 | Latest 16.x. Cache Components is the new opt-in caching model (`cacheComponents: true`); `proxy.ts` is the new name of the matched-request interceptor (Node.js runtime); `reactCompiler` (stable, off by default) is at top level; `next.config.ts` requires `--experimental-next-config-strip-types`. Re-checked for Part 03 plan (2026-12-04): release notes https://nextjs.org/blog/next-16 verified (Cache Components, Proxy, `use cache`, `updateTag()`, `refresh()`, `revalidateTag(tag, 'max')`) | https://www.npmjs.com/package/next, https://nextjs.org/blog/next-16 |
 | NestJS (@nestjs/core) | 12.5.1 | Latest 12.x | https://www.npmjs.com/package/@nestjs/core |

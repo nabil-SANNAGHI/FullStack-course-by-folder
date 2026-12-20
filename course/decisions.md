@@ -8675,3 +8675,41 @@ decision; these entries apply them.
    Accepted (Part plan amended, no prose): L-2, L-6, L-7 (TanStack comparison, `next
    build --webpack`, `viewport`), L-10, L-11, L-13.
 10. Part 03 is marked complete in course/progress.md; Next: Part 04 plan.
+
+## 2026-12-20 — Part 04 plan (course/plans/part-04.md, approved automatically)
+
+Approval was automatic by standing delegation from the author (as for Parts 01 and 03):
+the plan carries `Status: approved (automatic, 2026-12-20)`, and chapter plans are
+approved automatically too. Written on branch `claude/part-04-nodejs` from `main`
+(8dff125); the unreviewed draft on `origin/deepiaworkflow` was neither read nor used.
+
+1. Chapter order is the outline's order (4.1-4.11), unchanged, with a dependency table
+   and reasons (3 and 4 before 5 and 7; 6 before 7; 8 after 7; 10 after 9; 11 last).
+2. Term ownership: one owner per term. Node-specific senses of general terms get their
+   own rows: "backpressure (Node stream sense)" (4.4; 3.7.6 keeps the general term and
+   Web Streams), phases/`nextTick`/event loop delay (4.1; 1.6.2 keeps the event loop),
+   liveness/readiness (4.11; 3.7.10 keeps "health route"), process-level
+   `uncaughtException`/`unhandledRejection` handlers (4.8; 1.6.4 keeps the default mode),
+   `--max-old-space-size` (4.11; 1.9.2 forwards there). 13 forward-reference promises
+   from Parts 01-03 are listed as binding on the owning chapter (plan 3.3).
+3. 4.8 cross-references 3.11.4 and 3.11.5 (environment variables, secrets, fail fast);
+   4.11 cross-references 3.11.3 (container), 3.7.10 (health route) and 3.11.9, and does
+   not re-teach `next start`, standalone output, the Dockerfile, `instrumentation.ts`,
+   `server-only` or security headers.
+4. Lab: new `acme-orders/server/` (own `tsconfig.json`, no own `package.json`, Node core
+   modules only plus the existing Zod and core package). Chapter 4.1 changes the
+   `typecheck` script (`&& tsc -p server`) and the `test` glob (`server`). No change under
+   `web/` or `web-next/`. Baseline run 2026-12-20: `npm test` 306 pass / 0 fail;
+   `npm run typecheck` passes. The service is built from `node:http` so Part 05 can swap
+   in Express and NestJS.
+5. Budget: 11 x 6,400 = 70,400 prose words; any chapter may be raised to 7,000 only with a
+   reason in its chapter plan; Part total below 77,000.
+6. Versions: no pin changes. Node.js 26.14.0 kept although v26.15.1 (2026-12-17) exists
+   (installed runtime and the 3.11 image use 26.14.0); @types/node 26.6.6 kept (latest
+   26.6.12); both notes written to course/versions.md. New rows to add when used:
+   autocannon 9.0.0 (named; only from a temp folder), pino 10.4.0 and undici 8.14.1
+   (named only), clinic 13.0.0 and 0x 6.0.0 (considered, not used). No new dependency in
+   `acme-orders`.
+7. Environment notes recorded in the plan: Node v26.14.0, Docker 29.9.3 (client; no
+   daemon by default, private dockerd on /tmp/dk311), 4 CPUs, nodejs.org reachable;
+   plan facts must be re-run by each chapter's plan writer.

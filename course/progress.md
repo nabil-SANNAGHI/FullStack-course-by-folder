@@ -1,6 +1,6 @@
 # Progress
 
-Next: Part 04 plan (Node.js; write course/plans/part-04.md, then chapter plans). Parts 01, 02 and 03 are complete; Part 03 final review done 2026-12-16 (reviews/part-03-final.md).
+Next: Chapter 4.1 plan (course/plans/chapter-4.1.md; Part 04 plan approved automatically 2026-12-20, course/plans/part-04.md). Parts 01, 02 and 03 are complete; Part 03 final review done 2026-12-16 (reviews/part-03-final.md).
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-20 | Part 04 plan | course/plans/part-04.md, course/decisions.md, course/versions.md, course/progress.md | Part plan written and approved automatically (standing delegation): chapter order, term ownership, allowed-before-taught, lab arc (acme-orders/server/), budget 70,400, versions re-checked (pins kept). Next: Chapter 4.1 plan |
 | 2026-12-16 | Part 03 final review fixes | course/plans/part-03.md, course/decisions.md, course/glossary.md, course/outline.md, course/versions.md, acme-orders/README.md, reviews/part-03-final.md, book/03-nextjs (3.1.10, 3.1.12, 3.2.13, 3.3.9, 3.3.14, 3.4.7, 3.4.10, 3.4.14, 3.4.15, 3.5.14, 3.7.15, 3.8.6) | Resolved the final review (see its Resolution table): 3.6 lab deviation recorded and the plan amended, Part plan rows 3.8-3.11 and tables amended, pointers to 3.11.4, sources convention, glossary rows and order, outline filenames, README, jq row. Accepted gaps in Part plan section 11. Part 03 complete; Next: Part 04 plan |
 | 2026-12-16 | 3.11 review | reviews/chapter-3.11.md | Chapter 3.11 complete: all 28 findings (2 High, 12 Medium, 14 Low) fixed, 3 author-decision items decided (course/decisions.md, 2026-12-16 Chapter 3.11 review fixes), plus one new finding (site highlighter lacked `docker`, `diff`, `nginx`). New saved runs: `examples/3.11/probe-env-browser-output.txt` (Chrome 158: markup `build-a`, RSC payload and browser `run-b`, React error #418) and the extended `probe-secrets-output.txt`. 6,976 prose words. Gates: check-book, check-refs, typechecks, 306 tests, build:web-next, site 14 tests. |
 | 2026-12-16 | 3.11.15 | book/03-nextjs/3.11.15-summary-answer-key.md | Summary (one sentence per core section, closes Part 03, names Chapter 4.11), cheat sheet text block, caveats collected from the 3.11.1 to 3.11.13 version boxes and decisions, further reading (12 shipped doc paths, all verified to exist; nextjs.org not fetched), six exercise solutions (only `ex-headers` has a unit test; others by saved run output or diff; `ex-env` is the HTML body only), 12 interview and 9 quiz answers checked against the saved outputs (`probe-standalone`, `-trace`, `-container`, `-env`, `-secrets`, `-headers`, `-csp`, `-cache`, `-instances`, `exercises-output`). Hedges kept: HTML body vs RSC payload, no browser run, `307` is the `_rsc` redirect, nginx `gzip on` delayed only with `compress: false`, `register` left the process alive (docs differ, unexplained), read-only container gave 200 with log errors. No runs, no new glossary terms, no decisions. Chapter total 6,466 per word-count (cap 7,000). Check-book, check-refs (0 broken), typecheck:examples pass. |
@@ -577,6 +578,10 @@ Part review: complete (2026-12-16), reviews/part-03-final.md (interim: reviews/p
 | 3.11 | Deployment, Self-Hosting & Production Security | complete |
 
 ### Part 04 — Node.js
+
+Part plan: course/plans/part-04.md (Status: approved, automatic, 2026-12-20)
+Chapter plans: approved automatically (2026-12-20)
+Status: planned (Part plan only; chapter plans are written one chapter at a time)
 
 | Chapter | Title | Status |
 | --- | --- | --- |
