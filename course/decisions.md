@@ -9016,3 +9016,20 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
    `availableParallelism` dates) are copied from the Chapter 4.2 plan's reading of the
    Node.js pages; this section did not re-fetch them (marked in the block).
 3. No plan-versus-run difference found: `nproc`-equivalent 4 and 2144 MiB matched.
+
+## 2026-12-20: Section 4.2.2
+
+1. The plan's regular-expression figures (26 a's 0.5 s, 28 a's 14 s) did not reproduce
+   as one process. Fresh process per length (`examples/4.2/regex.mts`, run twice):
+   24 a's 875 and 924 ms, 26 a's 3,614 and 3,619, 28 a's 13,966 and 14,305. In one
+   process after smaller inputs, 26 a's took 513 ms (scratch probe, not saved; the
+   plan's 0.5 s was probably this order effect; cause not investigated). The section
+   prints the per-process runs and says one timing cannot be trusted.
+2. `culprits.mts` printed different figures from the plan (stringify 38 ms for
+   19,022,891 characters against 99 ms: the note text differs); the section prints the
+   saved run. The regex rows moved to `regex.mts`.
+3. The what-if (an `await` of a resolved promise per iteration) was run: 0 timer ticks in
+   200 ms with and without the await (microtasks drain before timers, 4.1.7).
+4. The "40 to 49 ms against 21 to 27 ms" process-against-thread figure was not quoted:
+   no saved run in this section (Chapter 4.9 owns it). `workers-spin.mts` was run, so
+   the workers line is quoted (137 and 139 ms) with a forward reference to 4.2.4.

@@ -1,0 +1,20 @@
+node v26.14.0
+$ node examples/4.2/cpu-io.mts
+4 x await sleep(100): 101 ms
+4 x async spin(100): 400 ms
+$ node examples/4.2/workers-spin.mts
+4 workers, spin 100 each: 137 ms
+$ node examples/4.2/per-iteration.mts
+await per iteration: false, timer ticks during 200 ms: 0
+await per iteration: true, timer ticks during 200 ms: 0
+$ node examples/4.2/culprits.mts
+JSON.stringify 300,000 orders: 37 ms (19022891 characters)
+JSON.parse of that text: 78 ms
+sort 1,000,000 numbers: 232 ms
+readFileSync of a 300 MB file: 156 ms (314572800)
+$ node examples/4.2/regex.mts 24
+regex, 24 a's then b: 924 ms (matched: false)
+$ node examples/4.2/regex.mts 26
+regex, 26 a's then b: 3619 ms (matched: false)
+$ node examples/4.2/regex.mts 28
+regex, 28 a's then b: 14305 ms (matched: false)
