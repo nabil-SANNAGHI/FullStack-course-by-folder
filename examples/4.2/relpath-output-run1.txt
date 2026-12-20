@@ -1,0 +1,3 @@
+$ cd examples/4.2 && node relpath.mts
+bare name: ERR_WORKER_PATH
+URL path: done

@@ -9049,3 +9049,16 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
    179 ms in four probe runs (the saved run printed 179 and 180 for read and lookup).
 5. `six-bytes.txt` is a committed fixture for the canary read.
 
+
+## 2026-12-20 Section 4.2.4 (worker threads): plan versus run
+
+1. Cost numbers come from `worker-cost.mts` (two runs): 26 to 30 ms to the first message
+   and RSS 62 to 63 MB before, 129 MB after; plan fact 7 had 21 to 29 ms and 66 to 136 MB.
+   Both are reported in the progress log; the section quotes only the saved run.
+2. After `terminate()` the four `WorkerThread` threads were gone but four `node-V8Worker`
+   threads remained (plan fact 7 listed them only while workers were live); the section
+   says it did not investigate why.
+3. `relpath.mts` is saved from two working directories: from `examples/` the string path
+   fails with `MODULE_NOT_FOUND`; from `examples/4.2/` it happens to work (no output line).
+4. `name`, `threadName`, `await using` and `process.exit()` in a worker were not run in
+   this section; the version box says so.
