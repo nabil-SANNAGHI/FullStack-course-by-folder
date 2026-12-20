@@ -9329,3 +9329,8 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
 
 2026-12-20 (4.3.5):
 1. The pooled-`DataView` pitfall prints booleans (`byteOffset > 0`, `value === 1`), not the garbage value (fact 12: it differs per run). `readDoubleBE`/`swap16` (facts 11) were not included (word budget).
+
+2026-12-20 (4.3.6):
+1. Plan fact 6 (8 GiB `alloc`) not repeated or taught; plan's `leak.mts`/`mem.mts` names became `stale.mts`/`memory.mts` with `pool.mts` carrying the retention run. Non-zero counts were 8,372 in both runs (plan: 9,578 and 9,263): the section says the count is not guaranteed.
+2. Docs contradict themselves on the pool threshold ('less than' versus 'less than or equal to' half); run agrees with 'less than'. The `alloc` against `allocUnsafe` cost was measured (1 MiB, filled, inside the loop): about 7 to 10 ms per 200 loops, stated as one host's observation.
+3. Concat-in-a-loop cost run stays deferred to the clinic 4.3.11.

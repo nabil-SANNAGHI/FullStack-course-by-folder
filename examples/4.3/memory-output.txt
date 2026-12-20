@@ -1,0 +1,7 @@
+start                  rss 59.6 | heapUsed 7.5 | external 6.7 | arrayBuffers 2.3
+after alloc(200 MiB)   rss 60.1 | heapUsed 7.6 | external 206.7 | arrayBuffers 202.3
+big.length: 209715200 (never written or read)
+alloc       64 B, 200 loops, each filled: 0.2 ms
+allocUnsafe 64 B, 200 loops, each filled: 0.1 ms
+alloc       1048576 B, 200 loops, each filled: 49.4 ms
+allocUnsafe 1048576 B, 200 loops, each filled: 42.2 ms
