@@ -13,6 +13,8 @@ function roundTrip(buffer: ArrayBuffer, transfer: ArrayBuffer[]): Promise<number
       resolve(ms);
     });
     worker.postMessage(buffer, transfer);
+    const posted = (performance.now() - start).toFixed(0);
+    console.log("  postMessage returned after", posted, "ms");
   });
 }
 

@@ -466,3 +466,56 @@ would repeat in an interview), then F-8 to F-26, then the nits. Re-run
 `acme-orders` `npm run typecheck && npm test` (317) after the fix pass; the saved
 `probe-*.sh` outputs for 4.2.2, 4.2.4, 4.2.7 and 4.2.11 need re-saving (twice) where F-1,
 F-2, F-3 and F-6 add lines.
+
+## Resolution
+
+Fixed 2026-12-20 by the fix agent on `claude/part-04-nodejs`, Node.js 26.14.0 (`node -v`
+printed `v26.14.0`), 4 CPUs. All 32 findings held when re-run; none rejected, none
+deferred. New saved runs, each run twice (`-output.txt` and `-output-run1.txt`):
+`probe-fixes.sh` (F-1, F-6, F-8, F-21), `probe-lab-a-timeout.sh` (F-23); re-saved after
+their examples changed: `probe-shared` (F-2, F-18), `worker-cost` (F-3, F-5),
+`transfer` (F-10), `relpath` (F-32). Chapter prose is 6,989 words by
+`node scripts/word-count.mjs` (cap 7,000; 6,736 before, about 770 added, 520 cut). Every
+`// file:` block in 4.2.x is byte-identical to its file except the six-test
+`price-pool.test.mts` of 4.2.10, which is the final file minus test 7 and its import by
+construction (checked by script). Where run and review disagree both are given.
+
+| Finding | Status | Where | What was done |
+| --- | --- | --- | --- |
+| F-1 | fixed | 4.2.2, `probe-fixes.sh`, decisions | Reproduced: fresh process, 26 a's 4,036 ms by default and 556 ms with `--no-regexp-tier-up` (reviewer: 3,840 and 521). Block shows lengths 24, 26, 28 both ways (989/147, 4,036/556, 15,982/2,225; first run 1,036/138, 4,014/555, 15,677/2,169); the old 875/3,614/13,966 and the "513 ms probe" sentence are gone. |
+| F-2 | fixed | 4.2.7, `w-count.mts`, `shared-counter.mts`, `probe-shared-output*.txt`, 4.2.14 to 4.2.15 | Workers time their own loop: plain 3 to 12 ms (mean 5.6), `Atomics.add` 91 to 171 ms (mean 139 and 144): about 25 times (reviewer: 25 to 30). "About four times" removed; wall times labelled as including start-up. |
+| F-3 | fixed | 4.2.4, `worker-cost.mts`, glossary | A "before any worker" listing shows `node-V8Worker x4` first (two runs); the sentence now says only the four `WorkerThread` threads came and went. Quiz 5 key updated. |
+| F-4 | fixed | 4.2.11 Step 4 | Two `excerpt` blocks: the `startLoopProbe` import (line 7) and test 7 (byte-identical to the file tail), with where each goes. |
+| F-5 | fixed | 4.2.9:3, glossary | "about 30 ms and 17 MB (27 to 35 ms, Section 4.2.4)" from the new saved runs (the review suggested 27 ms; the re-saved runs give 27.2 to 35.3). |
+| F-6 | fixed | 4.2.2, 4.2.9, 4.2.11, `probe-fixes.sh` | `price-demo.mts 4 40000 1`: 1,514 ms in the pool against 302 ms in place (first run 1,504 and 289; reviewer 1,425 and 283); batches of 10 and 100 253 and 158 ms. The "0.2 ms task" claim now cites 4.2.11. |
+| F-7 | fixed | 4.2.15 notes 2, 6, 8, 9 | Added 0 ticks, about 17 MB (62 to 128 MB for four) and 27 to 35 ms, the round trip and `postMessage` times, and the 25 times loop cost. |
+| F-8 | fixed | 4.2.5, `share-array.mts`, `probe-fixes.sh` | Ran it: one message `true`, two messages `false`; 44.4 against 82.7 ms (first run 42.5 and 77.1; reviewer 41 and 131). |
+| F-9 | fixed | 4.2.3 | Both docs sentences quoted; the reason (pool exists at start-up) is contradicted by the 6-thread run; advice stays to set it in the environment. |
+| F-10 | fixed | 4.2.6, `transfer.mts`, `transfer-output*.txt` | `postMessage` returned after 141 ms of a 270 ms round trip (first run 145 and 272); the "0.8 GB/s" figure replaced by about 1.5 GB/s for the sender's share. |
+| F-11 | fixed | 4.2.8 | "on `exit`, any job still waiting is rejected, whatever the code." |
+| F-12 | fixed | 4.2.4, 4.2.7, 4.2.10, 4.2.11, 4.2.15, glossary | Defined at first use: V8 isolate, RSS, `Int32Array` and `Float64Array` (with the 2^53 and whole-cents sentence), `availableParallelism()`, mutant; glossary rows added for V8 isolate, RSS and mutant. |
+| F-13 | fixed | 4.2.4 Mistakes | Points at the `exit3` run in 4.2.8. |
+| F-14 | fixed | 4.2.4 version box, 4.2.15 | `name` is v19.8.0, `await using` v24.2.0, `threadName` v24.6.0. |
+| F-15 | fixed | 4.2.8 version box | The 4.1.3 clause deleted. |
+| F-16 | fixed | 4.2.15 | "More threads, up to the core count, help CPU-bound work; more concurrency does not"; "(at most one)" removed; lost-update row says usually well under 4,000,000 (2.1 to 3.6 million). |
+| F-17 | fixed | 4.2.15 quiz 5, solutions 5 and 6 | Quiz 5: nothing used the pool; solution 5: harmless but explicit; solution 6 maps each mutant to its test (checked against `check-canary.mjs`). |
+| F-18 | fixed | 4.2.7, 4.2.12, 4.2.15 cheat sheet, glossary | Ranges from the new saved runs (2,382,671 to 3,638,483; exercises as low as 2.1 million); a plain run can be exact (seen once, unsaved re-run, so said so). |
+| F-19 | fixed | 4.2.11 item 2 | "as four CPUs allow ... may explain the gap (an inference, not measured)". |
+| F-20 | fixed | 4.2.2, 4.2.4, 4.2.6, 4.2.7 | Mistake lines with symptom and fix added to 4.2.2 and 4.2.4; one Security sentence each in 4.2.6 and 4.2.7. |
+| F-21 | fixed | 4.2.9, `dead-pool-unguarded/` | The unguarded copy and script are in the repository, run twice in `probe-fixes-output*.txt` (`still pending after 500 ms`, `queued: 1`); the scratch output file was removed. |
+| F-22 | fixed | 4.2.13, 4.2.15 | "prints the six starters ... and then the six solutions"; the starters line cites `exercises-output.txt` and `-run1.txt`. |
+| F-23 | fixed | `price-pool.test.mts`, 4.2.10, 4.2.11, `probe-lab-a-timeout.sh` | `limit = { timeout: 30_000 }` on all seven tests (one call split over two lines for the 90-character limit); `npm test` 317 pass. The six-test listing is re-saved twice. |
+| F-24 | fixed | 4.2.1 | Prerequisites extended with 4.1.5, 4.1.7, 4.1.11, 1.7.3, 1.7.5, 1.8.3, 1.9.2, 3.7.10. |
+| F-25 | fixed | 4.2.3, 4.2.4, 4.2.8 | One clause each: `127.0.0.1` needs no lookup, `set-size.mts` counts `/proc/self/task`, `limits.mts` allocates in a loop, `worker-cost.mts` reads `/proc/self/task`. The `zlib` paragraph and gzip run were cut instead (`gzip-bunch.mts` kept, not quoted). |
+| F-26 | fixed | decisions (point 10), 4.2.10 Pitfalls | Recorded: 4.3 adds a second entry point beside `run`, keeps 4.2's tests, demo and outputs valid, and defines `Float64Array`. `part-04.md` not edited. |
+| F-27 | fixed | 4.2.2 to 4.2.15 | Every prose line is at most 90 characters (script over all 15 files, outside code fences). |
+| F-28 | fixed | 4.2.2 | "the first two on 300,000 orders". |
+| F-29 | fixed | 4.2.7 | "Whether a browser exposes `SharedArrayBuffer` depends on its security settings; this section runs only Node.js." |
+| F-30 | fixed | 4.2.4, glossary | "by messages and, if you share one, a `SharedArrayBuffer`". |
+| F-31 | fixed | `w-transfer.mts`, 4.2.6 | `// file:` title line added to the file; the book block is byte-identical. |
+| F-32 | fixed | 4.2.4, 4.2.5, 4.2.8, 4.2.10, `relpath.mts`, glossary | "Read the lines"; `relpath.mts` prints `TypeError ERR_WORKER_PATH` (re-saved); one clause on `port.on("message")`; `AsyncLocalStorage` tagged "docs; not run"; the `worker pool` row's fragment reworded; test 6's "running" job explained instead of renaming the test (a rename would change every saved listing). |
+
+Gates after the fixes: `node scripts/check-book.mjs` 505 files, no problems;
+`node scripts/check-refs.mjs` 0 broken (152 forward); `npm run typecheck:examples` ok
+(both); in `acme-orders` `npm run typecheck` exit 0, `npm test` 317 pass / 0 fail,
+`node --test server/test/` 11 pass.

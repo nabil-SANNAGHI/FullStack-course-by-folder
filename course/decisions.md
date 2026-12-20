@@ -3572,7 +3572,7 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
 ## 2026-11-26 — Chapter 2.11 review
 
 Findings and details: reviews/chapter-2.11.md. Decided automatically (fully automatic
-mode, 2026-11-18). Chapter total 6,988 prose words (was 6,582). All run commands re-run
+mode, 2026-11-18). Chapter total 6,989 prose words (was 6,582). All run commands re-run
 twice after the fixes; differences only for build duration and the lab's earlier-state
 test counts (96, 111), both reproduced. 83 file and excerpt blocks match their files.
 MDN dialog, :focus-visible, custom properties, APG tabs and vite.dev features re-fetched.
@@ -9225,3 +9225,54 @@ Quiz:
 9. The second (`0.16`, `94`, `6.56`); utilization (0.99 against 0.16) and `delayP99Ms`
    (2791.8 against 6.56); samples 3 against 94 agrees. Source: `probe-lab-b-output.txt`
    run lines `in place (2795 ms)` and `pool of 4 (1026 ms)`.
+
+## Chapter 4.2 review fixes (2026-12-20)
+
+Fix pass for `reviews/chapter-4.2.md` (32 findings, none rejected). Decisions:
+
+1. Regex tier-up (F-1): the 875/3,614/13,966 ms figures of the first draft were the regexp
+   interpreter's first-run times. `probe-fixes.sh` runs each length in a fresh process,
+   by default and with `--no-regexp-tier-up`; the book quotes only that saved run (989,
+   4,036, 15,982 ms against 147, 556, 2,225; first run 1,036, 4,014, 15,677 against 138,
+   555, 2,169). The older `probe-blockers-output.txt` regex lines are no longer quoted.
+2. Atomics cost (F-2): `w-count.mts` now reports its own loop time. Inside the workers the
+   plain loop took 3 to 12 ms (mean 5.6) and the `Atomics.add` loop 91 to 171 ms (mean 139
+   in the second run, 144 in the first): about 25 times. The old "about four times" was
+   wall time with four thread start-ups. `probe-shared-output.txt` and `-run1.txt` were
+   re-saved, so the totals quoted (2,953,272 to 3,527,711; 2,382,671 to 3,638,483), the
+   quiz-6 figure (1,046,728 lost) and the wait-notify lines changed with them.
+3. V8 pool threads (F-3): `worker-cost.mts` prints the thread list before any worker; the
+   four `node-V8Worker` threads exist then. Worker start-up is now 27.2 to 35.3 ms over two
+   runs and RSS 62 to 128 MB (the chapter used 26.6 to 29.7 and 129 MB from the first
+   draft's run; the plan said 22 ms and 18 MB). The glossary, 4.2.9 and the key follow the
+   saved run.
+4. `postMessage` cost (F-10): `transfer.mts` prints when `postMessage` returned (141 ms of a
+   270 ms round trip for 200 MB, first run 145 and 272). The "0.8 GB/s" figure is gone.
+5. One order per job (F-6): `probe-fixes.sh` runs `price-demo.mts 4 40000 <batch>`; one
+   order per job took 1,514 ms in the pool against 302 ms in place (first run 1,504 and
+   289); batches of 10 and 100 took 253 and 158 ms. 4.2.2, 4.2.9 and 4.2.11 cite it;
+   the earlier "0.2 ms task" was not measured and was removed.
+6. Shared arrays (F-8): `share-array.mts`: one `lines` array inside one message stays one
+   array (`true`), across two messages it is two (`false`); 200,000 orders sharing one
+   array posted in 44.4 ms against 82.7 ms with an array each (first run 42.5 and 77.1). The
+   reviewer saw 41 and 131 ms in a scratch run; the book quotes the saved run.
+7. Unguarded pool (F-21): `examples/4.2/dead-pool-unguarded/` holds the copy of the pool
+   without the two guards and its script; `dead-pool-unguarded-output.txt` (a scratch run)
+   was deleted and `probe-fixes-output.txt` holds two runs.
+8. Test timeouts (F-23): the seven pool tests take `{ timeout: 30_000 }` through a shared
+   `limit` constant. The 4.2.10 listing comes from `probe-lab-a-timeout.sh` (the final file
+   minus test 7 and its import, run in a temporary copy that the script deletes); the
+   counts (316, 317), the 18 of 18 runs and the Lab B numbers are from the earlier saved
+   `probe-lab-a` and `probe-lab-b` runs, which the timeout does not change. 4.2.11 Step 4
+   prints the import and test 7 as two `excerpt` blocks.
+9. Word budget: the fixes added about 770 words; cutting the six-questions paragraph, the
+   `zlib` paragraph and gzip run (4.2.3), the piscina and `AsyncResource` sentence, the
+   opening summary of 4.2.15 and many sentences kept the chapter at 6,989 prose words (cap
+   7,000). The `gzip-bunch.mts` example stays in the repository (not quoted).
+10. For Chapter 4.3's plan (F-26): add a second entry point beside `run`, for example
+    `runFrame(frame: ArrayBuffer)`, which transfers the input; make `price-worker.mts`
+    accept both messages and extend `flaky-worker.mts`; leave `PriceRequest.orders`,
+    `run(orders)`, the seven tests, `price-demo.mts` and the saved 4.2 outputs valid. 4.2.10's
+    Pitfalls now says "Chapter 4.3 adds a second input, a transferred frame". 4.3 must define
+    `Float64Array` and typed arrays before or when it explains the reply type.
+    `course/plans/part-04.md` rows were not edited.

@@ -23,6 +23,9 @@ const orders = (count: number): PricedLine[][] =>
 // The flaky worker's job is a name; this is the one cast, kept in one place.
 const named = (job: string): PricedLine[][] => job as unknown as PricedLine[][];
 
+// A hung pool fails its test after 30 s instead of hanging the whole run.
+const limit = { timeout: 30_000 };
+
 // Polls the pool's own state, at most 200 times, instead of sleeping a fixed time.
 async function until(done: () => boolean): Promise<void> {
   for (let i = 0; i < 200 && !done(); i += 1) await sleep(10);
@@ -37,7 +40,8 @@ async function withPool(pool: PricePool, body: () => Promise<void>): Promise<voi
   }
 }
 
-test("a pool prices like the in-thread pricer and returns a Float64Array", async () => {
+test("a pool prices like the in-thread pricer and returns a Float64Array",
+  limit, async () => {
   const pool = createPricePool({ policy, size: 2 });
   await withPool(pool, async () => {
     const batch = orders(1_000);
@@ -49,7 +53,7 @@ test("a pool prices like the in-thread pricer and returns a Float64Array", async
   });
 });
 
-test("a bad line rejects one job and the worker serves the next", async () => {
+test("a bad line rejects one job and the worker serves the next", limit, async () => {
   const pool = createPricePool({ policy, size: 1 });
   await withPool(pool, async () => {
     const bad = [[{ sku: sku("MUG"), quantity: -1, unitPriceMinor: 1250 }]];
@@ -60,7 +64,7 @@ test("a bad line rejects one job and the worker serves the next", async () => {
   });
 });
 
-test("a crash is replaced; with no restarts left the pool says so", async () => {
+test("a crash is replaced; with no restarts left the pool says so", limit, async () => {
   const pool = createPricePool({ policy, size: 1, workerUrl: flaky });
   await withPool(pool, async () => {
     await assert.rejects(pool.run(named("crash")), (error: Error) => {
@@ -80,7 +84,7 @@ test("a crash is replaced; with no restarts left the pool says so", async () => 
   });
 });
 
-test("resourceLimits reach the worker thread", async () => {
+test("resourceLimits reach the worker thread", limit, async () => {
   const resourceLimits = { maxOldGenerationSizeMb: 48 };
   const pool = createPricePool({ policy, size: 1, workerUrl: flaky, resourceLimits });
   await withPool(pool, async () => {
@@ -89,7 +93,7 @@ test("resourceLimits reach the worker thread", async () => {
   });
 });
 
-test("stats() shows the queue: five jobs, two workers", async () => {
+test("stats() shows the queue: five jobs, two workers", limit, async () => {
   const pool = createPricePool({ policy, size: 2 });
   await withPool(pool, async () => {
     const jobs = Promise.all([1, 2, 3, 4, 5].map(() => pool.run(orders(2_000))));
@@ -102,7 +106,7 @@ test("stats() shows the queue: five jobs, two workers", async () => {
   });
 });
 
-test("close() rejects waiting and running jobs and refuses new work", async () => {
+test("close() rejects waiting and running jobs and refuses new work", limit, async () => {
   const pool = createPricePool({ policy, size: 1 });
   // Both handlers are attached before close() causes the rejections (Section 1.6.4).
   const running = assert.rejects(pool.run(orders(100_000)), /pricing worker exited/);
@@ -113,7 +117,7 @@ test("close() rejects waiting and running jobs and refuses new work", async () =
   await assert.rejects(pool.run(orders(1)), /pool is closed/);
 });
 
-test("a pool leaves the loop free; the same work in place blocks it", async () => {
+test("a pool leaves the loop free; the same work in place blocks it", limit, async () => {
   const batch = orders(60_000);
   const price = createPricer(policy, { now: () => Date.now(), log: () => {} });
   const probe = startLoopProbe(10);

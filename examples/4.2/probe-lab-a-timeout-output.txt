@@ -1,0 +1,13 @@
+node v26.14.0, 4 CPUs
+== the six tests, plain node
+✔ a pool prices like the in-thread pricer and returns a Float64Array (125.920272ms)
+✔ a bad line rejects one job and the worker serves the next (88.445009ms)
+✔ a crash is replaced; with no restarts left the pool says so (93.423455ms)
+✔ resourceLimits reach the worker thread (24.886178ms)
+✔ stats() shows the queue: five jobs, two workers (191.016552ms)
+✔ close() rejects waiting and running jobs and refuses new work (58.162968ms)
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+== typecheck, whole project
+typecheck exit 0

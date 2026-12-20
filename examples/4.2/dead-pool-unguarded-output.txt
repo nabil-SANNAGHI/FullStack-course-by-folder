@@ -1,7 +1,0 @@
-# Same dead-pool.mts against a copy of mini-pool.mts without the two 'pool has no workers' guards
-# (the guard in run() and the queue rejection in the exit handler), run once in a scratch folder
-$ timeout 20 node dead-pool.mts
-crash: worker failed
-next job: still pending after 500 ms
-{ size: 0, busy: 0, queued: 1, completed: 0, restarts: 0 }
-exit 0

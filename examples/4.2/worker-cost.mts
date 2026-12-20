@@ -12,6 +12,8 @@ function threads(): string[] {
 }
 const mb = () => Math.round(process.memoryUsage.rss() / 1048576);
 
+console.log("before any worker:");
+console.log(threads().join("\n"));
 const rssBefore = mb();
 const url = new URL("./w-idle.mts", import.meta.url);
 const workers: Worker[] = [];

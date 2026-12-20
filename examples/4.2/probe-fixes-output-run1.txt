@@ -1,0 +1,39 @@
+node v26.14.0, 4 CPUs
+== regex tier-up: one fresh process per length, default and --no-regexp-tier-up
+$ node examples/4.2/regex.mts 24
+regex, 24 a's then b: 1036 ms (matched: false)
+$ node --no-regexp-tier-up examples/4.2/regex.mts 24
+regex, 24 a's then b: 138 ms (matched: false)
+$ node examples/4.2/regex.mts 26
+regex, 26 a's then b: 4014 ms (matched: false)
+$ node --no-regexp-tier-up examples/4.2/regex.mts 26
+regex, 26 a's then b: 555 ms (matched: false)
+$ node examples/4.2/regex.mts 28
+regex, 28 a's then b: 15677 ms (matched: false)
+$ node --no-regexp-tier-up examples/4.2/regex.mts 28
+regex, 28 a's then b: 2169 ms (matched: false)
+== shared array in one message
+$ node examples/4.2/share-array.mts
+one lines array for 200,000 orders: postMessage returned after 42.5 ms
+a lines array per order:            postMessage returned after 77.1 ms
+one message, same array: true
+two messages, same array: false
+== pool without the guards
+$ node examples/4.2/dead-pool-unguarded/dead-pool.mts
+crash: worker failed
+next job: still pending after 500 ms
+{ size: 0, busy: 0, queued: 1, completed: 0, restarts: 0 }
+exit 0
+== one order per job against batches (4 workers, 40000 orders)
+$ node server/bin/price-demo.mts 4 40000 1
+in place (289 ms) sum 162000000 {"windowMs":329.62,"utilization":0.88,"samples":3,"delayMeanMs":94.33,"delayP99Ms":282.81,"delayMaxMs":282.81}
+pool of 4 (1504 ms) sum 162000000 {"windowMs":1544.31,"utilization":0.97,"samples":150,"delayMeanMs":0.22,"delayP99Ms":5.79,"delayMaxMs":24.31}
+$ node server/bin/price-demo.mts 4 40000 10
+in place (305 ms) sum 162000000 {"windowMs":345.4,"utilization":0.88,"samples":3,"delayMeanMs":101.58,"delayP99Ms":304.57,"delayMaxMs":304.57}
+pool of 4 (227 ms) sum 162000000 {"windowMs":268.49,"utilization":0.39,"samples":25,"delayMeanMs":0,"delayP99Ms":0.2,"delayMaxMs":0.2}
+$ node server/bin/price-demo.mts 4 40000 100
+in place (295 ms) sum 162000000 {"windowMs":336.11,"utilization":0.88,"samples":3,"delayMeanMs":96.5,"delayP99Ms":289.37,"delayMaxMs":289.37}
+pool of 4 (156 ms) sum 162000000 {"windowMs":197.23,"utilization":0.18,"samples":19,"delayMeanMs":0.2,"delayP99Ms":2.85,"delayMaxMs":2.85}
+$ node server/bin/price-demo.mts 4 40000 5000
+in place (293 ms) sum 162000000 {"windowMs":333.66,"utilization":0.88,"samples":3,"delayMeanMs":95.63,"delayP99Ms":286.75,"delayMaxMs":286.75}
+pool of 4 (180 ms) sum 162000000 {"windowMs":221.33,"utilization":0.11,"samples":19,"delayMeanMs":1.1,"delayP99Ms":6.78,"delayMaxMs":6.78}
