@@ -237,3 +237,15 @@ that. Output saved in `examples/3.11/versions-output.txt`.
 - Worker API history from the `worker_threads` page (read by the plan, not re-fetched by
   the 4.2.1 writer): stable since v12.11.0; `resourceLimits` v13.2.0; `name` option
   v19.8.0; `threadName` and `cpuUsage` v24.6.0.
+
+## Runtime facts checked locally (Chapter 4.3, 2026-12-20, Node.js 26.14.0)
+
+- `Buffer.poolSize` printed 65536 (`node -p "Buffer.poolSize"`,
+  `examples/4.3/probe-versions.sh`, two runs). The docs page https://nodejs.org/api/buffer.html
+  (v26.15.1, re-read by the 4.3.1 writer) lists "v26.3.0: default raised from 8192 to
+  65536". Text that says 8 KiB describes older versions.
+- `buffer.constants` printed `{"MAX_LENGTH":9007199254740991,"MAX_STRING_LENGTH":536870888}`
+  (`node -p 'JSON.stringify(require("buffer").constants)'`, same probe, two runs). The docs
+  entries for these constants were not read.
+- The docs say the pool serves `allocUnsafe`, `from(array)`, `from(string)` and `concat`
+  only for sizes below `Buffer.poolSize >>> 1`, and never `alloc` (same page; not run here).
