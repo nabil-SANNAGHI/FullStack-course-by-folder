@@ -425,7 +425,7 @@ Chapter plans: approved automatically (2026-12-04)
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 4.1 | Node Architecture: V8, libuv & Event Loop Phases | not started |
+| 4.1 | Node Architecture: V8, libuv & Event Loop Phases | complete |
 | 4.2 | Blocking Code, the Thread Pool & Worker Threads | not started |
 | 4.3 | Buffers, Encodings & Binary Data | not started |
 | 4.4 | Streams & Backpressure | not started |

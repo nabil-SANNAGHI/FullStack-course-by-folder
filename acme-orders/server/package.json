@@ -1,0 +1,14 @@
+{
+    "name": "acme-orders-server",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test",
+        "typecheck": "tsc",
+        "server:test": "node --import tsx src/loop.mts"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.6",
+        "tsx": "4.23.15"
+    }
+}
