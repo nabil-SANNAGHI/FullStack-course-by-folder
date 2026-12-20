@@ -9099,3 +9099,56 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
 2026-12-20: Section 4.2.12 clinic case c uses the lost-update counter (not the detached
 buffer, which 4.2.6 shows). Clinic runs lost more than the plan's 3.65 to 3.95 million
 (2.1 to 3.0 million of 4 million); the saved numbers are quoted, not the plan's.
+
+## 2026-12-20 Section 4.2.13 (exercises): layout and what 4.2.15 must say
+
+Layout as 4.1.13: starters in `examples/4.2/exercises/ex-NAME/` with `check-NAME.mjs`
+(`SOLUTION=1` switches to `examples/4.2/solutions/ex-NAME/`), `run-all.sh [solutions]`.
+Starters are generic (no `acme-orders`). Saved outputs, each run twice and equal after
+normalising times and counter totals: `examples/4.2/exercises-output.txt` (+ `-run1`,
+starters then solutions) and `examples/4.2/solutions/solutions-output.txt` (+ `-run1`).
+All six starters FAIL and all six solutions PASS in both runs. Checks assert shapes only:
+transfer ratio >= 5 (runs: copy 85 to 90 ms against send 0 to 2 ms for 64 MB), timeout
+rejects within 1 s (51 to 52 ms). Memory-sensitive transfer check strips `NODE_OPTIONS`.
+Deviations from the plan: ex-waves uses `pbkdf2` jobs of about 200 ms and a prediction
+of wave SIZES (`2 2 2`) not times; ex-clone's five values are Map, Date, a class
+instance, a function and an Error (printed as `Object.prototype.toString` tags);
+ex-timeout uses one worker so the next job must run on the replacement; ex-canary splits
+into `latency.mts` and `saturated.mts` (five mutants: always false, max instead of
+majority, `>=` instead of `>`, half counts, empty is saturated); `poolLatencyMs(path)`
+takes a path and is only checked for a finite number >= 0, never for timing.
+
+Answer-key content for 4.2.15 (quote `examples/4.2/exercises-output.txt` for starter
+failures and `examples/4.2/solutions/solutions-output.txt` for passes):
+
+- ex-waves (4.2.3): wave sizes `2 2 2`; explain: the pool has two threads, so jobs 1 and
+  2 start together, 3 and 4 wait for a free thread, 5 and 6 wait again; each wave ends
+  one job time (about 200 ms) after the last. Quote the `UV_THREADPOOL_SIZE=2 ... waves.mts`
+  lines (job 2: 214 ms, job 1: 216 ms, job 3: ~393 to 422, ... job 6: 620 to 693 ms; the
+  times vary, the pairs do not) and `actual waves: 2 2 2`.
+- ex-clone (4.2.5): `Map: Map`, `Date: Date`, `Money: Object`, `function: DataCloneError`,
+  `Error: Error`; explain: the structured clone copies built-in types (Map, Date, Error),
+  flattens a class instance to a plain object (prototype and methods lost, fields kept),
+  and refuses functions with a `DataCloneError` thrown by `postMessage` itself.
+- ex-transfer (4.2.6): fix `worker.postMessage(buffer, [buffer]);` explain: the copy
+  serialises 64 MB and the worker deserialises it; the transfer moves ownership, so the
+  sender's `byteLength` becomes 0 and no bytes are copied. Quote starter `copy: 78 ms ...
+  send: 76 ms, byteLength after: 67108864` and solution `copy: 90 ms ... send: 2 ms,
+  byteLength after: 0` (ratio >= 5 is the check; do not quote a ratio as a result).
+- ex-counter (4.2.7): `Atomics.add(counter, 0, 1)`; explain: `counter[0] = counter[0] + 1`
+  is read, add, write; two workers read the same value and one update is lost. Quote
+  starter totals 2,088,758 to 3,149,486 of 4,000,000 (exercises-output-run1.txt: 2,088,758 to
+  3,099,704; exercises-output.txt: 2,387,218 to 3,149,486) and solution `total 4000000` five
+  times.
+- ex-timeout (4.2.8, 4.2.9): per-job `setTimeout` started at dispatch; on fire set
+  `slot.current = null` and `dead = true`, reject with `job timed out after 50 ms`,
+  `terminate()` the worker, `spawn()` a replacement, `dispatch()`; clear the timer on a
+  message and on exit. Explain: a spinning worker cannot be interrupted from inside, only
+  terminated; clearing `current` first means the exit handler cannot settle the job a
+  second time. Quote starter `first: resolved after 3029 ms` and solution
+  `first: rejected after 51 ms: job timed out after 50 ms`, `second: ok after 37 ms`.
+- ex-canary (4.2.3, 4.2.11): `poolLatencyMs` = `performance.now()` around
+  `await readFile(path)`; `isSaturated` = false for no samples, else more than half of
+  the samples strictly above the limit. Explain each mutant (the solution's seven tests
+  kill all five): a boundary sample, exactly half, one slow outlier, empty input. Quote
+  starter `mutant ... SURVIVED` x5 and solution `caught` x5, `ℹ tests 7 / pass 7`.

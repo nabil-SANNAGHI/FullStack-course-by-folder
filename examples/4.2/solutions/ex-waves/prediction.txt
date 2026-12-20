@@ -1,0 +1,2 @@
+# Six jobs, two pool threads: three waves of two.
+2 2 2

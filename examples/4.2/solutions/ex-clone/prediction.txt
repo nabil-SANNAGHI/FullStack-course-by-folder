@@ -1,0 +1,6 @@
+# Structured clone keeps Map, Date and Error, flattens a class instance, refuses a function.
+Map: Map
+Date: Date
+Money: Object
+function: DataCloneError
+Error: Error
