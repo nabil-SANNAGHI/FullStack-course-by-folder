@@ -8779,3 +8779,103 @@ pending-callbacks phases as observations, the libuv docs page: HTTP 403).
 13. 4.1.11 (2026-12-20): the demo and the probe tests sleep before a block that follows `report()` (the reset trap showed up in the first demo draft: `samples 0`). Plan fact 18/19 numbers differ from the saved runs (blocked p99 638 to 712 against 673/689; utilization 0.95 against 0.93; sliced samples 42 or 43 against 43); the book quotes only `probe-lab-b-output*.txt`. The demo takes optional arguments (slice size, `immediate` or `sleep0`) so the what-ifs are runs of the same file. Counts: 310 with `npm test`, 4 with plain `node --test server/test/`.
 14. 4.1.12 (2026-12-20): the clinic's flaky-test case asserts `immediate` before `timeout` (the order the runs show most often) instead of the plan's `timeout`-first, which the runs contradict; scripts are self-contained in `examples/4.1/clinic/` (examples cannot import the core). The warm-up server reads the delay histogram when `/stats` is asked, not inside the stalled handler. Plan numbers (fact 10, 15) are not quoted; only the saved clinic runs.
 15. 4.1.13 (2026-12-20): exercise starters hold a check script each (`check-NAME.mjs`, `SOLUTION=1` switches to the solution folder) and `run-all.sh` runs starters then solutions. `ex-alert` lives in examples (LoopReport type copied, acme-orders untouched) and is checked by five mutants of `isDegraded` that the reader's tests must kill. `ex-tiers` uses an optional property (`wrong map`, re-traced on 26.14.0) instead of 1.9.5's key-order case, and greps `bailout.*lineTotal` because plain `grep -c bailout` varies between runs. `ex-slice` solution uses a 10 ms slice (p99 under 2 ms); 15 and 20 ms sit near the 40 ms limit in some runs.
+
+## 2026-12-20: 4.1.14 intended answers (for the 4.1.15 writer)
+
+Files are under `examples/4.1/` and were checked against the section text and the saved
+output. Do not state the ES-module against CommonJS top-level `nextTick`/promise order as
+settled (decision 11): `top.mts` and `top.cts` both printed `nextTick, promise, microtask`
+on 26.14.0, which contradicts the process page; report both. Bailout and thread facts
+below are Linux, Node.js 26.14.0, 4 CPUs.
+
+Interview (4.1.14 numbering):
+
+1. Made of (4.1.2, `probe-what-node-is-output.txt`): one process embedding V8 (JavaScript
+   engine: parses, compiles, runs, heap), libuv (loop and async I/O), the core modules
+   (`node:fs`) and the bindings (C++ layer to V8, libuv, OS); a native addon is a `.node`
+   file. Follow-up: keys `node`, `v8`, `uv`, `openssl`, `modules`, `napi` (31 keys);
+   values `26.14.0`, `14.6.202.34-node.58`, `1.52.1`, `3.5.9`, `147`, `10`.
+2. Threads (4.1.2, same file): the JavaScript is single-threaded, the process is not.
+   At start 7 threads: `DelayedTaskSche`, `SignalInspector`, `node-MainThread`,
+   `node-V8Worker x4`; after one `readFile` 11: plus `libuv-worker x4`. With
+   `--v8-pool-size=1`: 4, then 8.
+3. Pool (4.1.4, `probe-libuv-output.txt`; full list is Chapter 4.2, say so): file reads
+   ran on `libuv-worker` threads; sockets in the HTTP server did not. Follow-up:
+   `net-server.mts` printed `libuv workers: 0`, `0`, `4` (two plain requests 0; `/file`
+   4). `UV_THREADPOOL_SIZE=2` gave 2 workers after eight reads.
+4. Phases (4.1.5, `probe-phases-output.txt`): timers, pending callbacks, (idle and
+   prepare, internal), poll, check, close callbacks. Follow-up: from the poll callback
+   the order was `nextTick` (not a phase), check (`setImmediate`), close (socket
+   `'close'`), then timers, then poll (`readFile`). Not observed: pending callbacks,
+   idle and prepare. 30-run counts: 28 as above, 2 with `readFile` before the timer;
+   rely only on check before close.
+5. Immediate (4.1.6, `probe-immediate-output.txt`): in the poll phase the next stop is
+   check, so `immediate` first by construction; from the main module the loop reaches
+   timers first and a 1 ms timer fires only if 1 ms passed, so it varies. Follow-up
+   (40 runs, first line): `race.mts` 38 immediate / 2 timeout, `race.cts` 37 / 3,
+   `race-io.mts` 40 / 0 (run 1 file: 39/1, 36/4, 40/0). The guide calls the main-module
+   order "non-deterministic".
+6. Order (4.1.7, `probe-ticks-output.txt`): after each callback the nextTick queue
+   drains fully, then the microtask queue; ticks queued by ticks run before any promise.
+   Output: `sync, tick A, tick D, tick inside tick A, promise B, microtask C, promise
+   inside tick A, promise inside promise B, tick inside promise B`. Follow-up: `tick
+   inside promise B` printed last: the tick queue is drained before microtasks start, so a
+   tick queued by a microtask waits for the next round; `promise inside tick A` ran with
+   the microtasks, after all ticks. Same nine lines as CommonJS (`ticks.cts`).
+7. Starvation (4.1.7, same file): a self-re-queuing tick (or microtask) never lets the
+   loop reach timers. Follow-up: `nextTick` timer ran after 300 ms, `microtask` after
+   300 ms (301 in run 1), `immediate` after 10 ms. CPU is busy in all three, so
+   only delay tells them apart (4.1.8, 4.1.12 case 1).
+8. Delay and ELU (4.1.8, `probe-loop-output.txt`): delay = how late a timer-driven
+   check ran (histogram of ns, `monitorEventLoopDelay`); ELU = share of time outside
+   the event provider (`epoll_wait`), i.e. running callbacks. A loop can be full and
+   late, or full and on time (bus picture). Follow-up: idle reads about the resolution,
+   10 ms: `min=10.08 mean=10.19`, because the docs say samples include it (a probe
+   subtracts it; the lab does).
+9. Mean (4.1.8, same file): `5 x 50 ms blocks: elu=0.498 min=10.09 mean=18.51 p99=60.46
+   max=60.46`: the mean (18.51) hides the 50 ms spike (max/p99 60.46 = block plus
+   resolution). Run 1 printed elu 0.503, max 59.51.
+10. Finding the block (4.1.8 and 4.1.9, `probe-cpu-prof-output.txt`): delay and
+    utilization say busy, a profile says with what. Flag `--cpu-prof` (`--cpu-prof-dir`)
+    writes a `.cpuprofile`; `top-self.mts` printed `nodes=135 samples=904`, `fib:1 876
+    samples (96.9%)` (run 1: 762 of 793). Flame graphs are Chapter 4.10.
+11. Core import (4.1.10, `probe-lab-a-output.txt`): by package name (`acme-orders`, self-
+    reference), the helpers `exports` does not publish through `#lib/*`; never a relative
+    path, because `../../src/index.mts` works and so nothing stops a reach into
+    `../../src/orders/pricing.mts` (contract of `src/index.mts` lost). Follow-up: the
+    relative spelling `"../../src/index.mts"` ran (node: function, tsc exit 0).
+    `acme-orders/src/lib/retry.mts` gave `ERR_PACKAGE_PATH_NOT_EXPORTED` (tsc TS2307);
+    `priceOrder` by name: SyntaxError (tsc TS2724).
+12. Tiers (4.1.3 `probe-v8-output.txt`; 4.1.13, 1.9.5 owns bailouts;
+    `exercises-output.txt`): a bailout line starts `[bailout (kind: deopt-eager, reason:
+    ...)` and names the function and reason: V8 abandoned optimized code. `ConcurrencyMode::
+    kConcurrent` = marked on the main thread, compiled on a `node-V8Worker` thread;
+    `--single-threaded` printed `kSynchronous` (also kConcurrent with `--v8-pool-size=1`).
+    Follow-up: `lineTotal` reason `wrong map` (optional property present in only some
+    objects; starter: `sum: 3009000; bailouts for lineTotal: 1 (reason: wrong map)`,
+    solution 0). A re-run of the trace printed also two OSR/feedback bailouts of the main
+    function (`prepare for on stack replacement (OSR)`, `Insufficient type feedback for
+    compare operation`), so only the `lineTotal` grep is stable. Note: 4.1.13 prints no
+    bailout line, the answer key prints it.
+
+Quiz (4.1.14 numbering):
+
+1. `examples/4.1/quiz/order6.mts`, run twice (`quiz/probe-quiz-output.txt` and
+   `-run1.txt`, identical; 20 extra runs all the same): `S`, `N`, `P`, `T`. The
+   callback body runs, then ticks, then microtasks (4.1.7), then the timer in the next
+   iteration (4.1.5, 4.1.6). A 6-line callback, so no main-module ambiguity.
+2. 11 threads, 4 `libuv-worker` (4.1.2, `probe-what-node-is-output.txt`).
+3. 2 (4.1.4, `probe-libuv-output.txt`: `after 8 reads: 2 workers`; default 4).
+4. `[]`; the API lists the active resources it reports (`Timeout`, `Immediate`); the
+   request is not listed (`mixed: [ 'Timeout', 'Immediate' ]`, 4.1.4).
+5. First `not a phase: nextTick`, last `poll: readFile callback` (4.1.5; full order:
+   nextTick, check, close, timers, poll; the last two can swap in about 2 of 30 runs).
+6. 300 ms (nextTick), 300 ms (microtask; 301 in run 1), 10 ms (immediate) (4.1.7,
+   `probe-ticks-output.txt`).
+7. The one-go run hurts: `delayP99Ms 638.02` against `21.2` (equal utilization 0.95
+   says only busy). Source: `probe-lab-b-output.txt`, demo run 2 (blocked 639 ms,
+   sliced 697 ms). 4.1.8 and 4.1.11. Do not explain `samples` beyond the printed counts
+   (3 against 43).
+8. 40 of 40 (4.1.6, `probe-immediate-output.txt` and `-run1.txt`: both 40).
+9. `fib:1 876 samples (96.9%)` from `probe-cpu-prof-output.txt` (run 1: 762 of 793, about
+   96%); 4.1.9.

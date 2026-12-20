@@ -1,0 +1,6 @@
+node v26.14.0
+$ node examples/4.1/quiz/order6.mts
+S
+N
+P
+T
