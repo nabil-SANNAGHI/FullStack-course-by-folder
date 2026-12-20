@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import { createPricer, sku } from "acme-orders";
 import type { PricedLine, PricingPolicy } from "acme-orders";
+import { startLoopProbe } from "../src/loop-probe.mts";
 import { createPricePool } from "../src/workers/price-pool.mts";
 import type { PricePool } from "../src/workers/price-pool.mts";
 
@@ -110,4 +111,40 @@ test("close() rejects waiting and running jobs and refuses new work", async () =
   await Promise.all([running, waiting]);
   assert.equal(pool.stats().size, 0);
   await assert.rejects(pool.run(orders(1)), /pool is closed/);
+});
+
+test("a pool leaves the loop free; the same work in place blocks it", async () => {
+  const batch = orders(60_000);
+  const price = createPricer(policy, { now: () => Date.now(), log: () => {} });
+  const probe = startLoopProbe(10);
+  const pool = createPricePool({ policy, size: 2 });
+  try {
+    await pool.run(orders(10)); // warm-up: both workers are started before we measure
+    await sleep(30); // sleep first: a window right after report() misses a block
+    probe.report(); // (the reset trap, Section 4.1.8)
+    await sleep(30);
+    const t0 = performance.now();
+    for (const lines of batch) price(lines);
+    const blocked = performance.now() - t0;
+    await sleep(10);
+    const inPlace = probe.report();
+
+    await sleep(30);
+    probe.report();
+    await sleep(30);
+    const jobs: Promise<Float64Array>[] = [];
+    for (let i = 0; i < batch.length; i += 5_000) {
+      jobs.push(pool.run(batch.slice(i, i + 5_000)));
+    }
+    await Promise.all(jobs);
+    await sleep(10);
+    const pooled = probe.report();
+
+    // A relative shape, not an absolute limit: the machine decides the milliseconds.
+    assert.ok(inPlace.delayMaxMs >= 0.8 * blocked, `in place ${inPlace.delayMaxMs}`);
+    assert.ok(pooled.delayMaxMs < blocked / 2, `pooled ${pooled.delayMaxMs}`);
+  } finally {
+    probe.stop();
+    await pool.close();
+  }
 });
