@@ -1,0 +1,23 @@
+node v26.14.0, 4 CPUs
+== 1. typecheck
+typecheck exit 0
+== 2. the pool tests, plain node
+✔ a pool prices like the in-thread pricer and returns a Float64Array (108.035125ms)
+✔ a bad line rejects one job and the worker serves the next (79.048355ms)
+✔ a crash is replaced; with no restarts left the pool says so (87.049972ms)
+✔ resourceLimits reach the worker thread (23.670186ms)
+✔ stats() shows the queue: five jobs, two workers (140.114009ms)
+✔ close() rejects waiting and running jobs and refuses new work (55.850392ms)
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+== 3. whole suite under npm test
+ℹ tests 316
+ℹ pass 316
+ℹ fail 0
+== 4. server tests, plain node, no tsx
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+== 5. price-pool tests: 18 runs, 6 at a time (stability only)
+passed 18 of 18
