@@ -1,0 +1,2 @@
+main got: worker 1 echoes ping
+main saw close

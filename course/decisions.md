@@ -9062,3 +9062,15 @@ page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full
    fails with `MODULE_NOT_FOUND`; from `examples/4.2/` it happens to work (no output line).
 4. `name`, `threadName`, `await using` and `process.exit()` in a worker were not run in
    this section; the version box says so.
+
+## 2026-12-20 Section 4.2.5 (messages and the structured clone): plan versus run
+
+1. `clone-cost.mts` quotes three sizes (2,000, 20,000 and 200,000 objects); 200,000 took
+   54.9 and 47.5 ms in two runs (plan fact 10: 45.6 and 43.5). The 400,000-order batch
+   figure and the shared-`lines` claim are not in the section's saved runs, so only the
+   shared-reference rule is mentioned, as a docs-level statement, without numbers.
+2. Plan fact 21's "a listening port keeps the process alive" was not run in this
+   section and is not stated; `unref()` remains unrun.
+3. The `Money` example avoids a parameter property (type stripping rejects it:
+   `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`); the sender's stack path is printed with the
+   working directory replaced by `<cwd>` to stay within 90 columns.

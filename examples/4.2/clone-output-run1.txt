@@ -1,0 +1,9 @@
+function -> throws DataCloneError | () => 1 could not be cloned.
+Map of Set -> Map(1) { 'tags' => Set(2) { 'gift', 'rush' } }
+Date -> 2026-12-20T10:00:00.000Z
+BigInt and undefined -> { cents: 12345678901234567890n, note: undefined }
+cycle -> <ref *1> { name: 'loop', self: [Circular *1] }
+class instance -> { amountMinor: 500 } | label: undefined
+  instanceof Money: false
+Error -> RangeError qty out of range cause: qty=-1
+  stack line 2: at file://<cwd>/examples/4.2/clone.mts:16:17

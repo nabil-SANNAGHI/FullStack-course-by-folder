@@ -1,0 +1,3 @@
+2000 orders: postMessage returned after 0.5 ms
+20000 orders: postMessage returned after 4.9 ms
+200000 orders: postMessage returned after 54.9 ms
