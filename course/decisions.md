@@ -9152,3 +9152,76 @@ failures and `examples/4.2/solutions/solutions-output.txt` for passes):
   the samples strictly above the limit. Explain each mutant (the solution's seven tests
   kill all five): a boundary sample, exactly half, one slow outlier, empty input. Quote
   starter `mutant ... SURVIVED` x5 and solution `caught` x5, `ℹ tests 7 / pass 7`.
+
+## 2026-12-20 4.2.14 intended answers (for the 4.2.15 writer)
+
+Section 4.2.14 asks questions only, no new code. Each answer below was checked by
+opening the saved file named. Files are under `examples/4.2/`. The plan's quiz item
+"4 `libuv-worker` after four live workers" did not reproduce: `worker-cost-output.txt`
+lists no `libuv-worker` row, so quiz 5 asks for the listing's counts.
+
+Interview (each: answer; follow-up answer):
+1. CPU-bound: time spent computing, fix with threads up to the core count (worker),
+   slicing, another process; I/O-bound: time waiting on the OS, fix with concurrency, not
+   threads. Follow-up: 101 ms and 400 ms (4.2.2; `probe-blockers-output.txt`; 4 workers 139).
+2. An `async` function runs synchronously to its first `await`; a spin has none, so it
+   blocks. Follow-up: 0 ticks both ways (`await per iteration: false/true ... 0`), a
+   resolved promise is a microtask (4.2.2).
+3. Pool: all `fs` except watcher and sync calls, async `crypto` (`pbkdf2`, `scrypt`,
+   `randomBytes`), `dns.lookup`, async `zlib`; not sockets, timers, `dns.resolve*`
+   (4.2.3, CLI and dns docs). Follow-up: read (179 ms) and lookup (180 ms) waited; HTTP
+   (17 ms) did not (`probe-pool-output.txt`).
+4. The pool is full of other jobs (shared); check pool saturation first, then the disk.
+   Follow-up: 5 ms at size 8 (179 ms at size 4; 4 ms alone). The plan's 165 ms is not quoted.
+5. Default 4; set `UV_THREADPOOL_SIZE` in the environment before `node` starts; inside the
+   program it works only before first pool use and the docs say not guaranteed. Follow-up:
+   6 before the first read, 4 after (`probe-pool-output.txt`, `set-size`).
+6. Worker: own isolate, loop, heap, module map in the same process, messages only; child
+   process: heavier, separate process (Chapter 4.9, statement only); pool: long-lived workers
+   plus queue to amortize start-up (4.2.4, 4.2.9). Follow-up: 26.6 to 29.7 ms to first
+   message; RSS 62 to 129 MB for four, about 17 MB each (`worker-cost-output.txt`).
+7. Copies via structured clone (Map, Set, Date, BigInt, undefined fields, cycles, Error
+   with `cause`); refuses functions with a synchronous `DataCloneError`; class instances
+   become plain objects; sender pays, grows with size (200,000 objects 54.9 ms) (4.2.5).
+   Follow-up: `label` is `undefined`, `instanceof Money` false (`clone-output.txt`).
+8. Transfer moves a buffer (sender detached, no copy); shared memory lets both sides keep
+   using the bytes but needs `Atomics` (4.2.6, 4.2.7). Follow-up: `byteLength` 0 (and
+   `view.length` 0); copy 267 ms, transfer 3 ms for 200 MB (`transfer-output.txt`).
+9. `+=` is read, add, write; two threads read the same value and one update vanishes;
+   `Atomics.add` does it as one indivisible step. Follow-up: plain 2,524,125 to 3,511,579
+   of 4,000,000 in `probe-shared-output.txt` (2,372,902 to 3,583,115 in run1); Atomics
+   exactly 4,000,000, about four times slower (187 to 214 ms against 45 to 49).
+10. Throw/reject/stack overflow: one `error` then `exit 1`; `process.exit(3)`: `exit 3`, no
+    `error`; `terminate()`: `exit 1`, no `error`; normal: `exit 0` (4.2.8,
+    `probe-failures-output.txt`). Follow-up: the main process dies with the worker's error,
+    exit code 1, and `main is still running` never prints.
+11. `resourceLimits` caps the thread's V8 heap and stack (`maxOldGenerationSizeMb`,
+    `maxYoungGenerationSizeMb`, `codeRangeSizeMb`, `stackSizeMb`), not external data such as
+    `ArrayBuffer`s; `--max-old-space-size` overrides (docs). Follow-up (one run,
+    `probe-override-output.txt`): the worker was not stopped until 11,101 ms at 7,504 MB, with
+    heap_size_limit 8288 MiB; unset, 108 ms at 36 MB. The key may say only "far later and
+    far larger".
+12. Wrong for I/O-bound work, tiny jobs (copy and start-up cost more than the work), one
+    worker (slower than in place), more workers than cores (4.2.2, 4.2.9, 4.2.11).
+    Follow-up: pool of 1 3,301 ms and pool of 8 1,056 ms (`probe-lab-b-output.txt`; 4
+    workers 1,064 ms; pool of 1 range 3,228 to 3,301 ms).
+
+Quiz:
+1. `online | exit 3`, no `error`, no `message` (`probe-failures-output.txt` row `exit3`).
+2. 2 (waves in pairs: `probe-pool-output.txt` line `size 2: 183 184 368 381 552 562 734 759`).
+3. 0 (`transfer-output.txt` last line `c.length 0`).
+4. The function, with `DataCloneError` ("() => 1 could not be cloned.") thrown synchronously
+   by `postMessage`; the others are copied; the class instance arrives as a plain object
+   (`clone-output.txt`).
+5. None `libuv-worker` (no such row); `WorkerThread x4` (`worker-cost-output.txt`); the
+   program read no file, so the pool never started.
+6. Lost 1,095,643 (4,000,000 - 2,904,357); `Atomics.add got 4000000 of 4000000, lost 0`
+   (`probe-shared-output.txt` run 1).
+7. `fs.readFile` and `dns.lookup`; not the socket write, `setTimeout` or `dns.resolve4`
+   (4.2.3).
+8. A synchronous `TypeError` with code `ERR_WORKER_PATH` (bare name); a path string
+   resolves against the working directory, a `URL` is safe (`relpath-output.txt`,
+   `relpath-cwd-output.txt`: bare name `ERR_WORKER_PATH`, string path `MODULE_NOT_FOUND`).
+9. The second (`0.16`, `94`, `6.56`); utilization (0.99 against 0.16) and `delayP99Ms`
+   (2791.8 against 6.56); samples 3 against 94 agrees. Source: `probe-lab-b-output.txt`
+   run lines `in place (2795 ms)` and `pool of 4 (1026 ms)`.
