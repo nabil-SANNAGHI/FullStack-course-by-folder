@@ -3,6 +3,7 @@
 One row per term, added in the session that defines it. Keep rows sorted
 alphabetically by term. "Defined in section" is the section that teaches the term.
 
+| length-prefixed frame | 4.3.7 | A message preceded by a fixed-size field that says how many bytes follow, so a reader needs the header, then exactly that many bytes; the section's toy uses a `u32` big endian body length. Partial (not enough bytes yet: wait), over-long (declared length above the maximum: reject before waiting) and truncated (complete frame whose fields do not fit: reject) are its three states. Cap the length; a wrong length cannot be re-synchronised. |
 | Term | Defined in section | One-line definition |
 | --- | --- | --- |
 | ABI | 4.1.2 | The binary interface a compiled native addon is built against; `process.versions.modules` (147 in Node.js 26.14.0) is Node.js's own number for it and `napi` (10) the version of the stable Node-API; whether an addon loads depends on them (not run). |

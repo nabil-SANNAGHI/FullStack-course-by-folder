@@ -9334,3 +9334,8 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
 1. Plan fact 6 (8 GiB `alloc`) not repeated or taught; plan's `leak.mts`/`mem.mts` names became `stale.mts`/`memory.mts` with `pool.mts` carrying the retention run. Non-zero counts were 8,372 in both runs (plan: 9,578 and 9,263): the section says the count is not guaranteed.
 2. Docs contradict themselves on the pool threshold ('less than' versus 'less than or equal to' half); run agrees with 'less than'. The `alloc` against `allocUnsafe` cost was measured (1 MiB, filled, inside the loop): about 7 to 10 ms per 200 loops, stated as one host's observation.
 3. Concat-in-a-loop cost run stays deferred to the clinic 4.3.11.
+
+2026-12-20 (4.3.7):
+1. The toy frame uses a `u32` big endian length (the lab codec's header) instead of the plan's `u16`, so the example shape matches Section 4.3.9; saved as `frame-toy.mts` plus `frame-run.mts` (parser and run split), with a 1,024-byte cap.
+2. The parser concatenates only when held bytes reach the needed count (collect, then concat once); the cost of concat in a loop is still deferred to the clinic 4.3.11.
+3. Seeded random piecings use a small LCG (seed 43) written in the example; the 'every offset' loop is the section's testing advice.
