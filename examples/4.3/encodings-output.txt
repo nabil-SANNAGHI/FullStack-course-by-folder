@@ -1,0 +1,15 @@
+units: 9 | code points: 8
+utf8   : 14 636166c3a920e282ac20f09f918d
+utf16le: 18 630061006600e9002000ac2020003dd84ddc
+latin1 : 636166e920ac203d4d
+ascii  : 636166e920ac203d4d
+TextEncoder: 14
+encodeInto 6 bytes: 5 6 636166c3a920
+e9 41 as ascii: iA | as latin1: éA
+invalid: false [ '61', 'fffd', '62', 'fffd', '63' ]
+re-encoded: 61efbfbd62efbfbd63 | original: 61ff62e28263
+fatal: ERR_ENCODING_INVALID_ENCODED_DATA The encoded data was not valid for encoding utf-8
+BOM default: 1 | ignoreBOM: 2 | toString: 2
+label latin1 -> windows-1252
+Zoe bytes: 5a6fc3ab as latin1: ZoÃ«
+latin1 bytes: 5a6feb as utf8: "Zo�"

@@ -9311,3 +9311,13 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
    once with "Chapter 4.5"; `Blob`, `File`, `transcode`, `isUtf8` at most one line each.
 8. The stale-memory demonstration prints counts of non-zero bytes only (never a dump).
 9. Ports 3621 to 3624 reserved, none expected to be used (no server in the chapter).
+
+## Section 4.3.3 (2026-12-20)
+
+1. The docs for `TextDecoder` and `TextEncoder` options (`fatal`, `ignoreBOM`, `stream`,
+   `encodeInto`) are on nodejs.org/api/globals.html (v26.15.1), not util.html, which lists
+   only deprecated aliases. Chapter 4.3's "not read" note for them is resolved; later
+   sections cite the globals page.
+2. Plan fact 8 differed in form only: the BOM example prints character counts (1, 2, 2),
+   not the strings, to keep the BOM visible in the saved output.
+3. `buffer.transcode` was left out of 4.3.3 (word budget); the plan allowed one line.
