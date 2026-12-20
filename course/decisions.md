@@ -8913,3 +8913,76 @@ as contradicting the docs, no side picked) and decision 9 (`between.mts` dropped
   other acme-orders file, so book blocks and files are byte-identical.
 - Not added: a realistic Acme Orders example in each of 4.1.2 to 4.1.7 (budget); nine
   small example files stay unprinted in the book (each is explained by its output).
+
+## 2026-12-20 — Chapter 4.2 plan (course/plans/chapter-4.2.md, approved automatically)
+
+Approval was automatic by standing delegation from the author (`Status: approved
+(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`; the unreviewed draft
+on `origin/deepiaworkflow` was neither read nor used. Facts were run on Node.js 26.14.0 in
+scratch folders outside the repo (4 CPUs), each probe at least twice; the plan lists what
+was run and what is unverified (other Node.js versions, Windows and macOS, the libuv docs
+page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full pool).
+
+1. Section list: 15 sections, 6,400 prose words (the Part plan budget): 4.2.1 why this
+   matters; 4.2.2 CPU-bound and I/O-bound; 4.2.3 the libuv thread pool and what happens
+   when it is full; 4.2.4 worker threads; 4.2.5 messages and the structured clone; 4.2.6
+   the transfer list; 4.2.7 `SharedArrayBuffer` and `Atomics`; 4.2.8 errors, exit codes and
+   `resourceLimits`; 4.2.9 a worker pool; 4.2.10 lab A (worker and pool); 4.2.11 lab B
+   (measure with the loop probe); 4.2.12 clinic; 4.2.13 exercises; 4.2.14 interview and
+   quiz; 4.2.15 summary and answer key. Mapping as 4.1 (eight core sections, two labs, one
+   questions file, one answers file).
+2. **Finding, affects a completed chapter:** the sandbox environment has
+   `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`. The worker_threads docs say
+   `--max-old-space-size` overrides `resourceLimits.maxOldGenerationSizeMb`; observed: a
+   worker with a 32 MB limit used 7.5 GB of heap before `ERR_WORKER_OUT_OF_MEMORY` (8 to 10
+   s; one probe was killed with exit 137), and with the variable unset it stopped at 23 MB
+   in 80 to 96 ms. The same variable is the source of the "default heap limit 8288 MiB" that
+   Section 4.1.3 prints (with `NODE_OPTIONS` unset `heap_size_limit` is 2144 MiB on the same
+   16 GB, 4 CPU machine). 4.1.3 and its saved output (`examples/4.1/probe-v8-output.txt`) are
+   therefore wrong about the default; closed chapters are not edited by a plan, so this is
+   reported to the author for the next 4.1 review pass (fix: say the default is
+   machine-dependent and that the printed 8288 came from `NODE_OPTIONS`, or re-run with
+   `env -u NODE_OPTIONS`). Rule for Part 04 from here: any probe that sets a memory limit or
+   prints a heap limit runs as `env -u NODE_OPTIONS`, and no test in `npm test` depends on a
+   worker reaching a limit (the test runner inherits the reader's `NODE_OPTIONS`).
+3. Deviation from Part plan section 4 (`node:crypto` "never"): 4.2.3 and 4.2.13 use
+   `crypto.pbkdf2` once as a stand-in for a 190 ms pool job, with one clause that
+   `node:crypto` is Part 08's. Reason: `fs.readFile` and `zlib.gzip` jobs finished together
+   rather than in waves (fact 3) and `dns.lookup` is too fast; only `pbkdf2` shows the
+   queue. No hashing advice is given.
+4. Deviation from Part plan section 3.1 (`node:os` owned by 4.5, no earlier mention):
+   4.2 calls `os.availableParallelism()` (pool size and the core count the Part plan
+   requires worker chapters to print) with "`node:os` is Chapter 4.5" and defines nothing.
+5. Added to the Part plan's 4.2 creates column: `server/bin/price-demo.mts` and
+   `server/test/fixtures/flaky-worker.mts`; tests grow from three to seven (same totals; a
+   bad line rejects and the worker lives; a crash rejects with `cause` and the worker is
+   replaced; `resourceLimits` reach the worker; queue shape; `close()`; loop delay against
+   in-place work). Test counts: 310 baseline; 316 after 4.2.10; 317 after 4.2.11
+   (prototype run: 317 of 317 under `tsx`, `npm run typecheck` clean). No `package.json`
+   change (the glob and `tsc -p server` came in 4.1.10).
+6. Pool design (binding for the lab): fixed size (default `availableParallelism()`),
+   unbounded FIFO queue, one job per worker, `run(orders)` resolves to a transferred
+   `Float64Array` of totals, a pricing error rejects only that job (error name and message
+   copied across: errors in a message become plain objects), a crashed worker rejects its
+   job with the error as `cause` and is replaced up to `maxRestarts` (default 3), `close()`
+   rejects queued jobs and terminates all workers, `workerUrl` is a test seam, the worker
+   builds its pricer from a plain `PricingPolicy` because functions cannot be cloned.
+   The Part plan's "transfers a buffer" is met by the result; Chapter 4.3's plan must change
+   the input to a transferred frame and edit `price-pool.mts` and `price-worker.mts`.
+7. Test rule learned from the prototype: attach every `assert.rejects` for a rejection that
+   a call will cause **before** that call (a `close()` that rejects the queue produced an
+   unhandled rejection and a failed test when the handler came after `await pool.close()`).
+   It is clinic case (d) in 4.2.12.
+8. Measured results the book will print (ranges, one machine, 4 cores; re-run by the
+   writers): 400,000 one-line orders in place 2.5 to 2.9 s with event loop delay of the same
+   size; sliced with `setImmediate` 2.6 s, delay max 19 to 32 ms, utilization 0.98; pool of 4
+   workers 0.84 to 1.2 s, utilization 0.11 to 0.14, delay max 5.7 to 7.8 ms; a pool of 1 is
+   slower than in place (3.2 s) and a pool of 8 is no better than 4. The book reports these as
+   observations, including that they contradict the folk rule "more workers is faster".
+9. Terms: the Part plan's 4.2 rows plus two amendments, `pool saturation (libuv)` (4.2.3)
+   and `lost update` (4.2.7); 15 glossary rows in all. `main thread` (3.10) is the browser
+   sense; 4.2.4 says "main thread of the Node.js process" without a new row.
+10. Ports 3611 to 3614 are reserved and unused (all examples listen on port 0 or open no
+    socket). The libuv docs page was tried once through the proxy (HTTP 403) and is "not
+    fetched" in the book; the Node.js `worker_threads`, `cli`, `dns` and `os` pages were
+    fetched and read (the plan's Docs section lists what was read).

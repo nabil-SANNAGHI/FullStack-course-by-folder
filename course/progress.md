@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 4.2 plan
+Next: 4.2.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-20 | 4.2 plan | course/plans/chapter-4.2.md, course/outline.md, course/decisions.md, course/progress.md | Chapter plan approved automatically: 15 sections, 6,400 prose words (Part plan budget). 22 facts run on Node.js 26.14.0 in scratch copies (4 CPUs), each probe at least twice: pool waves with `pbkdf2` (190 ms jobs finish in waves of the pool size; a 6-byte `readFile` and `dns.lookup` wait 165 ms behind four jobs, a local http request does not), `UV_THREADPOOL_SIZE` honoured before first pool use only (6 against 4), the pool is shared by worker threads, `new Worker` 21 to 29 ms and about 18 MB, per-thread module state, what `postMessage` clones (class instance becomes a plain object, function throws `DataCloneError`), copy 254 ms against transfer 3 ms for 200 MB (`byteLength` 0 after), plain shared counter loses updates (3.65 to 3.95 million of 4 million) while `Atomics.add` gives 4,000,000, worker events and exit codes, `resourceLimits`, lab prototype (7 tests, `npm test` 317 of 317, typecheck clean, 18 of 18 stable runs): in place 2.5 to 2.9 s with delay of the same size, sliced 2.6 s with delay max 19 to 32 ms, pool of 4 0.84 to 1.2 s with delay max 6 to 8 ms; one worker slower than in place; eight no better than four. **Finding: the sandbox `NODE_OPTIONS=--max-old-space-size=8192` overrides worker `resourceLimits` (a 32 MB worker grew to 7.5 GB) and also produced the 8288 MiB heap limit printed in the closed 4.1.3 (real default 2144 MiB): reported for the next 4.1 review.** Deviations: `crypto.pbkdf2` as the stand-in pool job, `node:os` `availableParallelism` used once, extra files `price-demo.mts` and `flaky-worker.mts`, no OOM test. Test counts: 316 after 4.2.10, 317 after 4.2.11. Ports reserved 3611 to 3614 (unused). Not verified: other Node versions, Windows and macOS, libuv docs (403), fs and zlib chunking (inference). Next: 4.2.1 |
 | 2026-12-20 | 4.1 review fixes | reviews/chapter-4.1.md (Resolution), book/04-nodejs/4.1.01 to 4.1.15, course/glossary.md, course/decisions.md, acme-orders/server/{src/loop-probe.mts,test/loop-probe.test.mts,bin/loop-demo.mts}, examples/4.1/{between,top-await,reset-gap}.mts, cpu-prof/spin-short.mts, probe-{between,tty,reset-gap,starve-immediate,cpu-prof-short}.sh (+ outputs, run1) | Chapter 4.1 complete: all 32 findings (0 blocker, 10 major, 17 minor, 5 nit) fixed, none rejected (Resolution table). New saved runs: drain between callbacks, ES module top-level order with and without `await`, `getActiveResourcesInfo()` for file, pipe and pseudo-terminal, reset-trap gap scan, short-run profile, immediate starvation 30 runs. `probe-lab-a`, `tiers-bailout`, `exercises-output` and `solutions-output` re-saved. Prose 6,982 (cap 7,000). Gates: check-book, check-refs (0 broken), `typecheck:examples`, acme-orders typecheck and `npm test` 310, `node --test server/test/` 4, site `npm test`. |
 | 2026-12-20 | 4.1.15 Summary, cheat sheet, answer key | book/04-nodejs/4.1.15-summary-answer-key.md, examples/4.1/tiers-bailout.sh (+ output, run1) | Summary, 15-line cheat sheet, caveats from the 4.1.x version boxes, reading links (libuv design marked not fetched), 9 quiz answers, 6 exercise solutions with saved output, 12 interview notes, forward pointers; every answer checked against the saved file it names. `tiers-bailout.sh` run twice (identical): the starter's `lineTotal` bailout line (`wrong map`), counts 1 and 0. The ES-module against CommonJS top-level order is not given a single answer. No glossary terms. 672 prose words (ceiling 682); chapter 6,344 prose, 1,672 code. Next: Chapter 4.1 review |
 | 2026-12-20 | 4.1.14 Interview questions and quiz | book/04-nodejs/4.1.14-interview-quiz.md, examples/4.1/quiz/{order6.mts,probe-quiz.sh} (+ output, run1) | Twelve questions with follow-ups, nine quiz items, questions only; intended answers with sources in course/decisions.md (4.1.14 intended answers). `order6.mts` run twice (identical: S N P T) and 20 more times. No glossary terms. About 447 prose words (target 440). Next: 4.1.15 |
@@ -603,7 +604,7 @@ Status: planned (Part plan only; chapter plans are written one chapter at a time
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 4.1 | Node Architecture: V8, libuv & Event Loop Phases | complete |
-| 4.2 | Blocking Code, the Thread Pool & Worker Threads | not started |
+| 4.2 | Blocking Code, the Thread Pool & Worker Threads | planned |
 | 4.3 | Buffers, Encodings & Binary Data | not started |
 | 4.4 | Streams & Backpressure | not started |
 | 4.5 | File System & Process I/O | not started |

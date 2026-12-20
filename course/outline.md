@@ -543,6 +543,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.1.14 Interview questions and self-check quiz (interview) -> 4.1.14-interview-quiz.md
   - 4.1.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.1.15-summary-answer-key.md
 - 4.2 Blocking Code, the Thread Pool & Worker Threads
+  - 4.2.1 Why this matters, objectives and prerequisites -> 4.2.01-why-this-matters.md
+  - 4.2.2 CPU-bound and I/O-bound: what blocks the loop (core) -> 4.2.02-cpu-bound-io-bound.md
+  - 4.2.3 The libuv thread pool: what runs there and what happens when it is full (core) -> 4.2.03-libuv-thread-pool.md
+  - 4.2.4 Worker threads: creating one, its own loop and its own modules (core) -> 4.2.04-worker-threads.md
+  - 4.2.5 Messages: `MessagePort`, `postMessage` and the structured clone (core) -> 4.2.05-messages-structured-clone.md
+  - 4.2.6 The transfer list: moving instead of copying (core) -> 4.2.06-transfer-list.md
+  - 4.2.7 `SharedArrayBuffer` and `Atomics`: sharing memory (core) -> 4.2.07-shared-memory-atomics.md
+  - 4.2.8 When a worker fails: errors, exit codes and `resourceLimits` (core) -> 4.2.08-errors-exit-limits.md
+  - 4.2.9 A worker pool: why, and how a small one works (core) -> 4.2.09-worker-pool.md
+  - 4.2.10 Guided lab A: the pricing worker and its pool (guided lab) -> 4.2.10-lab-pricing-pool.md
+  - 4.2.11 Guided lab B: measuring the pool with the loop probe (guided lab) -> 4.2.11-lab-measure-pool.md
+  - 4.2.12 Common mistakes and debugging clinic (debugging clinic) -> 4.2.12-common-mistakes.md
+  - 4.2.13 Exercises (exercises) -> 4.2.13-exercises.md
+  - 4.2.14 Interview questions and self-check quiz (interview) -> 4.2.14-interview-quiz.md
+  - 4.2.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.2.15-summary-answer-key.md
 - 4.3 Buffers, Encodings & Binary Data
 - 4.4 Streams & Backpressure
 - 4.5 File System & Process I/O
