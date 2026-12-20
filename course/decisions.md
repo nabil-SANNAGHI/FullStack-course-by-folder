@@ -9344,3 +9344,8 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
 1. Section 4.2.6 marked 'a pooled Buffer is cloned, never moved' as 'not run' (docs only). Section 4.3.8 runs it (`thread-buffers.mts`, two identical runs) and confirms it; 4.2 is closed and not edited, and 4.3.8 cross-references 4.2.6 instead.
 2. Plan offsets (2,024, 2,344) differ from the run (1,608, 1,864): the pool offset depends on what the script allocated earlier. Only the saved run is quoted.
 3. The 'worker re-wraps with Buffer.from(ab)' and 'detached true for an ArrayBuffer' points are stated from Section 4.2.6 and the worker run; the `detached` property was not re-run here.
+
+2026-12-20 (4.3.9):
+1. Plan fact 21 left the cast problem open; decided: `toFrame(buf: Buffer): ArrayBuffer` is exported from `order-frame.mts` (checked narrowing with `instanceof ArrayBuffer`, returns the buffer's own `ArrayBuffer` when it is exact, otherwise a copy). Tested in tests 2 and 6 (both paths); the prototype used casts. Section 4.3.10 uses it instead of `frameOf`/`as ArrayBuffer`.
+2. The byte test has two hand-derived fixtures (empty order, one-line order) in one test; still six tests, `npm test` 323 (317 + 6), confirmed by a saved run.
+3. A later test (id over 255 bytes) is not written: the guard exists in `writeOrder` but no test covers it; the section says so. Concat cost of `createFrameDecoder` not measured (clinic 4.3.11).
