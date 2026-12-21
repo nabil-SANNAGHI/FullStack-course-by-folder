@@ -9985,3 +9985,10 @@ Decisions:
    agree, so the section prints the run and states no conflict.
 2. The layering definition names command-line flags as the last layer (`parseArgs`,
    4.5.10) but no run shows a flag layer; the section says so by naming it only.
+
+4.8.3 (2026-12-21): the config schema example reports variable names from
+`issue.path[0]`, deduplicated, in schema order (the run printed PORT, LOG_LEVEL,
+DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit codes
+70 and 78 are not used: a bad configuration exits 2 (4.5.10 convention), named
+`sysexits.h` 78 as the alternative. The example type-checks with
+`.default(3671)` after `.pipe` (typecheck ok) and the default applied in the run.

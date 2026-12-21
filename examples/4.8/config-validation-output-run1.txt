@@ -1,0 +1,27 @@
+node v26.14.0
+$ node examples/4.8/config-issues.mts
+PORT | too_big | Too big: expected number to be <=65535
+LOG_LEVEL | invalid_value | Invalid option: expected one of "debug"|"info"|"warn"|"error"
+DATABASE_URL | invalid_type | Invalid input: expected string, received undefined
+API_TOKEN | too_small | Too small: expected string to have >=20 characters
+✖ Too big: expected number to be <=65535
+  → at PORT
+✖ Invalid option: expected one of "debug"|"info"|"warn"|"error"
+  → at LOG_LEVEL
+✖ Invalid input: expected string, received undefined
+  → at DATABASE_URL
+✖ Too small: expected string to have >=20 characters
+  → at API_TOKEN
+3671 number info false
+frozen true
+PORT empty false
+PORT blank false
+PORT words false
+TRACE yes true
+extra 6
+$ env -i PORT=99999 API_TOKEN=hunter2 node examples/4.8/config-failfast.mts
+invalid configuration: PORT, DATABASE_URL, API_TOKEN
+exit 2
+$ env -i DATABASE_URL=postgres://db/acme PORT= API_TOKEN=x24 node ...
+invalid configuration: PORT
+exit 2
