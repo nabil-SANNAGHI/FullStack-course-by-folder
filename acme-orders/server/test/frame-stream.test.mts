@@ -70,3 +70,14 @@ test("input that ends inside a frame is an error, not a quiet stop", async () =>
   const short = bytes.subarray(0, bytes.length - 1);
   await assert.rejects(decode([short]), /ended inside a frame/);
 });
+
+test("orders decoded before a bad header in the same chunk are lost", async () => {
+  const good = encodeOrder(order("ord_1", "PEN"));
+  const chunk = Buffer.concat([good, Buffer.from([0xff, 0xff, 0xff, 0xff])]);
+  const { sink, items } = collector();
+  await assert.rejects(
+    pipeline(Readable.from([chunk]), frameDecoder(), sink),
+    FrameError,
+  );
+  assert.equal(items.length, 0); // the decoder threw before it returned the good one
+});

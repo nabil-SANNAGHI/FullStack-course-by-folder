@@ -10,9 +10,15 @@ const here = import.meta.dirname;
 const dir = process.env["SOLUTION"] === "1" ? `${here}/../../solutions/ex-window` : here;
 const root = `${here}/../../../../acme-orders/server/src`;
 const { priceWindow } = await import(pathToFileURL(`${dir}/window-stream.mts`).href);
-const { createPricePool } = await import(pathToFileURL(`${root}/workers/price-pool.mts`).href);
+const poolUrl = pathToFileURL(`${root}/workers/price-pool.mts`).href;
+const { createPricePool } = await import(poolUrl);
 
-const policy = { currency: "EUR", promotions: [], shippingMinor: 500, freeShippingFromMinor: 5000 };
+const policy = {
+  currency: "EUR",
+  promotions: [],
+  shippingMinor: 500,
+  freeShippingFromMinor: 5000,
+};
 const lines = (i) => [{ sku: "MUG", quantity: (i % 5) + 1, unitPriceMinor: 1250 }];
 const orders = Array.from({ length: 1000 }, (_, i) => ({
   id: `o${i}`,

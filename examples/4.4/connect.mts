@@ -1,3 +1,4 @@
+// file: examples/4.4/connect.mts
 import { once } from "node:events";
 import { pipeline } from "node:stream/promises";
 import { Readable, Writable } from "node:stream";

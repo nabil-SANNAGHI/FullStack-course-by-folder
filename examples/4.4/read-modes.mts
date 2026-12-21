@@ -1,3 +1,4 @@
+// file: examples/4.4/read-modes.mts
 import { once } from "node:events";
 import { Readable } from "node:stream";
 

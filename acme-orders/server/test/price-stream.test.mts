@@ -8,6 +8,7 @@ import type { PricingPolicy } from "acme-orders";
 import { encodeOrders, toFrame } from "../src/codec/order-frame.mts";
 import type { FrameOrder } from "../src/codec/order-frame.mts";
 import { createPricePool } from "../src/workers/price-pool.mts";
+import type { PricePool } from "../src/workers/price-pool.mts";
 import { priceStream } from "../src/stream/price-stream.mts";
 import type { PricedOrder } from "../src/stream/price-stream.mts";
 
@@ -86,4 +87,34 @@ test("a closed pool fails the stream and destroys both ends", limit, async () =>
   );
   assert.equal(stage.destroyed, true);
   assert.equal(sink.destroyed, true);
+});
+
+// A pool stub: only runFrame is used by the stage.
+const stubPool = (runFrame: PricePool["runFrame"]): PricePool => ({
+  run: () => Promise.reject(new Error("not used")),
+  runFrame,
+  stats: () => ({ size: 1, busy: 0, queued: 0, completed: 0, restarts: 0 }),
+  close: () => Promise.resolve(),
+});
+
+async function priceAll(pool: PricePool, count: number): Promise<void> {
+  const sink = new Writable({ objectMode: true, write: (_i, _e, done) => done() });
+  await pipeline(Readable.from(orders(count)), priceStream(pool, 10), sink);
+}
+
+test("a missing total fails the stream instead of becoming NaN", limit, async () => {
+  const short = stubPool(async () => new Float64Array([1, 2])); // 2 totals for 5 orders
+  await assert.rejects(priceAll(short, 5), /no total for order o2/);
+});
+
+test("a rejecting pool rejects the stream with the pool's error", limit, async () => {
+  const broken = stubPool(() => Promise.reject(new Error("worker crashed")));
+  await assert.rejects(priceAll(broken, 25), /worker crashed/);
+});
+
+test("a batch size below 1 throws when the stage is made", () => {
+  const pool = stubPool(async () => new Float64Array());
+  for (const batchSize of [0, -1, 1.5, Number.NaN]) {
+    assert.throws(() => priceStream(pool, batchSize), RangeError);
+  }
 });

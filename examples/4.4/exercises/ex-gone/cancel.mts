@@ -4,7 +4,9 @@
 // export must stop pulling orders and reject with an AbortError. Use an AbortController,
 // `finished` on the client, and the `signal` option of exportOrders.
 import type { Writable } from "node:stream";
-import { exportOrders } from "../../../../acme-orders/server/src/export/export-orders.mts";
+import {
+  exportOrders,
+} from "../../../../acme-orders/server/src/export/export-orders.mts";
 import type { Order } from "../../../../acme-orders/src/index.mts";
 
 export async function exportWhileConnected(

@@ -382,3 +382,45 @@ the repeated "Two runs gave identical output (`...-run1.txt`)" lines in 4.4.2 to
    the excerpts and say so (recommended: print it).
 3. F-3: correcting `course/versions.md:267` is a course-file edit (the fix agent's
    job; this review edited none).
+
+## Resolution
+
+Fixed 2026-12-21 by the fix agent on `claude/part-04-nodejs`, Node.js 26.14.0 (`node -v`
+printed `v26.14.0`). Author decisions (delegated): add the two extra lab tests for F-10
+(and test the `batchSize` guards too), print the full `ex-window` and `ex-gone` solutions
+and fill out the interview notes and quiz answer 9 (F-2), correct the `compose` stability
+claim to v26.2.0 after re-reading the v26 `stream` page (F-3). 18 fixed, 0 rejected, none
+deferred. Chapter prose is 6,528 words by `node scripts/word-count.mjs` (5,507 before; cap
+7,000; the interview notes, the answer-key solution text and the lab test text took most
+of the 1,021 added). New or re-saved runs, each twice (`-output.txt` and `-run1.txt`):
+`lines-many`, `probe-pipeline-typing` (new), `probe-lab-a` and `probe-lab-b` (new tests; the
+demo figures changed, see F-10), `probe-transform` (five modes). Re-run and compared
+with the saved text (`cmp`, or every line but the sampled peak for `connect`): `read-modes`,
+`push-after-false`, the four `connect` modes, `probe-versions`, `exercises/run-all.sh`
+(starters and solutions) and the other four `lines` modes: identical. Gates: `check-book`
+(534 files) and `check-refs` (0 broken) pass, `npm run typecheck:examples` ok, acme-orders
+typecheck exit 0, `npm test` 346 pass (340 + 6), `node --test server/test/` 40 pass, site
+`npm test` 14 of 14. Every titled book block of 4.4.x equals its file (script, 26 blocks;
+no untitled block left); every `text` line that is not a command or the 4.4.15 cheat sheet
+is a line of a saved file; no prose or code line is over 90 characters.
+
+| Finding | Status | Where | What was done |
+| --- | --- | --- | --- |
+| F-1 | fixed | `lines.mts`, 4.4.6, `probe-transform.sh` | Split first, then test the kept tail and each finished line. New mode `many` (200 lines, 2,089 characters, one chunk): `rows 200`; `long` still fails with `line longer than 1024`. Both saved twice; the other four modes re-run, output unchanged, so no other quote changed (grep of 4.4.12, 4.4.14, 4.4.15 and the exercises). The text says the cap limits a line, not a chunk. |
+| F-2 | fixed | 4.4.15, `ex-window`, quiz answer 9 | Interview notes are ten short paragraphs (what, why, a saved run; a trade-off for 5, 6 and 9). `ex-window` and `ex-gone` solutions are printed in full (no excerpt) with a short walkthrough. Quiz answer 9 now says `pipeline` destroys every stream that has not finished. |
+| F-3 | fixed | 4.4.8 version box, `course/versions.md`, decisions | The v26 page re-read: `compose` "v26.2.0 Marking the API stable"; `Readable.toWeb`, `fromWeb`, `Writable.toWeb` v24.0.0 and v22.17.0. Box, versions file and a dated decision entry say so. |
+| F-4 | fixed | 4.4.7 | "`'close'` follows (observed last in every run here; `emitClose: false` turns it off)". |
+| F-5 | fixed | `export-orders.test.mts`, 4.4.10 | All six lab A tests carry `{ timeout: 30_000 }`. Mutant "signal not passed to `pipeline`" now fails the abort test after 30 s (`✖`, one cancelled) instead of hanging; the file was restored (no diff). The text says a regression shows as a timeout. |
+| F-6 | fixed | `read-modes.mts`, `connect.mts`, `push-after-false.mts`, 4.4.3, 4.4.5 | `// file:` line 1 in the three files and blocks; outputs re-run and unchanged; 4.4.3 names the file before block 1. |
+| F-7 | fixed | 4.4.3, 4.4.5, 4.4.12, 4.4.15 | Long prose lines reflowed (script: none over 90); the stream.html link is on one line; the fetch note reads "Fetched 2026-12-21 in three parts, the last 28,781 characters of the page not read". |
+| F-8 | fixed | 4.4.4, glossary | One sentence on `final(callback)` after `'drain'`; glossary row; exercise 3 already points to 4.4.4. |
+| F-9 | fixed | 4.4.11, `frame-stream.test.mts` | A fifth frame test saves the case: one good frame plus a bad header in one chunk delivers 0 orders. One sentence says earlier orders in the chunk are lost with the error. |
+| F-10 | fixed (decision) | `export-orders.test.mts`, `frame-stream.test.mts`, `price-stream.test.mts`, 4.4.10, 4.4.11, probes | Added: sink error on the third write (rejects, sink destroyed, source `finally` ran); `batchSize` 0, -1, 1.5, `NaN` in both labs (lab A a rejection on the first pull, lab B a throw at construction); stub pool with too few totals (`no total for order o2`); rejecting pool. Counts 329, 335, 340, 346; server tests 29, 34, 40. Text lists what is and is not tested (empty list, abort with a job in flight, real HTTP sink). Probes re-saved twice: demo memory peaks 118, 128, 122, 112 MiB, stream 29 x4, times 979 to 1,121 and 1,077 to 1,132 ms (the old 124 to 132 MiB figures are gone from the book). |
+| F-11 | fixed | `ex-window` starter and solution | Both throw `no total for order ...` and the starter guards `flush` with `batch.length === 0`; `run-all.sh` output unchanged (starters fail six, solutions pass six). |
+| F-12 | fixed | 4.4.3 | `readableLength`, `readableEnded`, `destroyed` glossed in the first paragraph. |
+| F-13 | fixed | 4.4.2, 4.4.4, 4.4.5, 4.4.7, 4.4.8 | (a) "a stream adds work per chunk (not measured here)"; (b) `.pipe()` mechanism marked inferred; (c) `uncaughtException` exit labelled "docs behaviour of Chapter 4.8, not run here"; (d) the `signal.aborted` advice labelled an opinion with its reason; (e) "runs out of memory (not run)". The `pipeline` array typing claim is now a saved run (`probe-pipeline-typing-output.txt`, source `broken/pipeline-array.mts`, `error TS2345`). |
+| F-14 | fixed | `examples/4.4/` files and probes | All listed lines wrapped (imports over several lines, comments, echo and `sed` helpers); script over every `.mts`, `.mjs` and `.sh` in `examples/4.4`: none over 90. `probe-versions` output identical. |
+| F-15 | fixed | `course/glossary.md` | `premature close` moved after `preload (next/image)`; new row `final(callback)` sorted between `fill` and `FinalizationRegistry`. |
+| F-16 | fixed | `course/decisions.md` | Appended: 2 chunks ahead against the plan's 1; the `compose` correction. |
+| F-17 | fixed | 4.4.12, `run-all.sh`, `export-orders.test.mts` | "Five mistakes" with the fifth numbered; the header says the nvm line is the author's environment; test 1 compares with `firstDifference` and names the first differing index. |
+| F-18 | fixed | 4.4.10 | "The memory mode's peak includes the orders themselves, which the stream never holds." |

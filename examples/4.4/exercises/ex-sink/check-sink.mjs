@@ -27,7 +27,9 @@ sink.on("finish", () => {
   finalSeen = stats.closed;
 });
 await exportOrders(orders, sink, { batchSize: 100 });
-console.log(`stats ${JSON.stringify(stats)}; whole text ${Buffer.byteLength(whole)} bytes`);
+console.log(
+  `stats ${JSON.stringify(stats)}; whole text ${Buffer.byteLength(whole)} bytes`,
+);
 
 const ok = [];
 const test = (name, pass) => {

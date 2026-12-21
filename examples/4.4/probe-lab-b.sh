@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # file: examples/4.4/probe-lab-b.sh
-# Lab B (Section 4.4.11): typecheck, the seven new tests, npm test, node --test
+# Lab B (Section 4.4.11): typecheck, the eleven new tests, npm test, node --test
 # server/test/, and the real deepest queue the pricing sink saw. Run from the repo root.
 # Durations are removed so two runs can be compared.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
@@ -8,16 +8,19 @@ node -v
 cd acme-orders || exit 1
 TMP=server/bin/.probe-queue.mts
 trap 'rm -f "$TMP"' EXIT
-clean() { sed -E 's/ \([0-9.]+ms\)//; /^ℹ (duration_ms|suites|cancelled|skipped|todo)/d'; }
+clean() {
+  sed -E 's/ \([0-9.]+ms\)//; /^ℹ (duration_ms|suites|cancelled|skipped|todo)/d'
+}
 counts() { grep -E '^ℹ (tests|pass|fail) '; }
 
 echo '== npm run typecheck'
 timeout 300 npm run typecheck >/dev/null 2>&1
 echo "exit $?"
 
-echo '== the seven new tests'
+echo '== the eleven new tests'
 timeout 120 node --test server/test/frame-stream.test.mts \
-  server/test/price-stream.test.mts 2>&1 | clean | grep -E '^(✔|✖)|^ℹ (tests|pass|fail)'
+  server/test/price-stream.test.mts 2>&1 | clean \
+  | grep -E '^(✔|✖)|^ℹ (tests|pass|fail)'
 
 echo '== npm test'
 timeout 300 npm test 2>&1 | counts
@@ -57,7 +60,9 @@ try {
   await pipeline(Readable.from(orders(2_000)), priceStream(pool, 100), sink);
   console.log("stream: deepest queued", deepest, "most busy", busyMax);
   const answers: Promise<Float64Array>[] = [];
-  for (let i = 0; i < 50; i++) answers.push(pool.runFrame(toFrame(encodeOrders(orders(10)))));
+  for (let i = 0; i < 50; i++) {
+    answers.push(pool.runFrame(toFrame(encodeOrders(orders(10)))));
+  }
   const s = pool.stats();
   console.log("loop: size", s.size, "busy", s.busy, "queued", s.queued);
   await Promise.all(answers);

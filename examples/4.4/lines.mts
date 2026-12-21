@@ -14,12 +14,12 @@ function lines(): Transform {
     readableObjectMode: true,
     transform(chunk: Buffer, _encoding, callback) {
       held += mode === "tostring" ? chunk.toString() : decoder.write(chunk);
-      if (held.length > MAX_LINE_CHARS) {
+      const parts = held.split("\n");
+      held = parts.pop() ?? ""; // the unfinished last line stays
+      if (held.length > MAX_LINE_CHARS || parts.some((p) => p.length > MAX_LINE_CHARS)) {
         callback(new Error(`line longer than ${MAX_LINE_CHARS}`));
         return;
       }
-      const parts = held.split("\n");
-      held = parts.pop() ?? "";
       for (const part of parts) this.push(part);
       callback();
     },
@@ -40,13 +40,14 @@ const parse = new Transform({
 });
 
 const text = '{"id":1,"note":"€5"}\n{"id":2,"note":"x"}\n{"id":3,"note":"y"}';
-const bytes = Buffer.from(mode === "long" ? "x".repeat(2000) : text);
+const many = Array.from({ length: 200 }, (_, i) => `{"id":${i}}`).join("\n");
+const bytes = Buffer.from(
+  mode === "long" ? "x".repeat(2000) : mode === "many" ? many : text,
+);
 const cut = bytes.indexOf(0xe2) + 1; // inside the three bytes of the euro sign
-const input = [
-  bytes.subarray(0, cut),
-  bytes.subarray(cut, cut + 1),
-  bytes.subarray(cut + 1),
-];
+const input = mode === "many"
+  ? [bytes] // 200 short lines, over 2,000 characters, in one chunk
+  : [bytes.subarray(0, cut), bytes.subarray(cut, cut + 1), bytes.subarray(cut + 1)];
 
 const split = lines();
 const rows: unknown[] = [];
@@ -61,7 +62,7 @@ const sink = new Writable({
 console.log(`mode ${mode}`);
 try {
   await pipeline(Readable.from(input, { objectMode: false }), split, parse, sink);
-  console.log("rows", JSON.stringify(rows));
+  console.log("rows", mode === "many" ? rows.length : JSON.stringify(rows));
 } catch (error) {
   console.log("failed:", (error as Error).message);
 }

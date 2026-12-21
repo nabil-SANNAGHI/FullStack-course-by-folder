@@ -4,6 +4,7 @@
 # Section 4.4.13: runs each starter's check (all fail), then each solution's check.
 # Output saved: examples/4.4/exercises-output.txt (and -run1.txt); with the argument
 # "solutions" only the second half runs (examples/4.4/solutions/solutions-output.txt).
+# The nvm line below is the author's environment; use any Node 26 instead.
 # No ports. Exercise 5 starts a pool of two worker threads and closes it. Every child
 # process is bounded by a timeout.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null

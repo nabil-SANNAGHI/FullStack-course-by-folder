@@ -10,5 +10,7 @@ echo "@types/node $(node -p 'require("./node_modules/@types/node/package.json").
 echo "tsx $(node -p 'require("./node_modules/tsx/package.json").version')"
 echo "platform $(uname -sm)"
 echo "cpus $(node -p 'require("os").availableParallelism()')"
-echo "getDefaultHighWaterMark(false) $(node -p 'require("node:stream").getDefaultHighWaterMark(false)')"
-echo "getDefaultHighWaterMark(true) $(node -p 'require("node:stream").getDefaultHighWaterMark(true)')"
+for mode in false true; do
+  echo "getDefaultHighWaterMark($mode) $(node -p \
+    "require('node:stream').getDefaultHighWaterMark($mode)")"
+done

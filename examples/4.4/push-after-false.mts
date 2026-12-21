@@ -1,3 +1,4 @@
+// file: examples/4.4/push-after-false.mts
 import { Readable } from "node:stream";
 
 // objectMode: the mark counts objects, default 16. Push 20 without waiting.

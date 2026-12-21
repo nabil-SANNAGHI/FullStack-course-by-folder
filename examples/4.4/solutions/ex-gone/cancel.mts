@@ -1,7 +1,9 @@
 // file: examples/4.4/solutions/ex-gone/cancel.mts
 import { finished } from "node:stream";
 import type { Writable } from "node:stream";
-import { exportOrders } from "../../../../acme-orders/server/src/export/export-orders.mts";
+import {
+  exportOrders,
+} from "../../../../acme-orders/server/src/export/export-orders.mts";
 import type { Order } from "../../../../acme-orders/src/index.mts";
 
 export async function exportWhileConnected(

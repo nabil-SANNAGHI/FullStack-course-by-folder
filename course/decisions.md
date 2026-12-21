@@ -9587,3 +9587,23 @@ Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
 - 2026-12-21, Section 4.4.10: Lab A as planned (CSV through the core per batch, two explicit `pipeline` calls, 4 tests). The demo's order has one line and plain ids, so the byte count is 5,088,931 (plan prototype: 6,288,936); heap peaks 124 to 132 MiB (memory) and 28 to 29 MiB (stream) replace the prototype's 133/129 and 29. Probe: `examples/4.4/probe-lab-a.sh`. `batchSize < 1` throws `RangeError`, untested.
 - 2026-12-21, Section 4.4.11: Lab B as planned (4 + 3 tests, counts 337 and 340). The pricing stage throws on a missing total instead of `?? NaN`. The sink saw `queued` 0 (plan: <= 1; the test keeps <= 1); the loop gave 48 as planned. Probe: `examples/4.4/probe-lab-b.sh`. `batchSize < 1` throws `RangeError`, untested.
 - 2026-12-21, Section 4.4.13: six exercises with checks as planned (plan: files under `examples/4.4/exercises/`). Solutions already written in `examples/4.4/solutions/` to prove each check passes; the answer key (4.4.15) reuses them. Exercise 4 uses `writableObjectMode: true` so only the input side is objects. Exercise 6 watches a separate `client` stream with `finished` (an export whose sink is destroyed stops by itself, so the sink alone would not show what `AbortSignal` adds).
+
+- 2026-12-21, Chapter 4.4 fix pass (reviews/chapter-4.4.md, Resolution): correction to
+  the 4.4 plan fact 4 and the 4.4 decision 4 above: `stream.compose` is marked stable in
+  v26.2.0 (nodejs.org v26 `stream` page history, re-read); v24.0.0 and v22.17.0 are the
+  stable rows of `Readable.toWeb`, `Readable.fromWeb` and `Writable.toWeb`. Corrected in
+  4.4.8, `course/versions.md`; cite v26.2.0 if a later chapter uses `compose`.
+- 2026-12-21, Chapter 4.4: plan fact 4 said the three obeying connections stay at most 1
+  chunk ahead; the saved runs say 2 (4.4.5 prints 2, with `produced - consumed` defined).
+- 2026-12-21, Chapter 4.4 fix pass: the line splitter of 4.4.6 tests the cap after the
+  split (the kept tail and each finished line), so a large chunk of short lines is fine;
+  mode `many` is saved. Chapter 4.5 may feed it 64 KiB file chunks.
+- 2026-12-21, Chapter 4.4 fix pass: lab tests grew to 6 (A), 5 (frame stages) and 6
+  (pricing stage): counts 329, 335, 340, 346; `node --test server/test/` 29, 34, 40. This
+  replaces the 333, 337, 340 and 27, 31, 34 of the section entries above. `batchSize < 1`
+  is now tested in both labs (lab A a rejection on the first pull, lab B a throw at
+  construction). Lab A tests carry a 30-second timeout. Demo peaks re-saved (memory 112
+  to 128 MiB, stream 29 MiB).
+- 2026-12-21, Chapter 4.4 fix pass: the `pipeline` array-plus-options typing failure is
+  now a saved run (`examples/4.4/probe-pipeline-typing.sh`, `broken/pipeline-array.mts`);
+  4.4.8 states it as run. `final(callback)` has a glossary row (4.4.4).

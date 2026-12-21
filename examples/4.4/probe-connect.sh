@@ -17,5 +17,6 @@ for r in "" "-run1"; do
   timeout 60 node examples/4.4/push-after-false.mts \
     > examples/4.4/push-after-false-output$r.txt 2>&1
 done
-diff examples/4.4/push-after-false-output.txt examples/4.4/push-after-false-output-run1.txt \
+diff examples/4.4/push-after-false-output.txt \
+  examples/4.4/push-after-false-output-run1.txt \
   && echo "push-after-false: two runs identical"

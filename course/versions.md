@@ -263,6 +263,9 @@ that. Output saved in `examples/3.11/versions-output.txt`.
 - `readable.read()` History on the same page: "v26.0.0: when called without a size
   argument, `readable.read()` now returns one buffered chunk per call instead of draining
   the entire internal buffer" (read; run in Section 4.4.3).
-- From the 4.4 plan's docs reading, not re-fetched here: `Readable.toWeb`/`fromWeb` and
-  `compose` marked stable in v24.0.0 and v22.17.0; `readable.map` and `filter` are
-  Stability 1 - Experimental.
+- From the nodejs.org v26 `stream` page (re-read 2026-12-21, Chapter 4.4 fix pass):
+  `Readable.toWeb`, `Readable.fromWeb` and `Writable.toWeb` (and `fromWeb`) are marked
+  stable in v24.0.0 and v22.17.0; `stream.compose(...streams)` is "v26.2.0 Marking the
+  API stable" (earlier rows: v21.1.0, v20.10.0 stream class; v19.8.0, v18.16.0
+  webstreams). This corrects the earlier line that put `compose` at v24.0.0 and
+  v22.17.0. `readable.map` and `filter` are Stability 1 - Experimental.

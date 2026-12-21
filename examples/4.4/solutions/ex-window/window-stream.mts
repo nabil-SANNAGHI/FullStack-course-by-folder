@@ -1,22 +1,37 @@
 // file: examples/4.4/solutions/ex-window/window-stream.mts
 import { Transform } from "node:stream";
-import { encodeOrders, toFrame } from "../../../../acme-orders/server/src/codec/order-frame.mts";
-import type { FrameOrder } from "../../../../acme-orders/server/src/codec/order-frame.mts";
-import type { PricePool } from "../../../../acme-orders/server/src/workers/price-pool.mts";
+import {
+  encodeOrders,
+  toFrame,
+} from "../../../../acme-orders/server/src/codec/order-frame.mts";
+import type {
+  FrameOrder,
+} from "../../../../acme-orders/server/src/codec/order-frame.mts";
+import type {
+  PricePool,
+} from "../../../../acme-orders/server/src/workers/price-pool.mts";
 
 export interface Priced {
   readonly id: string;
   readonly totalMinor: number;
 }
 
-export function priceWindow(pool: PricePool, window: number, batchSize: number): Transform {
+export function priceWindow(
+  pool: PricePool,
+  window: number,
+  batchSize: number,
+): Transform {
   let batch: FrameOrder[] = [];
   // Started batches, oldest first. Each promise yields its batch's priced orders.
   const inFlight: Promise<Priced[]>[] = [];
 
   async function price(orders: FrameOrder[]): Promise<Priced[]> {
     const totals = await pool.runFrame(toFrame(encodeOrders(orders)));
-    return orders.map((order, i) => ({ id: order.id, totalMinor: totals[i] ?? NaN }));
+    return orders.map((order, i) => {
+      const totalMinor = totals[i];
+      if (totalMinor === undefined) throw new Error(`no total for order ${order.id}`);
+      return { id: order.id, totalMinor };
+    });
   }
   function start(orders: FrameOrder[]): void {
     const started = price(orders);

@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
 # file: examples/4.4/probe-lab-a.sh
-# Lab A (Section 4.4.10): typecheck, the four new tests, npm test, node --test server/test/,
-# the stalled-writer counts, and the demo (memory against stream). Run from the repo root.
+# Lab A (Section 4.4.10): typecheck, the six new tests, npm test,
+# node --test server/test/, the stalled-writer counts, and the demo (memory against
+# stream). Run from the repo root.
 # Durations are removed so two runs can be compared.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 node -v
 cd acme-orders || exit 1
 TMP=server/bin/.probe-stalled.mts
 trap 'rm -f "$TMP"' EXIT
-clean() { sed -E 's/ \([0-9.]+ms\)//; /^ℹ (duration_ms|suites|cancelled|skipped|todo)/d'; }
+clean() {
+  sed -E 's/ \([0-9.]+ms\)//; /^ℹ (duration_ms|suites|cancelled|skipped|todo)/d'
+}
 counts() { grep -E '^ℹ (tests|pass|fail) '; }
 
 echo '== npm run typecheck'
 timeout 300 npm run typecheck >/dev/null 2>&1
 echo "exit $?"
 
-echo '== the four new tests'
+echo '== the six new tests'
 timeout 120 node --test server/test/export-orders.test.mts 2>&1 | clean \
   | grep -E '^(✔|✖)|^ℹ (tests|pass|fail)'
 
@@ -52,7 +55,10 @@ const stalled = new Writable({
   },
 });
 const controller = new AbortController();
-const done = exportOrders(source(), stalled, { batchSize: 10, signal: controller.signal });
+const done = exportOrders(source(), stalled, {
+  batchSize: 10,
+  signal: controller.signal,
+});
 done.catch((e: Error) => console.log("rejected:", e.name));
 await written;
 await turns(100);

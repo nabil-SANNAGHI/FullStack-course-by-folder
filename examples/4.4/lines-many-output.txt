@@ -1,0 +1,4 @@
+mode many
+rows 200
+split: writableObjectMode false, readableObjectMode true
+split marks: writable 65536, readable 16
