@@ -5,12 +5,14 @@ import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { test } from "node:test";
+import type { TestContext } from "node:test";
 import { AppError } from "acme-orders";
 import type { SupplierOrder } from "acme-orders";
 import { withContext } from "../src/context/request-context.mts";
 import { createApiClient } from "../src/http/api-client.mts";
 
-// A hung wait fails its test after 30 s instead of hanging npm test.
+// A hung wait fails its test after 30 s. The cleanup is registered with t.after(), which
+// runs when the test is cancelled too, so a failed test does not keep the process alive.
 const limit = { timeout: 30_000 };
 
 const order: SupplierOrder = {
@@ -24,26 +26,27 @@ type Handler = (req: IncomingMessage, res: ServerResponse, call: number) => void
 
 // A server whose answer each test writes; it counts the requests it received.
 async function serving(
+  t: TestContext,
   handler: Handler,
   body: (baseUrl: string, calls: () => number) => Promise<void>,
 ): Promise<void> {
   let calls = 0;
   const server = createServer((req, res) => handler(req, res, ++calls));
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  try {
-    const { port } = server.address() as AddressInfo;
-    await body(`http://127.0.0.1:${port}`, () => calls);
-  } finally {
+  t.after(() => {
     server.closeAllConnections();
     server.close();
-  }
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const { port } = server.address() as AddressInfo;
+  await body(`http://127.0.0.1:${port}`, () => calls);
 }
 
 const fast = { timeoutMs: 2_000, baseDelayMs: 1 };
 
-test("a found order is returned, a missing one is undefined", limit, async () => {
+test("a found order is returned, a missing one is undefined", limit, async (t) => {
   await serving(
+    t,
     (req, res) => {
       if (req.url === "/orders/PO-1") res.end(JSON.stringify(order));
       else res.writeHead(404).end();
@@ -56,8 +59,9 @@ test("a found order is returned, a missing one is undefined", limit, async () =>
   );
 });
 
-test("a 503 is retried until the server answers", limit, async () => {
+test("a 503 is retried until the server answers", limit, async (t) => {
   await serving(
+    t,
     (_req, res, call) => (call < 3 ? res.writeHead(503).end() : res.end("{}")),
     async (baseUrl, calls) => {
       const client = createApiClient({ baseUrl, ...fast });
@@ -67,8 +71,9 @@ test("a 503 is retried until the server answers", limit, async () => {
   );
 });
 
-test("a 400 is not retried", limit, async () => {
+test("a 400 is not retried", limit, async (t) => {
   await serving(
+    t,
     (_req, res) => res.writeHead(400).end("no"),
     async (baseUrl, calls) => {
       const client = createApiClient({ baseUrl, ...fast });
@@ -78,7 +83,7 @@ test("a 400 is not retried", limit, async () => {
   );
 });
 
-test("a refused connection fails every try as unavailable", limit, async () => {
+test("a refused connection fails every try as unavailable", limit, async (t) => {
   const closed = createServer();
   closed.listen(0, "127.0.0.1");
   await once(closed, "listening");
@@ -98,8 +103,9 @@ test("a refused connection fails every try as unavailable", limit, async () => {
   });
 });
 
-test("a server that never answers hits the per-try deadline", limit, async () => {
+test("a server that never answers hits the per-try deadline", limit, async (t) => {
   await serving(
+    t,
     () => undefined, // the response is never written
     async (baseUrl, calls) => {
       const client = createApiClient({
@@ -120,8 +126,9 @@ test("a server that never answers hits the per-try deadline", limit, async () =>
   );
 });
 
-test("a caller's abort stops at once and is not retried", limit, async () => {
+test("a caller's abort stops at once and is not retried", limit, async (t) => {
   await serving(
+    t,
     () => undefined,
     async (baseUrl, calls) => {
       const client = createApiClient({ baseUrl, ...fast });
@@ -137,9 +144,10 @@ test("a caller's abort stops at once and is not retried", limit, async () => {
   );
 });
 
-test("the request id of the context travels in x-request-id", limit, async () => {
+test("the request id of the context travels in x-request-id", limit, async (t) => {
   const seen: Array<string | string[] | undefined> = [];
   await serving(
+    t,
     (req, res) => {
       seen.push(req.headers["x-request-id"]);
       res.end("{}");

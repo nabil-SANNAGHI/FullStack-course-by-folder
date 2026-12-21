@@ -1,6 +1,8 @@
 node v26.14.0
 === starters (each must fail)
 $ node examples/4.7/exercises/ex-body/check-body.mjs
+FAIL a declared length over the cap is refused before any read
+ok   a declared length exactly at the cap is accepted
 ok   a body under the cap is returned whole
 ok   a declared length over the cap gives 413
 FAIL ... as BodyTooLarge, request left open
@@ -25,6 +27,7 @@ FAIL a 404 is HTTP, not retryable
 FAIL a reset socket is RESET, retryable
 FAIL a deadline is TIMEOUT, retryable
 FAIL the caller's abort is rethrown as it was
+ok   an error reply's body is read, so one connection serves two
 FAIL a closed port is REFUSED, retryable
 FAIL: classify TimeoutError and cause.code; rethrow a caller abort
 exit 1
@@ -61,6 +64,8 @@ FAIL: race the 'close' event against a timer; then closeAllConnections()
 exit 1
 === solutions
 $ node examples/4.7/exercises/ex-body/check-body.mjs
+ok   a declared length over the cap is refused before any read
+ok   a declared length exactly at the cap is accepted
 ok   a body under the cap is returned whole
 ok   a declared length over the cap gives 413
 ok   ... as BodyTooLarge, request left open
@@ -85,6 +90,7 @@ ok   a 404 is HTTP, not retryable
 ok   a reset socket is RESET, retryable
 ok   a deadline is TIMEOUT, retryable
 ok   the caller's abort is rethrown as it was
+ok   an error reply's body is read, so one connection serves two
 ok   a closed port is REFUSED, retryable
 PASS: every failure is one NetworkError, a caller's abort is not
 exit 0

@@ -7,7 +7,8 @@ for r in "" "-run1"; do
   for k in fetch-basics fetch-redirects; do
     {
       echo "\$ node examples/4.7/$k.mts"
-      timeout 60 node examples/4.7/$k.mts 2>&1 | sed -E 's/127\.0\.0\.1:[0-9]+/127.0.0.1:PORT/g'
+      timeout 60 node examples/4.7/$k.mts 2>&1 \
+        | sed -E 's/127\.0\.0\.1:[0-9]+/127.0.0.1:PORT/g'
     } > $out/$k-output$r.txt
   done
 done

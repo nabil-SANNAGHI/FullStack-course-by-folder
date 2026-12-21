@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { HttpError, readBody, readJsonBody } from "../src/http/body.mts";
 import type { BodySource } from "../src/http/body.mts";
 
-// A hung wait fails its test after 30 s instead of hanging npm test.
+// A hung wait fails its test after 30 s (nothing in this file keeps the process alive).
 const limit = { timeout: 30_000 };
 
 // A plain object, not a request: it counts how many chunks the reader asked for.
@@ -27,6 +27,11 @@ const isTooLarge = (error: unknown): boolean =>
 
 test("a body exactly at the limit is read whole", limit, async () => {
   const { body } = fake(["abcde", "fghij"]);
+  assert.equal((await readBody(body, 10)).toString(), "abcdefghij");
+});
+
+test("a declared length exactly at the limit is accepted", limit, async () => {
+  const { body } = fake(["abcdefghij"], { "content-length": "10" });
   assert.equal((await readBody(body, 10)).toString(), "abcdefghij");
 });
 

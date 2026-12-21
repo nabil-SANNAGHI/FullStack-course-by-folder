@@ -1,28 +1,56 @@
 $ bash examples/4.7/probe-lab-a-mutants.sh
 == counted-bytes cap removed
-ℹ pass 10 ℹ fail 2 ℹ cancelled 0 
+ℹ pass 13 ℹ fail 2 ℹ cancelled 0 
    ✖ an oversize body is 413 declared and chunked, and closes
    ✖ one byte over the limit is 413
 == declared-length check removed
-ℹ pass 11 ℹ fail 1 ℹ cancelled 0 
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
    ✖ a declared length over the limit is refused with zero reads
+== declared-length check as >=
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
+   ✖ a declared length exactly at the limit is accepted
 == withContext removed from the handler
-ℹ pass 11 ℹ fail 1 ℹ cancelled 0 
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
    ✖ ten concurrent POSTs each keep their own request id
 == Connection: close removed from 413
-ℹ pass 11 ℹ fail 1 ℹ cancelled 0 
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
    ✖ an oversize body is 413 declared and chunked, and closes
+== Connection: close sent on every error
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
 == connectionsCheckingInterval not passed
-ℹ pass 11 ℹ fail 0 ℹ cancelled 1 
+ℹ pass 14 ℹ fail 0 ℹ cancelled 1 
    ✖ a slow head is 408 and never reaches a route
+== requestTimeout and keepAliveTimeout ignored
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
+== export route renamed
+ℹ pass 13 ℹ fail 1 ℹ cancelled 1 
+   ✖ a client that leaves destroys the export source
+   ✖ the export streams the source as NDJSON
+== export piped with .pipe
+ℹ pass 14 ℹ fail 0 ℹ cancelled 1 
+   ✖ a client that leaves destroys the export source
 == any client request id accepted
-ℹ pass 11 ℹ fail 1 ℹ cancelled 0 
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
    ✖ a valid POST is 201 with location, id echo and is stored
+== request id length bound removed
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
 == x-tenant-id ignored
-ℹ pass 12 ℹ fail 0 ℹ cancelled 0 
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
 == location not encoded
-ℹ pass 12 ℹ fail 0 ℹ cancelled 0 
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
 == 500 body carries the message
-ℹ pass 12 ℹ fail 0 ℹ cancelled 0 
-after restore: ?? server/src/http/body.mts
-after restore: ?? server/src/http/http-server.mts
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
+== default bodyLimit removed
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
+== content-type dropped from replies
+ℹ pass 15 ℹ fail 0 ℹ cancelled 0 
+== URIError branch never taken
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
+   ✖ a request target that cannot be decoded or parsed is 400
+== unparsable target answered 500
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
+   ✖ a request target that cannot be decoded or parsed is 400
+== /health accepts any method
+ℹ pass 14 ℹ fail 1 ℹ cancelled 0 
+   ✖ a method other than GET on /health is 405
+after restore: both source files equal the originals

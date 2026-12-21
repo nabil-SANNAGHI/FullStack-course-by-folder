@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # file: examples/4.7/lab-a-demo.sh
-# One-off demo of the Lab A server on port 3661. Run from acme-orders/.
+# One-off demo of the Lab A server on port 3661. Run from the repository root; it
+# changes into acme-orders/.
+cd "$(dirname "$0")/../../acme-orders" || exit 1
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 PORT=3661
+echo '$ bash examples/4.7/lab-a-demo.sh'
 if curl -s -m 2 -o /dev/null "http://127.0.0.1:$PORT/health"; then
   echo "port $PORT is busy" >&2
   exit 1

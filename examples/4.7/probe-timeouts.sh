@@ -12,5 +12,7 @@ run() { # name mode
   diff $out/$1-$2-output.txt $out/$1-$2-output-run1.txt \
     && echo "$1 $2: two runs identical"
 }
-for mode in defaults slow-headers slow-body default-interval; do run timeouts $mode; done
+for mode in defaults slow-headers slow-body idle-keep-alive default-interval; do
+  run timeouts $mode
+done
 for mode in default listener; do run client-error $mode; done

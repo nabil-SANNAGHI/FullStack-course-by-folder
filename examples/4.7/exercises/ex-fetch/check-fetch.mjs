@@ -3,6 +3,7 @@
 // Solution: SOLUTION=1, same command (checks examples/4.7/solutions/ex-fetch).
 import { once } from "node:events";
 import http from "node:http";
+import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
 const here = import.meta.dirname;
@@ -36,6 +37,18 @@ const fail = (u, options) => fetchJson(u, options).then(() => null, (error) => e
 const shape = (e, code, retryable) =>
   e instanceof NetworkError && e.code === code && e.retryable === retryable;
 
+// A second server that counts connections: two sequential 404s with a large body are
+// served over one connection only if the first body was read to its end. The pause
+// lets the first connection go back to the pool (Section 4.7.8: `paused`).
+let connections = 0;
+const counting = http.createServer((req, res) => {
+  res.writeHead(404).end("x".repeat(300_000));
+});
+counting.on("connection", () => connections++);
+counting.listen(0, "127.0.0.1");
+await once(counting, "listening", { signal: AbortSignal.timeout(5000) });
+const countingBase = `http://127.0.0.1:${counting.address().port}`;
+
 try {
   const body = await fetchJson(`${base}/ok`, { timeoutMs: 2000 });
   test("a 200 gives the parsed JSON", JSON.stringify(body) === '{"ref":"PO-1"}');
@@ -55,11 +68,18 @@ try {
   const left = await fail(`${base}/hold`, { timeoutMs: 3000, signal: ac.signal });
   test("the caller's abort is rethrown as it was", left === reason);
 
+  await fail(`${countingBase}/one`, { timeoutMs: 2000 });
+  await sleep(50);
+  await fail(`${countingBase}/two`, { timeoutMs: 2000 });
+  test("an error reply's body is read, so one connection serves two", connections === 1);
+
   server.close();
   await once(server, "close", { signal: AbortSignal.timeout(5000) });
   const refused = await fail(`${base}/ok`, quick);
   test("a closed port is REFUSED, retryable", shape(refused, "REFUSED", true));
 } finally {
+  counting.closeAllConnections();
+  counting.close();
   server.closeAllConnections();
   server.close();
 }

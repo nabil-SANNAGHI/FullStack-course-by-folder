@@ -568,3 +568,33 @@ about 140.
    intended.
 7. **F-11, a "generated" rule in check-book.** Recommendation: a comment line in each
    template and one sentence in decisions.md; no new check yet.
+
+## Resolution (2026-12-21)
+
+All 19 findings were worked: 19 fixed, none rejected, none deferred. The six
+needs-author decisions were taken as recommended (F-1 `t.after()`, F-2 whole file, F-4 list
+plus tests, F-14 code change, F-9 fourth case, F-18 table, F-11 comment plus one decision
+sentence). Final counts: `npm test` 403, `node --test server/test/` 97 (Lab A alone 396
+and 90, measured by setting Lab B's test file aside); prose 6,956 words (cap 7,000).
+
+| Finding | Status | Where | What changed |
+| --- | --- | --- | --- |
+| F-1 | fixed | `server/test/*.test.mts`, 4.7.11, 4.7.12, mutant outputs | Cleanup in `t.after()`; the hang-type mutants (`.pipe`, no interval, export renamed, deadline removed, deadline x1000) end by the 30 s limit and the run exits; comments fixed; outputs re-saved twice. |
+| F-2 | fixed | 4.7.11 | Both test files printed whole. |
+| F-3 | fixed | 4.7.11, 4.7.12 | Each section says which directory each command runs from; scripts `cd` themselves. |
+| F-4 | fixed | tests, 4.7.11, 4.7.12, 4.7.16, progress.md | Survivor lists (8 of 20, 8 of 16); tests for `POST /health`, at-the-limit and `BAD_URL`; counts 403 and 97 everywhere. |
+| F-5 | fixed | 4.7.6, 4.7.11, 4.7.16 note 4, glossary | The interval checks the two request timers; `idle-keep-alive` run saved. |
+| F-6 | fixed | 4.7.7, 4.7.16 exercise 6 | The cause is backed by the `head` run of `drain-finding.mts` and the docs text. |
+| F-7 | fixed | `probe-docs.sh`, 4.7.6, version boxes | Docs evidence saved twice; the docs-vs-run block is generated. |
+| F-8 | fixed | 4.7.8, `api-client.mts` comment | "Not run" statements corrected. |
+| F-9 | fixed | 4.7.13 | Fourth case; broken code for cases 2 and 3; `grep` blocks generated. |
+| F-10 | fixed | 4.7.6, 4.7.13, 4.7.14, 4.7.16 | `grep` blocks generated from saved files by `build-key.mjs`. |
+| F-11 | fixed | builders, templates, decisions.md | Hidden `[//]: #` line (an HTML comment fails the site's raw-HTML test); no new check. |
+| F-12 | fixed | 4.7.2, 4.7.6, 4.7.7, 4.7.9 | `TCP`, `ECONNRESET`, `UND_ERR_SOCKET`, Slowloris defined or pointed to. |
+| F-13 | fixed | 4.7.4, 4.7.9, 4.7.10 | Causes labelled as inferences. |
+| F-14 | fixed | `http-server.mts`, test, 4.7.11 | `BAD_URL` 400 with a test. |
+| F-15 | fixed | exercise checks, `probe-mutants.sh`, 4.7.14 | Three checks strengthened; the four mutants die. |
+| F-16 | fixed | 4.7.1, 4.7.7, 4.7.10, 4.7.12 | Version wording and boxes. |
+| F-17 | fixed | 4.7.16 | Interview notes 3, 5, 8, 9, 10 expanded. |
+| F-18 | fixed | 4.7.9 | Five-row retry table. |
+| F-19 | fixed (a to g, i, j); no change (h, k) | various, GUIDE.md, README | Long lines wrapped, "Part 08", `dev:server` documented, glossary rows `deadline`, `two error shapes`, `t.after()`; (h) typed cheat sheet kept as in 4.6; (k) recorded in decisions. |

@@ -1,11 +1,12 @@
-$ for i in $(seq 1 10); do node --test server/test/api-client.test.mts; done
-ℹ pass 7 (run 1)
-ℹ pass 7 (run 2)
-ℹ pass 7 (run 3)
-ℹ pass 7 (run 4)
-ℹ pass 7 (run 5)
-ℹ pass 7 (run 6)
-ℹ pass 7 (run 7)
-ℹ pass 7 (run 8)
-ℹ pass 7 (run 9)
-ℹ pass 7 (run 10)
+$ for i in $(seq 1 10); do node --test server/test/api-client.test.mts; done \
+    | grep -E '^ℹ pass '
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7
+ℹ pass 7

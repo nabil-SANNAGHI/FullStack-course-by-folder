@@ -46,7 +46,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       throw unavailable(`could not reach ${baseUrl}`, error);
     }
     try {
-      const text = await res.text(); // a deadline during the body rejects here
+      const text = await res.text(); // a deadline here should reject (not run)
       if (res.status === 404) return undefined;
       if (res.status >= 500) throw unavailable(`server answered ${res.status}`, text);
       if (res.status >= 400) throw new ValidationError(`server answered ${res.status}`);

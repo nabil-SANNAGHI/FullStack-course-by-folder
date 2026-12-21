@@ -43,7 +43,12 @@ export function createOrderServer(options: OrderServerOptions): Server {
   const { store, exportLines, bodyLimit = 1_048_576 } = options;
 
   async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
-    const { pathname } = new URL(req.url ?? "/", "http://localhost");
+    let pathname: string;
+    try {
+      ({ pathname } = new URL(req.url ?? "/", "http://localhost"));
+    } catch {
+      throw new HttpError(400, "BAD_URL", "the request target is not a valid URL");
+    }
     const method = req.method ?? "GET";
     if (pathname === "/health") {
       if (method !== "GET") return notAllowed(res, "GET");

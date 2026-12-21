@@ -1,10 +1,13 @@
-ℹ pass 12 (run 1)
-ℹ pass 12 (run 2)
-ℹ pass 12 (run 3)
-ℹ pass 12 (run 4)
-ℹ pass 12 (run 5)
-ℹ pass 12 (run 6)
-ℹ pass 12 (run 7)
-ℹ pass 12 (run 8)
-ℹ pass 12 (run 9)
-ℹ pass 12 (run 10)
+$ for i in $(seq 1 10); do node --test \
+    server/test/body.test.mts server/test/http-server.test.mts; done \
+    | grep -E '^ℹ pass '
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15

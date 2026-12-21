@@ -1,0 +1,14 @@
+$ bash examples/4.7/exercises/probe-mutants.sh
+== declared-length check removed
+exit 1
+   FAIL a declared length over the cap is refused before any read
+== declared-length check as >=
+exit 1
+   FAIL a declared length exactly at the cap is accepted
+== counted check as >=
+exit 1
+   FAIL a declared length exactly at the cap is accepted
+== body read only for a 2xx reply
+exit 1
+   FAIL an error reply's body is read, so one connection serves two
+after restore: both solution files equal the originals

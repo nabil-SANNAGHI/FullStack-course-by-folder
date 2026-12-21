@@ -7,4 +7,5 @@ for r in "" "-run1"; do
   { echo "\$ node examples/4.7/messages.mts"
     timeout 60 node examples/4.7/messages.mts 2>&1; } > $out/messages-output$r.txt
 done
-diff $out/messages-output.txt $out/messages-output-run1.txt && echo "messages: two runs identical"
+diff $out/messages-output.txt $out/messages-output-run1.txt \
+  && echo "messages: two runs identical"

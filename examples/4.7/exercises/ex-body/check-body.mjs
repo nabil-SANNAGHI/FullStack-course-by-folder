@@ -62,7 +62,30 @@ function slowChunks(counter) {
   });
 }
 
+// A stand-in request that counts how many chunks the reader asked for.
+function counting(declared, sizes) {
+  const state = { reads: 0 };
+  async function* chunks() {
+    for (const size of sizes) {
+      state.reads++;
+      yield Buffer.alloc(size);
+    }
+  }
+  const req = { headers: { "content-length": String(declared) } };
+  req.iterator = () => chunks();
+  req[Symbol.asyncIterator] = chunks;
+  return { req, state };
+}
+
 try {
+  const over = counting(4000, [500, 500]);
+  const refused = await readBodyLimited(over.req, CAP).then(() => null, (e) => e);
+  test("a declared length over the cap is refused before any read",
+    refused instanceof BodyTooLarge && over.state.reads === 0);
+  const exact = counting(CAP, [512, 512]);
+  const whole = await readBodyLimited(exact.req, CAP).then((b) => b, () => null);
+  test("a declared length exactly at the cap is accepted", whole?.length === CAP);
+
   const small = await post("x".repeat(500));
   test("a body under the cap is returned whole", small.text === "ok 500");
 

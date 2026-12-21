@@ -1,5 +1,7 @@
 ## 4.7.15 Interview questions and self-check quiz
 
+@@generated@@
+
 Answers: Section 4.7.16.
 
 ### Interview questions

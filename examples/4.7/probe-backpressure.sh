@@ -15,7 +15,8 @@ for mode in honour naive; do
 done
 for r in "" "-run1"; do
   { echo "\$ node examples/4.7/client-leaves.mts"
-    timeout 60 node examples/4.7/client-leaves.mts 2>&1; } > $out/client-leaves-output$r.txt
+    timeout 60 node examples/4.7/client-leaves.mts 2>&1
+  } > $out/client-leaves-output$r.txt
 done
 diff $out/client-leaves-output.txt $out/client-leaves-output-run1.txt \
   && echo "client-leaves: two runs identical"
