@@ -1,0 +1,127 @@
+node v26.14.0
+=== starters (each must fail)
+$ node examples/4.5/exercises/ex-lines/check-lines.mjs
+first three ["row 0","row 1","row 2"]; descriptors opened: 1
+ok   the first three lines
+FAIL no descriptor left open
+ok   a short file returns what it has, CRLF removed
+FAIL: close the readline interface and destroy its input
+exit 1
+$ node examples/4.5/exercises/ex-copy/check-copy.mjs
+at the seam: {"called":false,"old":"","sameFolder":false,"tempSize":-1}
+FAIL beforeRename ran
+FAIL the target was still the old file at the seam
+FAIL the temporary was in the target's folder, fully written
+ok   afterwards the target equals the source
+ok   no temporary left
+FAIL a failure at the seam is rethrown
+FAIL and leaves the old target and no temporary
+ok   a missing source gives ENOENT
+FAIL and the old target survives, no temporary
+FAIL: stream into a temporary, call the seam, rename, clean up on error
+exit 1
+$ node examples/4.5/exercises/ex-append/check-append.mjs
+1000 concurrent calls: 1 lines
+FAIL 1,000 lines
+ok   every line is whole JSON
+FAIL in call order
+ok   a failing call rejects (ENOENT)
+ok   a later call on another file still works
+FAIL: append, do not read and rewrite; chain the calls per file
+exit 1
+$ node examples/4.5/exercises/ex-guard/check-guard.mjs
+ok   "a.json" -> data/a.json
+ok   "sub/a.json" -> data/sub/a.json
+ok   "../x" -> null
+FAIL "../data2/x" -> data2/x
+ok   "/etc/passwd" -> null
+ok   "a/../../x" -> null
+FAIL "." -> data
+ok   "..a" -> data/..a
+ok   "%2e%2e/x" -> data/%2e%2e/x
+FAIL "link/x" -> data/link/x
+FAIL: 3 rows wrong; compare with path.relative, then realpath
+exit 1
+$ node examples/4.5/exercises/ex-lock/check-lock.mjs
+ok   the holder process opened the store
+second open: {"opened":true}
+FAIL a second process is refused with EEXIST
+FAIL the message names the holder's pid
+FAIL and says in use, not stale
+after SIGKILL: {"opened":true}
+FAIL a lock from a dead pid is reported as stale
+FAIL and not stolen: the lock file still names the dead pid
+ok   after the operator removes it, open works
+ok   and close released the lock, so it opens again
+FAIL: create store.lock with 'wx', name the pid, release it in close()
+exit 1
+$ node examples/4.5/exercises/ex-watch/check-watch.mjs
+imported refs: ["OLD"]
+FAIL every new file's refs are in the store, nothing else
+ok   abort ends the watch within 3 s
+FAIL and it returns the names, not an error
+FAIL: watch the folder, filter by name, import each, end on abort
+exit 1
+=== solutions
+$ node examples/4.5/exercises/ex-lines/check-lines.mjs
+first three ["row 0","row 1","row 2"]; descriptors opened: 0
+ok   the first three lines
+ok   no descriptor left open
+ok   a short file returns what it has, CRLF removed
+PASS: stopped early and closed the file
+exit 0
+$ node examples/4.5/exercises/ex-copy/check-copy.mjs
+at the seam: {"called":true,"old":"OLD","sameFolder":true,"tempSize":3145728}
+ok   beforeRename ran
+ok   the target was still the old file at the seam
+ok   the temporary was in the target's folder, fully written
+ok   afterwards the target equals the source
+ok   no temporary left
+ok   a failure at the seam is rethrown
+ok   and leaves the old target and no temporary
+ok   a missing source gives ENOENT
+ok   and the old target survives, no temporary
+PASS: the target is the old file or the whole new one
+exit 0
+$ node examples/4.5/exercises/ex-append/check-append.mjs
+1000 concurrent calls: 1000 lines
+ok   1,000 lines
+ok   every line is whole JSON
+ok   in call order
+ok   a failing call rejects (ENOENT)
+ok   a later call on another file still works
+PASS: whole lines, in call order
+exit 0
+$ node examples/4.5/exercises/ex-guard/check-guard.mjs
+ok   "a.json" -> data/a.json
+ok   "sub/a.json" -> data/sub/a.json
+ok   "../x" -> null
+ok   "../data2/x" -> null
+ok   "/etc/passwd" -> null
+ok   "a/../../x" -> null
+ok   "." -> null
+ok   "..a" -> data/..a
+ok   "%2e%2e/x" -> data/%2e%2e/x
+ok   "link/x" -> null
+PASS: every row of the table
+exit 0
+$ node examples/4.5/exercises/ex-lock/check-lock.mjs
+ok   the holder process opened the store
+second open: {"opened":false,"code":"EEXIST","message":"the store <tmp>/store is in use by pid <pid>"}
+ok   a second process is refused with EEXIST
+ok   the message names the holder's pid
+ok   and says in use, not stale
+after SIGKILL: {"opened":false,"code":"EEXIST","message":"stale lock <tmp>/store/store.lock from pid <pid>, which is not running: remove it"}
+ok   a lock from a dead pid is reported as stale
+ok   and not stolen: the lock file still names the dead pid
+ok   after the operator removes it, open works
+ok   and close released the lock, so it opens again
+PASS: one process at a time; a stale lock is reported
+exit 0
+$ node examples/4.5/exercises/ex-watch/check-watch.mjs
+imported refs: ["A1","A2","B1","C1"]
+ok   every new file's refs are in the store, nothing else
+ok   abort ends the watch within 3 s
+ok   and it returns the names, not an error
+PASS: new files imported, others ignored, abort ends the watch
+exit 0
