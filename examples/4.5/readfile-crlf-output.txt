@@ -1,0 +1,6 @@
+mode crlf: 168226 bytes
+highWaterMark 65536, chunks [ 65536, 65536, 37154 ]
+stage: 4000 lines, 0 unparsable, 4000 end in \r
+readline: 4000 lines, 0 unparsable, 0 end in \r
+readLines: 4000 lines, 0 unparsable, 0 end in \r
+stage tail "€\"}\r" readline tail " €\"}"

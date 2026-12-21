@@ -9665,3 +9665,4 @@ Plan: `course/plans/chapter-4.5.md` (approved automatically). Decisions:
   (readline `break` leaves the input and one descriptor open until `input.destroy()`)
   reproduced. The gc example's 251-character error line is folded with `fold -s -w 88`
   in the printed command; the fd in it was 21 (plan 20) because of the pipe (an inference).
+- 2026-12-21, 4.5.4: `examples/4.5/readfile.mts` builds its own NDJSON rows, so the plan's 121,562 bytes and two chunks became 164,226 bytes and three; a `split` mode (multibyte character at byte 65,535) was added as the section's testing example. The `createReadStream`-on-missing-file crash deferred by 4.5.3 is `missing-file.mts`; its stack frames are trimmed by `examples/4.5/trim.sed`. The 3 GiB `readFile` refusal and the dead `signal` are in `readfile-limits.mts` (run once more by `probe-files-as-streams.sh`).
