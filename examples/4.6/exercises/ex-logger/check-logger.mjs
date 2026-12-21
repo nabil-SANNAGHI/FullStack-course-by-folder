@@ -38,7 +38,8 @@ await Promise.all(Array.from({ length: 100 }, (_, i) =>
   })));
 
 const parsed = lines.map((line) => JSON.parse(line));
-console.log(`${parsed.length} lines; first: ${lines[0]}`);
+console.log(`${parsed.length} lines; first:`);
+console.log(JSON.stringify(parsed[0], null, 2));
 test("100 lines", parsed.length === 100);
 test("every line carries the id of its own request",
   parsed.every((l) => l.requestId === `req-${l.ref.slice(4)}`));
