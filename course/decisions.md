@@ -9992,3 +9992,9 @@ DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit
 70 and 78 are not used: a bad configuration exits 2 (4.5.10 convention), named
 `sysexits.h` 78 as the alternative. The example type-checks with
 `.default(3671)` after `.pipe` (typecheck ok) and the default applied in the run.
+
+- 2026-12-21, 4.8.4: `Error.captureStackTrace` and `--enable-source-maps` are not taught
+  in 4.8.4 (word target 380); not run, no claim made. They move to 4.8.8 or stay named
+  only. `JSON.stringify` of an `AppError` printed `{"name","code","retryable"}`, not `{}`
+  as the plan said for a plain `Error`: its own fields are enumerable. The example
+  imports the real `acme-orders/src/lib/errors.mts` rather than copying it.
