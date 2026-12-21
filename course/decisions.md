@@ -9579,3 +9579,5 @@ Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
   only. The async-function last stage result (plan fact 10) is not run here; 4.4.8 may
   teach it. Glossary rows added: `finished`, `pipeline`, premature close, stream error
   handling.
+
+- 2026-12-21, Section 4.4.8: one example file `examples/4.4/abort-generators.mts` with five modes (abort, pre, stage, last, map). Plan fact 10's last-stage result is now taught as observed. The `pipeline([a, b], options)` tsc failure is stated in the text as a plan check, not re-run (no saved run); `addAbortSignal`, `compose` and `Duplex.from` are named as not run. Glossary row added: async generator stage.
