@@ -1,0 +1,22 @@
+$ node examples/4.6/propagation.mts impl table worker thenable
+implementation: node:internal/async_local_storage/async_context_frame
+1 sync start               A B
+2 after await null         A B
+3 timers/promises sleep    A B
+4 setTimeout               A B
+5 setImmediate             A B
+6 nextTick                 A B
+7 queueMicrotask           A B
+8 fs/promises readFile     A B
+9 fs.readFile callback     A B
+10 pbkdf2 callback         A B
+11 'data' event            A B
+12 'data' event            A B
+13 Transform transform     A B
+14 for await in pipeline   A B
+15 promisify(setTimeout)   A B
+A: 15 of 15 own; B: 15 of 15 own
+outside run: none
+worker getStore(): undefined
+'message' handler on main sees: main
+custom thenable: A resumed as A and B as B

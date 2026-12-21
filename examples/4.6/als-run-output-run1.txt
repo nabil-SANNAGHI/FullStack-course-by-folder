@@ -1,0 +1,6 @@
+$ node examples/4.6/als-run.mts
+[req-7] saving SKU-1
+[req-7] other store holds unrelated
+run returned 42
+[-] after run
+[-] after a throw
