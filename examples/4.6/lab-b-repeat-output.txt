@@ -1,0 +1,11 @@
+$ for i in 1 2 3 4 5 6 7 8 9 10; do node --test server/test/server-events.test.mts; done
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 
+ℹ pass 6 ℹ fail 0 

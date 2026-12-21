@@ -9746,3 +9746,9 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 ## Section 4.6.11 (2026-12-21)
 
 - The lab module lives at `acme-orders/server/src/context/request-context.mts` (the chapter plan's path). Test 5 holds both the callback queue (unbound against `bindContext`) and an emitter listener (sees the emitter's context), keeping the plan's six tests. The worker test cannot be failed by any module mutant: the book says so. Mutant runs saved in `examples/4.6/lab-a-mutants-output.txt`.
+
+## Section 4.6.12 (2026-12-21)
+
+- The lab module is `acme-orders/server/src/events/server-events.mts` (the plan's path). A throwing listener does not fail `put`: the write is done before the emit, so `publish` catches the throw and emits `'error'` when a listener exists, else calls `process.emitWarning`. The plan's pitfall ("fails the put's caller") describes a bare `emit`.
+- `subscribe` is cast-free: it keeps the typed generic signature and reaches `on`/`off` through `const untyped: EventEmitter = this`. Run: `emit` and `on` accept an unknown event name (`order.created` compiled); only `subscribe` rejects it.
+- Plan tests 2 and 3 were re-split to fit six: test 2 is the throwing listener, test 3 holds the `'error'`-with-no-listener throw and the async rejection.

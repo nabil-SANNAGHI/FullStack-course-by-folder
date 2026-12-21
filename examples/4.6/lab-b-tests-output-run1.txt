@@ -1,0 +1,10 @@
+$ node --test server/test/server-events.test.mts
+✔ listeners run in order, after the write, before put resolves
+✔ a throwing listener does not fail the put
+✔ 'error' throws unheard; an async rejection reaches a listener
+✔ a using subscription is gone after its block
+✔ twenty concurrent puts each report their own request id
+✔ a put outside any request reports no request id
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0

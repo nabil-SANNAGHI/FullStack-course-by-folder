@@ -1,0 +1,7 @@
+import { ServerEvents } from "../src/events/server-events.mts";
+const events = new ServerEvents();
+events.emit("order.created", { ref: "R1", requestId: undefined });
+events.on("order.created", () => {});
+events.subscribe("order.created", () => {});
+events.emit("order.stored", { ref: 7, requestId: undefined });
+events.subscribe("order.stored", (e: string) => void e);

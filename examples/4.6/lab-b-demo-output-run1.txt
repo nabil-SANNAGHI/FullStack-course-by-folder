@@ -1,0 +1,6 @@
+$ node ../examples/4.6/lab-b-demo.mts
+req-1 PO-1
+req-2 PO-2
+req-3 PO-3
+- PO-4
+stored 4
