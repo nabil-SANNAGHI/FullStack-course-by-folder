@@ -9975,3 +9975,13 @@ Decisions:
 2. The `::: version` box does not name Linux or root (4.7 did not either); the probe
    output has both. The plan's 4.8.1 sentence on `--env-file`'s stability is exact: the
    docs give no stability field, only the "no longer experimental" change entry.
+
+## Section 4.8.2 (2026-12-21)
+
+1. The plan listed `NODE_OPTIONS` in an env file as a docs conflict (`--env-file`
+   applies it, `loadEnvFile` has no effect). It was run: the heap limit with
+   `--max-old-space-size=64` in the file was 160 MiB through `--env-file` and
+   2144 MiB (the no-file value) through `loadEnvFile`. Run and both docs entries
+   agree, so the section prints the run and states no conflict.
+2. The layering definition names command-line flags as the last layer (`parseArgs`,
+   4.5.10) but no run shows a flag layer; the section says so by naming it only.

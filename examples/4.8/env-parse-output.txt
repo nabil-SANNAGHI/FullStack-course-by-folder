@@ -1,0 +1,9 @@
+$ node examples/4.8/env-parse.mts
+EMPTY   ""
+NAME    "acme orders"
+NOTE    "two\nlines"
+PORT    "5000"
+REGION  "eu"
+SPACED  "abc"
+TOKEN   "abc"
+process.env.REGION undefined

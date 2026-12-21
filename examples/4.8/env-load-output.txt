@@ -1,0 +1,5 @@
+$ node examples/4.8/env-load.mts
+before 9000 undefined undefined
+returned undefined
+after  9000 eu ""
+missing ENOENT

@@ -1,0 +1,11 @@
+$ bash examples/4.8/env-flags.sh
+$ PORT=1 node --env-file=a.env --env-file=b.env -p ...
+PORT 1 A file2 B file2
+$ node --env-file=nope.env -p 1
+exit 9, stdout bytes 0, stderr: node: nope.env: not found
+$ node --env-file-if-exists=nope.env -p 1
+exit 0, stdout: 1, stderr: nope.env not found. Continuing without it.
+$ NODE_OPTIONS=--max-old-space-size=64 in opts.env, three runs
+heap MiB 2144
+heap MiB 160
+heap MiB 2144
