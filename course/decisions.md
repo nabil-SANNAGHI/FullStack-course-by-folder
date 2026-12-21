@@ -9730,3 +9730,7 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 ## Section 4.6.5 (2026-12-21)
 
 - The plan's `on-buffer.mts` became `onhwm.mts` (modes `default` and `hwm`); `awaited.mts` has no `target` mode yet (4.6.6 adds it). The `hwm` run showed 1 `pause()` and 0 `resume()`; the book reports both and says `resume()` timing is not run. Added mode `late` (the 4.2.12 rule, ended by an abort).
+
+## Section 4.6.6 (2026-12-21)
+
+- The plan's `awaited.mts target` became a new `target.mts` (modes `once`, `throw`, `reject`, `error`, `shapes`); `misc.mts` is not used. `AbortSignal.any`, `timeout` and abort reasons are Section 1.7.5's and are named as not run. The already-aborted `addAbortListener` case was run (listener ran) because the v26 docs record a v26.11.0 change.

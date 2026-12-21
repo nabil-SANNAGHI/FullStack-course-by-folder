@@ -1,0 +1,7 @@
+$ node examples/4.6/target.mts shapes
+signal instanceof EventTarget true
+'on' in signal false
+'addEventListener' in emitter false
+object got go
+listeners 1
+late listener ran
