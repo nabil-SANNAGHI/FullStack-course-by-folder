@@ -9411,3 +9411,76 @@ failures and `examples/4.3/solutions/solutions-output.txt` for passes):
   `length prefix flipped: 0 orders, consumed 0 of 27` (the prefix is outside the sum, so
   a longer length stalls silently); it detects accidental corruption, not tampering, and
   hashes and MACs belong to Part 08.
+
+## 2026-12-21: 4.3.13 intended answers (for the 4.3.14 writer)
+
+Section file: `book/04-nodejs/4.3.13-interview-quiz.md`. New quiz file
+`examples/4.3/quiz/quiz.mts`, saved output `quiz-output.txt` (and `-run1`, identical;
+all verified by opening the saved files). Interview follow-ups are one clause each.
+
+Interview (topic, then the follow-up's saved answer):
+1. `Buffer` is a `Uint8Array` subclass (a view) over an `ArrayBuffer` (4.3.2). Follow-up:
+   `isBuffer(Uint8Array): false`, `instanceof Uint8Array: true` (`views-output.txt`).
+2. `Buffer#subarray` shares memory (`subarray: 2 3 true u8[2] = 200`); legacy
+   `Buffer#slice` shares too; `Uint8Array#slice` copies (4.3.2). Follow-up:
+   `Uint8Array#slice copies: u8[0] = 11 | plain[0] = 1` (`views-output.txt`).
+3. `alloc` zero-fills; `allocUnsafe` may show stale bytes and is pooled when small
+   (4.3.6). Follow-up: `allocUnsafe(32767)` pooled (`offset > 0: true`), 32768 not
+   (`false`) (`pool-output.txt`). Optional context: 8,372 non-zero bytes against 0
+   (`stale-output.txt`; a count, not guaranteed).
+4. A multi-byte character split across chunks decodes per chunk as U+FFFD; fix: collect
+   and concat first, `StringDecoder` or `TextDecoder` with `stream: true` (4.3.4).
+   Follow-up: `naive length: 1750 U+FFFD: 1250` for 3,000 bytes in 4-byte pieces
+   (`split-chars-output.txt`; correct length 1000).
+5. Hex doubles the size (2 chars per byte), base64 is about 4/3 with `+` `/` and `=`
+   padding, base64url swaps to `-` `_` and may drop padding (4.3.4). Follow-up:
+   `ab YWI= YWI` (`base64-output.txt`).
+6. Byte order of multi-byte numbers; network protocols conventionally use big endian
+   (the lab's header is `u32` BE; 4.3.5, 4.3.7). Follow-up:
+   `DataView at 4, no flag: 78563412` (big endian by default; with `true` it is little
+   endian) (`endian-output.txt`).
+7. Length prefix (u32 BE), buffer partial bytes, parse whole frames, cap the length
+   (1,024 in the toy) (4.3.7). Follow-up: `true length 4294967295 > 1024`, then
+   `after failure: length 4294967295 > 1024`: `FrameError`, remembered, later pushes
+   throw it again (`frame-output.txt`).
+8. `postMessage` clones by default (arrives as a `Uint8Array`, whole slab); transfer
+   only the `ArrayBuffer`, never a pooled buffer; copy to an exact `ArrayBuffer` first
+   (4.3.8). Follow-up: `transfer pooled -> DataCloneError | Cannot transfer object of
+   unsupported type.` (`thread-buffers-output.txt`).
+9. Not here: honest answer from 4.3.10. Follow-up: no, slower in all four saved rounds
+   (encode+`runFrame` 1,037 to 1,186 ms against `run` 872 to 1,041 ms;
+   `probe-lab-b-output.txt` and `-run1`); the cause (pricing dominates) is an inference,
+   not run. The frame is smaller (138,890 against 453,891 B) and posts faster.
+10. The decoder accepts either alphabet and ignores bad characters instead of failing,
+    so it checks nothing; a forged cursor with the right structure still passes
+    (4.3.4, 4.3.10). Follow-up: `!!!! as base64: 0 bytes` (`base64-output.txt`).
+    Also `zz12 as hex: (empty)`, `with spaces: hello`.
+
+Quiz (exact lines are in the saved files):
+1. `u32: 300 738263040` (`quiz-output.txt`). Bytes `00 00 01 2c`: BE reads the first
+   byte as most significant, 0x012c = 300; LE reads `2c 01 00 00` = 0x2c010000 =
+   738263040 (4.3.5).
+2. `u16: 65534 -2 65279`: bytes `ff fe`; unsigned BE 0xfffe = 65534; signed BE (two's
+   complement) -2; LE reads `fe ff` = 0xfeff = 65279 (4.3.5).
+3. `text: 3 6 6`, hex `6ec3a9e282ac`: `n` = `6e` (1 byte), `é` = `c3a9` (2), `€` =
+   `e282ac` (3); `length` counts UTF-16 units, `byteLength` the UTF-8 bytes (4.3.3).
+4. `pool.mts`: `alloc(10)` false; `allocUnsafe(10)` true with `buffer.byteLength:
+   65600`; `allocUnsafeSlow(10)` false; `from([1, 2, 3])` true (4.3.6;
+   `pool-output.txt`). The 65,600 (not 65,536) is as saved; cause not investigated.
+5. `sender after: length 0 byteLength 0` (the `Buffer.alloc(16, 7)` transferred; the
+   sender's view is detached) (4.3.8; `thread-buffers-output.txt`).
+6. `case a`: the first line (`"total: ���5" length 11`, U+FFFD count 3) is the bug: a
+   per-chunk `toString` split `€` across chunks; fixed `"total: €5" length 9` after
+   concat or a decoder (4.3.11; `clinic/probe-clinic-output.txt`; 4.3.4).
+7. `-__-AQ`; base64 is `+//+AQ==`: `+` `/` become `-` `_`, padding dropped (4.3.4;
+   `base64-output.txt`).
+8. `pushes that returned frames: 3 of 26`; the `café €` frame starts `00000009`
+   (u32 BE length 9: 6 characters, 9 bytes) (4.3.7; `frame-output.txt`, wire hex
+   `0000000568656c6c6f00000009636166c3a920e282ac00000000`).
+9. `case c`: written little endian (`e8000000`), read big endian giving 3892314112 (the
+   clinic's wording: bytes `e8000000` read as big endian 3892314112, as little endian
+   232): the writer and reader must agree; fix by writing with `writeUInt32BE` (or read
+   LE), preferably BE for a protocol (4.3.5, 4.3.11; `clinic/probe-clinic-output.txt`,
+   also `endian-output.txt`: `232 as BE: 000000e8 | read as LE: 3892314112`). Note the
+   quiz wording says "wrote 232 as e8000000, read 3892314112": the writer used LE and the
+   reader BE.
