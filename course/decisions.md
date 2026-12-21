@@ -9683,3 +9683,46 @@ Plan: `course/plans/chapter-4.5.md` (approved automatically). Decisions:
 - 2026-12-21, 4.5.16: The answer key is 1,105 prose words against the plan's 380 (ceiling 410): the 4.4 review found a short key failed the brief (F-2), so the six solutions are printed in full and interview notes are paragraphs; the chapter lands at 6,584 prose words, 416 under the cap. `check-lock.mjs` prints the lock message on its own `said:` line so the saved output has no line over 90 characters.
 
 - 2026-12-21, 4.5 review fixes: The answer to exercise 4 uses the nearest existing parent's `realpath` plus `lstat` for a dangling link (the simple `ENOENT`-means-new-file version let a write through a symlink out of the base). `writeFileAtomic` is kept as is: its caveats (default mode, symlink replaced, stale temporary) are in 4.5.11 Pitfalls with a saved run (`atomic-mode.mts`). The valid-unterminated-line store test is added (counts 368 and 62); the other surviving mutants are listed in 4.5.11 and 4.5.12, not tested. A fresh process holds 20 descriptors; the `/proc/self/fd` listing shows 21 because it counts its own directory handle (4.5.3, `fd-baseline.mts`); later chapters that print such counts use 20 or a difference. `splitLines` does not count a `\r` that ends a chunk against the cap (test added inside the existing cap test). The function-source `pipeline` hang is described only as the saved case (a later stage threw with a `Transform` between); 4.6 should not recommend that form. `lab-a-suite-output.txt` keeps the 355 and 49 counts of the end of Lab A (a re-run after Lab B shows 368 and 62). Chapter prose 6,916 words.
+
+## Chapter 4.6 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
+
+1. Section list: 16 sections (why; `EventEmitter` basics; the `'error'` event and
+   `captureRejections`; listener leaks; awaiting events with `once`, `on` and `'drain'`; the
+   `EventTarget` bridge; `AsyncLocalStorage` basics; `run` against `enterWith` and lost
+   context; `AsyncResource`, queues and `async_hooks`; cost and the request-id log line; lab
+   A; lab B; clinic; exercises; interview and quiz; summary and key). Nine core sections;
+   `diagnostics_channel` is one paragraph in 4.6.9. Budget 5,920 prose words (Part plan
+   6,400); the answer key is planned at 850 because the 4.4 and 4.5 review fixes grew
+   chapters (4.4 by 1,021 words in its review, 5,507 to 6,528; 4.5's plan of 6,180 ended at
+   6,916).
+2. Deviations from the Part plan: the typed emitter is a **subclass of Node's
+   `EventEmitter`** (`EventEmitter<ServerEventMap>`), not a wrapper over the core
+   `EventBus` (a different contract); the event is `order.stored`, not `order.created` (a
+   last-line-wins store cannot tell new from replaced); `withEvents` is a decorator over
+   `OrderStore`, so no 4.5 file is edited; the Part plan's "context survives EventEmitter
+   callbacks" is refined: a listener sees the **emit caller's** context (observed), so the
+   lab tests the case that works and the case that does not; no HTTP (4.7 wires the
+   context into `http.createServer`); the worker proof is a fixture.
+3. Test counts: baseline 368 (re-run in the scratch copy, 18.2 s); Lab A +6 = 374; Lab B
+   +6 = 380 (prototype: 380 of 380 twice, typecheck 0, `node --test server/test/` 74).
+4. Lab design: `withContext` stores a frozen copy and uses `run` only; `enterWith` is
+   taught as the thing to avoid (Stability 1); `ServerEvents` sets `captureRejections` per
+   instance, adds no default `'error'` listener and returns `Disposable` subscriptions;
+   tests never assert a duration and every `once` that watches an emit is created before
+   it.
+5. Observed on 26.14.0 and not in the docs pages read (each says "observed"):
+   `AsyncLocalStorage` is the `AsyncContextFrame` implementation by default (the docs
+   name only the `--no-async-context-frame` flag); `executionAsyncId()` is 0 at an ES module's
+   top level; the `enterWith` leak into a caller and a later timer; the `events.on`
+   default buffer is unbounded; per-call times (samples). A hook that throws skipping
+   `uncaughtException` listeners is in the docs and was run.
+6. Term amendments: `EventEmitter` is one row; `events.once` and `events.on` one row each;
+   `enterWith` explained in the `AsyncLocalStorage` row; `diagnostics_channel` gets a row
+   (the Part plan says "named"); 11 glossary rows.
+7. The docs for this chapter are fetched as the full `.json` pages with `curl` (not
+   summarised); static methods are under `classMethods`: a converter that ignores them
+   misses `AsyncLocalStorage.bind` and `snapshot`.
+8. Ports 3651 to 3654 reserved and unused; memory and per-call probes run with `env -u
+   NODE_OPTIONS`.

@@ -607,6 +607,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.5.15 Interview questions and self-check quiz (interview) -> 4.5.15-interview-quiz.md
   - 4.5.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.5.16-summary-answer-key.md
 - 4.6 EventEmitter, Async Hooks & AsyncLocalStorage
+  - 4.6.1 Why this matters, objectives and prerequisites -> 4.6.01-why-this-matters.md
+  - 4.6.2 `EventEmitter`: `emit` is a function call that runs every listener (core) -> 4.6.02-emitter-basics.md
+  - 4.6.3 The `'error'` event and `captureRejections` (core) -> 4.6.03-error-event.md
+  - 4.6.4 Listener leaks: the limit warning, `getEventListeners` and cleanup (core) -> 4.6.04-listener-leaks.md
+  - 4.6.5 Awaiting events: `events.once`, `events.on` and `'drain'` (core) -> 4.6.05-awaiting-events.md
+  - 4.6.6 `EventTarget`, `AbortSignal` and the bridge to `EventEmitter` (core) -> 4.6.06-eventtarget-bridge.md
+  - 4.6.7 `AsyncLocalStorage`: a context that follows the call (core) -> 4.6.07-als-basics.md
+  - 4.6.8 `run` against `enterWith`, and where the context is lost (core) -> 4.6.08-run-enterwith-lost.md
+  - 4.6.9 `AsyncResource`, queues and the legacy `async_hooks` layer (core) -> 4.6.09-asyncresource-hooks.md
+  - 4.6.10 What a context costs, and the request-id log line (core) -> 4.6.10-cost-request-log.md
+  - 4.6.11 Guided lab A: the request context (guided lab) -> 4.6.11-lab-request-context.md
+  - 4.6.12 Guided lab B: typed server events around the file store (guided lab) -> 4.6.12-lab-server-events.md
+  - 4.6.13 Common mistakes and debugging clinic (debugging clinic) -> 4.6.13-common-mistakes.md
+  - 4.6.14 Exercises (exercises) -> 4.6.14-exercises.md
+  - 4.6.15 Interview questions and self-check quiz (interview) -> 4.6.15-interview-quiz.md
+  - 4.6.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.6.16-summary-answer-key.md
 - 4.7 HTTP, Networking & the Fetch API
 - 4.8 Configuration, Logging & Error Strategy
 - 4.9 Child Processes, Clustering & Scaling a Node Process
