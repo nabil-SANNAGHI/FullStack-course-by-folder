@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # file: examples/4.6/probe-lab-a-mutants.sh
-# Lab A (4.6.11): six mutants of request-context.mts, each run against the six new
+# Lab A (4.6.11): eight mutants of request-context.mts, each run against the six new
 # tests, then reverted. Run from the repo root.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=examples/4.6
@@ -50,4 +50,7 @@ let current: RequestContext | undefined;" \
   try { return fn(); } finally { current = before; }" \
     "return storage.getStore();" "return current;" \
     "const context = storage.getStore();" "const context = current;"
+  mutant "error message changed" \
+    "no request context: call this inside withContext" "nothing"
+  mutant "error name removed" '    this.name = "MissingContextError";' ""
 } > $out/lab-a-mutants-output.txt 2>&1

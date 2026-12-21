@@ -499,3 +499,50 @@ differs" (about 25 words). Total about 105.
    skip React and NestJS.
 5. **F-16, change the exercise FAIL lines.** They are hints by design in the guided
    exercises; the question is only whether Challenge exercises 5 and 6 should keep them.
+
+## Resolution (2026-12-21)
+
+All 21 findings were worked: 20 fixed, 1 rejected (F-10), none deferred. The needs-author
+decisions were taken as recommended: F-2 text first (the default `'error'` listener is a
+possible later change), F-3 the seventh test, F-4 the `// file:` line added to both files,
+F-17 the three pointers (React and NestJS skipped), F-16 the exercise `FAIL:` lines kept.
+Chapter prose is 6,471 words by `node scripts/word-count.mjs` (5,833 before; cap 7,000;
+headroom 529: the fixes added more than the review's estimate, mainly the printed
+`lab-b-limits` source and output, which are code and text blocks, and the 4.6.4 load
+probe). New or re-saved runs, each twice where deterministic (`-output.txt` and
+`-run1.txt`): `lab-b-limits` (new), `lab-b-tests`, `lab-b-demo`, `lab-b-repeat`,
+`lab-b-typing`, `lab-b-suite` (381 and 75), `lab-b-mutants` (13 mutants, one saved run),
+`lab-a-mutants` (8 mutants, one saved run), the `leak-trace` pair (line 30),
+`exercises-output` and `solutions-output` (ex-logger), `probe-stability-output`
+(two identical runs), and `leakmem-off-load-output` (new, one saved run: load results
+vary). Gates: `check-book` (566 files) and `check-refs` (0 broken) pass,
+`npm run typecheck:examples` ok, acme-orders typecheck exit 0, `npm test` 381 pass,
+`node --test server/test/` 75 pass, site `npm test` 14 of 14, `run-all.sh` 6 FAIL
+starters and `run-all.sh solutions` 6 PASS. Every titled block of 4.6.x equals its file
+(script); every `text` line that is not a command or the 4.6.16 cheat sheet and
+checklist is a line of a saved file; no prose, code, script or saved-output line in the
+chapter is over 90 characters.
+
+| Finding | Status | Where | What was done |
+| --- | --- | --- | --- |
+| F-1 | fixed | 4.6.15, 4.6.16 | The `quiz.mts` source stays in 4.6.15 with "predict what it prints before you run it"; the output block moved to the key after answer 3. |
+| F-2 | fixed | 4.6.12, 4.6.3, 4.6.16 (answer 2, checklist, cheat sheet), `server-events.mts` comment, glossary, `lab-b-limits.mts` (new) | Text, no behaviour change: the three failures are run by a saved program (`lab-b-limits-output.txt`: second listener skipped; `put rejected: error listener fails` with `stored: 1`; exit 1 after `put resolved`), printed with its source, and added to the Trade-off line; the comment on `publish` mentions the `'error'` listener. 4.6.3 no longer lists the throwing `'error'` handler as not run. The default-listener option is named as a possible later change; decisions item 4 stands. |
+| F-3 | fixed | `server-events.test.mts`, 4.6.12, 4.6.16, progress.md, decisions, saved lab B files | Seventh test: a put on a closed store rejects and emits nothing; it also calls `compact` and reads `logSize` (the review's extension). 381 and 75 everywhere; the publish-in-`finally` mutant now fails 1 test (`lab-b-mutants-output.txt`). |
+| F-4 | fixed | `leak.mts`, `leakmem.mts`, 4.6.4, 4.6.13, `leak-trace-output*.txt` | `// file:` line added to both files; `probe-leaks.sh` re-run (two identical runs); the trace line and the 4.6.13 `grep` block read `30:12`. |
+| F-5 | fixed | 4.6.12, `lab-b-typing-scratch.txt`, `probe-lab-b.sh`, `lab-b-typing-output.txt` | The scratch block has a `// file:` title (the file gained the line, so errors move to lines 6 to 8); the printed commands are the ones run (`cp`, `npx tsc -p server \| sed -n ... \| cut -c1-82`, `rm`), without a trailing "..."; the text says the scratch file is removed. |
+| F-6 | fixed | 4.6.12, `lab-b-demo.mts` | The demo source (comment wrapped) is printed before its output, with a sentence on the `-`. |
+| F-7 | fixed | 4.6.4, 4.6.11, 4.6.12, 4.6.15, 4.6.16, `lab-b-demo.mts`, nine `probe-*.sh` | Prose re-wrapped; script lines wrapped (the saved echo strings are unchanged text). No line over 90 in the book, scripts, examples or saved outputs. |
+| F-8 | fixed | 4.6.6 | "Ran at once" removed: the run shows the listener ran (after a 10 ms wait; not whether before or after `addAbortListener` returned) and the docs' v26.11.0 entry is quoted. No new mode saved. |
+| F-9 | fixed | 4.6.1 | The box says the `Symbol.for('nodejs.rejection')` method and the global `events.captureRejections` are no longer experimental since v17.4.0 and v16.14.0, and the constructor option was added in v13.4.0 and v12.16.0. Re-fetched `events.json` confirms this. |
+| F-10 | rejected | 4.6.8 (quote added) | The re-fetched v26 `async_context.json` `enterWith` entry does say "That is why `run()` should be preferred over `enterWith()` unless there are strong reasons to use the latter method"; the review's search missed it. 4.6.8 now quotes the sentence instead of paraphrasing. |
+| F-11 | fixed | 4.6.8, 4.6.9 | 4.6.8 gained Trade-off and Security lines; 4.6.9 gained Trade-off (`snapshot` against `AsyncResource`), Performance (the hook cost) and a Security line saying nothing separate applies. |
+| F-12 | fixed | 4.6.11, 4.6.16 (cheat sheet, answer 6, interview note 6) | "The context of the code that calls `emit`" (or "pumps the queue"). Old decisions entries keep their history. |
+| F-13 | fixed | 4.6.11, 4.6.12, `probe-lab-a-mutants.sh`, `probe-lab-b-mutants.sh` | Lab A: a changed error message and a removed `name` survive (both run, saved); the listener half of test 5 and test 6 have no mutant. Lab B: the new test closes the `compact` and `logSize` gaps (mutants fail); `repairedTail`, async disposal and an unwrapped non-`Error` throw survive (run, saved) and are listed. |
+| F-14 | fixed | 4.6.12 | A sentence under Step 3: test 2 prints `Error: listener bug` on stderr, the warning it asserts. |
+| F-15 | fixed | 4.6.4, 4.6.16, `probe-leakmem-load.sh`, `leakmem-off-load-output.txt` | Cheat sheet "samples (4.6.10): run 430-480 ns; --no-async-context-frame about 1,200 ns"; interview note 8 names `cost-output-run2.txt` as the third run; the 4.6.4 sample sentence now rests on a saved loaded run (6 of 30 `off` runs at 17 to 77 MiB), not on an unsaved digit. |
+| F-16 | fixed (partly by decision) | `check-logger.mjs`, saved exercise outputs, 4.6.16 | The `FAIL:` lines stay as hints (author's decision). The logger check has a `token` inside an array; the starter still fails, the solution passes; the pretty-printed first line and the new row are in the saved outputs and in the 4.6.16 block. |
+| F-17 | fixed | 4.6.4, 4.6.8, decisions.md | Pointers to Chapter 4.10 (4.6.4), 4.9 and 4.11 (4.6.8), worded so that nothing unrun is claimed; React and NestJS skipped. A dated correction to item 5 (`executionAsyncId()` was nonzero at the module top level) was appended. |
+| F-18 | fixed | 4.6.1, 4.6.7, 4.6.8, 4.6.9, glossary | "Stability 1" explained in the box and a glossary row added; `AsyncContextFrame` points at the stack frame Section 4.6.7 prints (the review said the 4.6.7 box names it; it prints `async_context_frame`); "custom thenable" points to Section 1.6.3; `tracingChannel` and `boundedChannel` are described from the docs (not run). |
+| F-19 | fixed | `probe-stability.sh`, `probe-stability-output.txt`, 4.6.16 answer 9 | The script walks `classMethods`; the output has `bind` and `snapshot` ("stable in v23.11.0, v22.15.0"); the page column was dropped to keep lines under 90; the sentence says it needs network access. Two identical runs. |
+| F-20 | fixed | 4.6.12 | "(an inference from the code, not run)". |
+| F-21 | fixed (a, b), no change (c, d, e) | 4.6.9, 4.6.13 | (a) one sentence says `docs-promise.cjs` is the same code with `require`; (b) the `grep` block depends on F-4 and prints `30:12`; (c) to (e) were listed by the review as needing no change. |

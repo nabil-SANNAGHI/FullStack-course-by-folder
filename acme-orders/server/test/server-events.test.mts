@@ -114,3 +114,18 @@ test("a put outside any request reports no request id", limit, async () => {
     assert.deepEqual(got, [{ ref: "R1", requestId: undefined }]);
   });
 });
+
+test("a failed put emits nothing; compact still works", limit, async () => {
+  await inStore(async (events, store) => {
+    await store.put(order("R1"));
+    await store.put(order("R1")); // a second log line for the same ref
+    assert.equal(store.logSize, 2);
+    await store.compact();
+    assert.equal(store.logSize, store.size); // superseded lines are gone
+    const got: string[] = [];
+    events.on("order.stored", (e) => got.push(e.ref));
+    await store.close();
+    await assert.rejects(store.put(order("R2")), /closed/);
+    assert.deepEqual(got, []); // nothing was stored, so nothing is announced
+  });
+});

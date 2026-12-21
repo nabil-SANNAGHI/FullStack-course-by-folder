@@ -62,6 +62,12 @@ $ node examples/4.6/exercises/ex-logger/check-logger.mjs
   "auth": {
     "token": "[redacted]"
   },
+  "items": [
+    {
+      "sku": "MUG",
+      "token": "[redacted]"
+    }
+  ],
   "requestId": "req-0",
   "tenantId": "tenant-0"
 }
@@ -69,6 +75,7 @@ ok   100 lines
 ok   every line carries the id of its own request
 ok   and its tenant
 ok   the token is redacted at depth, by field name
+ok   a token inside an array is redacted too
 ok   no secret anywhere in the output
 ok   the other fields are kept
 ok   outside a request the line has no requestId

@@ -32,7 +32,8 @@ export class ServerEvents extends EventEmitter<ServerEventMap> {
   }
 }
 
-// The put is already done when this runs, so a throwing listener must not fail it.
+// The put is already done when this runs, so a throwing listener does not fail it
+// (a throwing 'error' listener still does).
 function publish(events: ServerEvents, event: OrderStored): void {
   try {
     events.emit("order.stored", event);

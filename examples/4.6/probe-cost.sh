@@ -6,13 +6,17 @@ out=examples/4.6
 t="timeout 120 env -u NODE_OPTIONS node"
 for r in "" "-run1" "-run2"; do
   {
-    echo '$ for m in none run get hook; do env -u NODE_OPTIONS node examples/4.6/cost.mts $m; done'
+    echo '$ for m in none run get hook; do env -u NODE_OPTIONS node '\
+'examples/4.6/cost.mts $m; done'
     for m in none run get hook; do $t $out/cost.mts $m 2>&1; done
     echo '$ for m in run get; do env -u NODE_OPTIONS node \'
     echo '  --no-async-context-frame examples/4.6/cost.mts $m; done'
     for m in run get; do $t --no-async-context-frame $out/cost.mts $m 2>&1; done
-    echo '$ for f in "" --no-async-context-frame; do node $f examples/4.6/cost.mts impl; done'
-    for f in "" --no-async-context-frame; do timeout 60 node $f $out/cost.mts impl 2>&1; done
+    echo '$ for f in "" --no-async-context-frame; do node $f '\
+'examples/4.6/cost.mts impl; done'
+    for f in "" --no-async-context-frame; do
+      timeout 60 node $f $out/cost.mts impl 2>&1
+    done
   } > $out/cost-output$r.txt
 done
 for r in "" "-run1"; do

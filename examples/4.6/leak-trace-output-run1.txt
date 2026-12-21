@@ -9,6 +9,6 @@ emitter.setMaxListeners() to increase limit
     at warnMaxListenersExceeded (node:events:602:13)
     at _addListener (node:events:593:7)
     at EventEmitter.addListener (node:events:616:10)
-    at file://examples/4.6/leak.mts:29:12
+    at file://examples/4.6/leak.mts:30:12
 listeners 30 limit 10 warnings 1
 process saw: MaxListenersExceededWarning type=order count=11

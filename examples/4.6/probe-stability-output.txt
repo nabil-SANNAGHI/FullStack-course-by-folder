@@ -1,4 +1,6 @@
 $ bash examples/4.6/probe-stability.sh
-async_context | `asyncLocalStorage.enterWith(store)` | stability 1 (Experimental)
-async_context | `asyncLocalStorage.run(store, callback[, ...args])` | stability none 
-async_hooks | Async hooks | stability 1 (Experimental. Please)
+`asyncLocalStorage.enterWith(store)` | stability 1 (Experimental)
+`asyncLocalStorage.run(store, callback[, ...args])` | stability none
+`AsyncLocalStorage.bind(fn)` | stability none | stable in v23.11.0, v22.15.0
+`AsyncLocalStorage.snapshot()` | stability none | stable in v23.11.0, v22.15.0
+Async hooks | stability 1 (Experimental. Please)

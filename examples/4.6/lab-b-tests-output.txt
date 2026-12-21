@@ -5,6 +5,7 @@ $ node --test server/test/server-events.test.mts
 ✔ a using subscription is gone after its block
 ✔ twenty concurrent puts each report their own request id
 ✔ a put outside any request reports no request id
-ℹ tests 6
-ℹ pass 6
+✔ a failed put emits nothing; compact still works
+ℹ tests 7
+ℹ pass 7
 ℹ fail 0

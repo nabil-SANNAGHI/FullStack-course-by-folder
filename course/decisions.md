@@ -9756,3 +9756,42 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 ## Section 4.6.14 (2026-12-21)
 
 - Exercises live in `examples/4.6/exercises/ex-*/` (starter plus `check-*.mjs`), solutions in `examples/4.6/solutions/ex-*/`, run by `exercises/run-all.sh`. Exercise 3 uses its own `AsyncLocalStorage` (the lab's context storage is private and frozen); 1 and 4 to 6 use or mirror the lab modules. Exercise 5's solution passes `signal` to `Readable.from` as well as to `on`: with `on` alone the abort surfaced only at the next read (run).
+
+## Chapter 4.6 review fixes (2026-12-21)
+
+Review: `reviews/chapter-4.6.md` (21 findings). Decisions taken with the author's
+delegation, each following the review's recommendation:
+
+1. F-2: text first, no code change. Lab B (4.6.12) teaches the three failures `publish`
+   does not contain (a throwing listener stops the later ones; a throwing `'error'`
+   listener makes `put` reject although the order is stored; an `async` rejection with no
+   `'error'` listener ends the process after the put resolves), runs them in the new
+   `examples/4.6/lab-b-limits.mts` (saved twice) and keeps item 4 of "Chapter 4.6 plan"
+   (`ServerEvents` adds no default `'error'` listener). A default listener that calls
+   `process.emitWarning` is a possible later change; it would close the third failure.
+2. F-3: a seventh lab B test ("a failed put emits nothing; compact still works": a put
+   on a closed store rejects and emits nothing; `compact` and `logSize` are exercised).
+   Test counts are now 381 (`npm test`) and 75 (`node --test server/test/`); Lab B adds
+   7 tests, so Lab A's saved baseline of 374 and 68 stays as printed. The mutant scripts
+   grew: lab A 8 mutants, lab B 13 (the publish-in-`finally` mutant now fails 1 test).
+   Surviving mutants are listed in 4.6.11 and 4.6.12: error message or `name` changed,
+   the listener half of lab A test 5, `repairedTail`, async disposal, a non-`Error`
+   throw not wrapped.
+3. F-4: `examples/4.6/leak.mts` and `leakmem.mts` carry the `// file:` title line like
+   every other file; the `--trace-warnings` line is now `leak.mts:30:12`.
+4. F-17: three one-line forward pointers (4.10 in 4.6.4, 4.9 and 4.11 in 4.6.8); the
+   React and NestJS comparisons are left out. Correction to item 5 of "Chapter 4.6
+   plan": `executionAsyncId()` at an ES module's top level was **not** 0 on 26.14.0; it
+   was nonzero (`top level has an id: true`, Section 4.6.9 entry above).
+5. F-16: the exercise `FAIL:` lines stay as hints; `check-logger.mjs` gained a token
+   inside an array (the solution already recursed into arrays).
+6. F-10 rejected: the v26 `async_context.json` `enterWith` entry says "That is why
+   `run()` should be preferred over `enterWith()` unless there are strong reasons to use
+   the latter method" (re-fetched 2026-12-21); 4.6.8 now quotes it. F-9: the docs list
+   "No longer experimental" (v17.4.0, v16.14.0) on `events.captureRejections` and
+   `Symbol.for('nodejs.rejection')`, not on the constructor option (added v13.4.0).
+7. F-5 and F-12: the typing check prints the commands as run; "the emitter's context" is
+   "the context of the code that calls `emit`" (see the 4.6.11 entry above, which keeps
+   its old wording as history).
+8. `probe-leakmem-load.sh` (new, one saved run): 6 of 30 `off` runs printed 17 to 77 MiB
+   under eight busy loops, so 4.6.4 says the 1 MiB is a sample.

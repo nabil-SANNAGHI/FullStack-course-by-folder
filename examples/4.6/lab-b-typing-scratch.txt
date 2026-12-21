@@ -1,3 +1,4 @@
+// file: examples/4.6/lab-b-typing-scratch.txt
 import { ServerEvents } from "../src/events/server-events.mts";
 const events = new ServerEvents();
 events.emit("order.created", { ref: "R1", requestId: undefined });

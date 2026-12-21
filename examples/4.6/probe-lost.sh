@@ -10,9 +10,12 @@ f=--no-async-context-frame
 nl=$'\n'
 declare -A cmd=(
   [enter]="x=$e m=\"enter run scope\"${nl}for i in \$m; do echo \$i:; node \$x \$i; done"
-  [enter-diff]="x=$e f=$f m=\"enter run scope\"${nl}for i in \$m; do diff <(node \$x \$i) <(node \$f \$x \$i) && echo \$i same; done"
-  [lost]="x=$l m=\"emitter repair queue once\"${nl}for i in \$m; do echo \$i:; node \$x \$i; done"
-  [lost-diff]="x=$l f=$f m=\"emitter repair queue once\"${nl}for i in \$m; do diff <(node \$x \$i) <(node \$f \$x \$i) && echo \$i same; done"
+  [enter-diff]="x=$e f=$f m=\"enter run scope\"${nl}"\
+"for i in \$m; do diff <(node \$x \$i) <(node \$f \$x \$i) && echo \$i same; done"
+  [lost]="x=$l m=\"emitter repair queue once\"${nl}"\
+"for i in \$m; do echo \$i:; node \$x \$i; done"
+  [lost-diff]="x=$l f=$f m=\"emitter repair queue once\"${nl}"\
+"for i in \$m; do diff <(node \$x \$i) <(node \$f \$x \$i) && echo \$i same; done"
 )
 keys="enter enter-diff lost lost-diff"
 for r in "" "-run1"; do
@@ -22,5 +25,6 @@ for r in "" "-run1"; do
   done
 done
 for k in $keys; do
-  diff $out/lost-$k-output.txt $out/lost-$k-output-run1.txt && echo "$k: two runs identical"
+  diff $out/lost-$k-output.txt $out/lost-$k-output-run1.txt &&
+    echo "$k: two runs identical"
 done

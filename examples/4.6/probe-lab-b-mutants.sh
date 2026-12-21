@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # file: examples/4.6/probe-lab-b-mutants.sh
-# Lab B (4.6.12): mutants of server-events.mts, each run against the six new
+# Lab B (4.6.12): mutants of server-events.mts, each run against the seven new
 # tests, then reverted. Run from the repo root.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=examples/4.6
@@ -53,4 +53,20 @@ PY
       publish(events, { ref: order.ref, requestId });"
   mutant "emit name changed to order.created" \
     'events.emit("order.stored", event);' 'events.emit("order.created" as never, event);'
+  mutant "publish in finally (an event even when the put fails)" \
+    "await store.put(order);
+      publish(events, { ref: order.ref, requestId: getContext()?.requestId });" \
+    "try { await store.put(order); } finally {
+        publish(events, { ref: order.ref, requestId: getContext()?.requestId });
+      }"
+  mutant "compact does nothing" "compact: () => store.compact()," \
+    "compact: async () => {},"
+  mutant "logSize always 0" "return store.logSize;" "return 0;"
+  mutant "repairedTail always false" "return store.repairedTail;" "return false;"
+  mutant "async disposal does nothing" \
+    "[Symbol.asyncDispose]: () => store.close()," \
+    "[Symbol.asyncDispose]: async () => {},"
+  mutant "a non-Error throw is not wrapped" \
+    "const reason = error instanceof Error ? error : new Error(String(error));" \
+    "const reason = error as Error;"
 } > $out/lab-b-mutants-output.txt 2>&1

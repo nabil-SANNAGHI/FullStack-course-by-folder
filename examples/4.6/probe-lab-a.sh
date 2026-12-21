@@ -13,7 +13,8 @@ for r in "" "-run1"; do
   } > ../$out/lab-a-tests-output$r.txt 2>&1
 done
 {
-  echo '$ for i in 1 2 3 4 5 6 7 8 9 10; do node --test server/test/request-context.test.mts; done'
+  echo '$ for i in 1 2 3 4 5 6 7 8 9 10; do node --test '\
+'server/test/request-context.test.mts; done'
   for i in 1 2 3 4 5 6 7 8 9 10; do
     timeout 120 node --test server/test/request-context.test.mts 2>&1 |
       grep -E "^ℹ (pass|fail)" | tr '\n' ' '

@@ -6,8 +6,10 @@ out=examples/4.6
 nl=$'\n'
 t="2>&1 | sed -f examples/4.6/trim.sed; \\${nl}  echo \"exit \${PIPESTATUS[0]}\""
 declare -A show=(
-  [pool]="x=$out/pool.mts m=\"plain resource bind emitter\"${nl}for i in \$m; do echo \$i:; node \$x \$i; done"
-  [ids]="x=$out/hooks.mts m=\"ids count\"${nl}for i in \$m; do echo \$i:; node \$x \$i; done"
+  [pool]="x=$out/pool.mts m=\"plain resource bind emitter\"${nl}"\
+"for i in \$m; do echo \$i:; node \$x \$i; done"
+  [ids]="x=$out/hooks.mts m=\"ids count\"${nl}"\
+"for i in \$m; do echo \$i:; node \$x \$i; done"
   [docs]="for f in mts cjs; do node $out/docs-promise.\$f; done"
   [throw]="node $out/hooks.mts throw $t"
   [console]="node $out/hooks.mts console $t"
@@ -21,5 +23,6 @@ for r in "" "-run1"; do
   done
 done
 for k in $keys; do
-  diff $out/hooks-$k-output.txt $out/hooks-$k-output-run1.txt && echo "$k: two runs identical"
+  diff $out/hooks-$k-output.txt $out/hooks-$k-output-run1.txt &&
+    echo "$k: two runs identical"
 done

@@ -1,0 +1,8 @@
+$ bash examples/4.6/probe-leakmem-load.sh
+30 runs of leakmem.mts off under load (count, last line):
+     24 mode off listeners 0 arrayBuffers MiB 1
+      1 mode off listeners 0 arrayBuffers MiB 17
+      1 mode off listeners 0 arrayBuffers MiB 69
+      1 mode off listeners 0 arrayBuffers MiB 70
+      1 mode off listeners 0 arrayBuffers MiB 71
+      2 mode off listeners 0 arrayBuffers MiB 77

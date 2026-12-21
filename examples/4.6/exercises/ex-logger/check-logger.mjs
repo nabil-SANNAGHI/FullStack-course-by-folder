@@ -27,7 +27,11 @@ const lines = [];
 const log = makeLogger((line) => lines.push(line));
 const events = new ServerEvents();
 events.subscribe("order.stored", (stored) =>
-  log("order stored", { ref: stored.ref, auth: { token: `secret-${stored.ref}` } }));
+  log("order stored", {
+    ref: stored.ref,
+    auth: { token: `secret-${stored.ref}` },
+    items: [{ sku: "MUG", token: `secret-item-${stored.ref}` }],
+  }));
 // A stand-in store: the put finishes after a wait, as the file store's does.
 const store = withEvents({ put: async () => { await tick(); await tick(); } }, events);
 
@@ -47,6 +51,8 @@ test("and its tenant",
   parsed.every((l) => l.tenantId === `tenant-${Number(l.ref.slice(4)) % 4}`));
 test("the token is redacted at depth, by field name",
   parsed.every((l) => l.auth?.token === "[redacted]"));
+test("a token inside an array is redacted too",
+  parsed.every((l) => l.items?.[0]?.token === "[redacted]"));
 test("no secret anywhere in the output", !lines.join("\n").includes("secret-"));
 test("the other fields are kept", parsed.every((l) => l.message === "order stored"));
 

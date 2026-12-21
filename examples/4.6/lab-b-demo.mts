@@ -1,6 +1,7 @@
 // file: examples/4.6/lab-b-demo.mts
 // Lab B (4.6.12): three requests put an order each; one listener, registered once at
-// start-up, prints the request id and the ref. Run from acme-orders: node ../examples/4.6/lab-b-demo.mts
+// start-up, prints the request id and the ref.
+// Run from acme-orders: node ../examples/4.6/lab-b-demo.mts
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";

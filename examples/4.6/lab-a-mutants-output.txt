@@ -25,3 +25,9 @@ mutant: one module variable instead of AsyncLocalStorage
 ✖ a queued callback and a listener run in the caller's context
 ✖ the context survives six kinds of wait and is gone after
 ✖ two interleaved requests never see each other's id
+mutant: error message changed
+ℹ fail 0
+ℹ pass 6
+mutant: error name removed
+ℹ fail 0
+ℹ pass 6

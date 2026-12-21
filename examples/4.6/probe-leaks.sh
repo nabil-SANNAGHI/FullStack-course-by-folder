@@ -6,7 +6,8 @@ out=examples/4.6
 pid="s/(node:[0-9]*)/(node:PID)/" # the process id varies
 for r in "" "-run1"; do
   for m in default limit20 unlimited abort abort5; do
-    timeout 30 node $out/leak.mts $m 2>&1 | sed "$pid" | fold -s -w 80 | sed "s/ *$//" > $out/leak-$m-output$r.txt
+    timeout 30 node $out/leak.mts $m 2>&1 | sed "$pid" | fold -s -w 80 |
+      sed "s/ *$//" > $out/leak-$m-output$r.txt
   done
   timeout 30 node --trace-warnings $out/leak.mts default 2>&1 | sed "$pid" \
     | sed "s#file://$PWD/#file://#" | grep -v "internal/modules" \
