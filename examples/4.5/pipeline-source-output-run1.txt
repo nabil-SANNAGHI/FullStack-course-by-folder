@@ -1,0 +1,9 @@
+$ node examples/4.5/pipeline-source.mts value; echo $?
+value: rejected with bad row
+value: after pipeline
+exit 0
+$ node examples/4.5/pipeline-source.mts function; echo $?
+Warning: Detected unsettled top-level await at file:///home/user/FullStack-course-by-folder/examples/4.5/pipeline-source
+    await pipeline(source, pass, consume);
+    ^
+exit 13
