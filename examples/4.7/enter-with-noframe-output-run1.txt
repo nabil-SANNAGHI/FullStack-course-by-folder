@@ -1,0 +1,4 @@
+$ node --no-async-context-frame examples/4.7/enter-with.mts
+node flags: --no-async-context-frame
+enterWith requests saw: E1 E1 E1 | sockets used: 1
+run       requests saw: E1 none none | sockets used: 1
