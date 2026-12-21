@@ -9607,3 +9607,43 @@ Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
 - 2026-12-21, Chapter 4.4 fix pass: the `pipeline` array-plus-options typing failure is
   now a saved run (`examples/4.4/probe-pipeline-typing.sh`, `broken/pipeline-array.mts`);
   4.4.8 states it as run. `final(callback)` has a glossary row (4.4.4).
+
+## Chapter 4.5 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.5.md` (approved automatically). Decisions:
+
+1. Section list: 16 sections (why; the three forms and the pool; descriptors, `FileHandle`
+   and leaks; files as streams; writing without damage: atomic replacement and `fsync`;
+   errors, codes and modes; paths, URLs and one guard; watching and listing; standard
+   streams and the TTY; arguments, environment and exit codes with `node:os`; lab A;
+   lab B; clinic; exercises; interview and quiz; summary and key). Nine core sections;
+   `fs.watch` and `fs.glob` share 4.5.8; signals are one run in 4.5.10. Budget 6,180 prose
+   words (Part plan 6,400; headroom for review fixes after 4.4 grew by 1,021).
+2. Deviations from the Part plan: the "atomic snapshot" is the compacted log (one file:
+   appends plus `compact()` through `writeFileAtomic`); the store holds `SupplierOrder`
+   rows keyed by `ref`; extra lab files `atomic-write.mts`, `ndjson.mts` (the 4.4 review
+   F-1 consequence: a splitter that survives 64 KiB chunks) and `import-run.mts` (the
+   command with injected arguments, environment and streams); `bin/import-orders.mts`
+   stays thin and sets `process.exitCode` (no `process.exit()`).
+3. Test counts: baseline 346 (re-run in the scratch copy); Lab A +9 = 355; Lab B +12 =
+   367 (prototype: 367 of 367 three times, typecheck 0, `node --test server/test/` 61).
+4. Tests spawn the real files with `process.execPath` (Node 26.14.0 runs `.mts`
+   directly): no `--import` is needed. A crash is tested with a seam that throws and with a
+   child killed by `SIGKILL` in the same seam. No test asserts `EACCES` (the suite may run
+   as root); `fsync` cannot be tested (the mutant without it passes) and the book says so.
+5. Observed on 26.14.0 and not in the docs pages read (each says "observed"): an unclosed
+   `FileHandle` collected by the garbage collector is an uncaught `ERR_INVALID_STATE` (the
+   docs summary says a process warning: the writer re-fetches and quotes both);
+   `process.exit()` truncates a pipe's pending output; `exitCode` 256 exits 0; `isTTY`
+   `undefined` off a terminal; `fileURLToPath` and `pathToFileURL` error codes; the
+   `readline` and `readLines()` `break` descriptor leak.
+6. Term amendments: `append`, `TTY`, `file mode / umask` get rows of their own; `error
+   code` covers the set the section runs; `fileURLToPath / pathToFileURL` is one row; 22
+   glossary rows.
+7. The Part plan's "to verify" items: `fs.watch` and `fs.glob` are run (glob is stable per
+   the docs history); `--permission` is named in one sentence, its page not fetched, not
+   run. Path traversal: one lexical guard (with `..a`, a sibling prefix and a symlink
+   bypass shown); the Part plan's "Chapter 8.x" is Chapter 8.2 or Part 08, to be checked
+   by the 4.5.7 writer.
+8. Ports 3641 to 3644 reserved and unused; permission probes run as uid 65534 through
+   `setpriv` from a copy under `/tmp` because the sandbox runs as root.

@@ -590,6 +590,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.4.14 Interview questions and self-check quiz (interview) -> 4.4.14-interview-quiz.md
   - 4.4.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.4.15-summary-answer-key.md
 - 4.5 File System & Process I/O
+  - 4.5.1 Why this matters, objectives and prerequisites -> 4.5.01-why-this-matters.md
+  - 4.5.2 Three forms of one API: callbacks, promises and sync, and what they cost (core) -> 4.5.02-fs-forms-pool.md
+  - 4.5.3 Descriptors, `FileHandle`, leaks and `await using` (core) -> 4.5.03-handles-leaks.md
+  - 4.5.4 Files as streams: `createReadStream`, `readline` and the 64 KiB chunk (core) -> 4.5.04-files-as-streams.md
+  - 4.5.5 Writing without damage: concurrent writes, atomic replacement and `fsync` (core) -> 4.5.05-atomic-writes.md
+  - 4.5.6 Errors, codes, modes and permissions (core) -> 4.5.06-errors-modes.md
+  - 4.5.7 Paths and file URLs, and one traversal guard (core) -> 4.5.07-paths-urls-guard.md
+  - 4.5.8 Watching and listing: `fs.watch`, `fs.glob` and `readdir` (core) -> 4.5.08-watch-glob.md
+  - 4.5.9 Standard input, output and error: files, pipes and the terminal (core) -> 4.5.09-standard-streams.md
+  - 4.5.10 Arguments, environment and exit codes (and `node:os`) (core) -> 4.5.10-argv-env-exit.md
+  - 4.5.11 Guided lab A: an atomic writer and an NDJSON reader (guided lab) -> 4.5.11-lab-atomic-ndjson.md
+  - 4.5.12 Guided lab B: the file store and the import command (guided lab) -> 4.5.12-lab-store-import.md
+  - 4.5.13 Common mistakes and debugging clinic (debugging clinic) -> 4.5.13-common-mistakes.md
+  - 4.5.14 Exercises (exercises) -> 4.5.14-exercises.md
+  - 4.5.15 Interview questions and self-check quiz (interview) -> 4.5.15-interview-quiz.md
+  - 4.5.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.5.16-summary-answer-key.md
 - 4.6 EventEmitter, Async Hooks & AsyncLocalStorage
 - 4.7 HTTP, Networking & the Fetch API
 - 4.8 Configuration, Logging & Error Strategy
