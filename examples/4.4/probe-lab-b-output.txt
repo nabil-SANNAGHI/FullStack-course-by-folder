@@ -1,0 +1,29 @@
+v26.14.0
+== npm run typecheck
+exit 0
+== the seven new tests
+✔ the decoder gives the same orders for any way of cutting the bytes
+✔ 1,000 orders survive the encoder and the decoder
+✔ a bad header fails the stream and destroys every stage
+✔ input that ends inside a frame is an error, not a quiet stop
+✔ streamed totals equal one pool.run, in order
+✔ a streamed run keeps the queue short; a loop does not
+✔ a closed pool fails the stream and destroys both ends
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+== npm test
+ℹ tests 340
+ℹ pass 340
+ℹ fail 0
+== node --test server/test/
+ℹ tests 34
+ℹ pass 34
+ℹ fail 0
+== queue depth: stream against a loop of 50 runFrame calls
+stream: deepest queued 0 most busy 0
+loop: size 2 busy 2 queued 48
+stream: deepest queued 0 most busy 0
+loop: size 2 busy 2 queued 48
+stream: deepest queued 0 most busy 0
+loop: size 2 busy 2 queued 48
