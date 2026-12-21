@@ -9396,8 +9396,8 @@ failures and `examples/4.3/solutions/solutions-output.txt` for passes):
   { stream: true })` then a final `decode`. Quote starter `viaChunks: 14 of 20 offsets give
   the same text, wrong at 3,12,13,16,17,18` (the same for `viaTextDecoder`) and solution
   `20 of 20 offsets give the same text` for both. Explain: offsets 3, 12, 13, 16, 17 and 18
-  fall inside the two-byte `ë`... (check: offset 3 is inside `ë`, 12 and 13 inside `€`,
-  16 to 18 inside `🙂`); the naive decode turns each half into U+FFFD.
+  fall inside a character (3 inside `ë`, 12 and 13 inside `€`, 16 to 18 inside `🙂`;
+  byte positions counted from the text, not run separately); the naive decode turns each half into U+FFFD.
 - ex-u64 (4.3.5): `writeBigUInt64BE`/`readBigUInt64BE`, type `bigint`, line size
   `4 + 8` after the sku, `need(skuBytes + 12)`; `Number` would round above 2 ** 53 (4.3.5:
   `2n ** 63n + 5n`); `2n ** 64n` throws `RangeError`. Quote starter three `FAIL` lines
