@@ -44,11 +44,13 @@ PASS: every row of the table
 exit 0
 $ node examples/4.5/exercises/ex-lock/check-lock.mjs
 ok   the holder process opened the store
-second open: {"opened":false,"code":"EEXIST","message":"the store <tmp>/store is in use by pid <pid>"}
+second open: {"opened":false,"code":"EEXIST"}
+  said: the store <tmp>/store is in use by pid <pid>
 ok   a second process is refused with EEXIST
 ok   the message names the holder's pid
 ok   and says in use, not stale
-after SIGKILL: {"opened":false,"code":"EEXIST","message":"stale lock <tmp>/store/store.lock from pid <pid>, which is not running: remove it"}
+after SIGKILL: {"opened":false,"code":"EEXIST"}
+  said: stale lock <tmp>/store/store.lock from pid <pid>, which is not running: remove it
 ok   a lock from a dead pid is reported as stale
 ok   and not stolen: the lock file still names the dead pid
 ok   after the operator removes it, open works

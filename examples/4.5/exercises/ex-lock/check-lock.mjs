@@ -34,8 +34,12 @@ async function attempt(storeDir) {
 }
 const work = await mkdtemp(path.join(os.tmpdir(), "ex-lock-"));
 // the temporary folder and the pid differ every run: print placeholders
-const show = (value) =>
-  JSON.stringify(value).replaceAll(work, "<tmp>").replaceAll(String(child.pid), "<pid>");
+const mask = (text) =>
+  text.replaceAll(work, "<tmp>").replaceAll(String(child.pid), "<pid>");
+const say = (label, { message, ...rest }) => {
+  console.log(`${label}: ${JSON.stringify(rest)}`);
+  if (message !== undefined) console.log(`  said: ${mask(message)}`);
+};
 const store = path.join(work, "store");
 const child = spawn(
   process.execPath,
@@ -51,7 +55,7 @@ try {
   ]);
   test("the holder process opened the store", ready !== null);
   const second = await attempt(store);
-  console.log(`second open: ${show(second)}`);
+  say("second open", second);
   test("a second process is refused with EEXIST", second.code === "EEXIST");
   test("the message names the holder's pid",
     second.message?.includes(`pid ${child.pid}`) === true);
@@ -60,7 +64,7 @@ try {
   child.kill("SIGKILL"); // no chance to remove its lock
   await exited;
   const third = await attempt(store);
-  console.log(`after SIGKILL: ${show(third)}`);
+  say("after SIGKILL", third);
   test("a lock from a dead pid is reported as stale",
     third.code === "EEXIST" && /stale/.test(third.message ?? ""));
   const kept = await readFile(path.join(store, "store.lock"), "utf8").catch(() => "");
