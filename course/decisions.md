@@ -9525,3 +9525,36 @@ Quiz (exact lines are in the saved files):
 6. Chapter 4.3 prose is 6,977 words (cap 7,000). Chapter 4.4 builds on `createFrameDecoder`
    as printed; the pool queue is unbounded (backpressure, 4.4) and `runFrame` takes the
    caller's bytes (no retry after a crash).
+
+## Chapter 4.4 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
+
+1. Section list: 15 sections (why; the four kinds and chunks; reading modes; writing and
+   backpressure; a source that obeys `push()` and four ways to connect; `Transform` and
+   `objectMode`; `pipeline`, errors and cleanup; cancellation and generators; `zlib`,
+   files, HTTP and Web Streams; lab A streaming export; lab B frame and pricing stages;
+   clinic; exercises; interview and quiz; summary and key). Mapping as 4.1 to 4.3.
+   Budget 6,140 prose words (Part plan 6,400; headroom for review fixes after 6,977 to
+   7,000 in the last chapters).
+2. Deviations from the Part plan: the export streams CSV through the core's
+   `exportOrdersCsv` per batch (test: equality with the in-memory CSV for 10,000 orders)
+   instead of an NDJSON `Transform`; NDJSON is run in 4.4.6 and is exercise 4. Two extra
+   lab pieces keep promises of 4.3: `frame-stream.mts` (a `Transform` over
+   `createFrameDecoder`, failing on input that ends mid-frame) and `price-stream.mts` (a
+   `Transform` that prices a batch on the pool and calls back only when it answers, so the
+   pool queue stays at most 1 against 48 for a loop of 50 `runFrame` calls).
+   `price-pool.mts` and every 4.1 to 4.3 file stay unchanged.
+3. Test counts: baseline 329 (re-run in the repo: 329 pass); Lab A +4 = 333; Lab B +4 +3
+   = 340 (prototype in a scratch copy: 340 of 340 three times, typecheck 0).
+4. Observed on 26.14.0 and against the docs: byte `highWaterMark` 65,536 (docs: bumped
+   in v22.0.0, 16,384 on Windows); `readable.read()` returns one chunk per call since
+   v26.0.0; `Readable.from` sets `objectMode` and a mark of 1; `ServerResponse` is not
+   `instanceof Writable`; `map`/`filter` are Stability 1 (named, not used in the lab);
+   `compose`, `toWeb`, `fromWeb` stable since v24.0.0 and v22.17.0.
+5. `highWaterMark`, `drain` and `flowing mode / paused mode` get rows of their own (the
+   Part plan lists them inside the backpressure row or not at all); 13 glossary rows.
+6. The pricing stage runs one batch at a time (honest: it bounds the queue, not the
+   throughput); widening it is exercise 5; no speed claim.
+7. `pipeline` is called in two explicit forms in the lab: the array-plus-options overload
+   fails `tsc` for a union-typed array.

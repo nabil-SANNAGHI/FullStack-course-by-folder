@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 4.4 plan
+Next: Section 4.4.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-21 | 4.4 plan | course/plans/chapter-4.4.md, course/outline.md, course/decisions.md, course/progress.md | Chapter plan approved automatically: 15 sections, 6,140 prose words planned (cap 7,000), 18 plan facts probed twice on Node 26.14.0 (kinds, modes, `write()` false at the 4th 16 KiB write, ignoring it queued 312.5 MiB against 65,536 bytes, `.pipe()` leaves source and sink open while `pipeline` destroys all three, `read()` one chunk per call since v26.0.0, `ServerResponse` is not `instanceof Writable`, zlib, Web Streams bridge, abort). Lab prototyped in a scratch copy: export, frame decoder stage and pricing stage, 11 tests, `npm test` 340 (329 + 4 + 4 + 3), typecheck 0. Deviations: CSV through the core instead of NDJSON, two extra lab files, experimental operators not used. Next: Section 4.4.1 |
 | 2026-12-20 | 4.3.1 Why this matters, objectives and prerequisites | book/04-nodejs/4.3.01-why-this-matters.md, examples/4.3/probe-versions.sh (+ output, run1), course/versions.md (4.3 runtime facts block) | First section: chapter heading, `::: version` box, scenario (reprice batch, "Zoë" as "ZoÃ«", cursor ending in `=`; no number as a conclusion), six questions, objectives, prerequisites (1.5.4 for iteration). Probe run twice, identical: node v26.14.0, TypeScript 6.0.3, @types/node 26.6.6, tsx 4.23.15, Linux x86_64, 4 CPUs, `Buffer.poolSize` 65536, `buffer.constants` MAX_LENGTH 9007199254740991 and MAX_STRING_LENGTH 536870888. Docs buffer.html (v26.15.1) re-fetched with curl: poolSize history 'v26.3.0 Default raised from 8192 to 65536' confirmed; the 65,600-byte pooled ArrayBuffer is not mentioned. No terms defined (no glossary rows); no decisions changed. 248 prose words by word-count (target 230, ceiling 253). Gates: check-book, check-refs (0 broken, forward refs only) pass; no TypeScript added. Next: 4.3.2 |
 | 2026-12-20 | 4.3.2 Bytes in JavaScript: ArrayBuffer, typed arrays, views and Buffer | book/04-nodejs/4.3.02-arraybuffer-views-buffer.md, examples/4.3/views.mts (+ views-output.txt, views-output-run1.txt) | One example, run twice, identical (Node v26.14.0): sharing (`Buffer.from(ab)`, `Buffer.from(buffer, offset, length)`, `subarray`, legacy `Buffer#slice`) against copies (`Buffer.from(string)`, `Buffer.from(u8)`, `Uint8Array#slice`); Int32Array host order (little endian here) and the two multiple-of-4 RangeErrors; wrap 263 to 7, clamp 300 to 255; JSON shapes; isBuffer false for Uint8Array. Terms defined: ArrayBuffer, typed array, view, Buffer. DataView and endianness only forward-referenced (4.3.5). No decisions changed; docs claim that `Buffer#slice` is legacy quoted from the docs, no warning seen. Next: 4.3.3 |
 | 2026-12-20 | 4.3.3 Text as bytes: encodings, UTF-8 and TextEncoder/TextDecoder | book/04-nodejs/4.3.03-encodings-utf8.md, examples/4.3/encodings.mts (+ output, run1) | Encodings utf8/utf16le/latin1/ascii on one text (9 units, 8 code points, 14 and 18 bytes; latin1 and ascii 9 bytes, lossy), encodeInto (read 5, written 6 into 6 bytes), ascii vs latin1 decode, invalid bytes to U+FFFD and no round trip, fatal error, BOM (TextDecoder drops, ignoreBOM and toString keep), label latin1 reports windows-1252, mojibake 'ZoÃ«' reproduced from the saved run. Run twice, identical. Docs: globals.html (v26.15.1) TextDecoder section read (the util page only lists deprecated aliases); buffer.html encodings read. Four glossary rows. Also fixed 4.3.2's broken 'Section 1.5' to 1.5.4. 532 prose words (target 580). Gates: check-book, typecheck:examples pass; check-refs: only forward refs. Next: 4.3.4 |
@@ -637,7 +638,7 @@ Status: planned (Part plan only; chapter plans are written one chapter at a time
 | 4.1 | Node Architecture: V8, libuv & Event Loop Phases | complete |
 | 4.2 | Blocking Code, the Thread Pool & Worker Threads | complete |
 | 4.3 | Buffers, Encodings & Binary Data | complete |
-| 4.4 | Streams & Backpressure | not started |
+| 4.4 | Streams & Backpressure | planned |
 | 4.5 | File System & Process I/O | not started |
 | 4.6 | EventEmitter, Async Hooks & AsyncLocalStorage | not started |
 | 4.7 | HTTP, Networking & the Fetch API | not started |

@@ -574,6 +574,21 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.3.13 Interview questions and self-check quiz (interview) -> 4.3.13-interview-quiz.md
   - 4.3.14 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.3.14-summary-answer-key.md
 - 4.4 Streams & Backpressure
+  - 4.4.1 Why this matters, objectives and prerequisites -> 4.4.01-why-this-matters.md
+  - 4.4.2 Streams, chunks and the four kinds (core) -> 4.4.02-stream-kinds.md
+  - 4.4.3 Reading: flowing and paused modes, `'data'`, `'readable'` and `for await` (core) -> 4.4.03-reading-streams.md
+  - 4.4.4 Writing and backpressure: `write()`, `'drain'` and `highWaterMark` (core) -> 4.4.04-writing-backpressure.md
+  - 4.4.5 A source that obeys backpressure, and four ways to connect two streams (core) -> 4.4.05-source-obeys-pipe.md
+  - 4.4.6 Transform streams and `objectMode`: stages that change the data (core) -> 4.4.06-transform-objectmode.md
+  - 4.4.7 `pipeline`: errors, cleanup, `finished` and `destroy` (core) -> 4.4.07-pipeline-errors.md
+  - 4.4.8 Cancellation and generators: `AbortSignal` and async generator stages (core) -> 4.4.08-cancel-generators.md
+  - 4.4.9 Streams you will meet next: `zlib`, files, HTTP bodies and Web Streams (core) -> 4.4.09-zlib-http-web.md
+  - 4.4.10 Guided lab A: the streaming export (guided lab) -> 4.4.10-lab-streaming-export.md
+  - 4.4.11 Guided lab B: frame decoding and pricing as stream stages (guided lab) -> 4.4.11-lab-frame-price-stages.md
+  - 4.4.12 Common mistakes and debugging clinic (debugging clinic) -> 4.4.12-common-mistakes.md
+  - 4.4.13 Exercises (exercises) -> 4.4.13-exercises.md
+  - 4.4.14 Interview questions and self-check quiz (interview) -> 4.4.14-interview-quiz.md
+  - 4.4.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.4.15-summary-answer-key.md
 - 4.5 File System & Process I/O
 - 4.6 EventEmitter, Async Hooks & AsyncLocalStorage
 - 4.7 HTTP, Networking & the Fetch API
