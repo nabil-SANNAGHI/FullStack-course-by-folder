@@ -9647,3 +9647,14 @@ Plan: `course/plans/chapter-4.5.md` (approved automatically). Decisions:
    by the 4.5.7 writer.
 8. Ports 3641 to 3644 reserved and unused; permission probes run as uid 65534 through
    `setpriv` from a copy under `/tmp` because the sandbox runs as root.
+
+## 2026-12-21 — Section 4.5.1
+
+- The section heading follows the plan entry ("Why this matters, objectives,
+  prerequisites"); the outline and 4.1 to 4.4 say "objectives and prerequisites". Both
+  pass check-book; the plan's wording was used as instructed.
+- The box states the dropped-`FileHandle` error as run (re-run with an inline snippet in
+  `probe-versions.sh`, exit 1, fd 20) and the docs' "process warning" as differing; no
+  side is picked. Section 4.5.3 repeats it with `handles.mts`.
+- Prerequisites list only sections the chapter uses; 4.1.4 and 4.2.3 are the plan's
+  `readFile`-in-the-pool and pool references.

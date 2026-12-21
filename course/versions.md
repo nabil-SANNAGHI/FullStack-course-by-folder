@@ -269,3 +269,31 @@ that. Output saved in `examples/3.11/versions-output.txt`.
   API stable" (earlier rows: v21.1.0, v20.10.0 stream class; v19.8.0, v18.16.0
   webstreams). This corrects the earlier line that put `compose` at v24.0.0 and
   v22.17.0. `readable.map` and `filter` are Stability 1 - Experimental.
+
+## Runtime facts checked locally (Chapter 4.5, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.5/probe-versions.sh` (two runs, identical; Linux x86_64, 4 CPUs, uid 0):
+
+- File-stream `highWaterMark`: 65536 (`node -p "require('node:fs').createReadStream(
+  '/etc/hostname').readableHighWaterMark"`).
+- `typeof` is `function` for `util.parseArgs`, `fs.glob`, `fs.promises.glob` and
+  `fs.promises.mkdtempDisposable` (existence only; the rows below are from the docs).
+- An unclosed `FileHandle` that is garbage collected (`node --expose-gc`, `gc()` after
+  `await open(file)` with the result dropped): the process exited 1 with an uncaught
+  `ERR_INVALID_STATE` "A FileHandle object was closed during garbage collection ... Please
+  close FileHandle objects explicitly. File descriptor: 20". The `FileHandle` paragraph of
+  https://nodejs.org/docs/latest-v26.x/api/fs.html (fetched 2026-12-21) says an unclosed
+  handle "will try to automatically close the file descriptor and emit a process warning"
+  and not to rely on it. Run and docs differ; Section 4.5.3 quotes both.
+
+Docs History rows re-read 2026-12-21 on the v26.x pages: `fs.glob` and `fsPromises.glob`
+"v24.0.0, v22.17.0 Marking the API stable" (added v22.0.0); `readline/promises` "v24.0.0,
+v22.17.0 Marking the API stable" (added v17.0.0); `util.parseArgs` "v20.0.0 The API is no
+longer experimental" (added v18.3.0, v16.17.0); `fsPromises.mkdtempDisposable` added v24.4.0.
+
+Taken from the chapter plan, not re-read by the 4.5.1 writer (the sections that teach them
+re-read before quoting): `FileHandle[Symbol.asyncDispose]` no longer experimental v24.2.0;
+`fs.mkstemp` Stability 1; `process.exitCode` integers or integer strings only since v20.0.0;
+`util.styleText` stable v23.5.0 and v22.13.0 (hex colours v26.1.0); `fs.writeFile` `flush`
+option v20.10.0 and v21.0.0; `readFile` `buffer` option v26.4.0 (this one is in the fetched
+page: "v26.4.0 Added support for the buffer option").
