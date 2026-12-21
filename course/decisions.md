@@ -9752,3 +9752,7 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 - The lab module is `acme-orders/server/src/events/server-events.mts` (the plan's path). A throwing listener does not fail `put`: the write is done before the emit, so `publish` catches the throw and emits `'error'` when a listener exists, else calls `process.emitWarning`. The plan's pitfall ("fails the put's caller") describes a bare `emit`.
 - `subscribe` is cast-free: it keeps the typed generic signature and reaches `on`/`off` through `const untyped: EventEmitter = this`. Run: `emit` and `on` accept an unknown event name (`order.created` compiled); only `subscribe` rejects it.
 - Plan tests 2 and 3 were re-split to fit six: test 2 is the throwing listener, test 3 holds the `'error'`-with-no-listener throw and the async rejection.
+
+## Section 4.6.14 (2026-12-21)
+
+- Exercises live in `examples/4.6/exercises/ex-*/` (starter plus `check-*.mjs`), solutions in `examples/4.6/solutions/ex-*/`, run by `exercises/run-all.sh`. Exercise 3 uses its own `AsyncLocalStorage` (the lab's context storage is private and frozen); 1 and 4 to 6 use or mirror the lab modules. Exercise 5's solution passes `signal` to `Readable.from` as well as to `on`: with `on` alone the abort surfaced only at the next read (run).

@@ -1,0 +1,137 @@
+node v26.14.0
+=== starters (each must fail)
+$ node examples/4.6/exercises/ex-next/check-next.mjs
+ok   resolves with the array of arguments
+FAIL no listener left after resolve (3)
+ok   rejects with the emitted error
+FAIL no listener left after reject (3)
+ok   an abort rejects with an AbortError
+FAIL no listener left after abort (3)
+ok   without a signal: the first event only
+FAIL and nothing left
+FAIL: remove every listener on every path (events.once does)
+exit 1
+$ node examples/4.6/exercises/ex-once/check-once.mjs
+ok   the listener is registered
+ok   it ran once, for the first event (A1)
+ok   and removed itself
+ok   disposing after it fired, twice, is harmless
+ok   inside the block the listener is registered
+FAIL after the block it is gone
+FAIL so the event reaches nobody
+ok   disposing removes only its own listener
+FAIL: dispose must remove the listener (use subscribe and dispose)
+exit 1
+$ node examples/4.6/exercises/ex-extend/check-extend.mjs
+ok   the child sees the parent's requestId and its own spanId
+ok   a nested child replaces the spanId, keeps the requestId
+FAIL after the nested call the outer child is back to its span
+FAIL the parent frame has no spanId and is the same object
+ok   three concurrent requests never saw each other's ids
+ok   with no parent frame the child is just the fields
+ok   and nothing is left outside afterwards
+FAIL: run the callback in a new frame: { ...parent, ...fields }
+exit 1
+$ node examples/4.6/exercises/ex-queue/check-queue.mjs
+limit 1: 4 of 5 jobs read another request's id
+FAIL limit 1: every job sees its submitter's id
+ok   limit 1: at most 1 ran at once (peak 1)
+limit 2: 3 of 5 jobs read another request's id
+FAIL limit 2: every job sees its submitter's id
+ok   limit 2: at most 2 ran at once (peak 2)
+ok   a throwing job rejects its submit
+ok   and the next job still runs
+FAIL: capture AsyncLocalStorage.snapshot() in submit, run the job in it
+exit 1
+$ node examples/4.6/exercises/ex-stream/check-stream.mjs
+received 2000; most in flight 1960; pauses 0
+ok   all events arrive
+ok   in order
+FAIL the buffer stayed bounded: 1960 <= 32
+FAIL the source was paused and resumed
+FAIL nothing listens when it is over
+FAIL an abort destroys the stream with an AbortError
+FAIL and the source has no listener left
+FAIL: use events.on with highWaterMark and feed Readable.from
+exit 1
+$ node examples/4.6/exercises/ex-logger/check-logger.mjs
+100 lines; first: {"message":"order stored","ref":"ref-0","auth":{"token":"secret-ref-0"}}
+ok   100 lines
+FAIL every line carries the id of its own request
+FAIL and its tenant
+FAIL the token is redacted at depth, by field name
+FAIL no secret anywhere in the output
+ok   the other fields are kept
+ok   outside a request the line has no requestId
+ok   the caller's fields object was not modified
+FAIL a top-level token is redacted too
+FAIL: read getContext() inside the logger; redact a copy
+exit 1
+=== solutions
+$ node examples/4.6/exercises/ex-next/check-next.mjs
+ok   resolves with the array of arguments
+ok   no listener left after resolve (0)
+ok   rejects with the emitted error
+ok   no listener left after reject (0)
+ok   an abort rejects with an AbortError
+ok   no listener left after abort (0)
+ok   without a signal: the first event only
+ok   and nothing left
+PASS: one event, three exits, no listener left behind
+exit 0
+$ node examples/4.6/exercises/ex-once/check-once.mjs
+ok   the listener is registered
+ok   it ran once, for the first event (A1)
+ok   and removed itself
+ok   disposing after it fired, twice, is harmless
+ok   inside the block the listener is registered
+ok   after the block it is gone
+ok   so the event reaches nobody
+ok   disposing removes only its own listener
+PASS: once, and gone when dropped
+exit 0
+$ node examples/4.6/exercises/ex-extend/check-extend.mjs
+ok   the child sees the parent's requestId and its own spanId
+ok   a nested child replaces the spanId, keeps the requestId
+ok   after the nested call the outer child is back to its span
+ok   the parent frame has no spanId and is the same object
+ok   three concurrent requests never saw each other's ids
+ok   with no parent frame the child is just the fields
+ok   and nothing is left outside afterwards
+PASS: a child frame over the parent, the parent untouched
+exit 0
+$ node examples/4.6/exercises/ex-queue/check-queue.mjs
+limit 1: 0 of 5 jobs read another request's id
+ok   limit 1: every job sees its submitter's id
+ok   limit 1: at most 1 ran at once (peak 1)
+limit 2: 0 of 5 jobs read another request's id
+ok   limit 2: every job sees its submitter's id
+ok   limit 2: at most 2 ran at once (peak 2)
+ok   a throwing job rejects its submit
+ok   and the next job still runs
+PASS: each job runs in its submitter's context
+exit 0
+$ node examples/4.6/exercises/ex-stream/check-stream.mjs
+received 2000; most in flight 16; pauses 222
+ok   all events arrive
+ok   in order
+ok   the buffer stayed bounded: 16 <= 32
+ok   the source was paused and resumed
+ok   nothing listens when it is over
+ok   an abort destroys the stream with an AbortError
+ok   and the source has no listener left
+PASS: a bounded stream over an emitter, paused when full
+exit 0
+$ node examples/4.6/exercises/ex-logger/check-logger.mjs
+100 lines; first: {"message":"order stored","ref":"ref-0","auth":{"token":"[redacted]"},"requestId":"req-0","tenantId":"tenant-0"}
+ok   100 lines
+ok   every line carries the id of its own request
+ok   and its tenant
+ok   the token is redacted at depth, by field name
+ok   no secret anywhere in the output
+ok   the other fields are kept
+ok   outside a request the line has no requestId
+ok   the caller's fields object was not modified
+ok   a top-level token is redacted too
+PASS: every line names its request; secrets stay out
+exit 0
