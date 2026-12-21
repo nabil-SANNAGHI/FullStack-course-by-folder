@@ -1,0 +1,69 @@
+node v26.14.0
+$ node examples/4.8/redact.mts
+{
+ "msg": "nested",
+ "headers": {
+  "Authorization": "[redacted]",
+  "X-API-Key": "[redacted]",
+  "accept": "*/*"
+ },
+ "items": [
+  {
+   "sku": "A1",
+   "token": "[redacted]"
+  },
+  {
+   "sku": "B2",
+   "Password": "[redacted]"
+  }
+ ],
+ "loop": {
+  "orderId": "o-17",
+  "self": "[circular]"
+ }
+}
+{
+ "msg": "refused",
+ "err": {
+  "name": "TypeError",
+  "message": "fetch failed",
+  "cause": {
+   "name": "Error",
+   "message": "connect ECONNREFUSED 127.0.0.1:<port>",
+   "code": "ECONNREFUSED"
+  }
+ }
+}
+{
+ "msg": "creds",
+ "err": {
+  "name": "TypeError",
+  "message": "Request cannot be constructed from a URL that includes credentials:
+   http://user:hunter2@127.0.0.1:<port>/"
+ }
+}
+{
+ "msg": "misses",
+ "note": "hunter2",
+ "url": "postgres://acme:hunter2@db/acme?sslmode=off",
+ "x": "hunter2"
+}
+{
+ "msg": "calling with hunter2"
+}
+{
+ "msg": "deny-list",
+ "orderId": "o-17",
+ "status": "paid",
+ "x": "hunter2"
+}
+{
+ "msg": "allow-list",
+ "orderId": "o-17",
+ "status": "paid"
+}
+Bearer hunter2       true
+hunter2              false
+aHVudGVyMg==         false
+pass word: hunter2   false
+h-u-n-t-e-r-2        false
