@@ -1,0 +1,2 @@
+mid.error(bad row) mid.close
+destroyed src false mid true out false

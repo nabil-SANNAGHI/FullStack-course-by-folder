@@ -9573,3 +9573,9 @@ Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
   `life.mts` (4.4.7 owns that name). The line splitter's cap counts characters
   (`MAX_LINE_CHARS` 1,024); 4.3.7's cap is `MAX_BODY_BYTES` 1,024, not 1 MiB as the
   chapter plan said. Added glossary row `flush(callback)` (plan: no new row).
+
+- 2026-12-21, Section 4.4.7: one example file `examples/4.4/life.mts` with six modes (plan
+  named `pipe.mts` / `pipe-vs-pipeline.mts`). The success-path `close` order is observed
+  only. The async-function last stage result (plan fact 10) is not run here; 4.4.8 may
+  teach it. Glossary rows added: `finished`, `pipeline`, premature close, stream error
+  handling.
