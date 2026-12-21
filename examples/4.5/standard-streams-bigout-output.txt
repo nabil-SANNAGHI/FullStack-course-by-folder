@@ -1,12 +1,16 @@
-$ timeout 20 node examples/4.5/bigout.mts exit 2> err.txt | wc -c   (pipe)
+$ timeout 20 node examples/4.5/bigout.mts exit 2> err.txt \
+  | wc -c; cat err.txt   # pipe
 65536
 exit: write() false 8 times, writableLength 8388608
-$ timeout 20 node examples/4.5/bigout.mts natural 2> err.txt | wc -c   (pipe)
+$ timeout 20 node examples/4.5/bigout.mts natural 2> err.txt \
+  | wc -c; cat err.txt   # pipe
 8388608
 natural: write() false 8 times, writableLength 8388608
-$ timeout 20 node examples/4.5/bigout.mts exit 2> err.txt | wc -c   (file)
+$ timeout 20 node examples/4.5/bigout.mts exit > big.bin \
+  2> err.txt; wc -c < big.bin; cat err.txt   # file
 8388608
 exit: write() false 0 times, writableLength 0
-$ timeout 20 node examples/4.5/bigout.mts natural 2> err.txt | wc -c   (file)
+$ timeout 20 node examples/4.5/bigout.mts natural > big.bin \
+  2> err.txt; wc -c < big.bin; cat err.txt   # file
 8388608
 natural: write() false 0 times, writableLength 0

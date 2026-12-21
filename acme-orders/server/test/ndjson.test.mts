@@ -67,6 +67,8 @@ test("the cap stops one long line, not many short ones", limit, async () => {
   assert.deepEqual(await collect(fromPieces([Buffer.from("x".repeat(10))]), 10), [
     "x".repeat(10),
   ]);
+  const edge = [Buffer.from("x".repeat(10) + "\r"), Buffer.from("\n")];
+  assert.deepEqual(await collect(fromPieces(edge), 10), ["x".repeat(10)]); // at the cap
   const many = Array.from({ length: 5_000 }, (_, i) => `r${i}`).join("\n");
   assert.equal((await collect(fromPieces([Buffer.from(many)]), 100)).length, 5_000);
 });

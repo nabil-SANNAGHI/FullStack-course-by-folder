@@ -27,7 +27,8 @@ export function splitLines(maxLineChars: number = MAX_LINE_CHARS): Transform {
       const parts = held.split("\n");
       held = parts.pop() ?? ""; // the unfinished last line stays
       const lines = parts.map((p) => (p.endsWith("\r") ? p.slice(0, -1) : p));
-      if (held.length > maxLineChars || lines.some((l) => l.length > maxLineChars)) {
+      const tail = held.endsWith("\r") ? held.length - 1 : held.length; // "\r" may pair
+      if (tail > maxLineChars || lines.some((l) => l.length > maxLineChars)) {
         callback(new LineTooLongError(maxLineChars));
         return;
       }

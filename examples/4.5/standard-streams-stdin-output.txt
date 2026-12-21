@@ -7,6 +7,7 @@ read 200000 bytes in 4 chunks
 $ timeout 10 node examples/4.5/stdin.mts < /dev/null
 stdin isTTY=undefined
 read 0 bytes in 0 chunks
-$ sleep 4 | script -qec "timeout 2 node examples/4.5/stdin.mts" /dev/null
+$ sleep 4 | script -qec "timeout 2 node examples/4.5/stdin.mts" /dev/null; \
+  echo "script exit: ${PIPESTATUS[1]}"
 stdin isTTY=true
-script exit (the node exit code): 124
+script exit: 124

@@ -1,0 +1,30 @@
+node v26.14.0
+mutant: chunk.toString() per chunk
+ℹ fail 2
+ℹ pass 7
+✖ a euro sign cut by a 64 KiB chunk comes through whole
+✖ any two-piece cut of the bytes gives the same lines
+mutant: no cleanup of the temporary
+ℹ fail 1
+ℹ pass 8
+✖ a failure before the rename keeps the old file, no temp
+mutant: no rename
+ℹ fail 2
+ℹ pass 7
+✖ new and replaced content arrive whole and leave no temporary
+✖ the mode option is the mode the umask allows
+mutant: both sync() calls removed
+ℹ fail 0
+ℹ pass 9
+mutant: "wx" changed to "w"
+ℹ fail 0
+ℹ pass 9
+mutant: cap check removed in flush
+ℹ fail 0
+ℹ pass 9
+mutant: decoder.end() removed in flush
+ℹ fail 0
+ℹ pass 9
+mutant: temporary counter fixed at 0
+ℹ fail 0
+ℹ pass 9

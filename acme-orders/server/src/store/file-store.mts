@@ -1,6 +1,6 @@
 // file: acme-orders/server/src/store/file-store.mts
 // An append-only log of supplier orders, one JSON line per put, the last line for a
-// ref wins (Section 4.5.12). The log is the durable copy; a Map is the working copy.
+// ref wins (Section 4.5.12). The log survives a restart; a Map is the working copy.
 import { createReadStream } from "node:fs";
 import { mkdir, open, readdir, rm } from "node:fs/promises";
 import type { FileHandle } from "node:fs/promises";

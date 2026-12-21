@@ -25,6 +25,8 @@ try {
   let links = true;
   try {
     await symlink(path.join(work, "data2"), path.join(base, "link"));
+    // a dangling link: its target does not exist yet, and lies outside base
+    await symlink(path.join(work, "data2", "new"), path.join(base, "dangling"));
   } catch {
     links = false;
     console.log("SKIP: this platform could not create a symlink (link case)");
@@ -40,7 +42,11 @@ try {
     [".", null],
     ["..a", inBase("..a")],
     ["%2e%2e/x", inBase("%2e%2e/x")],
-    ...(links ? [["link/x", null]] : []),
+    ["sub/new.txt", inBase("sub/new.txt")], // a new file is fine
+    ["sub/deep/new.txt", inBase("sub/deep/new.txt")],
+    ...(links
+      ? [["link/x", null], ["link/new.txt", null], ["dangling", null]]
+      : []),
   ];
   for (const [user, want] of table) {
     const got = await resolveUnder(base, user);

@@ -39,8 +39,12 @@ ok   "a/../../x" -> null
 FAIL "." -> data
 ok   "..a" -> data/..a
 ok   "%2e%2e/x" -> data/%2e%2e/x
+ok   "sub/new.txt" -> data/sub/new.txt
+ok   "sub/deep/new.txt" -> data/sub/deep/new.txt
 FAIL "link/x" -> data/link/x
-FAIL: 3 rows wrong; compare with path.relative, then realpath
+FAIL "link/new.txt" -> data/link/new.txt
+FAIL "dangling" -> data/dangling
+FAIL: 5 rows wrong; compare with path.relative, then realpath
 exit 1
 $ node examples/4.5/exercises/ex-lock/check-lock.mjs
 ok   the holder process opened the store
@@ -102,7 +106,11 @@ ok   "a/../../x" -> null
 ok   "." -> null
 ok   "..a" -> data/..a
 ok   "%2e%2e/x" -> data/%2e%2e/x
+ok   "sub/new.txt" -> data/sub/new.txt
+ok   "sub/deep/new.txt" -> data/sub/deep/new.txt
 ok   "link/x" -> null
+ok   "link/new.txt" -> null
+ok   "dangling" -> null
 PASS: every row of the table
 exit 0
 $ node examples/4.5/exercises/ex-lock/check-lock.mjs

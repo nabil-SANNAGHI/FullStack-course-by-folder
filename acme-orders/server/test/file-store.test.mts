@@ -54,11 +54,20 @@ test("a reopened store sees what was put, the last row per ref", limit, async ()
 
 test("200 puts and one compact give 200 whole distinct lines", limit, async () => {
   await inFolder(async (dir, log) => {
-    await using store = await openOrderStore(dir);
+    const atRename: number[] = []; // log lines when each compact reaches its rename
+    await using store = await openOrderStore(dir, {
+      beforeRename: async () => {
+        atRename.push((await logLines(log)).length);
+      },
+    });
     const refs = Array.from({ length: 200 }, (_, i) => `R${i}`);
-    const work = refs.map((ref) => store.put(order(ref)));
-    work.splice(100, 0, store.compact()); // a compact between the 100th and 101st put
+    const work: Promise<void>[] = [];
+    refs.forEach((ref, i) => {
+      if (i === 100) work.push(store.compact()); // really between put 99 and put 100
+      work.push(store.put(order(ref)));
+    });
     await Promise.all(work);
+    assert.deepEqual(atRename, [100]); // the compact waited for 100 puts, no more
     const lines = await logLines(log);
     assert.equal(lines.length, 200);
     const seen = lines.map((line) => (JSON.parse(line) as SupplierOrder).ref);
@@ -109,6 +118,18 @@ test("a torn last line is dropped; the next put starts a line", limit, async () 
     assert.deepEqual(await readdir(dir), [LOG_NAME]); // the stray temporary is gone
     await store.put(order("R4"));
     assert.deepEqual(await logLines(log), [row("R1"), row("R2"), row("R4")]);
+  });
+});
+
+test("a valid last line with no newline is kept; the next put starts a line",
+  limit, async () => {
+  await inFolder(async (dir, log) => {
+    await writeFile(log, `${row("R1")}\n${row("R2")}`);
+    await using store = await openOrderStore(dir);
+    assert.equal(store.size, 2);
+    assert.equal(store.repairedTail, false);
+    await store.put(order("R3"));
+    assert.deepEqual(await logLines(log), [row("R1"), row("R2"), row("R3")]);
   });
 });
 

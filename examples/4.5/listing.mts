@@ -13,9 +13,10 @@ try {
   const found: string[] = [];
   for await (const name of glob("**/*.ndjson", { cwd: dir })) found.push(name);
   console.log("glob    :", found.sort());
-  console.log("readdir :", await readdir(dir));
+  console.log("readdir :", (await readdir(dir)).sort());
   console.log("recursive:", (await readdir(dir, { recursive: true })).sort());
-  const typed = await readdir(dir, { withFileTypes: true });
+  const typed = (await readdir(dir, { withFileTypes: true }))
+    .sort((a, b) => a.name.localeCompare(b.name));
   console.log("types   :", typed.map((d) => `${d.name}${d.isDirectory() ? "/" : ""}`));
 } finally {
   await rm(dir, { recursive: true, force: true });

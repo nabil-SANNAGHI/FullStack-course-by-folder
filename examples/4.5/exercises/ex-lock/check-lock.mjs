@@ -51,7 +51,7 @@ try {
   const ready = await Promise.race([
     once(child.stdout, "data"),
     exited.then(() => null),
-    new Promise((resolve) => setTimeout(resolve, 10_000, null)),
+    new Promise((resolve) => setTimeout(resolve, 10_000, null).unref()),
   ]);
   test("the holder process opened the store", ready !== null);
   const second = await attempt(store);

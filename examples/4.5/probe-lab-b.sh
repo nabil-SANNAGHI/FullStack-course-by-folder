@@ -77,8 +77,11 @@ import sys
 p = sys.argv[1]
 s = open(p).read()
 s = s.replace("  let imported = 0;\n  try {\n",
-  "  let imported = 0;\n  const source = file === undefined ? io.stdin : createReadStream(file);\n  try {\n")
-s = s.replace("      file === undefined ? io.stdin : createReadStream(file),\n", "      source,\n")
+  "  let imported = 0;\n"
+  "  const source = file === undefined ? io.stdin : createReadStream(file);\n"
+  "  try {\n")
+s = s.replace("      file === undefined ? io.stdin : createReadStream(file),\n",
+  "      source,\n")
 open(p, "w").write(s)
 PY
 for r in "" "-run1"; do
@@ -90,5 +93,6 @@ for r in "" "-run1"; do
 } > $out/lab-b-early-stream-output$r.txt 2>&1
 done
 for name in lab-b-tests lab-b-shell lab-b-early-stream; do
-  diff $out/$name-output.txt $out/$name-output-run1.txt && echo "$name: two runs identical"
+  diff $out/$name-output.txt $out/$name-output-run1.txt \
+    && echo "$name: two runs identical"
 done

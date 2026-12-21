@@ -1,0 +1,7 @@
+first write over a stale temporary: EEXIST
+stale file removed by the failed call: true
+second write: x
+mode before: 600
+mode after : 644
+link is still a symlink: false
+real file now holds: old

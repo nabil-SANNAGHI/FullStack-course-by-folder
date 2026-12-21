@@ -61,7 +61,8 @@ try {
     got = await storedRefs(storeDir);
   }
   console.log(`imported refs: ${JSON.stringify(got)}`);
-  test("every new file's refs are in the store, nothing else", got.join() === want.join());
+  const same = got.join() === want.join();
+  test("every new file's refs are in the store, nothing else", same);
   controller.abort();
   const result = await Promise.race([running, sleep(3_000, "hung")]);
   test("abort ends the watch within 3 s", result !== "hung");

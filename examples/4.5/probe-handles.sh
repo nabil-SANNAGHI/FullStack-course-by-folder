@@ -11,8 +11,9 @@ for r in "" "-run1"; do
   (ulimit -n 256; timeout 60 node $out/handles.mts emfile \
     > $out/handles-emfile-output$r.txt 2>&1)
   timeout 60 node $out/leak-loops.mts > $out/leak-loops-output$r.txt 2>&1
+  timeout 60 node $out/fd-baseline.mts > $out/fd-baseline-output$r.txt 2>&1
 done
-for f in handles-count handles-emfile leak-loops; do
+for f in handles-count handles-emfile leak-loops fd-baseline; do
   diff $out/$f-output.txt $out/$f-output-run1.txt && echo "$f: two runs identical"
 done
 diff <(sed 's|/tmp/handles-[A-Za-z0-9]*|DIR|' $out/handles-gc-output.txt) \

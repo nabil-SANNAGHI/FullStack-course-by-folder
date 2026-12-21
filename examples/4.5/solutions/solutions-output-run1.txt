@@ -39,7 +39,11 @@ ok   "a/../../x" -> null
 ok   "." -> null
 ok   "..a" -> data/..a
 ok   "%2e%2e/x" -> data/%2e%2e/x
+ok   "sub/new.txt" -> data/sub/new.txt
+ok   "sub/deep/new.txt" -> data/sub/deep/new.txt
 ok   "link/x" -> null
+ok   "link/new.txt" -> null
+ok   "dangling" -> null
 PASS: every row of the table
 exit 0
 $ node examples/4.5/exercises/ex-lock/check-lock.mjs

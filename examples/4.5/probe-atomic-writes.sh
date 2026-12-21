@@ -21,5 +21,6 @@ for f in races-lost-update races-append races-access-race atomic-crash-direct \
   diff $out/$f-output.txt $out/$f-output-run1.txt && echo "$f: two runs identical"
 done
 echo "sampled (differ by run: read counts, ms):"
-head -v -n 5 $out/reader-direct-output.txt $out/reader-atomic-output.txt $out/reader-atomic-output-run1.txt $out/reader-direct-output-run1.txt \
+head -v -n 5 $out/reader-direct-output.txt $out/reader-atomic-output.txt \
+  $out/reader-atomic-output-run1.txt $out/reader-direct-output-run1.txt \
   $out/fsync-cost-output.txt $out/fsync-cost-output-run1.txt

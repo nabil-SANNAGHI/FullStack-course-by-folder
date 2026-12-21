@@ -10,11 +10,12 @@ const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "forms-"));
 try {
   const missing = path.join(dir, "missing.json");
 
-  fs.readFile(missing, (err, data) => {
-    console.log("callback:", err?.code, "data", data);
+  await new Promise<void>((resolve) => {
+    fs.readFile(missing, (err, data) => {
+      console.log("callback:", err?.code, "data", data);
+      resolve();
+    });
   });
-  await new Promise((resolve) => setImmediate(resolve));
-  await fsp.stat(dir); // gives the callback time to arrive
 
   try {
     fs.readFileSync(missing);

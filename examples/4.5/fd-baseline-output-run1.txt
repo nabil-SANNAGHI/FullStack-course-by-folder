@@ -1,0 +1,2 @@
+listing: 21 entries, fd 0 to 20
+the next openSync returned fd 20

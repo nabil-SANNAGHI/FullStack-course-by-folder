@@ -554,3 +554,48 @@ The fixes add about 400; these keep the chapter near 6,715 (cap 7,000):
 3. F-9: keep `writeFileAtomic` as is and add the Pitfalls sentences (recommended), or
    stat the old mode and pass it (a code change plus a test, about +25 words).
 4. F-8, F-12, F-16, F-17: all need prose; the cuts above leave room for all of them.
+
+## Resolution
+
+Fixed 2026-12-21 by the fix agent on `claude/part-04-nodejs`, Node.js 26.14.0 (`node -v`
+printed `v26.14.0`). Author decisions (delegated, review recommendations taken): F-2 fix
+the exercise 4 solution; F-6 add the valid-unterminated-line test and list the remaining
+survivors; F-9 keep `writeFileAtomic` and add the Pitfalls sentences; F-8, F-12, F-16
+and F-17 written, with the cuts the review named. 20 fixed, 0 rejected, none deferred.
+Chapter prose is 6,916 words by `node scripts/word-count.mjs` (6,584 before; cap 7,000;
+headroom 84). New or re-saved runs, each twice (`-output.txt` and `-run1.txt`):
+`fd-baseline` and `atomic-mode` (new), `listing`, the four `standard-streams-*` files
+(every command now runs as printed), `exercises-output` and `solutions-output`,
+`lab-b-tests` and the other lab B probe outputs (13 tests); the mutant files
+`lab-a-mutants-output.txt` (new) and `lab-b-mutants-output.txt` are single saved runs
+like the lab B file before. `conventions` re-run 30 times: one identical text. Gates:
+`check-book` (550 files) and `check-refs` (0 broken) pass, `npm run typecheck:examples`
+ok, acme-orders typecheck exit 0, `npm test` 368 pass, `node --test server/test/` 62
+pass, site `npm test` 14 of 14, `run-all.sh` 6 FAIL starters and `run-all.sh solutions`
+6 PASS. Every titled book block of 4.5.x equals its file (script, no untitled block);
+every `text` line that is not a command or the 4.5.16 cheat sheet is a line of a saved
+file; no prose or code line in the chapter or its files is over 90 characters.
+
+| Finding | Status | Where | What was done |
+| --- | --- | --- | --- |
+| F-1 | fixed | 4.5.5 | The two "other saved run" quotes now read the `-run1` files: 757 reads, 333 empty, 417 partial and 850 with none bad; 33 and 23 ms against 164 and 149 ms. |
+| F-2 | fixed | `solutions/ex-guard/guard.mts`, `check-guard.mjs`, 4.5.14, 4.5.16, saved outputs | Nearest-existing-parent `realpath` plus `lstat` for a dangling link. The check has four new rows (`sub/new.txt`, `sub/deep/new.txt` allowed; `link/new.txt`, `dangling` refused); the starter still fails, now five rows; the four exercise outputs re-saved; the printed solution and the answer text changed. |
+| F-3 | fixed | 4.5.3, new `fd-baseline.mts`, 4.5.16 answer 2 and 3, glossary | The listing's own directory handle is the 21st entry (fd 20 was free afterwards): a fresh process holds 20, and 236 is 256 minus 20. Saved twice; the quiz answer and the `file descriptor` row corrected. |
+| F-4 | fixed | `conventions.mts`, 4.5.2 | The callback is awaited through a promise that its own callback resolves; the `setImmediate`/`stat` hack is gone. 30 runs gave one identical text; the two saved files are unchanged. |
+| F-5 | fixed | `file-store.test.mts`, 4.5.12 | `compact()` is called between put 99 and put 100; a `beforeRename` hook records the log's line count and the test asserts `[100]`. The mutants were re-run: no serial chain still fails the test. |
+| F-6 | fixed | `file-store.test.mts`, `probe-lab-a-mutants.sh`, `probe-lab-b-mutants.sh`, 4.5.11, 4.5.12 | Seventh store test (a valid last line with no newline); counts 368 and 62, thirteen new tests. Lab A mutants saved (`lab-a-mutants-output.txt`: 2, 1 and 2 failures as quoted); the survivors are listed in 4.5.11 (both `sync()`, `"wx"`, cap check in `flush`, `decoder.end()`, counter at 0) and 4.5.12 (`assertOpen()`, `--help`, `process.exit()`), with the two lab B survivors now saved. |
+| F-7 | fixed | 4.5.5, 4.5.14 | "Section 4.5.12" for the sweep; `ex-lock` cites 4.5.5 and 4.5.12. |
+| F-8 | fixed | 4.5.4, 4.5.5, 4.5.8, glossary | One clause each for symlink, SIGKILL, pid, inode, `Dirent` and sparse file; new glossary rows for those, for `fs.createReadStream` / `fs.createWriteStream` and for `orphaned temporary`; the six out-of-sort rows moved (`compaction (log)`, `EPIPE`, `exit code`, `standard streams`, `torn tail`, `test seam`); no duplicate rows. |
+| F-9 | fixed | `atomic-mode.mts` (new, saved twice), 4.5.11 | `writeFileAtomic` unchanged. Pitfalls and a printed run say: default mode (600 came back 644), a symlink target is replaced (the real file kept `old`), a stale temporary gives `EEXIST` and is removed by the failed call. The `open(folder)` case is not stated: not run. |
+| F-10 | fixed | 4.5.12, 4.5.13 | Re-scoped: the call never settled when a later stage threw with a `Transform` in the middle (the saved run); the value form rejected; the missing-file implication is gone; cause not investigated. No new modes saved (the review's alternative). |
+| F-11 | fixed | 4.5.9, 4.5.13, `probe-standard-streams.sh`, 4.5.6 | Annotations are `#` comments; `in.txt` is made by a printed command; the probe labels are gone; every 4.5.9 command is run as printed from a scratch folder (`eval`), and the book blocks are the saved files; 4.5.13 uses `tail` and `head` on the saved files; the `setpriv` command has `cd examples/4.5` first and was run as printed. |
+| F-12 | fixed | 4.5.2, 4.5.3, 4.5.4, 4.5.5, 4.5.8, 4.5.11, 4.5.12, `file-store.mts` | (a) cache clause dropped; (b) `ulimit` clause dropped; (c) "an inference, not traced"; (d) "not run"; (e) "(not run)"; (f) "survives a restart" in the file comment and the text; (g) "15 MiB". |
+| F-13 | fixed | 4.5.5, 4.5.6, 4.5.10 | One **Performance** sentence each (143 to 180 ms against 23 to 33 ms from the two saved runs; a failed call costs a system call, not measured; none worth measuring). |
+| F-14 | fixed | 4.5.2, 4.5.4, 4.5.5, 4.5.9, 4.5.11 and the `.sh` and `.mjs` files | Prose reflowed (script: none over 90 in the book, the examples or the lab files); `check-watch.mjs`, `probe-atomic-writes.sh`, `probe-lab-a.sh`, `probe-lab-b-mutants.sh`, `probe-lab-b.sh`, `probe-standard-streams.sh` wrapped. |
+| F-15 | fixed | 4.5.6 | "Chapter 4.8 and Chapter 8.2"; 4.5.7 already says Chapter 8.2. |
+| F-16 | fixed | 4.5.13 | Each mistake has broken code or command, symptom, diagnosis and fix; mistake 1 shows the `diff` of `runImport`, mistake 2 the `process.exit(0)` line. |
+| F-17 | fixed | 4.5.12 Pitfalls | Blank line in a log is damage while import skips blank input (from the code, not run); a failed import creates the folder and log; the terminal wait and `isTTY`; the 6 lines for 3 refs. |
+| F-18 | fixed | `listing.mts`, 4.5.8 | `readdir` and the `withFileTypes` list are sorted; two runs saved, text unchanged. |
+| F-19 | fixed | `ndjson.mts`, `ndjson.test.mts`, 4.5.11 | A held `\r` is not counted against the cap; an assertion in the cap test passes a 10-character line split between `\r` and `\n` with cap 10. The test count is unchanged. |
+| F-20 | fixed | `check-lock.mjs`, `solutions/ex-append/append.mts`, 4.5.1, 4.5.16 | (a) the 10 s timer is unref'd (run-all.sh takes 16 s, was 34 s); (b) the chain is dropped when it is the current tail; (c) the `readline/promises` clause is gone; (d) skipped as the review says. |
+

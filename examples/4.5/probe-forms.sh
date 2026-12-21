@@ -14,7 +14,8 @@ for mode in sync promise callback promisify stream; do
 done
 rm -rf "$big_dir"
 for r in "" "-run1"; do
-  timeout 60 node examples/4.5/conventions.mts > examples/4.5/conventions-output$r.txt 2>&1
+  timeout 60 node examples/4.5/conventions.mts \
+    > examples/4.5/conventions-output$r.txt 2>&1
 done
 diff examples/4.5/conventions-output.txt examples/4.5/conventions-output-run1.txt \
   && echo "conventions: two runs identical"
