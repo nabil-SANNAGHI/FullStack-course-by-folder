@@ -1,0 +1,61 @@
+node v26.14.0
+=== solutions
+$ node examples/4.7/exercises/ex-body/check-body.mjs
+ok   a body under the cap is returned whole
+ok   a declared length over the cap gives 413
+ok   ... as BodyTooLarge, request left open
+ok   a chunked upload over the cap gives 413
+ok   ... as BodyTooLarge, request left open
+ok   ... and the reply came before the upload ended
+PASS: 413 decided early, the request left open
+exit 0
+$ node examples/4.7/exercises/ex-json/check-json.mjs
+ok   the status and the JSON text
+ok   Content-Type says JSON
+ok   Content-Length is the byte length (30)
+ok   a second call leaves the first answer alone
+ok   a second call returns false and does not throw
+ok   ... and emits no error on the response
+PASS: one Content-Length reply, a second call refused
+exit 0
+$ node examples/4.7/exercises/ex-fetch/check-fetch.mjs
+ok   a 200 gives the parsed JSON
+ok   a 503 is HTTP, retryable
+ok   a 404 is HTTP, not retryable
+ok   a reset socket is RESET, retryable
+ok   a deadline is TIMEOUT, retryable
+ok   the caller's abort is rethrown as it was
+ok   a closed port is REFUSED, retryable
+PASS: every failure is one NetworkError, a caller's abort is not
+exit 0
+$ node examples/4.7/exercises/ex-export/check-export.mjs
+ok   a client that stays gets everything and 'done'
+ok   ... and the source is closed
+ok   a client that leaves gives 'left'
+ok   ... the source is closed
+ok   ... and stopped producing
+ok   an aborted signal gives 'left'
+ok   ... the source is closed and stopped early
+PASS: a stream that ends cleanly when the client leaves
+exit 0
+$ node examples/4.7/exercises/ex-limit/check-limit.mjs
+ok   ten calls all finish
+ok   the server saw at most 3 at once (3)
+ok   a rejected task gives its place back
+ok   an aborted queued call rejects with the reason
+ok   ... and its task never started
+ok   an already aborted signal rejects at once
+ok   the limiter still works afterwards
+PASS: a limit, a queue, places returned, queued aborts honoured
+exit 0
+$ node examples/4.7/exercises/ex-drain/check-drain.mjs
+ok   two connections before (2)
+ok   the response finishes in time: not forced
+ok   ... without waiting for the deadline
+ok   ... and nothing is open
+ok   a response that never ends: the call returns
+ok   ... forced
+ok   ... not before the deadline
+ok   ... the held connection was cut, none is open
+PASS: close, idle, deadline, then force: connections drained
+exit 0
