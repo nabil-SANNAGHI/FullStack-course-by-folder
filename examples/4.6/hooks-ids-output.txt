@@ -1,0 +1,8 @@
+$ x=examples/4.6/hooks.mts m="ids count"
+$ for i in $m; do echo $i:; node $x $i; done
+ids:
+top level has an id: true
+promise callback has an id: false
+timer resource: Timeout
+count:
+{ FSREQCALLBACK: 1, Timeout: 1, promisesSeen: true }

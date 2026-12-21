@@ -1,0 +1,11 @@
+$ x=examples/4.6/pool.mts m="plain resource bind emitter"
+$ for i in $m; do echo $i:; node $x $i; done
+plain:
+job queued in A            B
+resource:
+job in a resource          A
+bind:
+job via bind               A
+emitter:
+plain emitter, made in A   B
+resource emitter, made in A A

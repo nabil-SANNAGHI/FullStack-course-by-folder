@@ -9734,3 +9734,7 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 ## Section 4.6.6 (2026-12-21)
 
 - The plan's `awaited.mts target` became a new `target.mts` (modes `once`, `throw`, `reject`, `error`, `shapes`); `misc.mts` is not used. `AbortSignal.any`, `timeout` and abort reasons are Section 1.7.5's and are named as not run. The already-aborted `addAbortListener` case was run (listener ran) because the v26 docs record a v26.11.0 change.
+
+## Section 4.6.9 (2026-12-21)
+
+- Plan facts that differed from runs: top-level `executionAsyncId()` in an ES module was nonzero, and a promise callback printed `eid 0 tid 0` in ESM and CommonJS alike (docs example: `eid 1 tid 0`); the book reports both and prints no varying ids. `console.log` inside `init` was run (stack overflow, exit 1), so it is no longer docs-only. `examples/4.6/docs-promise.cjs` is the one CommonJS file (not type-checked; `examples/tsconfig.json` includes `.mts` only for 4.6).
