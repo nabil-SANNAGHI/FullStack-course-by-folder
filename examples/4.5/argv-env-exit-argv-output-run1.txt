@@ -1,0 +1,15 @@
+node v26.14.0
+$ timeout 10 node --no-warnings examples/4.5/argv.mts -f a.txt -v --tag x rest
+argv      ["-f","a.txt","-v","--tag","x","rest"]
+execArgv  ["--no-warnings"]
+argv0     node
+-f a.txt -v --tag x --tag y rest
+  => {"values":{"file":"a.txt","verbose":true,"tag":["x","y"]},"positionals":["rest"]}
+--nope
+  => TypeError ERR_PARSE_ARGS_UNKNOWN_OPTION
+--file
+  => TypeError ERR_PARSE_ARGS_INVALID_OPTION_VALUE
+-v=1
+  => TypeError ERR_PARSE_ARGS_UNKNOWN_OPTION
+--file=x -- -v
+  => {"values":{"file":"x"},"positionals":["-v"]}

@@ -1,0 +1,8 @@
+$ timeout 10 node examples/4.5/env.mts
+A string "1" true
+B string "2" true
+C string "undefined" true
+D string "null" true
+E string "" true
+after delete C: false | DEBUG=0 is truthy: true
+spread is a plain object: true
