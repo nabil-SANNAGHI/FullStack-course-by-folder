@@ -1,0 +1,30 @@
+$ bash examples/4.7/probe-lab-b-mutants.sh
+== AbortSignal.any replaced by the deadline alone
+ℹ pass 6 ℹ fail 1 ℹ cancelled 0 
+   ✖ a caller's abort stops at once and is not retried
+== per-try deadline removed
+ℹ pass 6 ℹ fail 0 ℹ cancelled 2 
+   ✖ a server that never answers hits the per-try deadline
+   ✖ server/test/api-client.test.mts
+== a 400 made retryable
+ℹ pass 6 ℹ fail 1 ℹ cancelled 0 
+   ✖ a 400 is not retried
+== network failures not retryable
+ℹ pass 4 ℹ fail 3 ℹ cancelled 0 
+   ✖ a 503 is retried until the server answers
+   ✖ a refused connection fails every try as unavailable
+   ✖ a server that never answers hits the per-try deadline
+== caller's abort wrapped as a failure
+ℹ pass 6 ℹ fail 1 ℹ cancelled 0 
+   ✖ a caller's abort stops at once and is not retried
+== request id header not sent
+ℹ pass 6 ℹ fail 1 ℹ cancelled 0 
+   ✖ the request id of the context travels in x-request-id
+== reply body read only for a 2xx
+ℹ pass 7 ℹ fail 0 ℹ cancelled 0 
+== ref not URL-encoded
+ℹ pass 7 ℹ fail 0 ℹ cancelled 0 
+== 404 answered with an error
+ℹ pass 6 ℹ fail 1 ℹ cancelled 0 
+   ✖ a found order is returned, a missing one is undefined
+after restore: ?? server/src/http/api-client.mts

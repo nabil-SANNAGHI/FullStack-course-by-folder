@@ -1,0 +1,11 @@
+$ node --test server/test/api-client.test.mts
+✔ a found order is returned, a missing one is undefined
+✔ a 503 is retried until the server answers
+✔ a 400 is not retried
+✔ a refused connection fails every try as unavailable
+✔ a server that never answers hits the per-try deadline
+✔ a caller's abort stops at once and is not retried
+✔ the request id of the context travels in x-request-id
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
