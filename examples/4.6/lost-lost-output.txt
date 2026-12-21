@@ -1,0 +1,13 @@
+$ x=examples/4.6/lost-context.mts m="emitter repair queue once"
+$ for i in $m; do echo $i:; node $x $i; done
+emitter:
+listener made in A             B
+listener made in A             none
+repair:
+bind, made in A                A
+snapshot, taken in A           A
+queue:
+promise job from A             A
+callback job from A            B
+once:
+await once(...) in A           A

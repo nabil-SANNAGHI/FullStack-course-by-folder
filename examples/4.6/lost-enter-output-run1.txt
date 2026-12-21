@@ -1,0 +1,20 @@
+$ x=examples/4.6/run-enter.mts m="enter run scope"
+$ for i in $m; do echo $i:; node $x $i; done
+enter:
+handler, before await    req-1
+caller, after the call   req-1
+handler, after await     req-1
+caller, after await      req-1
+timer the caller starts  req-1
+run:
+handler, before await    req-1
+caller, after the call   none
+handler, after await     req-1
+caller, after await      none
+timer the caller starts  none
+scope:
+handler, before await    req-1
+caller, after the call   req-1
+handler, after await     req-1
+caller, after await      req-1
+timer the caller starts  req-1
