@@ -1,4 +1,4 @@
-file:///home/user/FullStack-course-by-folder/examples/4.6/errors.mts:12
+file://<cwd>/examples/4.6/errors.mts:12
   new EventEmitter().emit("error", new Error("store failed"));
                                    ^
 

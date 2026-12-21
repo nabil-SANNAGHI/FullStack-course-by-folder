@@ -1,5 +1,5 @@
 emit returned true
-file:///home/user/FullStack-course-by-folder/examples/4.6/errors.mts:8
+file://<cwd>/examples/4.6/errors.mts:8
   throw new Error("async boom");
         ^
 

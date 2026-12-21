@@ -9,7 +9,7 @@ for r in "" "-run1"; do
     echo $? >> $out/errors-$m-output$r.txt
   done
   for m in bare async-plain capture-bare; do
-    timeout 30 node $out/errors.mts $m 2>&1 | sed -f examples/4.5/trim.sed \
+    timeout 30 node $out/errors.mts $m 2>&1 | sed -f examples/4.6/trim.sed \
       > $out/errors-$m-output$r.txt
     echo "exit ${PIPESTATUS[0]}" >> $out/errors-$m-output$r.txt
   done
