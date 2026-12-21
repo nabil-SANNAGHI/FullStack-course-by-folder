@@ -9738,3 +9738,7 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 ## Section 4.6.9 (2026-12-21)
 
 - Plan facts that differed from runs: top-level `executionAsyncId()` in an ES module was nonzero, and a promise callback printed `eid 0 tid 0` in ESM and CommonJS alike (docs example: `eid 1 tid 0`); the book reports both and prints no varying ids. `console.log` inside `init` was run (stack overflow, exit 1), so it is no longer docs-only. `examples/4.6/docs-promise.cjs` is the one CommonJS file (not type-checked; `examples/tsconfig.json` includes `.mts` only for 4.6).
+
+## Section 4.6.10 (2026-12-21)
+
+- Plan per-call samples (no context 342, `run` 710, hook 1,105, flag `run` 2,302) were not reproduced on this run: the three-run ranges are in progress.md; the book quotes ranges as samples from one machine and makes no claim about a request. The hook is about 3x the no-context loop here (not the plan's about 4x); the book gives no ratio. `impl.mts` became the `impl` mode of `cost.mts`. The `request-log.mts` ids come from `randomUUID`, so its saved outputs differ per run by a 4-hex suffix and the probe diffs them after normalising it.

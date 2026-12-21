@@ -1,0 +1,12 @@
+$ for m in none run get hook; do env -u NODE_OPTIONS node examples/4.6/cost.mts $m; done
+none  184 ns per call
+run   483 ns per call
+get   566 ns per call
+hook  570 ns per call
+$ for m in run get; do env -u NODE_OPTIONS node \
+  --no-async-context-frame examples/4.6/cost.mts $m; done
+run   1262 ns per call
+get   1549 ns per call
+$ for f in "" --no-async-context-frame; do node $f examples/4.6/cost.mts impl; done
+implementation: node:internal/async_local_storage/async_context_frame
+implementation: node:internal/async_local_storage/async_hooks

@@ -1,0 +1,9 @@
+$ node examples/4.6/request-log.mts context
+[A-6061] A started
+[B-54b1] B started
+[A-6061] order loaded
+[B-54b1] order loaded
+[A-6061] stock reserved
+[A-6061] A finished
+[B-54b1] stock reserved
+[B-54b1] B finished
