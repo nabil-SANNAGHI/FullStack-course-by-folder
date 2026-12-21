@@ -1,17 +1,18 @@
 // file: examples/4.8/build-section.mjs
-// Builds book/04-nodejs/4.8.05-structured-logging.md from
-// examples/4.8/templates/4.8.05-structured-logging.md. Source files and output blocks
+// Builds the 4.8 sections listed in `names` (book/04-nodejs/<name>) from
+// examples/4.8/templates/<name>. Source files and output blocks
 // are copied from saved files, so the book equals the files. Edit the template.
 // Usage (repository root): node examples/4.8/build-section.mjs [--check]
 // Directives: @@generated@@, @@code <lang> <path>@@, @@text <path>@@.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const name = "4.8.05-structured-logging.md";
-const template = `examples/4.8/templates/${name}`;
-const target = `book/04-nodejs/${name}`;
+const names = ["4.8.05-structured-logging.md", "4.8.06-correlation.md"];
 const read = (path) => readFileSync(path, "utf8").replace(/\n$/, "");
 const fence = (lang, body) => `\`\`\`${lang}\n${body}\n\`\`\``;
 
+function build(name) {
+const template = `examples/4.8/templates/${name}`;
+const target = `book/04-nodejs/${name}`;
 const out = [];
 for (const line of readFileSync(template, "utf8").split("\n")) {
   let m;
@@ -27,3 +28,5 @@ if (process.argv.includes("--check")) {
   console.log(same ? `equal: ${target}` : `DIFFERS: ${target}`);
   if (!same) process.exitCode = 1;
 } else writeFileSync(target, text);
+}
+for (const name of names) build(name);

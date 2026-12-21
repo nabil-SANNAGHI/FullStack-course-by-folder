@@ -1,0 +1,20 @@
+node v26.14.0
+$ node examples/4.8/log-correlation.mts
+{"level":"info","msg":"server starting"}
+{"level":"info","msg":"connection"}
+{"level":"info","msg":"order received","requestId":"A1","path":"/slow"}
+{"level":"info","msg":"body end"}
+{"level":"info","msg":"body end (bound)","requestId":"A1"}
+{"level":"info","msg":"connection"}
+{"level":"info","msg":"order received","requestId":"B2","path":"/fast"}
+{"level":"info","msg":"body end"}
+{"level":"info","msg":"body end (bound)","requestId":"B2"}
+{"level":"warn","msg":"stock low","requestId":"B2"}
+{"level":"info","msg":"access","requestId":"B2","status":200}
+{"level":"info","msg":"order received","requestId":"<uuid>","path":"/fast"}
+{"level":"info","msg":"body end"}
+{"level":"info","msg":"body end (bound)","requestId":"<uuid>"}
+{"level":"warn","msg":"stock low","requestId":"<uuid>"}
+{"level":"info","msg":"access","requestId":"<uuid>","status":200}
+{"level":"warn","msg":"stock low","requestId":"A1"}
+{"level":"info","msg":"access","requestId":"A1","status":200}
