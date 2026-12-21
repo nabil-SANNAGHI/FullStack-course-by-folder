@@ -1,0 +1,4 @@
+glob    : [ 'a.ndjson', 'sub/c.ndjson' ]
+readdir : [ 'a.ndjson', 'b.json', 'sub' ]
+recursive: [ 'a.ndjson', 'b.json', 'sub', 'sub/c.ndjson' ]
+types   : [ 'a.ndjson', 'b.json', 'sub/' ]

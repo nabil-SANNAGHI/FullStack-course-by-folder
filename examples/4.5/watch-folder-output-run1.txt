@@ -1,0 +1,8 @@
+watching the folder:
+  append: change:orders.ndjson
+  replace: rename:orders.ndjson.tmp
+  replace: change:orders.ndjson.tmp
+  replace: rename:orders.ndjson.tmp
+  replace: rename:orders.ndjson
+  append again: change:orders.ndjson
+iterator ended with AbortError
