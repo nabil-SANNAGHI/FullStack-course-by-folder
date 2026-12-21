@@ -1,0 +1,14 @@
+node v26.14.0
+$ node --test server/test/atomic-write.test.mts server/test/ndjson.test.mts
+✔ new and replaced content arrive whole and leave no temporary
+✔ the mode option is the mode the umask allows
+✔ a failure before the rename keeps the old file, no temp
+✔ a missing folder rejects ENOENT and creates nothing
+✔ a process killed before the rename leaves the old file
+✔ a euro sign cut by a 64 KiB chunk comes through whole
+✔ any two-piece cut of the bytes gives the same lines
+✔ CRLF loses its carriage return and a bare one stays
+✔ the cap stops one long line, not many short ones
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
