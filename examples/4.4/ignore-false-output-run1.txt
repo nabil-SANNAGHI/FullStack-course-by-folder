@@ -1,0 +1,7 @@
+NODE_OPTIONS ""
+ignoring false:
+  chunks that reached the sink after the loop: 1
+  write() returned false 5000 times
+  peak writableLength 320000 KiB
+  arrayBuffers start 2.3 MiB, peak 312.6 MiB
+  finish, writableFinished true

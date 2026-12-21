@@ -9558,3 +9558,13 @@ Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
    throughput); widening it is exercise 5; no speed claim.
 7. `pipeline` is called in two explicit forms in the lab: the array-plus-options overload
    fails `tsc` for a union-typed array.
+
+## Section 4.4.4 (2026-12-21)
+
+1. The ignore/honour memory comparison runs in two processes (`ignore-false.mts` with
+   and without the argument `honour`): in one process the second run started with
+   312 MiB of `arrayBuffers` left from the first. The honouring peak is a sample (19.4
+   and 19.5 MiB in the saved runs; the plan had 19.4 and 19.3).
+2. Write after `end()` is shown on a fresh stream with `end()` then `write()`; after
+   `'finish'` the same write printed no `'error'` in the first draft run (not saved, not
+   quoted).
