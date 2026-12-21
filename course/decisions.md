@@ -9581,3 +9581,5 @@ Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
   handling.
 
 - 2026-12-21, Section 4.4.8: one example file `examples/4.4/abort-generators.mts` with five modes (abort, pre, stage, last, map). Plan fact 10's last-stage result is now taught as observed. The `pipeline([a, b], options)` tsc failure is stated in the text as a plan check, not re-run (no saved run); `addAbortSignal`, `compose` and `Duplex.from` are named as not run. Glossary row added: async generator stage.
+
+- 2026-12-21, Section 4.4.9: examples are `examples/4.4/gzip.mts` and `sources.mts` (plan: `misc.mts`/`life.mts`); the HTTP server uses port 0, so no port from 3631-3634 was needed. Not taught: missing-file `ENOENT`, the 200,000-byte POST read, `Writable.toWeb`/`Duplex.toWeb` runs (named, not run).

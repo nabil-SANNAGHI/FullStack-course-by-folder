@@ -1,0 +1,11 @@
+file Readable: true 65536
+req Readable: true
+res Writable: false
+res Stream: true
+res.write, res.end: function function
+body: xy
+toWeb: true
+web chunk a
+web chunk b
+node chunk hi
+node chunk  there

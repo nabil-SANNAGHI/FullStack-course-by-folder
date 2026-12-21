@@ -1,0 +1,4 @@
+gzip is a Transform: true
+bytes in 6000, out 53 magic 1f8b
+gunzip restored 6000
+bad input: Z_DATA_ERROR | incorrect header check
