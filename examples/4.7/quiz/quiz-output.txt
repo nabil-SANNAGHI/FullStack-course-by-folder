@@ -1,0 +1,7 @@
+$ node examples/4.7/quiz/quiz.mts
+missing: 404 false {"error":"no such order"}
+keepAlive agent: 4 requests, 1 connections
+agent false: 4 requests, 4 connections
+declared 4000, cap 1000 -> 413 too large
+write(100 bytes): true | write(100000 bytes): false
+hang with timeout 100: TimeoutError
