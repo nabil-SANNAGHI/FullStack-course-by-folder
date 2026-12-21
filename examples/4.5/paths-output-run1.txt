@@ -1,0 +1,19 @@
+join   : /data/x.json
+join   : /data/etc/passwd
+resolve: /etc/passwd
+relative: ../etc
+extname: .gz ""
+parse  : {
+  root: '/',
+  dir: '/data/orders',
+  base: 'a.json',
+  ext: '.json',
+  name: 'a'
+}
+filename: true
+dirname : true
+toURL  : file:///tmp/a%20b%231/x%25.json
+toPath : /data/a b/€.json
+toPath : /data/b
+error  : ERR_INVALID_URL_SCHEME
+error  : ERR_INVALID_FILE_URL_HOST
