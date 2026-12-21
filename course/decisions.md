@@ -9915,3 +9915,51 @@ and `connection` read no context without `bindContext`; `fetch` fires no
 (6) not run: proxies, HTTP/2, WebSocket, `431`, `ETIMEDOUT` on connect, `dns.resolve`,
 the reset race, `requestTimeout` alone, Windows and macOS, undici 8.14.1; (7) quote
 the templates, not the generated 4.7.15 and 4.7.16.
+
+## Chapter 4.8 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.8.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; configuration sources; validating configuration at
+   start; operational and programmer errors; structured logging; correlation; redaction; the
+   error-to-response mapping; where logs go; process-level failure; lab A (configuration and
+   logger); lab B (error mapping, process handlers, wiring); clinic; exercises; interview and
+   quiz; summary and key). Nine core sections. Budget 5,970 prose words (Part plan 6,400);
+   the answer-key prose is held to 900 (4.7.16 was planned at 850 and ended at 1,533).
+   Sections 4.8.13 to 4.8.16 are generated from templates with the 4.7 scripts copied into
+   `examples/4.8/` (4.7 review F-11).
+2. Deviations from the Part plan: the mapping gets its own section (4.7 deferred it by
+   name); `pino` is one comparison table in 4.8.5 from the npm README text (`npm view pino
+   readme`, version 10.4.0, not installed, no speed claim); the logger gets `flush()` (the
+   Part plan's 4.11 row flushes logs); the lab edits `http-server.mts`, `serve.mts`,
+   `package.json` (`dev:server`) and `.gitignore` (`.env`); `serve.mts`'s default port moves
+   from 3661 to 3671 (the config default).
+3. **Exit codes follow the book convention of 4.5.10 (0 done, 1 failed, 2 bad command line):
+   invalid configuration exits 2, an uncaught exception or unhandled rejection exits 1.** The
+   BSD `sysexits.h` values (70, 78) are named as the alternative, not adopted. The plan
+   author's prototype used 70 and 78 and is not the plan.
+4. Test counts: baseline 403 and 97 (re-run 2026-12-21); Lab A +18 = 421 (115); Lab B +19 =
+   440 (134). The scratch prototype reached 433 and 127 with 30 tests (feasibility only).
+5. Lab design: `loadConfig(env)` over a Zod object (digits-only strings piped to number
+   limits, because `z.coerce.number()` reads `""` as 0), `ConfigError` with names only;
+   `createLogger({ level, sink, now, base })` with an injected sink, `child`, `flush`,
+   redaction by key, `serializeError` with a cause chain, a fallback line instead of a throw;
+   `mapError` (`STATUS_BY_CODE ... satisfies Record<ErrorCode, number>`, an `AppError` 5xx shows
+   no message, a programmer error is 500 `INTERNAL` with no message, a client that left writes no
+   response and logs at `info`); `installProcessHandlers` over an injected target and `exit`
+   (log once, exit 1); the 4.7 `fail` function is replaced; `createOrderServer`'s `logger` is
+   optional and defaults to a silent logger so the 403 existing tests are unchanged.
+6. Tests assert statuses, ids, codes, counts, variable names and listener counts, never a
+   duration, a port or a message holding a value; every server test closes its server and
+   sockets in `t.after()` and carries `{ timeout: 30_000 }` (4.7 review F-1); the request-id
+   length bound gets its test (4.7 review F-4).
+7. Observed-only statements to flag "observed on 26.14.0": an unquoted `#` truncating a
+   value, a log-only handler exiting 0 (the docs agree), `process.exit` losing queued stdout
+   lines through a slow pipe, the pipe queue length, `styleText` returning plain text off a
+   TTY, `MaxListenersExceededWarning` having no `code`. Docs against run to print both: the
+   `--env-file` and `loadEnvFile` sentences on `NODE_OPTIONS` (not run).
+8. Ports 3671 to 3674 reserved; only 3671 is opened (`lab-b-demo.sh`). A slow reader is a
+   script with a fixed sleep, not `sleep 1; wc -l`. Memory and timing: counts only.
+9. Docs fetched as full `.json` pages (`cli`, `process`, `util`, `errors`, `console`);
+   `github.com`, `docs.libuv.org`, `nextjs.org`, `web.dev` blocked; the npm registry is reachable.

@@ -641,6 +641,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.7.15 Interview questions and self-check quiz (interview) -> 4.7.15-interview-quiz.md
   - 4.7.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.7.16-summary-answer-key.md
 - 4.8 Configuration, Logging & Error Strategy
+  - 4.8.1 Why this matters, objectives and prerequisites -> 4.8.01-why-this-matters.md
+  - 4.8.2 Configuration sources: `process.env`, `--env-file` and precedence (core) -> 4.8.02-config-sources.md
+  - 4.8.3 Validating configuration at start: a schema that fails fast (core) -> 4.8.03-config-validation.md
+  - 4.8.4 Operational errors, programmer errors and the error family (core) -> 4.8.04-error-kinds.md
+  - 4.8.5 Structured logging: JSON lines, levels and fields (core) -> 4.8.05-structured-logging.md
+  - 4.8.6 Correlation: the request id on every line (core) -> 4.8.06-correlation.md
+  - 4.8.7 Secrets in logs: redaction (core) -> 4.8.07-redaction.md
+  - 4.8.8 The error-to-response mapping (core) -> 4.8.08-error-mapping.md
+  - 4.8.9 Where logs go: stdout, a slow reader and the cost (core) -> 4.8.09-log-output.md
+  - 4.8.10 When the process itself fails: handlers, warnings and exit codes (core) -> 4.8.10-process-failure.md
+  - 4.8.11 Guided lab A: configuration and a logger (guided lab) -> 4.8.11-lab-config-logger.md
+  - 4.8.12 Guided lab B: error mapping, process handlers and the wiring (guided lab) -> 4.8.12-lab-errors-wiring.md
+  - 4.8.13 Common mistakes and debugging clinic (debugging clinic) -> 4.8.13-common-mistakes.md
+  - 4.8.14 Exercises (exercises) -> 4.8.14-exercises.md
+  - 4.8.15 Interview questions and self-check quiz (interview) -> 4.8.15-interview-quiz.md
+  - 4.8.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.8.16-summary-answer-key.md
 - 4.9 Child Processes, Clustering & Scaling a Node Process
 - 4.10 Diagnostics: Profiling, Heap Snapshots & Memory Leaks
 - 4.11 Graceful Shutdown, Health Checks & Running in Containers
