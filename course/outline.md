@@ -624,6 +624,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.6.15 Interview questions and self-check quiz (interview) -> 4.6.15-interview-quiz.md
   - 4.6.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.6.16-summary-answer-key.md
 - 4.7 HTTP, Networking & the Fetch API
+  - 4.7.1 Why this matters, objectives and prerequisites -> 4.7.01-why-this-matters.md
+  - 4.7.2 Sockets: `node:net`, ports and bytes that are not messages (core) -> 4.7.02-sockets-net.md
+  - 4.7.3 `http.createServer`: a request and a response are streams (core) -> 4.7.03-http-server.md
+  - 4.7.4 Reading a request body: size caps and `413` (core) -> 4.7.04-body-caps.md
+  - 4.7.5 Writing a response: backpressure over a socket and the client that leaves (core) -> 4.7.05-backpressure-disconnect.md
+  - 4.7.6 Server timeouts: `headersTimeout`, `requestTimeout`, `keepAliveTimeout` (core) -> 4.7.06-server-timeouts.md
+  - 4.7.7 Keep-alive, `http.Agent` and closing a server (core) -> 4.7.07-keepalive-agent.md
+  - 4.7.8 `fetch`: undici, bodies, redirects and deadlines (core) -> 4.7.08-fetch.md
+  - 4.7.9 Names, certificates and connection errors (core) -> 4.7.09-dns-tls-errors.md
+  - 4.7.10 The request context across a real server (core) -> 4.7.10-context-http.md
+  - 4.7.11 Guided lab A: the order HTTP server (guided lab) -> 4.7.11-lab-http-server.md
+  - 4.7.12 Guided lab B: an API client with a deadline, retry and the request id (guided lab) -> 4.7.12-lab-api-client.md
+  - 4.7.13 Common mistakes and debugging clinic (debugging clinic) -> 4.7.13-common-mistakes.md
+  - 4.7.14 Exercises (exercises) -> 4.7.14-exercises.md
+  - 4.7.15 Interview questions and self-check quiz (interview) -> 4.7.15-interview-quiz.md
+  - 4.7.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.7.16-summary-answer-key.md
 - 4.8 Configuration, Logging & Error Strategy
 - 4.9 Child Processes, Clustering & Scaling a Node Process
 - 4.10 Diagnostics: Profiling, Heap Snapshots & Memory Leaks

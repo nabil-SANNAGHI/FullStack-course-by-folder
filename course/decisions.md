@@ -9795,3 +9795,58 @@ delegation, each following the review's recommendation:
    its old wording as history).
 8. `probe-leakmem-load.sh` (new, one saved run): 6 of 30 `off` runs printed 17 to 77 MiB
    under eight busy loops, so 4.6.4 says the 1 MiB is a sample.
+
+## Chapter 4.7 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.7.md` (approved automatically). Decisions:
+
+1. Section list: 16 sections (why; sockets and `node:net`; `http.createServer`; request body
+   caps and `413`; response backpressure and the client that leaves; server timeouts;
+   keep-alive, `http.Agent` and closing; `fetch`; names, certificates and connection errors;
+   the request context across a real server; lab A (the HTTP server); lab B (the API client);
+   clinic; exercises; interview and quiz; summary and key). Nine core sections. Budget 5,900
+   prose words (Part plan 6,400); the answer key is planned at 850 because the 4.4 to 4.6
+   review fixes grew each chapter by 500 to 900 words (4.6: 5,833 first draft, 6,471 final).
+2. Deviations from the Part plan: no `GET /orders` list route (the 4.5 store has `get` by
+   ref and no iteration; editing it would break the printed 4.5.12 blocks), so the lab has
+   `GET /orders/:ref` and the export streams the raw NDJSON log (superseded lines
+   included) with `createReadStream`; `retry` is imported as `#lib/retry.mts` because the
+   core's `index.mts` exports none (the package `imports` map resolves under `tsc -p
+   server`, `tsx` and `node --test`); TLS gets one run and one glossary row although the
+   Part plan says "named only"; `/health` stays a placeholder (4.11 owns it); proxies, HTTP/2,
+   WebSocket and `EventSource` are named in one sentence each.
+3. Test counts: baseline 381 (re-run in the scratch copy, 15.6 s); Lab A +12 (body 4, server
+   8) = 393; Lab B +7 (client) = 400 (prototype: 400 of 400 twice, typecheck 0, `node
+   --test server/test/` 94); the lab edits `package.json` (a `dev:server` script) and
+   `.gitignore` only.
+4. Lab design: `readBody` checks the declared length and the counted bytes, the `413` carries
+   `Connection: close`; the request id from a header is accepted only if it matches `^[\w.-]{1,64}$`
+   and is used for logs, never for access; `createOrderServer` passes `headersTimeout`,
+   `requestTimeout`, `keepAliveTimeout` and `connectionsCheckingInterval` explicitly (the
+   interval is a test knob: the default 30,000 ms made the prototype's slow-head test wait
+   30 s); the client puts one `AbortSignal.timeout` on each try, joins the caller's signal with
+   `AbortSignal.any`, reads every reply, never retries a caller's abort or a 4xx, and retries a
+   `POST` only because the store is last-write-wins by ref.
+5. Observed on 26.14.0 and not in the docs pages read (each says "observed"): the `fetch`
+   connection counts (2, or 1 with a 5 ms pause, for five sequential requests); the
+   cross-origin redirect dropping `Authorization`; `fetch` firing no `http.client.*`
+   channel; the request's `'end'` listener running outside the request's context; `enterWith` in
+   a handler leaking to the next keep-alive request only under `--no-async-context-frame`;
+   the slow-body request reaching the handler before the `408`; the `clientError` hang; the
+   partial file of a capped upload; the `lookup` position behind a busy pool. **Docs
+   against run, both printed, no side picked**: the `keepAliveTimeout` default (65000 in the
+   `createServer` option text, 5000 in the property text; the run printed 5000) and "without
+   forwarding the request to the request listener" (true for slow headers, not for a slow
+   body).
+6. Term amendments: the Part plan's first row is split (`socket; node:net` and `listen; port 0;
+   EADDRINUSE` in 4.7.2, `node:http server` in 4.7.3), the timeouts row is split (`server
+   timeouts` in 4.7.6, `keep-alive; http.Agent` in 4.7.7); added rows `request body cap
+   (413)`, `TLS; certificate; certificate authority (CA)` and `connection error codes`; `fetch`,
+   `Request`, `Response`, `Headers` and the timeout rule are one row; 10 glossary rows.
+7. The docs for this chapter are fetched as the full `.json` pages; the converter must walk
+   `options` lists (the `createServer` defaults sit there). Blocked by the egress proxy:
+   `fetch.spec.whatwg.org`, `undici.nodejs.org`, `www.rfc-editor.org` (MDN is reachable).
+8. Ports 3661 to 3664 reserved; only 3661 is opened (the lab A demo, `serve.mts`); every
+   other server uses port 0. Memory probes run with `env -u NODE_OPTIONS`. Servers a script
+   starts in the background are started without `setsid` and killed by pid (a `setsid`
+   wrapper made `$!` the wrapper's pid and left the real process running).
