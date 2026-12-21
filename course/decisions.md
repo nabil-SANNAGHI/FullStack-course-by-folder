@@ -9963,3 +9963,15 @@ Decisions:
    script with a fixed sleep, not `sleep 1; wc -l`. Memory and timing: counts only.
 9. Docs fetched as full `.json` pages (`cli`, `process`, `util`, `errors`, `console`);
    `github.com`, `docs.libuv.org`, `nextjs.org`, `web.dev` blocked; the npm registry is reachable.
+
+## Section 4.8.1 (2026-12-21)
+
+1. The chapter's `::: version` box holds the pinned tool versions and the one fact this
+   chapter's text leans on from the start (`--env-file`, `process.loadEnvFile` and
+   `util.parseEnv` stable since v24.10.0 and v22.21.0). The plan listed ten more
+   version facts for the box; with the 170-word target they are recorded in
+   `course/versions.md` (re-read from the docs by `examples/4.8/probe-docs.sh`) and each
+   section that teaches one flags it with its own `::: version` callout.
+2. The `::: version` box does not name Linux or root (4.7 did not either); the probe
+   output has both. The plan's 4.8.1 sentence on `--env-file`'s stability is exact: the
+   docs give no stability field, only the "no longer experimental" change entry.

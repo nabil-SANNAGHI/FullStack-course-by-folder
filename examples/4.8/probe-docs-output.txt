@@ -1,0 +1,21 @@
+$ bash examples/4.8/probe-docs.sh
+--env-file | added v20.6.0 | changed v24.10.0, v22.21.0: The `--env-file` flag is no
+    longer experimental. | changed v21.7.0, v20.12.0: Add support to multi-line
+    values.
+--env-file-if-exists | added v22.9.0 | changed v24.10.0, v22.21.0: The
+    `--env-file-if-exists` flag is no longer experimental.
+process.loadEnvFile | added v21.7.0, v20.12.0 | changed v24.10.0, v22.21.0: This API
+    is no longer experimental.
+util.parseEnv | added v21.7.0, v20.12.0 | changed v24.10.0, v22.21.0: This API is no
+    longer experimental.
+process.env | added v0.1.27 | changed v11.14.0: Worker threads will now use a copy of
+    the parent thread's `process.env` by default, configurable through the `env`
+    option of the `Worker` constructor. | changed v10.0.0: Implicit conversion of
+    variable value to string is deprecated.
+process.addUncaughtExceptionCaptureCallback | added v25.9.0 | stability 1 Experimental
+--process-timeout | added v26.11.0 | stability 1.1 Active development
+util.styleText | added v21.7.0, v20.12.0 | changed v26.1.0: Add support for
+    hexadecimal colors. | changed v24.2.0, v22.17.0: Added the `'none'` format as a
+    non-op format. | changed v23.5.0, v22.13.0: styleText is now stable. | changed
+    v22.8.0, v20.18.0: Respect isTTY and environment variables such as NO_COLOR,
+    NODE_DISABLE_COLORS, and FORCE_COLOR.

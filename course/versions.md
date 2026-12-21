@@ -354,3 +354,32 @@ v22.21.0 (not run); the built-in HTTP `diagnostics_channel` channels Stability 1
 Taken from the chapter plan, not re-read by the 4.7.1 writer (the sections that teach them
 re-read before quoting): the agent default change v19.0.0 and `server.close()` closing idle
 connections since v19.0.0 (`http.json`).
+
+## Runtime facts checked locally (Chapter 4.8, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.8/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0):
+`node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15, zod 4.6.7 (read
+from `acme-orders/node_modules/zod/package.json`; `npm view zod version` printed 4.6.7).
+`pino` 10.4.0 is the Part plan's row (`npm view pino version`, 2026-12-21 plan run); it
+is not installed.
+
+Docs rows re-read 2026-12-21 from the full v26.x `.json` pages (`cli`, `process`, `util`)
+by `examples/4.8/probe-docs.sh` (two runs, identical):
+
+- `--env-file` added v20.6.0, multi-line values v21.7.0 and v20.12.0, "no longer
+  experimental" v24.10.0 and v22.21.0; `--env-file-if-exists` added v22.9.0, no longer
+  experimental v24.10.0 and v22.21.0. The entries carry no `stability` field.
+- `process.loadEnvFile` and `util.parseEnv` added v21.7.0 and v20.12.0, no longer
+  experimental v24.10.0 and v22.21.0.
+- `process.env`: implicit conversion of a value to a string deprecated v10.0.0; worker
+  threads get a copy of the parent's `process.env` since v11.14.0.
+- `process.addUncaughtExceptionCaptureCallback` added v25.9.0, Stability 1
+  (Experimental); `process.setUncaughtExceptionCaptureCallback` changed v25.9.0.
+- `--process-timeout` added v26.11.0, Stability 1.1 (Active development).
+- `util.styleText` stable v23.5.0 and v22.13.0, `'none'` format v24.2.0 and v22.17.0,
+  hexadecimal colours v26.1.0.
+
+Taken from the chapter plan, not re-read by the 4.8.1 writer (the sections that teach them
+re-read before quoting): the `uncaughtException` `origin` argument (v12.0.0 and v10.17.0
+in the docs; the plan said v12.0.0), `--unhandled-rejections` default `throw` since
+v15.0.0, `util.debuglog` v0.11.3 and `debuglog().enabled` v14.9.0, the exit-code table.
