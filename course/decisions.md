@@ -9358,3 +9358,56 @@ Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
 5. The cursor test also covers a non-canonical spelling (same bytes, other last character), so all four checks are reached (the plan's list never reached check 2). Ten damaged inputs; the four prints are saved in the probe.
 6. Test count 329 (323 + 3 + 3), confirmed; `node --test server/test/` runs 23 tests (the server directory only).
 
+
+## 2026-12-21 Section 4.3.12 (exercises): layout and what 4.3.14 must say
+
+Layout as 4.2.13: starters in `examples/4.3/exercises/ex-NAME/` with `check-NAME.mjs`
+(`SOLUTION=1` switches to `examples/4.3/solutions/ex-NAME/`), `run-all.sh [solutions]`.
+Saved outputs, each run twice and byte-identical (nothing varies): `examples/4.3/
+exercises-output.txt` (+ `-run1`, starters then solutions) and `examples/4.3/solutions/
+solutions-output.txt` (+ `-run1`). All six starters FAIL (`exit 1`) and all six solutions
+PASS (`exit 0`). Deviations from the plan: ex-base64url uses `-__-AQ` and `-_9-AQ`;
+ex-chunks uses the 19-byte text `Zoë pays 5€ 🙂` and both decoders; exercises 3, 5 and 6
+carry a reduced codec copy (`codec.mts`, `codec.test.mts`: no currency, `encode(order)`
+and `decode(bytes)` returning `{ orders, consumed }`, 3 base tests) because examples
+cannot import acme-orders. The checksum covers the body bytes before it and sits at the
+end of the body (the length prefix counts it); the length prefix is not covered.
+
+Answer-key content for 4.3.14 (quote `examples/4.3/exercises-output.txt` for starter
+failures and `examples/4.3/solutions/solutions-output.txt` for passes):
+
+- ex-u16 (4.3.5): `writeUInt16BE`/`LE` and `readUInt16BE`/`LE` chosen by `order`; explain
+  that the same number has two byte orders, network formats here use big endian, and
+  reading with the wrong order gives 513 for the bytes `01 02` (258 read correctly);
+  writes outside 0 to 65535 throw `RangeError`. Quote `BE: 0102`, `LE: 0201`,
+  `BE bytes read as LE: 513`, `PASS: u16 written and read in both orders`.
+- ex-base64url (4.3.4): `original: fbfffe01`, `changed: fbff7e01`. Explain: one
+  character holds six bits and does not align with bytes; `_` is 63 (`111111`) and `9` is 61
+  (`111101`); the differing bit is the top bit of the third byte, so `fe` becomes `7e`; a
+  changed character can touch two bytes, and a character outside the alphabet is skipped
+  (the decoder does not throw, 4.3.4), which shifts all later bytes. Quote the starter's
+  `explanation words: 0` failure and the solution's `PASS`.
+- ex-flags (4.3.9): flags byte after the version (`0000000801050341` + `2d310000` for id
+  `A-1`, flags 5, no lines); `writeUInt8` throws `RangeError` at 256; the reader needs
+  `need(3)`; body size grows by 1. Quote starter `your tests: 3 pass, 0 fail` with
+  `FAIL at least 5 tests pass`, solution `your tests: 5 pass, 0 fail`, `PASS: flags field
+  added and tested`. Remind: apply the same edit to `order-frame.mts` and its byte test.
+- ex-chunks (4.3.4): `StringDecoder` `write` then `end`; `TextDecoder.decode(chunk,
+  { stream: true })` then a final `decode`. Quote starter `viaChunks: 14 of 20 offsets give
+  the same text, wrong at 3,12,13,16,17,18` (the same for `viaTextDecoder`) and solution
+  `20 of 20 offsets give the same text` for both. Explain: offsets 3, 12, 13, 16, 17 and 18
+  fall inside the two-byte `ë`... (check: offset 3 is inside `ë`, 12 and 13 inside `€`,
+  16 to 18 inside `🙂`); the naive decode turns each half into U+FFFD.
+- ex-u64 (4.3.5): `writeBigUInt64BE`/`readBigUInt64BE`, type `bigint`, line size
+  `4 + 8` after the sku, `need(skuBytes + 12)`; `Number` would round above 2 ** 53 (4.3.5:
+  `2n ** 63n + 5n`); `2n ** 64n` throws `RangeError`. Quote starter three `FAIL` lines
+  and solution `ok   2n ** 63n + 5n is 8 bytes on the wire`, `your tests: 5 pass, 0 fail`.
+  Note the tests had to change from `4999` to `4999n`.
+- ex-checksum (4.3.7): `byteSum` modulo 2 ** 32 appended as the last four body bytes;
+  decoder compares before parsing and throws `FrameError("checksum mismatch")`. Quote
+  starter `flipped bits rejected: 40 of 152` (only structural errors) and solution
+  `flipped bits rejected: 184 of 184`. What it does and does not protect (quote both):
+  `two characters swapped: accepted as A-21` (a sum ignores order and equal-sum edits) and
+  `length prefix flipped: 0 orders, consumed 0 of 27` (the prefix is outside the sum, so
+  a longer length stalls silently); it detects accidental corruption, not tampering, and
+  hashes and MACs belong to Part 08.

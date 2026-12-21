@@ -1,0 +1,2 @@
+# Write two lines in the program's own format, for example "original: 00ff".
+# Then explain in explanation.txt why one changed character changes the bytes.

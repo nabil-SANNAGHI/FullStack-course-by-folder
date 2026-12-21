@@ -1,0 +1,52 @@
+node v26.14.0
+=== solutions
+$ node examples/4.3/exercises/ex-u16/check-u16.mjs
+ok   0x0102 BE is 0102
+ok   0x0102 LE is 0201
+ok   0xabcd LE is cdab
+ok   read BE 0102 is 258
+ok   read LE 0102 is 513
+ok   65536 is refused with a RangeError
+  | BE: 0102
+  | LE: 0201
+  | BE bytes read as LE: 513
+PASS: u16 written and read in both orders
+exit 0
+$ node examples/4.3/exercises/ex-base64url/check-base64url.mjs
+predicted: original: fbfffe01 | changed: fbff7e01
+actual:    original: fbfffe01 | changed: fbff7e01
+explanation words: 88
+PASS: prediction matches and an explanation is written
+exit 0
+$ node examples/4.3/exercises/ex-flags/check-flags.mjs
+ok   flags byte sits after the version
+ok   flags 255 survive a round trip
+ok   flags 256 is a RangeError
+your tests: 5 pass, 0 fail
+ok   at least 5 tests pass and none fail
+PASS: flags field added and tested
+exit 0
+$ node examples/4.3/exercises/ex-chunks/check-chunks.mjs
+viaChunks: 20 of 20 offsets give the same text
+viaTextDecoder: 20 of 20 offsets give the same text
+PASS: same string at every split offset
+exit 0
+$ node examples/4.3/exercises/ex-u64/check-u64.mjs
+ok   2n ** 63n + 5n is 8 bytes on the wire
+ok   it comes back exact, as a bigint
+ok   2n ** 64n is a RangeError
+your tests: 5 pass, 0 fail
+ok   at least 3 tests pass and none fail
+PASS: price is a u64 bigint and the tests still pass
+exit 0
+$ node examples/4.3/exercises/ex-checksum/check-checksum.mjs
+ok   a clean frame round-trips
+ok   last 4 bytes are the byte sum of the body
+flipped bits rejected: 184 of 184
+ok   every flipped bit after the length prefix is rejected
+two characters swapped: accepted as A-21
+length prefix flipped: 0 orders, consumed 0 of 27
+your tests: 4 pass, 0 fail
+ok   at least 4 tests pass and none fail
+PASS: a flipped bit in the body is rejected
+exit 0
