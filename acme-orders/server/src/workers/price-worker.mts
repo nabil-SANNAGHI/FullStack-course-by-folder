@@ -1,12 +1,19 @@
 // file: acme-orders/server/src/workers/price-worker.mts
-// A worker thread: prices batches of orders with the core's pricer.
+// A worker thread: prices batches of orders with the core's pricer. A job is either
+// arrays of lines (cloned in) or one binary frame (transferred in, Section 4.3.10).
 import { parentPort, workerData } from "node:worker_threads";
 import { createPricer } from "acme-orders";
 import type { PricedLine, PricingPolicy } from "acme-orders";
+import { FrameError, decodeOrders } from "../codec/order-frame.mts";
 
 export interface PriceRequest {
   readonly id: number;
   readonly orders: readonly (readonly PricedLine[])[];
+}
+
+export interface FrameRequest {
+  readonly id: number;
+  readonly frame: ArrayBuffer; // an ArrayBuffer, not a Buffer: that is what arrives
 }
 
 export type PriceReply =
@@ -23,10 +30,20 @@ const price = createPricer(workerData as PricingPolicy, {
   log: () => {},
 });
 
-port.on("message", (request: PriceRequest) => {
+type Batch = readonly (readonly PricedLine[])[];
+
+function linesOf(request: PriceRequest | FrameRequest): Batch {
+  if (!("frame" in request)) return request.orders;
+  const { orders, consumed } = decodeOrders(new Uint8Array(request.frame));
+  if (consumed !== request.frame.byteLength) throw new FrameError("frame ends early");
+  return orders.map((order) => order.lines);
+}
+
+port.on("message", (request: PriceRequest | FrameRequest) => {
   try {
-    const totals = new Float64Array(request.orders.length);
-    request.orders.forEach((lines, i) => {
+    const batch = linesOf(request);
+    const totals = new Float64Array(batch.length);
+    batch.forEach((lines, i) => {
       totals[i] = price(lines).total.amountMinor;
     });
     const reply: PriceReply = { id: request.id, totals };
