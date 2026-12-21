@@ -1,0 +1,29 @@
+v26.14.0
+== npm run typecheck
+exit 0
+== the four new tests
+✔ any batch size gives the same text as the core in one call
+✔ gzip output starts with 1f8b and unzips to the same text
+✔ a stalled writer holds the source at one batch until aborted
+✔ an error in the source rejects the export and destroys the sink
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+== npm test
+ℹ tests 333
+ℹ pass 333
+ℹ fail 0
+== node --test server/test/
+ℹ tests 27
+ℹ pass 27
+ℹ fail 0
+== stalled writer: orders pulled from the source
+after first write + 100 turns: pulled 10 writes 1
+100 turns later: pulled 10 writes 1
+rejected: AbortError
+stalled.destroyed true
+== the demo (env -u NODE_OPTIONS), two rounds
+memory: 200000 orders, 5088931 bytes, peak 127 MiB, 1075 ms
+stream: 200000 orders, 5088931 bytes, peak 29 MiB, 1034 ms
+memory: 200000 orders, 5088931 bytes, peak 124 MiB, 1049 ms
+stream: 200000 orders, 5088931 bytes, peak 29 MiB, 1040 ms
