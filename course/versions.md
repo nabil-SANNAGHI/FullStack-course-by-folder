@@ -249,3 +249,20 @@ that. Output saved in `examples/3.11/versions-output.txt`.
   entries for these constants were not read.
 - The docs say the pool serves `allocUnsafe`, `from(array)`, `from(string)` and `concat`
   only for sizes below `Buffer.poolSize >>> 1`, and never `alloc` (same page; not run here).
+
+## Runtime facts checked locally (Chapter 4.4, 2026-12-21, Node.js 26.14.0)
+
+- `stream.getDefaultHighWaterMark(false)` printed 65536 and `(true)` printed 16
+  (`node -p "require('node:stream').getDefaultHighWaterMark(false)"`,
+  `examples/4.4/probe-versions.sh`, two runs). The docs page
+  https://nodejs.org/api/stream.html (v26.15.1, re-fetched with curl by the 4.4.1 writer)
+  says: 16 for `objectMode`; for byte streams 65536 (64 KiB) on non-Windows platforms and
+  16384 (16 KiB) on Windows; the History entry "v22.0.0 bump default highWaterMark" is on
+  `getDefaultHighWaterMark` and on the `Readable` and `Writable` constructors. Windows not
+  run here.
+- `readable.read()` History on the same page: "v26.0.0: when called without a size
+  argument, `readable.read()` now returns one buffered chunk per call instead of draining
+  the entire internal buffer" (read; run in Section 4.4.3).
+- From the 4.4 plan's docs reading, not re-fetched here: `Readable.toWeb`/`fromWeb` and
+  `compose` marked stable in v24.0.0 and v22.17.0; `readable.map` and `filter` are
+  Stability 1 - Experimental.
