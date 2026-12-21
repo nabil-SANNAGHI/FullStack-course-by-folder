@@ -9658,3 +9658,10 @@ Plan: `course/plans/chapter-4.5.md` (approved automatically). Decisions:
   side is picked. Section 4.5.3 repeats it with `handles.mts`.
 - Prerequisites list only sections the chapter uses; 4.1.4 and 4.2.3 are the plan's
   `readFile`-in-the-pool and pool references.
+
+- 2026-12-21 (4.5.3): The `break` leak probe needs a multi-chunk file: on a 3-line file the
+  `readline` input had already ended, so `input.destroyed` was `true` and the delta 0
+  (a confound). `examples/4.5/leak-loops.mts` writes about 550 KB; the plan's result
+  (readline `break` leaves the input and one descriptor open until `input.destroy()`)
+  reproduced. The gc example's 251-character error line is folded with `fold -s -w 88`
+  in the printed command; the fd in it was 21 (plan 20) because of the pipe (an inference).

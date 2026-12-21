@@ -1,0 +1,5 @@
+mode emfile, fresh process: 21 descriptors
+openSync failed after 236: EMFILE open
+all closed: 21
+open() rejected after 236: EMFILE
+all closed: 21
