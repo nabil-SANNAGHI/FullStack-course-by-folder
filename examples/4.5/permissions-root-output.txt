@@ -1,0 +1,3 @@
+uid: 0
+open: ok
+access R_OK: ok
