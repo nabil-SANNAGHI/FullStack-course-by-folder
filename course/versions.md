@@ -326,3 +326,31 @@ stable", `boundedChannel` added v26.1.0, Stability 1.
 Taken from the chapter plan, not re-read by the 4.6.1 writer (the sections that teach them
 re-read before quoting): `bind` and `snapshot` stable v23.11.0 and v22.15.0; `events.on`
 options `close`, `highWaterMark`, `lowWaterMark`; `events.once` `signal` v15.0.0.
+
+## Runtime facts checked locally (Chapter 4.7, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.7/probe-versions.sh` (two runs, identical; Linux x86_64, 4 CPUs, uid 0):
+
+- `process.versions.undici` 8.12.4 (`node -p process.versions.undici`). `npm view undici
+  version` (8.14.1) is recorded in the Part plan; undici is not installed.
+- OpenSSL: `process.versions.openssl` is 3.5.9 (the runtime's own); `openssl version` (the
+  command the TLS example uses to make a certificate) is 3.0.13. They differ: say which.
+- Server defaults printed by `http.createServer()`: `headersTimeout` 60000, `requestTimeout`
+  300000, `keepAliveTimeout` 5000, `keepAliveTimeoutBuffer` 1000, `timeout` 0,
+  `connectionsCheckingInterval` 30000; `http.maxHeaderSize` 16384; the global agent:
+  `keepAlive` true, `maxSockets` Infinity, `maxFreeSockets` 256.
+- `typeof fetch` function, `typeof WebSocket` function, `typeof EventSource` undefined.
+
+Docs rows re-read 2026-12-21 from the full v26.x `.json` pages (they say v26.15.1):
+`message.signal` (`IncomingMessage`) added v26.1.0, changed v26.7.0 ("The signal is no
+longer aborted after the message completes normally."); the `createServer` option text says
+`keepAliveTimeout` **Default: 65000** while `server.keepAliveTimeout` says **Default:
+5000** (the run printed 5000: both are quoted, no side is picked);
+`server.keepAliveTimeoutBuffer` added v24.6.0 and v22.19.0 (default 1000); `fetch` added
+v17.5.0 and v16.15.0, "No longer experimental" v21.0.0; `WebSocket` no longer experimental
+v22.4.0; built-in proxy support (`NODE_USE_ENV_PROXY`) Stability 1.1, added v24.5.0 and
+v22.21.0 (not run); the built-in HTTP `diagnostics_channel` channels Stability 1.
+
+Taken from the chapter plan, not re-read by the 4.7.1 writer (the sections that teach them
+re-read before quoting): the agent default change v19.0.0 and `server.close()` closing idle
+connections since v19.0.0 (`http.json`).

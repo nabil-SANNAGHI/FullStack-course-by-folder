@@ -1,0 +1,24 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+platform Linux x86_64
+cpus 4
+uid 0
+undici 8.12.4
+openssl (runtime) 3.5.9
+openssl (command) OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+headersTimeout 60000
+requestTimeout 300000
+keepAliveTimeout 5000
+keepAliveTimeoutBuffer 1000
+timeout 0
+connectionsCheckingInterval 30000
+http.maxHeaderSize 16384
+globalAgent keepAlive true
+globalAgent maxSockets Infinity
+globalAgent maxFreeSockets 256
+typeof fetch function
+typeof WebSocket function
+typeof EventSource undefined

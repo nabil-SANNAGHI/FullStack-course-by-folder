@@ -9850,3 +9850,8 @@ Plan: `course/plans/chapter-4.7.md` (approved automatically). Decisions:
    other server uses port 0. Memory probes run with `env -u NODE_OPTIONS`. Servers a script
    starts in the background are started without `setsid` and killed by pid (a `setsid`
    wrapper made `$!` the wrapper's pid and left the real process running).
+9. 2026-12-21 (4.7.1): `process.versions.openssl` is 3.5.9 and the `openssl` command is
+   3.0.13; the TLS section (4.7.9) says which one made the certificate and which one the
+   runtime uses. The 4.7.1 version box keeps to the 187-word ceiling: the `req.signal`,
+   `fetch` and `keepAliveTimeout` facts stay in it; `keepAliveTimeoutBuffer` (4.7.6), the
+   proxy variables (4.7.8) and the HTTP channels (4.7.10) are flagged where taught.
