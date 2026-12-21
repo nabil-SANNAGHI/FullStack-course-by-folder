@@ -8,7 +8,7 @@ echo "-- case a"
 timeout 20 node $C/a-broken.mts
 timeout 20 node $C/a-fixed.mts
 echo "-- case b (a fresh process per size)"
-for n in 2000 10000; do
+for n in 2000 4000 8000 10000; do
   timeout 120 env -u NODE_OPTIONS node $C/b-broken.mts $n
   timeout 20 env -u NODE_OPTIONS node $C/b-fixed.mts $n
 done

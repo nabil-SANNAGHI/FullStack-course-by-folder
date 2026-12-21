@@ -58,15 +58,15 @@ exit 0
      18 pass
 == the demo
 cores 4, workers 4, orders 400000
-round 1: run (clone)      1041 ms, sum 1620000000
-round 1: encode 80 frames 190 ms, 11888890 bytes
-round 1: runFrame (move) 996 ms, sum 1620000000
+round 1: run (clone)      1118 ms, sum 1620000000
+round 1: encode 80 frames 185 ms, 11888890 bytes
+round 1: runFrame (move) 942 ms, sum 1620000000
 round 1: sums equal true
-round 2: run (clone)      928 ms, sum 1620000000
-round 2: encode 80 frames 166 ms, 11888890 bytes
-round 2: runFrame (move) 965 ms, sum 1620000000
+round 2: run (clone)      957 ms, sum 1620000000
+round 2: encode 80 frames 153 ms, 11888890 bytes
+round 2: runFrame (move) 833 ms, sum 1620000000
 round 2: sums equal true
 one batch of 5000: JSON 453891 B, frame 138890 B
-JSON.stringify 1.24 ms, JSON.parse 3.47 ms
-frame encode 2.01 ms, structuredClone 3.48 ms
-postMessage of the arrays 1.39 ms, of the frame 0.03 ms
+JSON.stringify 1.22 ms, JSON.parse 2.97 ms
+frame encode 1.81 ms, structuredClone 3.21 ms
+postMessage of the arrays 1.35 ms, of the frame 0.03 ms

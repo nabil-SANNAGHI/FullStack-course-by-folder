@@ -11,5 +11,6 @@ re-encoded: 61efbfbd62efbfbd63 | original: 61ff62e28263
 fatal: ERR_ENCODING_INVALID_ENCODED_DATA The encoded data was not valid for encoding utf-8
 BOM default: 1 | ignoreBOM: 2 | toString: 2
 label latin1 -> windows-1252
+80 9f e9 | Buffer latin1: U+80 U+9f U+e9 | TextDecoder latin1: U+20ac U+178 U+e9
 Zoe bytes: 5a6fc3ab as latin1: ZoÃ«
 latin1 bytes: 5a6feb as utf8: "Zo�"

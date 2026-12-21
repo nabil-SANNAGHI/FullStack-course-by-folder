@@ -480,3 +480,55 @@ queued frame stays attached until sent." paragraph duplicates the test comment (
 1. F-4: may a one-sentence note be added to the closed 4.2.10? (Recommended: yes.)
 2. F-2: option (a), fix the lab decoder (recommended), or (b), keep it and warn.
 3. F-19: accept the clinic as the home of teaching step 7 for 4.3.3 to 4.3.8.
+
+## Resolution
+
+Fixed 2026-12-21 by the fix agent on `claude/part-04-nodejs`, Node.js 26.14.0 (`node -v`
+printed `v26.14.0`). Every finding was re-run first. Author decisions (delegated): a
+one-sentence note in 4.2.10 (F-4), the lab decoder fixed rather than warned about (F-2),
+and the clinic as the home of teaching step 7 (F-19). 31 fixed, 1 rejected in part (F-7:
+the Buffer page does carry the latin1 warning), none deferred. New saved runs, each twice
+(`-output.txt` and `-output-run1.txt`): `pool.mts` (copies), `probe-source.sh`
+(Node's `lib/buffer.js` lines), `decoder-cost.mts`, `probe-lab-a-tests.sh`; re-saved after
+their examples changed: `encodings`, `endian`, `frame-run`, the clinic probe (4,000 and
+8,000 chunks), `probe-lab-b` (codec changed, so the demo timings changed). Chapter prose
+is 6,977 words by `node scripts/word-count.mjs` (6,286 before; about 1,300 added, 600
+cut); 4.2 is 7,000. Every `// file:` block of 4.3.x is byte-identical to its file
+(script, 23 blocks; excerpts found in their files). Gates: `check-book` and `check-refs`
+pass, `npm run typecheck:examples` ok, acme-orders typecheck exit 0, `npm test` 329 pass,
+`node --test server/test/` 23 pass.
+
+| Finding | Status | Where | What was done |
+| --- | --- | --- | --- |
+| F-1 | fixed | 4.3.6, `pool.mts`, decoder comment, glossary | Re-run: `Buffer.from(keep)` 65,600 (two runs); `allocUnsafeSlow(1)` + `set` and `new Uint8Array(keep)` 1. Text and lab comment corrected ("copy: old bytes go"); the decoder copies with `new Uint8Array`. |
+| F-2 | fixed | `order-frame.mts`, 4.3.9 (Step 5), `decoder-cost.mts`, 4.3.11 | Decoder collects pieces, joins when `held >= need`, copies the remainder, fails for good after a bad frame. Re-measured: old pattern 78.4 and 77.3 ms (20,000 pushes), 153.1 and 190.8 ms (40,000); new 1.4, 3.1 to 3.6 ms, and 1,000,000 pushes 44.2 and 39.3 ms. Tests 3 and 5 got assertions; count unchanged. |
+| F-3 | fixed | 4.3.8 text and version box, 4.3.11 case 4, further reading | Page quoted (worker_threads v26: pooled buffers always cloned; `markAsUntransferable` on the pool); source line 201 read from the runtime (`probe-source-output.txt`). |
+| F-4 | fixed | 4.2.10 | One 11-word sentence (4.2 stays at the 7,000 cap); 4.3.10 Goal says the same for four files. |
+| F-5 | fixed | `order-frame.mts`, test 5, 4.3.5, 4.3.9 | `Number.isInteger` check for quantity and price; `endian.mts` saves `1.5` -> `00000001`, `NaN` -> `00000000`; test 5 asserts both refused. |
+| F-6 | fixed | 4.3.14 | Quiz key and interview notes rewritten as short paragraphs (no list lines); note 4 "1,250 U+FFFD among 1,750 characters"; note 9 compares `runFrame` with `run` and says JSON size and build time only; code excerpts for solutions 1, 3, 5. |
+| F-7 | rejected in part | 4.3.3, `encodings.mts` | The Buffer page does warn (fetched: browsers alias `latin1` to `win-1252`, decoding "may incorrectly decode the characters"); the sentence stays and quotes it. The difference line was added and saved: `Buffer` U+80 U+9f U+e9, `TextDecoder` U+20ac U+178 U+e9. |
+| F-8 | fixed | 4.3.6, 4.3.14, glossary | `kPoolAlignment = 64` and the over-allocation comment, read from the runtime (`probe-source-output.txt`); stated as an implementation detail. |
+| F-9 | fixed | 4.3.7, `frame-run.mts` | Run added: two good frames and a bad header in one chunk threw and returned nothing; one sentence. |
+| F-10 | fixed | 4.3.12 | Exercises 3, 5, 6 stay in copies; `order-frame.mts` is left alone, with the reason. |
+| F-11 | fixed | `course/glossary.md` | 13 misplaced rows moved to sorted places; rows for BOM, frame states and ICU added (22 rows carry 4.3); decisions record the count. |
+| F-12 | fixed | 4.3.1, .2, .3, .5, .6, .8, .9, .11, .14 | Script over all 4.3.* prose lines (outside fences): none over 90 characters. |
+| F-13 | fixed | 4.3.11 | Says which file holds which pair; the clinic probe was re-run twice with more sizes, so the quoted run is `probe-clinic-output.txt`. |
+| F-14 | fixed | 4.3.11, `probe-clinic.sh` | 4,000 and 8,000 chunks added (257 to 11,493 ms over the sizes); 25 predicted, 42 and 43 measured, 5.3 times for doubling; cause marked unexplained. |
+| F-15 | fixed | 4.3.10 | Ownership after a crash, unbounded queue (4.4), `detached` needs the runtime feature. |
+| F-16 | fixed | 4.3.11, 4.3.13, 4.3.14 | Cases carry their output letters; quiz items say "clinic case 1" and "case 3"; "the `u32:` line". |
+| F-17 | fixed | 4.3.9, 4.3.2, four example files | Book block now equals the file (`every byte`); `// file:` lines added to `views`, `base64`, `split-chars`, `endian` (outputs unchanged, re-run); diff block has a header line. |
+| F-18 | fixed | 4.3.8 | "a `Buffer` is not transferable, only its `ArrayBuffer`"; "a 65,600-byte slab at offset 1864 (later than 1608)". |
+| F-19 | fixed (decision) | decisions | The clinic is the home of step 7 for 4.3.3 to 4.3.8; recorded. |
+| F-20 | fixed | 4.3.2 | "Imagine ..." plus the saved `old[0] = 201` line. |
+| F-21 | fixed | 4.3.7, 4.3.4, 4.3.10 | `u8`, `u16`, `u32` defined; `Buffer.concat` glossed at first use (4.3.4) and 4.3.7 points there; `uncaughtException` points to Chapter 4.8; slab was already glossed. |
+| F-22 | fixed | 4.3.10 | The repeated `ArrayBufferLike` explanation cut; 4.3.9 keeps one. |
+| F-23 | fixed | 4.3.14 | worker_threads (fetched), RFC 4648, WHATWG Encoding, ECMAScript sections (not fetched). |
+| F-24 | fixed | 4.3.13, 4.3.14 | Question 9 asks what the evidence compares; note 9 as under F-6. |
+| F-25 | fixed | 4.3.6 | "in these two runs". |
+| F-26 | fixed | 4.3.6 | "printed by `probe-versions.sh`, Section 4.3.1". |
+| F-27 | fixed | 4.3.1 | "a base64 cursor with `+`, `/` or `=` needs escaping in a URL". |
+| F-28 | fixed | 4.3.5 | Section 1.4.4. |
+| F-29 | fixed | 4.3.2 | "least significant byte". |
+| F-30 | fixed | 4.3.9 | The field list is a `text` block, not a table. |
+| F-31 | fixed | 4.3.12 | "Each starter fails at least one check." |
+| F-32 | fixed | 4.3.6, 4.3.14 | Fetched again: `--zero-fill-buffers` appears only in the contents list (text not returned); the book says so and says the end of the page was not read. |

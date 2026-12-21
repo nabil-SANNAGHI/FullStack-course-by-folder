@@ -9,5 +9,6 @@ all but last byte  ["hello","café €"] pending 3
 last byte          [""] pending 0
 true length 4294967295 > 1024
 after failure: length 4294967295 > 1024
+two good frames, then a bad header, one chunk: length 4294967295 > 1024
 two-piece splits ok: 27 of 27
 random piecings ok (seed 43): 1000 of 1000

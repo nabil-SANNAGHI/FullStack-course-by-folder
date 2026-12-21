@@ -1,3 +1,4 @@
+// file: examples/4.3/endian.mts
 import { endianness } from "node:os";
 
 const hex = (b: Uint8Array): string => Buffer.from(b).toString("hex");
@@ -39,6 +40,11 @@ const attempt = (label: string, fn: () => unknown): void => {
 };
 attempt("readUInt32BE(5) of 8", () => buf.readUInt32BE(5));
 attempt("write 2 ** 32", () => buf.writeUInt32BE(2 ** 32));
+const fraction = Buffer.alloc(4);
+fraction.writeUInt32BE(1.5);
+const notNumber = Buffer.alloc(4);
+notNumber.writeUInt32BE(NaN);
+console.log("write 1.5:", hex(fraction), "| write NaN:", hex(notNumber));
 
 const pooled = Buffer.from([0, 0, 0, 1, 0, 0, 0, 2]);
 const wrong = new DataView(pooled.buffer, 0, 8).getUint32(0);

@@ -48,6 +48,9 @@ function writeOrder(order: FrameOrder, out: Buffer, start: number): number {
     if (skuBytes > 255) throw new RangeError("sku is longer than 255 bytes");
     at = out.writeUInt8(skuBytes, at);
     at += out.write(line.sku, at, "utf8");
+    if (!Number.isInteger(line.quantity) || !Number.isInteger(line.unitPriceMinor)) {
+      throw new RangeError("quantity and price must be integers"); // NaN, 1.5
+    }
     at = out.writeUInt32BE(line.quantity, at); // RangeError above 2^32 - 1
     at = out.writeUInt32BE(line.unitPriceMinor, at);
   }
@@ -128,19 +131,38 @@ export function decodeOrders(input: Uint8Array): Decoded {
   return { orders, consumed: at };
 }
 
-// For a source that delivers arbitrary pieces (a socket, Chapter 4.7).
+// For a source that delivers arbitrary pieces (a socket, Chapter 4.7). Pieces are
+// collected and joined once, when the bytes held could complete the next frame.
+// After a bad frame the decoder is failed: later pushes throw the same error.
 export function createFrameDecoder(): {
   push(chunk: Uint8Array): FrameOrder[];
   pendingBytes(): number;
 } {
-  let pending: Buffer = Buffer.alloc(0);
+  let pieces: Uint8Array[] = [];
+  let held = 0;
+  let need = HEADER_BYTES; // bytes held before a frame can be complete
+  let failure: Error | undefined;
   return {
     push(chunk) {
-      pending = Buffer.concat([pending, chunk]);
-      const { orders, consumed } = decodeOrders(pending);
-      pending = Buffer.from(pending.subarray(consumed)); // copy: do not pin the old data
-      return orders;
+      if (failure) throw failure;
+      pieces.push(chunk);
+      held += chunk.length;
+      if (held < need) return [];
+      try {
+        const joined = Buffer.concat(pieces, held);
+        const { orders, consumed } = decodeOrders(joined);
+        const rest = joined.subarray(consumed);
+        pieces = rest.length > 0 ? [new Uint8Array(rest)] : []; // copy: old bytes go
+        held = rest.length;
+        need = held >= HEADER_BYTES ? HEADER_BYTES + rest.readUInt32BE(0) : HEADER_BYTES;
+        return orders;
+      } catch (error) {
+        failure = error instanceof Error ? error : new FrameError("decoding failed");
+        pieces = [];
+        held = 0;
+        throw failure;
+      }
     },
-    pendingBytes: () => pending.length,
+    pendingBytes: () => held,
   };
 }

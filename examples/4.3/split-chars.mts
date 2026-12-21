@@ -1,3 +1,4 @@
+// file: examples/4.3/split-chars.mts
 import { StringDecoder } from "node:string_decoder";
 
 const euro = Buffer.from("\u20ac");

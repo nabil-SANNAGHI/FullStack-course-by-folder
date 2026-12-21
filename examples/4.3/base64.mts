@@ -1,3 +1,4 @@
+// file: examples/4.3/base64.mts
 const bytes = Buffer.from([0xfb, 0xff, 0xfe, 0x01]);
 console.log("hex      :", bytes.toString("hex"));
 console.log("base64   :", bytes.toString("base64"));

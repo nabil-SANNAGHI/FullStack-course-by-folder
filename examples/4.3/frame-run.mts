@@ -43,6 +43,15 @@ try {
   console.log("after failure:", (error as Error).message);
 }
 
+p = new FrameParser();
+const bad = Uint8Array.of(255, 255, 255, 255);
+const glued = Buffer.concat([encode("good1"), encode("good2"), bad]);
+try {
+  console.log("returned:", p.push(glued));
+} catch (error) {
+  console.log("two good frames, then a bad header, one chunk:", (error as Error).message);
+}
+
 let every = 0;
 for (let cut = 0; cut <= wire.length; cut += 1) {
   const q = new FrameParser();

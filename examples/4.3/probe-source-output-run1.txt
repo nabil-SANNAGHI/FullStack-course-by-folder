@@ -1,0 +1,5 @@
+v26.14.0
+188: const kPoolAlignment = 64;
+192: // `allocPool`. The pool is over-allocated to be able to align it, so `poolBase`
+198: allocBuffer = createUnsafeAlignedBuffer(poolSize, kPoolAlignment);
+201: markAsUntransferable(allocPool);

@@ -1,3 +1,4 @@
+// file: examples/4.3/views.mts
 // Bytes in JavaScript: one ArrayBuffer, several views, and what shares or copies.
 const ab = new ArrayBuffer(8);
 const u8 = new Uint8Array(ab);

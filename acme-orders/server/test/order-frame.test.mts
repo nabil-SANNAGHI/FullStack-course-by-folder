@@ -57,6 +57,13 @@ test("a partial frame waits and completes when the rest arrives", () => {
   const nearly = decodeOrders(all.subarray(0, all.length - 1));
   assert.deepEqual(ids(nearly.orders), ["a"]); // the second frame is not complete
   assert.equal(decodeOrders(all.subarray(0, 3)).consumed, 0); // not even a header
+  const held = createFrameDecoder();
+  assert.deepEqual(held.push(all.subarray(0, 3)), []);
+  assert.equal(held.pendingBytes(), 3); // kept, not decoded
+  assert.deepEqual(ids(held.push(all.subarray(3, all.length - 1))), ["a"]);
+  assert.ok(held.pendingBytes() > 0); // the second frame is one byte short
+  assert.deepEqual(ids(held.push(all.subarray(all.length - 1))), ["b"]);
+  assert.equal(held.pendingBytes(), 0);
 });
 
 test("a body shorter than its fields, or longer, is rejected", () => {
@@ -77,6 +84,15 @@ test("an over-long length and out-of-range numbers are refused", () => {
   const big = { sku: sku("A"), quantity: 2 ** 32, unitPriceMinor: 1 };
   const huge = { id: "x", currency: "EUR", lines: [big] };
   assert.throws(() => encodeOrder(huge), RangeError); // 2^32 does not fit a u32
+  const nan = { sku: sku("A"), quantity: Number.NaN, unitPriceMinor: 1 };
+  const half = { sku: sku("A"), quantity: 1, unitPriceMinor: 1.5 };
+  const withLine = (line: typeof nan): FrameOrder => ({ ...order("x"), lines: [line] });
+  assert.throws(() => encodeOrder(withLine(nan)), RangeError); // NaN
+  assert.throws(() => encodeOrder(withLine(half)), /integers/);
+  const decoder = createFrameDecoder(); // a failed decoder stays failed
+  assert.throws(() => decoder.push(header), FrameError);
+  assert.equal(decoder.pendingBytes(), 0);
+  assert.throws(() => decoder.push(encodeOrder(order("late"))), FrameError);
 });
 
 test("decoding works on a view that does not start at offset 0", () => {

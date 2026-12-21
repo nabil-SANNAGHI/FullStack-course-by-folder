@@ -10,6 +10,7 @@ ff ff: -1 65535
 bigint: 9223372036854775813n | number: 9223372036854776000
 readUInt32BE(5) of 8 -> ERR_OUT_OF_RANGE It must be >= 0 and <= 4. Received 5
 write 2 ** 32 -> ERR_OUT_OF_RANGE It must be >= 0 and <= 4294967295. Received 4294967296
+write 1.5: 00000001 | write NaN: 00000000
 pooled byteOffset > 0: true
 without byteOffset equals 1: false
 with byteOffset: 1 2

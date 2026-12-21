@@ -28,6 +28,16 @@ console.log("1000 x Buffer.from('x'): distinct ArrayBuffers:", slabs.size);
 const keep = Buffer.from("order-1").subarray(0, 1);
 console.log("1-byte subarray keeps buffer.byteLength:", keep.buffer.byteLength);
 
+const copies: [string, Uint8Array][] = [
+  ["Buffer.from(keep)         ", Buffer.from(keep)],
+  ["Buffer.allocUnsafeSlow+set", Buffer.allocUnsafeSlow(1)],
+  ["new Uint8Array(keep)      ", new Uint8Array(keep)],
+];
+copies[1]?.[1].set(keep);
+for (const [label, copy] of copies) {
+  console.log("copy by", label, "-> buffer.byteLength:", copy.buffer.byteLength);
+}
+
 console.log("MAX_LENGTH:", constants.MAX_LENGTH,
   "| MAX_STRING_LENGTH:", constants.MAX_STRING_LENGTH);
 console.log("alloc(4, 0x41):", Buffer.alloc(4, 0x41).toString("hex"),

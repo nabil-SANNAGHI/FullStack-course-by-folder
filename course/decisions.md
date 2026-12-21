@@ -9484,3 +9484,44 @@ Quiz (exact lines are in the saved files):
    also `endian-output.txt`: `232 as BE: 000000e8 | read as LE: 3892314112`). Note the
    quiz wording says "wrote 232 as e8000000, read 3892314112": the writer used LE and the
    reader BE.
+
+## 2026-12-21 Chapter 4.3 review resolution (fix pass)
+
+1. Author decisions (delegated): (a) a one-sentence note was added to the closed 4.2.10
+   (listings there are the 4.2 versions; Section 4.3.10 extends the files); 4.2 is at
+   7,000 prose words, exactly the cap, so the note is 11 words and 4.2 is otherwise
+   unchanged. (b) The lab decoder `createFrameDecoder` was fixed (option a of review
+   F-2): it collects pieces, joins once when `held >= need`, copies the remainder into
+   its own `Uint8Array`, and fails for good after a bad frame. Measured in
+   `examples/4.3/decoder-cost.mts` (two saved runs): 20,000 one-byte pushes 1.4 ms in
+   both, 40,000 pushes 3.1 and 3.6 ms, 1,000,000 pushes 44.2 and 39.3 ms; joining on every
+   push 78.4 and 77.3 ms (20,000) and 153.1 and 190.8 ms (40,000). (c) The clinic
+   (4.3.11) remains the home of teaching step 7 for 4.3.3 to 4.3.8 (review F-19).
+2. Test counts are unchanged: the new assertions (decoder pending bytes and failed state,
+   `NaN` and fractions) went into existing tests 3 and 5, so the lab A suite stays six
+   tests, `npm test` 323 after 4.3.9 and 329 after 4.3.10, `node --test server/test/` 23.
+3. `writeOrder` refuses non-integer quantity and price (`RangeError`), because
+   `writeUInt32BE` only checks the range (`1.5` wrote `00000001`, `NaN` wrote `00000000`,
+   saved in `endian.mts`). Lab B's timings were re-saved (the codec changed): `run` 896 to
+   1,118 ms, `runFrame` 833 to 951 ms, encode 153 to 210 ms, encode plus `runFrame` 986 to
+   1,161 ms, still slower than `run` in all four rounds; 4.3.10 and the answer key use the
+   new numbers. `probe-lab-a.sh` (baseline 317, total 323) is kept as the record made when
+   only lab A existed; its baseline step cannot be reproduced on the finished tree, so
+   `probe-lab-a-tests.sh` runs the six tests twice and the little-endian what-if.
+4. `Buffer.from(small)` of a small buffer is pooled again (65,600); `allocUnsafeSlow` or
+   `new Uint8Array(view)` give a block of their own (`pool.mts`, review F-1). The 64 extra
+   bytes are `kPoolAlignment = 64` in Node.js 26.14.0's `lib/buffer.js` and the pooled
+   `DataCloneError` follows from `markAsUntransferable(allocPool)` there (lines 188, 198,
+   201); both read from the runtime with `process.binding('natives').buffer`
+   (`probe-source.sh`, two saved runs), and the worker_threads page (v26) says the same
+   twice. The Buffer page does warn that browsers alias `latin1` to `win-1252`: review F-7's
+   claim that no warning exists is rejected (page text quoted in 4.3.3); the saved
+   difference line was added anyway.
+5. Glossary: 13 misplaced 4.3 rows moved into sorted positions; `byte order mark (BOM)`,
+   `frame states` and `ICU` added: 22 rows carry 4.3 (the earlier count of 17 in decision 7
+   of 4.3.10 was 19, then 22). Clinic case 2 now also has 4,000 and 8,000 chunks (257 to
+   11,493 ms; quadratic copying predicts 25 times for five times the chunks, the runs gave 42
+   and 43, unexplained).
+6. Chapter 4.3 prose is 6,977 words (cap 7,000). Chapter 4.4 builds on `createFrameDecoder`
+   as printed; the pool queue is unbounded (backpressure, 4.4) and `runFrame` takes the
+   caller's bytes (no retry after a crash).

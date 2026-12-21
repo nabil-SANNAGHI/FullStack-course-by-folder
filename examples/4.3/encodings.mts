@@ -36,6 +36,11 @@ const keep = new TextDecoder("utf-8", { ignoreBOM: true }).decode(bom);
 console.log("BOM default:", [...new TextDecoder().decode(bom)].length,
   "| ignoreBOM:", [...keep].length, "| toString:", [...bom.toString()].length);
 console.log("label latin1 ->", new TextDecoder("latin1").encoding);
+const high = Buffer.from([0x80, 0x9f, 0xe9]);
+const points16 = (t: string): string =>
+  [...t].map((c) => "U+" + (c.codePointAt(0) ?? 0).toString(16)).join(" ");
+console.log("80 9f e9 | Buffer latin1:", points16(high.toString("latin1")),
+  "| TextDecoder latin1:", points16(new TextDecoder("latin1").decode(high)));
 
 const name = "Zo\u00eb";
 const utf8Bytes = Buffer.from(name, "utf8");
