@@ -1,0 +1,10 @@
+$ node examples/4.7/connection-errors.mts
+reset before any answer
+  fetch: fetch failed <- UND_ERR_SOCKET
+  http.get: ECONNRESET socket hang up
+closed port
+  fetch: fetch failed <- ECONNREFUSED
+  http.get: ECONNREFUSED connect ECONNREFUSED 127.0.0.1:PORT
+unknown host
+  fetch: fetch failed <- ENOTFOUND
+  http.get: ENOTFOUND getaddrinfo ENOTFOUND no-such-host.invalid

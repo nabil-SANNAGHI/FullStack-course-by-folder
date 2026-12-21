@@ -1,0 +1,5 @@
+$ UV_THREADPOOL_SIZE=8 node examples/4.7/dns-pool.mts
+UV_THREADPOOL_SIZE: 8
+trial 1: lookup finished at position 1 of 5 { address: '127.0.0.1', family: 4 }
+trial 2: lookup finished at position 1 of 5 { address: '127.0.0.1', family: 4 }
+trial 3: lookup finished at position 1 of 5 { address: '127.0.0.1', family: 4 }
