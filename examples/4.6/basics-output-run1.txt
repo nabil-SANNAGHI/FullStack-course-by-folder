@@ -1,0 +1,13 @@
+P 1
+A 1 this is emitter: true
+once 1
+returned true listeners 2
+P 2
+A 2 this is emitter: true
+returned true listeners 2
+no listeners: false
+during an emit: first,second,first,added
+same function twice, one off: 1
+emit threw boom
+emit(slow) returned true
+async listener, second half

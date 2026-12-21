@@ -1,0 +1,8 @@
+watch events: change:a.txt rename:a.txt
+close args: []
+FSWatcher instanceof EventEmitter: true
+process instanceof EventEmitter: true
+read stream instanceof EventEmitter: true
+process.stdout instanceof EventEmitter: true
+Worker instanceof EventEmitter: true
+watch(missing) throws: ENOENT
