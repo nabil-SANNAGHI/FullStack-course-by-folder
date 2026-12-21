@@ -9568,3 +9568,8 @@ Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
 2. Write after `end()` is shown on a fresh stream with `end()` then `write()`; after
    `'finish'` the same write printed no `'error'` in the first draft run (not saved, not
    quoted).
+
+- 2026-12-21, Section 4.4.6: the two-buffer probe is `examples/4.4/two-buffers.mts`, not
+  `life.mts` (4.4.7 owns that name). The line splitter's cap counts characters
+  (`MAX_LINE_CHARS` 1,024); 4.3.7's cap is `MAX_BODY_BYTES` 1,024, not 1 MiB as the
+  chapter plan said. Added glossary row `flush(callback)` (plan: no new row).

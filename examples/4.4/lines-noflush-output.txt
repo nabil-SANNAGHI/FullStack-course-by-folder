@@ -1,0 +1,4 @@
+mode noflush
+rows [{"id":1,"note":"€5"},{"id":2,"note":"x"}]
+split: writableObjectMode false, readableObjectMode true
+split marks: writable 65536, readable 16
