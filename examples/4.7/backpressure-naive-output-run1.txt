@@ -1,0 +1,6 @@
+$ env -u NODE_OPTIONS node examples/4.7/backpressure.mts naive
+NODE_OPTIONS ""
+highWaterMark 65536
+naive writes 1600 write() false true
+naive peak writableLength MiB 100.0
+naive arrayBuffers MiB 100

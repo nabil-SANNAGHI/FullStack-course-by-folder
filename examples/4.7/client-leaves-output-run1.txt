@@ -1,0 +1,14 @@
+$ node examples/4.7/client-leaves.mts
+/stream signal.aborted at start false
+client: abort
+client read threw AbortError
+req.signal abort
+res close writableFinished=false
+req close complete=true
+generator closed
+pipeline rejected ERR_STREAM_PREMATURE_CLOSE Premature close
+/normal signal.aborted at start false
+res close writableFinished=true
+req close complete=true
+normal: signal.aborted after the response false
+client: 200 done
