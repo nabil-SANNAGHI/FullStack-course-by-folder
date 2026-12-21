@@ -1,0 +1,17 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+platform Linux x86_64
+cpus 4
+uid 0
+defaultMaxListeners 10
+typeof AsyncLocalStorage.snapshot function
+typeof EventEmitterAsyncResource function
+typeof tracingChannel function
+default implementation:
+node:internal/async_local_storage/async_context_frame
+with --no-async-context-frame:
+node:internal/async_local_storage/async_hooks
+NODE_OPTIONS mentions async-context-frame: no

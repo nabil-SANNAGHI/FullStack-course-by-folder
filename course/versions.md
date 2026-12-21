@@ -297,3 +297,32 @@ re-read before quoting): `FileHandle[Symbol.asyncDispose]` no longer experimenta
 `util.styleText` stable v23.5.0 and v22.13.0 (hex colours v26.1.0); `fs.writeFile` `flush`
 option v20.10.0 and v21.0.0; `readFile` `buffer` option v26.4.0 (this one is in the fetched
 page: "v26.4.0 Added support for the buffer option").
+
+## Runtime facts checked locally (Chapter 4.6, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.6/probe-versions.sh` (two runs, identical; Linux x86_64, 4 CPUs, uid 0):
+
+- `EventEmitter.defaultMaxListeners`: 10 (`node -p "require('node:events').defaultMaxListeners"`).
+- `typeof` is `function` for `AsyncLocalStorage.snapshot`, `events.EventEmitterAsyncResource`
+  and `diagnostics_channel.tracingChannel` (existence only).
+- `AsyncLocalStorage` implementation: the stack of a call made inside `als.run` names
+  `node:internal/async_local_storage/async_context_frame` by default and
+  `node:internal/async_local_storage/async_hooks` under `--no-async-context-frame`
+  (`NODE_OPTIONS` does not set the flag). The docs page `async_context.html` does not name
+  `AsyncContextFrame`; `cli.html` does, in the `--no-async-context-frame` entry (added
+  v24.0.0): "Disables the use of AsyncLocalStorage backed by AsyncContextFrame and uses
+  the prior implementation which relied on async_hooks" (fetched 2026-12-21 as `cli.json`).
+
+Docs History rows re-read 2026-12-21 (v26.x `.json` pages, so the pages say v26.15.1):
+`AsyncLocalStorage` "v16.4.0 ... now Stable" (module Stability 2); `enterWith` (added
+v13.11.0), `exit` and `disable` (v13.10.0) Stability 1 Experimental; `withScope` added
+v25.9.0, Stability 1; `new AsyncLocalStorage` options `defaultValue` and `name` v24.0.0;
+`async_hooks` Stability 1 with "Please migrate away from this API, if you can";
+`Symbol.for('nodejs.rejection')` and `captureRejections` "v17.4.0, v16.14.0 No longer
+experimental"; `EventEmitterAsyncResource` added v17.4.0 and v16.14.0;
+`diagnostics_channel` stable v19.2.0 and v18.13.0, `tracingChannel` "v26.8.0 Marked as
+stable", `boundedChannel` added v26.1.0, Stability 1.
+
+Taken from the chapter plan, not re-read by the 4.6.1 writer (the sections that teach them
+re-read before quoting): `bind` and `snapshot` stable v23.11.0 and v22.15.0; `events.on`
+options `close`, `highWaterMark`, `lowWaterMark`; `events.once` `signal` v15.0.0.
