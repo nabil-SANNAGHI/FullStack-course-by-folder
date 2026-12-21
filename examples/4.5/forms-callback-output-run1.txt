@@ -1,0 +1,4 @@
+NODE_OPTIONS ""
+callback  bytes 268435456
+          longest loop gap 6 ms
+          arrayBuffers peak 256 MiB

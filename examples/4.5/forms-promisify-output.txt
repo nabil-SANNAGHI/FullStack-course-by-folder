@@ -1,0 +1,4 @@
+NODE_OPTIONS ""
+promisify bytes 268435456
+          longest loop gap 4 ms
+          arrayBuffers peak 256 MiB

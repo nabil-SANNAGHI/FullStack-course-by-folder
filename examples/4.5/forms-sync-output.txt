@@ -1,0 +1,4 @@
+NODE_OPTIONS ""
+sync      bytes 268435456
+          longest loop gap 173 ms
+          arrayBuffers peak 256 MiB
