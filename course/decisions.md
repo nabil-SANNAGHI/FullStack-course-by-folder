@@ -9726,3 +9726,7 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
    misses `AsyncLocalStorage.bind` and `snapshot`.
 8. Ports 3651 to 3654 reserved and unused; memory and per-call probes run with `env -u
    NODE_OPTIONS`.
+
+## Section 4.6.5 (2026-12-21)
+
+- The plan's `on-buffer.mts` became `onhwm.mts` (modes `default` and `hwm`); `awaited.mts` has no `target` mode yet (4.6.6 adds it). The `hwm` run showed 1 `pause()` and 0 `resume()`; the book reports both and says `resume()` timing is not run. Added mode `late` (the 4.2.12 rule, ended by an abort).

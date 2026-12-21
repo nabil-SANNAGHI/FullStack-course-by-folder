@@ -1,0 +1,13 @@
+$ for m in once error abort late; do echo "== $m"; node examples/4.6/awaited.mts $m; done
+== once
+resolved [ 1, 'two' ]
+eventNames []
+== error
+rejected: Error - bad
+eventNames []
+== abort
+rejected: AbortError ABORT_ERR The operation was aborted
+eventNames []
+== late
+rejected: AbortError ABORT_ERR The operation was aborted
+eventNames []

@@ -1,0 +1,6 @@
+$ for m in slow bad; do echo "== $m"; node examples/4.6/drain.mts $m; done
+== slow
+write returned false 5 times
+drain listeners left 0
+== bad
+once rejected with: disk full
