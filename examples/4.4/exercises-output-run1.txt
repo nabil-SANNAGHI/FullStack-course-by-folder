@@ -1,0 +1,91 @@
+node v26.14.0
+=== starters (each must fail)
+$ node examples/4.4/exercises/ex-source/check-source.mjs
+stalled: produced 1000 of 1000 (mark 4)
+FAIL a stalled consumer leaves at most 5 produced
+ok   a draining consumer gets 1..1000
+ok   in order
+FAIL: make _read stop when push() returns false
+exit 1
+$ node examples/4.4/exercises/ex-upper/check-upper.mjs
+17 splits, 3 wrong
+first wrong: split 7: "AB\nCD\n��€\nLAST"
+pieces at split 5: ["AB\nCD","\nÉ€\nLAST"]
+FAIL: every split must give the same text, one piece per line
+exit 1
+$ node examples/4.4/exercises/ex-sink/check-sink.mjs
+stats {"rows":4,"bytes":5681,"closed":false}; whole text 5681 bytes
+FAIL rows is 250
+ok   bytes equals the whole text
+FAIL closed was already true at 'finish'
+FAIL: count lines, not chunks, and finish the totals in final()
+exit 1
+$ node examples/4.4/exercises/ex-ndjson/check-ndjson.mjs
+export rejected: ERR_INVALID_ARG_TYPE
+text 0 chars, 0 complete lines
+FAIL ends with a newline
+FAIL 1000 lines
+FAIL every line parses and equals its row, in order
+FAIL: objects in, one JSON line each out
+exit 1
+$ node examples/4.4/exercises/ex-window/check-window.mjs
+window 4: peak unanswered 1, peak queued 0
+ok   1000 priced orders
+ok   ids in input order
+ok   totals equal one pool.run
+FAIL window is used: peak unanswered is more than 1
+ok   window is a limit: peak unanswered <= 4
+ok   pool queue stays <= window
+FAIL: keep up to window batches in flight, emit in input order
+exit 1
+$ node examples/4.4/exercises/ex-gone/check-gone.mjs
+outcome resolved; client gone after 2790 pulled
+pulled at the end 100000; writes 10001
+FAIL the export rejected with AbortError
+FAIL at most 20 more orders pulled after the client went
+FAIL: abort the export when the client closes
+exit 1
+=== solutions
+$ node examples/4.4/exercises/ex-source/check-source.mjs
+stalled: produced 4 of 1000 (mark 4)
+ok   a stalled consumer leaves at most 5 produced
+ok   a draining consumer gets 1..1000
+ok   in order
+PASS: read() stops at push() false and resumes
+exit 0
+$ node examples/4.4/exercises/ex-upper/check-upper.mjs
+17 splits, 0 wrong
+pieces at split 5: ["AB\n","CD\n","É€\n","LAST"]
+PASS: same text at every split, one piece per line
+exit 0
+$ node examples/4.4/exercises/ex-sink/check-sink.mjs
+stats {"rows":250,"bytes":5681,"closed":true}; whole text 5681 bytes
+ok   rows is 250
+ok   bytes equals the whole text
+ok   closed was already true at 'finish'
+PASS: the sink counted rows and bytes and closed in final()
+exit 0
+$ node examples/4.4/exercises/ex-ndjson/check-ndjson.mjs
+text 31890 chars, 1000 complete lines
+ok   ends with a newline
+ok   1000 lines
+ok   every line parses and equals its row, in order
+PASS: one JSON object per line, equal to the input
+exit 0
+$ node examples/4.4/exercises/ex-window/check-window.mjs
+window 4: peak unanswered 4, peak queued 2
+ok   1000 priced orders
+ok   ids in input order
+ok   totals equal one pool.run
+ok   window is used: peak unanswered is more than 1
+ok   window is a limit: peak unanswered <= 4
+ok   pool queue stays <= window
+PASS: batches overlap, order kept, in flight bounded
+exit 0
+$ node examples/4.4/exercises/ex-gone/check-gone.mjs
+outcome AbortError; client gone after 2790 pulled
+pulled at the end 2790; writes 3
+ok   the export rejected with AbortError
+ok   at most 20 more orders pulled after the client went
+PASS: the export stopped when the client went away
+exit 0
