@@ -1,0 +1,27 @@
+node v26.14.0
+mutant: enterWith instead of run
+ℹ fail 1
+ℹ pass 5
+✖ the context survives six kinds of wait and is gone after
+mutant: bindContext returns fn unbound
+ℹ fail 1
+ℹ pass 5
+✖ a queued callback and a listener run in the caller's context
+mutant: no freeze, no copy
+ℹ fail 1
+ℹ pass 5
+✖ the stored context is a frozen copy
+mutant: frozen but not copied
+ℹ fail 1
+ℹ pass 5
+✖ the stored context is a frozen copy
+mutant: requireContext does not throw
+ℹ fail 1
+ℹ pass 5
+✖ outside withContext there is no context
+mutant: one module variable instead of AsyncLocalStorage
+ℹ fail 3
+ℹ pass 3
+✖ a queued callback and a listener run in the caller's context
+✖ the context survives six kinds of wait and is gone after
+✖ two interleaved requests never see each other's id

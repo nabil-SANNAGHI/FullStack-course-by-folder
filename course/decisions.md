@@ -9742,3 +9742,7 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 ## Section 4.6.10 (2026-12-21)
 
 - Plan per-call samples (no context 342, `run` 710, hook 1,105, flag `run` 2,302) were not reproduced on this run: the three-run ranges are in progress.md; the book quotes ranges as samples from one machine and makes no claim about a request. The hook is about 3x the no-context loop here (not the plan's about 4x); the book gives no ratio. `impl.mts` became the `impl` mode of `cost.mts`. The `request-log.mts` ids come from `randomUUID`, so its saved outputs differ per run by a 4-hex suffix and the probe diffs them after normalising it.
+
+## Section 4.6.11 (2026-12-21)
+
+- The lab module lives at `acme-orders/server/src/context/request-context.mts` (the chapter plan's path). Test 5 holds both the callback queue (unbound against `bindContext`) and an emitter listener (sees the emitter's context), keeping the plan's six tests. The worker test cannot be failed by any module mutant: the book says so. Mutant runs saved in `examples/4.6/lab-a-mutants-output.txt`.
