@@ -9859,3 +9859,8 @@ Plan: `course/plans/chapter-4.7.md` (approved automatically). Decisions:
     reject) because the awaited event is `"error"` itself; later sections that wait for a
     failure through `once` must destructure `[err]` or wait for another event. Observed on
     26.14.0; the docs `once` sentence does not cover this case.
+11. 2026-12-21 (4.7.6): `connectionsCheckingInterval` is a runtime option and property of
+    `http.Server` (printed 30000) that `@types/node` does not declare; `createServer`
+    accepts it in the options, reading it needs a cast. The 30 s pitfall is saved as a run
+    that asserts `408 came after more than 10 s`, not a duration. The docs' two
+    `keepAliveTimeout` defaults and the 408 sentence are printed against the runs.
