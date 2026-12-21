@@ -1,0 +1,1 @@
+direct: 681 reads, 280 empty, 392 partial

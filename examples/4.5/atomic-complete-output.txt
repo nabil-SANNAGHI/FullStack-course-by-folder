@@ -1,0 +1,2 @@
+after atomic write: 1027 bytes, "{"version":2,""
+  folder: snapshot.json

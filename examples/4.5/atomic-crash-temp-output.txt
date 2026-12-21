@@ -1,0 +1,3 @@
+child: code null, signal SIGKILL
+after crash before rename: 14 bytes, "{"version":1}"
+  folder: snapshot.json, snapshot.json.<pid>.tmp

@@ -1,0 +1,3 @@
+child: code null, signal SIGKILL
+after direct write: 100 bytes, "{"version":2,""
+  folder: snapshot.json
