@@ -1,0 +1,16 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+platform Linux x86_64
+cpus 4
+uid 0
+file stream highWaterMark 65536
+typeof util.parseArgs function
+typeof fs.glob function
+typeof fs.promises.glob function
+typeof fs.promises.mkdtempDisposable function
+dropped FileHandle exit code 1
+[Error: A FileHandle object was closed during garbage collection. This used to be allowed with a deprecation warning but is now considered an error. Please close FileHandle objects explicitly. File descriptor: 20 (<dir>/f.txt)] {
+  code: 'ERR_INVALID_STATE'

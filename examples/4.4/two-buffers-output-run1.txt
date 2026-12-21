@@ -1,0 +1,4 @@
+first write() false at write 7
+transform() called 4 times
+readableLength 4
+writableLength 17

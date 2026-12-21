@@ -1,0 +1,4 @@
+$ cd examples && node 4.2/relpath.mts
+bare name: TypeError ERR_WORKER_PATH
+string path: MODULE_NOT_FOUND
+URL path: done

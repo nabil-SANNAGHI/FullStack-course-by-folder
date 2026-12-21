@@ -1,0 +1,23 @@
+node v26.14.0
+$ node examples/4.1/liveness.mts
+interval: [ 'Timeout' ]
+cleared: []
+mixed: [ 'Timeout', 'Immediate' ]
+beforeExit 1
+$ node examples/4.1/pool.mts
+before: 0 workers
+after 8 reads: 4 workers
+$ UV_THREADPOOL_SIZE=2 node examples/4.1/pool.mts
+before: 0 workers
+after 8 reads: 2 workers
+$ node examples/4.1/unref.mts
+main module done
+timer ran
+beforeExit
+$ node examples/4.1/unref.mts unref
+main module done
+beforeExit
+$ node examples/4.1/net-server.mts (curl / then /file)
+libuv workers: 0
+libuv workers: 0
+libuv workers: 4

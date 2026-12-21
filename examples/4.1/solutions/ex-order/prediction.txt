@@ -1,0 +1,6 @@
+sync
+tick
+promise
+microtask
+immediate
+timeout

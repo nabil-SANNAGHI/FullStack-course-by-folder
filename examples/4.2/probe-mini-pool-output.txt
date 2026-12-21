@@ -1,0 +1,25 @@
+node v26.14.0
+$ node examples/4.2/mini-pool-demo.mts
+five jobs, two workers: { size: 2, busy: 2, queued: 3, completed: 0, restarts: 0 }
+thread ids: [ 1, 2, 2, 1, 2 ]
+all settled: { size: 2, busy: 0, queued: 0, completed: 5, restarts: 0 }
+crash: worker failed | cause: bad job
+next job: 2
+after crash: { size: 2, busy: 0, queued: 0, completed: 6, restarts: 1 }
+worker exited
+worker exited
+pool is closed
+closed: { size: 0, busy: 0, queued: 0, completed: 6, restarts: 1 }
+run after close: pool is closed
+$ node examples/4.2/dead-pool.mts
+crash: worker failed
+next job: rejected: pool has no workers
+{ size: 0, busy: 0, queued: 0, completed: 0, restarts: 0 }
+$ node examples/4.2/no-close.mts close
+result: 1
+end of the script
+exit 0
+$ node examples/4.2/no-close.mts
+result: 1
+end of the script
+exit 124

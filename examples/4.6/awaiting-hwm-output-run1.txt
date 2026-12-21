@@ -1,0 +1,7 @@
+$ for m in default hwm; do echo "== $m"; node examples/4.6/onhwm.mts $m; done
+== default
+default - pause calls before first read: 0
+default - received 100000 pauses 0 resumes 0
+== hwm
+hwm - pause calls before first read: 1
+hwm - received 10 pauses 1 resumes 0

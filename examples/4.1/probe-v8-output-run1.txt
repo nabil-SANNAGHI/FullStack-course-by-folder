@@ -1,0 +1,28 @@
+node v26.14.0
+$ node --v8-options | grep -E '^  --(trace-opt|trace-deopt|max-old-space-size) '
+  --max-old-space-size (max size of the old space (in Mbytes))
+  --trace-opt (trace optimized compilation)
+  --trace-deopt (trace deoptimization)
+$ node --help | grep -E 'v8-pool-size'
+  --v8-pool-size=...          set V8's thread pool size
+$ node --trace-opt examples/4.1/trace-tiers.mts | filtered
+[marking 0x… lineTotal for optimization to MAGLEV, ConcurrencyMode::kConcurrent]
+[compiling method 0x… lineTotal (target MAGLEV), mode: ConcurrencyMode::kConcurrent]
+[completed compiling 0x… lineTotal (target MAGLEV) - took 0.000, 0.249, 0.005 ms]
+sum: 3000000
+$ three runs: mode and took
+ConcurrencyMode::kConcurrent;ConcurrencyMode::kConcurrent;took 0.000, 0.233, 0.006 ms;
+ConcurrencyMode::kConcurrent;ConcurrencyMode::kConcurrent;took 0.000, 0.177, 0.005 ms;
+ConcurrencyMode::kConcurrent;ConcurrencyMode::kConcurrent;took 0.000, 0.221, 0.007 ms;
+$ node --v8-pool-size=1 --trace-opt (concurrent?)
+ConcurrencyMode::kConcurrent;ConcurrencyMode::kConcurrent;took 0.000, 0.183, 0.006 ms;
+$ node --single-threaded --trace-opt (concurrent?)
+ConcurrencyMode::kConcurrent;ConcurrencyMode::kSynchronous;took 0.000, 0.119, 0.009 ms;ConcurrencyMode::kConcurrent;ConcurrencyMode::kSynchronous;took 0.004, 0.586, 0.016 ms;
+$ env -u NODE_OPTIONS node examples/4.1/heap-limit.mts
+heap limit 2144 MiB
+$ env -u NODE_OPTIONS node --max-old-space-size=64 examples/4.1/heap-limit.mts
+heap limit 160 MiB
+$ NODE_OPTIONS=--max-old-space-size=512 node examples/4.1/heap-limit.mts
+heap limit 608 MiB
+$ node examples/4.1/argv.mts --max-old-space-size=64
+[ '--max-old-space-size=64' ]

@@ -1,0 +1,30 @@
+$ import_orders() { node acme-orders/server/bin/import-orders.mts "$@"; }
+$ import_orders --file examples/4.5/lab-b-good.ndjson --store lab-b-store; echo $?
+imported 3 orders, store holds 3
+0
+$ wc -l < lab-b-store/orders.ndjson
+3
+$ import_orders --file examples/4.5/lab-b-good.ndjson --store lab-b-store; echo $?
+imported 3 orders, store holds 3
+0
+$ wc -l < lab-b-store/orders.ndjson
+6
+$ import_orders --file examples/4.5/lab-b-bad.ndjson --store lab-b-store2; echo $?
+line 3: supplier row is invalid: lines: Invalid input: expected array, received string
+stopped after 2 orders
+1
+$ wc -l < lab-b-store2/orders.ndjson
+2
+$ import_orders --file examples/4.5/missing.ndjson --store lab-b-store2; echo $?
+ENOENT: no such file or directory, open 'examples/4.5/missing.ndjson'
+stopped after 0 orders
+1
+$ import_orders --nope > /dev/null; echo $?
+Unknown option '--nope'
+usage: import-orders [--file rows.ndjson] [--store dir]
+  rows come from --file, else standard input; one supplier order per line
+  the store is --store, else $ACME_STORE_DIR, else ./acme-data
+2
+$ cat examples/4.5/lab-b-good.ndjson | import_orders --store lab-b-store3; echo $?
+imported 3 orders, store holds 3
+0

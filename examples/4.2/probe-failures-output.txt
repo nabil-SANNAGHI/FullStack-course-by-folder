@@ -1,0 +1,29 @@
+$ bash examples/4.2/probe-failures.sh
+-- modes.mts
+ok     online | message | exit 0
+throw  online | error TypeError: boom in worker | exit 1
+reject online | error Error: rejected in worker | exit 1
+exit3  online | exit 3
+stack  online | error RangeError: Maximum call stack size exceeded | exit 1
+spin   online | exit 1
+-- no-listener.mts (bounded by timeout 20)
+
+node:internal/event_target:1138
+  process.nextTick(() => { throw err; });
+                           ^
+TypeError [Error]: boom in worker
+
+Node.js v26.14.0
+exit code 1
+-- limits.mts 32 (NODE_OPTIONS unset)
+defaults at construction: young -1 old -1 code -1 stack 4
+defaults once online:    young 96 old 2048 code 0 stack 4
+asked    at construction: young 8 old 48 code -1 stack 2
+asked    once online:    young 8 old 48 code 0 stack 2
+main heap_size_limit: 2144 MiB
+error ERR_WORKER_OUT_OF_MEMORY
+   Worker terminated due to reaching memory limit: JS heap out of memory
+limit 32 MB: exit 1 after 108 ms, last heapUsed 36 MB
+-- limits.mts 128 (NODE_OPTIONS unset)
+   Worker terminated due to reaching memory limit: JS heap out of memory
+limit 128 MB: exit 1 after 321 ms, last heapUsed 134 MB

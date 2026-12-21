@@ -1,0 +1,7 @@
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+platform Linux x86_64
+cpus 4
+heap limit MiB (NODE_OPTIONS unset) 2144

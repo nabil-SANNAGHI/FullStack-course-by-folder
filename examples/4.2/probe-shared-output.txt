@@ -1,0 +1,38 @@
+$ bash examples/4.2/probe-shared.sh
+run 1
+typeof SharedArrayBuffer: function
+plain +1   got 2953272 of 4000000, lost 1046728 | 48 ms wall
+           loop inside each worker: 3, 6, 7, 5 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 174 ms wall
+           loop inside each worker: 108, 130, 137, 142 ms
+run 2
+typeof SharedArrayBuffer: function
+plain +1   got 3161854 of 4000000, lost 838146 | 50 ms wall
+           loop inside each worker: 5, 5, 4, 5 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 181 ms wall
+           loop inside each worker: 91, 126, 137, 135 ms
+run 3
+typeof SharedArrayBuffer: function
+plain +1   got 3465334 of 4000000, lost 534666 | 64 ms wall
+           loop inside each worker: 4, 4, 12, 12 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 197 ms wall
+           loop inside each worker: 137, 150, 154, 164 ms
+run 4
+typeof SharedArrayBuffer: function
+plain +1   got 3425884 of 4000000, lost 574116 | 54 ms wall
+           loop inside each worker: 5, 6, 4, 6 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 185 ms wall
+           loop inside each worker: 118, 125, 142, 142 ms
+run 5
+typeof SharedArrayBuffer: function
+plain +1   got 3527711 of 4000000, lost 472289 | 60 ms wall
+           loop inside each worker: 5, 5, 4, 4 ms
+Atomics.add got 4000000 of 4000000, lost 0 | 203 ms wall
+           loop inside each worker: 147, 169, 163, 171 ms
+wait-notify
+main: notify woke 1 waiter
+worker: wait returned ok value 42 after 187 ms
+main: wait on a 42 cell expecting 0 -> not-equal
+main: wait expecting 42, timeout 50 -> timed-out
+main was blocked 51 ms
+typeof Atomics.waitAsync: function

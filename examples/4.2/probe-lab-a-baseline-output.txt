@@ -1,0 +1,5 @@
+# before Lab A (Section 4.2.10), acme-orders after 4.1
+typecheck exit 0
+ℹ tests 310
+ℹ pass 310
+ℹ fail 0

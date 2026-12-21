@@ -1,0 +1,46 @@
+== npm run typecheck
+exit 0
+== baseline: the two lab files moved away, npm test
+ℹ tests 317
+ℹ pass 317
+ℹ fail 0
+== node --test server/test/order-frame.test.mts (run 1)
+✔ a frame has the documented bytes
+✔ encode then decode returns the same orders (text with non-ASCII)
+✔ a partial frame waits and completes when the rest arrives
+✔ a body shorter than its fields, or longer, is rejected
+✔ an over-long length and out-of-range numbers are refused
+✔ decoding works on a view that does not start at offset 0
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+== node --test server/test/order-frame.test.mts (run 2)
+✔ a frame has the documented bytes
+✔ encode then decode returns the same orders (text with non-ASCII)
+✔ a partial frame waits and completes when the rest arrives
+✔ a body shorter than its fields, or longer, is rejected
+✔ an over-long length and out-of-range numbers are refused
+✔ decoding works on a view that does not start at offset 0
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+== npm test (all files)
+ℹ tests 323
+ℹ pass 323
+ℹ fail 0
+== what-if: the header written little endian
+✖ a frame has the documented bytes
+✖ encode then decode returns the same orders (text with non-ASCII)
+✖ a partial frame waits and completes when the rest arrives
+✖ a body shorter than its fields, or longer, is rejected
+✔ an over-long length and out-of-range numbers are refused
+✖ decoding works on a view that does not start at offset 0
+ℹ tests 6
+ℹ pass 1
+ℹ fail 5
+✖ failing tests:
+✖ a frame has the documented bytes
+✖ encode then decode returns the same orders (text with non-ASCII)
+✖ a partial frame waits and completes when the rest arrives
+✖ a body shorter than its fields, or longer, is rejected
+✖ decoding works on a view that does not start at offset 0

@@ -1,0 +1,8 @@
+mode split: 65550 bytes
+highWaterMark 65536, chunks [ 65536, 14 ]
+last byte of chunk 1: e2
+U+FFFD after chunk.toString(): 3
+stage: 658 lines, 0 unparsable, 0 end in \r
+readline: 658 lines, 0 unparsable, 0 end in \r
+readLines: 658 lines, 0 unparsable, 0 end in \r
+euro intact: stage true readline true

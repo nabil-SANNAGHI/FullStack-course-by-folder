@@ -1,0 +1,6 @@
+$ node examples/4.2/hello-worker.mts
+main: { isMainThread: true, threadId: 0, parentPort: null }
+event online
+event message { isMainThread: false, threadId: 1, sku: 'A-1', qty: 100 }
+event exit 0 threadId now -1
+main still has { sku: 'A-1', qty: 3 }

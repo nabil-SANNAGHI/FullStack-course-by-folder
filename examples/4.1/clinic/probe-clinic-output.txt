@@ -1,0 +1,30 @@
+node v26.14.0
+== case a: nextTick polling in a handler
+$ node examples/4.1/clinic/warmup-server.mts tick 3603
+ping alone: 0.000622 s
+ping during warm-up: 0.498723 s
+stats: max delay 609 ms, elu 1.00
+curl after kill: exit 7
+== case a fixed: setImmediate polling
+$ node examples/4.1/clinic/warmup-server.mts immediate 3604
+ping alone: 0.000586 s
+ping during warm-up: 0.001756 s
+stats: max delay 11 ms, elu 1.00
+curl after kill: exit 7
+== case b: order assertion
+order-test.mts broken: 40 runs, 37 passed, 3 failed
+order-test.mts fixed: 40 runs, 40 passed, 0 failed
+== case c: window that starts at reset()
+$ node examples/4.1/clinic/reset-window.mts 0
+gap 0 ms: max=10.2 ms count=9 elu=0.75
+$ node examples/4.1/clinic/reset-window.mts 30
+gap 30 ms: max=308.5 ms count=12 elu=0.70
+== case d: stray setInterval
+$ node examples/4.1/clinic/stray-interval.mts broken
+job started, main module done
+still active: [ 'Timeout' ]
+exit code: 124
+$ node examples/4.1/clinic/stray-interval.mts fixed
+job started, main module done
+beforeExit: loop is empty, exiting
+exit code: 0

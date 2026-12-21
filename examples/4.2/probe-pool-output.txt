@@ -1,0 +1,44 @@
+node v26.14.0
+$ UV_THREADPOOL_SIZE=1 node examples/4.2/waves.mts
+size 1: 195 409 597 800 983 1186 1368 1571 ms
+$ UV_THREADPOOL_SIZE=2 node examples/4.2/waves.mts
+size 2: 183 184 368 381 552 562 734 759 ms
+$ UV_THREADPOOL_SIZE=4 node examples/4.2/waves.mts
+size 4: 186 190 191 192 365 375 376 390 ms
+$ UV_THREADPOOL_SIZE=8 node examples/4.2/waves.mts
+size 8: 235 339 362 371 373 381 407 409 ms
+$ UV_THREADPOOL_SIZE=1 node examples/4.2/gzip-bunch.mts
+gzip, size 1: 1372 1378 1382 1390 1394 1399 1403 1408 ms
+$ UV_THREADPOOL_SIZE=4 node examples/4.2/gzip-bunch.mts
+gzip, size 4: 357 361 366 370 378 388 392 397 ms
+$ node examples/4.2/starve-pool.mts 0
+readFile waited 4 ms
+lookup waited 4 ms
+http waited 10 ms
+$ node examples/4.2/starve-pool.mts 4
+http waited 17 ms
+pbkdf2 job 2 done at 202 ms
+readFile waited 179 ms
+lookup waited 180 ms
+pbkdf2 job 4 done at 213 ms
+pbkdf2 job 1 done at 246 ms
+pbkdf2 job 3 done at 248 ms
+$ UV_THREADPOOL_SIZE=8 node examples/4.2/starve-pool.mts 4
+readFile waited 5 ms
+lookup waited 5 ms
+http waited 17 ms
+pbkdf2 job 1 done at 200 ms
+pbkdf2 job 2 done at 209 ms
+pbkdf2 job 4 done at 217 ms
+pbkdf2 job 3 done at 233 ms
+$ node examples/4.2/resolve.mts
+lookup: 127.0.0.1
+resolve4: ENOTFOUND
+$ node examples/4.2/set-size.mts before
+set before first use: 6 threads
+$ node examples/4.2/set-size.mts after
+set after first use: 4 threads
+$ UV_THREADPOOL_SIZE=1 node examples/4.2/shared-pool.mts
+pool size 1, workers finished at: 234 419 608 806 ms
+$ node examples/4.2/shared-pool.mts
+pool size unset (4), workers finished at: 234 262 276 295 ms

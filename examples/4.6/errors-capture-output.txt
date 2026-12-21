@@ -1,0 +1,3 @@
+emit returned true
+error event got async boom
+0

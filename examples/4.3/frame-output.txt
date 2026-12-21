@@ -1,0 +1,14 @@
+wire hex: 0000000568656c6c6f00000009636166c3a920e282ac00000000
+chars: 6 | bytes: 9
+whole              ["hello","café €",""] pending 0
+1-byte pieces      ["hello","café €",""] pending 0
+pushes that returned frames: 3 of 26
+glued, 2 frames    ["a","b"] pending 0
+2 header bytes     [] pending 2
+all but last byte  ["hello","café €"] pending 3
+last byte          [""] pending 0
+true length 4294967295 > 1024
+after failure: length 4294967295 > 1024
+two good frames, then a bad header, one chunk: length 4294967295 > 1024
+two-piece splits ok: 27 of 27
+random piecings ok (seed 43): 1000 of 1000

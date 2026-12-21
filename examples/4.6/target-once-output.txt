@@ -1,0 +1,2 @@
+$ node examples/4.6/target.mts once
+resolved with CustomEvent detail 42

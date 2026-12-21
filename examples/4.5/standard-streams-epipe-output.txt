@@ -1,0 +1,24 @@
+$ timeout 20 node examples/4.5/epipe.mts console 2> err.txt | head -1 \
+  | wc -c; echo "node exit: ${PIPESTATUS[0]}"; \
+  grep -o "Unhandled 'error' event\|write EPIPE" err.txt | sort -u
+65536
+node exit: 0
+$ timeout 20 node examples/4.5/epipe.mts write 2> err.txt | head -1 \
+  | wc -c; echo "node exit: ${PIPESTATUS[0]}"; \
+  grep -o "Unhandled 'error' event\|write EPIPE" err.txt | sort -u
+65536
+node exit: 1
+Unhandled 'error' event
+write EPIPE
+$ timeout 20 node examples/4.5/epipe.mts handler 2> err.txt | head -1 \
+  | wc -c; echo "node exit: ${PIPESTATUS[0]}"; \
+  grep -o "Unhandled 'error' event\|write EPIPE" err.txt | sort -u
+65536
+node exit: 0
+$ timeout 20 node examples/4.5/epipe.mts console paced 2> err.txt | head -1 \
+  | wc -c; echo "node exit: ${PIPESTATUS[0]}"; \
+  grep -o "Unhandled 'error' event\|write EPIPE" err.txt | sort -u
+65536
+node exit: 1
+Unhandled 'error' event
+write EPIPE

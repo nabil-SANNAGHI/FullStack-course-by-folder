@@ -1,0 +1,6 @@
+createReadStream, break: open delta 0
+readline, break: delta 1, input.destroyed false
+after input.destroy(): delta 0
+fh.readLines(), break: delta 1
+after fh.close(): delta 0
+readLines read to the end: fd closed true

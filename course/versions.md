@@ -6,9 +6,9 @@ rows from this file.
 
 | Tool | Pinned | Status on 2026-11-17 | Source |
 | --- | --- | --- | --- |
-| Node.js | 26.14.0 | Released 2026-11-30 (verified 2026-12-01). Active LTS "Lithium" since 2026-10-28; maintenance from 2027-10-20; end of life 2029-04-30 | https://nodejs.org/dist/index.json, https://github.com/nodejs/Release |
+| Node.js | 26.14.0 | Released 2026-11-30 (verified 2026-12-01). Active LTS "Lithium" since 2026-10-28; maintenance from 2027-10-20; end of life 2029-04-30. Re-checked 2026-12-20 (Part 04 plan): v26.15.1 (2026-12-17) and v26.15.0 (2026-12-07) exist, V8 unchanged; pin kept at 26.14.0 (installed runtime and the 3.11 image) | https://nodejs.org/dist/index.json, https://github.com/nodejs/Release |
 | TypeScript | 6.0.3 | Latest 6.0 patch (2026-04-16). npm "latest" is 7.0.2; 7.1.0 is beta only | https://www.npmjs.com/package/typescript |
-| @types/node | 26.6.6 | Latest 26.x | https://www.npmjs.com/package/@types/node |
+| @types/node | 26.6.6 | Latest 26.x was 26.6.12 on 2026-12-20 (npm, modified 2026-12-10); pin kept because it is installed and typecheck passes | https://www.npmjs.com/package/@types/node |
 | React / react-dom | 19.3.1 | 19.3 is the latest minor (19.3.0 released 2026-09-09) | https://react.dev/versions, https://www.npmjs.com/package/react |
 | Next.js | 16.4.6 | Latest 16.x. Cache Components is the new opt-in caching model (`cacheComponents: true`); `proxy.ts` is the new name of the matched-request interceptor (Node.js runtime); `reactCompiler` (stable, off by default) is at top level; `next.config.ts` requires `--experimental-next-config-strip-types`. Re-checked for Part 03 plan (2026-12-04): release notes https://nextjs.org/blog/next-16 verified (Cache Components, Proxy, `use cache`, `updateTag()`, `refresh()`, `revalidateTag(tag, 'max')`) | https://www.npmjs.com/package/next, https://nextjs.org/blog/next-16 |
 | NestJS (@nestjs/core) | 12.5.1 | Latest 12.x | https://www.npmjs.com/package/@nestjs/core |
@@ -222,3 +222,107 @@ that. Output saved in `examples/3.11/versions-output.txt`.
 | Docker Buildx (BuildKit) | 0.39.0 | `ARG` versus secret mounts, layer cache | `docker buildx version` printed `github.com/docker/buildx v0.39.0 360040a...` |
 | `node:26.14.0-bookworm-slim` | digest `sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c`; Node v26.14.0, npm 11.21.3, Debian 12.15, user `node` uid 1000 | The floating `node:26-bookworm-slim` printed v26.15.0 on 2026-12-16, so the book pins the full tag | `docker image inspect --format '{{index .RepoDigests 0}}'`; `docker run --rm IMAGE node -v` |
 | nginx | 1.30.9 (`nginx:stable-alpine`, digest `sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce`) | Used only in Section 3.11.9 | `docker run --rm nginx:stable-alpine nginx -v` printed `nginx version: nginx/1.30.9` |
+
+## Runtime facts checked locally (Chapter 4.2, 2026-12-20, Node.js 26.14.0)
+
+- `os.availableParallelism()` printed 4 (`node -p 'require("os").availableParallelism()'`,
+  `examples/4.2/probe-versions.sh`); `os.availableParallelism` was added in v19.4.0 and
+  v18.14.0 (https://nodejs.org/api/os.html, read by the Chapter 4.2 plan).
+- Main-thread heap limit with `NODE_OPTIONS` unset: 2144 MiB (`env -u NODE_OPTIONS node
+  -p 'require("v8").getHeapStatistics().heap_size_limit / 1048576'`, same probe, two
+  runs). The sandbox's `--max-old-space-size=8192` overrides worker `resourceLimits`
+  (https://nodejs.org/api/worker_threads.html, read by the plan; observed in plan fact 14).
+- Default libuv pool size 4 and the in-process caveat: https://nodejs.org/api/cli.html
+  (`UV_THREADPOOL_SIZE`, read 2026-12-20 by the plan; not re-fetched by the 4.2.1 writer).
+- Worker API history from the `worker_threads` page (read by the plan, not re-fetched by
+  the 4.2.1 writer): stable since v12.11.0; `resourceLimits` v13.2.0; `name` option
+  v19.8.0; `threadName` and `cpuUsage` v24.6.0.
+
+## Runtime facts checked locally (Chapter 4.3, 2026-12-20, Node.js 26.14.0)
+
+- `Buffer.poolSize` printed 65536 (`node -p "Buffer.poolSize"`,
+  `examples/4.3/probe-versions.sh`, two runs). The docs page https://nodejs.org/api/buffer.html
+  (v26.15.1, re-read by the 4.3.1 writer) lists "v26.3.0: default raised from 8192 to
+  65536". Text that says 8 KiB describes older versions.
+- `buffer.constants` printed `{"MAX_LENGTH":9007199254740991,"MAX_STRING_LENGTH":536870888}`
+  (`node -p 'JSON.stringify(require("buffer").constants)'`, same probe, two runs). The docs
+  entries for these constants were not read.
+- The docs say the pool serves `allocUnsafe`, `from(array)`, `from(string)` and `concat`
+  only for sizes below `Buffer.poolSize >>> 1`, and never `alloc` (same page; not run here).
+
+## Runtime facts checked locally (Chapter 4.4, 2026-12-21, Node.js 26.14.0)
+
+- `stream.getDefaultHighWaterMark(false)` printed 65536 and `(true)` printed 16
+  (`node -p "require('node:stream').getDefaultHighWaterMark(false)"`,
+  `examples/4.4/probe-versions.sh`, two runs). The docs page
+  https://nodejs.org/api/stream.html (v26.15.1, re-fetched with curl by the 4.4.1 writer)
+  says: 16 for `objectMode`; for byte streams 65536 (64 KiB) on non-Windows platforms and
+  16384 (16 KiB) on Windows; the History entry "v22.0.0 bump default highWaterMark" is on
+  `getDefaultHighWaterMark` and on the `Readable` and `Writable` constructors. Windows not
+  run here.
+- `readable.read()` History on the same page: "v26.0.0: when called without a size
+  argument, `readable.read()` now returns one buffered chunk per call instead of draining
+  the entire internal buffer" (read; run in Section 4.4.3).
+- From the nodejs.org v26 `stream` page (re-read 2026-12-21, Chapter 4.4 fix pass):
+  `Readable.toWeb`, `Readable.fromWeb` and `Writable.toWeb` (and `fromWeb`) are marked
+  stable in v24.0.0 and v22.17.0; `stream.compose(...streams)` is "v26.2.0 Marking the
+  API stable" (earlier rows: v21.1.0, v20.10.0 stream class; v19.8.0, v18.16.0
+  webstreams). This corrects the earlier line that put `compose` at v24.0.0 and
+  v22.17.0. `readable.map` and `filter` are Stability 1 - Experimental.
+
+## Runtime facts checked locally (Chapter 4.5, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.5/probe-versions.sh` (two runs, identical; Linux x86_64, 4 CPUs, uid 0):
+
+- File-stream `highWaterMark`: 65536 (`node -p "require('node:fs').createReadStream(
+  '/etc/hostname').readableHighWaterMark"`).
+- `typeof` is `function` for `util.parseArgs`, `fs.glob`, `fs.promises.glob` and
+  `fs.promises.mkdtempDisposable` (existence only; the rows below are from the docs).
+- An unclosed `FileHandle` that is garbage collected (`node --expose-gc`, `gc()` after
+  `await open(file)` with the result dropped): the process exited 1 with an uncaught
+  `ERR_INVALID_STATE` "A FileHandle object was closed during garbage collection ... Please
+  close FileHandle objects explicitly. File descriptor: 20". The `FileHandle` paragraph of
+  https://nodejs.org/docs/latest-v26.x/api/fs.html (fetched 2026-12-21) says an unclosed
+  handle "will try to automatically close the file descriptor and emit a process warning"
+  and not to rely on it. Run and docs differ; Section 4.5.3 quotes both.
+
+Docs History rows re-read 2026-12-21 on the v26.x pages: `fs.glob` and `fsPromises.glob`
+"v24.0.0, v22.17.0 Marking the API stable" (added v22.0.0); `readline/promises` "v24.0.0,
+v22.17.0 Marking the API stable" (added v17.0.0); `util.parseArgs` "v20.0.0 The API is no
+longer experimental" (added v18.3.0, v16.17.0); `fsPromises.mkdtempDisposable` added v24.4.0.
+
+Taken from the chapter plan, not re-read by the 4.5.1 writer (the sections that teach them
+re-read before quoting): `FileHandle[Symbol.asyncDispose]` no longer experimental v24.2.0;
+`fs.mkstemp` Stability 1; `process.exitCode` integers or integer strings only since v20.0.0;
+`util.styleText` stable v23.5.0 and v22.13.0 (hex colours v26.1.0); `fs.writeFile` `flush`
+option v20.10.0 and v21.0.0; `readFile` `buffer` option v26.4.0 (this one is in the fetched
+page: "v26.4.0 Added support for the buffer option").
+
+## Runtime facts checked locally (Chapter 4.6, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.6/probe-versions.sh` (two runs, identical; Linux x86_64, 4 CPUs, uid 0):
+
+- `EventEmitter.defaultMaxListeners`: 10 (`node -p "require('node:events').defaultMaxListeners"`).
+- `typeof` is `function` for `AsyncLocalStorage.snapshot`, `events.EventEmitterAsyncResource`
+  and `diagnostics_channel.tracingChannel` (existence only).
+- `AsyncLocalStorage` implementation: the stack of a call made inside `als.run` names
+  `node:internal/async_local_storage/async_context_frame` by default and
+  `node:internal/async_local_storage/async_hooks` under `--no-async-context-frame`
+  (`NODE_OPTIONS` does not set the flag). The docs page `async_context.html` does not name
+  `AsyncContextFrame`; `cli.html` does, in the `--no-async-context-frame` entry (added
+  v24.0.0): "Disables the use of AsyncLocalStorage backed by AsyncContextFrame and uses
+  the prior implementation which relied on async_hooks" (fetched 2026-12-21 as `cli.json`).
+
+Docs History rows re-read 2026-12-21 (v26.x `.json` pages, so the pages say v26.15.1):
+`AsyncLocalStorage` "v16.4.0 ... now Stable" (module Stability 2); `enterWith` (added
+v13.11.0), `exit` and `disable` (v13.10.0) Stability 1 Experimental; `withScope` added
+v25.9.0, Stability 1; `new AsyncLocalStorage` options `defaultValue` and `name` v24.0.0;
+`async_hooks` Stability 1 with "Please migrate away from this API, if you can";
+`Symbol.for('nodejs.rejection')` and `captureRejections` "v17.4.0, v16.14.0 No longer
+experimental"; `EventEmitterAsyncResource` added v17.4.0 and v16.14.0;
+`diagnostics_channel` stable v19.2.0 and v18.13.0, `tracingChannel` "v26.8.0 Marked as
+stable", `boundedChannel` added v26.1.0, Stability 1.
+
+Taken from the chapter plan, not re-read by the 4.6.1 writer (the sections that teach them
+re-read before quoting): `bind` and `snapshot` stable v23.11.0 and v22.15.0; `events.on`
+options `close`, `highWaterMark`, `lowWaterMark`; `events.once` `signal` v15.0.0.

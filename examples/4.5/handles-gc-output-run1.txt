@@ -1,0 +1,13 @@
+mode gc, fresh process: 21 descriptors
+exit code 1
+<anonymous_script>:0
+
+
+[Error: A FileHandle object was closed during garbage collection. This used to be
+allowed with a deprecation warning but is now considered an error. Please close
+FileHandle objects explicitly. File descriptor: 21 (/tmp/handles-k32jrD/orders.ndjson)]
+{
+  code: 'ERR_INVALID_STATE'
+}
+
+Node.js v26.14.0

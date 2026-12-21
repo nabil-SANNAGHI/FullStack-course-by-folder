@@ -527,11 +527,102 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 04 — Node.js (book/04-nodejs/)
 
 - 4.1 Node Architecture: V8, libuv & Event Loop Phases
+  - 4.1.1 Why this matters, objectives and prerequisites -> 4.1.01-why-this-matters.md
+  - 4.1.2 What Node.js is: V8, libuv, core modules and bindings (core) -> 4.1.02-what-node-is.md
+  - 4.1.3 V8 inside Node: flags, background compiles and the heap limit (core) -> 4.1.03-v8-in-node.md
+  - 4.1.4 libuv: handles, requests, the thread pool and what keeps the loop alive (core) -> 4.1.04-libuv-thread-pool.md
+  - 4.1.5 The event loop phases (core) -> 4.1.05-event-loop-phases.md
+  - 4.1.6 `setImmediate` and `setTimeout` (core) -> 4.1.06-immediate-vs-timeout.md
+  - 4.1.7 `process.nextTick`, microtasks and starving the loop (core) -> 4.1.07-nexttick-microtasks.md
+  - 4.1.8 Event loop delay and utilization (core) -> 4.1.08-loop-delay-utilization.md
+  - 4.1.9 From "the loop is busy" to a cause: a first CPU profile (core) -> 4.1.09-first-profile.md
+  - 4.1.10 Guided lab A: the `server` package, the core import and the scripts (guided lab) -> 4.1.10-lab-skeleton-core-import.md
+  - 4.1.11 Guided lab B: the loop probe, its tests and a demonstration (guided lab) -> 4.1.11-lab-loop-probe.md
+  - 4.1.12 Common mistakes and debugging clinic (debugging clinic) -> 4.1.12-common-mistakes.md
+  - 4.1.13 Exercises (exercises) -> 4.1.13-exercises.md
+  - 4.1.14 Interview questions and self-check quiz (interview) -> 4.1.14-interview-quiz.md
+  - 4.1.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.1.15-summary-answer-key.md
 - 4.2 Blocking Code, the Thread Pool & Worker Threads
+  - 4.2.1 Why this matters, objectives and prerequisites -> 4.2.01-why-this-matters.md
+  - 4.2.2 CPU-bound and I/O-bound: what blocks the loop (core) -> 4.2.02-cpu-bound-io-bound.md
+  - 4.2.3 The libuv thread pool: what runs there and what happens when it is full (core) -> 4.2.03-libuv-thread-pool.md
+  - 4.2.4 Worker threads: creating one, its own loop and its own modules (core) -> 4.2.04-worker-threads.md
+  - 4.2.5 Messages: `MessagePort`, `postMessage` and the structured clone (core) -> 4.2.05-messages-structured-clone.md
+  - 4.2.6 The transfer list: moving instead of copying (core) -> 4.2.06-transfer-list.md
+  - 4.2.7 `SharedArrayBuffer` and `Atomics`: sharing memory (core) -> 4.2.07-shared-memory-atomics.md
+  - 4.2.8 When a worker fails: errors, exit codes and `resourceLimits` (core) -> 4.2.08-errors-exit-limits.md
+  - 4.2.9 A worker pool: why, and how a small one works (core) -> 4.2.09-worker-pool.md
+  - 4.2.10 Guided lab A: the pricing worker and its pool (guided lab) -> 4.2.10-lab-pricing-pool.md
+  - 4.2.11 Guided lab B: measuring the pool with the loop probe (guided lab) -> 4.2.11-lab-measure-pool.md
+  - 4.2.12 Common mistakes and debugging clinic (debugging clinic) -> 4.2.12-common-mistakes.md
+  - 4.2.13 Exercises (exercises) -> 4.2.13-exercises.md
+  - 4.2.14 Interview questions and self-check quiz (interview) -> 4.2.14-interview-quiz.md
+  - 4.2.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.2.15-summary-answer-key.md
 - 4.3 Buffers, Encodings & Binary Data
+  - 4.3.1 Why this matters, objectives and prerequisites -> 4.3.01-why-this-matters.md
+  - 4.3.2 Bytes in JavaScript: `ArrayBuffer`, typed arrays, views and `Buffer` (core) -> 4.3.02-arraybuffer-views-buffer.md
+  - 4.3.3 Text as bytes: encodings, UTF-8 and `TextEncoder`/`TextDecoder` (core) -> 4.3.03-encodings-utf8.md
+  - 4.3.4 Text on the wire: hex, base64 and base64url, and characters split by chunks (core) -> 4.3.04-hex-base64-chunks.md
+  - 4.3.5 Numbers in bytes: endianness, `readUInt32BE` and `DataView` (core) -> 4.3.05-numbers-endianness.md
+  - 4.3.6 Allocation: `alloc`, `allocUnsafe`, the pool, sizes and memory (core) -> 4.3.06-allocation-pool-memory.md
+  - 4.3.7 Binary framing: the length-prefixed frame and partial reads (core) -> 4.3.07-length-prefixed-frames.md
+  - 4.3.8 Buffers across threads: clone, transfer and the pooled `Buffer` (core) -> 4.3.08-buffers-across-threads.md
+  - 4.3.9 Guided lab A: the order frame codec (guided lab) -> 4.3.09-lab-order-frame.md
+  - 4.3.10 Guided lab B: cursors and `runFrame` on the pool (guided lab) -> 4.3.10-lab-cursor-run-frame.md
+  - 4.3.11 Common mistakes and debugging clinic (debugging clinic) -> 4.3.11-common-mistakes.md
+  - 4.3.12 Exercises (exercises) -> 4.3.12-exercises.md
+  - 4.3.13 Interview questions and self-check quiz (interview) -> 4.3.13-interview-quiz.md
+  - 4.3.14 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.3.14-summary-answer-key.md
 - 4.4 Streams & Backpressure
+  - 4.4.1 Why this matters, objectives and prerequisites -> 4.4.01-why-this-matters.md
+  - 4.4.2 Streams, chunks and the four kinds (core) -> 4.4.02-stream-kinds.md
+  - 4.4.3 Reading: flowing and paused modes, `'data'`, `'readable'` and `for await` (core) -> 4.4.03-reading-streams.md
+  - 4.4.4 Writing and backpressure: `write()`, `'drain'` and `highWaterMark` (core) -> 4.4.04-writing-backpressure.md
+  - 4.4.5 A source that obeys backpressure, and four ways to connect two streams (core) -> 4.4.05-source-obeys-pipe.md
+  - 4.4.6 Transform streams and `objectMode`: stages that change the data (core) -> 4.4.06-transform-objectmode.md
+  - 4.4.7 `pipeline`: errors, cleanup, `finished` and `destroy` (core) -> 4.4.07-pipeline-errors.md
+  - 4.4.8 Cancellation and generators: `AbortSignal` and async generator stages (core) -> 4.4.08-cancel-generators.md
+  - 4.4.9 Streams you will meet next: `zlib`, files, HTTP bodies and Web Streams (core) -> 4.4.09-zlib-http-web.md
+  - 4.4.10 Guided lab A: the streaming export (guided lab) -> 4.4.10-lab-streaming-export.md
+  - 4.4.11 Guided lab B: frame decoding and pricing as stream stages (guided lab) -> 4.4.11-lab-frame-price-stages.md
+  - 4.4.12 Common mistakes and debugging clinic (debugging clinic) -> 4.4.12-common-mistakes.md
+  - 4.4.13 Exercises (exercises) -> 4.4.13-exercises.md
+  - 4.4.14 Interview questions and self-check quiz (interview) -> 4.4.14-interview-quiz.md
+  - 4.4.15 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.4.15-summary-answer-key.md
 - 4.5 File System & Process I/O
+  - 4.5.1 Why this matters, objectives and prerequisites -> 4.5.01-why-this-matters.md
+  - 4.5.2 Three forms of one API: callbacks, promises and sync, and what they cost (core) -> 4.5.02-fs-forms-pool.md
+  - 4.5.3 Descriptors, `FileHandle`, leaks and `await using` (core) -> 4.5.03-handles-leaks.md
+  - 4.5.4 Files as streams: `createReadStream`, `readline` and the 64 KiB chunk (core) -> 4.5.04-files-as-streams.md
+  - 4.5.5 Writing without damage: concurrent writes, atomic replacement and `fsync` (core) -> 4.5.05-atomic-writes.md
+  - 4.5.6 Errors, codes, modes and permissions (core) -> 4.5.06-errors-modes.md
+  - 4.5.7 Paths and file URLs, and one traversal guard (core) -> 4.5.07-paths-urls-guard.md
+  - 4.5.8 Watching and listing: `fs.watch`, `fs.glob` and `readdir` (core) -> 4.5.08-watch-glob.md
+  - 4.5.9 Standard input, output and error: files, pipes and the terminal (core) -> 4.5.09-standard-streams.md
+  - 4.5.10 Arguments, environment and exit codes (and `node:os`) (core) -> 4.5.10-argv-env-exit.md
+  - 4.5.11 Guided lab A: an atomic writer and an NDJSON reader (guided lab) -> 4.5.11-lab-atomic-ndjson.md
+  - 4.5.12 Guided lab B: the file store and the import command (guided lab) -> 4.5.12-lab-store-import.md
+  - 4.5.13 Common mistakes and debugging clinic (debugging clinic) -> 4.5.13-common-mistakes.md
+  - 4.5.14 Exercises (exercises) -> 4.5.14-exercises.md
+  - 4.5.15 Interview questions and self-check quiz (interview) -> 4.5.15-interview-quiz.md
+  - 4.5.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.5.16-summary-answer-key.md
 - 4.6 EventEmitter, Async Hooks & AsyncLocalStorage
+  - 4.6.1 Why this matters, objectives and prerequisites -> 4.6.01-why-this-matters.md
+  - 4.6.2 `EventEmitter`: `emit` is a function call that runs every listener (core) -> 4.6.02-emitter-basics.md
+  - 4.6.3 The `'error'` event and `captureRejections` (core) -> 4.6.03-error-event.md
+  - 4.6.4 Listener leaks: the limit warning, `getEventListeners` and cleanup (core) -> 4.6.04-listener-leaks.md
+  - 4.6.5 Awaiting events: `events.once`, `events.on` and `'drain'` (core) -> 4.6.05-awaiting-events.md
+  - 4.6.6 `EventTarget`, `AbortSignal` and the bridge to `EventEmitter` (core) -> 4.6.06-eventtarget-bridge.md
+  - 4.6.7 `AsyncLocalStorage`: a context that follows the call (core) -> 4.6.07-als-basics.md
+  - 4.6.8 `run` against `enterWith`, and where the context is lost (core) -> 4.6.08-run-enterwith-lost.md
+  - 4.6.9 `AsyncResource`, queues and the legacy `async_hooks` layer (core) -> 4.6.09-asyncresource-hooks.md
+  - 4.6.10 What a context costs, and the request-id log line (core) -> 4.6.10-cost-request-log.md
+  - 4.6.11 Guided lab A: the request context (guided lab) -> 4.6.11-lab-request-context.md
+  - 4.6.12 Guided lab B: typed server events around the file store (guided lab) -> 4.6.12-lab-server-events.md
+  - 4.6.13 Common mistakes and debugging clinic (debugging clinic) -> 4.6.13-common-mistakes.md
+  - 4.6.14 Exercises (exercises) -> 4.6.14-exercises.md
+  - 4.6.15 Interview questions and self-check quiz (interview) -> 4.6.15-interview-quiz.md
+  - 4.6.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.6.16-summary-answer-key.md
 - 4.7 HTTP, Networking & the Fetch API
 - 4.8 Configuration, Logging & Error Strategy
 - 4.9 Child Processes, Clustering & Scaling a Node Process

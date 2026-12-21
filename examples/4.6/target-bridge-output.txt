@@ -1,0 +1,11 @@
+$ for m in throw reject error; do echo "== $m"; node examples/4.6/target.mts $m; done
+== throw
+second listener ran
+dispatchEvent returned true
+uncaughtException: listener threw
+== reject
+second listener ran
+dispatchEvent returned true
+uncaughtException: async listener rejected
+== error
+no 'error' listener: true

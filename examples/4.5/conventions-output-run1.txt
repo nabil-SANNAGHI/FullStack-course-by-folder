@@ -1,0 +1,6 @@
+callback: ENOENT data undefined
+sync throws: ENOENT
+promise rejects: ENOENT
+promisify(fs.readFile) === fsp.readFile: false
+typeof promisify.custom on setTimeout: function
+no callback: ERR_INVALID_ARG_TYPE

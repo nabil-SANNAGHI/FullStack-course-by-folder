@@ -1,0 +1,3 @@
+$ node examples/4.2/module-state.mts
+worker counter: 3
+main counter: 2

@@ -1,0 +1,20 @@
+node v26.14.0
+$ timeout 10 node examples/4.5/stdio.mts < in.txt 2>&1 | cat   # pipe out
+stdin: ReadStream, isTTY=undefined
+stdout: Socket, isTTY=undefined
+stderr: Socket, isTTY=undefined
+$ echo | timeout 10 node examples/4.5/stdio.mts > out.txt 2> err.txt; \
+  cat out.txt err.txt
+stdin: Socket, isTTY=undefined
+stdout: SyncWriteStream, isTTY=undefined
+stderr: SyncWriteStream, isTTY=undefined
+$ timeout 10 node examples/4.5/stdio.mts < in.txt > out.txt 2> err.txt; \
+  cat out.txt err.txt
+stdin: ReadStream, isTTY=undefined
+stdout: SyncWriteStream, isTTY=undefined
+stderr: SyncWriteStream, isTTY=undefined
+$ script -qec "timeout 10 node examples/4.5/stdio.mts" /dev/null \
+  < /dev/null
+stdin: ReadStream, isTTY=true
+stdout: WriteStream, isTTY=true
+stderr: WriteStream, isTTY=true

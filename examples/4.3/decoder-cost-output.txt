@@ -1,0 +1,10 @@
+collect, join once       20000 one-byte pushes: 1.4 ms
+  pendingBytes: 20004
+collect, join once       40000 one-byte pushes: 3.1 ms
+  pendingBytes: 40004
+collect, join once     1000000 one-byte pushes: 44.2 ms
+  pendingBytes: 1000004
+concat on every push     20000 one-byte pushes: 78.4 ms
+  pending: 20004
+concat on every push     40000 one-byte pushes: 153.1 ms
+  pending: 40004

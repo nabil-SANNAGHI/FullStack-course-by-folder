@@ -1,0 +1,6 @@
+Each base64url character stands for six bits, so three characters cover almost three
+bytes and the characters do not line up with byte boundaries. "_" is 63 (111111) and
+"9" is 61 (111101): one bit differs, and it lands in the top bit of the third byte, so
+fe (11111110) becomes 7e (01111110). Only that byte changes here, but a changed character
+can touch two neighbouring bytes, and a character that is not in the alphabet is dropped
+or breaks the length, which shifts every byte after it.

@@ -1,0 +1,14 @@
+node v26.14.0
+$ node examples/4.1/delay-elu.mts
+idle 500 ms: elu=0.001 min=10.09 mean=10.19 p99=11.70 max=11.70 ms count=48
+5 x 50 ms blocks: elu=0.503 min=10.09 mean=18.35 p99=59.51 max=59.51 ms count=24
+keys: idle,active,utilization
+$ node examples/4.1/per-iter.mts interval
+interval: count=9 min=10.08 mean=21.17 p99=109.51 max=109.51 ms
+$ node examples/4.1/per-iter.mts iteration
+iteration: count=4 min=0.10 mean=25.18 p99=100.34 max=100.34 ms
+$ node examples/4.1/blocked-server.mts
+ping alone: 0.000674 s
+ping during block: 0.399325 s
+ping after: pong, worst loop delay so far 501 ms
+curl after kill: exit 7

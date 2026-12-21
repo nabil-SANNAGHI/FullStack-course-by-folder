@@ -1,0 +1,6 @@
+mode count, fresh process: 21 descriptors
+opened fd 20: 22
+closed: 21
+inside await using: 22
+after the block: 21
+read on closed handle: EBADF file closed

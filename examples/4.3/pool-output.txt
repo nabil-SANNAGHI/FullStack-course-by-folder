@@ -1,0 +1,17 @@
+poolSize: 65536 | half: 32768
+alloc(10)           offset > 0: false | buffer.byteLength: 10 | length: 10
+allocUnsafe(10)     offset > 0: true | buffer.byteLength: 65600 | length: 10
+allocUnsafeSlow(10) offset > 0: false | buffer.byteLength: 10 | length: 10
+from([1, 2, 3])     offset > 0: true | buffer.byteLength: 65600 | length: 3
+from(5000 chars)    offset > 0: true | buffer.byteLength: 65600 | length: 5000
+allocUnsafe(half-1) offset > 0: true | buffer.byteLength: 65600 | length: 32767
+allocUnsafe(half)   offset > 0: false | buffer.byteLength: 32768 | length: 32768
+allocUnsafe(pool)   offset > 0: false | buffer.byteLength: 65536 | length: 65536
+same ArrayBuffer: true | offsets differ by: 16
+1000 x Buffer.from('x'): distinct ArrayBuffers: 1
+1-byte subarray keeps buffer.byteLength: 65600
+copy by Buffer.from(keep)          -> buffer.byteLength: 65600
+copy by Buffer.allocUnsafeSlow+set -> buffer.byteLength: 1
+copy by new Uint8Array(keep)       -> buffer.byteLength: 1
+MAX_LENGTH: 9007199254740991 | MAX_STRING_LENGTH: 536870888
+alloc(4, 0x41): 41414141 | alloc(5, 'ab'): 6162616261

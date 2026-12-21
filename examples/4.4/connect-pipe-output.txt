@@ -1,0 +1,6 @@
+NODE_OPTIONS ""
+pipe:
+  chunks produced 3000, reached the sink 3000
+  first push() that returned false: chunk 1
+  most chunks produced ahead of the sink 2
+  sampled arrayBuffers peak 27 MiB over start

@@ -1,0 +1,38 @@
+node v26.14.0
+$ node examples/4.1/ticks.mts
+sync
+tick A
+tick D
+tick inside tick A
+promise B
+microtask C
+promise inside tick A
+promise inside promise B
+tick inside promise B
+$ node examples/4.1/ticks.cts
+sync
+tick A
+tick D
+tick inside tick A
+promise B
+microtask C
+promise inside tick A
+promise inside promise B
+tick inside promise B
+$ node examples/4.1/top.mts
+nextTick
+promise
+microtask
+$ node examples/4.1/top.cts
+nextTick
+promise
+microtask
+$ node examples/4.1/starve.mts nextTick
+nextTick: loop stopped after 300 ms
+nextTick: 10 ms timer ran after 300 ms
+$ node examples/4.1/starve.mts microtask
+microtask: loop stopped after 300 ms
+microtask: 10 ms timer ran after 301 ms
+$ node examples/4.1/starve.mts immediate
+immediate: 10 ms timer ran after 10 ms
+immediate: loop stopped after 300 ms

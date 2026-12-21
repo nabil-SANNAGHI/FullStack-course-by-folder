@@ -1,0 +1,9 @@
+file://<cwd>/examples/4.6/errors.mts:12
+  new EventEmitter().emit("error", new Error("store failed"));
+                                   ^
+
+Error: store failed
+Emitted 'error' event at:
+
+Node.js v26.14.0
+exit 1

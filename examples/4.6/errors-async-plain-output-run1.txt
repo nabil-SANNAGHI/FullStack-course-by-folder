@@ -1,0 +1,9 @@
+emit returned true
+file://<cwd>/examples/4.6/errors.mts:8
+  throw new Error("async boom");
+        ^
+
+Error: async boom
+
+Node.js v26.14.0
+exit 1

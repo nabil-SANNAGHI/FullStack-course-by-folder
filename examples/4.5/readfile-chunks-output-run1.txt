@@ -1,0 +1,6 @@
+mode chunks: 164226 bytes
+highWaterMark 65536, chunks [ 65536, 65536, 33154 ]
+stage: 4000 lines, 0 unparsable, 0 end in \r
+readline: 4000 lines, 0 unparsable, 0 end in \r
+readLines: 4000 lines, 0 unparsable, 0 end in \r
+copy: 164226 bytes, write mark 65536 destroyed true, closed true

@@ -1,0 +1,4 @@
+round 1, sync false: 33 ms
+round 1, sync true: 180 ms
+round 2, sync false: 27 ms
+round 2, sync true: 143 ms

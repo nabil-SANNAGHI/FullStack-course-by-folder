@@ -1,0 +1,14 @@
+$ timeout 60 env -u NODE_OPTIONS node examples/4.2/transfer.mts
+copy:
+  postMessage returned after 145 ms
+  worker saw 209715200 bytes, first byte 7
+  round trip 272 ms
+  main byteLength after: 209715200
+transfer:
+  postMessage returned after 0 ms
+  worker saw 209715200 bytes, first byte 7
+  round trip 3 ms
+  main byteLength after: 0 | view.length: 0
+post again -> DataCloneError | An ArrayBuffer is detached and could not be cloned.
+bad list -> DataCloneError | Found invalid value in transferList.
+small view after listing c.buffer: c.length 0

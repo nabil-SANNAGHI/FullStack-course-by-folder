@@ -1,0 +1,3 @@
+rejection method got async boom go [ 'A-1' ]
+default captureRejections: false
+0

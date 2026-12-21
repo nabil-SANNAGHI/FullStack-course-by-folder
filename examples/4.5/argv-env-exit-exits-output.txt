@@ -1,0 +1,41 @@
+$ timeout 10 node examples/4.5/exits.mts natural; echo $?
+  the timer ran
+  'beforeExit' ran
+  'exit' event saw 0
+0
+$ timeout 10 node examples/4.5/exits.mts exitCode; echo $?
+  the timer ran
+  'beforeExit' ran
+  'exit' event saw 3
+3
+$ timeout 10 node examples/4.5/exits.mts exit; echo $?
+  'exit' event saw 4
+4
+$ timeout 10 node examples/4.5/exits.mts exit-bare; echo $?
+  'exit' event saw 0
+0
+$ timeout 10 node examples/4.5/exits.mts throw; echo $?
+  'exit' event saw 1
+1
+Error: boom
+$ timeout 10 node examples/4.5/exits.mts reject; echo $?
+  'exit' event saw 1
+1
+Error: boom
+$ timeout 10 node examples/4.5/exits.mts string; echo $?
+  the timer ran
+  'beforeExit' ran
+  'exit' event saw 5
+5
+$ timeout 10 node examples/4.5/exits.mts bad; echo $?
+  'exit' event saw 1
+1
+ERR_INVALID_ARG_TYPE
+$ timeout 10 node examples/4.5/exits.mts 256; echo $?
+  the timer ran
+  'beforeExit' ran
+  'exit' event saw 256
+0
+$ timeout 10 node examples/4.5/exits.mts both; echo $?
+  'exit' event saw 7
+7

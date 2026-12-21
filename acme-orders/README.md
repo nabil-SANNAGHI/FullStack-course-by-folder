@@ -11,6 +11,8 @@ Next.js 16 app (web-next/, Part 03).
 - `npm run build:core` bundles the core's public API (src/index.mts) into dist/core/.
 - `npm run build:types` emits the core's declaration files (`.d.mts`) into dist/types/.
 - `npm run bench` runs the price-list cache benchmark (src/perf/; not part of npm test).
+- `server/` holds the Node.js service built in Part 04: `npm test` and
+  `npm run typecheck` cover it.
 
 `src/legacy/` holds plain JavaScript with a hand-written declaration file.
 

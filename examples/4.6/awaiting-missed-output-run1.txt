@@ -1,0 +1,8 @@
+$ for m in missed on; do echo "== $m"; node examples/4.6/awaited.mts $m; done
+== missed
+once saw only [ 1 ] listeners 0
+eventNames []
+== on
+rejected: AbortError ABORT_ERR The operation was aborted
+on saw [ 1, 2, 3 ]
+eventNames []

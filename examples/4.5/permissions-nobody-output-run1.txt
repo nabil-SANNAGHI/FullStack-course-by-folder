@@ -1,0 +1,3 @@
+uid: 65534
+open: EACCES syscall=open errno=-13
+access R_OK: EACCES syscall=access errno=-13

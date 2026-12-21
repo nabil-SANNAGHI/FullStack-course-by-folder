@@ -3572,7 +3572,7 @@ Summary, cheat sheet and further reading; 2.11.14 Answer Key.
 ## 2026-11-26 — Chapter 2.11 review
 
 Findings and details: reviews/chapter-2.11.md. Decided automatically (fully automatic
-mode, 2026-11-18). Chapter total 6,988 prose words (was 6,582). All run commands re-run
+mode, 2026-11-18). Chapter total 6,989 prose words (was 6,582). All run commands re-run
 twice after the fixes; differences only for build duration and the lab's earlier-state
 test counts (96, 111), both reproduced. 83 file and excerpt blocks match their files.
 MDN dialog, :focus-visible, custom properties, APG tabs and vite.dev features re-fetched.
@@ -8675,3 +8675,1062 @@ decision; these entries apply them.
    Accepted (Part plan amended, no prose): L-2, L-6, L-7 (TanStack comparison, `next
    build --webpack`, `viewport`), L-10, L-11, L-13.
 10. Part 03 is marked complete in course/progress.md; Next: Part 04 plan.
+
+## 2026-12-20 — Part 04 plan (course/plans/part-04.md, approved automatically)
+
+Approval was automatic by standing delegation from the author (as for Parts 01 and 03):
+the plan carries `Status: approved (automatic, 2026-12-20)`, and chapter plans are
+approved automatically too. Written on branch `claude/part-04-nodejs` from `main`
+(8dff125); the unreviewed draft on `origin/deepiaworkflow` was neither read nor used.
+
+1. Chapter order is the outline's order (4.1-4.11), unchanged, with a dependency table
+   and reasons (3 and 4 before 5 and 7; 6 before 7; 8 after 7; 10 after 9; 11 last).
+2. Term ownership: one owner per term. Node-specific senses of general terms get their
+   own rows: "backpressure (Node stream sense)" (4.4; 3.7.6 keeps the general term and
+   Web Streams), phases/`nextTick`/event loop delay (4.1; 1.6.2 keeps the event loop),
+   liveness/readiness (4.11; 3.7.10 keeps "health route"), process-level
+   `uncaughtException`/`unhandledRejection` handlers (4.8; 1.6.4 keeps the default mode),
+   `--max-old-space-size` (4.11; 1.9.2 forwards there). 13 forward-reference promises
+   from Parts 01-03 are listed as binding on the owning chapter (plan 3.3).
+3. 4.8 cross-references 3.11.4 and 3.11.5 (environment variables, secrets, fail fast);
+   4.11 cross-references 3.11.3 (container), 3.7.10 (health route) and 3.11.9, and does
+   not re-teach `next start`, standalone output, the Dockerfile, `instrumentation.ts`,
+   `server-only` or security headers.
+4. Lab: new `acme-orders/server/` (own `tsconfig.json`, no own `package.json`, Node core
+   modules only plus the existing Zod and core package). Chapter 4.1 changes the
+   `typecheck` script (`&& tsc -p server`) and the `test` glob (`server`). No change under
+   `web/` or `web-next/`. Baseline run 2026-12-20: `npm test` 306 pass / 0 fail;
+   `npm run typecheck` passes. The service is built from `node:http` so Part 05 can swap
+   in Express and NestJS.
+5. Budget: 11 x 6,400 = 70,400 prose words; any chapter may be raised to 7,000 only with a
+   reason in its chapter plan; Part total below 77,000.
+6. Versions: no pin changes. Node.js 26.14.0 kept although v26.15.1 (2026-12-17) exists
+   (installed runtime and the 3.11 image use 26.14.0); @types/node 26.6.6 kept (latest
+   26.6.12); both notes written to course/versions.md. New rows to add when used:
+   autocannon 9.0.0 (named; only from a temp folder), pino 10.4.0 and undici 8.14.1
+   (named only), clinic 13.0.0 and 0x 6.0.0 (considered, not used). No new dependency in
+   `acme-orders`.
+7. Environment notes recorded in the plan: Node v26.14.0, Docker 29.9.3 (client; no
+   daemon by default, private dockerd on /tmp/dk311), 4 CPUs, nodejs.org reachable;
+   plan facts must be re-run by each chapter's plan writer.
+
+## 2026-12-20 — Chapter 4.1 plan (course/plans/chapter-4.1.md, approved automatically)
+
+Approval was automatic by standing delegation from the author (`Status: approved
+(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`; the unreviewed draft
+on `origin/deepiaworkflow` was neither read nor used. Facts were run on Node.js 26.14.0 in
+scratch copies outside the repo (4 CPUs); the plan lists what was run and what is
+unverified (other Node.js versions, Windows and macOS, the close-callbacks and
+pending-callbacks phases as observations, the libuv docs page: HTTP 403).
+
+1. Section list: 15 sections, 6,400 prose words (the Part plan budget): 4.1.1 why this
+   matters; 4.1.2 what Node.js is; 4.1.3 V8 inside Node; 4.1.4 libuv, handles, requests,
+   the thread pool and what keeps the loop alive; 4.1.5 the event loop phases; 4.1.6
+   `setImmediate` and `setTimeout`; 4.1.7 `process.nextTick`, microtasks and starvation;
+   4.1.8 event loop delay and utilization; 4.1.9 a first CPU profile; 4.1.10 lab A (the
+   `server` package, the core import, the scripts); 4.1.11 lab B (the loop probe); 4.1.12
+   clinic; 4.1.13 exercises; 4.1.14 interview and quiz; 4.1.15 summary and answer key.
+   Mapping as 3.10 and 3.11 (seven core sections plus one, two labs, one questions file,
+   one answers file).
+2. Core import decision (Part plan section 6 required it): the `server/` package imports
+   the core by self-reference (`"acme-orders"`, the `exports` map) for the public API and
+   by `#lib/*` (the `imports` map already in `package.json`) for library helpers that
+   `exports` does not publish (`retry`, `lru-cache`, `event-bus`). It never uses a
+   relative path into `../../src`. Evidence (run in a scratch copy of `acme-orders`):
+   all four spellings work under `node` and `tsc -p server`; a relative path compiles and
+   runs, so nothing stops it from reaching internals; a name the public API lacks fails
+   with `SyntaxError ... does not provide an export named` (node) and `TS2724` (tsc); a deep
+   path into `src/` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED` and `TS2307`. A later
+   chapter that needs a core module that is neither exported nor in `lib/` adds a named
+   export to `src/index.mts` and the contract list in `src/index.test.mts` (deliberate,
+   tested) and says so in its plan.
+3. Deviation from Part plan section 3.1: JIT tiers and deoptimisation are not owned by
+   4.1. Section 1.9.5 already teaches them (glossary rows `JIT tiers`, `deoptimization`,
+   `hidden class (shape)`, `inline cache (IC)`). 4.1.3 cross-references 1.9.5 and adds only
+   what is Node-specific (V8 flags pass through, the optimizing compile runs on a worker
+   thread, `--v8-pool-size`, the heap limit forwarded to Chapter 4.11).
+4. Added to the Part plan's 4.1 creates column: `server/test/core-import.test.mts` and
+   `server/bin/loop-demo.mts` (the demonstration needs `createPricer`; examples may not
+   import the core). Test counts: 306 baseline; 307 after 4.1.10; 310 after 4.1.11
+   (prototype run: 310 of 310, `npm run typecheck` clean with `tsc -p server`). The two
+   shared edits are exactly `"typecheck": "tsc && tsc -p web && tsc -p web-next && tsc -p
+   server"` and the test glob `{src,web,web-next/test,server}/**/*.test.*`.
+5. Terms: the Part plan's 4.1 rows (minus JIT tiers) plus handle and request (libuv
+   sense), what keeps the loop alive, `beforeExit` (the Part plan gives `process.on("exit")`
+   to 4.8) and `process.getActiveResourcesInfo` (named). Glossary: the new row is `binding
+   (Node.js sense)` because `binding (let, const, var)` (1.1.3) exists.
+6. The probe's convention: `monitorEventLoopDelay` in its default interval mode records the
+   time between ticks, so an idle loop reads the resolution (10 ms, observed 10.1 ms); the
+   lab probe subtracts it. Observed `reset()` behaviour: a block that starts immediately
+   after `reset()` is not recorded (an inference from runs, not stated by the docs); the
+   lab's test sleeps first. `samplePerIteration` (v26.5.0) is shown once and flagged.
+7. Observations that contradict folk rules are printed as observations (26.14.0, Linux, 4
+   CPUs): `setImmediate` before `setTimeout(0)` from the main module in 39 of 40 runs;
+   `nextTick` before a promise reaction at the top of an ES module; the `readFile`
+   callback before the main module's `setImmediate`.
+8. Probe ports start at 3601 (assignment in the plan). The thread listing reads `/proc`
+   and is declared Linux-only in 4.1.1. Probe scripts wait for a specific curl pid (a bare
+   `wait` also waits for the server) and kill the server's process group.
+9. 4.1.5 (2026-12-20): the phase demo is a new probe, phases.mts, run from a poll-phase callback (socket connect); plan fact 11 (between.mts) is not used. A socket destroy()'s 'close' was observed after setImmediate, so close callbacks are observed; pending callbacks and idle/prepare are only named from the guide.
+10. 4.1.6 (2026-12-20): the `setTimeout(0)` against `setImmediate` counts are re-run and saved (`probe-immediate.sh`, two runs); they vary between runs (ES module 39/1 then 38/2; CommonJS 36/4 then 37/3; I/O callback 40/40 both), so the book quotes saved counts and says no count is a promise. The CommonJS main is `race.cts` (a `.cts` file, added to `examples/tsconfig.json` include as `4.1/**/*.cts`), not the plan's `race.cjs`. The 1 ms minimum and the `Date.now()` timer measurement were not re-run and are not taught as results.
+11. 4.1.7 (2026-12-20): top-level order was run in an ES module and CommonJS (`top.mts`, `top.cts`): `nextTick` first in both on 26.14.0, which contradicts the process page's ES module claim; the book reports both and picks no side. The immediate starvation run read 10 ms (plan fact 13 said 9 ms), so the book quotes the saved 10. Probe `probe-ticks.sh`, two runs.
+12. 4.1.8 (2026-12-20): the section's own scripts (delay-elu, per-iter, blocked-server, reset-trap; probe-loop.sh, probe-reset.sh, two runs each) replace plan facts 14 to 17's numbers, which differed slightly (ELU 0.498 against 0.501; worst delay 501 against 496 ms; per-iteration counts 9 and 4 against 14 and 2). The `reset()` effect is stated as observed with the docs silent; the plan's probe2 to probe6 are not recreated. A perf_hooks docs sentence (samples include the resolution) agrees with the idle reading; no contradiction.
+
+13. 4.1.11 (2026-12-20): the demo and the probe tests sleep before a block that follows `report()` (the reset trap showed up in the first demo draft: `samples 0`). Plan fact 18/19 numbers differ from the saved runs (blocked p99 638 to 712 against 673/689; utilization 0.95 against 0.93; sliced samples 42 or 43 against 43); the book quotes only `probe-lab-b-output*.txt`. The demo takes optional arguments (slice size, `immediate` or `sleep0`) so the what-ifs are runs of the same file. Counts: 310 with `npm test`, 4 with plain `node --test server/test/`.
+14. 4.1.12 (2026-12-20): the clinic's flaky-test case asserts `immediate` before `timeout` (the order the runs show most often) instead of the plan's `timeout`-first, which the runs contradict; scripts are self-contained in `examples/4.1/clinic/` (examples cannot import the core). The warm-up server reads the delay histogram when `/stats` is asked, not inside the stalled handler. Plan numbers (fact 10, 15) are not quoted; only the saved clinic runs.
+15. 4.1.13 (2026-12-20): exercise starters hold a check script each (`check-NAME.mjs`, `SOLUTION=1` switches to the solution folder) and `run-all.sh` runs starters then solutions. `ex-alert` lives in examples (LoopReport type copied, acme-orders untouched) and is checked by five mutants of `isDegraded` that the reader's tests must kill. `ex-tiers` uses an optional property (`wrong map`, re-traced on 26.14.0) instead of 1.9.5's key-order case, and greps `bailout.*lineTotal` because plain `grep -c bailout` varies between runs. `ex-slice` solution uses a 10 ms slice (p99 under 2 ms); 15 and 20 ms sit near the 40 ms limit in some runs.
+
+## 2026-12-20: 4.1.14 intended answers (for the 4.1.15 writer)
+
+Files are under `examples/4.1/` and were checked against the section text and the saved
+output. Do not state the ES-module against CommonJS top-level `nextTick`/promise order as
+settled (decision 11): `top.mts` and `top.cts` both printed `nextTick, promise, microtask`
+on 26.14.0, which contradicts the process page; report both. Bailout and thread facts
+below are Linux, Node.js 26.14.0, 4 CPUs.
+
+Interview (4.1.14 numbering):
+
+1. Made of (4.1.2, `probe-what-node-is-output.txt`): one process embedding V8 (JavaScript
+   engine: parses, compiles, runs, heap), libuv (loop and async I/O), the core modules
+   (`node:fs`) and the bindings (C++ layer to V8, libuv, OS); a native addon is a `.node`
+   file. Follow-up: keys `node`, `v8`, `uv`, `openssl`, `modules`, `napi` (31 keys);
+   values `26.14.0`, `14.6.202.34-node.58`, `1.52.1`, `3.5.9`, `147`, `10`.
+2. Threads (4.1.2, same file): the JavaScript is single-threaded, the process is not.
+   At start 7 threads: `DelayedTaskSche`, `SignalInspector`, `node-MainThread`,
+   `node-V8Worker x4`; after one `readFile` 11: plus `libuv-worker x4`. With
+   `--v8-pool-size=1`: 4, then 8.
+3. Pool (4.1.4, `probe-libuv-output.txt`; full list is Chapter 4.2, say so): file reads
+   ran on `libuv-worker` threads; sockets in the HTTP server did not. Follow-up:
+   `net-server.mts` printed `libuv workers: 0`, `0`, `4` (two plain requests 0; `/file`
+   4). `UV_THREADPOOL_SIZE=2` gave 2 workers after eight reads.
+4. Phases (4.1.5, `probe-phases-output.txt`): timers, pending callbacks, (idle and
+   prepare, internal), poll, check, close callbacks. Follow-up: from the poll callback
+   the order was `nextTick` (not a phase), check (`setImmediate`), close (socket
+   `'close'`), then timers, then poll (`readFile`). Not observed: pending callbacks,
+   idle and prepare. 30-run counts: 28 as above, 2 with `readFile` before the timer;
+   rely only on check before close.
+5. Immediate (4.1.6, `probe-immediate-output.txt`): in the poll phase the next stop is
+   check, so `immediate` first by construction; from the main module the loop reaches
+   timers first and a 1 ms timer fires only if 1 ms passed, so it varies. Follow-up
+   (40 runs, first line): `race.mts` 38 immediate / 2 timeout, `race.cts` 37 / 3,
+   `race-io.mts` 40 / 0 (run 1 file: 39/1, 36/4, 40/0). The guide calls the main-module
+   order "non-deterministic".
+6. Order (4.1.7, `probe-ticks-output.txt`): after each callback the nextTick queue
+   drains fully, then the microtask queue; ticks queued by ticks run before any promise.
+   Output: `sync, tick A, tick D, tick inside tick A, promise B, microtask C, promise
+   inside tick A, promise inside promise B, tick inside promise B`. Follow-up: `tick
+   inside promise B` printed last: the tick queue is drained before microtasks start, so a
+   tick queued by a microtask waits for the next round; `promise inside tick A` ran with
+   the microtasks, after all ticks. Same nine lines as CommonJS (`ticks.cts`).
+7. Starvation (4.1.7, same file): a self-re-queuing tick (or microtask) never lets the
+   loop reach timers. Follow-up: `nextTick` timer ran after 300 ms, `microtask` after
+   300 ms (301 in run 1), `immediate` after 10 ms. CPU is busy in all three, so
+   only delay tells them apart (4.1.8, 4.1.12 case 1).
+8. Delay and ELU (4.1.8, `probe-loop-output.txt`): delay = how late a timer-driven
+   check ran (histogram of ns, `monitorEventLoopDelay`); ELU = share of time outside
+   the event provider (`epoll_wait`), i.e. running callbacks. A loop can be full and
+   late, or full and on time (bus picture). Follow-up: idle reads about the resolution,
+   10 ms: `min=10.08 mean=10.19`, because the docs say samples include it (a probe
+   subtracts it; the lab does).
+9. Mean (4.1.8, same file): `5 x 50 ms blocks: elu=0.498 min=10.09 mean=18.51 p99=60.46
+   max=60.46`: the mean (18.51) hides the 50 ms spike (max/p99 60.46 = block plus
+   resolution). Run 1 printed elu 0.503, max 59.51.
+10. Finding the block (4.1.8 and 4.1.9, `probe-cpu-prof-output.txt`): delay and
+    utilization say busy, a profile says with what. Flag `--cpu-prof` (`--cpu-prof-dir`)
+    writes a `.cpuprofile`; `top-self.mts` printed `nodes=135 samples=904`, `fib:1 876
+    samples (96.9%)` (run 1: 762 of 793). Flame graphs are Chapter 4.10.
+11. Core import (4.1.10, `probe-lab-a-output.txt`): by package name (`acme-orders`, self-
+    reference), the helpers `exports` does not publish through `#lib/*`; never a relative
+    path, because `../../src/index.mts` works and so nothing stops a reach into
+    `../../src/orders/pricing.mts` (contract of `src/index.mts` lost). Follow-up: the
+    relative spelling `"../../src/index.mts"` ran (node: function, tsc exit 0).
+    `acme-orders/src/lib/retry.mts` gave `ERR_PACKAGE_PATH_NOT_EXPORTED` (tsc TS2307);
+    `priceOrder` by name: SyntaxError (tsc TS2724).
+12. Tiers (4.1.3 `probe-v8-output.txt`; 4.1.13, 1.9.5 owns bailouts;
+    `exercises-output.txt`): a bailout line starts `[bailout (kind: deopt-eager, reason:
+    ...)` and names the function and reason: V8 abandoned optimized code. `ConcurrencyMode::
+    kConcurrent` = marked on the main thread, compiled on a `node-V8Worker` thread;
+    `--single-threaded` printed `kSynchronous` (also kConcurrent with `--v8-pool-size=1`).
+    Follow-up: `lineTotal` reason `wrong map` (optional property present in only some
+    objects; starter: `sum: 3009000; bailouts for lineTotal: 1 (reason: wrong map)`,
+    solution 0). A re-run of the trace printed also two OSR/feedback bailouts of the main
+    function (`prepare for on stack replacement (OSR)`, `Insufficient type feedback for
+    compare operation`), so only the `lineTotal` grep is stable. Note: 4.1.13 prints no
+    bailout line, the answer key prints it.
+
+Quiz (4.1.14 numbering):
+
+1. `examples/4.1/quiz/order6.mts`, run twice (`quiz/probe-quiz-output.txt` and
+   `-run1.txt`, identical; 20 extra runs all the same): `S`, `N`, `P`, `T`. The
+   callback body runs, then ticks, then microtasks (4.1.7), then the timer in the next
+   iteration (4.1.5, 4.1.6). A 6-line callback, so no main-module ambiguity.
+2. 11 threads, 4 `libuv-worker` (4.1.2, `probe-what-node-is-output.txt`).
+3. 2 (4.1.4, `probe-libuv-output.txt`: `after 8 reads: 2 workers`; default 4).
+4. `[]`; the API lists the active resources it reports (`Timeout`, `Immediate`); the
+   request is not listed (`mixed: [ 'Timeout', 'Immediate' ]`, 4.1.4).
+5. First `not a phase: nextTick`, last `poll: readFile callback` (4.1.5; full order:
+   nextTick, check, close, timers, poll; the last two can swap in about 2 of 30 runs).
+6. 300 ms (nextTick), 300 ms (microtask; 301 in run 1), 10 ms (immediate) (4.1.7,
+   `probe-ticks-output.txt`).
+7. The one-go run hurts: `delayP99Ms 638.02` against `21.2` (equal utilization 0.95
+   says only busy). Source: `probe-lab-b-output.txt`, demo run 2 (blocked 639 ms,
+   sliced 697 ms). 4.1.8 and 4.1.11. Do not explain `samples` beyond the printed counts
+   (3 against 43).
+8. 40 of 40 (4.1.6, `probe-immediate-output.txt` and `-run1.txt`: both 40).
+9. `fib:1 876 samples (96.9%)` from `probe-cpu-prof-output.txt` (run 1: 762 of 793, about
+   96%); 4.1.9.
+
+## 2026-12-20: Section 4.1.15 (summary and answer key)
+
+- The answer key prints the `lineTotal` bailout line from a saved run (`examples/4.1/tiers-bailout.sh`, output and run 1, identical), with addresses and trailing fields cut by `sed` and the line broken for the 90-character limit; the counts 1 (starter) and 0 (solution) come from the same file. Only the `lineTotal` grep is stable.
+- Q4 of the interview gives the 30-run counts (28 and 2) from `probe-phases-repeat-output.txt`; the top-level ES module against CommonJS order of `nextTick` and promise is not given a single answer (decision 11).
+- The `ex-slice` what-if at 15 ms differs between saved files (15.5 to 29.5 ms); the key says so and gives 10 ms as the solution.
+- Reading list: the libuv design page is the only link marked not fetched; the Maglev post counts as fetched through Section 1.9.5. Code excerpts in the key are limited to `isDegraded` and `makeLine` to stay inside the chapter's size; the other solutions are named files.
+
+## 2026-12-20: Chapter 4.1 review fixes (reviews/chapter-4.1.md, Resolution table)
+
+Supersedes decision 11 of the Chapter 4.1 plan entry (ES module top-level order reported
+as contradicting the docs, no side picked) and decision 9 (`between.mts` dropped).
+
+- `between.mts` is back: the microtask drain after each callback is shown (a tick and a
+  promise queued by `timer 1` run before `timer 2`), not asserted.
+- Top-level order in an ES module is reported as two regimes on 26.14.0: without `await`
+  ticks first, with a top-level `await` promises first (the process page's order). The
+  cause (async module evaluation) is stated as untested; a `-e` module printed `promise`
+  first without `await`, so the book still says to rely on neither.
+- `getActiveResourcesInfo()` depends on where stdout goes: file `[]`, pipe `PipeWrap`,
+  pseudo-terminal `TTYWrap`. The examples filter both names and say why; the quiz asks
+  which of the three resources `mixed` listed. Clinic probe not re-run (the filter does
+  not change its piped output).
+- The reset-trap blind spot is "a few milliseconds" (0 of 20 at 0 ms, 17 to 19 of 20 at
+  1 ms, 20 of 20 from 3 ms, `reset-gap.mts`), not 30 ms; 30 ms stays the lab's safe sleep.
+- Delay definition: how late the loop is; in interval mode the histogram stores the
+  resolution plus the lateness. The maximum is the block plus up to one resolution.
+- Immediate starvation prints 9 or 10 ms (30 runs: 14 and 16); the book says "about 10".
+- `ex-tiers` solution keeps `?? 0` (starter and solution differ only by the factory).
+- `probe-lab-a.sh` step 5 now runs the real project with Lab B, so it prints 310; the
+  scratch copy still prints 307. Lab files carry the `// file:` title line like every
+  other acme-orders file, so book blocks and files are byte-identical.
+- Not added: a realistic Acme Orders example in each of 4.1.2 to 4.1.7 (budget); nine
+  small example files stay unprinted in the book (each is explained by its output).
+
+## 2026-12-20 — Chapter 4.2 plan (course/plans/chapter-4.2.md, approved automatically)
+
+Approval was automatic by standing delegation from the author (`Status: approved
+(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`; the unreviewed draft
+on `origin/deepiaworkflow` was neither read nor used. Facts were run on Node.js 26.14.0 in
+scratch folders outside the repo (4 CPUs), each probe at least twice; the plan lists what
+was run and what is unverified (other Node.js versions, Windows and macOS, the libuv docs
+page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full pool).
+
+1. Section list: 15 sections, 6,400 prose words (the Part plan budget): 4.2.1 why this
+   matters; 4.2.2 CPU-bound and I/O-bound; 4.2.3 the libuv thread pool and what happens
+   when it is full; 4.2.4 worker threads; 4.2.5 messages and the structured clone; 4.2.6
+   the transfer list; 4.2.7 `SharedArrayBuffer` and `Atomics`; 4.2.8 errors, exit codes and
+   `resourceLimits`; 4.2.9 a worker pool; 4.2.10 lab A (worker and pool); 4.2.11 lab B
+   (measure with the loop probe); 4.2.12 clinic; 4.2.13 exercises; 4.2.14 interview and
+   quiz; 4.2.15 summary and answer key. Mapping as 4.1 (eight core sections, two labs, one
+   questions file, one answers file).
+2. **Finding, affects a completed chapter:** the sandbox environment has
+   `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`. The worker_threads docs say
+   `--max-old-space-size` overrides `resourceLimits.maxOldGenerationSizeMb`; observed: a
+   worker with a 32 MB limit used 7.5 GB of heap before `ERR_WORKER_OUT_OF_MEMORY` (8 to 10
+   s; one probe was killed with exit 137), and with the variable unset it stopped at 23 MB
+   in 80 to 96 ms. The same variable is the source of the "default heap limit 8288 MiB" that
+   Section 4.1.3 prints (with `NODE_OPTIONS` unset `heap_size_limit` is 2144 MiB on the same
+   16 GB, 4 CPU machine). 4.1.3 and its saved output (`examples/4.1/probe-v8-output.txt`) are
+   therefore wrong about the default; closed chapters are not edited by a plan, so this is
+   reported to the author for the next 4.1 review pass (fix: say the default is
+   machine-dependent and that the printed 8288 came from `NODE_OPTIONS`, or re-run with
+   `env -u NODE_OPTIONS`). Rule for Part 04 from here: any probe that sets a memory limit or
+   prints a heap limit runs as `env -u NODE_OPTIONS`, and no test in `npm test` depends on a
+   worker reaching a limit (the test runner inherits the reader's `NODE_OPTIONS`).
+3. Deviation from Part plan section 4 (`node:crypto` "never"): 4.2.3 and 4.2.13 use
+   `crypto.pbkdf2` once as a stand-in for a 190 ms pool job, with one clause that
+   `node:crypto` is Part 08's. Reason: `fs.readFile` and `zlib.gzip` jobs finished together
+   rather than in waves (fact 3) and `dns.lookup` is too fast; only `pbkdf2` shows the
+   queue. No hashing advice is given.
+4. Deviation from Part plan section 3.1 (`node:os` owned by 4.5, no earlier mention):
+   4.2 calls `os.availableParallelism()` (pool size and the core count the Part plan
+   requires worker chapters to print) with "`node:os` is Chapter 4.5" and defines nothing.
+5. Added to the Part plan's 4.2 creates column: `server/bin/price-demo.mts` and
+   `server/test/fixtures/flaky-worker.mts`; tests grow from three to seven (same totals; a
+   bad line rejects and the worker lives; a crash rejects with `cause` and the worker is
+   replaced; `resourceLimits` reach the worker; queue shape; `close()`; loop delay against
+   in-place work). Test counts: 310 baseline; 316 after 4.2.10; 317 after 4.2.11
+   (prototype run: 317 of 317 under `tsx`, `npm run typecheck` clean). No `package.json`
+   change (the glob and `tsc -p server` came in 4.1.10).
+6. Pool design (binding for the lab): fixed size (default `availableParallelism()`),
+   unbounded FIFO queue, one job per worker, `run(orders)` resolves to a transferred
+   `Float64Array` of totals, a pricing error rejects only that job (error name and message
+   copied across: errors in a message become plain objects), a crashed worker rejects its
+   job with the error as `cause` and is replaced up to `maxRestarts` (default 3), `close()`
+   rejects queued jobs and terminates all workers, `workerUrl` is a test seam, the worker
+   builds its pricer from a plain `PricingPolicy` because functions cannot be cloned.
+   The Part plan's "transfers a buffer" is met by the result; Chapter 4.3's plan must change
+   the input to a transferred frame and edit `price-pool.mts` and `price-worker.mts`.
+7. Test rule learned from the prototype: attach every `assert.rejects` for a rejection that
+   a call will cause **before** that call (a `close()` that rejects the queue produced an
+   unhandled rejection and a failed test when the handler came after `await pool.close()`).
+   It is clinic case (d) in 4.2.12.
+8. Measured results the book will print (ranges, one machine, 4 cores; re-run by the
+   writers): 400,000 one-line orders in place 2.5 to 2.9 s with event loop delay of the same
+   size; sliced with `setImmediate` 2.6 s, delay max 19 to 32 ms, utilization 0.98; pool of 4
+   workers 0.84 to 1.2 s, utilization 0.11 to 0.14, delay max 5.7 to 7.8 ms; a pool of 1 is
+   slower than in place (3.2 s) and a pool of 8 is no better than 4. The book reports these as
+   observations, including that they contradict the folk rule "more workers is faster".
+9. Terms: the Part plan's 4.2 rows plus two amendments, `pool saturation (libuv)` (4.2.3)
+   and `lost update` (4.2.7); 15 glossary rows in all. `main thread` (3.10) is the browser
+   sense; 4.2.4 says "main thread of the Node.js process" without a new row.
+10. Ports 3611 to 3614 are reserved and unused (all examples listen on port 0 or open no
+    socket). The libuv docs page was tried once through the proxy (HTTP 403) and is "not
+    fetched" in the book; the Node.js `worker_threads`, `cli`, `dns` and `os` pages were
+    fetched and read (the plan's Docs section lists what was read).
+
+## 2026-12-20: Chapter 4.1 correction: the default heap limit (NODE_OPTIONS)
+
+1. Section 4.1.3 printed `heap limit 8288 MiB` as the default. The sandbox sets
+   `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`, which overrides the default
+   (8192 plus 96 MiB reported by `heap_size_limit`). With `env -u NODE_OPTIONS` the limit
+   is 2144 MiB (16 GB RAM, 4 CPUs; two runs each); with `--max-old-space-size=64` it is
+   160 MiB with or without the variable (the command-line flag wins); with
+   `NODE_OPTIONS=--max-old-space-size=512` it is 608 MiB.
+2. Fixed: `examples/4.1/probe-v8.sh` runs its heap-limit lines under `env -u NODE_OPTIONS`
+   and adds one line showing `NODE_OPTIONS`'s effect; both saved outputs re-run (only the
+   declared `took` timings changed). 4.1.3 now prints 2144 and says the default depends on
+   the machine's memory and that a `NODE_OPTIONS` setting overrides it. 4.1.3 prose +9
+   words; chapter 6,998 prose words (limit 7,000).
+3. No other 4.1 section, quiz or answer key used 8288 or a number derived from it. The
+   other 4.1 probes do not depend on `NODE_OPTIONS` (the `openssl` hits are the version
+   string only; `--use-openssl-ca` only changes the certificate store). Rule from the 4.2
+   plan stands: probes that print or set memory limits run with `env -u NODE_OPTIONS`.
+
+## 2026-12-20: Section 4.2.1
+
+1. Version box shortened from the plan's list (no heap-limit number, no libuv pool
+   size): the box names the 4 CPUs, Linux-only thread listings and the `NODE_OPTIONS`
+   override; the 2144 MiB heap limit lives in the new "Runtime facts checked locally
+   (Chapter 4.2)" block of course/versions.md and is printed by
+   `examples/4.2/probe-versions.sh` (run twice, identical).
+2. The docs facts in that versions.md block (pool size 4, Worker API dates,
+   `availableParallelism` dates) are copied from the Chapter 4.2 plan's reading of the
+   Node.js pages; this section did not re-fetch them (marked in the block).
+3. No plan-versus-run difference found: `nproc`-equivalent 4 and 2144 MiB matched.
+
+## 2026-12-20: Section 4.2.2
+
+1. The plan's regular-expression figures (26 a's 0.5 s, 28 a's 14 s) did not reproduce
+   as one process. Fresh process per length (`examples/4.2/regex.mts`, run twice):
+   24 a's 875 and 924 ms, 26 a's 3,614 and 3,619, 28 a's 13,966 and 14,305. In one
+   process after smaller inputs, 26 a's took 513 ms (scratch probe, not saved; the
+   plan's 0.5 s was probably this order effect; cause not investigated). The section
+   prints the per-process runs and says one timing cannot be trusted.
+2. `culprits.mts` printed different figures from the plan (stringify 38 ms for
+   19,022,891 characters against 99 ms: the note text differs); the section prints the
+   saved run. The regex rows moved to `regex.mts`.
+3. The what-if (an `await` of a resolved promise per iteration) was run: 0 timer ticks in
+   200 ms with and without the await (microtasks drain before timers, 4.1.7).
+4. The "40 to 49 ms against 21 to 27 ms" process-against-thread figure was not quoted:
+   no saved run in this section (Chapter 4.9 owns it). `workers-spin.mts` was run, so
+   the workers line is quoted (137 and 139 ms) with a forward reference to 4.2.4.
+
+## 2026-12-20: Section 4.2.3
+
+1. Every quoted figure is from `examples/4.2/probe-pool-output.txt` (run 2; run 1 differs
+   only in timings) or `probe-pool-size-output.txt`. Plan figures that no saved run in
+   this section backs (300 MB `readFile` at sizes 1 and 4, the 16-job size-16 what-if) are
+   not quoted. The cores-are-the-limit point is shown instead by size 8 with 8 jobs
+   (all done by 409 ms, about two waves of four cores).
+2. `fs` is not run as a bunch example: `zlib.gzip` (`gzip-bunch.mts`, 8 MB) is, because it
+   is the smaller run; its bunch (size 1: all eight within 36 ms at about 1.4 s) matches
+   plan fact 3. The cause remains an inference ("fits", not run).
+3. `dns.resolve4` ENOTFOUND is `resolve.mts`, saved; observed in a sandbox with no resolver.
+4. Plan fact 6's 16-job case was dropped; the fact 4 numbers reproduced in shape: the read waited 185, 155, 165 and
+   179 ms in four probe runs (the saved run printed 179 and 180 for read and lookup).
+5. `six-bytes.txt` is a committed fixture for the canary read.
+
+
+## 2026-12-20 Section 4.2.4 (worker threads): plan versus run
+
+1. Cost numbers come from `worker-cost.mts` (two runs): 26 to 30 ms to the first message
+   and RSS 62 to 63 MB before, 129 MB after; plan fact 7 had 21 to 29 ms and 66 to 136 MB.
+   Both are reported in the progress log; the section quotes only the saved run.
+2. After `terminate()` the four `WorkerThread` threads were gone but four `node-V8Worker`
+   threads remained (plan fact 7 listed them only while workers were live); the section
+   says it did not investigate why.
+3. `relpath.mts` is saved from two working directories: from `examples/` the string path
+   fails with `MODULE_NOT_FOUND`; from `examples/4.2/` it happens to work (no output line).
+4. `name`, `threadName`, `await using` and `process.exit()` in a worker were not run in
+   this section; the version box says so.
+
+## 2026-12-20 Section 4.2.5 (messages and the structured clone): plan versus run
+
+1. `clone-cost.mts` quotes three sizes (2,000, 20,000 and 200,000 objects); 200,000 took
+   54.9 and 47.5 ms in two runs (plan fact 10: 45.6 and 43.5). The 400,000-order batch
+   figure and the shared-`lines` claim are not in the section's saved runs, so only the
+   shared-reference rule is mentioned, as a docs-level statement, without numbers.
+2. Plan fact 21's "a listening port keeps the process alive" was not run in this
+   section and is not stated; `unref()` remains unrun.
+3. The `Money` example avoids a parameter property (type stripping rejects it:
+   `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`); the sender's stack path is printed with the
+   working directory replaced by `<cwd>` to stay within 90 columns.
+
+## 2026-12-20 Section 4.2.6 (the transfer list): plan versus run
+
+1. Plan fact 11 timings (copy 254 and 256 ms, transfer 3 and 6 ms) were not quoted; the
+   saved runs gave copy 267 and 258 ms, transfer 3 and 2 ms. The shapes (`byteLength` 0,
+   `view.length` 0, both `DataCloneError` messages, `c.length` 0) reproduced exactly.
+2. The unrun sentence in 4.2.5 ("objects that point at one shared array copy it once per
+   message") is about the clone, not the transfer list, so it was left in 4.2.5 and
+   remains unrun; flagged for the 4.2 review.
+3. "A `Buffer` from the pool is cloned, never moved" is docs-only, marked not run;
+   Chapter 4.3 owns it.
+
+4.2.7 (2026-12-20): lost-update counts from saved runs (2.37 to 3.58 million, lower than the plan's 3.65 to 3.95) and atomic cost about four times (plan three) are quoted as saved; wait-notify worker waited 186 ms (plan 172). All waits bounded (5000 ms in the worker, 50 ms on main).
+
+4.2.8 (2026-12-20): section file is 4.2.08-errors-exit-limits.md (plan table name). `w.resourceLimits` read straight after `new Worker` printed -1 for young, old and code range (stack 4); once `online` it printed 96, 2048, 0, 4: the book shows both, the plan's fact 14 only the second. Last sampled heapUsed under a 32 MB limit was 36 MB (plan 23 MB), time about 100 ms (plan 80 to 96): quoted as saved. The NODE_OPTIONS override probe was run once under timeout 20 and finished by itself (ERR_WORKER_OUT_OF_MEMORY, 11 s, 7,504 MB, exit of main 0); it is saved but not a test. A worker's exit code never changes the main process's exit code (main exited 0 in that run). Section 4.2.1's forward reference to the override is satisfied here.
+
+4.2.9 (2026-12-20): the risk flagged in the plan was run: a pool whose last worker is gone and not restartable queued later jobs forever (saved: examples/4.2/dead-pool-unguarded-output.txt, copy without the guards, one run). The example pool rejects with `pool has no workers` both in `run()` (when `slots.length === 0`) and for already queued jobs when the last worker exits; Lab A (4.2.10) should use the same rejection and test it. The example's `error` message is `worker failed` (Lab A: `pricing worker failed`). `stats()` carries `completed` as in the lab plan.
+
+4.2.10 (2026-12-20): Lab A file is `4.2.10-lab-pricing-pool.md` (the plan table and outline). The pool adopts 4.2.9's `pool has no workers` rejection and its test is the last part of test 3 (`maxRestarts: 0`), so Lab A keeps the planned 6 tests (310 to 316, saved). Crash message `pricing worker failed` (the lab plan's), close() ends the running job with `pricing worker exited`. The replacement-worker wait polls `stats().restarts` (bounded, 200 x 10 ms) instead of `sleep(100)`; the flaky worker takes a job name in `orders` and reports `resourceLimits.maxOldGenerationSizeMb` as `totals[0]`. Plain `node --test server/test/` now runs 10 tests (core-import 1, loop-probe 3, price-pool 6); Lab B makes it 11. package.json and README unchanged.
+
+4.2.11 (2026-12-20): Lab B file is `4.2.11-lab-measure-pool.md`. `price-demo.mts` takes two extra optional arguments, `[batch]` and `serial`, for the what-ifs (plan usage was `[workers] [orders]`; defaults unchanged). Plan versus run: pool of 4 delay max reached 20.6 ms in one saved run (plan 5.7 to 7.8), sliced delay max 17.4 to 18.6 (plan 19 to 32), pool of 8 about equal to 4 as planned; the section quotes saved ranges. Test 7 asserts in-place delayMax >= 0.8 x measured block and pooled delayMax < block / 2 with a 60,000-order workload and a pool of 2; 18 of 18 under load, so not weakened. Test count 317; plain `node --test server/test/` runs 11. The book prints only the added test (not the whole test file) in Step 4.
+
+2026-12-20: Section 4.2.12 clinic case c uses the lost-update counter (not the detached
+buffer, which 4.2.6 shows). Clinic runs lost more than the plan's 3.65 to 3.95 million
+(2.1 to 3.0 million of 4 million); the saved numbers are quoted, not the plan's.
+
+## 2026-12-20 Section 4.2.13 (exercises): layout and what 4.2.15 must say
+
+Layout as 4.1.13: starters in `examples/4.2/exercises/ex-NAME/` with `check-NAME.mjs`
+(`SOLUTION=1` switches to `examples/4.2/solutions/ex-NAME/`), `run-all.sh [solutions]`.
+Starters are generic (no `acme-orders`). Saved outputs, each run twice and equal after
+normalising times and counter totals: `examples/4.2/exercises-output.txt` (+ `-run1`,
+starters then solutions) and `examples/4.2/solutions/solutions-output.txt` (+ `-run1`).
+All six starters FAIL and all six solutions PASS in both runs. Checks assert shapes only:
+transfer ratio >= 5 (runs: copy 85 to 90 ms against send 0 to 2 ms for 64 MB), timeout
+rejects within 1 s (51 to 52 ms). Memory-sensitive transfer check strips `NODE_OPTIONS`.
+Deviations from the plan: ex-waves uses `pbkdf2` jobs of about 200 ms and a prediction
+of wave SIZES (`2 2 2`) not times; ex-clone's five values are Map, Date, a class
+instance, a function and an Error (printed as `Object.prototype.toString` tags);
+ex-timeout uses one worker so the next job must run on the replacement; ex-canary splits
+into `latency.mts` and `saturated.mts` (five mutants: always false, max instead of
+majority, `>=` instead of `>`, half counts, empty is saturated); `poolLatencyMs(path)`
+takes a path and is only checked for a finite number >= 0, never for timing.
+
+Answer-key content for 4.2.15 (quote `examples/4.2/exercises-output.txt` for starter
+failures and `examples/4.2/solutions/solutions-output.txt` for passes):
+
+- ex-waves (4.2.3): wave sizes `2 2 2`; explain: the pool has two threads, so jobs 1 and
+  2 start together, 3 and 4 wait for a free thread, 5 and 6 wait again; each wave ends
+  one job time (about 200 ms) after the last. Quote the `UV_THREADPOOL_SIZE=2 ... waves.mts`
+  lines (job 2: 214 ms, job 1: 216 ms, job 3: ~393 to 422, ... job 6: 620 to 693 ms; the
+  times vary, the pairs do not) and `actual waves: 2 2 2`.
+- ex-clone (4.2.5): `Map: Map`, `Date: Date`, `Money: Object`, `function: DataCloneError`,
+  `Error: Error`; explain: the structured clone copies built-in types (Map, Date, Error),
+  flattens a class instance to a plain object (prototype and methods lost, fields kept),
+  and refuses functions with a `DataCloneError` thrown by `postMessage` itself.
+- ex-transfer (4.2.6): fix `worker.postMessage(buffer, [buffer]);` explain: the copy
+  serialises 64 MB and the worker deserialises it; the transfer moves ownership, so the
+  sender's `byteLength` becomes 0 and no bytes are copied. Quote starter `copy: 78 ms ...
+  send: 76 ms, byteLength after: 67108864` and solution `copy: 90 ms ... send: 2 ms,
+  byteLength after: 0` (ratio >= 5 is the check; do not quote a ratio as a result).
+- ex-counter (4.2.7): `Atomics.add(counter, 0, 1)`; explain: `counter[0] = counter[0] + 1`
+  is read, add, write; two workers read the same value and one update is lost. Quote
+  starter totals 2,088,758 to 3,149,486 of 4,000,000 (exercises-output-run1.txt: 2,088,758 to
+  3,099,704; exercises-output.txt: 2,387,218 to 3,149,486) and solution `total 4000000` five
+  times.
+- ex-timeout (4.2.8, 4.2.9): per-job `setTimeout` started at dispatch; on fire set
+  `slot.current = null` and `dead = true`, reject with `job timed out after 50 ms`,
+  `terminate()` the worker, `spawn()` a replacement, `dispatch()`; clear the timer on a
+  message and on exit. Explain: a spinning worker cannot be interrupted from inside, only
+  terminated; clearing `current` first means the exit handler cannot settle the job a
+  second time. Quote starter `first: resolved after 3029 ms` and solution
+  `first: rejected after 51 ms: job timed out after 50 ms`, `second: ok after 37 ms`.
+- ex-canary (4.2.3, 4.2.11): `poolLatencyMs` = `performance.now()` around
+  `await readFile(path)`; `isSaturated` = false for no samples, else more than half of
+  the samples strictly above the limit. Explain each mutant (the solution's seven tests
+  kill all five): a boundary sample, exactly half, one slow outlier, empty input. Quote
+  starter `mutant ... SURVIVED` x5 and solution `caught` x5, `ℹ tests 7 / pass 7`.
+
+## 2026-12-20 4.2.14 intended answers (for the 4.2.15 writer)
+
+Section 4.2.14 asks questions only, no new code. Each answer below was checked by
+opening the saved file named. Files are under `examples/4.2/`. The plan's quiz item
+"4 `libuv-worker` after four live workers" did not reproduce: `worker-cost-output.txt`
+lists no `libuv-worker` row, so quiz 5 asks for the listing's counts.
+
+Interview (each: answer; follow-up answer):
+1. CPU-bound: time spent computing, fix with threads up to the core count (worker),
+   slicing, another process; I/O-bound: time waiting on the OS, fix with concurrency, not
+   threads. Follow-up: 101 ms and 400 ms (4.2.2; `probe-blockers-output.txt`; 4 workers 139).
+2. An `async` function runs synchronously to its first `await`; a spin has none, so it
+   blocks. Follow-up: 0 ticks both ways (`await per iteration: false/true ... 0`), a
+   resolved promise is a microtask (4.2.2).
+3. Pool: all `fs` except watcher and sync calls, async `crypto` (`pbkdf2`, `scrypt`,
+   `randomBytes`), `dns.lookup`, async `zlib`; not sockets, timers, `dns.resolve*`
+   (4.2.3, CLI and dns docs). Follow-up: read (179 ms) and lookup (180 ms) waited; HTTP
+   (17 ms) did not (`probe-pool-output.txt`).
+4. The pool is full of other jobs (shared); check pool saturation first, then the disk.
+   Follow-up: 5 ms at size 8 (179 ms at size 4; 4 ms alone). The plan's 165 ms is not quoted.
+5. Default 4; set `UV_THREADPOOL_SIZE` in the environment before `node` starts; inside the
+   program it works only before first pool use and the docs say not guaranteed. Follow-up:
+   6 before the first read, 4 after (`probe-pool-output.txt`, `set-size`).
+6. Worker: own isolate, loop, heap, module map in the same process, messages only; child
+   process: heavier, separate process (Chapter 4.9, statement only); pool: long-lived workers
+   plus queue to amortize start-up (4.2.4, 4.2.9). Follow-up: 26.6 to 29.7 ms to first
+   message; RSS 62 to 129 MB for four, about 17 MB each (`worker-cost-output.txt`).
+7. Copies via structured clone (Map, Set, Date, BigInt, undefined fields, cycles, Error
+   with `cause`); refuses functions with a synchronous `DataCloneError`; class instances
+   become plain objects; sender pays, grows with size (200,000 objects 54.9 ms) (4.2.5).
+   Follow-up: `label` is `undefined`, `instanceof Money` false (`clone-output.txt`).
+8. Transfer moves a buffer (sender detached, no copy); shared memory lets both sides keep
+   using the bytes but needs `Atomics` (4.2.6, 4.2.7). Follow-up: `byteLength` 0 (and
+   `view.length` 0); copy 267 ms, transfer 3 ms for 200 MB (`transfer-output.txt`).
+9. `+=` is read, add, write; two threads read the same value and one update vanishes;
+   `Atomics.add` does it as one indivisible step. Follow-up: plain 2,524,125 to 3,511,579
+   of 4,000,000 in `probe-shared-output.txt` (2,372,902 to 3,583,115 in run1); Atomics
+   exactly 4,000,000, about four times slower (187 to 214 ms against 45 to 49).
+10. Throw/reject/stack overflow: one `error` then `exit 1`; `process.exit(3)`: `exit 3`, no
+    `error`; `terminate()`: `exit 1`, no `error`; normal: `exit 0` (4.2.8,
+    `probe-failures-output.txt`). Follow-up: the main process dies with the worker's error,
+    exit code 1, and `main is still running` never prints.
+11. `resourceLimits` caps the thread's V8 heap and stack (`maxOldGenerationSizeMb`,
+    `maxYoungGenerationSizeMb`, `codeRangeSizeMb`, `stackSizeMb`), not external data such as
+    `ArrayBuffer`s; `--max-old-space-size` overrides (docs). Follow-up (one run,
+    `probe-override-output.txt`): the worker was not stopped until 11,101 ms at 7,504 MB, with
+    heap_size_limit 8288 MiB; unset, 108 ms at 36 MB. The key may say only "far later and
+    far larger".
+12. Wrong for I/O-bound work, tiny jobs (copy and start-up cost more than the work), one
+    worker (slower than in place), more workers than cores (4.2.2, 4.2.9, 4.2.11).
+    Follow-up: pool of 1 3,301 ms and pool of 8 1,056 ms (`probe-lab-b-output.txt`; 4
+    workers 1,064 ms; pool of 1 range 3,228 to 3,301 ms).
+
+Quiz:
+1. `online | exit 3`, no `error`, no `message` (`probe-failures-output.txt` row `exit3`).
+2. 2 (waves in pairs: `probe-pool-output.txt` line `size 2: 183 184 368 381 552 562 734 759`).
+3. 0 (`transfer-output.txt` last line `c.length 0`).
+4. The function, with `DataCloneError` ("() => 1 could not be cloned.") thrown synchronously
+   by `postMessage`; the others are copied; the class instance arrives as a plain object
+   (`clone-output.txt`).
+5. None `libuv-worker` (no such row); `WorkerThread x4` (`worker-cost-output.txt`); the
+   program read no file, so the pool never started.
+6. Lost 1,095,643 (4,000,000 - 2,904,357); `Atomics.add got 4000000 of 4000000, lost 0`
+   (`probe-shared-output.txt` run 1).
+7. `fs.readFile` and `dns.lookup`; not the socket write, `setTimeout` or `dns.resolve4`
+   (4.2.3).
+8. A synchronous `TypeError` with code `ERR_WORKER_PATH` (bare name); a path string
+   resolves against the working directory, a `URL` is safe (`relpath-output.txt`,
+   `relpath-cwd-output.txt`: bare name `ERR_WORKER_PATH`, string path `MODULE_NOT_FOUND`).
+9. The second (`0.16`, `94`, `6.56`); utilization (0.99 against 0.16) and `delayP99Ms`
+   (2791.8 against 6.56); samples 3 against 94 agrees. Source: `probe-lab-b-output.txt`
+   run lines `in place (2795 ms)` and `pool of 4 (1026 ms)`.
+
+## Chapter 4.2 review fixes (2026-12-20)
+
+Fix pass for `reviews/chapter-4.2.md` (32 findings, none rejected). Decisions:
+
+1. Regex tier-up (F-1): the 875/3,614/13,966 ms figures of the first draft were the regexp
+   interpreter's first-run times. `probe-fixes.sh` runs each length in a fresh process,
+   by default and with `--no-regexp-tier-up`; the book quotes only that saved run (989,
+   4,036, 15,982 ms against 147, 556, 2,225; first run 1,036, 4,014, 15,677 against 138,
+   555, 2,169). The older `probe-blockers-output.txt` regex lines are no longer quoted.
+2. Atomics cost (F-2): `w-count.mts` now reports its own loop time. Inside the workers the
+   plain loop took 3 to 12 ms (mean 5.6) and the `Atomics.add` loop 91 to 171 ms (mean 139
+   in the second run, 144 in the first): about 25 times. The old "about four times" was
+   wall time with four thread start-ups. `probe-shared-output.txt` and `-run1.txt` were
+   re-saved, so the totals quoted (2,953,272 to 3,527,711; 2,382,671 to 3,638,483), the
+   quiz-6 figure (1,046,728 lost) and the wait-notify lines changed with them.
+3. V8 pool threads (F-3): `worker-cost.mts` prints the thread list before any worker; the
+   four `node-V8Worker` threads exist then. Worker start-up is now 27.2 to 35.3 ms over two
+   runs and RSS 62 to 128 MB (the chapter used 26.6 to 29.7 and 129 MB from the first
+   draft's run; the plan said 22 ms and 18 MB). The glossary, 4.2.9 and the key follow the
+   saved run.
+4. `postMessage` cost (F-10): `transfer.mts` prints when `postMessage` returned (141 ms of a
+   270 ms round trip for 200 MB, first run 145 and 272). The "0.8 GB/s" figure is gone.
+5. One order per job (F-6): `probe-fixes.sh` runs `price-demo.mts 4 40000 <batch>`; one
+   order per job took 1,514 ms in the pool against 302 ms in place (first run 1,504 and
+   289); batches of 10 and 100 took 253 and 158 ms. 4.2.2, 4.2.9 and 4.2.11 cite it;
+   the earlier "0.2 ms task" was not measured and was removed.
+6. Shared arrays (F-8): `share-array.mts`: one `lines` array inside one message stays one
+   array (`true`), across two messages it is two (`false`); 200,000 orders sharing one
+   array posted in 44.4 ms against 82.7 ms with an array each (first run 42.5 and 77.1). The
+   reviewer saw 41 and 131 ms in a scratch run; the book quotes the saved run.
+7. Unguarded pool (F-21): `examples/4.2/dead-pool-unguarded/` holds the copy of the pool
+   without the two guards and its script; `dead-pool-unguarded-output.txt` (a scratch run)
+   was deleted and `probe-fixes-output.txt` holds two runs.
+8. Test timeouts (F-23): the seven pool tests take `{ timeout: 30_000 }` through a shared
+   `limit` constant. The 4.2.10 listing comes from `probe-lab-a-timeout.sh` (the final file
+   minus test 7 and its import, run in a temporary copy that the script deletes); the
+   counts (316, 317), the 18 of 18 runs and the Lab B numbers are from the earlier saved
+   `probe-lab-a` and `probe-lab-b` runs, which the timeout does not change. 4.2.11 Step 4
+   prints the import and test 7 as two `excerpt` blocks.
+9. Word budget: the fixes added about 770 words; cutting the six-questions paragraph, the
+   `zlib` paragraph and gzip run (4.2.3), the piscina and `AsyncResource` sentence, the
+   opening summary of 4.2.15 and many sentences kept the chapter at 6,989 prose words (cap
+   7,000). The `gzip-bunch.mts` example stays in the repository (not quoted).
+10. For Chapter 4.3's plan (F-26): add a second entry point beside `run`, for example
+    `runFrame(frame: ArrayBuffer)`, which transfers the input; make `price-worker.mts`
+    accept both messages and extend `flaky-worker.mts`; leave `PriceRequest.orders`,
+    `run(orders)`, the seven tests, `price-demo.mts` and the saved 4.2 outputs valid. 4.2.10's
+    Pitfalls now says "Chapter 4.3 adds a second input, a transferred frame". 4.3 must define
+    `Float64Array` and typed arrays before or when it explains the reply type.
+    `course/plans/part-04.md` rows were not edited.
+
+## Chapter 4.3 plan (2026-12-20)
+
+Plan: `course/plans/chapter-4.3.md` (approved automatically). Decisions:
+
+1. Section list: 14 sections (why; `ArrayBuffer`/views/`Buffer`; encodings and UTF-8;
+   hex/base64/base64url and chunk splits; endianness and `DataView`; allocation and
+   pool; length-prefixed frames; buffers across threads; lab A frame codec; lab B
+   cursors and `runFrame`; clinic; exercises; interview and quiz; summary and key).
+   Mapping as 4.1 and 4.2. Budget 6,200 prose words (Part plan 6,400; the cap 7,000 is
+   kept as headroom for review fixes after 6,989 and 6,991 in the last two chapters).
+2. Deviation from the Part plan and the task text: **`Buffer.poolSize` is 65,536 on
+   Node.js 26.14.0** (docs: raised from 8,192 in v26.3.0); the observed pooled
+   `ArrayBuffer` is 65,600 bytes. The chapter says so with `::: version`.
+3. Test baseline is 317 after 4.2 (the Part plan's 306 + tests is superseded); 4.3
+   ends at 329 (Lab A 323, cursor tests 326, pool tests 329; prototype ran 329 of 329
+   three times, typecheck exit 0).
+4. `price-pool.mts`, `price-worker.mts` and `flaky-worker.mts` change (a second entry
+   point `runFrame(frame: ArrayBuffer)` beside `run`, as "Chapter 4.2 review fixes" point
+   10 asked); `run`, `PriceRequest`, the seven 4.2 tests and `price-demo.mts` stay as
+   they are and the new tests go in `price-pool-frame.test.mts`, so the 4.2 probes and
+   saved outputs stay valid. The pool now rejects one job when `postMessage` throws a
+   `DataCloneError` instead of throwing inside a message handler.
+5. The 4.2.6 claim "a pooled Buffer is cloned, never moved" was run: confirmed
+   (`DataCloneError: Cannot transfer object of unsupported type.`); additionally the
+   whole 65,600-byte slab is cloned and the worker receives a `Uint8Array`, not a
+   `Buffer`. 4.2 is closed and not edited (its sentence is correct).
+6. "Binary is faster" is not claimed: `runFrame` was not faster than `run` for the 4.2
+   workload (about 1,100 to 1,160 ms against 960 to 1,110 ms; frame 3x smaller than JSON,
+   built in JavaScript slower than `JSON.stringify`). The lab reports it.
+7. Term amendments: `mojibake`, `DataView`, `base64 / base64url`, `opaque cursor` (17 glossary
+   rows in all). `node:crypto` only named (`randomBytes`, `randomUUID`); `os.endianness()`
+   once with "Chapter 4.5"; `Blob`, `File`, `transcode`, `isUtf8` at most one line each.
+8. The stale-memory demonstration prints counts of non-zero bytes only (never a dump).
+9. Ports 3621 to 3624 reserved, none expected to be used (no server in the chapter).
+
+## Section 4.3.3 (2026-12-20)
+
+1. The docs for `TextDecoder` and `TextEncoder` options (`fatal`, `ignoreBOM`, `stream`,
+   `encodeInto`) are on nodejs.org/api/globals.html (v26.15.1), not util.html, which lists
+   only deprecated aliases. Chapter 4.3's "not read" note for them is resolved; later
+   sections cite the globals page.
+2. Plan fact 8 differed in form only: the BOM example prints character counts (1, 2, 2),
+   not the strings, to keep the BOM visible in the saved output.
+3. `buffer.transcode` was left out of 4.3.3 (word budget); the plan allowed one line.
+
+2026-12-20 (4.3.4):
+1. `btoa`/`atob` left out: the docs fetches did not reach them (two tries), and the plan allowed the trim. `Uint8Array` base64/hex methods: typeof printed only.
+2. The concat-in-a-loop cost run (fact 14) was not done here (word budget); it remains available to the clinic (4.3.11).
+3. `TextDecoder` `stream: true` was not introduced in 4.3.3; 4.3.4 introduces it.
+
+2026-12-20 (4.3.5):
+1. The pooled-`DataView` pitfall prints booleans (`byteOffset > 0`, `value === 1`), not the garbage value (fact 12: it differs per run). `readDoubleBE`/`swap16` (facts 11) were not included (word budget).
+
+2026-12-20 (4.3.6):
+1. Plan fact 6 (8 GiB `alloc`) not repeated or taught; plan's `leak.mts`/`mem.mts` names became `stale.mts`/`memory.mts` with `pool.mts` carrying the retention run. Non-zero counts were 8,372 in both runs (plan: 9,578 and 9,263): the section says the count is not guaranteed.
+2. Docs contradict themselves on the pool threshold ('less than' versus 'less than or equal to' half); run agrees with 'less than'. The `alloc` against `allocUnsafe` cost was measured (1 MiB, filled, inside the loop): about 7 to 10 ms per 200 loops, stated as one host's observation.
+3. Concat-in-a-loop cost run stays deferred to the clinic 4.3.11.
+
+2026-12-20 (4.3.7):
+1. The toy frame uses a `u32` big endian length (the lab codec's header) instead of the plan's `u16`, so the example shape matches Section 4.3.9; saved as `frame-toy.mts` plus `frame-run.mts` (parser and run split), with a 1,024-byte cap.
+2. The parser concatenates only when held bytes reach the needed count (collect, then concat once); the cost of concat in a loop is still deferred to the clinic 4.3.11.
+3. Seeded random piecings use a small LCG (seed 43) written in the example; the 'every offset' loop is the section's testing advice.
+
+2026-12-20 (4.3.8):
+1. Section 4.2.6 marked 'a pooled Buffer is cloned, never moved' as 'not run' (docs only). Section 4.3.8 runs it (`thread-buffers.mts`, two identical runs) and confirms it; 4.2 is closed and not edited, and 4.3.8 cross-references 4.2.6 instead.
+2. Plan offsets (2,024, 2,344) differ from the run (1,608, 1,864): the pool offset depends on what the script allocated earlier. Only the saved run is quoted.
+3. The 'worker re-wraps with Buffer.from(ab)' and 'detached true for an ArrayBuffer' points are stated from Section 4.2.6 and the worker run; the `detached` property was not re-run here.
+
+2026-12-20 (4.3.9):
+1. Plan fact 21 left the cast problem open; decided: `toFrame(buf: Buffer): ArrayBuffer` is exported from `order-frame.mts` (checked narrowing with `instanceof ArrayBuffer`, returns the buffer's own `ArrayBuffer` when it is exact, otherwise a copy). Tested in tests 2 and 6 (both paths); the prototype used casts. Section 4.3.10 uses it instead of `frameOf`/`as ArrayBuffer`.
+2. The byte test has two hand-derived fixtures (empty order, one-line order) in one test; still six tests, `npm test` 323 (317 + 6), confirmed by a saved run.
+3. A later test (id over 255 bytes) is not written: the guard exists in `writeOrder` but no test covers it; the section says so. Concat cost of `createFrameDecoder` not measured (clinic 4.3.11).
+
+2026-12-21 (4.3.10):
+1. Plan fact 17 reproduced in shape, not in numbers: `run` 872-1,041 ms (plan 959-1,108), `runFrame` alone 874-996 ms, frame encoding 163-192 ms (plan 142-182); encode + `runFrame` 1,037-1,186 ms, slower in all four saved rounds. The JSON batch is 453,891 B as in the plan; the frame of orders 0-4,999 is 138,890 B (the plan's 148,590 was 5,000 x the 400,000-order average; ids in the first batch are shorter). JSON, frame, clone and postMessage timings are one timing per run, so quoted as ranges. The section states "not faster"; the cause (pricing dominates) is marked an inference.
+2. The "without the guard" run uses a script (guarded, unguarded, unguarded with an `uncaughtException` handler) instead of the test file: the unguarded test file did not finish within 120 s in a first probe (`timeout` exit 124; saved output was overwritten, not quoted). Result: uncaught `DataCloneError`, exit 1; with a handler the slot stays busy and two jobs never settle.
+3. `dispatch` was restructured (`while` per slot) and `run`/`runFrame` share a `submit` helper; a plain `try`/`catch` would have stranded the next queued job after a refused one (test 2 covers it). `Job` now holds `request` (`PriceRequest | FrameRequest`). `run`, `PriceRequest`, `PricePool`'s existing members and the seven 4.2 tests are unchanged and passed.
+4. Tests use `toFrame` (decision 4.3.9): no `frameOf` cast helper; the tests' local `frameOf(batch)` only builds a frame from lines. The pooled-buffer test narrows `Buffer#buffer` with `instanceof ArrayBuffer`.
+5. The cursor test also covers a non-canonical spelling (same bytes, other last character), so all four checks are reached (the plan's list never reached check 2). Ten damaged inputs; the four prints are saved in the probe.
+6. Test count 329 (323 + 3 + 3), confirmed; `node --test server/test/` runs 23 tests (the server directory only).
+
+
+## 2026-12-21 Section 4.3.12 (exercises): layout and what 4.3.14 must say
+
+Layout as 4.2.13: starters in `examples/4.3/exercises/ex-NAME/` with `check-NAME.mjs`
+(`SOLUTION=1` switches to `examples/4.3/solutions/ex-NAME/`), `run-all.sh [solutions]`.
+Saved outputs, each run twice and byte-identical (nothing varies): `examples/4.3/
+exercises-output.txt` (+ `-run1`, starters then solutions) and `examples/4.3/solutions/
+solutions-output.txt` (+ `-run1`). All six starters FAIL (`exit 1`) and all six solutions
+PASS (`exit 0`). Deviations from the plan: ex-base64url uses `-__-AQ` and `-_9-AQ`;
+ex-chunks uses the 19-byte text `Zoë pays 5€ 🙂` and both decoders; exercises 3, 5 and 6
+carry a reduced codec copy (`codec.mts`, `codec.test.mts`: no currency, `encode(order)`
+and `decode(bytes)` returning `{ orders, consumed }`, 3 base tests) because examples
+cannot import acme-orders. The checksum covers the body bytes before it and sits at the
+end of the body (the length prefix counts it); the length prefix is not covered.
+
+Answer-key content for 4.3.14 (quote `examples/4.3/exercises-output.txt` for starter
+failures and `examples/4.3/solutions/solutions-output.txt` for passes):
+
+- ex-u16 (4.3.5): `writeUInt16BE`/`LE` and `readUInt16BE`/`LE` chosen by `order`; explain
+  that the same number has two byte orders, network formats here use big endian, and
+  reading with the wrong order gives 513 for the bytes `01 02` (258 read correctly);
+  writes outside 0 to 65535 throw `RangeError`. Quote `BE: 0102`, `LE: 0201`,
+  `BE bytes read as LE: 513`, `PASS: u16 written and read in both orders`.
+- ex-base64url (4.3.4): `original: fbfffe01`, `changed: fbff7e01`. Explain: one
+  character holds six bits and does not align with bytes; `_` is 63 (`111111`) and `9` is 61
+  (`111101`); the differing bit is the top bit of the third byte, so `fe` becomes `7e`; a
+  changed character can touch two bytes, and a character outside the alphabet is skipped
+  (the decoder does not throw, 4.3.4), which shifts all later bytes. Quote the starter's
+  `explanation words: 0` failure and the solution's `PASS`.
+- ex-flags (4.3.9): flags byte after the version (`0000000801050341` + `2d310000` for id
+  `A-1`, flags 5, no lines); `writeUInt8` throws `RangeError` at 256; the reader needs
+  `need(3)`; body size grows by 1. Quote starter `your tests: 3 pass, 0 fail` with
+  `FAIL at least 5 tests pass`, solution `your tests: 5 pass, 0 fail`, `PASS: flags field
+  added and tested`. Remind: apply the same edit to `order-frame.mts` and its byte test.
+- ex-chunks (4.3.4): `StringDecoder` `write` then `end`; `TextDecoder.decode(chunk,
+  { stream: true })` then a final `decode`. Quote starter `viaChunks: 14 of 20 offsets give
+  the same text, wrong at 3,12,13,16,17,18` (the same for `viaTextDecoder`) and solution
+  `20 of 20 offsets give the same text` for both. Explain: offsets 3, 12, 13, 16, 17 and 18
+  fall inside a character (3 inside `ë`, 12 and 13 inside `€`, 16 to 18 inside `🙂`;
+  byte positions counted from the text, not run separately); the naive decode turns each half into U+FFFD.
+- ex-u64 (4.3.5): `writeBigUInt64BE`/`readBigUInt64BE`, type `bigint`, line size
+  `4 + 8` after the sku, `need(skuBytes + 12)`; `Number` would round above 2 ** 53 (4.3.5:
+  `2n ** 63n + 5n`); `2n ** 64n` throws `RangeError`. Quote starter three `FAIL` lines
+  and solution `ok   2n ** 63n + 5n is 8 bytes on the wire`, `your tests: 5 pass, 0 fail`.
+  Note the tests had to change from `4999` to `4999n`.
+- ex-checksum (4.3.7): `byteSum` modulo 2 ** 32 appended as the last four body bytes;
+  decoder compares before parsing and throws `FrameError("checksum mismatch")`. Quote
+  starter `flipped bits rejected: 40 of 152` (only structural errors) and solution
+  `flipped bits rejected: 184 of 184`. What it does and does not protect (quote both):
+  `two characters swapped: accepted as A-21` (a sum ignores order and equal-sum edits) and
+  `length prefix flipped: 0 orders, consumed 0 of 27` (the prefix is outside the sum, so
+  a longer length stalls silently); it detects accidental corruption, not tampering, and
+  hashes and MACs belong to Part 08.
+
+## 2026-12-21: 4.3.13 intended answers (for the 4.3.14 writer)
+
+Section file: `book/04-nodejs/4.3.13-interview-quiz.md`. New quiz file
+`examples/4.3/quiz/quiz.mts`, saved output `quiz-output.txt` (and `-run1`, identical;
+all verified by opening the saved files). Interview follow-ups are one clause each.
+
+Interview (topic, then the follow-up's saved answer):
+1. `Buffer` is a `Uint8Array` subclass (a view) over an `ArrayBuffer` (4.3.2). Follow-up:
+   `isBuffer(Uint8Array): false`, `instanceof Uint8Array: true` (`views-output.txt`).
+2. `Buffer#subarray` shares memory (`subarray: 2 3 true u8[2] = 200`); legacy
+   `Buffer#slice` shares too; `Uint8Array#slice` copies (4.3.2). Follow-up:
+   `Uint8Array#slice copies: u8[0] = 11 | plain[0] = 1` (`views-output.txt`).
+3. `alloc` zero-fills; `allocUnsafe` may show stale bytes and is pooled when small
+   (4.3.6). Follow-up: `allocUnsafe(32767)` pooled (`offset > 0: true`), 32768 not
+   (`false`) (`pool-output.txt`). Optional context: 8,372 non-zero bytes against 0
+   (`stale-output.txt`; a count, not guaranteed).
+4. A multi-byte character split across chunks decodes per chunk as U+FFFD; fix: collect
+   and concat first, `StringDecoder` or `TextDecoder` with `stream: true` (4.3.4).
+   Follow-up: `naive length: 1750 U+FFFD: 1250` for 3,000 bytes in 4-byte pieces
+   (`split-chars-output.txt`; correct length 1000).
+5. Hex doubles the size (2 chars per byte), base64 is about 4/3 with `+` `/` and `=`
+   padding, base64url swaps to `-` `_` and may drop padding (4.3.4). Follow-up:
+   `ab YWI= YWI` (`base64-output.txt`).
+6. Byte order of multi-byte numbers; network protocols conventionally use big endian
+   (the lab's header is `u32` BE; 4.3.5, 4.3.7). Follow-up:
+   `DataView at 4, no flag: 78563412` (big endian by default; with `true` it is little
+   endian) (`endian-output.txt`).
+7. Length prefix (u32 BE), buffer partial bytes, parse whole frames, cap the length
+   (1,024 in the toy) (4.3.7). Follow-up: `true length 4294967295 > 1024`, then
+   `after failure: length 4294967295 > 1024`: `FrameError`, remembered, later pushes
+   throw it again (`frame-output.txt`).
+8. `postMessage` clones by default (arrives as a `Uint8Array`, whole slab); transfer
+   only the `ArrayBuffer`, never a pooled buffer; copy to an exact `ArrayBuffer` first
+   (4.3.8). Follow-up: `transfer pooled -> DataCloneError | Cannot transfer object of
+   unsupported type.` (`thread-buffers-output.txt`).
+9. Not here: honest answer from 4.3.10. Follow-up: no, slower in all four saved rounds
+   (encode+`runFrame` 1,037 to 1,186 ms against `run` 872 to 1,041 ms;
+   `probe-lab-b-output.txt` and `-run1`); the cause (pricing dominates) is an inference,
+   not run. The frame is smaller (138,890 against 453,891 B) and posts faster.
+10. The decoder accepts either alphabet and ignores bad characters instead of failing,
+    so it checks nothing; a forged cursor with the right structure still passes
+    (4.3.4, 4.3.10). Follow-up: `!!!! as base64: 0 bytes` (`base64-output.txt`).
+    Also `zz12 as hex: (empty)`, `with spaces: hello`.
+
+Quiz (exact lines are in the saved files):
+1. `u32: 300 738263040` (`quiz-output.txt`). Bytes `00 00 01 2c`: BE reads the first
+   byte as most significant, 0x012c = 300; LE reads `2c 01 00 00` = 0x2c010000 =
+   738263040 (4.3.5).
+2. `u16: 65534 -2 65279`: bytes `ff fe`; unsigned BE 0xfffe = 65534; signed BE (two's
+   complement) -2; LE reads `fe ff` = 0xfeff = 65279 (4.3.5).
+3. `text: 3 6 6`, hex `6ec3a9e282ac`: `n` = `6e` (1 byte), `é` = `c3a9` (2), `€` =
+   `e282ac` (3); `length` counts UTF-16 units, `byteLength` the UTF-8 bytes (4.3.3).
+4. `pool.mts`: `alloc(10)` false; `allocUnsafe(10)` true with `buffer.byteLength:
+   65600`; `allocUnsafeSlow(10)` false; `from([1, 2, 3])` true (4.3.6;
+   `pool-output.txt`). The 65,600 (not 65,536) is as saved; cause not investigated.
+5. `sender after: length 0 byteLength 0` (the `Buffer.alloc(16, 7)` transferred; the
+   sender's view is detached) (4.3.8; `thread-buffers-output.txt`).
+6. `case a`: the first line (`"total: ���5" length 11`, U+FFFD count 3) is the bug: a
+   per-chunk `toString` split `€` across chunks; fixed `"total: €5" length 9` after
+   concat or a decoder (4.3.11; `clinic/probe-clinic-output.txt`; 4.3.4).
+7. `-__-AQ`; base64 is `+//+AQ==`: `+` `/` become `-` `_`, padding dropped (4.3.4;
+   `base64-output.txt`).
+8. `pushes that returned frames: 3 of 26`; the `café €` frame starts `00000009`
+   (u32 BE length 9: 6 characters, 9 bytes) (4.3.7; `frame-output.txt`, wire hex
+   `0000000568656c6c6f00000009636166c3a920e282ac00000000`).
+9. `case c`: written little endian (`e8000000`), read big endian giving 3892314112 (the
+   clinic's wording: bytes `e8000000` read as big endian 3892314112, as little endian
+   232): the writer and reader must agree; fix by writing with `writeUInt32BE` (or read
+   LE), preferably BE for a protocol (4.3.5, 4.3.11; `clinic/probe-clinic-output.txt`,
+   also `endian-output.txt`: `232 as BE: 000000e8 | read as LE: 3892314112`). Note the
+   quiz wording says "wrote 232 as e8000000, read 3892314112": the writer used LE and the
+   reader BE.
+
+## 2026-12-21 Chapter 4.3 review resolution (fix pass)
+
+1. Author decisions (delegated): (a) a one-sentence note was added to the closed 4.2.10
+   (listings there are the 4.2 versions; Section 4.3.10 extends the files); 4.2 is at
+   7,000 prose words, exactly the cap, so the note is 11 words and 4.2 is otherwise
+   unchanged. (b) The lab decoder `createFrameDecoder` was fixed (option a of review
+   F-2): it collects pieces, joins once when `held >= need`, copies the remainder into
+   its own `Uint8Array`, and fails for good after a bad frame. Measured in
+   `examples/4.3/decoder-cost.mts` (two saved runs): 20,000 one-byte pushes 1.4 ms in
+   both, 40,000 pushes 3.1 and 3.6 ms, 1,000,000 pushes 44.2 and 39.3 ms; joining on every
+   push 78.4 and 77.3 ms (20,000) and 153.1 and 190.8 ms (40,000). (c) The clinic
+   (4.3.11) remains the home of teaching step 7 for 4.3.3 to 4.3.8 (review F-19).
+2. Test counts are unchanged: the new assertions (decoder pending bytes and failed state,
+   `NaN` and fractions) went into existing tests 3 and 5, so the lab A suite stays six
+   tests, `npm test` 323 after 4.3.9 and 329 after 4.3.10, `node --test server/test/` 23.
+3. `writeOrder` refuses non-integer quantity and price (`RangeError`), because
+   `writeUInt32BE` only checks the range (`1.5` wrote `00000001`, `NaN` wrote `00000000`,
+   saved in `endian.mts`). Lab B's timings were re-saved (the codec changed): `run` 896 to
+   1,118 ms, `runFrame` 833 to 951 ms, encode 153 to 210 ms, encode plus `runFrame` 986 to
+   1,161 ms, still slower than `run` in all four rounds; 4.3.10 and the answer key use the
+   new numbers. `probe-lab-a.sh` (baseline 317, total 323) is kept as the record made when
+   only lab A existed; its baseline step cannot be reproduced on the finished tree, so
+   `probe-lab-a-tests.sh` runs the six tests twice and the little-endian what-if.
+4. `Buffer.from(small)` of a small buffer is pooled again (65,600); `allocUnsafeSlow` or
+   `new Uint8Array(view)` give a block of their own (`pool.mts`, review F-1). The 64 extra
+   bytes are `kPoolAlignment = 64` in Node.js 26.14.0's `lib/buffer.js` and the pooled
+   `DataCloneError` follows from `markAsUntransferable(allocPool)` there (lines 188, 198,
+   201); both read from the runtime with `process.binding('natives').buffer`
+   (`probe-source.sh`, two saved runs), and the worker_threads page (v26) says the same
+   twice. The Buffer page does warn that browsers alias `latin1` to `win-1252`: review F-7's
+   claim that no warning exists is rejected (page text quoted in 4.3.3); the saved
+   difference line was added anyway.
+5. Glossary: 13 misplaced 4.3 rows moved into sorted positions; `byte order mark (BOM)`,
+   `frame states` and `ICU` added: 22 rows carry 4.3 (the earlier count of 17 in decision 7
+   of 4.3.10 was 19, then 22). Clinic case 2 now also has 4,000 and 8,000 chunks (257 to
+   11,493 ms; quadratic copying predicts 25 times for five times the chunks, the runs gave 42
+   and 43, unexplained).
+6. Chapter 4.3 prose is 6,977 words (cap 7,000). Chapter 4.4 builds on `createFrameDecoder`
+   as printed; the pool queue is unbounded (backpressure, 4.4) and `runFrame` takes the
+   caller's bytes (no retry after a crash).
+
+## Chapter 4.4 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.4.md` (approved automatically). Decisions:
+
+1. Section list: 15 sections (why; the four kinds and chunks; reading modes; writing and
+   backpressure; a source that obeys `push()` and four ways to connect; `Transform` and
+   `objectMode`; `pipeline`, errors and cleanup; cancellation and generators; `zlib`,
+   files, HTTP and Web Streams; lab A streaming export; lab B frame and pricing stages;
+   clinic; exercises; interview and quiz; summary and key). Mapping as 4.1 to 4.3.
+   Budget 6,140 prose words (Part plan 6,400; headroom for review fixes after 6,977 to
+   7,000 in the last chapters).
+2. Deviations from the Part plan: the export streams CSV through the core's
+   `exportOrdersCsv` per batch (test: equality with the in-memory CSV for 10,000 orders)
+   instead of an NDJSON `Transform`; NDJSON is run in 4.4.6 and is exercise 4. Two extra
+   lab pieces keep promises of 4.3: `frame-stream.mts` (a `Transform` over
+   `createFrameDecoder`, failing on input that ends mid-frame) and `price-stream.mts` (a
+   `Transform` that prices a batch on the pool and calls back only when it answers, so the
+   pool queue stays at most 1 against 48 for a loop of 50 `runFrame` calls).
+   `price-pool.mts` and every 4.1 to 4.3 file stay unchanged.
+3. Test counts: baseline 329 (re-run in the repo: 329 pass); Lab A +4 = 333; Lab B +4 +3
+   = 340 (prototype in a scratch copy: 340 of 340 three times, typecheck 0).
+4. Observed on 26.14.0 and against the docs: byte `highWaterMark` 65,536 (docs: bumped
+   in v22.0.0, 16,384 on Windows); `readable.read()` returns one chunk per call since
+   v26.0.0; `Readable.from` sets `objectMode` and a mark of 1; `ServerResponse` is not
+   `instanceof Writable`; `map`/`filter` are Stability 1 (named, not used in the lab);
+   `compose`, `toWeb`, `fromWeb` stable since v24.0.0 and v22.17.0.
+5. `highWaterMark`, `drain` and `flowing mode / paused mode` get rows of their own (the
+   Part plan lists them inside the backpressure row or not at all); 13 glossary rows.
+6. The pricing stage runs one batch at a time (honest: it bounds the queue, not the
+   throughput); widening it is exercise 5; no speed claim.
+7. `pipeline` is called in two explicit forms in the lab: the array-plus-options overload
+   fails `tsc` for a union-typed array.
+
+## Section 4.4.4 (2026-12-21)
+
+1. The ignore/honour memory comparison runs in two processes (`ignore-false.mts` with
+   and without the argument `honour`): in one process the second run started with
+   312 MiB of `arrayBuffers` left from the first. The honouring peak is a sample (19.4
+   and 19.5 MiB in the saved runs; the plan had 19.4 and 19.3).
+2. Write after `end()` is shown on a fresh stream with `end()` then `write()`; after
+   `'finish'` the same write printed no `'error'` in the first draft run (not saved, not
+   quoted).
+
+- 2026-12-21, Section 4.4.6: the two-buffer probe is `examples/4.4/two-buffers.mts`, not
+  `life.mts` (4.4.7 owns that name). The line splitter's cap counts characters
+  (`MAX_LINE_CHARS` 1,024); 4.3.7's cap is `MAX_BODY_BYTES` 1,024, not 1 MiB as the
+  chapter plan said. Added glossary row `flush(callback)` (plan: no new row).
+
+- 2026-12-21, Section 4.4.7: one example file `examples/4.4/life.mts` with six modes (plan
+  named `pipe.mts` / `pipe-vs-pipeline.mts`). The success-path `close` order is observed
+  only. The async-function last stage result (plan fact 10) is not run here; 4.4.8 may
+  teach it. Glossary rows added: `finished`, `pipeline`, premature close, stream error
+  handling.
+
+- 2026-12-21, Section 4.4.8: one example file `examples/4.4/abort-generators.mts` with five modes (abort, pre, stage, last, map). Plan fact 10's last-stage result is now taught as observed. The `pipeline([a, b], options)` tsc failure is stated in the text as a plan check, not re-run (no saved run); `addAbortSignal`, `compose` and `Duplex.from` are named as not run. Glossary row added: async generator stage.
+
+- 2026-12-21, Section 4.4.9: examples are `examples/4.4/gzip.mts` and `sources.mts` (plan: `misc.mts`/`life.mts`); the HTTP server uses port 0, so no port from 3631-3634 was needed. Not taught: missing-file `ENOENT`, the 200,000-byte POST read, `Writable.toWeb`/`Duplex.toWeb` runs (named, not run).
+
+- 2026-12-21, Section 4.4.10: Lab A as planned (CSV through the core per batch, two explicit `pipeline` calls, 4 tests). The demo's order has one line and plain ids, so the byte count is 5,088,931 (plan prototype: 6,288,936); heap peaks 124 to 132 MiB (memory) and 28 to 29 MiB (stream) replace the prototype's 133/129 and 29. Probe: `examples/4.4/probe-lab-a.sh`. `batchSize < 1` throws `RangeError`, untested.
+- 2026-12-21, Section 4.4.11: Lab B as planned (4 + 3 tests, counts 337 and 340). The pricing stage throws on a missing total instead of `?? NaN`. The sink saw `queued` 0 (plan: <= 1; the test keeps <= 1); the loop gave 48 as planned. Probe: `examples/4.4/probe-lab-b.sh`. `batchSize < 1` throws `RangeError`, untested.
+- 2026-12-21, Section 4.4.13: six exercises with checks as planned (plan: files under `examples/4.4/exercises/`). Solutions already written in `examples/4.4/solutions/` to prove each check passes; the answer key (4.4.15) reuses them. Exercise 4 uses `writableObjectMode: true` so only the input side is objects. Exercise 6 watches a separate `client` stream with `finished` (an export whose sink is destroyed stops by itself, so the sink alone would not show what `AbortSignal` adds).
+
+- 2026-12-21, Chapter 4.4 fix pass (reviews/chapter-4.4.md, Resolution): correction to
+  the 4.4 plan fact 4 and the 4.4 decision 4 above: `stream.compose` is marked stable in
+  v26.2.0 (nodejs.org v26 `stream` page history, re-read); v24.0.0 and v22.17.0 are the
+  stable rows of `Readable.toWeb`, `Readable.fromWeb` and `Writable.toWeb`. Corrected in
+  4.4.8, `course/versions.md`; cite v26.2.0 if a later chapter uses `compose`.
+- 2026-12-21, Chapter 4.4: plan fact 4 said the three obeying connections stay at most 1
+  chunk ahead; the saved runs say 2 (4.4.5 prints 2, with `produced - consumed` defined).
+- 2026-12-21, Chapter 4.4 fix pass: the line splitter of 4.4.6 tests the cap after the
+  split (the kept tail and each finished line), so a large chunk of short lines is fine;
+  mode `many` is saved. Chapter 4.5 may feed it 64 KiB file chunks.
+- 2026-12-21, Chapter 4.4 fix pass: lab tests grew to 6 (A), 5 (frame stages) and 6
+  (pricing stage): counts 329, 335, 340, 346; `node --test server/test/` 29, 34, 40. This
+  replaces the 333, 337, 340 and 27, 31, 34 of the section entries above. `batchSize < 1`
+  is now tested in both labs (lab A a rejection on the first pull, lab B a throw at
+  construction). Lab A tests carry a 30-second timeout. Demo peaks re-saved (memory 112
+  to 128 MiB, stream 29 MiB).
+- 2026-12-21, Chapter 4.4 fix pass: the `pipeline` array-plus-options typing failure is
+  now a saved run (`examples/4.4/probe-pipeline-typing.sh`, `broken/pipeline-array.mts`);
+  4.4.8 states it as run. `final(callback)` has a glossary row (4.4.4).
+
+## Chapter 4.5 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.5.md` (approved automatically). Decisions:
+
+1. Section list: 16 sections (why; the three forms and the pool; descriptors, `FileHandle`
+   and leaks; files as streams; writing without damage: atomic replacement and `fsync`;
+   errors, codes and modes; paths, URLs and one guard; watching and listing; standard
+   streams and the TTY; arguments, environment and exit codes with `node:os`; lab A;
+   lab B; clinic; exercises; interview and quiz; summary and key). Nine core sections;
+   `fs.watch` and `fs.glob` share 4.5.8; signals are one run in 4.5.10. Budget 6,180 prose
+   words (Part plan 6,400; headroom for review fixes after 4.4 grew by 1,021).
+2. Deviations from the Part plan: the "atomic snapshot" is the compacted log (one file:
+   appends plus `compact()` through `writeFileAtomic`); the store holds `SupplierOrder`
+   rows keyed by `ref`; extra lab files `atomic-write.mts`, `ndjson.mts` (the 4.4 review
+   F-1 consequence: a splitter that survives 64 KiB chunks) and `import-run.mts` (the
+   command with injected arguments, environment and streams); `bin/import-orders.mts`
+   stays thin and sets `process.exitCode` (no `process.exit()`).
+3. Test counts: baseline 346 (re-run in the scratch copy); Lab A +9 = 355; Lab B +12 =
+   367 (prototype: 367 of 367 three times, typecheck 0, `node --test server/test/` 61).
+4. Tests spawn the real files with `process.execPath` (Node 26.14.0 runs `.mts`
+   directly): no `--import` is needed. A crash is tested with a seam that throws and with a
+   child killed by `SIGKILL` in the same seam. No test asserts `EACCES` (the suite may run
+   as root); `fsync` cannot be tested (the mutant without it passes) and the book says so.
+5. Observed on 26.14.0 and not in the docs pages read (each says "observed"): an unclosed
+   `FileHandle` collected by the garbage collector is an uncaught `ERR_INVALID_STATE` (the
+   docs summary says a process warning: the writer re-fetches and quotes both);
+   `process.exit()` truncates a pipe's pending output; `exitCode` 256 exits 0; `isTTY`
+   `undefined` off a terminal; `fileURLToPath` and `pathToFileURL` error codes; the
+   `readline` and `readLines()` `break` descriptor leak.
+6. Term amendments: `append`, `TTY`, `file mode / umask` get rows of their own; `error
+   code` covers the set the section runs; `fileURLToPath / pathToFileURL` is one row; 22
+   glossary rows.
+7. The Part plan's "to verify" items: `fs.watch` and `fs.glob` are run (glob is stable per
+   the docs history); `--permission` is named in one sentence, its page not fetched, not
+   run. Path traversal: one lexical guard (with `..a`, a sibling prefix and a symlink
+   bypass shown); the Part plan's "Chapter 8.x" is Chapter 8.2 or Part 08, to be checked
+   by the 4.5.7 writer.
+8. Ports 3641 to 3644 reserved and unused; permission probes run as uid 65534 through
+   `setpriv` from a copy under `/tmp` because the sandbox runs as root.
+
+## 2026-12-21 — Section 4.5.1
+
+- The section heading follows the plan entry ("Why this matters, objectives,
+  prerequisites"); the outline and 4.1 to 4.4 say "objectives and prerequisites". Both
+  pass check-book; the plan's wording was used as instructed.
+- The box states the dropped-`FileHandle` error as run (re-run with an inline snippet in
+  `probe-versions.sh`, exit 1, fd 20) and the docs' "process warning" as differing; no
+  side is picked. Section 4.5.3 repeats it with `handles.mts`.
+- Prerequisites list only sections the chapter uses; 4.1.4 and 4.2.3 are the plan's
+  `readFile`-in-the-pool and pool references.
+
+- 2026-12-21 (4.5.3): The `break` leak probe needs a multi-chunk file: on a 3-line file the
+  `readline` input had already ended, so `input.destroyed` was `true` and the delta 0
+  (a confound). `examples/4.5/leak-loops.mts` writes about 550 KB; the plan's result
+  (readline `break` leaves the input and one descriptor open until `input.destroy()`)
+  reproduced. The gc example's 251-character error line is folded with `fold -s -w 88`
+  in the printed command; the fd in it was 21 (plan 20) because of the pipe (an inference).
+- 2026-12-21, 4.5.4: `examples/4.5/readfile.mts` builds its own NDJSON rows, so the plan's 121,562 bytes and two chunks became 164,226 bytes and three; a `split` mode (multibyte character at byte 65,535) was added as the section's testing example. The `createReadStream`-on-missing-file crash deferred by 4.5.3 is `missing-file.mts`; its stack frames are trimmed by `examples/4.5/trim.sed`. The 3 GiB `readFile` refusal and the dead `signal` are in `readfile-limits.mts` (run once more by `probe-files-as-streams.sh`).
+
+- 2026-12-21, 4.5.5: Helper example is `examples/4.5/write-atomic.mts` (not `atomic-write.mts`, the lab's name in acme-orders). The `fsync` cost ratio of about two (plan) did not reproduce: saved runs show 22 to 37 ms without and 132 to 180 ms with `sync()`; the book prints times, no ratio. The reader's bad-read counts differ from the plan (samples). `lost update` has a glossary row (4.2.7), so no new row. `fsPromises.mkstemp` (experimental, v26.14.0) is named in a version box only.
+- 2026-12-21, 4.5.6: Examples are `errors.mts` and `permissions.mts` (plan said one `errors.mts`); permissions run as root and as uid 65534 through `setpriv` by `probe-errors-modes.sh`, both outputs saved. Glossary: `error code` (1.7.2) kept; the new row is `error code (ENOENT, EEXIST, EACCES)`.
+- 2026-12-21, 4.5.7: Examples are `paths.mts` and `guard.mts` (plan: one `paths.mts`); the guard table prints three columns (`guard`, `prefix`, `dots`) and the symlink case runs in a temp folder removed in `finally`. Path traversal is owned by Chapter 8.2 "Injection & Input Handling" in course/outline.md; the section says "Chapter 8.2". `isInside` refuses `""` (the base itself) as the plan's rule says.
+
+- 2026-12-21, 4.5.8: Examples are `watch.mts` (mode `file` or `folder`, one run each, same script) and `listing.mts`; probe `probe-watch-glob.sh`. The plan's folder sequence for an atomic replace ended with `change:orders.ndjson`; the run showed four events without it, so the book prints the run. The plan's "one write gives one or two `change` events" case (200,000-byte write) and the new-file sequence were not re-run and are not taught.
+- 2026-12-21, 4.5.9: Examples are `stdio.mts`, `bigout.mts`, `epipe.mts`, `stdin.mts` (plan: `epipe3.mts`); probe `probe-standard-streams.sh` runs each twice. `epipe.mts` has a `paced` argument because the plan's `console.log` exit 0 held only in a tight loop (160 writes); paced 20 ms apart, `console.log` crashed with exit 1. The book prints both. The terminal cases use `script` (a pty, `isTTY` true); stdin wait uses `sleep 4 | script -qec "timeout 2 node ..."` so the inner node is bounded; `columns` and the I/O platform table were not run.
+
+- 2026-12-21, 4.5.10: Examples are `argv.mts`, `env.mts`, `exits.mts` (ten modes) and `os.mts` (plan: `misc.mts`, with glob and `mkdtempDisposable`, which 4.5.8 and 4.5.3 already taught); probe `probe-argv-env-exit.sh` runs each twice. The SIGTERM line is in `os.mts` and sets no exit code (4.11 owns it). The docs table says exit code 2 is unused by Node (reserved by Bash) and 9 is Node's own invalid argument; the book's 0/1/2 convention is stated as the book's. No `process.env` glossary row of its own: it shares the `process.argv` row (plan: decide and log). `parseArgs` `--` behaviour is from the run; the docs excerpt read does not describe it.
+
+- 2026-12-21, 4.5.11: Lab A files written afresh from the plan (the prototype is not in the repo); the section file is `4.5.11-lab-atomic-ndjson.md` as the plan table says. `splitLines` also checks the cap in `flush`. The server tests and the fixture import `../src/...` and `../../src/...` like the existing server tests (`#lib/*` points at `acme-orders/src/lib`, not `server/src`). The test list names differ from the plan prose; counts match (5 + 4 = 9; 355 and 49). Mutants by hand: skip rename fails 2, skip temp cleanup fails 1, `toString()` per chunk fails 2, no CR drop fails 1, temporary in `/dev/shm` fails 4 (EXDEV), no `sync()` fails 0, `"wx"` to `"w"` fails 0 (only a name collision shows it; the counter prevents one). Probe `probe-lab-a.sh`.
+
+- 2026-12-21, 4.5.12: Lab B files written afresh from the plan (the prototype is not in the repo); the section file is `4.5.12-lab-store-import.md`. Tests and the command import `../src/...`; `#lib/*` is not used. The source stream is made as an argument of `pipeline` after the store opened; the function-source form `() => createReadStream(file)` hung (Node exit 13) when a later stage threw, saved as `examples/4.5/pipeline-source.mts`; the cause was not investigated and the book says so by quoting the run only. Open-time recovery: an unterminated last line is torn only if it does not parse (`repairedTail`); an unterminated valid line is kept and the file rewritten with its newline. The concurrency test includes a `compact` in the middle (an earlier draft without it passed with the chain removed: not saved). `process.exit()` mutant fails no test (output too small), stated in the book. No `::: version` beyond one box on `.mts` direct execution. The import prints `imported N orders, store holds M`; errors print the message then `stopped after N orders`.
+
+- 2026-12-21, 4.5.16: The answer key is 1,105 prose words against the plan's 380 (ceiling 410): the 4.4 review found a short key failed the brief (F-2), so the six solutions are printed in full and interview notes are paragraphs; the chapter lands at 6,584 prose words, 416 under the cap. `check-lock.mjs` prints the lock message on its own `said:` line so the saved output has no line over 90 characters.
+
+- 2026-12-21, 4.5 review fixes: The answer to exercise 4 uses the nearest existing parent's `realpath` plus `lstat` for a dangling link (the simple `ENOENT`-means-new-file version let a write through a symlink out of the base). `writeFileAtomic` is kept as is: its caveats (default mode, symlink replaced, stale temporary) are in 4.5.11 Pitfalls with a saved run (`atomic-mode.mts`). The valid-unterminated-line store test is added (counts 368 and 62); the other surviving mutants are listed in 4.5.11 and 4.5.12, not tested. A fresh process holds 20 descriptors; the `/proc/self/fd` listing shows 21 because it counts its own directory handle (4.5.3, `fd-baseline.mts`); later chapters that print such counts use 20 or a difference. `splitLines` does not count a `\r` that ends a chunk against the cap (test added inside the existing cap test). The function-source `pipeline` hang is described only as the saved case (a later stage threw with a `Transform` between); 4.6 should not recommend that form. `lab-a-suite-output.txt` keeps the 355 and 49 counts of the end of Lab A (a re-run after Lab B shows 368 and 62). Chapter prose 6,916 words.
+
+## Chapter 4.6 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
+
+1. Section list: 16 sections (why; `EventEmitter` basics; the `'error'` event and
+   `captureRejections`; listener leaks; awaiting events with `once`, `on` and `'drain'`; the
+   `EventTarget` bridge; `AsyncLocalStorage` basics; `run` against `enterWith` and lost
+   context; `AsyncResource`, queues and `async_hooks`; cost and the request-id log line; lab
+   A; lab B; clinic; exercises; interview and quiz; summary and key). Nine core sections;
+   `diagnostics_channel` is one paragraph in 4.6.9. Budget 5,920 prose words (Part plan
+   6,400); the answer key is planned at 850 because the 4.4 and 4.5 review fixes grew
+   chapters (4.4 by 1,021 words in its review, 5,507 to 6,528; 4.5's plan of 6,180 ended at
+   6,916).
+2. Deviations from the Part plan: the typed emitter is a **subclass of Node's
+   `EventEmitter`** (`EventEmitter<ServerEventMap>`), not a wrapper over the core
+   `EventBus` (a different contract); the event is `order.stored`, not `order.created` (a
+   last-line-wins store cannot tell new from replaced); `withEvents` is a decorator over
+   `OrderStore`, so no 4.5 file is edited; the Part plan's "context survives EventEmitter
+   callbacks" is refined: a listener sees the **emit caller's** context (observed), so the
+   lab tests the case that works and the case that does not; no HTTP (4.7 wires the
+   context into `http.createServer`); the worker proof is a fixture.
+3. Test counts: baseline 368 (re-run in the scratch copy, 18.2 s); Lab A +6 = 374; Lab B
+   +6 = 380 (prototype: 380 of 380 twice, typecheck 0, `node --test server/test/` 74).
+4. Lab design: `withContext` stores a frozen copy and uses `run` only; `enterWith` is
+   taught as the thing to avoid (Stability 1); `ServerEvents` sets `captureRejections` per
+   instance, adds no default `'error'` listener and returns `Disposable` subscriptions;
+   tests never assert a duration and every `once` that watches an emit is created before
+   it.
+5. Observed on 26.14.0 and not in the docs pages read (each says "observed"):
+   `AsyncLocalStorage` is the `AsyncContextFrame` implementation by default (the docs
+   name only the `--no-async-context-frame` flag); `executionAsyncId()` is 0 at an ES module's
+   top level; the `enterWith` leak into a caller and a later timer; the `events.on`
+   default buffer is unbounded; per-call times (samples). A hook that throws skipping
+   `uncaughtException` listeners is in the docs and was run.
+6. Term amendments: `EventEmitter` is one row; `events.once` and `events.on` one row each;
+   `enterWith` explained in the `AsyncLocalStorage` row; `diagnostics_channel` gets a row
+   (the Part plan says "named"); 11 glossary rows.
+7. The docs for this chapter are fetched as the full `.json` pages with `curl` (not
+   summarised); static methods are under `classMethods`: a converter that ignores them
+   misses `AsyncLocalStorage.bind` and `snapshot`.
+8. Ports 3651 to 3654 reserved and unused; memory and per-call probes run with `env -u
+   NODE_OPTIONS`.
+
+## Section 4.6.5 (2026-12-21)
+
+- The plan's `on-buffer.mts` became `onhwm.mts` (modes `default` and `hwm`); `awaited.mts` has no `target` mode yet (4.6.6 adds it). The `hwm` run showed 1 `pause()` and 0 `resume()`; the book reports both and says `resume()` timing is not run. Added mode `late` (the 4.2.12 rule, ended by an abort).
+
+## Section 4.6.6 (2026-12-21)
+
+- The plan's `awaited.mts target` became a new `target.mts` (modes `once`, `throw`, `reject`, `error`, `shapes`); `misc.mts` is not used. `AbortSignal.any`, `timeout` and abort reasons are Section 1.7.5's and are named as not run. The already-aborted `addAbortListener` case was run (listener ran) because the v26 docs record a v26.11.0 change.

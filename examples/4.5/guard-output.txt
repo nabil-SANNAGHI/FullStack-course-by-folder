@@ -1,0 +1,12 @@
+input            guard  prefix dots   (true = allowed)
+a.json           true   true   true
+sub/a.json       true   true   true
+../x             false  false  false
+../data2/x       false  true   false
+/etc/passwd      false  false  false
+a/../../x        false  false  false
+..a              true   true   false
+%2e%2e/x         true   true   true
+symlink passes the guard: true
+reads: secret
+realpath inside base: false

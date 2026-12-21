@@ -1,0 +1,7 @@
+$ bash examples/4.2/probe-override.sh
+NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192
+main heap_size_limit: 8288 MiB
+error ERR_WORKER_OUT_OF_MEMORY
+   Worker terminated due to reaching memory limit: JS heap out of memory
+limit 32 MB: exit 1 after 11101 ms, last heapUsed 7504 MB
+exit code 0 after 12 s

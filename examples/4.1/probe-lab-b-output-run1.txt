@@ -1,0 +1,23 @@
+node v26.14.0, 4 CPUs
+== 1. demo, run twice
+idle    {"windowMs":200.79,"utilization":0,"samples":19,"delayMeanMs":0.12,"delayP99Ms":0.18,"delayMaxMs":0.18}
+blocked (713 ms) {"windowMs":753.79,"utilization":0.95,"samples":3,"delayMeanMs":237.49,"delayP99Ms":712.47,"delayMaxMs":712.47}
+sliced (678 ms) {"windowMs":718.39,"utilization":0.94,"samples":42,"delayMeanMs":7.06,"delayP99Ms":32.5,"delayMaxMs":32.5}
+idle    {"windowMs":200.09,"utilization":0,"samples":19,"delayMeanMs":0.13,"delayP99Ms":0.22,"delayMaxMs":0.22}
+blocked (699 ms) {"windowMs":741.17,"utilization":0.95,"samples":3,"delayMeanMs":232.76,"delayP99Ms":698.31,"delayMaxMs":698.31}
+sliced (692 ms) {"windowMs":733.6,"utilization":0.94,"samples":43,"delayMeanMs":7.05,"delayP99Ms":22.67,"delayMaxMs":22.67}
+== 2. what-if: slices of 25000 quotes
+sliced (691 ms) {"windowMs":731.94,"utilization":0.94,"samples":7,"delayMeanMs":94.49,"delayP99Ms":171.01,"delayMaxMs":171.01}
+== 3. what-if: await sleep(0) between slices of 2500
+sliced (742 ms) {"windowMs":782.14,"utilization":0.89,"samples":43,"delayMeanMs":8.18,"delayP99Ms":18.26,"delayMaxMs":18.26}
+== 4. typecheck and tests
+typecheck exit 0
+ℹ tests 310
+ℹ pass 310
+ℹ fail 0
+== 5. plain node, no tsx
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+== 6. loop-probe tests: 18 runs, 6 at a time (stability only)
+passed 18 of 18

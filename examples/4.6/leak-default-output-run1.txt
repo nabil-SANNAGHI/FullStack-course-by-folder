@@ -1,0 +1,9 @@
+added 10 warnings 0
+added 11 warnings 0
+added 12 warnings 0
+(node:PID) MaxListenersExceededWarning: Possible EventEmitter memory leak
+detected. 11 order listeners added to [EventEmitter]. MaxListeners is 10. Use
+emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+listeners 30 limit 10 warnings 1
+process saw: MaxListenersExceededWarning type=order count=11

@@ -1,0 +1,9 @@
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: async boom
+Emitted 'error' event at:
+
+Node.js v26.14.0
+exit 1

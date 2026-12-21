@@ -1,0 +1,9 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+platform Linux x86_64
+cpus 4
+getDefaultHighWaterMark(false) 65536
+getDefaultHighWaterMark(true) 16

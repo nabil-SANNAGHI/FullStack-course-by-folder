@@ -1,0 +1,13 @@
+hex      : fbfffe01
+base64   : +//+AQ==
+base64url: -__-AQ
+a   YQ== YQ
+ab  YWI= YWI
+abc YWJj YWJj
+url form, base64 decoder : fbfffe01
+std form, base64url decoder: fbfffe01
+abc as hex : ab
+zz12 as hex: (empty)
+!!!! as base64: 0 bytes
+with spaces: hello
+typeof: function function function

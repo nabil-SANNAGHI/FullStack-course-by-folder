@@ -1,0 +1,62 @@
+node v26.14.0
+$ node examples/4.1/versions.mts
+node 26.14.0
+v8 14.6.202.34-node.58
+uv 1.52.1
+openssl 3.5.9
+modules 147
+napi 10
+release node, lts Lithium
+keys 31
+$ node examples/4.1/threads.mts
+at start: 7 threads
+  DelayedTaskSche x1
+  SignalInspector x1
+  node-MainThread x1
+  node-V8Worker x4
+after readFile: 11 threads
+  DelayedTaskSche x1
+  SignalInspector x1
+  libuv-worker x4
+  node-MainThread x1
+  node-V8Worker x4
+$ node examples/4.1/builtins.mts
+only with the prefix: node:ffi node:sea node:sqlite node:test node:test/reporters
+isBuiltin("fs") true
+isBuiltin("node:fs") true
+isBuiltin("test") false
+isBuiltin("node:test") true
+typeof process.binding function
+$ node examples/4.1/timing.mts   # run 1
+nodeStart 0.3
+v8Start 3.1
+environment 11.9
+bootstrapComplete 16.5
+loopStart -1
+loopStart in a timer: true
+$ node examples/4.1/timing.mts   # run 2
+nodeStart 0.4
+v8Start 5.2
+environment 14.9
+bootstrapComplete 19.6
+loopStart -1
+loopStart in a timer: true
+$ node examples/4.1/timing.mts   # run 3
+nodeStart 0.3
+v8Start 3.1
+environment 14.1
+bootstrapComplete 18.2
+loopStart -1
+loopStart in a timer: true
+$ node --v8-pool-size=1 examples/4.1/threads.mts
+at start: 4 threads
+  DelayedTaskSche x1
+  SignalInspector x1
+  node-MainThread x1
+  node-V8Worker x1
+after readFile: 8 threads
+  DelayedTaskSche x1
+  SignalInspector x1
+  libuv-worker x4
+  node-MainThread x1
+  node-V8Worker x1

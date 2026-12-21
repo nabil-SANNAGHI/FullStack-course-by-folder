@@ -1,0 +1,21 @@
+node v26.14.0
+$ node examples/4.1/race.mts (once)
+immediate
+timeout
+$ node examples/4.1/race.cts (once)
+immediate
+timeout
+$ node examples/4.1/race-io.mts (once)
+immediate
+timeout
+$ node examples/4.1/chunk.mts
+timer ran while slices were still queued: true
+done; timer ran: true ; many slices: true
+$ node examples/4.1/race.mts (40 runs, first line counted)
+     39 immediate
+      1 timeout
+$ node examples/4.1/race.cts (40 runs, first line counted)
+     36 immediate
+      4 timeout
+$ node examples/4.1/race-io.mts (40 runs, first line counted)
+     40 immediate

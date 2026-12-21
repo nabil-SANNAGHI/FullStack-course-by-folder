@@ -1,0 +1,8 @@
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+platform Linux x86_64
+cpus 4
+Buffer.poolSize 65536
+buffer.constants {"MAX_LENGTH":9007199254740991,"MAX_STRING_LENGTH":536870888}

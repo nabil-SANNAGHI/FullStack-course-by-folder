@@ -1,0 +1,11 @@
+$ for m in break close loop-error; do echo "== $m"; node examples/4.6/awaited.mts $m; done
+== break
+first 1
+eventNames []
+== close
+got 1
+loop ended normally
+eventNames []
+== loop-error
+rejected: Error - loop err
+eventNames []

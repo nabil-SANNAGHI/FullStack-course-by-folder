@@ -1,0 +1,2 @@
+ERR_UNHANDLED_ERROR | Unhandled error. ('just a string')
+0

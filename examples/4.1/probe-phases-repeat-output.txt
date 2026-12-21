@@ -1,0 +1,4 @@
+node v26.14.0
+$ node examples/4.1/phases.mts (30 runs, orders counted)
+     28 not a phase check close timers poll 
+      2 not a phase check close poll timers 

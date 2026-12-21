@@ -1,0 +1,3 @@
+got store failed
+emit returned true
+0

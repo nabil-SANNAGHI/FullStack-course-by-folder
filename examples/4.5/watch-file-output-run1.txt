@@ -1,0 +1,6 @@
+watching the file:
+  append: change:orders.ndjson
+  replace: change:orders.ndjson
+  replace: rename:orders.ndjson
+  replace: rename:orders.ndjson
+iterator ended with AbortError

@@ -1,0 +1,12 @@
+readFile missing: ENOENT syscall=open errno=-2
+writeFile, missing folder: ENOENT syscall=open errno=-2
+writeFile flag "wx": EEXIST syscall=open errno=-17
+mkdir existing: EEXIST syscall=mkdir errno=-17
+mkdir recursive existing: ok
+readFile of a folder: EISDIR syscall=read errno=-21
+rmdir not empty: ENOTEMPTY syscall=rmdir errno=-39
+rm missing: ENOENT syscall=lstat errno=-2
+rm missing, force: ok
+null byte in path: ERR_INVALID_ARG_VALUE syscall=undefined errno=undefined
+umask: 022
+default mode: 644 mode 0o600: 600

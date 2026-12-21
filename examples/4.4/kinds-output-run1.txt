@@ -1,0 +1,13 @@
+Readable  EventEmitter true | readable true writable false
+Writable  EventEmitter true | readable false writable true
+Duplex    EventEmitter true | readable true writable true
+Transform EventEmitter true | readable true writable true
+Transform instanceof Duplex: true
+Duplex instanceof Readable: true
+Duplex instanceof Writable: true
+PassThrough instanceof Transform: true
+default marks: bytes 65536 | objects 16
+Readable: 65536 | Writable: 65536 | Transform: 65536 and 65536
+objectMode Readable: 16
+from('hello'): [ 'hello' ]
+from(Buffer): [ 'Buffer' ]

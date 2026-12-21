@@ -1,0 +1,13 @@
+$ node --test server/test/import-run.test.mts
+✔ --file imports three orders, exit 0, nothing on stderr
+✔ stdin works, blank lines are skipped, $ACME_STORE_DIR is used
+✔ a bad line 3 exits 1, names the line, keeps the two before it
+✖ a missing file exits 1, a bad option exits 2
+✔ a real process: stdin import exits 0, a bad line exits 1
+✔ a real process: a bad option exits 2 with an empty stdout
+ℹ tests 6
+ℹ pass 5
+ℹ fail 1
+✖ failing tests:
+✖ a missing file exits 1, a bad option exits 2
+  [Error: ENOENT: no such file or directory, open '/tmp/import-XXXXXX/none']

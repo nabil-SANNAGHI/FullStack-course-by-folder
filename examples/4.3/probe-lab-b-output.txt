@@ -1,0 +1,72 @@
+== npm run typecheck
+exit 0
+== baseline: both new test files moved away, npm test
+ℹ tests 323
+ℹ pass 323
+ℹ fail 0
+== after the cursor tests, npm test
+ℹ tests 326
+ℹ pass 326
+ℹ fail 0
+== the six new tests
+✔ a cursor round-trips and is URL-safe text
+✔ damaged cursors are rejected with CursorError
+✔ a forged but well-formed cursor passes: structure is not a signature
+✔ runFrame prices like run, and the pool takes the frame
+✔ a pooled buffer is refused for one job; the pool lives
+✔ a damaged frame rejects one job; a crash is replaced
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+== the four checks: which message each damaged cursor gets
+empty -> cursor has a bad length
+!!!! -> cursor has bad characters
+plus = -> cursor has bad characters
+other spelling -> cursor is not canonical
+cut by 2 -> cursor length does not match
+plus AAAA -> cursor length does not match
+AAAA -> cursor has an unknown version or is too short
+600 chars -> cursor has a bad length
+version 2 -> cursor has an unknown version or is too short
+bad UTF-8 -> cursor id is not UTF-8
+== the guard: one script, three runs (guarded, unguarded, unguarded + handler)
+-- guarded
+first: resolved, 1 total
+slab: rejected, job could not be sent
+third: resolved, 1 total
+stats busy 0, queued 0
+catch blocks left in dispatch: 0
+-- unguarded
+exit 1
+DOMException [DataCloneError]: Cannot transfer object of unsupported type.
+-- unguarded, with an uncaughtException handler
+uncaughtException: DataCloneError
+first: resolved, 1 total
+slab: still pending after 2 s
+third: still pending after 2 s
+stats busy 1, queued 1
+exit 0
+== npm test (all files)
+ℹ tests 329
+ℹ pass 329
+ℹ fail 0
+== node --test server/test/
+ℹ tests 23
+ℹ pass 23
+ℹ fail 0
+== stability: both new files, 18 runs, 6 at a time
+     18 pass
+== the demo
+cores 4, workers 4, orders 400000
+round 1: run (clone)      1005 ms, sum 1620000000
+round 1: encode 80 frames 210 ms, 11888890 bytes
+round 1: runFrame (move) 951 ms, sum 1620000000
+round 1: sums equal true
+round 2: run (clone)      896 ms, sum 1620000000
+round 2: encode 80 frames 164 ms, 11888890 bytes
+round 2: runFrame (move) 897 ms, sum 1620000000
+round 2: sums equal true
+one batch of 5000: JSON 453891 B, frame 138890 B
+JSON.stringify 1.38 ms, JSON.parse 3.05 ms
+frame encode 1.92 ms, structuredClone 3.25 ms
+postMessage of the arrays 1.44 ms, of the frame 0.03 ms

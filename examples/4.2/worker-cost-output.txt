@@ -1,0 +1,22 @@
+$ node examples/4.2/worker-cost.mts
+before any worker:
+  node-MainThread x1
+  DelayedTaskSche x1
+  node-V8Worker x4
+  SignalInspector x1
+worker 1: 31.2 ms
+worker 2: 28.6 ms
+worker 3: 33.5 ms
+worker 4: 30.8 ms
+threads:
+  node-MainThread x1
+  DelayedTaskSche x1
+  node-V8Worker x4
+  SignalInspector x1
+  WorkerThread x4
+RSS 62 MB before, 128 MB after
+after terminate:
+  node-MainThread x1
+  DelayedTaskSche x1
+  node-V8Worker x4
+  SignalInspector x1

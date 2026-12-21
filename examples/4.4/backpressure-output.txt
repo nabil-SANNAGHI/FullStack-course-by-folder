@@ -1,0 +1,21 @@
+write 1: ok=true writableLength=16384
+write 2: ok=true writableLength=32768
+write 3: ok=true writableLength=49152
+write 4: ok=false writableLength=65536
+  needDrain=true, waiting for 'drain'
+  drained, writableLength=0
+write 5: ok=true writableLength=16384
+write 6: ok=true writableLength=32768
+write 7: ok=true writableLength=49152
+write 8: ok=false writableLength=65536
+  needDrain=true, waiting for 'drain'
+  drained, writableLength=0
+write 9: ok=true writableLength=16384
+write 10: ok=true writableLength=32768
+write 11: ok=true writableLength=49152
+write 12: ok=false writableLength=65536
+  needDrain=true, waiting for 'drain'
+  drained, writableLength=0
+falses 3 drains 3
+finish, writableFinished true
+after end: ERR_STREAM_WRITE_AFTER_END - write after end

@@ -1,0 +1,25 @@
+node v26.14.0
+$ node -e 'console.log("x"); console.log(process.getActiveResourcesInfo())'   (stdout is a file)
+[]
+$ node -e 'console.log("x"); console.log(process.getActiveResourcesInfo())'   (stdout is a pipe)
+[ 'PipeWrap' ]
+$ node -e 'console.log("x"); console.log(process.getActiveResourcesInfo())'   (stdout is a pseudo-terminal)
+[ 'TTYWrap' ]
+$ node examples/4.1/liveness.mts   (stdout is a file)
+interval: [ 'Timeout' ]
+cleared: []
+mixed: [ 'Timeout', 'Immediate' ]
+beforeExit 1
+$ node examples/4.1/liveness.mts   (stdout is a pipe)
+interval: [ 'Timeout' ]
+cleared: []
+mixed: [ 'Timeout', 'Immediate' ]
+beforeExit 1
+$ node examples/4.1/liveness.mts   (stdout is a terminal)
+interval: [ 'Timeout' ]
+cleared: []
+mixed: [ 'Timeout', 'Immediate' ]
+beforeExit 1
+$ node examples/4.1/clinic/stray-interval.mts broken   (stdout is a terminal)
+job started, main module done
+still active: [ 'Timeout' ]

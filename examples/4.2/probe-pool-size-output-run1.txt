@@ -1,0 +1,7 @@
+node v26.14.0
+$ UV_THREADPOOL_SIZE=2000 node examples/4.2/set-size.mts none
+set none first use: 1024 threads
+$ UV_THREADPOOL_SIZE=0 node examples/4.2/set-size.mts none
+set none first use: 1 threads
+$ UV_THREADPOOL_SIZE=abc node examples/4.2/set-size.mts none
+set none first use: 1 threads

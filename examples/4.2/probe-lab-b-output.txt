@@ -1,0 +1,59 @@
+node v26.14.0, 4 CPUs
+== 1. typecheck
+typecheck exit 0
+== 2. the pool tests, plain node
+✔ a pool prices like the in-thread pricer and returns a Float64Array (106.574135ms)
+✔ a bad line rejects one job and the worker serves the next (74.669161ms)
+✔ a crash is replaced; with no restarts left the pool says so (85.997618ms)
+✔ resourceLimits reach the worker thread (24.922919ms)
+✔ stats() shows the queue: five jobs, two workers (143.480388ms)
+✔ close() rejects waiting and running jobs and refuses new work (55.106768ms)
+✔ a pool leaves the loop free; the same work in place blocks it (956.732208ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+== 3. whole suite under npm test
+ℹ tests 317
+ℹ pass 317
+ℹ fail 0
+== 4. server tests, plain node, no tsx
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+== 5. the demo: 4 workers, 400000 orders, twice
+-- demo run 1
+cores 4, workers 4, orders 400000
+in place (2795 ms) sum 1620000000 {"windowMs":2837.08,"utilization":0.99,"samples":3,"delayMeanMs":930.32,"delayP99Ms":2791.8,"delayMaxMs":2791.8}
+sliced (2823 ms) sum 1620000000 {"windowMs":2864.56,"utilization":0.99,"samples":163,"delayMeanMs":7.57,"delayP99Ms":11.87,"delayMaxMs":18.61}
+pool of 4 (1026 ms) sum 1620000000 {"windowMs":1067.43,"utilization":0.16,"samples":94,"delayMeanMs":1.16,"delayP99Ms":6.56,"delayMaxMs":6.7}
+stats {"size":4,"busy":0,"queued":0,"completed":81,"restarts":0}
+-- demo run 2
+cores 4, workers 4, orders 400000
+in place (2782 ms) sum 1620000000 {"windowMs":2822.56,"utilization":0.99,"samples":3,"delayMeanMs":926.84,"delayP99Ms":2781.31,"delayMaxMs":2781.31}
+sliced (2771 ms) sum 1620000000 {"windowMs":2812.03,"utilization":0.99,"samples":163,"delayMeanMs":7.25,"delayP99Ms":10.71,"delayMaxMs":18.46}
+pool of 4 (1025 ms) sum 1620000000 {"windowMs":1065.34,"utilization":0.14,"samples":93,"delayMeanMs":1.33,"delayP99Ms":7.33,"delayMaxMs":20.64}
+stats {"size":4,"busy":0,"queued":0,"completed":81,"restarts":0}
+== 6. the sizing sweep, one run each
+-- workers 1
+pool of 1 (3301 ms) sum 1620000000 {"windowMs":3342.71,"utilization":0.04,"samples":326,"delayMeanMs":0.22,"delayP99Ms":2.16,"delayMaxMs":3.71}
+stats {"size":1,"busy":0,"queued":0,"completed":81,"restarts":0}
+-- workers 2
+pool of 2 (1671 ms) sum 1620000000 {"windowMs":1710.91,"utilization":0.08,"samples":165,"delayMeanMs":0.25,"delayP99Ms":3.31,"delayMaxMs":4.67}
+stats {"size":2,"busy":0,"queued":0,"completed":81,"restarts":0}
+-- workers 4
+pool of 4 (1064 ms) sum 1620000000 {"windowMs":1105.41,"utilization":0.14,"samples":98,"delayMeanMs":1.07,"delayP99Ms":7.3,"delayMaxMs":9.27}
+stats {"size":4,"busy":0,"queued":0,"completed":81,"restarts":0}
+-- workers 8
+pool of 8 (1056 ms) sum 1620000000 {"windowMs":1097.28,"utilization":0.18,"samples":89,"delayMeanMs":2.21,"delayP99Ms":16.51,"delayMaxMs":17.21}
+stats {"size":8,"busy":0,"queued":0,"completed":81,"restarts":0}
+== 7. what if: batch size, and one batch at a time (4 workers)
+-- batch 500
+pool of 4 (1059 ms) sum 1620000000 {"windowMs":1099.88,"utilization":0.17,"samples":106,"delayMeanMs":0.18,"delayP99Ms":2.38,"delayMaxMs":2.57}
+-- batch 5000
+pool of 4 (1051 ms) sum 1620000000 {"windowMs":1091.54,"utilization":0.13,"samples":99,"delayMeanMs":0.92,"delayP99Ms":7.1,"delayMaxMs":7.4}
+-- batch 50000
+pool of 4 (1133 ms) sum 1620000000 {"windowMs":1174.41,"utilization":0.18,"samples":95,"delayMeanMs":2.17,"delayP99Ms":32.6,"delayMaxMs":86.67}
+-- batch 5000 serial
+pool of 4 (3159 ms) sum 1620000000 {"windowMs":3200.47,"utilization":0.05,"samples":314,"delayMeanMs":0.16,"delayP99Ms":2.08,"delayMaxMs":3.62}
+== 8. price-pool tests: 18 runs, 6 at a time (stability only)
+passed 18 of 18

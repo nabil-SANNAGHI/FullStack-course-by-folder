@@ -1,0 +1,32 @@
+node v26.14.0
+mutant: no reopen after compact
+ℹ fail 2
+ℹ pass 11
+✖ 200 puts and one compact give 200 whole distinct lines
+✖ compact keeps one line per ref; a later put reaches the file
+mutant: accept a damaged middle line
+ℹ fail 1
+ℹ pass 12
+✖ a bad line anywhere else is damage and names its line
+mutant: no repair of the torn tail
+ℹ fail 2
+ℹ pass 11
+✖ a torn last line is dropped; the next put starts a line
+✖ a valid last line with no newline is kept; the next put starts a line
+mutant: no serial chain
+ℹ fail 1
+ℹ pass 12
+✖ 200 puts and one compact give 200 whole distinct lines
+mutant: repair when dropped, not when unterminated
+ℹ fail 1
+ℹ pass 12
+✖ a valid last line with no newline is kept; the next put starts a line
+mutant: assertOpen() removed from put
+ℹ fail 0
+ℹ pass 13
+mutant: --help exits 1
+ℹ fail 0
+ℹ pass 13
+mutant: exit with process.exit
+ℹ fail 0
+ℹ pass 13

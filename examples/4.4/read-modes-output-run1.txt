@@ -1,0 +1,18 @@
+fresh: null
+after on('data'): true
+after pause(): false
+after resume(): true
+data a
+data b
+data c
+end, readableEnded true
+close, destroyed true
+read: hello | readableLength now 6
+read:  world
+read: null
+for await x
+for await y
+after break, destroyed true
+resume() with no listener: ended, readableLength 0
+toString per chunk: [ '�', '��' ] | setEncoding: [ '€' ]
+pulled after one read: 2 readableLength 1

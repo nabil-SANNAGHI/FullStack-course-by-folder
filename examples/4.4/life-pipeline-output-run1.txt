@@ -1,0 +1,3 @@
+rejected: bad row
+mid.error(bad row) mid.close out.error(bad row) out.close src.error(bad row) src.close
+destroyed src true mid true out true

@@ -1,0 +1,10 @@
+$ timeout 10 node examples/4.5/os.mts; echo $?
+availableParallelism 4 cpus 4
+EOL "\n" platform linux tmpdir /tmp
+cleaned true
+0
+$ TMPDIR=/var/tmp timeout 10 node examples/4.5/os.mts; echo $?
+availableParallelism 4 cpus 4
+EOL "\n" platform linux tmpdir /var/tmp
+cleaned true
+0

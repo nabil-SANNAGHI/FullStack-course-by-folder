@@ -1,0 +1,53 @@
+node v26.14.0, 4 CPUs
+=== solutions
+$ node examples/4.2/exercises/ex-waves/check-waves.mjs
+predicted waves: 2 2 2
+actual waves:    2 2 2
+PASS: prediction matches
+exit 0
+$ node examples/4.2/exercises/ex-clone/check-clone.mjs
+predicted: Map: Map | Date: Date | Money: Object | function: DataCloneError | Error: Error
+actual:    Map: Map | Date: Date | Money: Object | function: DataCloneError | Error: Error
+PASS: prediction matches
+exit 0
+$ node examples/4.2/exercises/ex-transfer/check-transfer.mjs
+copy: 90 ms, byteLength after: 67108864
+send: 2 ms, byteLength after: 0
+byteLength after send: 0; ratio >= 5: true
+PASS: moved, not copied
+exit 0
+$ node examples/4.2/exercises/ex-counter/check-counter.mjs
+run 1: total 4000000, expected 4000000 ok
+run 2: total 4000000, expected 4000000 ok
+run 3: total 4000000, expected 4000000 ok
+run 4: total 4000000, expected 4000000 ok
+run 5: total 4000000, expected 4000000 ok
+PASS: five runs, no lost update
+exit 0
+$ node examples/4.2/exercises/ex-timeout/check-timeout.mjs
+first: rejected after 52 ms: job timed out after 50 ms
+second: ok after 37 ms
+first job rejected within 1 s: true; second job ok: true
+PASS: timeout rejects, worker replaced
+exit 0
+$ node examples/4.2/exercises/ex-canary/check-canary.mjs
+poolLatencyMs returns a finite number >= 0: true
+your tests against your isSaturated: pass
+mutant "always false": caught
+mutant "max instead of majority": caught
+mutant "equal counts as above": caught
+mutant "half counts as saturated": caught
+mutant "empty is saturated": caught
+PASS: latency works, tests pass, all five mutants caught
+exit 0
+$ UV_THREADPOOL_SIZE=2 node examples/4.2/exercises/ex-waves/waves.mts   (job order and times vary)
+job 2: 214 ms
+job 1: 216 ms
+job 3: 422 ms
+job 4: 446 ms
+job 5: 628 ms
+job 6: 653 ms
+$ node --test examples/4.2/solutions/ex-canary/saturated.test.mts   (summary)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0

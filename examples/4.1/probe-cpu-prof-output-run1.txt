@@ -1,0 +1,11 @@
+node v26.14.0
+$ node --cpu-prof --cpu-prof-dir=examples/4.1/cpu-prof/prof examples/4.1/cpu-prof/spin.mts
+102334155
+$ ls examples/4.1/cpu-prof/prof | wc -l
+1
+$ node examples/4.1/cpu-prof/top-self.mts
+keys: nodes,startTime,endTime,samples,timeDeltas
+nodes=118 samples=793
+fib:1 762 samples (96.1%)
+__require:7 9 samples (1.1%)
+Module:-1 6 samples (0.8%)

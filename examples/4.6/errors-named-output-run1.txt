@@ -1,0 +1,2 @@
+emit(failed) returned false
+0

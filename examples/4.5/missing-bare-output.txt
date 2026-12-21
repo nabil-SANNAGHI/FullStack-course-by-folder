@@ -1,0 +1,16 @@
+created
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: ENOENT: no such file or directory, open '/nonexistent/orders.ndjson'
+Emitted 'error' event on ReadStream instance at:
+    (stack frames omitted) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/nonexistent/orders.ndjson'
+}
+
+Node.js v26.14.0
+exit 1
