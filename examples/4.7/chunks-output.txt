@@ -1,0 +1,7 @@
+$ for m in small big; do echo "== $m"; node examples/4.7/chunks.mts $m; done
+== small
+small - 'data' events: 1 bytes: 4
+small - largest chunk: 4
+== big
+big - 'data' events: 17 bytes: 1048576
+big - largest chunk: 65536

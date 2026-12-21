@@ -9855,3 +9855,7 @@ Plan: `course/plans/chapter-4.7.md` (approved automatically). Decisions:
    runtime uses. The 4.7.1 version box keeps to the 187-word ceiling: the `req.signal`,
    `fetch` and `keepAliveTimeout` facts stay in it; `keepAliveTimeoutBuffer` (4.7.6), the
    proxy variables (4.7.8) and the HTTP channels (4.7.10) are flagged where taught.
+10. 2026-12-21 (4.7.2): `events.once(server, "error")` resolves with an array (it does not
+    reject) because the awaited event is `"error"` itself; later sections that wait for a
+    failure through `once` must destructure `[err]` or wait for another event. Observed on
+    26.14.0; the docs `once` sentence does not cover this case.

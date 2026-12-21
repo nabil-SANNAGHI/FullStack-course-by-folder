@@ -1,0 +1,11 @@
+$ node examples/4.7/net-basics.mts
+address 127.0.0.1 IPv4 port above 0: true
+client is a Duplex: true
+echoed hello
+listen: EADDRINUSE syscall listen
+ message: listen EADDRINUSE: address already in use 127.0.0.1:PORT
+ address 127.0.0.1 port is ours: true
+address after close: null
+connect: ECONNREFUSED syscall connect
+ message: connect ECONNREFUSED 127.0.0.1:PORT
+ address 127.0.0.1 port is ours: true
