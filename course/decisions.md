@@ -9864,3 +9864,4 @@ Plan: `course/plans/chapter-4.7.md` (approved automatically). Decisions:
     accepts it in the options, reading it needs a cast. The 30 s pitfall is saved as a run
     that asserts `408 came after more than 10 s`, not a duration. The docs' two
     `keepAliveTimeout` defaults and the 408 sentence are printed against the runs.
+12. 2026-12-21 (4.7.7): the plan's idle-only `closeIdleConnections()` step is not a separate result on 26.14.0: `server.close()` had already closed the idle connection (open 2 to 1), so `closeIdleConnections()` changed nothing; the section prints that run beside the docs' v19.0.0 note. `agent.requests`, `sockets` and `freeSockets` are summed over their arrays; `http.globalAgent.destroy()` runs before the pool count so its idle socket is not counted.

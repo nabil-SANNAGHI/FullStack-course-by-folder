@@ -1,0 +1,7 @@
+$ for m in sequential paused parallel unread cancelled
+do node examples/4.7/fetch-connections.mts $m; done
+sequential connections 2 closed 0
+paused     connections 1 closed 0
+parallel   connections 10 closed 0
+unread     connections 3 closed 0
+cancelled  connections 3 closed 3

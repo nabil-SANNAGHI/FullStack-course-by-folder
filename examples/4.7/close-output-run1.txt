@@ -1,0 +1,10 @@
+$ node examples/4.7/close.mts
+one idle, one active             listening true open 2
+after server.close()             listening false open 1
+close callback called: false
+after closeIdleConnections()     listening false open 1
+close callback called: false
+new request: ECONNREFUSED
+held body failed: terminated cause UND_ERR_SOCKET
+after closeAllConnections()      listening false open 0
+close callback called: true
