@@ -1,0 +1,10 @@
+$ npm test
+ℹ tests 393
+ℹ pass 393
+ℹ fail 0
+$ npm run typecheck; echo $?
+0
+$ node --test server/test/
+ℹ tests 87
+ℹ pass 87
+ℹ fail 0
