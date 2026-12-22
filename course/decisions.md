@@ -10017,3 +10017,10 @@ DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit
   `log-burst.mts` (modes natural, exit, exitcode, callback) plus `slow-reader.mts`. Sampled sizes
   live in `log-output-samples*.txt` and are not diffed. The plan's file-sink paragraph, TTY and
   `console.error` merge-or-split stay not run and out of the text.
+- 2026-12-22, 4.8.10: examples are `crash-handlers.mts` (five handler policies for a
+  timer throw and a rejection, one `policy` mode that logs once with `writeSync` and exits 1)
+  and `process-warning.mts`; the plan's `exit-codes.sh` is not built (invalid config exits 2 is
+  taught in 4.8.3 and 4.5.10). The run confirmed plan fact 6: a log-only handler leaves the
+  process running with exit 0. The `exit code convention` glossary row extends 4.5.10 by
+  sentence; the 4.5.10 row is not edited. `--process-timeout` and the capture callbacks are
+  named only (not run).
