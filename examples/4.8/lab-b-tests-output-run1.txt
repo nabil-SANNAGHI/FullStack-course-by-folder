@@ -1,0 +1,25 @@
+$ node --test server/test/error-handler.test.mts \
+    server/test/process-handlers.test.mts \
+    server/test/http-server-errors.test.mts
+✔ an HttpError keeps its status, code and message
+✔ a ValidationError is 400 and says why
+✔ a 5xx AppError shows its code and no message
+✔ a TypeError is a bug: 500 INTERNAL, nothing about it
+✔ a thrown string is a bug too
+✔ a client that left maps to status 0 for each leaving code
+✔ a URIError is 400 BAD_URL
+✔ every ErrorCode has its status, and the code reaches the caller
+✔ a 5xx shows its code only; the log has the message
+✔ an operational 400 is logged at warn with its code
+✔ the access line has the request id, tenant and status
+✔ a request id of 64 chars is kept; 65 or odd ones replaced
+✔ a client that leaves mid-export is logged at info, not error
+✔ a client that resets mid-body gets no response
+✔ an uncaught exception is logged once and exits 1
+✔ a second failure while dying logs nothing more
+✔ an unhandled rejection exits 1, even for a value that is not an Error
+✔ a warning is logged at warn and does not exit
+✔ dispose removes the three listeners
+ℹ tests 19
+ℹ pass 19
+ℹ fail 0

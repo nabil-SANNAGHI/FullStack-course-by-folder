@@ -7,3 +7,4 @@ dist/
 next-env.d.ts
 examples/4.1/cpu-prof/prof/
 .dev-orders/
+.env

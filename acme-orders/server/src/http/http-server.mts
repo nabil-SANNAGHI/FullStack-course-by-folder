@@ -9,9 +9,12 @@ import type { AddressInfo } from "node:net";
 import type { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { parseSupplierOrder } from "acme-orders";
-import { withContext } from "../context/request-context.mts";
+import { bindContext, withContext } from "../context/request-context.mts";
+import { silentLogger } from "../log/logger.mts";
+import type { Logger } from "../log/logger.mts";
 import type { OrderStore } from "../store/file-store.mts";
 import { HttpError, readJsonBody } from "./body.mts";
+import { handleError } from "./error-handler.mts";
 
 export interface OrderServerOptions {
   readonly store: OrderStore;
@@ -21,6 +24,7 @@ export interface OrderServerOptions {
   readonly requestTimeout?: number;
   readonly keepAliveTimeout?: number;
   readonly checkIntervalMs?: number;
+  readonly logger?: Logger; // silent when absent, so a caller may ignore logging
 }
 
 // A client-supplied id is a log field, so only a short, plain one is accepted.
@@ -28,10 +32,9 @@ const SAFE_ID = /^[\w.-]{1,64}$/;
 const safe = (value: string | string[] | undefined): string | undefined =>
   typeof value === "string" && SAFE_ID.test(value) ? value : undefined;
 
-function send(res: ServerResponse, status: number, body: unknown, close = false): void {
-  const headers: Record<string, string> = { "content-type": "application/json" };
-  if (close) headers["connection"] = "close"; // an unread body must not be reused
-  res.writeHead(status, headers).end(JSON.stringify(body));
+function send(res: ServerResponse, status: number, body: unknown): void {
+  res.writeHead(status, { "content-type": "application/json" });
+  res.end(JSON.stringify(body));
 }
 
 function notAllowed(res: ServerResponse, allow: string): void {
@@ -41,6 +44,7 @@ function notAllowed(res: ServerResponse, allow: string): void {
 
 export function createOrderServer(options: OrderServerOptions): Server {
   const { store, exportLines, bodyLimit = 1_048_576 } = options;
+  const logger = options.logger ?? silentLogger;
 
   async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     let pathname: string;
@@ -76,16 +80,6 @@ export function createOrderServer(options: OrderServerOptions): Server {
     send(res, 404, { error: { code: "NOT_FOUND" } });
   }
 
-  function fail(res: ServerResponse, error: unknown): void {
-    if (res.headersSent) return void res.destroy();
-    if (error instanceof HttpError) {
-      const body = { error: { code: error.code, message: error.message } };
-      return send(res, error.status, body, error.status === 413);
-    }
-    if (error instanceof URIError) return send(res, 400, { error: { code: "BAD_URL" } });
-    send(res, 500, { error: { code: "INTERNAL" } }); // no detail, nothing logged yet
-  }
-
   return http.createServer(
     {
       headersTimeout: options.headersTimeout ?? 60_000,
@@ -97,9 +91,14 @@ export function createOrderServer(options: OrderServerOptions): Server {
       const requestId = safe(req.headers["x-request-id"]) ?? randomUUID();
       const tenantId = safe(req.headers["x-tenant-id"]) ?? "unknown";
       res.setHeader("x-request-id", requestId);
-      // run, not enterWith (Section 4.7.10); one .catch here, Chapter 4.8 does better
+      // run, not enterWith (Section 4.7.10)
       withContext({ requestId, tenantId }, () => {
-        route(req, res).catch((error: unknown) => fail(res, error));
+        const log = logger.child({ tenantId });
+        // A listener runs in the context of its emitter, so it is bound here.
+        res.on("close", bindContext(() => {
+          log.info("access", { method: req.method, status: res.statusCode });
+        }));
+        route(req, res).catch((error: unknown) => handleError(res, error, log));
       });
     },
   );

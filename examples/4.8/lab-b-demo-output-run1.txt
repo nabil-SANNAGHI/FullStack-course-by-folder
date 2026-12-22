@@ -1,0 +1,39 @@
+$ bash examples/4.8/lab-b-demo.sh
+$ PORT=not-a-port node server/bin/serve.mts   (no API_TOKEN either)
+invalid configuration: PORT, API_TOKEN
+exit 2
+$ grep -c not-a-port (the value) in that output
+0
+$ API_TOKEN=... BODY_LIMIT_BYTES=200 node server/bin/serve.mts --port 3671
+POST /orders (good) -> 201 {"ref":"PO-9"}
+POST /orders (not JSON) -> 400 {"error":{"code":"BAD_JSON",
+  "message":"the body is not JSON"}}
+GET /orders/PO-8 -> 404 {"error":{"code":"NOT_FOUND"}}
+POST /orders (over cap) -> 413 {"error":{"code":"BODY_TOO_LARGE",
+  "message":"body over 200 bytes"}}
+server stdout (time and port masked; wrapped at commas for print):
+{"time":"T","level":"info","msg":"listening","port":PORT,"config":{"PORT":3671,
+  "DATA_DIR":"<tmp>","BODY_LIMIT_BYTES":200,"HEADERS_TIMEOUT_MS":60000,
+  "REQUEST_TIMEOUT_MS":300000,"KEEP_ALIVE_TIMEOUT_MS":5000,"CHECK_INTERVAL_MS":30000,
+  "LOG_LEVEL":"info","API_TOKEN":"[redacted]"}}
+{"time":"T","level":"info","msg":"order stored","requestId":"demo-ok","ref":"PO-9"}
+{"time":"T","level":"info","msg":"access","requestId":"demo-ok","tenantId":"acme",
+  "method":"POST","status":201}
+{"time":"T","level":"warn","msg":"request rejected","requestId":"demo-bad",
+  "tenantId":"acme","code":"BAD_JSON","status":400}
+{"time":"T","level":"info","msg":"access","requestId":"demo-bad","tenantId":"acme",
+  "method":"POST","status":400}
+{"time":"T","level":"info","msg":"access","requestId":"demo-404","tenantId":"acme",
+  "method":"GET","status":404}
+{"time":"T","level":"warn","msg":"request rejected","requestId":"demo-big",
+  "tenantId":"acme","code":"BODY_TOO_LARGE","status":413}
+{"time":"T","level":"info","msg":"access","requestId":"demo-big","tenantId":"acme",
+  "method":"POST","status":413}
+$ node examples/4.8/lab-b-500.mts
+POST /orders -> 500 {"error":{"code":"INTERNAL"}}
+{"time":"T","level":"error","msg":"request failed","requestId":"demo-500",
+  "tenantId":"acme","code":"INTERNAL","error":{"name":"TypeError",
+  "message":"cannot read 'ref' of undefined"}}
+{"time":"T","level":"info","msg":"access","requestId":"demo-500","tenantId":"acme",
+  "method":"POST","status":500}
+exit 0

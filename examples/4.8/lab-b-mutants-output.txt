@@ -1,0 +1,84 @@
+$ bash examples/4.8/probe-lab-b-mutants.sh
+-- error-handler.mts
+killed (2 failed, 0 cancelled): INVALID_INPUT 422
+killed (2 failed, 0 cancelled): SUPPLIER_UNAVAILABLE 500
+killed (2 failed, 0 cancelled): SAVE_FAILED 503
+killed (1 failed, 0 cancelled): IMPORT_STOPPED 503
+killed (5 failed, 0 cancelled): message shown on a 5xx
+killed (4 failed, 0 cancelled): message shown on a 500
+killed (3 failed, 0 cancelled): message hidden on a 4xx
+killed (1 failed, 0 cancelled): bug message in the body
+killed (1 failed, 0 cancelled): bug stack in the body
+killed (2 failed, 0 cancelled): bug is operational
+killed (3 failed, 0 cancelled): bug code not INTERNAL
+killed (1 failed, 0 cancelled): AppError not operational
+killed (4 failed, 0 cancelled): AppError code replaced
+killed (2 failed, 0 cancelled): HttpError status ignored
+killed (4 failed, 0 cancelled): HttpError code ignored
+killed (2 failed, 0 cancelled): URIError mapping removed
+killed (2 failed, 0 cancelled): URIError code changed
+killed (1 failed, 1 cancelled): ECONNRESET not a leaving code
+killed (1 failed, 0 cancelled): EPIPE not a leaving code
+killed (1 failed, 1 cancelled): premature close not a leaving code
+killed (1 failed, 0 cancelled): ABORT_ERR not a leaving code
+killed (2 failed, 1 cancelled): client left not flagged
+killed (2 failed, 0 cancelled): client left logged at error
+killed (2 failed, 0 cancelled): client left logged at warn
+killed (0 failed, 2 cancelled): client left not logged
+SURVIVED: client left: socket kept
+killed (1 failed, 0 cancelled): 5xx logged at warn
+killed (1 failed, 0 cancelled): 5xx not logged
+killed (1 failed, 0 cancelled): 500 logged as a warning (> not >=)
+killed (1 failed, 0 cancelled): log without the error
+killed (1 failed, 0 cancelled): 4xx logged at error
+killed (1 failed, 0 cancelled): 4xx not logged
+killed (1 failed, 0 cancelled): 4xx log without the status
+SURVIVED: headers-sent check removed
+killed (1 failed, 0 cancelled): 413 does not close the connection
+killed (1 failed, 0 cancelled): content type dropped
+-- http-server.mts
+killed (0 failed, 1 cancelled): no access line
+SURVIVED: access listener not bound
+SURVIVED: access line on finish, not close
+killed (1 failed, 0 cancelled): access line without status
+killed (2 failed, 0 cancelled): tenant not on the lines
+killed (hung, ended by timeout, exit 124): route errors dropped
+killed (1 failed, 0 cancelled): handleError given the root logger
+killed (2 failed, 3 cancelled): logger option ignored
+SURVIVED: default logger writes to stdout
+killed (1 failed, 0 cancelled): request id bound 65
+killed (1 failed, 0 cancelled): request id bound removed
+killed (1 failed, 0 cancelled): request id bound 63
+killed (3 failed, 0 cancelled): request id not echoed
+killed (6 failed, 0 cancelled): request id always generated
+killed (1 failed, 0 cancelled): request id with a space allowed
+-- process-handlers.mts
+killed (2 failed, 0 cancelled): exit code 0
+killed (2 failed, 0 cancelled): exit code 2
+killed (1 failed, 0 cancelled): no double-log guard
+killed (1 failed, 0 cancelled): dying never set
+killed (3 failed, 0 cancelled): failure not logged
+killed (1 failed, 0 cancelled): failure logged at warn
+killed (2 failed, 0 cancelled): failure logged without the error
+killed (1 failed, 0 cancelled): origin not kept
+killed (2 failed, 0 cancelled): uncaught exception does not exit
+killed (2 failed, 0 cancelled): rejection only logged
+killed (1 failed, 0 cancelled): warning exits
+killed (1 failed, 0 cancelled): warning logged at error
+killed (1 failed, 0 cancelled): warning not logged
+killed (1 failed, 0 cancelled): dispose leaves the warning listener
+killed (1 failed, 0 cancelled): dispose leaves the rejection listener
+killed (1 failed, 0 cancelled): dispose leaves the exception listener
+killed (2 failed, 0 cancelled): warning listener not installed
+SURVIVED: default exit does nothing
+SURVIVED: default target is a new emitter
+SURVIVED: EXIT_CONFIG 3
+-- serve.mts
+SURVIVED: exit 1 on a bad configuration
+SURVIVED: bad configuration: no exit
+SURVIVED: environment beats the flag
+SURVIVED: handlers not installed
+SURVIVED: crash logger writes asynchronously
+SURVIVED: level from the configuration ignored
+SURVIVED: port from the configuration ignored
+mutants: 78, survivors: 15

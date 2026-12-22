@@ -10040,3 +10040,20 @@ DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit
   the 30 s limit, one ended by `timeout`), 3 survive (default stream of `stdoutSink`,
   default clock, a printing `silentLogger`). A first run had 3 more survivors; two
   assertions were added. `npm test` 421, `node --test server/test/` 115.
+- 2026-12-22, 4.8.12: Lab B files written afresh. `handleError(res, error, log)` (answer and log
+  in one place) sits in `error-handler.mts` next to `mapError`; a client that left gets no
+  response and an `info` line, a 5xx an `error` line holding the error and a body with the
+  code only, a 4xx a `warn` line with code and status. `http-server.mts` takes an optional
+  `logger` (silent by default), gives each request a child logger with its tenant, logs an
+  `access` line on `res.on("close", bindContext(...))` and loses `fail` and `send`'s unused
+  `close` parameter. `serve.mts` loads the configuration from `process.env` with `--dir` and
+  `--port` laid over it, exits 2 through `writeSync` on a `ConfigError`, and gives
+  `installProcessHandlers` a logger with a synchronous sink (a queued line is lost at
+  `process.exit`, 4.8.9). `API_TOKEN` is required by the Lab A schema though nothing reads it
+  yet, so the closed 4.7.11 demo script no longer starts without it. The README port line
+  (3661 to 3671) was edited. 4.7.11's printed `http-server.mts` is the before picture; the
+  excerpts here are titled `// excerpt: path (what)` (style guide section 8) and check-book
+  compares no block with a file. Mutants: 78, 15 survive (listed in the section and the
+  progress row); `bindContext` on the `close` listener is not needed on Node 26.14.0, as 4.8.6
+  found. `npm test` 440, `node --test server/test/` 134.
+
