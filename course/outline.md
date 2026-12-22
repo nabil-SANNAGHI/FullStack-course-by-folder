@@ -658,6 +658,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.8.15 Interview questions and self-check quiz (interview) -> 4.8.15-interview-quiz.md
   - 4.8.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.8.16-summary-answer-key.md
 - 4.9 Child Processes, Clustering & Scaling a Node Process
+  - 4.9.1 Why this matters, objectives and prerequisites -> 4.9.01-why-this-matters.md
+  - 4.9.2 Starting a program: `spawn`, `execFile`, `exec` and the events (core) -> 4.9.02-spawn-execfile-exec.md
+  - 4.9.3 Output, limits and deadlines: `maxBuffer`, `timeout`, `AbortSignal` (core) -> 4.9.03-output-limits-deadlines.md
+  - 4.9.4 Shell injection: `exec` against `execFile` (core) -> 4.9.04-shell-injection.md
+  - 4.9.5 `fork` and the IPC channel: `'json'` and `'advanced'` (core) -> 4.9.05-fork-ipc.md
+  - 4.9.6 Stopping a child: signals, the process tree and zombies (core) -> 4.9.06-stopping-process-tree.md
+  - 4.9.7 `node:cluster`: primary, workers and a shared socket (core) -> 4.9.07-cluster-shared-socket.md
+  - 4.9.8 The worker lifecycle: exit, restart and a crash-loop guard (core) -> 4.9.08-worker-lifecycle.md
+  - 4.9.9 Scaling a Node process: cores, memory and state (core) -> 4.9.09-scaling-cores-state.md
+  - 4.9.10 Threads, child processes or a cluster: the decision (core) -> 4.9.10-decision.md
+  - 4.9.11 Guided lab A: a bounded runner and a forked job (guided lab) -> 4.9.11-lab-runner-job.md
+  - 4.9.12 Guided lab B: the cluster launcher, restart policy and load script (guided lab) -> 4.9.12-lab-cluster.md
+  - 4.9.13 Common mistakes and debugging clinic (debugging clinic) -> 4.9.13-common-mistakes.md
+  - 4.9.14 Exercises (exercises) -> 4.9.14-exercises.md
+  - 4.9.15 Interview questions and self-check quiz (interview) -> 4.9.15-interview-quiz.md
+  - 4.9.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.9.16-summary-answer-key.md
 - 4.10 Diagnostics: Profiling, Heap Snapshots & Memory Leaks
 - 4.11 Graceful Shutdown, Health Checks & Running in Containers
 

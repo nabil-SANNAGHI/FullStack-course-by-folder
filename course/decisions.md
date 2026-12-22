@@ -10132,3 +10132,61 @@ the message; `installProcessHandlers` covers the main thread only and the `write
 crash logger is a main-thread pattern (not run in a worker); a per-worker logger needs
 its own `flush()`. 4.11 calls `flush()` at shutdown. Quote the templates, not the
 generated sections.
+
+## Chapter 4.9 plan (2026-12-22)
+
+Plan: `course/plans/chapter-4.9.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; spawn, execFile, exec and the events; output limits and
+   deadlines; shell injection; fork and IPC; stopping a child and the process tree; cluster
+   and the shared socket; the worker lifecycle and a crash-loop guard; scaling: cores, memory
+   and state; the decision between threads, child processes and a cluster; lab A; lab B;
+   clinic; exercises; interview and quiz; summary and key). Nine core sections. Budget 6,030
+   prose words (Part plan 6,400); the answer-key prose is held to 1,050 (the 4.8 key was
+   planned at 900 and ran 1,209; if it would pass 1,200 the writer reports). **All sixteen
+   sections are generated from templates** with the 4.8 scripts (`build-section.mjs`,
+   `build-key.mjs`, `check-blocks.mjs`) copied into `examples/4.9/` (4.8 generated 7 to 16 and
+   its review F-12 had to add a block checker for 1 to 4). Quote templates, never the generated
+   4.8.15 and 4.8.16.
+2. Deviations from the Part plan: the decision table is its own section (the brief's one
+   comparison); the forked job is `summary-process.mts`, not `export-process.mts` (it counts
+   orders per tenant and returns a `Map` over `serialization: "advanced"`, so it teaches IPC
+   and does not re-teach 4.4's export); a bounded runner `run-tool.mts` is added (execFile
+   with timeout, `AbortSignal`, `maxBuffer`); `worker-main.mts` repeats `serve.mts`'s wiring
+   rather than editing a tested, printed and closed file; `serve-cluster.mts` defaults to ONE
+   worker because the store keeps orders in a `Map` per process (the plan's run: six `GET`s
+   behind three workers returned `404 404 200 404 404 200`); `load.mts` lives in `server/bin/`
+   (no tsconfig edit) instead of `server/scripts/`.
+3. **Child-process failures map to the existing core code `SUPPLIER_UNAVAILABLE`** with a
+   `reason` field (`timeout`, `aborted`, `output-too-large`, `not-found`, `exit`, `signal`); `retryable`
+   only for `timeout`. No core change and no new `STATUS_BY_CODE` entry (a new `ErrorCode`
+   is a compile error until mapped: 4.8.8).
+4. **A worker that exits with `EXIT_CONFIG` (2) is never restarted** (a bad configuration cannot
+   heal); a crash loop (more than `maxRestarts` unplanned exits inside `windowMs`, backoff
+   doubling) ends in `give-up`, an `error` log and exit 1 of the primary. A planned exit
+   (`exitedAfterDisconnect`) restarts at once and is not counted. Shutdown, draining and
+   signals stay in Chapter 4.11.
+5. Test counts: baseline 444 and 138 (re-run 2026-12-22); Lab A +14 = 458 (152); Lab B +14 = 472
+   (166). The scratch prototype reached 461 and 155 with 17 tests (feasibility only). Tests
+   assert counts, states, reasons and exit codes, never a rate, a duration or a per-worker
+   split; no test depends on `PORT=0` (the config forbids it: the real server is the demo's
+   job); a test that starts a process closes it in `t.after()` and carries `{ timeout: 30_000 }`.
+6. Ports: 3681 to 3684 reserved (all answered `000` to `curl` on 2026-12-22); only 3681 is
+   opened, by Lab B's demo. Every other example that listens uses 127.0.0.1 and port 0 (a
+   cluster's workers share one port).
+7. Measurements: only shapes are claimed (four workers beat one on a CPU-bound route and do not
+   on an I/O-bound one); rates, percentiles, RSS, the `SCHED_NONE` split and the start time are
+   samples from a 4-CPU sandbox whose load generator shares the CPUs. `autocannon` 9.0.0 is
+   named; it installed in a temp folder (exit 0) and may be run once from there, never a
+   dependency of the repo.
+8. Findings the writers must handle: `subprocess.timedOut` is documented (v26.14.0) and exists
+   at run time but `@types/node` 26.6.6 does not declare it (TS2339); `process.send` is
+   optional in the types (TS2722); the sandbox's PID 1 does not reap orphans (a grandchild
+   stayed `Z`), so zombie text is labelled as this sandbox's property; DEP0209
+   (documentation-only, v26.8.2) says `signal` is for cancellation and deadlines, not for
+   disposing of long-lived children; DEP0190 (runtime since v24.0.0) warns when `args` go with
+   `shell`.
+9. Open items inherited from the 4.8 review and kept as "not run": `fs.writeSync(1, ...)` in a
+   worker thread, concurrent appends and compaction from several processes, container log
+   collectors, Windows and macOS, Node.js 26.15.1, `NODE_CLUSTER_SCHED_POLICY`, `sendHandle`.
