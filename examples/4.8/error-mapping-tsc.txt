@@ -1,0 +1,14 @@
+tsc Version 6.0.3
+$ npx tsc -p examples/4.8/broken/tsconfig.json
+examples/4.8/broken/direct-index.mts(7,41): error TS7053: Element implicitly has an
+'any' type because expression of type 'any' can't be used to index type '{ readonly
+INVALID_INPUT: 400; readonly SUPPLIER_UNAVAILABLE: 503; readonly SAVE_FAILED: 500;
+readonly IMPORT_STOPPED: 500; }'.
+examples/4.8/broken/unmapped-code.mts(12,12): error TS1360: Type '{ readonly
+INVALID_INPUT: 400; readonly SUPPLIER_UNAVAILABLE: 503; readonly SAVE_FAILED: 500;
+readonly IMPORT_STOPPED: 500; }' does not satisfy the expected type 'Record<Mutant,
+number>'.
+  Property 'PAYMENT_DECLINED' is missing in type '{ readonly INVALID_INPUT: 400;
+readonly SUPPLIER_UNAVAILABLE: 503; readonly SAVE_FAILED: 500; readonly IMPORT_STOPPED:
+500; }' but required in type 'Record<Mutant, number>'.
+exit 2 (lines wrapped at 88 for print)
