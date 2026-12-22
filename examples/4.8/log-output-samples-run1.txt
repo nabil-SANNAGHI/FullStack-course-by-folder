@@ -1,0 +1,18 @@
+to /dev/null:
+mode=natural lines=20000 bytes=2668890 false=0
+queued=0
+to a file:
+mode=natural lines=20000 bytes=2668890 false=0
+queued=0
+pipe, natural: exit 0, delivered 20000
+mode=natural lines=20000 bytes=2668890 false=19008
+queued=2603528
+pipe, exit: exit 70, delivered 496
+mode=exit lines=20000 bytes=2668890 false=19008
+queued=2603528
+pipe, exitcode: exit 70, delivered 20000
+mode=exitcode lines=20000 bytes=2668890 false=19008
+queued=2603528
+pipe, callback: exit 70, delivered 20000
+mode=callback lines=20000 bytes=2668890 false=19008
+queued=2603528

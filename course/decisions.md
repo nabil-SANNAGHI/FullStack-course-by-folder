@@ -10013,3 +10013,7 @@ DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit
   calls the index `any`); its cause is an inference, not run. Not run: the
   headers-sent `destroy` branch, `Error.captureStackTrace`, `--enable-source-maps`
   (neither moved here; both stay out of 4.8).
+- 2026-12-22, 4.8.9: the plan's `stdout-slow-pipe.mts`, `slow-reader.mts` and `exit-flush.mts` are
+  `log-burst.mts` (modes natural, exit, exitcode, callback) plus `slow-reader.mts`. Sampled sizes
+  live in `log-output-samples*.txt` and are not diffed. The plan's file-sink paragraph, TTY and
+  `console.error` merge-or-split stay not run and out of the text.
