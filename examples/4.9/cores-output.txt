@@ -1,0 +1,3 @@
+node v26.14.0
+availableParallelism 4
+cpus().length 4

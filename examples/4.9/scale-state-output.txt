@@ -1,0 +1,4 @@
+$ node examples/4.9/scale-state.mts
+POST /orders 201 on worker 1
+six GETs: 404@3 404@2 200@1 404@3 404@2 200@1
+workers left: 0
