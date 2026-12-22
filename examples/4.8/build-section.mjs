@@ -14,7 +14,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 const names = ["4.8.05-structured-logging.md", "4.8.06-correlation.md",
   "4.8.07-redaction.md", "4.8.08-error-mapping.md", "4.8.09-log-output.md",
   "4.8.10-process-failure.md", "4.8.11-lab-config-logger.md",
-  "4.8.12-lab-errors-wiring.md", "4.8.13-common-mistakes.md"];
+  "4.8.12-lab-errors-wiring.md", "4.8.13-common-mistakes.md",
+  "4.8.14-exercises.md"];
 const read = (path) => readFileSync(path, "utf8").replace(/\n$/, "");
 const fence = (lang, body) => `\`\`\`${lang}\n${body}\n\`\`\``;
 
@@ -59,7 +60,7 @@ for (const line of readFileSync(template, "utf8").split("\n")) {
   } else if ((m = /^@@excerpt (\S+)\|(.+)\|(.+)\|(.+)@@$/.exec(line))) {
     out.push(excerpt(m[1], m[2], m[3], m[4]));
   } else if ((m = /^@@part (\S+)\|(.+)@@$/.exec(line))) out.push(part(m[1], m[2]));
-  else if ((m = /^@@lines (\S+)\|(.+)@@$/.exec(line))) out.push(matching(m[1], m[2]));
+  else if ((m = /^@@lines (\S+?)\|(.+)@@$/.exec(line))) out.push(matching(m[1], m[2]));
   else if ((m = /^@@code (\S+) (\S+)@@$/.exec(line))) out.push(fence(m[1], read(m[2])));
   else if ((m = /^@@text (\S+)@@$/.exec(line))) out.push(fence("text", read(m[1])));
   else out.push(line);

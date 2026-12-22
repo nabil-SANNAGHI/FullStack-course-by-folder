@@ -10057,3 +10057,16 @@ DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit
   progress row); `bindContext` on the `close` listener is not needed on Node 26.14.0, as 4.8.6
   found. `npm test` 440, `node --test server/test/` 134.
 
+
+2026-12-22 Section 4.8.14 (Exercises): the six exercises and their rules are fixed in
+`examples/4.8/exercises/*` (the starter comments state each rule). Decided: exercise 5
+(`boundedSink`) is the "exercise 5" of 4.8.9; its queue does not count the line in
+flight, an idle sink gets a line whatever its size, a warn or error pushes out the
+oldest debug or info lines and is itself dropped only when none is left, and the summary
+(`log lines dropped`, level warn) is sent when the queue has emptied. Exercise 6 is
+checked by `check-main.sh` through `drive-main.mts`; it requires `process.exitCode`
+(a timer left by `main` must still run) and an awaited `flush()`. Checks: 61 mutants, all
+killed (`probe-mutants.sh`); mutants whose damage cannot be seen (for instance a
+non-awaited flush that changes nothing observable) are covered by the driver's
+`RETURNED ... written=` line. `npm test` 440, `node --test server/test/` 134 (acme-orders
+untouched, not re-run).
