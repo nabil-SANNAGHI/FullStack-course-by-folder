@@ -1,0 +1,10 @@
+$ node examples/4.9/thread-crash.mts plain
+worker store undefined
+mode plain: error "boom in thread", exit 1
+main handler calls 0
+$ node examples/4.9/thread-crash.mts handled
+worker store undefined
+worker caught its own throw
+worker timer 2 ran
+mode handled: exit 0
+main handler calls 0

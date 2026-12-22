@@ -1,0 +1,2 @@
+worker_threads: <net.Server> (TCP only, when listed in transferList )
+worker_threads: process.exit() does not stop the whole program, just the single thread
