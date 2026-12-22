@@ -1,0 +1,3 @@
+$ npx tsc --noEmit -p examples/tsconfig.json
+examples/4.9/scratch-timedout.mts(3,19): error TS2339: Property 'timedOut' does not
+exist on type 'ChildProcessWithoutNullStreams'.
