@@ -10200,3 +10200,13 @@ Decisions:
 - `process.disconnect` is optional in `@types/node` like `process.send`; the examples
   call `process.disconnect?.()` after the guard on `process.send` (narrowing does not
   survive into the next statement of a callback for the other method).
+
+## 2026-12-22 Section 4.9.6 (plan against run)
+
+- The plan lead "the zombie stayed `Z` because this sandbox's PID 1 does not reap" did
+  not hold as stated: in `examples/4.9/stop-tree.mts` the group-killed grandchild was `Z`
+  with `PPID 1` after 500 ms and gone within 5 s in both saved runs. The book says the
+  delay is a property of this sandbox (process 1 is `process_api`) and that the cause
+  is an inference. Later sections must not say "PID 1 never reaps here".
+- Zombie observed with `ps` only; the `python3` parent probe and `Symbol.dispose` were
+  not shown (word budget).
