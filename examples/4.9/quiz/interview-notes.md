@@ -21,9 +21,6 @@ is from Sections 4.9.2 to 4.9.10; none is new. -->
    shell: true }` joins `args` into one string again (DEP0190), so injection works
    again.
 
-3 again. A test passes `"a; echo X"` and asserts one output line. Never rely on escaping
-   quotes.
-
 3. `exit` means the process ended; `close` means it ended and its stdio streams have
    closed (4.9.2). A grandchild holding the pipe open made `exit` fire first, then the
    data, then `close`. Follow-up: where to read output? In `close`. Trade-off: waiting
@@ -40,8 +37,6 @@ is from Sections 4.9.2 to 4.9.10; none is new. -->
    mode: retrying that error; the program prints the same output again. Set both limits
    and retry only the timeout. A timeout has `code` null and `timedOut` true; the child
    may ignore `SIGTERM`, so `killSignal` can pick `SIGKILL`.
-
-5.
 
 5. Under `'json'` (default) a Map and a Set arrive as plain objects, a Date as a string,
    `NaN` as `null`, `undefined` keys vanish and a BigInt makes `send` throw (4.9.5).

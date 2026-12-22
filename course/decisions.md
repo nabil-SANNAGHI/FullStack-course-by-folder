@@ -10297,3 +10297,15 @@ Decisions:
 - **Demo `left` count**: one probe run printed `left: 1` for the final strict `pgrep` (a
   process on its way out; not reproduced in six runs with a listing). The demo now waits up
   to 3 s for the count to reach 0 and prints it; the saved runs show 0.
+
+## 2026-12-22 Section 4.9.16 (ceiling raised)
+
+- The plan's 1,050-word target could not hold: the ten interview notes alone were 1,011
+  words, and the 4.8.16 equivalent ran 1,684 prose words. The coordinator raised the
+  ceiling to about 1,800 (hard limit 1,850). Result: 1,494 prose words; chapter 4.9
+  6,281 of 7,000, leaving about 700 for review fixes.
+- Typos in `examples/4.9/quiz/interview-notes.md` (a stray "3 again." paragraph and a
+  duplicated "5.") were fixed; the book text lives in `key-template.md`.
+- The cheat sheet is hand-written from saved lines; its ranges (97-98 and 575-595 rps,
+  1,368-1,417 on the I/O route, thread 34-42 ms, child 58-73 ms) are min-max of saved
+  samples. No new glossary terms.
