@@ -1,0 +1,55 @@
+$ bash examples/4.9/probe-docs.sh
+child_process (module) | stability 2 Stable
+cluster (module) | stability 2 Stable
+os (module) | stability 2 Stable
+spawn | added v0.1.90 | changed v23.11.0, v22.15.0: Passing `args` when `shell` is set
+    to `true` is deprecated. | changed v16.4.0, v14.18.0: The `cwd` option can be a
+    WHATWG `URL` object using `file:` protocol. | changed v15.13.0, v14.18.0: timeout
+    was added. | changed v15.11.0, v14.18.0: killSignal for AbortSignal was added. |
+    changed v15.5.0, v14.17.0: AbortSignal support was added. | changed v13.2.0,
+    v12.16.0: The `serialization` option is supported now. | changed v8.8.0: The
+    `windowsHide` option is supported now. | changed v6.4.0: The `argv0` option is
+    supported now. | changed v5.7.0: The `shell` option is supported now.
+exec | added v0.1.90 | changed v16.4.0, v14.18.0: The `cwd` option can be a WHATWG
+    `URL` object using `file:` protocol. | changed v15.4.0: AbortSignal support was
+    added. | changed v8.8.0: The `windowsHide` option is supported now.
+execFile | added v0.1.91 | changed v23.11.0, v22.15.0: Passing `args` when `shell` is
+    set to `true` is deprecated. | changed v16.4.0, v14.18.0: The `cwd` option can be
+    a WHATWG `URL` object using `file:` protocol. | changed v15.4.0, v14.17.0:
+    AbortSignal support was added. | changed v8.8.0: The `windowsHide` option is
+    supported now.
+fork | added v0.5.0 | changed v17.4.0, v16.14.0: The `modulePath` parameter can be a
+    WHATWG `URL` object using `file:` protocol. | changed v16.4.0, v14.18.0: The `cwd`
+    option can be a WHATWG `URL` object using `file:` protocol. | changed v15.13.0,
+    v14.18.0: timeout was added. | changed v15.11.0, v14.18.0: killSignal for
+    AbortSignal was added. | changed v15.6.0, v14.17.0: AbortSignal support was added.
+    | changed v13.2.0, v12.16.0: The `serialization` option is supported now. |
+    changed v8.0.0: The `stdio` option can now be a string. | changed v6.4.0: The
+    `stdio` option is supported now.
+advanced serialization | added v13.2.0, v12.16.0
+subprocess spawn event | added v15.1.0, v14.17.0
+subprocess.timedOut | added v26.14.0
+subprocess[Symbol.dispose] | added v20.5.0, v18.18.0 | changed v24.2.0: No longer
+    experimental.
+cluster.isMaster | added v0.8.1 | deprecated v16.0.0 | stability 0 Deprecated
+cluster.isPrimary | added v16.0.0
+cluster.setupMaster | added v0.7.1 | deprecated v16.0.0 | changed v6.4.0: The `stdio`
+    option is supported now. | stability 0 Deprecated
+cluster.setupPrimary | added v16.0.0
+cluster.schedulingPolicy | added v0.11.2
+os.availableParallelism() | added v19.4.0, v18.14.0
+DEP0190 | changed v24.0.0: Runtime deprecation. | changed v23.11.0, v22.15.0:
+    Documentation-only deprecation.
+DEP0209 | changed v26.8.2: Documentation-only deprecation.
+-- quoted sentences (text of the page, tags removed)
+exec | Never pass unsanitized user input to this function.
+kill | On Linux, child processes of child processes will not be terminated when
+    attempting to kill their parent
+execFile timedOut | error.timedOut will be true if the process was killed because the
+    timeout option expired.
+timedOut | The subprocess.timedOut property indicates whether the timeout
+cluster routing | Node.js does not provide routing logic
+scheduling policy | The first one (and the default one on all platforms except
+    Windows) is the round
+availableParallelism | Returns an estimate of the default amount of parallelism a
+    program should use.

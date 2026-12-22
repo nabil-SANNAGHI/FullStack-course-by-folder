@@ -383,3 +383,37 @@ Taken from the chapter plan, not re-read by the 4.8.1 writer (the sections that 
 re-read before quoting): the `uncaughtException` `origin` argument (v12.0.0 and v10.17.0
 in the docs; the plan said v12.0.0), `--unhandled-rejections` default `throw` since
 v15.0.0, `util.debuglog` v0.11.3 and `debuglog().enabled` v14.9.0, the exit-code table.
+
+## Runtime facts checked locally (Chapter 4.9, 2026-12-22, Node.js 26.14.0)
+
+Run by `examples/4.9/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0):
+`node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15,
+`os.availableParallelism()` 4, `os.cpus().length` 4, `nproc` 4, `process.platform`
+`linux`. `grep -rc timedOut` over `node_modules/@types/node/*.d.ts` summed to 0:
+`@types/node` 26.6.6 does not declare `subprocess.timedOut`. `autocannon` 9.0.0 is the
+Part plan's row (not installed here, not a dependency).
+
+Docs rows re-read 2026-12-22 from the full v26.x `.json` pages (`child_process`,
+`cluster`, `os`, `deprecations`) by `examples/4.9/probe-docs.sh` (two runs, identical):
+
+- `child_process`, `cluster` and `os` are Stability 2 (Stable) as modules.
+- `subprocess.timedOut` added v26.14.0. `subprocess[Symbol.dispose]` added v20.5.0 and
+  v18.18.0, no longer experimental v24.2.0. `'spawn'` event added v15.1.0 and v14.17.0.
+- `signal` (AbortSignal support) changed-entry: `exec` v15.4.0, `execFile` v15.4.0 and
+  v14.17.0, `spawn` v15.5.0 and v14.17.0, `fork` v15.6.0 and v14.17.0. `timeout` for
+  `spawn` and `fork` v15.13.0 and v14.18.0. `killSignal` for AbortSignal v15.11.0 and
+  v14.18.0 (`spawn`, `fork`). The `serialization` option v13.2.0 and v12.16.0 (advanced
+  serialization section added v13.2.0 and v12.16.0).
+- DEP0190 (`args` with `shell`): documentation-only v23.11.0 and v22.15.0, runtime
+  v24.0.0. DEP0209 (AbortSignal to dispose of resources): documentation-only v26.8.2.
+- `cluster.isMaster` and `setupMaster` deprecated v16.0.0 (Stability 0); `isPrimary` and
+  `setupPrimary` added v16.0.0; `cluster.schedulingPolicy` added v0.11.2.
+  `os.availableParallelism()` added v19.4.0 and v18.14.0.
+- Quoted sentences found in the page text: `exec` "Never pass unsanitized user input to
+  this function."; `kill` "On Linux, child processes of child processes will not be
+  terminated when attempting to kill their parent"; cluster "Node.js does not provide
+  routing logic"; the round-robin policy is the default "on all platforms except Windows".
+
+Taken from the chapter plan, not re-read by the 4.9.1 writer (the sections that teach
+them re-read before quoting): `net.BoundSocket` can be sent v26.10.0, the libuv
+`uv_available_parallelism` page (blocked by the egress proxy), Node.js 26.15.1 behaviour.
