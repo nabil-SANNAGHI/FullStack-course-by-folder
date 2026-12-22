@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const names = ["4.8.05-structured-logging.md", "4.8.06-correlation.md",
   "4.8.07-redaction.md", "4.8.08-error-mapping.md", "4.8.09-log-output.md",
-  "4.8.10-process-failure.md"];
+  "4.8.10-process-failure.md", "4.8.11-lab-config-logger.md"];
 const read = (path) => readFileSync(path, "utf8").replace(/\n$/, "");
 const fence = (lang, body) => `\`\`\`${lang}\n${body}\n\`\`\``;
 

@@ -1,0 +1,72 @@
+$ bash examples/4.8/probe-lab-a-mutants.sh
+-- config.mts
+killed (1 failed, 0 cancelled): result not frozen
+killed (3 failed, 0 cancelled): PORT default 3000
+killed (1 failed, 0 cancelled): DATA_DIR default changed
+killed (1 failed, 0 cancelled): KEEP_ALIVE default 6000
+killed (1 failed, 0 cancelled): LOG_LEVEL default debug
+killed (1 failed, 0 cancelled): numbers read with Number only
+killed (1 failed, 0 cancelled): digit regex not anchored
+killed (1 failed, 0 cancelled): PORT max 65536
+killed (1 failed, 0 cancelled): PORT min 0
+killed (1 failed, 0 cancelled): body limit max one over
+killed (1 failed, 0 cancelled): timeout max one over
+killed (4 failed, 0 cancelled): names replaced by messages
+killed (4 failed, 0 cancelled): ConfigError carries the value
+killed (1 failed, 0 cancelled): file beats environment
+killed (1 failed, 0 cancelled): file ignored
+killed (1 failed, 0 cancelled): secret has a default
+killed (2 failed, 0 cancelled): secret minimum 1
+killed (1 failed, 0 cancelled): secret minimum 19
+killed (1 failed, 0 cancelled): LOG_LEVEL accepts any text
+killed (5 failed, 0 cancelled): schema strict about extra variables
+killed (1 failed, 0 cancelled): describeConfig shows secrets
+killed (1 failed, 0 cancelled): SECRET_NAMES empty
+-- logger.mts
+killed (1 failed, 0 cancelled): level gate removed
+killed (8 failed, 0 cancelled): level gate > not >=
+killed (1 failed, 0 cancelled): default level debug
+killed (1 failed, 0 cancelled): gate after the fields are read
+killed (1 failed, 0 cancelled): isLevelEnabled always true
+killed (1 failed, 0 cancelled): context lookup removed
+killed (3 failed, 0 cancelled): redaction removed
+killed (1 failed, 0 cancelled): base fields not redacted
+killed (1 failed, 0 cancelled): no authorization in the deny-list
+killed (1 failed, 0 cancelled): no cookie in the deny-list
+killed (1 failed, 0 cancelled): no password in the deny-list
+killed (1 failed, 0 cancelled): no secret in the deny-list
+killed (1 failed, 0 cancelled): no token in the deny-list
+killed (1 failed, 0 cancelled): no api key in the deny-list
+killed (1 failed, 0 cancelled): deny-list case sensitive
+killed (1 failed, 0 cancelled): api-key separator required
+killed (1 failed, 0 cancelled): arrays not walked as arrays
+killed (1 failed, 0 cancelled): depth cap removed
+killed (1 failed, 0 cancelled): depth cap 7 instead of 6
+killed (1 failed, 0 cancelled): depth cap 5 instead of 6
+killed (1 failed, 0 cancelled): cycle guard removed
+killed (1 failed, 0 cancelled): shared object marked circular
+killed (1 failed, 0 cancelled): toJSON ignored
+killed (1 failed, 0 cancelled): Error not serialized
+killed (1 failed, 0 cancelled): cause chain dropped
+killed (1 failed, 0 cancelled): cause chain four deep
+killed (1 failed, 0 cancelled): code dropped
+killed (1 failed, 0 cancelled): stack dropped
+killed (2 failed, 0 cancelled): fallback line throws
+killed (1 failed, 0 cancelled): fallback keeps the original level
+killed (1 failed, 0 cancelled): fields may override time, level, msg
+killed (1 failed, 0 cancelled): child drops the parent's fields
+killed (1 failed, 0 cancelled): child has its own pending set
+killed (1 failed, 0 cancelled): sink exception escapes
+killed (1 failed, 0 cancelled): sink rejection not caught
+killed (1 failed, 0 cancelled): flush resolves at once
+killed (1 failed, 0 cancelled): flush waits once, no re-check
+killed (0 failed, 2 cancelled): flush never resolves
+killed (hung, ended by timeout, exit 124): finished writes never removed (hang)
+killed (1 failed, 0 cancelled): stdoutSink without newline
+killed (1 failed, 0 cancelled): stdoutSink resolves before the callback
+SURVIVED: stdoutSink defaults to stderr
+SURVIVED: default clock is fixed
+SURVIVED: silentLogger prints to stderr
+mutants: 66, killed: 63, survived: 3
+after restore: both source files equal the originals
+test processes left: 0

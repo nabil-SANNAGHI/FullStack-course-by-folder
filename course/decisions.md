@@ -10024,3 +10024,19 @@ DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit
   process running with exit 0. The `exit code convention` glossary row extends 4.5.10 by
   sentence; the 4.5.10 row is not edited. `--process-timeout` and the capture callbacks are
   named only (not run).
+- 2026-12-22, 4.8.11: Lab A files written afresh (the plan's prototype is not in the repo).
+  Differences from the plan's sketch: `loadConfig(env, fileText = "")` takes the text of a
+  `.env` file and layers it under the environment with `util.parseEnv`, so the precedence
+  test exercises the product code (no `process.env` read anywhere in Lab A); the schema has
+  nine settings (`PORT`, `DATA_DIR`, `BODY_LIMIT_BYTES`, three timeouts, `CHECK_INTERVAL_MS`,
+  `LOG_LEVEL`, `API_TOKEN`; no `DATABASE_URL`, the server has no database), one secret
+  (`SECRET_NAMES`), and `ConfigError.names` is not de-duplicated (one issue per key was
+  observed). The logger's `Sink` is `(line) => void | Promise<void>` (not the 4.8.5 glossary
+  row's `void` alone) so `flush()` can wait; `stdoutSink(out = process.stdout)` takes a
+  `TextOut` so a test passes a fake stream; the child shares the parent's pending set.
+  `redact` is path-based (a shared object is not a cycle), calls `toJSON` (a `Date` is an
+  ISO string) and serializes an `Error` with `stack` and a cause chain of three; `time`,
+  `level` and `msg` cannot be overridden by a field. 66 mutants: 63 killed (one cancelled by
+  the 30 s limit, one ended by `timeout`), 3 survive (default stream of `stdoutSink`,
+  default clock, a printing `silentLogger`). A first run had 3 more survivors; two
+  assertions were added. `npm test` 421, `node --test server/test/` 115.
