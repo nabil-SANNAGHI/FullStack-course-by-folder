@@ -1,0 +1,17 @@
+routing:
+Node.js does not provide routing logic. It is therefore important to design an
+    application such that it does not rely too heavily on in-memory data objects for
+    things like sessions and login.
+policies:
+The cluster module supports two methods of distributing incoming connections. The
+    first one (and the default one on all platforms except Windows) is the round-robin
+    approach, where the primary process listens on a port, accepts new connections and
+    distributes them across the workers in a round-robin fashion, with some built-in
+    smarts to avoid overloading a worker process. The second approach is where the
+    primary process creates the listen socket and sends it to interested workers. The
+    workers then accept incoming connections directly.
+why:
+Loads have been observed where over 70% of all connections ended up in just two
+    processes, out of a total of eight.
+default:
+SCHED_RR is the default on all operating systems except Windows.
