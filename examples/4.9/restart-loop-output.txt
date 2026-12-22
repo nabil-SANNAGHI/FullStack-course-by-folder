@@ -1,0 +1,11 @@
+$ node examples/4.9/restart-loop.mts crash
+worker 1 exit 1: restart in 5 ms
+worker 2 exit 1: restart in 10 ms
+worker 3 exit 1: restart in 20 ms
+worker 4 exit 1: {"action":"give-up","reason":"crash loop"}
+forks 4
+$ node examples/4.9/restart-loop.mts config
+{"msg":"invalid configuration","worker":1,"names":["PORT"]}
+worker 1 exit 2: {"action":"give-up","reason":"invalid configuration"}
+forks 1
+workers left: 0

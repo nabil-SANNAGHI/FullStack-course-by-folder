@@ -1,0 +1,17 @@
+cluster:
+It is the application's responsibility to manage the worker pool based on its own
+    needs.
+cluster:
+can be used to restart the worker by calling .fork() again.
+cluster:
+It also may be useful to implement a timeout, killing a worker if the 'disconnect'
+    event has not been emitted after some time.
+cluster:
+This property is true if the worker exited due to .disconnect().
+cluster:
+The kill() function kills the worker process without waiting for a graceful
+    disconnect, it has the same behavior as worker.process.kill().
+worker_threads:
+The 'error' event is emitted if the worker thread throws an uncaught exception.
+worker_threads:
+The 'exit' event is emitted once the worker has stopped.

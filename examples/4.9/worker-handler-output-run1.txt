@@ -1,0 +1,8 @@
+$ node examples/4.9/worker-handler.mts log
+{"msg":"uncaught, only logged","worker":1}
+mode log: no exit event
+isDead false, primary handler calls 0
+$ node examples/4.9/worker-handler.mts exit
+{"msg":"process failing","worker":1,"origin":"uncaughtException"}
+mode exit: exit code=1 signal=null
+isDead true, primary handler calls 0
