@@ -1,0 +1,14 @@
+node v26.14.0
+$ node examples/4.8/clinic.mts coerce-broken
+config says PORT 0
+listening on 3671: false | a random port: true
+exit 0
+$ node examples/4.8/clinic.mts coerce-fixed
+invalid configuration: PORT
+exit 2
+$ node examples/4.8/clinic.mts json-broken
+{"level":"error","msg":"request failed","err":{}}
+exit 0
+$ node examples/4.8/clinic.mts json-fixed
+"err":{"name":"Error","message":"put","cause":{"name":"Error","message":"no space"}}}
+exit 0
