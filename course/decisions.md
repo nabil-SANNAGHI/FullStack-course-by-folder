@@ -10210,3 +10210,32 @@ Decisions:
   is an inference. Later sections must not say "PID 1 never reaps here".
 - Zombie observed with `ps` only; the `python3` parent probe and `Symbol.dispose` were
   not shown (word budget).
+
+## 2026-12-22 Section 4.9.11 (Lab A: plan against run)
+
+- **Abort escalates to `SIGKILL`.** In the lab prototype's shape (`execFile` with
+  `killSignal: "SIGKILL"` and `signal`), the first demo run hung: the `execFile` abort
+  rejected at once with `AbortError` while the child, which ignored `SIGTERM`, kept
+  running (observed on 26.14.0; the docs read do not say which signal an abort sends).
+  `runTool` therefore adds an `abort` listener that calls `child.kill("SIGKILL")` and
+  handles an already-aborted signal; the abort test uses a child that ignores `SIGTERM`,
+  `SIGINT` and `SIGHUP`, and waits for the child to be gone (the call rejects first).
+- **Unknown start failures are not wrapped.** `runTool` maps the six reasons; any other
+  error (a directory is `EACCES`) is rethrown untouched as a bug, not an operational
+  failure. The message of a `ToolError` is `<program> <what happened>` and never holds
+  the arguments; exit code and signal are in `cause`.
+- **`ToolError` takes `(reason, subject, cause)`** and builds its message from one table
+  (`runSummary` reuses it with the subject "summary job"); no `ErrorCode` and no
+  `STATUS_BY_CODE` change (plan deviation 3 kept).
+- **`runSummary(dir, requestId, { timeoutMs, signal, onSpawn })`**: `onSpawn` is added
+  (the plan lists none) so a supervisor or a test can see the child; the tests need
+  its pid. The restored context carries `tenantId: "*"` because a summary spans tenants.
+  A named pipe (`mkfifo`) as the log holds a child mid-job for the SIGKILL, timeout and
+  abort tests (Linux and macOS only). The child's stdout and stderr are dropped
+  (`stdio: ["ignore", "ignore", "ignore", "ipc"]`).
+- **The tests' request-id test cannot tell the context from the message** (a mutant that
+  echoes `message.requestId` survives); said in the survivors. Tests: 8 + 6 = 14 as
+  planned; `npm test` 458 and `node --test server/test/` 152 (both run).
+- **Mutants: 88, not about 12**, 20 survivors disclosed; hang-type mutants (no timeout,
+  no `killSignal`, `shell: true`, dropped arguments) end at the 30 s test limit or by
+  `timeout`; with `t.after()` removed, the `killSignal` hang left one child, killed by pid.
