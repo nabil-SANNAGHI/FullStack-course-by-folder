@@ -10239,3 +10239,61 @@ Decisions:
 - **Mutants: 88, not about 12**, 20 survivors disclosed; hang-type mutants (no timeout,
   no `killSignal`, `shell: true`, dropped arguments) end at the 30 s test limit or by
   `timeout`; with `t.after()` removed, the `killSignal` hang left one child, killed by pid.
+
+## 2026-12-22 Section 4.9.12 (Lab B: plan against run)
+
+- **A planned exit is left alone, not restarted at once.** The plan's policy test said
+  "a planned exit restarts at once and is not counted"; 4.9.8's `restart-loop.mts`
+  already returned `leave` for `exitedAfterDisconnect`, and a worker told to stop that
+  came back would defeat the stop. `Decision` has three actions: `leave`, `restart`
+  (with `delayMs`) and `give-up` (`crash loop` or `invalid configuration`).
+  `createRestartPolicy({ maxRestarts, windowMs, backoffMs })` is stateful inside (the
+  crash times) but takes the time as an argument; the `maxRestarts + 1`th crash inside
+  the window gives up; a crash exactly `windowMs` old has left the window.
+- **`runPrimary` takes `{ cluster, workers, policy, log, onGiveUp, now?, delay? }`** (the
+  plan's list had `delay` and `now` too). `delay(ms, run)` returns its cancel function:
+  a pending timer would keep the primary alive. `stop` cancels pending restarts and
+  removes the listener but does not stop workers (Chapter 4.11). `ClusterLike` is
+  `fork`, `on("exit")` and `off("exit")`; `node:cluster` satisfies it with no cast.
+- **The primary does not validate the configuration; each worker does.** A worker with
+  a bad configuration exits 2 (stderr names the variables), the policy gives up and the
+  primary exits 2; `WORKERS` is validated by the primary (`workerCount`, exit 2 naming
+  `WORKERS`). `--workers` beats the environment, as `--port` does in `serve.mts`.
+- **Test split 4 + 6 + 2 + 2 = 14, not 4 + 5 + 2 + 3.** The primary's planned-exit and
+  `EXIT_CONFIG` case and the `workerCount` case are tests of their own; the load file's
+  empty-input case is a line of the percentile test, and the 24-sample p99 case too.
+  `percentile([])` throws `RangeError` (the 4.9.9 copy returned `undefined`). `load.mts`
+  guards its command line with `import.meta.main` so a test can import `loadRun`.
+- **Tests give workers a bad `PORT` as a net**: a mutant that let the primary accept a
+  bad `WORKERS` would start workers that stop on `PORT`, never ones that listen (the
+  config forbids `PORT=0`, so a listening test would need a fixed port). The mutant
+  probe opened no port. `t.mock.timers` mocks `setTimeout` for the one test that runs
+  the primary's own timer.
+- **Demo outputs**: `lab-b-demo.sh` (port 3681, the real `serve-cluster.mts`) and
+  `lab-b-policy.mts` (the primary over a real cluster of the crasher fixture, three
+  modes: `crash-loop`, `config`, `stop`) give the crash loop, `EXIT_CONFIG` and the
+  planned-exit and `stop` cases; the crash-loop and `EXIT_CONFIG` cases are not
+  reachable through `serve-cluster.mts` because the server has no crash route (plan).
+  The load lines (`/health`, 400 requests, 16 connections, 1 and 3 workers) are samples
+  in `lab-b-load-samples*.txt`; three workers were not faster than one on `/health`
+  (the handler is tiny and the generator shares the 4 CPUs).
+- **Plan facts re-run**: `404 404 200 404 404 200` again (real `serve-cluster.mts`, 3
+  workers); a `kill -9` worker was replaced as a new worker id (4) after 200 ms; SIGTERM
+  to the primary left no worker alive (observed, Chapter 4.11).
+- **Edits to earlier files: one README line** (the plan lists it); no `dev:cluster`
+  script (`node server/bin/serve-cluster.mts` is short enough); `package.json` untouched.
+- **Mutants: 185, 143 killed, 42 survivors disclosed.** The two runs gave the same
+  verdict for every mutant; the failed-test count of one differed (`restart starts two
+  workers`: 3 and 2), a timing-dependent real-cluster test. A hang ends at the 30 s test
+  limit or by `timeout`; no run left a process, **also with the `t.after()` kill
+  removed** (unlike Lab A): the workers exited once the killed primary's channel closed
+  (observed; the closed channel is the likely cause, not run). First pass: 185 mutants,
+  57 survivors; the weak points that were test gaps (no clock injection, level and
+  pid of log lines, `percentile` rank rounding, concurrency, a thrown request, the
+  default timer's delay, a crasher's exit code) got assertions inside the 14 tests.
+- **Glossary**: two rows (`ClusterLike` (`runPrimary`), `workerCount` (`WORKERS`)); the
+  plan names no term owned by 4.9.12. Running count of the chapter's added rows: 23
+  planned + `bounded runner`, `ToolError`, `decision rule` + these two.
+- **Demo `left` count**: one probe run printed `left: 1` for the final strict `pgrep` (a
+  process on its way out; not reproduced in six runs with a listing). The demo now waits up
+  to 3 s for the count to reach 0 and prints it; the saved runs show 0.

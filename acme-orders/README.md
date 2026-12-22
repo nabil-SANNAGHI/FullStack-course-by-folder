@@ -8,6 +8,7 @@ Next.js 16 app (web-next/, Part 03).
 - `npm run typecheck` runs `tsc` on src/, `tsc -p web` and `tsc -p web-next`.
 - `npm run dev:web` starts the Vite dev server; `npm run build:web` builds web/dist/.
 - `npm run dev:server` starts the order HTTP server (Chapter 4.7) on port 3671 (needs API_TOKEN: Section 4.8.12).
+- `node server/bin/serve-cluster.mts` runs the server as a cluster with a restart policy (Section 4.9.12): one worker, or `WORKERS=n` for more (the store is per process).
 - `npm run dev:web-next` starts the Next.js dev server; `npm run build:web-next` builds it.
 - `npm run build:core` bundles the core's public API (src/index.mts) into dist/core/.
 - `npm run build:types` emits the core's declaration files (`.d.mts`) into dist/types/.

@@ -1,0 +1,244 @@
+$ bash examples/4.9/probe-lab-b-mutants.sh
+-- restart-policy.mts: the delay
+killed (3 failed, 0 cancelled): no doubling
+killed (3 failed, 0 cancelled): tripling
+killed (5 failed, 0 cancelled): exponent one too high
+killed (1 failed, 0 cancelled): linear, not doubling
+killed (5 failed, 0 cancelled): delay in seconds
+killed (3 failed, 0 cancelled): delay capped at 25 ms
+killed (4 failed, 0 cancelled): backoff ignored, always 10
+killed (5 failed, 0 cancelled): crash recorded before the delay is computed
+killed (4 failed, 1 cancelled, 30 s limit): crash never recorded
+killed (1 failed, 0 cancelled): crash recorded at time 0
+-- restart-policy.mts: the limit and the window
+killed (4 failed, 0 cancelled): one more restart allowed (>)
+killed (4 failed, 0 cancelled): one fewer restart allowed
+killed (3 failed, 1 cancelled, 30 s limit): limit ignored
+killed (5 failed, 0 cancelled): limit of one
+killed (2 failed, 0 cancelled): window never slides
+killed (2 failed, 0 cancelled): filter result thrown away
+killed (1 failed, 0 cancelled): window edge inclusive (<=)
+killed (5 failed, 1 cancelled, 30 s limit): window inverted (>)
+killed (1 failed, 0 cancelled): window twice as long
+killed (1 failed, 0 cancelled): window half as long
+killed (1 failed, 0 cancelled): window measured from zero
+killed (2 failed, 0 cancelled): window length ignored
+killed (3 failed, 1 cancelled, 30 s limit): limit and window swapped
+-- restart-policy.mts: planned exits and EXIT_CONFIG
+killed (3 failed, 0 cancelled): planned exit not checked
+killed (3 failed, 0 cancelled): planned exit restarted
+killed (3 failed, 0 cancelled): planned exit gives up
+killed (2 failed, 0 cancelled): planned exit counted
+killed (9 failed, 1 cancelled, 30 s limit): planned means not planned
+killed (1 failed, 0 cancelled): planned checked after EXIT_CONFIG
+killed (3 failed, 0 cancelled): EXIT_CONFIG not checked
+killed (9 failed, 0 cancelled): wrong config code (1)
+killed (10 failed, 0 cancelled): config check inverted
+killed (3 failed, 0 cancelled): signal exit treated as config
+killed (6 failed, 0 cancelled): any non-zero code treated as config
+killed (3 failed, 0 cancelled): config reason says crash loop
+killed (4 failed, 0 cancelled): loop reason says configuration
+-- cluster-main.mts: the worker count
+killed (2 failed, 0 cancelled): default two workers
+killed (2 failed, 0 cancelled): default zero workers
+killed (2 failed, 0 cancelled): default is the core count
+killed (1 failed, 0 cancelled): no cap
+killed (1 failed, 0 cancelled): cap one below the cores
+killed (1 failed, 0 cancelled): cap at two
+killed (1 failed, 0 cancelled): max instead of min
+killed (2 failed, 0 cancelled): regex not anchored
+SURVIVED: regex allows a sign
+killed (2 failed, 0 cancelled): zero allowed
+killed (2 failed, 0 cancelled): no minimum
+killed (2 failed, 0 cancelled): regex allows a decimal point
+killed (2 failed, 0 cancelled): error names the wrong variable
+killed (2 failed, 0 cancelled): error names nothing
+killed (2 failed, 0 cancelled): plain Error, not ConfigError
+-- cluster-main.mts: start and restart
+killed (7 failed, 0 cancelled): one worker too many
+killed (6 failed, 1 cancelled, 30 s limit): one worker too few
+killed (3 failed, 0 cancelled): always one worker
+killed (5 failed, 1 cancelled, 30 s limit): exit listener never added
+killed (2 failed, 0 cancelled): no start log
+killed (1 failed, 0 cancelled): start log without the pid
+killed (2 failed, 0 cancelled): restart immediately, no delay
+killed (1 failed, 0 cancelled): restart with the wrong delay
+killed (1 failed, 0 cancelled): restart delay doubled
+killed (2 failed, 1 cancelled, 30 s limit): no restart ever
+killed (3 failed, 0 cancelled): restart starts two workers
+killed (1 failed, 0 cancelled): restart ignores stop
+SURVIVED: pending restart not forgotten
+killed (1 failed, 0 cancelled): restart not tracked
+killed (1 failed, 0 cancelled): planned exit restarted
+killed (1 failed, 0 cancelled): no log for a planned exit
+killed (1 failed, 0 cancelled): exit log at info
+killed (1 failed, 0 cancelled): exit log without restartInMs
+killed (1 failed, 0 cancelled): exit log without the pid
+killed (1 failed, 0 cancelled): exit log without the signal
+killed (1 failed, 0 cancelled): exit log with the id as pid
+killed (1 failed, 0 cancelled): planned flag always false
+killed (5 failed, 1 cancelled, 30 s limit): planned flag always true
+killed (2 failed, 0 cancelled): code hidden from the policy
+killed (1 failed, 0 cancelled): injected clock ignored
+SURVIVED: clock frozen at 0
+-- cluster-main.mts: give up and stop
+killed (3 failed, 1 cancelled, 30 s limit): give-up not reported
+killed (2 failed, 0 cancelled): give-up always reports a crash loop
+killed (2 failed, 0 cancelled): give-up reported twice
+SURVIVED: give-up reported before stop
+killed (1 failed, 0 cancelled): give-up does not stop
+killed (3 failed, 0 cancelled): give-up log removed
+killed (1 failed, 0 cancelled): give-up log at warn
+killed (1 failed, 0 cancelled): give-up log without the reason
+killed (1 failed, 0 cancelled): stop does not set the flag
+killed (1 failed, 0 cancelled): stop does not cancel timers
+SURVIVED: stop does not clear the set
+killed (2 failed, 0 cancelled): stop keeps the listener
+killed (2 failed, 0 cancelled): stop removes the wrong event
+SURVIVED: exit handler ignores the flag
+SURVIVED: default timer never cancelled
+killed (1 failed, 0 cancelled): default timer in seconds
+killed (1 failed, 0 cancelled): default timer ignores the delay
+-- cluster-main.mts: a timer that outlives the primary
+killed (exit 124): interval never cleared
+SURVIVED: interval, unref'd
+-- the crasher fixture and the real cluster
+killed (0 failed, 1 cancelled, 30 s limit): crasher never exits
+killed (1 failed, 0 cancelled): crasher exits 0
+killed (1 failed, 0 cancelled): crasher exits 2
+SURVIVED: crasher exit code ignored
+killed (1 failed, 0 cancelled): real test: wrong fixture mode
+killed (1 failed, 0 cancelled): real test: no restarts allowed
+killed (0 failed, 1 cancelled, 30 s limit): real test: window of 0 ms
+-- hang: what t.after() is for
+killed (0 failed, 1 cancelled, 30 s limit): crasher never exits, cleanup kept
+killed (exit 124, 30 s limit): crasher never exits, cleanup removed
+killed (exit 124): interval in the primary, cleanup kept
+-- worker-main.mts (only the configuration error is tested; the rest is the demo's)
+killed (1 failed, 0 cancelled): config error exits 1
+killed (1 failed, 0 cancelled): config error exits 0
+killed (1 failed, 0 cancelled): config error to stdout
+killed (1 failed, 0 cancelled): config error prints the value
+killed (1 failed, 0 cancelled): config error silent
+killed (1 failed, 0 cancelled): config error without exit
+SURVIVED: config error: not-ConfigError guard removed
+SURVIVED: config read from a fixed object
+SURVIVED: process handlers not installed
+SURVIVED: crash log without who
+SURVIVED: worker log without who (no worker, no pid)
+SURVIVED: who without the pid
+SURVIVED: who without the worker id
+SURVIVED: who with the primary pid
+SURVIVED: log level ignored
+SURVIVED: order stored line removed
+SURVIVED: store dir ignored
+SURVIVED: body limit ignored
+SURVIVED: export reads the wrong file
+SURVIVED: listens on the next port
+SURVIVED: no listening line
+SURVIVED: listening line shows the secret
+SURVIVED: server never started (no listen)
+-- serve-cluster.mts
+killed (1 failed, 0 cancelled): default two workers
+SURVIVED: no cap
+killed (1 failed, 0 cancelled): environment beats the flag
+killed (1 failed, 0 cancelled): flag ignored
+killed (1 failed, 0 cancelled): environment ignored
+killed (1 failed, 0 cancelled): bad WORKERS exits 1
+killed (1 failed, 0 cancelled): bad WORKERS silent
+killed (1 failed, 0 cancelled): bad WORKERS rethrown
+killed (1 failed, 0 cancelled): bad WORKERS ignored (one worker)
+killed (1 failed, 0 cancelled): give-up always exits 1
+SURVIVED: give-up always exits 2
+killed (1 failed, 0 cancelled): give-up inverted
+killed (1 failed, 0 cancelled): give-up exits 0
+killed (1 failed, 0 cancelled): give-up does not exit (the primary hangs)
+SURVIVED: primary log without role
+SURVIVED: primary handlers not installed
+killed (1 failed, 0 cancelled): workers run in the primary too
+SURVIVED: policy: no restarts
+SURVIVED: policy: 1000 restarts
+SURVIVED: policy: window of 1 ms
+SURVIVED: policy: backoff 0
+SURVIVED: policy: backoff 10 s
+killed (1 failed, 0 cancelled): worker gets the wrong env
+-- load.mts
+killed (1 failed, 0 cancelled): rank rounded down
+killed (1 failed, 0 cancelled): rank rounded to nearest
+killed (2 failed, 0 cancelled): rank one too high
+killed (2 failed, 0 cancelled): p as a fraction of ten
+killed (1 failed, 0 cancelled): rank not clamped to 1
+killed (1 failed, 0 cancelled): empty input not checked
+killed (1 failed, 0 cancelled): empty input throws TypeError
+killed (1 failed, 0 cancelled): empty input returns NaN
+killed (1 failed, 0 cancelled): last sample never reachable
+killed (1 failed, 0 cancelled): percentile of the unsorted order
+killed (1 failed, 0 cancelled): sorted descending
+killed (1 failed, 0 cancelled): one request too many
+killed (1 failed, 0 cancelled): one request too few
+killed (exit 124, 30 s limit): requests not counted
+killed (1 failed, 0 cancelled): concurrency ignored
+killed (1 failed, 0 cancelled): concurrency doubled
+killed (1 failed, 0 cancelled): lanes not awaited
+killed (1 failed, 0 cancelled): bad status not counted
+killed (1 failed, 0 cancelled): good status counted as failure
+killed (1 failed, 0 cancelled): thrown request not counted
+SURVIVED: body never read
+killed (1 failed, 0 cancelled): failed requests not timed
+SURVIVED: time includes the whole run
+killed (1 failed, 0 cancelled): throughput inverted
+killed (1 failed, 0 cancelled): throughput in requests per millisecond
+killed (1 failed, 0 cancelled): requests reported wrongly
+SURVIVED: p50 reported as p95
+SURVIVED: p99 reported as the maximum
+killed (1 failed, 0 cancelled): no rounding
+killed (1 failed, 0 cancelled): main guard removed (the import runs the CLI)
+SURVIVED: CLI: default requests 1
+SURVIVED: CLI: usage error exits 1
+SURVIVED: CLI: no usage check
+mutants: 185, killed: 143, survived: 42
+  survivor: regex allows a sign
+  survivor: pending restart not forgotten
+  survivor: clock frozen at 0
+  survivor: give-up reported before stop
+  survivor: stop does not clear the set
+  survivor: exit handler ignores the flag
+  survivor: default timer never cancelled
+  survivor: interval, unref'd
+  survivor: crasher exit code ignored
+  survivor: config error: not-ConfigError guard removed
+  survivor: config read from a fixed object
+  survivor: process handlers not installed
+  survivor: crash log without who
+  survivor: worker log without who (no worker, no pid)
+  survivor: who without the pid
+  survivor: who without the worker id
+  survivor: who with the primary pid
+  survivor: log level ignored
+  survivor: order stored line removed
+  survivor: store dir ignored
+  survivor: body limit ignored
+  survivor: export reads the wrong file
+  survivor: listens on the next port
+  survivor: no listening line
+  survivor: listening line shows the secret
+  survivor: server never started (no listen)
+  survivor: no cap
+  survivor: give-up always exits 2
+  survivor: primary log without role
+  survivor: primary handlers not installed
+  survivor: policy: no restarts
+  survivor: policy: 1000 restarts
+  survivor: policy: window of 1 ms
+  survivor: policy: backoff 0
+  survivor: policy: backoff 10 s
+  survivor: body never read
+  survivor: time includes the whole run
+  survivor: p50 reported as p95
+  survivor: p99 reported as the maximum
+  survivor: CLI: default requests 1
+  survivor: CLI: usage error exits 1
+  survivor: CLI: no usage check
+runs that left a process behind (killed by pid): 0
+after restore: all ten files equal the originals
+processes left now: 0

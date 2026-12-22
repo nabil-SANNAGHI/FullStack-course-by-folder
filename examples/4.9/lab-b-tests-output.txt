@@ -1,0 +1,20 @@
+$ node --test server/test/restart-policy.test.mts \
+    server/test/cluster-main.test.mts \
+    server/test/serve-cluster.test.mts server/test/load.test.mts
+✔ the worker count defaults to one, is capped and rejects bad text
+✔ a crash restarts the worker after the delay, not before
+✔ a crash loop ends in onGiveUp and no more forks
+✔ EXIT_CONFIG and a planned exit are never restarted
+✔ stop cancels a pending restart and removes the listener
+✔ a real cluster of crashers gives up
+✔ percentile is the nearest rank; no samples is an error
+✔ a run makes every request and counts failures
+✔ the delay doubles and the fourth crash gives up
+✔ a crash leaves the window one millisecond before the window length
+✔ a planned exit is left alone and not counted
+✔ EXIT_CONFIG gives up at once and leaves the budget untouched
+✔ a worker with a bad configuration: the primary exits 2
+✔ a bad WORKERS is rejected before any worker starts
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
