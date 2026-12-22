@@ -1,0 +1,5 @@
+$ node examples/4.9/ipc-alive.mts
+plain: after 500 ms -> 0 (connected false)
+listen: after 500 ms -> still alive (connected true)
+listen: 'disconnect' event, connected false
+listen: after disconnect() -> exit code 0

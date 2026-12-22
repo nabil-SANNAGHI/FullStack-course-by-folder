@@ -10190,3 +10190,13 @@ Decisions:
 9. Open items inherited from the 4.8 review and kept as "not run": `fs.writeSync(1, ...)` in a
    worker thread, concurrent appends and compaction from several processes, container log
    collectors, Windows and macOS, Node.js 26.15.1, `NODE_CLUSTER_SCHED_POLICY`, `sendHandle`.
+
+## 2026-12-22 Section 4.9.5 (plan against run)
+
+- The plan lead "a `Buffer` arrived as a `Uint8Array` under `'advanced'`" was not
+  reproduced: `examples/4.9/ipc-modes.mts` showed `Buffer.isBuffer` true in the child
+  and in the parent (child to parent), constructor name `Buffer`. The docs list Buffer.
+  The book reports the run only and takes no side beyond it.
+- `process.disconnect` is optional in `@types/node` like `process.send`; the examples
+  call `process.disconnect?.()` after the guard on `process.send` (narrowing does not
+  survive into the next statement of a callback for the other method).

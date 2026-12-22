@@ -1,0 +1,6 @@
+advanced_serialization:
+This is generally more powerful and supports more built-in JavaScript object types,
+    such as BigInt, Map and Set, ArrayBuffer and TypedArray, Buffer, Error, RegExp
+    etc.
+process.send:
+If Node.js was not spawned with an IPC channel, process.send will be undefined.

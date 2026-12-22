@@ -1,0 +1,5 @@
+$ node examples/4.9/ipc-request-id.mts
+parent context: {"requestId":"req-42","tenantId":"acme"}
+child context at start: undefined
+child log: {"requestId":"req-42","msg":"summary started"}
+parent got: {"done":true,"requestId":"req-42"}

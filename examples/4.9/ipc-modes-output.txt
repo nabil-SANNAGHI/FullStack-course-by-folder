@@ -1,0 +1,7 @@
+$ node examples/4.9/ipc-modes.mts
+json: map=Object set=Object d=String n=null buf=Object (isBuffer false)
+json, back to the parent: Buffer false Object
+json with a BigInt: Do not know how to serialize a BigInt
+advanced: map=Map set=Set d=Date n=Number u=undefined buf=Buffer (isBuffer true)
+advanced, back to the parent: Buffer true Buffer
+advanced with a BigInt: BigInt
