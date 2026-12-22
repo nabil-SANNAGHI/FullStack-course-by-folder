@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # file: examples/4.7/lab-a-demo.sh
 # One-off demo of the Lab A server on port 3661. Run from the repository root; it
-# changes into acme-orders/.
+# changes into acme-orders/. From Chapter 4.8 on, serve.mts needs API_TOKEN (a fake
+# one is set below) and prints JSON log lines, so the stdout tail differs from the
+# saved lab-a-run-output.txt, which is the Chapter 4.7 state.
 cd "$(dirname "$0")/../../acme-orders" || exit 1
+export API_TOKEN=${API_TOKEN:-tok_fake1_abcdefghijklmnop}
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 PORT=3661
 echo '$ bash examples/4.7/lab-a-demo.sh'

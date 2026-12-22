@@ -37,4 +37,7 @@ console.log("cause kept", wrapped.cause === supplier);
 console.log("JSON plain", JSON.stringify(supplier));
 console.log("JSON AppError", JSON.stringify(wrapped));
 console.log("own names", Object.getOwnPropertyNames(wrapped).join(","));
+for (const key of ["message", "stack", "cause", "code"]) {
+  console.log(`${key} enumerable`, wrapped.propertyIsEnumerable(key));
+}
 console.log("TypeError:", (thrown[2] as Error).message);

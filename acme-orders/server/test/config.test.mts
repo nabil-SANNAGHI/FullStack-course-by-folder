@@ -79,7 +79,7 @@ test("describeConfig shows every setting except the secrets", () => {
   const shown = describeConfig(config);
   assert.deepEqual(Object.keys(shown), Object.keys(config));
   assert.equal(shown["PORT"], 3671);
-  for (const name of SECRET_NAMES) assert.equal(shown[name], "[hidden]");
+  for (const name of SECRET_NAMES) assert.equal(shown[name], "[redacted]");
   assert.ok(!JSON.stringify(shown).includes(TOKEN));
 });
 
@@ -89,6 +89,8 @@ test("a process variable beats a file value", () => {
   assert.equal(config.PORT, 5000); // the environment wins
   assert.equal(config.LOG_LEVEL, "debug"); // the file fills what the environment lacks
   assert.equal(config.API_TOKEN, TOKEN);
+  // a key that is present but undefined does not hide the file's value
+  assert.equal(loadConfig({ PORT: undefined }, file).PORT, 4000);
 });
 
 test("a secret has no default and a short one is refused", () => {

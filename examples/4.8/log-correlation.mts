@@ -12,10 +12,11 @@ const limit = () => AbortSignal.timeout(5000);
 const lines: string[] = [];
 const clock = () => new Date("2026-12-21T02:10:00.000Z");
 const base = createLogger({ sink: (line) => lines.push(line), clock });
-// The id is read per line from the context; no call site passes it.
+// The id is read per line from the context; no call site passes it, and a field of
+// the same name cannot replace it.
 const withId = (fields: Fields = {}): Fields => {
   const requestId = getContext()?.requestId;
-  return requestId === undefined ? fields : { requestId, ...fields };
+  return requestId === undefined ? fields : { ...fields, requestId };
 };
 const log = {
   info: (msg: string, f?: Fields) => base.info(msg, withId(f)),

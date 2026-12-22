@@ -45,7 +45,7 @@ console.log("5", bug.status, JSON.stringify({ error: { code: bug.code } }));
 try {
   loadConfig({ PORT: "" });
 } catch (error) {
-  console.log("6", (error as Error).message.split("\n")[0]);
+  console.log("6", (error as Error).message);
 }
 
 const url = "https://pay.acme.test/cb?token=abc123";

@@ -61,15 +61,25 @@ test("a line under the threshold is dropped before its fields are read", () => {
   assert.equal(reads, 1);
   assert.equal(log.isLevelEnabled("info"), false);
   assert.equal(log.isLevelEnabled("warn"), true);
+  const strict = capture({ level: "error" }); // warn ranks below error
+  strict.log.warn("w");
+  strict.log.error("e");
+  assert.deepEqual(strict.rows().map((row) => row.level), ["error"]);
 });
 
-test("the request id comes from the context, not from the caller", () => {
+test("the request id comes from the context; a field cannot replace it", () => {
   const { log, rows } = capture();
   log.info("outside");
-  withContext({ requestId: "r-1", tenantId: "t1" }, () => log.info("inside"));
-  const [outside, inside] = rows();
+  withContext({ requestId: "r-1", tenantId: "t1" }, () => {
+    log.info("inside");
+    log.info("forged", { requestId: "caller-9" });
+    log.child({ requestId: "child-9" }).info("forged by a child");
+  });
+  const [outside, inside, forged, byChild] = rows();
   assert.equal(at(outside, "requestId"), undefined);
   assert.equal(at(inside, "requestId"), "r-1");
+  assert.equal(at(forged, "requestId"), "r-1");
+  assert.equal(at(byChild, "requestId"), "r-1");
 });
 
 test("denied keys are redacted at any depth, in objects and arrays", () => {
@@ -103,6 +113,12 @@ test("an Error keeps name, message, code and a cause chain of three", () => {
   assert.equal(at(row, "err", "cause", "cause", "message"), "level 3");
   assert.equal("code" in (at(row, "err", "cause") as object), false);
   assert.equal(at(row, "err", "cause", "cause", "cause"), undefined);
+  // a cause that is not an Error is left out; the line is still written
+  log.error("odd", { err: new Error("top", { cause: "text" }) });
+  const odd = rows()[1];
+  assert.equal(at(odd, "err", "message"), "top");
+  assert.equal(at(odd, "err", "cause"), undefined);
+  assert.equal(at(odd, "logError"), undefined);
 });
 
 test("a cycle and a deep object are bounded; a shared object is not a cycle", () => {
@@ -132,7 +148,9 @@ test("a child adds its fields and keeps the parent's", () => {
   const { log, rows } = capture({ base: { service: "orders" } });
   log.child({ component: "store" }).child({ shard: 2 }).info("opened", { n: 1 });
   log.info("parent");
-  const [child, parent] = rows();
+  log.child({ n: 1 }).child({ n: 2 }).info("override");
+  const [child, parent, override] = rows();
+  assert.equal(at(override, "n"), 2); // the child's field beats its parent's
   assert.deepEqual(
     [at(child, "service"), at(child, "component"), at(child, "shard"), at(child, "n")],
     ["orders", "store", 2, 1],

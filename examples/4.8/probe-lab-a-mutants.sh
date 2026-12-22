@@ -63,23 +63,30 @@ run "timeout max one over" $CFG 'const HOUR_MS = 3_600_000;' 'const HOUR_MS = 3_
 run "names replaced by messages" $CFG 'String(issue.path[0])' 'issue.message'
 run "ConfigError carries the value" $CFG 'String(issue.path[0])' \
   '`${String(issue.path[0])}=${String(env[String(issue.path[0])])}`'
-run "file beats environment" $CFG '{ ...parseEnv(fileText), ...env }' \
-  '{ ...env, ...parseEnv(fileText) }'
-run "file ignored" $CFG '{ ...parseEnv(fileText), ...env }' '{ ...env }'
+MERGED='{ ...parseEnv(fileText), ...Object.fromEntries(set) }'
+run "file beats environment" $CFG "$MERGED" \
+  '{ ...Object.fromEntries(set), ...parseEnv(fileText) }'
+run "file ignored" $CFG "$MERGED" '{ ...Object.fromEntries(set) }'
 run "secret has a default" $CFG 'API_TOKEN: z.string().min(20),' \
   'API_TOKEN: z.string().min(20).default("x".repeat(20)),'
 run "secret minimum 1" $CFG 'z.string().min(20)' 'z.string().min(1)'
 run "secret minimum 19" $CFG 'z.string().min(20)' 'z.string().min(19)'
 run "LOG_LEVEL accepts any text" $CFG 'z.enum(["debug", "info", "warn", "error"])' \
   'z.string()'
+run "an undefined variable hides the file's value" $CFG \
+  '.filter(([, value]) => value !== undefined)' '.filter(() => true)'
+run "DATA_DIR may be empty" $CFG 'z.string().min(1).default(".dev-orders")' \
+  'z.string().default(".dev-orders")'
 run "schema strict about extra variables" $CFG 'z.object({' 'z.strictObject({'
-run "describeConfig shows secrets" $CFG 'secrets.includes(name) ? "[hidden]" : value' \
-  'value'
+run "describeConfig shows secrets" $CFG \
+  'secrets.includes(name) ? "[redacted]" : value' 'value'
 run "SECRET_NAMES empty" $CFG '["API_TOKEN"] as const' '[] as const'
 echo "-- logger.mts"
 run "level gate removed" $LOG \
   'if (!enabled(l)) return; // dropped before any field is read' ''
-run "level gate > not >=" $LOG 'LEVELS[l] >= LEVELS[level]' 'LEVELS[l] > LEVELS[level]'
+run "level gate > not >=" $LOG 'LEVELS[l] >= LEVELS[level]' \
+  'LEVELS[l] > LEVELS[level]'
+run "error ranks as warn" $LOG 'warn: 30, error: 40' 'warn: 30, error: 30'
 run "default level debug" $LOG 'level = "info"' 'level = "debug"'
 run "gate after the fields are read" $LOG \
   'if (!enabled(l)) return; // dropped before any field is read' \
@@ -87,6 +94,8 @@ run "gate after the fields are read" $LOG \
 run "isLevelEnabled always true" $LOG 'isLevelEnabled: enabled' \
   'isLevelEnabled: () => true'
 run "context lookup removed" $LOG 'getContext()?.requestId' 'undefined'
+run "a field beats the context's request id" $LOG \
+  '{ ...head, ...extra, ...ids, ...head }' '{ ...head, ...ids, ...extra, ...head }'
 run "redaction removed" $LOG 'redact({ ...base, ...fields }) as Fields' \
   '{ ...base, ...fields }'
 run "base fields not redacted" $LOG 'redact({ ...base, ...fields }) as Fields' \
@@ -114,38 +123,49 @@ run "depth cap 7 instead of 6" $LOG 'depth = 6' 'depth = 7'
 run "depth cap 5 instead of 6" $LOG 'depth = 6' 'depth = 5'
 run "cycle guard removed" $LOG 'if (seen.has(value)) return "[circular]";' ''
 run "shared object marked circular" $LOG 'seen.delete(value);' ''
-run "toJSON ignored" $LOG 'if ("toJSON" in value && typeof value.toJSON === "function") {' \
+run "toJSON ignored" $LOG \
+  'if ("toJSON" in value && typeof value.toJSON === "function") {' \
   'if (false) {'
 run "Error not serialized" $LOG \
   'if (Error.isError(value)) return redact(serializeError(value), depth, seen);' ''
 run "cause chain dropped" $LOG 'if (Error.isError(error.cause) && depth > 1) {' \
   'if (false) {'
-run "cause chain four deep" $LOG 'error.cause) && depth > 1' 'error.cause) && depth > 0'
+run "cause chain four deep" $LOG 'error.cause) && depth > 1' \
+  'error.cause) && depth > 0'
+run "a cause that is not an Error is followed" $LOG \
+  'Error.isError(error.cause) && depth > 1' 'error.cause !== undefined && depth > 1'
 run "code dropped" $LOG 'if ("code" in error) out.code = error.code;' ''
 run "stack dropped" $LOG 'if (error.stack !== undefined) out.stack = error.stack;' ''
 run "fallback line throws" $LOG \
   'line = JSON.stringify({ ...head, level: "error", logError: "unserializable" });' \
   'throw new Error("fallback");'
 run "fallback keeps the original level" $LOG 'level: "error", logError' 'logError'
-run "fields may override time, level, msg" $LOG '...extra, ...head }' '...extra }'
+run "fields may override time, level, msg" $LOG '...ids, ...head }' '...ids }'
 run "child drops the parent's fields" $LOG \
   'build(options, { ...base, ...fields }, pending)' 'build(options, fields, pending)'
+run "the parent's field beats the child's" $LOG \
+  'child: (fields) => build(options, { ...base, ...fields }, pending)' \
+  'child: (fields) => build(options, { ...fields, ...base }, pending)'
 run "child has its own pending set" $LOG \
   'build(options, { ...base, ...fields }, pending)' \
   'build(options, { ...base, ...fields }, new Set())'
 run "sink exception escapes" $LOG \
-  $'} catch {\n      // a broken sink must not break the request\n    }' $'} finally {\n    }'
+  $'} catch {\n      // a broken sink must not break the request\n    }' \
+  $'} finally {\n    }'
 run "sink rejection not caught" $LOG $'.catch(() => {})\n        .finally' '.finally'
 run "flush resolves at once" $LOG \
   'while (pending.size > 0) await Promise.all([...pending]);' ''
-run "flush waits once, no re-check" $LOG 'while (pending.size > 0)' 'if (pending.size > 0)'
+run "flush waits once, no re-check" $LOG 'while (pending.size > 0)' \
+  'if (pending.size > 0)'
 run "flush never resolves" $LOG 'await Promise.all([...pending]);' \
   'await new Promise(() => {});'
-run "finished writes never removed (hang)" $LOG '.finally(() => pending.delete(settled));' \
+run "finished writes never removed (hang)" $LOG \
+  '.finally(() => pending.delete(settled));' \
   '.finally(() => {});'
 run "stdoutSink without newline" $LOG '`${line}\n`' 'line'
 run "stdoutSink resolves before the callback" $LOG \
-  'out.write(`${line}\n`, () => resolve());' 'out.write(`${line}\n`, () => {}); resolve();'
+  'out.write(`${line}\n`, () => resolve());' \
+  'out.write(`${line}\n`, () => {}); resolve();'
 run "stdoutSink defaults to stderr" $LOG 'out: TextOut = process.stdout' \
   'out: TextOut = process.stderr'
 run "default clock is fixed" $LOG 'clock = () => new Date()' 'clock = () => new Date(0)'

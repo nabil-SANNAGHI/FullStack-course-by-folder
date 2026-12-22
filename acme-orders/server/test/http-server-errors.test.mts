@@ -109,6 +109,7 @@ test("an operational 400 is logged at warn with its code", limit, async (t) => {
     const res = await post(base, "{nope", headers);
     assert.equal(res.status, 400);
     assert.equal(res.headers.get("content-type"), "application/json");
+    assert.notEqual(res.headers.get("connection"), "close"); // only a 413 closes
     const row = rows.find((r) => r.msg === "request rejected");
     assert.equal(row?.level, "warn");
     assert.equal(row?.code, "BAD_JSON");
@@ -130,6 +131,15 @@ test("the access line has the request id, tenant and status", limit, async (t) =
     assert.equal(access?.tenantId, "t-9");
     assert.equal(access?.method, "POST");
     assert.equal(access?.status, 201);
+    // a missing tenant header, and one that is not a plain token, log as unknown
+    await fetch(`${base}/health`, { headers: { "x-request-id": "t-none" } });
+    const odd = { "x-request-id": "t-odd", "x-tenant-id": "has a space" };
+    await fetch(`${base}/health`, { headers: odd });
+    await until((all) => all.filter((r) => r.msg === "access").length === 3);
+    for (const id of ["t-none", "t-odd"]) {
+      const row = rows.find((r) => r.msg === "access" && r.requestId === id);
+      assert.equal(row?.tenantId, "unknown", id);
+    }
   });
 });
 
@@ -178,5 +188,30 @@ test("a client that resets mid-body gets no response", limit, async (t) => {
     assert.equal(row?.level, "info");
     assert.equal(row?.code, "ECONNRESET");
     assert.equal(rows.some((r) => r.level === "error"), false);
+  });
+});
+
+test("a client that leaves keeps its request id on the access line", limit, async (t) => {
+  const source = new Readable({ read() {} });
+  source.push('{"ref":"A"}\n'); // one line, then the stream never ends
+  await withServer(t, () => ({ exportLines: () => source }), async (env) => {
+    const head = (path: string, id: string, more = "") =>
+      `${path} HTTP/1.1\r\nHost: x\r\nx-request-id: ${id}\r\n${more}\r\n`;
+    // mid-body: 100 bytes announced, 6 sent
+    const body = net.connect(env.port, "127.0.0.1");
+    body.on("error", () => {});
+    const arrived = once(env.server, "request");
+    body.write(head("POST /orders", "gone-body", "Content-Length: 100\r\n") + '{"ref"');
+    await arrived;
+    body.resetAndDestroy();
+    // mid-export: the first line has arrived, the export goes on
+    const exp = net.connect(env.port, "127.0.0.1");
+    exp.on("error", () => {});
+    exp.write(head("GET /orders/export", "gone-export"));
+    await once(exp, "data");
+    exp.resetAndDestroy();
+    await env.until((all) => all.filter((r) => r.msg === "access").length === 2);
+    const ids = env.rows.filter((r) => r.msg === "access").map((r) => r.requestId);
+    assert.deepEqual(ids.sort(), ["gone-body", "gone-export"]);
   });
 });

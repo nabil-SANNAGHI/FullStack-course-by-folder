@@ -8,7 +8,8 @@ for name in env-parse env-load; do
     { echo "\$ node examples/4.8/$name.mts"
       timeout 60 node examples/4.8/$name.mts 2>&1; } > $out/$name-output$r.txt
   done
-  diff $out/$name-output.txt $out/$name-output-run1.txt && echo "$name: two runs identical"
+  diff $out/$name-output.txt $out/$name-output-run1.txt \
+    && echo "$name: two runs identical"
 done
 for r in "" "-run1"; do
   { echo '$ bash examples/4.8/env-flags.sh'

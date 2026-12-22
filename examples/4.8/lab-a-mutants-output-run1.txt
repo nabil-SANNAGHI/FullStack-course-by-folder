@@ -19,16 +19,20 @@ killed (1 failed, 0 cancelled): secret has a default
 killed (2 failed, 0 cancelled): secret minimum 1
 killed (1 failed, 0 cancelled): secret minimum 19
 killed (1 failed, 0 cancelled): LOG_LEVEL accepts any text
+killed (1 failed, 0 cancelled): an undefined variable hides the file's value
+SURVIVED: DATA_DIR may be empty
 killed (5 failed, 0 cancelled): schema strict about extra variables
 killed (1 failed, 0 cancelled): describeConfig shows secrets
 killed (1 failed, 0 cancelled): SECRET_NAMES empty
 -- logger.mts
 killed (1 failed, 0 cancelled): level gate removed
 killed (8 failed, 0 cancelled): level gate > not >=
+killed (1 failed, 0 cancelled): error ranks as warn
 killed (1 failed, 0 cancelled): default level debug
 killed (1 failed, 0 cancelled): gate after the fields are read
 killed (1 failed, 0 cancelled): isLevelEnabled always true
 killed (1 failed, 0 cancelled): context lookup removed
+killed (1 failed, 0 cancelled): a field beats the context's request id
 killed (3 failed, 0 cancelled): redaction removed
 killed (1 failed, 0 cancelled): base fields not redacted
 killed (1 failed, 0 cancelled): no authorization in the deny-list
@@ -49,12 +53,14 @@ killed (1 failed, 0 cancelled): toJSON ignored
 killed (1 failed, 0 cancelled): Error not serialized
 killed (1 failed, 0 cancelled): cause chain dropped
 killed (1 failed, 0 cancelled): cause chain four deep
+killed (1 failed, 0 cancelled): a cause that is not an Error is followed
 killed (1 failed, 0 cancelled): code dropped
 killed (1 failed, 0 cancelled): stack dropped
 killed (2 failed, 0 cancelled): fallback line throws
 killed (1 failed, 0 cancelled): fallback keeps the original level
 killed (1 failed, 0 cancelled): fields may override time, level, msg
 killed (1 failed, 0 cancelled): child drops the parent's fields
+killed (1 failed, 0 cancelled): the parent's field beats the child's
 killed (1 failed, 0 cancelled): child has its own pending set
 killed (1 failed, 0 cancelled): sink exception escapes
 killed (1 failed, 0 cancelled): sink rejection not caught
@@ -67,6 +73,6 @@ killed (1 failed, 0 cancelled): stdoutSink resolves before the callback
 SURVIVED: stdoutSink defaults to stderr
 SURVIVED: default clock is fixed
 SURVIVED: silentLogger prints to stderr
-mutants: 66, killed: 63, survived: 3
+mutants: 72, killed: 68, survived: 4
 after restore: both source files equal the originals
 test processes left: 0

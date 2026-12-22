@@ -40,11 +40,14 @@ export class ConfigError extends Error {
 
 // The environment beats a file: a variable already set is not overwritten by it
 // (Section 4.8.2). `fileText` is the content of a .env file, if the caller read one.
+// A key whose value is undefined counts as not set, so it does not hide the file's.
 export function loadConfig(
   env: Readonly<Record<string, string | undefined>>,
   fileText = "",
 ): Config {
-  const result = configSchema.safeParse({ ...parseEnv(fileText), ...env });
+  const set = Object.entries(env).filter(([, value]) => value !== undefined);
+  const merged = { ...parseEnv(fileText), ...Object.fromEntries(set) };
+  const result = configSchema.safeParse(merged);
   if (!result.success) {
     // An issue holds the rule and the path, not the value: only the path is used.
     throw new ConfigError(result.error.issues.map((issue) => String(issue.path[0])));
@@ -58,7 +61,7 @@ export function describeConfig(config: Config): Record<string, string | number> 
   return Object.fromEntries(
     Object.entries(config).map(([name, value]) => [
       name,
-      secrets.includes(name) ? "[hidden]" : value,
+      secrets.includes(name) ? "[redacted]" : value,
     ]),
   );
 }

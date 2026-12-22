@@ -97,7 +97,7 @@ function build(
       const requestId = getContext()?.requestId;
       const ids = requestId === undefined ? {} : { requestId };
       const extra = redact({ ...base, ...fields }) as Fields;
-      line = JSON.stringify({ ...head, ...ids, ...extra, ...head }); // head wins
+      line = JSON.stringify({ ...head, ...extra, ...ids, ...head }); // head, then ids win
     } catch {
       // never throw from a logger: write a fallback line instead
       line = JSON.stringify({ ...head, level: "error", logError: "unserializable" });

@@ -10087,3 +10087,48 @@ prints the script's run as it was; a reader who runs it now gets a configuration
 (exit 2), so 4.7.11 needs a one-line note (for example "from Chapter 4.8 on, set
 `API_TOKEN`"); closed sections are not edited here, so the author or the 4.8 review
 decides. `npm test` 440, `node --test server/test/` 134 (re-run, acme-orders untouched).
+
+## Chapter 4.8 review fixes (2026-12-22)
+
+Review: `reviews/chapter-4.8.md` (20 findings). The "Needs author decision" items were
+delegated; each follows the review's recommendation.
+
+1. F-1: the `bindContext` on the `access` close listener stays and is now proved: a test
+   with raw sockets (a client that resets mid-body and one that leaves mid-export) fails
+   when the listener is unbound (mutant "access listener not bound" dies). The earlier
+   wording "not needed on Node 26.14.0" (4.8.12 and the 4.8.12 decision entry above) was
+   wrong for a client that leaves, and is corrected in the section.
+2. F-3: the request context wins over a caller's `requestId` field, and a child's field
+   beats its parent's (`{ ...head, ...extra, ...ids, ...head }`; the id follows the
+   fields). `log-correlation.mts` has the same rule; its saved output changed order.
+3. F-6: `serve.test.mts` (three spawn tests: exit 2 without values, a flag beats the
+   environment, `API_TOKEN` errors) runs `serve.mts` with `process.execPath`,
+   `NODE_OPTIONS` removed and a timeout. Counts: Lab A 18 tests (421 and 115), Lab B 23
+   tests, `npm test` 444, `node --test server/test/` 138.
+4. F-5: mutants (3) to (9) are killed by assertions in existing tests; (1), (10) and (11)
+   stay as disclosed survivors. Lab A: 72 mutants, 4 survive; Lab B: 84, 11 survive.
+5. F-7: `loadConfig` skips `undefined` environment values (they count as unset).
+6. F-8: `API_TOKEN` stays required (it keeps the redaction demo real) and both labs say
+   so. `describeConfig` prints `[redacted]`, the same marker as the logger.
+7. F-2: Section 4.7.11 is not re-run. It prints the Chapter 4.7 files from
+   `examples/4.7/chapter-state/` (snapshots of the 4.7 closing state, taken from commit
+   8de3df9) and carries a note about `API_TOKEN`; `examples/4.7/lab-a-demo.sh` sets a fake
+   one. The saved 4.7 run output is kept as it was.
+8. F-12: Sections 4.8.1 to 4.8.4 are hand-written (no template, no builder). Their blocks
+   were checked once by a script, now saved as `examples/4.8/check-blocks.mjs` with its
+   output `check-blocks-output.txt`; it covers all 16 sections.
+9. F-4: the claim that a failure inside one request never reaches the process handlers
+   was false; `examples/4.8/request-throw.mts` shows an awaited route answered by
+   `handleError` and a timer's throw reaching the handler.
+10. F-15: each interview note is 100 to 116 words, with the follow-up, a trade-off and a
+    failure mode; "not run" hedges are in the not-verified list. Prose: 6,974 words.
+11. F-11: glossary rows were moved into order; `supervisor` is defined in 4.8.10.
+
+Consequences for Chapter 4.9: the review's list ("Consequences for Chapter 4.9") stands,
+with F-1 and F-3 now fixed. Baselines are 444 and 138; the only port opened is 3671
+(`lab-b-demo.sh`), so 4.9 takes 3681 onward and free-checks it. A worker thread has an
+empty `AsyncLocalStorage`, so its lines carry no `requestId` unless the id travels in
+the message; `installProcessHandlers` covers the main thread only and the `writeSync`
+crash logger is a main-thread pattern (not run in a worker); a per-worker logger needs
+its own `flush()`. 4.11 calls `flush()` at shutdown. Quote the templates, not the
+generated sections.

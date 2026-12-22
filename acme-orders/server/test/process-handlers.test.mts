@@ -11,21 +11,26 @@ import { EXIT_FAILURE, installProcessHandlers } from "../src/process-handlers.mt
 function setup() {
   const lines: string[] = [];
   const exits: number[] = [];
+  const loggedAtExit: number[] = []; // lines already written when exit was called
   const target = new EventEmitter();
   const log = createLogger({ sink: (line) => void lines.push(line) });
   const dispose = installProcessHandlers({
     log,
     target,
-    exit: (code) => void exits.push(code),
+    exit: (code) => {
+      exits.push(code);
+      loggedAtExit.push(lines.length);
+    },
   });
   const rows = () => lines.map((line) => JSON.parse(line) as Fields);
-  return { target, exits, rows, dispose };
+  return { target, exits, loggedAtExit, rows, dispose };
 }
 
 test("an uncaught exception is logged once and exits 1", () => {
-  const { target, exits, rows } = setup();
+  const { target, exits, loggedAtExit, rows } = setup();
   target.emit("uncaughtException", new Error("boom in timer"), "uncaughtException");
   assert.deepEqual(exits, [EXIT_FAILURE]);
+  assert.deepEqual(loggedAtExit, [1]); // the line is written before the exit
   const [row, ...rest] = rows();
   assert.equal(rest.length, 0);
   assert.equal(row?.level, "error");

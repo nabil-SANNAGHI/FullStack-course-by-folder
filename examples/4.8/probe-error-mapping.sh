@@ -15,7 +15,8 @@ diff $out/error-mapping-output.txt $out/error-mapping-output-run1.txt \
 for r in "" "-run1"; do
   { echo "tsc $(npx tsc -v)"
     echo '$ npx tsc -p examples/4.8/broken/tsconfig.json'
-    timeout 120 npx tsc -p examples/4.8/broken/tsconfig.json 2>&1 | fold -s -w 88 | sed "s/ *$//"
+    timeout 120 npx tsc -p examples/4.8/broken/tsconfig.json 2>&1 \
+      | fold -s -w 88 | sed "s/ *$//"
     echo "exit ${PIPESTATUS[0]} (lines wrapped at 88 for print)"
   } > $out/error-mapping-tsc$r.txt
 done

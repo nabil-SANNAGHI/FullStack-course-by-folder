@@ -1,22 +1,2 @@
 $ for i in $(seq 1 10); do node --test server/test/; done \
     | grep -E '^ℹ (pass|fail) '
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0
-ℹ pass 134
-ℹ fail 0

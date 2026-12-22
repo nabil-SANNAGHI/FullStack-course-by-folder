@@ -65,7 +65,9 @@ function build(templatePath) {
   }
   const text = out.join("\n");
   for (const [n, l] of text.split("\n").entries()) {
-    if (l.length > 90) throw new Error(`${templatePath}: line ${n + 1} is too long: ${l}`);
+    if (l.length > 90) {
+      throw new Error(`${templatePath}: line ${n + 1} is too long: ${l}`);
+    }
   }
   return text;
 }

@@ -21,7 +21,7 @@ killed (1 failed, 1 cancelled): ECONNRESET not a leaving code
 killed (1 failed, 0 cancelled): EPIPE not a leaving code
 killed (1 failed, 1 cancelled): premature close not a leaving code
 killed (1 failed, 0 cancelled): ABORT_ERR not a leaving code
-killed (2 failed, 1 cancelled): client left not flagged
+killed (3 failed, 1 cancelled): client left not flagged
 killed (2 failed, 0 cancelled): client left logged at error
 killed (2 failed, 0 cancelled): client left logged at warn
 killed (0 failed, 2 cancelled): client left not logged
@@ -34,30 +34,36 @@ killed (1 failed, 0 cancelled): 4xx logged at error
 killed (1 failed, 0 cancelled): 4xx not logged
 killed (1 failed, 0 cancelled): 4xx log without the status
 SURVIVED: headers-sent check removed
+SURVIVED: headers-sent: end, not destroy
 killed (1 failed, 0 cancelled): 413 does not close the connection
+killed (1 failed, 0 cancelled): every 4xx closes the connection
 killed (1 failed, 0 cancelled): content type dropped
 -- http-server.mts
-killed (0 failed, 1 cancelled): no access line
-SURVIVED: access listener not bound
-SURVIVED: access line on finish, not close
+killed (0 failed, 2 cancelled): no access line
+killed (1 failed, 0 cancelled): access listener not bound
+killed (0 failed, 1 cancelled): access line on finish, not close
 killed (1 failed, 0 cancelled): access line without status
 killed (2 failed, 0 cancelled): tenant not on the lines
+killed (1 failed, 0 cancelled): tenant default is none
+killed (1 failed, 0 cancelled): tenant header not checked
 killed (hung, ended by timeout, exit 124): route errors dropped
 killed (1 failed, 0 cancelled): handleError given the root logger
-killed (2 failed, 3 cancelled): logger option ignored
+killed (hung, ended by timeout, exit 124): logger option ignored
 SURVIVED: default logger writes to stdout
+SURVIVED: body limit default one over
 killed (1 failed, 0 cancelled): request id bound 65
 killed (1 failed, 0 cancelled): request id bound removed
 killed (1 failed, 0 cancelled): request id bound 63
 killed (3 failed, 0 cancelled): request id not echoed
-killed (6 failed, 0 cancelled): request id always generated
-killed (1 failed, 0 cancelled): request id with a space allowed
+killed (7 failed, 0 cancelled): request id always generated
+killed (2 failed, 0 cancelled): request id with a space allowed
 -- process-handlers.mts
 killed (2 failed, 0 cancelled): exit code 0
 killed (2 failed, 0 cancelled): exit code 2
 killed (1 failed, 0 cancelled): no double-log guard
 killed (1 failed, 0 cancelled): dying never set
 killed (3 failed, 0 cancelled): failure not logged
+killed (1 failed, 0 cancelled): exit before the log line
 killed (1 failed, 0 cancelled): failure logged at warn
 killed (2 failed, 0 cancelled): failure logged without the error
 killed (1 failed, 0 cancelled): origin not kept
@@ -72,13 +78,13 @@ killed (1 failed, 0 cancelled): dispose leaves the exception listener
 killed (2 failed, 0 cancelled): warning listener not installed
 SURVIVED: default exit does nothing
 SURVIVED: default target is a new emitter
-SURVIVED: EXIT_CONFIG 3
+killed (3 failed, 0 cancelled): EXIT_CONFIG 3
 -- serve.mts
-SURVIVED: exit 1 on a bad configuration
-SURVIVED: bad configuration: no exit
-SURVIVED: environment beats the flag
+killed (3 failed, 0 cancelled): exit 1 on a bad configuration
+killed (3 failed, 0 cancelled): bad configuration: exit 0
+killed (1 failed, 0 cancelled): environment beats the flag
 SURVIVED: handlers not installed
 SURVIVED: crash logger writes asynchronously
 SURVIVED: level from the configuration ignored
 SURVIVED: port from the configuration ignored
-mutants: 78, survivors: 15
+mutants: 84, survivors: 11

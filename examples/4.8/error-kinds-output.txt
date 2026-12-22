@@ -8,4 +8,8 @@ cause kept true
 JSON plain {}
 JSON AppError {"name":"AppError","code":"SUPPLIER_UNAVAILABLE","retryable":true}
 own names stack,message,cause,name,code,retryable
+message enumerable false
+stack enumerable false
+cause enumerable false
+code enumerable true
 TypeError: Cannot read properties of undefined (reading 'name')

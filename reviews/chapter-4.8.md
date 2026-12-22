@@ -563,3 +563,30 @@ about 140.
    4.7 fix pass; the budget allows it.
 9. **F-11, glossary reordering.** The reviewer did not touch `course/glossary.md`; the fix
    pass may move the eight rows (four from this chapter) to their places.
+
+## Resolution (2026-12-22)
+
+All 20 findings were worked: 20 fixed, none rejected, none deferred. Partial points, stated plainly: F-1's separate `close-context.mts` probe was not written (the test and the "access listener not bound" mutant are the evidence); F-5's survivors (1), (10) and (11) are disclosed, not killed. The needs-author items took the review's recommendations. Final counts: `npm test` 444 and `node --test server/test/` 138 (Lab A alone 421 and 115); the new and changed test files passed 10 runs idle and 10 under CPU load; prose 6,974 words for 4.8 (cap 7,000) and 6,981 for 4.7.
+
+| Finding | Status | Where | What changed |
+| --- | --- | --- | --- |
+| F-1 | fixed | `http-server-errors.test.mts`, 4.8.12, decisions.md | New test: a client that leaves mid-body or mid-export keeps its request id on the access line; the "not needed" wording is corrected. |
+| F-2 | fixed | 4.7.11, `lab-a-demo.sh`, GUIDE.md | One-sentence note in 4.7.11 (printed files are the 4.7 state, from `chapter-state/`); fake `API_TOKEN` in the 4.7 demo; GUIDE port 3671 and `API_TOKEN`. Saved 4.7 output kept. |
+| F-3 | fixed | `logger.mts`, `logger.test.mts`, 4.8.6, 4.8.11 | Context id beats a `requestId` field; a child beats its parent; tests for both. |
+| F-4 | fixed | 4.8.10, `request-throw.mts` | False sentence replaced; awaited route against timer, saved twice. |
+| F-5 | fixed | tests, both mutant scripts, 4.8.11, 4.8.12 | Survivors (3) to (9) killed by added assertions; (1), (10), (11) listed as survivors. Lab A 72 mutants, 4 survive; Lab B 84, 11 survive. |
+| F-6 | fixed | `serve.test.mts`, counts everywhere | Three spawn tests; 444 and 138; Lab B 23 tests. |
+| F-7 | fixed | `config.mts`, `config.test.mts` | `undefined` values skipped; one assertion. |
+| F-8 | fixed | 4.8.11, 4.8.12, `describeConfig` | `API_TOKEN` stays required, reason given; one marker, `[redacted]`. |
+| F-9 | fixed | 4.8.3, 4.8.10, 4.8.12, demo and probe scripts | Typable commands; "run from" sentences; explanations moved out of `$` lines. |
+| F-10 | fixed | quiz items 3, 6, 7; 4.8.15, 4.8.16 | Section pointer fixed; items reworded; quiz re-run twice. |
+| F-11 | fixed | 4.8.10, glossary | `supervisor` defined and listed; `log sink` row fixed; eight rows moved. |
+| F-12 | fixed | decisions.md, `check-blocks.mjs` | 4.8.1 to 4.8.4 recorded as hand-written; block checker saved with its output (0 problems). |
+| F-13 | fixed | `probe-docs.sh`, 4.8.9, 4.8.10, 4.8.16 | Missing docs sentences saved twice; "no saved fetch" statements dropped. |
+| F-14 | fixed | 4.8.2, 4.8.3, 4.8.7 | Cuts disclosed; `describeConfig` sentences added. |
+| F-15 | fixed | `key-template.md`, 4.8.16 | Notes of 100 to 116 words each; hedges moved to the not-verified list. |
+| F-16 | fixed | 4.8.2, 4.8.4, 4.8.5, 4.8.6, 4.8.9 | Trade-off sentences and one-line mistakes. |
+| F-17 | fixed | 4.8.13, `clinic.mts` | Function-level excerpts in file order; fixes shown; case 2 runs the descriptor line. |
+| F-18 | fixed | 4.8.16, glossary | "Sampled" wording. |
+| F-19 | fixed | `probe-*.sh`, `build-key.mjs` | Lines over 90 wrapped. |
+| F-20 | fixed | 4.8.5, 4.8.9, 4.8.10, 4.8.11, 4.8.1, 4.8.4 | Nits (a) to (g) applied; (f) and (g) needed no change. |

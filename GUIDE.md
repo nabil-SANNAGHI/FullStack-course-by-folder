@@ -164,7 +164,7 @@ npm test                    # all tests (node:test through tsx)
 npm run test:compiled       # the same tests with the React Compiler enabled
 npm run typecheck           # tsc for src/, web/ and web-next/ (needs web-next `npm ci`)
 npm run dev:web             # start the web app; open the URL Vite prints
-npm run dev:server          # start the order HTTP server on port 3661 (Chapter 4.7)
+npm run dev:server          # order HTTP server, port 3671; needs API_TOKEN (4.8.12)
 npm run build:web           # production build into web/dist/
 npm run build:web:profiling # production build with the React Profiler enabled
 npm run build:core          # bundle the core (src/index.mts) into dist/core/

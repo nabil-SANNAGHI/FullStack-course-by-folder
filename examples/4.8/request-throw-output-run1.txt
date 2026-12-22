@@ -1,0 +1,7 @@
+node v26.14.0
+$ node request-throw.mts
+route .catch saw: throw in the awaited route
+/awaited -> 500
+/timer -> 200
+process handler saw: uncaughtException | late throw
+exit 0

@@ -12,12 +12,16 @@ echo '$ bash examples/4.8/lab-b-demo.sh'
 if curl -s -m 2 -o /dev/null "$URL/health"; then echo "port $PORT is busy" >&2; exit 1; fi
 TMP=$(mktemp -d)
 FAKE=tok_fake1_not_a_real_secret
-echo '$ PORT=not-a-port node server/bin/serve.mts   (no API_TOKEN either)'
+echo '$ env -u API_TOKEN PORT=not-a-port node server/bin/serve.mts'
+echo '# API_TOKEN is missing too, so the error names both settings'
 env -u API_TOKEN PORT=not-a-port timeout 10 node server/bin/serve.mts 2>&1; echo "exit $?"
-echo '$ grep -c not-a-port (the value) in that output'
+echo '# the same start, counting output lines that hold the value not-a-port'
+echo '$ env -u API_TOKEN PORT=not-a-port node server/bin/serve.mts 2>&1 \'
+echo '    | grep -c not-a-port'
 env -u API_TOKEN PORT=not-a-port timeout 10 node server/bin/serve.mts 2>&1 \
   | grep -c not-a-port
-echo '$ API_TOKEN=... BODY_LIMIT_BYTES=200 node server/bin/serve.mts --port 3671'
+echo "\$ API_TOKEN=$FAKE BODY_LIMIT_BYTES=200 \\"
+echo '    node server/bin/serve.mts --port 3671'
 API_TOKEN=$FAKE BODY_LIMIT_BYTES=200 DATA_DIR="$TMP/orders" \
   node server/bin/serve.mts --port $PORT > "$TMP/stdout.txt" 2>&1 &
 PID=$!

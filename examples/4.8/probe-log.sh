@@ -16,8 +16,10 @@ for r in "" "-run1"; do
   { echo '$ npm view pino version'
     timeout 60 npm view pino version 2>&1
     echo '$ npm view pino readme | grep -o -E ...  (matched parts only)'
-    timeout 60 npm view pino readme 2>&1 | grep -o -E \
-      '"level":30,[^}]*"hostname"|child\(\{[^}]*\}\)|\[(Redaction|Child)[^]]*\]|run in a worker thread|over 5x faster'
+    pat='"level":30,[^}]*"hostname"|child\(\{[^}]*\}\)|\[(Redaction|Child)[^]]*\]'
+    pat+='|run in a worker thread|over 5x faster'
+    timeout 60 npm view pino readme 2>&1 | grep -o -E "$pat"
   } > $out/pino-readme-output$r.txt
 done
-diff $out/pino-readme-output.txt $out/pino-readme-output-run1.txt && echo "pino: identical"
+diff $out/pino-readme-output.txt $out/pino-readme-output-run1.txt \
+  && echo "pino: identical"

@@ -19,3 +19,28 @@ util.styleText | added v21.7.0, v20.12.0 | changed v26.1.0: Add support for
     non-op format. | changed v23.5.0, v22.13.0: styleText is now stable. | changed
     v22.8.0, v20.18.0: Respect isTTY and environment variables such as NO_COLOR,
     NODE_DISABLE_COLORS, and FORCE_COLOR.
+'uncaughtException' event | added v0.1.18 | changed v12.0.0, v10.17.0: Added the
+    `origin` argument.
+--unhandled-rejections | added v12.0.0, v10.17.0 | changed v15.0.0: Changed default
+    mode to `throw`. Previously, a warning was emitted.
+-- quoted sentences (text of the page, tags removed)
+uncaughtException | not safe to resume normal operation after 'uncaughtException'
+--no-warnings | the 'warning' event will still be emitted by the process object.
+exit event | Listener functions must only perform synchronous operations. The Node.js
+    process will exit immediately after calling the 'exit' event listeners causing any
+    additional work still queued in the event loop to be abandoned. In the following
+    example, for instance, the timeout will never occur
+exit code 7 | 7 Internal Exception Handler Run-Time Failure : There was an uncaught
+    exception, and the internal fatal exception handler function itself threw an error
+    while attempting to handle it. This can happen, for example, if an
+    'uncaughtException' or domain.on('error') handler throws an error.
+process.exit | even if there are still asynchronous operations pending that have not
+    yet completed fully, including I/O operations to process.stdout and process.stderr
+process I/O | Files: synchronous on Windows and POSIX TTYs (Terminals): asynchronous
+    on Windows, synchronous on POSIX Pipes (and sockets): synchronous on Windows,
+    asynchronous on POSIX
+process I/O | Synchronous writes block the event loop until the write has completed.
+console.error | Prints to stderr with newline.
+console | neither consistently synchronous like the browser APIs they resemble, nor
+    are they consistently asynchronous like all other Node.js streams.
+errors page: operational 0, programmer 0
