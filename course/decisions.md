@@ -10486,3 +10486,17 @@ Decisions:
   is mentioned only as added in v26.1.0 (no stability claimed).
 - `snapshot-signal.mts` reads `/proc/<pid>/status` (Linux only) for VmRSS and VmHWM and stops
   if a snapshot file passes 150 MiB.
+
+## Section 4.10.7 (2026-12-23)
+
+- The reader (examples/4.10/snapshot-reader.mts) is a standalone example; the lab's tested
+  `heap-summary.mts` (Section 4.10.12) is not created here. Rules: weak and shortcut edges
+  dropped, iterative dominators, retained size summed up the dominator tree, groups by
+  constructor name, string-like nodes masked as `(string)`, edge names printed only for
+  context and property edges. Pinned by a hand-built graph; DevTools' rules were not read.
+- Plan versus run: the first reader run counted 1004 `LeakedOrder` nodes (two closure and two code nodes
+  share the name); the reader now labels closures and code `name (type)`
+  and masks string-like nodes, giving 1000, 2000, 3000. Sizes of the 5,000-object table in
+  the plan were not re-quoted.
+- Not run (said or left out): DevTools views, `detachedness`, the weak-edge-counted,
+  string-leak and no-warm-up what-ifs (word budget; 4.10.12 may take one).

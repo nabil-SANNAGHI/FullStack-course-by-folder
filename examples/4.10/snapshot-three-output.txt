@@ -1,0 +1,12 @@
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-three.mts
+child exit status: 0
+snapshots written: 3
+LeakedOrder 1000 -> 2000 -> 3000
+Scratch 0 -> 0 -> 0
+retainer path, 6 links:
+  (root)
+  (GC roots) (element)
+  (Stack roots) (element)
+  Map (internal)
+  (array) (internal)
+  LeakedOrder (internal)

@@ -1,0 +1,8 @@
+$ node examples/4.10/snapshot-graph.mts
+name    count shallow retained
+A       1      10       15
+B       1      20       20
+C       1       5        5
+Shared  1     100      100
+W (weak edge only) in the table: false
+unknown layout: unknown snapshot layout

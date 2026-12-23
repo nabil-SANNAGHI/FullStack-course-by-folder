@@ -37,6 +37,9 @@ const ranges = {
   snapBytes: grab(both("snapshot-signal-samples"), /^file bytes (\d+)/),
   snapGap: grab(both("snapshot-signal-samples"), /^longest timer gap (\d+) ms/),
   snapRatio: grab(both("snapshot-signal-samples"), /^VmHWM after.* = ([\d.]+)/),
+  readShallow: grab(both("snapshot-three-samples"), /snapshot 3: shallow (\d+)/),
+  readRetained: grab(both("snapshot-three-samples"), /snapshot 3: shallow \d+ retained (\d+)/),
+  readMs: grab(both("snapshot-three-samples"), /summarised three files in (\d+) ms/),
   leakyLast: grab(both("gc-floor-samples"), /^\s+10\s+(?:\S+\s+){3}(\S+)$/),
 };
 
