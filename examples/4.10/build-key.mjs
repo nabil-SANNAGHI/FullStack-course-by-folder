@@ -9,7 +9,8 @@
 //   @@generated@@                 hidden line: generated, edit the template
 //   @@code <lang> <path>@@        the whole file
 //   @@text <path>@@               the whole saved output
-//   @@slice <path> <name>@@       one exercise's check, from its `$` line to `exit 0`
+//   @@slice <path> <name>@@       one exercise's check after `=== solutions`, from its
+//                                 `$` line to `exit 0`
 //   @@evidence@@ ... @@end@@      lines "path :: regex" (a `$ grep -E` block of the
 //                                 matching lines) or "path :: regex :: N" (a `$ sed -n`
 //                                 block of each hit and the N lines after it)
@@ -22,9 +23,11 @@ const fence = (lang, body) => `\`\`\`${lang}\n${body}\n\`\`\``;
 
 function slice(path, name) {
   const lines = read(path).split("\n");
+  const from = lines.indexOf("=== solutions");
   const start = lines.findIndex(
-    (l) => l.startsWith("$ ") && l.includes(`/ex-${name}/`),
+    (l, i) => i > from && l.startsWith("$ ") && l.includes(`/ex-${name}/`),
   );
+  if (from < 0) throw new Error("no '=== solutions' line");
   const end = lines.indexOf("exit 0", start);
   if (start < 0 || end < 0) throw new Error(`no slice for ${name}`);
   return lines.slice(start, end + 1).join("\n");

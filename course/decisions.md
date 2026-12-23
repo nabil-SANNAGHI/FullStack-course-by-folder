@@ -10678,3 +10678,13 @@ Decisions:
   12 `abort` listeners on an AbortSignal give 0 warnings. Item 9 reports extra live
   `Tracked` as a difference against the count taken before. Answers and interview
   notes for 4.10.16: `examples/4.10/quiz/README-key-notes.md`. No glossary rows.
+
+2026-12-23 (4.10.16): The Answer Key is built by `examples/4.10/build-key.mjs` from
+`key-template.md`; its `@@slice@@` directive now searches after the `=== solutions` line
+of `exercises-output.txt` (the file lists the six failing starters first, so the old
+search would have printed a starter and its failures). No nodejs.org diagnostics guide is
+linked in Further reading: this writer did not read them in full (earlier sections read
+two and cite them in text). The 134 exit code and the `rss` reason for a zero-filled
+`Buffer.alloc` stay flagged as arithmetic and inference. Interview note 1 uses the
+4.10.13 correction (`system / JSArrayBufferData`). 4.10.16 owns no glossary term.
+Chapter 4.10 status: written, awaiting review.
