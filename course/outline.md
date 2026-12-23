@@ -692,6 +692,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.10.15 Interview questions and self-check quiz (interview) -> 4.10.15-interview-quiz.md
   - 4.10.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.10.16-summary-answer-key.md
 - 4.11 Graceful Shutdown, Health Checks & Running in Containers
+  - 4.11.1 Why this matters, objectives and prerequisites -> 4.11.01-why-this-matters.md
+  - 4.11.2 Signals and exit codes: how a process is told to stop (core) -> 4.11.02-signals-exit-codes.md
+  - 4.11.3 Draining one HTTP server: `close`, idle, in-flight and kept-alive (core) -> 4.11.03-draining-http.md
+  - 4.11.4 The shutdown order, one timeout and a second signal (core) -> 4.11.04-shutdown-order.md
+  - 4.11.5 Stopping a tree: cluster workers and the restart policy (core) -> 4.11.05-stopping-cluster.md
+  - 4.11.6 Liveness, readiness and startup: what a probe may ask (core) -> 4.11.06-probes.md
+  - 4.11.7 PID 1, init processes and zombies (core) -> 4.11.07-pid1-init.md
+  - 4.11.8 Memory in a container: the heap flag, the limit and the OOM kill (core) -> 4.11.08-container-memory.md
+  - 4.11.9 The image and `HEALTHCHECK`: what the container says about itself (core) -> 4.11.09-image-healthcheck.md
+  - 4.11.10 Orchestrator probes and nested timeouts: what the platform adds (core) -> 4.11.10-orchestrator-timeouts.md
+  - 4.11.11 Guided lab A: the shutdown coordinator, the drain and the probes (guided lab) -> 4.11.11-lab-shutdown-probes.md
+  - 4.11.12 Guided lab B: one entry point, a cluster stop and a container (guided lab) -> 4.11.12-lab-entry-container.md
+  - 4.11.13 Common mistakes and debugging clinic (debugging clinic) -> 4.11.13-common-mistakes.md
+  - 4.11.14 Exercises (exercises) -> 4.11.14-exercises.md
+  - 4.11.15 Interview questions and self-check quiz (interview) -> 4.11.15-interview-quiz.md
+  - 4.11.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.11.16-summary-answer-key.md
 
 ## Part 05 — Express & NestJS (book/05-express-nestjs/)
 

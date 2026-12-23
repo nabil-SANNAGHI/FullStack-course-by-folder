@@ -10713,3 +10713,77 @@ Chapter 4.10 status: written, awaiting review.
   comments, refuses a token in the URL, and has two more mutants. The text says so.
 - **Counts.** Lab A 26 tests, Lab B 17; `npm test` 519, `node --test server/test/` 213. Mutants:
   Lab A 207/193/14, Lab B 254/212/42, exercises 103/99/4. Prose 6,649 words (cap 7,000).
+
+## Chapter 4.11 plan (2026-12-23)
+
+Plan: `course/plans/chapter-4.11.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; signals and exit codes; draining one HTTP server; the
+   shutdown order, one timeout and a second signal; stopping a cluster; liveness, readiness and
+   startup; PID 1, init and zombies; memory in a container; the image and `HEALTHCHECK`;
+   orchestrator probes and nested timeouts; lab A; lab B; clinic; exercises; interview and quiz;
+   summary and key). **Nine core sections** (the image and the orchestrator are two sections so
+   the Kubernetes caveat, YAML parsed and not run, does not leak into the all-run image section).
+   Budget **5,900** prose words (Part plan 6,400); answer-key prose **1,400** (hard stop 1,600);
+   1,100 under the 7,000 cap for the fix pass (4.9 and 4.10 fix passes added 700 and 660). All
+   sixteen sections are generated from templates with 4.10's scripts copied into `examples/4.11/`.
+2. **Docker runs.** The Part plan's open question is answered: a private `dockerd` (data root
+   `/tmp/dk311/data`, socket `/tmp/dk311/d.sock`, pidfile `/tmp/dk311/d.pid`) started in 4 s,
+   cgroup v1, 29.9.3; `--init`, `docker stop`, `HEALTHCHECK`, `--memory` OOM kill (137), an image
+   build and a container run of the lab server all worked (probe table D1 to D17 in the plan).
+   Each Docker-dependent writer re-probes first and says "not run" for what cannot start; a probe
+   starts the daemon only if none answers and stops **only the pid it started**. The sandbox's
+   TLS interception still needs 3.11.3's `acme-node-ca` base for `npm ci` inside a build.
+3. **Kubernetes cannot be verified here** (kubernetes.io, docs.docker.com, man7.org and
+   github.com answer 403): the probe YAML is shown, **parsed for syntax** (`yq`, PyYAML 6.0.3),
+   **not run and not schema-checked**; its field names are flagged "recalled, verify at the page"
+   in a `::: version` callout and the key's not-verified list; no kubernetes.io, docs.docker.com or
+   man7.org link is used.
+4. **Deviations from the Part plan's lab row**: no edit of `http-server.mts`, `serve.mts`,
+   `worker-main.mts`, `cluster-main.mts` or `serve-diag.mts` (printed in closed sections 4.7.11,
+   4.8.12, 4.9.12, 4.10.11; each says "no shutdown handling: see Chapter 4.11"); new
+   `src/shutdown/shutdown.mts`, `src/shutdown/shutdown-config.mts` (a second zod schema, as 4.10's
+   `loadDiagConfig`, because `config.test.mts` `deepEqual`s the whole `loadConfig` result),
+   `src/http/drain.mts`, `src/http/probes.mts` (`withProbes` wraps the server's `'request'`
+   listeners; the 4.7.11 `/health` stays as printed), `src/app/start-app.mts` (a **third copy** of
+   the wiring: `startWorker` returns nothing, so the server handle is lost; named cost),
+   `src/cluster/cluster-stop.mts` (beside `runPrimary`, which already returns `stop`),
+   `bin/serve-prod.mts` (one entry point: one process, or a cluster when `WORKERS` is set),
+   `server/Dockerfile`, `server/Dockerfile.dockerignore`, `server/deploy/pod.yaml`.
+5. **One shutdown path** serves a lone process, a cluster worker and `docker stop`; the primary
+   stops the restart policy first and then forwards SIGTERM to workers (to be confirmed by the
+   4.11.5 run against `worker.disconnect()`; if `disconnect()` loses fewer requests the design
+   changes, the tests do not). **One deadline for the whole shutdown**, one `AbortSignal`; the
+   readiness grace is a separate step before it; the nested-timeouts rule (grace period greater
+   than `preStop` plus `READINESS_GRACE_MS` plus `SHUTDOWN_TIMEOUT_MS` plus a margin) is a test
+   that reads the YAML and the config defaults.
+6. **Exit codes**: 0 clean, 1 failed or forced, 2 configuration (4.8.10's convention); 143 and
+   137 are what a shell, a supervisor or `docker inspect` reports, not what the service chooses.
+   Next.js's `process.exit(143)` after draining (read in `start-server.js`, `next` 16.4.6, not
+   run) is shown as the alternative and explains 3.11.3's 0.2 s and 143.
+7. **A liveness route never calls a dependency; the diagnostics endpoint is never a probe**
+   (4.10's consequence). `HEALTHCHECK` probes `/livez`; readiness belongs to the orchestrator.
+8. The image's heap flag is `--max-old-space-size-percentage=75` **as a measured example**; the
+   book teaches the arithmetic, the per-process multiplication in a cluster (to be run) and
+   "measure". 4.10's "+96 MiB" is that machine's: in containers the run showed +6 and +12 MiB
+   (observed, not explained).
+9. Docs against run, printed both ways: `constrainedMemory()` "0 if no constraint" against about
+   2^64 in a no-limit container; "available system memory" against the percentage taken from the
+   container limit; 4.10.2's exit 134 for a V8 heap OOM against 139 in a container (a lead).
+10. Obligations: 23 promises of closed chapters (58 "Chapter 4.11" hits in 1.9, 3.11, 4.1 to
+    4.10) are listed in the plan with the paying section; closed sections are not edited; the
+    Part plan's "Graceful shutdown and `next start`" item is decided: read once, not re-run.
+11. Test counts: baseline **519 and 213** (re-run 2026-12-23, git clean). Lab A 21 tests
+    (**540 and 234**), Lab B 16 (**556 and 250**). **Targets, not results**: no lab file was
+    written in the plan; the writers report the real counts.
+12. Mutants: about **225** across the labs (Lab A about 125, Lab B about 100) plus about 100 for
+    the exercises; the 4.10 lessons are binding: mutants generated by operator class, every
+    survivor listed with file, line, operator and reason, none predicted as "few", each survivor
+    reviewed, two identical runs, `hung` counted separately.
+13. Ports: **3689 to 3692 reserved** (all answered `000` to `curl`, as did 3671 and 3672): 3689 Lab
+    A demo, 3690 Lab B local wiring check, 3691 the container demo's published port, 3692 the
+    cluster demo; every other server listens on port 0.
+14. Glossary: **21 rows planned** (20 if `probe routes` merges into `readiness probe`); no
+    existing row is edited; `draining` says in its first clause that the stream event `'drain'`
+    (4.4.4) is a different thing.
