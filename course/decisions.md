@@ -10934,3 +10934,19 @@ Decisions:
 3. `.dockerignore` per-file form (`Dockerfile.dockerignore`) not taught here (word
    budget); 4.11.12 verifies it by the build. Dropped for 250 words: the `/readyz`
    comparison is one clause, "root user" mistake dropped (`USER node` is shown).
+
+2026-12-23 (Section 4.11.10, Kubernetes probe fields and nested timeouts)
+
+1. Standalone `examples/4.11/pod-probes.yaml` (not `acme-orders/server/deploy/pod.yaml`,
+   which stays with 4.11.12). Parsed with `yq` (python wrapper: prints strings quoted
+   unless `-r`) and PyYAML 6.0.3; syntax only. `preStop` uses the `exec` `sleep` form
+   (recalled as the long-standing one). All field names recalled, none verified.
+2. Plan wording corrected: the plan said the proxy's idle timeout must be longer than the
+   server's `keepAliveTimeout`. The widely cited rule is the reverse: the server's
+   `keepAliveTimeout` must exceed the proxy's idle timeout, or the server closes a
+   connection the proxy still reuses. Written that way, as a known rule, not run.
+3. `SHUTDOWN_TIMEOUT_MS` (10 000) and `READINESS_GRACE_MS` (5 000, the plan's
+   "Kubernetes-style" value; the default would be 0) are Lab A's planned values, not code
+   yet; the 8 s longest request is an assumption. The script takes the grace and preStop
+   numbers from the YAML via `yq`; Lab B's test is what ties YAML to real config.
+4. No Docker demo: the plan's entry has none (4.11.7 ran `docker stop -t`).

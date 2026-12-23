@@ -1,0 +1,28 @@
+# file: examples/4.11/pod-probes.yaml
+# Recalled Kubernetes field names; parsed for syntax only, never applied.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: acme-orders
+spec:
+  terminationGracePeriodSeconds: 30
+  containers:
+    - name: server
+      image: acme-orders:dev
+      startupProbe:
+        httpGet: { path: /livez, port: 3000 }
+        periodSeconds: 2
+        failureThreshold: 15
+      livenessProbe:
+        httpGet: { path: /livez, port: 3000 }
+        periodSeconds: 10
+        timeoutSeconds: 3
+        failureThreshold: 3
+      readinessProbe:
+        httpGet: { path: /readyz, port: 3000 }
+        periodSeconds: 5
+        failureThreshold: 2
+      lifecycle:
+        preStop:
+          exec:
+            command: ["sleep", "5"]
