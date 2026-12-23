@@ -1,0 +1,110 @@
+$ bash examples/4.11/probe-lab-b-mutants.sh
+baseline in the scratch copy: ℹ pass 21 ℹ fail 0  processes left: 0
+generated 119: skipped 4 (3 does not parse, 1 type position: no runtime effect)
+run 115: killed by the module's tests 83, killed only by the spawn tests 1, hung 14,
+    survived 17
+runs that left a process behind (killed by pid): 1 (start-app.mts:185 hung)
+by class (run: killed + hung / survived):
+  await              1    1 / 0
+  base               4    4 / 0
+  boolean            1    1 / 0
+  branch             3    3 / 0
+  cleanup            2    1 / 1
+  cmd                3    2 / 1
+  condition          3    3 / 0
+  count              3    3 / 0
+  deadline           4    3 / 1
+  env                5    5 / 0
+  equality           4    4 / 0
+  exit code          3    3 / 0
+  exit               1    1 / 0
+  grace              4    4 / 0
+  handlers           1    1 / 0
+  healthcheck        4    1 / 3
+  ignore             5    5 / 0
+  install            1    1 / 0
+  keep-alive         2    2 / 0
+  layout             3    3 / 0
+  logging            4    4 / 0
+  number             9    6 / 3
+  option             3    3 / 0
+  order              3    3 / 0
+  probe              3    1 / 2
+  ready              2    1 / 1
+  resolve            2    2 / 0
+  resources          1    0 / 1
+  return             3    2 / 1
+  signal             3    3 / 0
+  statement deleted  2    2 / 0
+  statements swapped 2    0 / 2
+  step               8    8 / 0
+  string             6    5 / 1
+  user               2    2 / 0
+  workers            5    5 / 0
+by file:
+  Dockerfile               19   15 / 4
+  Dockerfile.dockerignore  5    5 / 0
+  cluster-stop.mts         26   23 / 3
+  pod.yaml                 8    5 / 3
+  serve-prod.mts           21   18 / 3
+  start-app.mts            36   32 / 4
+hung (still running at the 20 s limit, ended by timeout): exit 124 x 14; 137 would
+    mean the -k kill was needed
+survivors (17), file:line, class, change, reason:
+  start-app.mts:64 return: return undefined => return
+      Equivalent: attempt() gives undefined either way; a bare return is
+      undefined.
+  start-app.mts:115 number: 1_000_000 => 1000001
+      Equivalent: the interval only keeps the process alive; no test can see its
+      period.
+  start-app.mts:176 statements swapped: clearInterval(held); => exit(code);
+      Equivalent in effect: both statements still run; the real exit ends the
+      process, the recorder returns.
+  cluster-stop.mts:72 statements swapped: waiting.clear(); => finished.resolve();
+      Equivalent: both calls are synchronous and the awaiting code resumes after
+      the callback.
+  serve-prod.mts:53 number: 60_000 => 60001
+      Equivalent: a restart window of 60 s against 60.001 s; no test runs a
+      crash loop through serve-prod (Section 4.9.12 tests the policy).
+  serve-prod.mts:61 number: 1_000 => 999
+      Equivalent for a test: a slack one millisecond shorter; seeing it needs a
+      timed SIGKILL of a worker that ignores SIGTERM.
+  serve-prod.mts:75 string: "not a clean stop" => "not a clean stopX"
+      Untested text: the message of the failed step is only logged; no test
+      reads it.
+  start-app.mts:105 ready: const port = await listen( => health.markReady();   const
+      port = await listen(
+      Equivalent: startApp returns after listen resolves, a failing listen
+      rejects before anyone holds health, and no request can arrive while the
+      port is unbound.
+  cluster-stop.mts:74 deadline: }, timeoutMs); => }, timeoutMs * 2);
+      A gap: no test asserts a duration (a rule of these tests) and a deadline
+      twice as long still fires. A fake timer option, as createShutdown has,
+      would let a test see the delay.
+  cluster-stop.mts:72 cleanup: waiting.clear(); => (deleted)
+      Equivalent: the exit listener is removed right after the deadline, before
+      another exit event can arrive, and waiting is not read again.
+  Dockerfile:28 cmd: percentage=75 => percentage=100
+      By design: 75 is a measured example (Section 4.11.8), not a rule, and a
+      test that pinned it would turn it into one.
+  Dockerfile:24 healthcheck: --interval=10s => --interval=11s
+      A constant no test pins: the value depends on the service (Section
+      4.11.9); the test pins the route and the exec form.
+  Dockerfile:24 healthcheck: --timeout=3s => --timeout=4s
+      A constant no test pins: the value depends on the service (Section
+      4.11.9).
+  Dockerfile:24 healthcheck: --retries=3 => --retries=4
+      A constant no test pins: the value depends on the service (Section
+      4.11.9).
+  pod.yaml:38 probe: periodSeconds: 5 => periodSeconds: 6
+      A constant no test pins; Section 4.11.10's arithmetic, not a test, says
+      how to choose it.
+  pod.yaml:30 probe: failureThreshold: 15 => failureThreshold: 16
+      A constant no test pins: the startup budget (period times threshold) is
+      not checked.
+  pod.yaml:24 resources: limits: { memory: 256Mi } => limits: { memory: 128Mi }
+      A gap: no test reads the memory limit, and the demo's --memory 256m is a
+      separate number.
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

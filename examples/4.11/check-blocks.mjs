@@ -54,7 +54,8 @@ for (const name of readdirSync(dir).filter((f) => f.startsWith("4.11.")).sort())
     const body = lines.slice(start, end);
     i = end;
     const at = `${name}:${start + 1}`;
-    if (fence[1] === "text") {
+    // A text block that opens with `# file: <path>` (an ignore file) is checked as code.
+    if (fence[1] === "text" && !/^# file: /.test(body[0] ?? "")) {
       textBlocks++;
       for (const [k, line] of body.entries()) {
         textLines++;

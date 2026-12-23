@@ -11001,3 +11001,78 @@ Decisions:
 8. Open for Lab B and the chapter review: a stuck step that holds nothing alive lets the
    process end without `exit` being called (the deadline timer is `unref`'d, as the plan
    says); `startApp` should keep a ref'd handle during shutdown or call `exit` itself.
+
+2026-12-23 (Section 4.11.12, Guided lab B: the entry point, the cluster stop and the container)
+
+1. Files: `server/src/app/start-app.mts`, `server/src/cluster/cluster-stop.mts`,
+   `server/bin/serve-prod.mts`, `server/Dockerfile`, `server/Dockerfile.dockerignore`,
+   `server/deploy/pod.yaml`, five test files and the fixture `test/fixtures/stuck-app.mts`.
+   No earlier file is edited (the "no shutdown handling: see Chapter 4.11" comments in the
+   four launchers stay as printed). Only additive edits to tools: `mutate.mjs` reads
+   `MUTATE_FILES` (default: Lab A's five files, so Lab A's probe is unchanged),
+   `check-blocks.mjs` treats a `text` block that opens with `# file:` as code (the ignore
+   file), `samples.mjs` has three new ranges.
+2. Tests: 21 against the plan's 16 (start-app 5, cluster-stop 4, serve-prod 5, container
+   files 7); `npm test` 566 (545 + 21; the brief's 561 counted 16), `node --test
+   server/test/` 260 (239 + 21). Extra tests came from mutant survivors that an untested
+   input exposed: a forced worker makes the primary exit 1; a crash at start exits 1 and
+   is logged; a cluster with `DIAG_ENABLED` starts no endpoint; one port in Dockerfile and
+   pod; liveness and readiness paths in the pod; `chown` before `USER`.
+3. `startApp` differs from the plan: options `exit`, `sink`, `port` (`PORT` starts at 1, so
+   a unit test passes 0; spawn tests use a free port), `diag`, `signals`, `extraSteps`
+   (run after the store, before the flush: the stuck-step test needs a last step),
+   `setSampleTimer`, `startLoop` (so a test sees the sampler and the loop probe stopped);
+   it returns also `diagPort` and `store`. One `ConfigError` names the bad variables of all
+   three schemas and `HOST`. `HOST` (not in the closed `config.mts`) is read by `startApp`,
+   default `127.0.0.1`, checked with `net.isIP`; the image sets `0.0.0.0`. Reason: a first,
+   unsaved demo run showed a server on loopback unreachable through `-p`
+   (connection reset); the fix is in the image, the default stays loopback.
+4. The open item of Lab A (decisions of 4.11.11, point 8): the coordinator's deadline timer
+   is `unref`'d, so `startApp` keeps a ref'd `setInterval` from the first step until its
+   `exit` wrapper runs. Tested by a spawned fixture whose last step never ends and holds
+   nothing (exit 1 after the deadline); the mutant without the interval is killed.
+5. `signals: true` installs the listeners before the "listening" line. An unsaved run of
+   the stuck-step test under 8 CPU burners ended with `null !== 1`: the parent read the
+   line and signalled before the child had run the next statement, and SIGTERM with no
+   listener ends a process by default. After the fix, 12 unsaved runs of four files under
+   burners and the saved ten idle and ten loaded runs passed. The same window exists in
+   any program that announces readiness before installing its handlers.
+6. `stopCluster` returns `{ exited, failed, killed }` (plan: `exited`, `killed`; `failed`
+   counts exit codes other than 0). It resolves right after the `SIGKILL` calls. In
+   `serve-prod.mts` the primary is a second `createShutdown` with the one step "workers";
+   its `stopCluster` deadline is `SHUTDOWN_TIMEOUT_MS` + 1 s and its coordinator's + 2 s.
+   With equal deadlines an unsaved manual run showed the primary's `SIGKILL` racing the
+   worker's own forced exit (`killed: 1`); with the slack the worker exits 1 by itself
+   (tested). Workers start no diagnostics endpoint (the port would be bound by all).
+7. Container: `ARG DIGEST` is split from `ARG BASE_IMAGE` (a 90-column limit); the sandbox
+   builds with `--build-arg BASE_IMAGE=acme-node-ca` (3.11.3's trick), and the ARG lines
+   alone were built with the tag-and-digest reference (`node -v` printed v26.14.0). The
+   exec-form `HEALTHCHECK` reads `PORT` from the environment and continues over lines.
+   Build context: a scratch copy of `package*.json`, `src` and `server` (what
+   `docker build -f server/Dockerfile .` sends). `Dockerfile.dockerignore` is honoured:
+   0 test files in the image, 29 without the file. Heap limit 198 MiB at `--memory 256m`
+   with the percentage flag (one measurement, an example). Docker 29.9.3, cgroup v1 on
+   every container number; the demo was run twice, identical; the stop times are samples
+   (`lab-b-demo-samples*.txt`). Kubernetes YAML: parsed with `yq` and PyYAML (syntax),
+   field names recalled; verify at "Configure Liveness, Readiness and Startup Probes" and
+   "Pod Lifecycle". The private daemon was started by the script and stopped by its pid;
+   strict `pgrep -x dockerd` and `pgrep -f containerd` printed nothing; 0 containers;
+   base images kept.
+8. Mutants: 119 listed (35 generated, every sixth candidate of `mutate.mjs` on the three
+   code files, plus 84 hand-written in `lab-b-manual-mutants.mjs`: steps, timers, exit
+   codes, and lines of the Dockerfile, the ignore file and the pod); 4 skipped, 115 run
+   one at a time in a scratch copy: 83 killed by the module's tests, 1 only by the spawn
+   tests, 14 hung (all ended by `timeout` with exit 124; none needed the `-k` kill; one
+   left a fixture child, killed by pid), 17 survived, each with a reason in
+   `lab-b-mutant-reasons.tsv`; two runs identical; real tree unchanged (hash and git diff
+   check). A first run had 25 survivors; eight changes followed (`chown` before `USER`, `COPY`
+   of `node_modules`, two ignore entries, one port across Dockerfile and pod, the
+   worker-killed log line, an exit event of a worker nobody stopped, a cluster with
+   diagnostics enabled, an injectable loop probe). The mutant that moved `cluster.on` was a bad
+   mutant (equivalent) and was rewritten before the final runs. Survivors that are gaps,
+   not equivalents: the stop deadline twice as long (no test asserts a duration), the
+   pod's memory limit, constants of `HEALTHCHECK` and the probes (not pinned on purpose).
+9. Glossary: `cluster stop (stopCluster)` as planned, plus `Dockerfile.dockerignore`.
+    README: Lab A's line extended (names `serve-prod.mts`, `HOST`, the exit codes, the
+    two container files). No `start:prod` script (a one-line command in the README
+    suffices). Prose 363 words (target 370).

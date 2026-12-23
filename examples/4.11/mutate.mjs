@@ -13,7 +13,8 @@ import { stripTypeScriptTypes } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-export const FILES = [
+// Lab A's five files; MUTATE_FILES (space separated) names another set (Lab B's probe).
+export const FILES = process.env.MUTATE_FILES?.split(" ") ?? [
   "server/src/shutdown/shutdown-config.mts",
   "server/src/http/drain.mts",
   "server/src/http/probes.mts",

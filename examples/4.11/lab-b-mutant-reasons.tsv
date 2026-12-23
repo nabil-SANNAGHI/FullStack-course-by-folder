@@ -1,0 +1,18 @@
+# file	line	class	from	to	reason
+start-app.mts	*	return	return undefined	return	Equivalent: attempt() gives undefined either way; a bare return is undefined.
+start-app.mts	*	number	1_000_000	1000001	Equivalent: the interval only keeps the process alive; no test can see its period.
+start-app.mts	*	statements swapped	clearInterval(held);	exit(code);	Equivalent in effect: both statements still run; the real exit ends the process, the recorder returns.
+start-app.mts	*	ready	*	*	Equivalent: startApp returns after listen resolves, a failing listen rejects before anyone holds health, and no request can arrive while the port is unbound.
+cluster-stop.mts	*	statements swapped	waiting.clear();	finished.resolve();	Equivalent: both calls are synchronous and the awaiting code resumes after the callback.
+cluster-stop.mts	*	cleanup	waiting.clear();	(deleted)	Equivalent: the exit listener is removed right after the deadline, before another exit event can arrive, and waiting is not read again.
+cluster-stop.mts	*	deadline	}, timeoutMs);	}, timeoutMs * 2);	A gap: no test asserts a duration (a rule of these tests) and a deadline twice as long still fires. A fake timer option, as createShutdown has, would let a test see the delay.
+serve-prod.mts	*	number	60_000	60001	Equivalent: a restart window of 60 s against 60.001 s; no test runs a crash loop through serve-prod (Section 4.9.12 tests the policy).
+serve-prod.mts	*	number	1_000	999	Equivalent for a test: a slack one millisecond shorter; seeing it needs a timed SIGKILL of a worker that ignores SIGTERM.
+serve-prod.mts	*	string	"not a clean stop"	*	Untested text: the message of the failed step is only logged; no test reads it.
+Dockerfile	*	cmd	percentage=75	percentage=100	By design: 75 is a measured example (Section 4.11.8), not a rule, and a test that pinned it would turn it into one.
+Dockerfile	*	healthcheck	--interval=10s	--interval=11s	A constant no test pins: the value depends on the service (Section 4.11.9); the test pins the route and the exec form.
+Dockerfile	*	healthcheck	--timeout=3s	--timeout=4s	A constant no test pins: the value depends on the service (Section 4.11.9).
+Dockerfile	*	healthcheck	--retries=3	--retries=4	A constant no test pins: the value depends on the service (Section 4.11.9).
+pod.yaml	*	probe	periodSeconds: 5	periodSeconds: 6	A constant no test pins; Section 4.11.10's arithmetic, not a test, says how to choose it.
+pod.yaml	*	probe	failureThreshold: 15	failureThreshold: 16	A constant no test pins: the startup budget (period times threshold) is not checked.
+pod.yaml	*	resources	limits: { memory: 256Mi }	limits: { memory: 128Mi }	A gap: no test reads the memory limit, and the demo's --memory 256m is a separate number.

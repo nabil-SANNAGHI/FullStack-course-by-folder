@@ -1,0 +1,11 @@
+# file: acme-orders/server/Dockerfile.dockerignore
+# Read by BuildKit instead of a .dockerignore when the Dockerfile is server/Dockerfile.
+node_modules
+web
+web-next
+dist
+.git
+.env*
+.dev-orders
+**/*.test.mts
+server/test

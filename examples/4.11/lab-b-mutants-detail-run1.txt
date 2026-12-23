@@ -1,0 +1,119 @@
+g6 skipped (does not parse) start-app.mts:58 relational: > => >=
+g12 survived (spawn tests) start-app.mts:64 return: return undefined => return
+g18 killed (unit tests) start-app.mts:72 number: 0 => 1
+g24 hung (unit tests (timeout, exit 124)) start-app.mts:73 equality: === => !==
+g30 hung (unit tests (timeout, exit 124)) start-app.mts:76 return: return { app, stop, diag, host } => return
+g36 skipped (does not parse) start-app.mts:82 relational: > => >=
+g42 killed (unit tests) start-app.mts:92 await: await  => 
+g48 survived (spawn tests) start-app.mts:115 number: 1_000_000 => 1000001
+g54 killed (unit tests) start-app.mts:124 condition: withDiag && diag.DIAG_ENABLED && token !== undefined && dir !== undefined => false
+g60 killed (unit tests) start-app.mts:124 equality: !== => ===
+g66 killed (unit tests) start-app.mts:129 equality: === => !==
+g72 killed (unit tests) start-app.mts:144 string: "diagnostics listening" => "diagnostics listeningX"
+g78 killed (unit tests) start-app.mts:159 string: "drain" => "drainX"
+g84 survived (spawn tests) start-app.mts:176 statements swapped: clearInterval(held); => exit(code);
+g90 hung (unit tests (timeout, exit 124), LEFT 1 by pid) start-app.mts:185 string: "listening" => "listeningX"
+g96 skipped (type position: no runtime effect) cluster-stop.mts:27 string: "SIGTERM" => "SIGTERMX"
+g102 skipped (does not parse) cluster-stop.mts:46 relational: < => <=
+g108 killed (unit tests) cluster-stop.mts:54 number: 0 => 1
+g114 killed (unit tests) cluster-stop.mts:56 return: return { exited, failed, killed } => return
+g120 killed (unit tests) cluster-stop.mts:61 statement deleted: exited += 1; => 
+g126 killed (unit tests) cluster-stop.mts:62 number: 0 => 1
+g132 hung (unit tests (timeout, exit 124)) cluster-stop.mts:63 number: 0 => 1
+g138 killed (unit tests) cluster-stop.mts:69 equality: !== => ===
+g144 survived (spawn tests) cluster-stop.mts:72 statements swapped: waiting.clear(); => finished.resolve();
+g150 killed (unit tests) cluster-stop.mts:78 string: "SIGTERM" => "SIGTERMX"
+g156 killed (unit tests) cluster-stop.mts:82 statement deleted: cluster.off("exit", onExit); => 
+g162 hung (unit tests (timeout, exit 124)) serve-prod.mts:20 string: "../src/process-handlers.mts" => "../src/process-handlers.mtsX"
+g168 killed (unit tests) serve-prod.mts:27 number: 2 => 1
+g174 hung (unit tests (timeout, exit 124)) serve-prod.mts:35 condition: cluster.isWorker || process.env["WORKERS"] === undefined => false
+g180 killed (unit tests) serve-prod.mts:38 boolean: true => false
+g186 killed (unit tests) serve-prod.mts:48 number: 1 => 0
+g192 survived (unit tests) serve-prod.mts:53 number: 60_000 => 60001
+g198 survived (unit tests) serve-prod.mts:61 number: 1_000 => 999
+g204 killed (unit tests) serve-prod.mts:75 condition: result.killed > 0 || result.failed > 0 => true
+g210 survived (unit tests) serve-prod.mts:75 string: "not a clean stop" => "not a clean stopX"
+m1 killed (unit tests) start-app.mts:71 env: env["HOST"] ?? "127.0.0.1" => "127.0.0.1"
+m2 killed (unit tests) start-app.mts:72 env: if (isIP(host) === 0) names.push("HOST"); => (deleted)
+m3 killed (unit tests) start-app.mts:74 env: throw new ConfigError(names); => throw new ConfigError([]);
+m4 killed (unit tests) start-app.mts:88 logging: createLogger({ sink, level: app.LOG_LEVEL }).child(who) => createLogger({ sink, level: app.LOG_LEVEL })
+m5 killed (unit tests) start-app.mts:125 logging: log.child({ role: "diag" }) => log
+m6 killed (spawn tests) start-app.mts:165 logging: log.info("drained", { ...result }); => (deleted)
+m7 survived (spawn tests) start-app.mts:105 ready: const port = await listen( => health.markReady();   const port = await listen(
+m8 killed (unit tests) start-app.mts:184 ready: health.markReady(); // last: the port is bound and the shutdown can run => (deleted)
+m9 killed (unit tests) start-app.mts:116 step: health.markDraining(); => (deleted)
+m10 killed (unit tests) start-app.mts:117 step: await sleep(stop.READINESS_GRACE_MS, undefined, { signal }); => void signal;
+m11 hung (unit tests (timeout, exit 124)) start-app.mts:150 step: await drainServer(endpoint.server, {           timeoutMs: stop.SHUTDOWN_TIMEOUT_MS,           signal,         }); => (deleted)
+m12 killed (unit tests) start-app.mts:148 step: sampler.stop(); => (deleted)
+m13 killed (unit tests) start-app.mts:149 step: loop.stop(); => (deleted)
+m14 killed (unit tests) start-app.mts:168 step: { name: "store", run: () => store.close() }, => (deleted)
+m15 killed (unit tests) start-app.mts:168 step: { name: "store", run: () => store.close() } => { name: "store", run: () => undefined }
+m16 killed (unit tests) start-app.mts:169 step: ...(options.extraSteps ?? []), => (deleted)
+m17 killed (unit tests) start-app.mts:115 keep-alive: held = setInterval(() => {}, 1_000_000); => (deleted)
+m18 hung (unit tests (timeout, exit 124)) start-app.mts:176 keep-alive: clearInterval(held); => (deleted)
+m19 killed (unit tests) start-app.mts:177 exit: exit(code); => (deleted)
+m20 hung (unit tests (timeout, exit 124)) start-app.mts:173 deadline: timeoutMs: stop.SHUTDOWN_TIMEOUT_MS,     log, => timeoutMs: 60_000,     log,
+m21 killed (unit tests) start-app.mts:84 option: diag: withDiag = true => diag: withDiag = false
+m22 killed (unit tests) start-app.mts:105 option: options.port ?? app.PORT => app.PORT
+m23 killed (unit tests) start-app.mts:183 option: if (options.signals === true) shutdown.installSignals(); => (deleted)
+m24 killed (unit tests) cluster-stop.mts:48 order: stopRestarts(); // first: a worker that exits after SIGTERM must not be replaced => (deleted)
+m25 killed (unit tests) cluster-stop.mts:48 order: stopRestarts(); // first: a worker that exits after SIGTERM must not be replaced => (deleted)
+m26 hung (unit tests (timeout, exit 124)) cluster-stop.mts:65 order: cluster.on("exit", onExit); // before the first signal: no exit can be missed => (deleted)
+m27 killed (unit tests) cluster-stop.mts:78 signal: if (worker.process.pid !== undefined) kill(worker.process.pid, "SIGTERM"); => if (worker.process.pid !== undefined) kill(worker.process.pid, "SIGTERM");     if (worker.process.pid !== undefined) kill(worker.process.pid, "SIGTERM");
+m28 hung (unit tests (timeout, exit 124)) cluster-stop.mts:50 signal: !worker.isDead() => true
+m29 killed (unit tests) cluster-stop.mts:69 signal: if (worker.process.pid !== undefined) kill(worker.process.pid, "SIGKILL"); => (deleted)
+m30 hung (unit tests (timeout, exit 124)) cluster-stop.mts:74 deadline: }, timeoutMs); => }, 60_000);
+m31 survived (spawn tests) cluster-stop.mts:74 deadline: }, timeoutMs); => }, timeoutMs * 2);
+m32 hung (unit tests (timeout, exit 124)) cluster-stop.mts:81 deadline: clearTimeout(deadline); => (deleted)
+m33 killed (unit tests) cluster-stop.mts:63 resolve: if (waiting.size === 0) finished.resolve(); => finished.resolve();
+m34 hung (unit tests (timeout, exit 124)) cluster-stop.mts:56 resolve: if (waiting.size === 0) return { exited, failed, killed }; => (deleted)
+m35 killed (unit tests) cluster-stop.mts:62 count: if (code !== 0) failed += 1; => if (code === 0) failed += 1;
+m36 killed (unit tests) cluster-stop.mts:61 count: exited += 1; => killed += 1;
+m37 killed (unit tests) cluster-stop.mts:60 count: if (!waiting.delete(worker.id)) return; => waiting.delete(worker.id);
+m38 killed (unit tests) cluster-stop.mts:82 cleanup: cluster.off("exit", onExit); => (deleted)
+m39 survived (spawn tests) cluster-stop.mts:72 cleanup: waiting.clear(); => (deleted)
+m40 killed (unit tests) cluster-stop.mts:68 logging: log.warn("worker killed", { worker: worker.id, pid: worker.process.pid }); => (deleted)
+m41 killed (unit tests) serve-prod.mts:28 exit code: process.exit(EXIT_CONFIG); } => process.exit(EXIT_FAILURE); }
+m42 killed (unit tests) serve-prod.mts:56 exit code: reason === "invalid configuration" ? EXIT_CONFIG : EXIT_FAILURE => reason === "invalid configuration" ? EXIT_FAILURE : EXIT_CONFIG
+m43 killed (unit tests) serve-prod.mts:75 exit code: if (result.killed > 0 || result.failed > 0) throw new Error("not a clean stop"); => void result;
+m44 killed (unit tests) serve-prod.mts:35 branch: if (cluster.isWorker || process.env["WORKERS"] === undefined) { => if (cluster.isWorker) {
+m45 killed (unit tests) serve-prod.mts:38 branch: diag: cluster.isPrimary => diag: true
+m46 killed (unit tests) serve-prod.mts:38 branch: signals: true => signals: false
+m47 killed (unit tests) serve-prod.mts:43 workers: workerCount(process.env["WORKERS"], os.availableParallelism()) => Number(process.env["WORKERS"])
+m48 killed (unit tests) serve-prod.mts:44 workers: loadShutdownConfig(process.env).SHUTDOWN_TIMEOUT_MS => 10_000
+m49 killed (unit tests) serve-prod.mts:72 workers: timeoutMs: timeoutMs + slackMs, => timeoutMs,
+m50 killed (unit tests) serve-prod.mts:63 workers: timeoutMs: timeoutMs + 2 * slackMs, => timeoutMs,
+m51 killed (unit tests) serve-prod.mts:49 workers: .child({ role: "primary" }) => (deleted)
+m52 killed (unit tests) serve-prod.mts:33 handlers: installProcessHandlers({ log: crashLog }); => (deleted)
+m53 killed (unit tests) Dockerfile:22 user: USER node => (deleted)
+m54 killed (unit tests) Dockerfile:22 user: USER node => USER node USER root
+m55 killed (unit tests) Dockerfile:28 cmd: CMD ["node", "--max-old-space-size-percentage=75", "server/bin/serve-prod.mts"] => CMD node --max-old-space-size-percentage=75 server/bin/serve-prod.mts
+m56 killed (unit tests) Dockerfile:28 cmd: "server/bin/serve-prod.mts"] => "server/bin/serve.mts"]
+m57 survived (unit tests) Dockerfile:28 cmd: percentage=75 => percentage=100
+m58 killed (unit tests) Dockerfile:26 healthcheck: /livez` => /readyz`
+m59 survived (unit tests) Dockerfile:24 healthcheck: --interval=10s => --interval=11s
+m60 survived (unit tests) Dockerfile:24 healthcheck: --timeout=3s => --timeout=4s
+m61 survived (unit tests) Dockerfile:24 healthcheck: --retries=3 => --retries=4
+m62 killed (unit tests) Dockerfile:5 base: sha256:c54438ba => sha256:c54438bb
+m63 killed (unit tests) Dockerfile:4 base: ARG NODE_VERSION=26.14.0 => ARG NODE_VERSION=26.14.1
+m64 killed (unit tests) Dockerfile:6 base: ARG BASE_IMAGE=node:${NODE_VERSION}-bookworm-slim@${DIGEST} => ARG BASE_IMAGE=node:latest
+m65 killed (unit tests) Dockerfile:13 base: FROM ${BASE_IMAGE} AS runner => FROM node:26.14.0-bookworm-slim AS runner
+m66 killed (unit tests) Dockerfile:11 install: RUN npm ci --omit=dev => RUN npm ci
+m67 killed (unit tests) Dockerfile:15 env: HOST=0.0.0.0 => (deleted)
+m68 killed (unit tests) Dockerfile:15 env: PORT=3000 => PORT=3001
+m69 killed (unit tests) Dockerfile:23 layout: EXPOSE 3000 => EXPOSE 3001
+m70 killed (unit tests) Dockerfile:21 layout: RUN mkdir /data && chown node:node /data => RUN mkdir /data
+m71 killed (unit tests) Dockerfile:16 layout: COPY --from=deps /app/node_modules ./node_modules => (deleted)
+m72 killed (unit tests) Dockerfile.dockerignore:3 ignore: node_modules => (deleted)
+m73 killed (unit tests) Dockerfile.dockerignore:8 ignore: .env* => (deleted)
+m74 killed (unit tests) Dockerfile.dockerignore:11 ignore: server/test => (deleted)
+m75 killed (unit tests) Dockerfile.dockerignore:10 ignore: **/*.test.mts => (deleted)
+m76 killed (unit tests) Dockerfile.dockerignore:4 ignore: web => (deleted)
+m77 killed (unit tests) pod.yaml:8 grace: terminationGracePeriodSeconds: 30 => terminationGracePeriodSeconds: 25
+m78 killed (unit tests) pod.yaml:8 grace: terminationGracePeriodSeconds: 30 => terminationGracePeriodSeconds: 10
+m79 killed (unit tests) pod.yaml:43 grace: "sleep", "5" => "sleep", "50"
+m80 killed (unit tests) pod.yaml:16 grace: value: "10000" => value: "20000"
+m81 killed (unit tests) pod.yaml:37 probe: httpGet: { path: /readyz, => httpGet: { path: /livez,
+m82 survived (unit tests) pod.yaml:38 probe: periodSeconds: 5 => periodSeconds: 6
+m83 survived (unit tests) pod.yaml:30 probe: failureThreshold: 15 => failureThreshold: 16
+m84 survived (unit tests) pod.yaml:24 resources: limits: { memory: 256Mi } => limits: { memory: 128Mi }

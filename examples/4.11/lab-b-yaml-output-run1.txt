@@ -1,0 +1,7 @@
+$ bash examples/4.11/lab-b-yaml.sh
+terminationGracePeriodSeconds: 30
+startupProbe /livez 3000
+livenessProbe /livez 3000
+readinessProbe /readyz 3000
+preStop sleep 5
+memory 192Mi 256Mi

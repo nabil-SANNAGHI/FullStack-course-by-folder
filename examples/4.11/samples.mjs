@@ -36,6 +36,9 @@ const ranges = {
   stopHandlerMs: grab(both("healthcheck-samples"), /^stop handler (\d+) ms/),
   stopNoHandlerMs: grab(both("healthcheck-samples"), /^stop no handler (\d+) ms/),
   disconnectMs: grab(both("cluster-stop-samples"), /^disconnect stop took (\d+) ms/),
+  labStopMs: grab(both("lab-b-demo-samples"), /^stop with handler (\d+) ms/),
+  labOldMs: grab(both("lab-b-demo-samples"), /^stop serve\.mts (\d+) ms/),
+  labInitMs: grab(both("lab-b-demo-samples"), /^stop serve\.mts, --init (\d+) ms/),
 };
 
 export function fill(text) {

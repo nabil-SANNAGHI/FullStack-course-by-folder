@@ -1,0 +1,46 @@
+# file: acme-orders/server/deploy/pod.yaml
+# Recalled Kubernetes field names; parsed for syntax only, never applied.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: acme-orders
+spec:
+  terminationGracePeriodSeconds: 30
+  containers:
+    - name: server
+      image: acme-orders-server:dev
+      ports:
+        - containerPort: 3000
+      env:
+        - name: SHUTDOWN_TIMEOUT_MS
+          value: "10000"
+        - name: READINESS_GRACE_MS
+          value: "5000"
+        - name: API_TOKEN
+          valueFrom:
+            secretKeyRef: { name: acme-orders, key: api-token }
+      resources:
+        requests: { memory: 192Mi }
+        limits: { memory: 256Mi }
+      volumeMounts:
+        - { name: data, mountPath: /data }
+      startupProbe:
+        httpGet: { path: /livez, port: 3000 }
+        periodSeconds: 2
+        failureThreshold: 15
+      livenessProbe:
+        httpGet: { path: /livez, port: 3000 }
+        periodSeconds: 10
+        timeoutSeconds: 3
+        failureThreshold: 3
+      readinessProbe:
+        httpGet: { path: /readyz, port: 3000 }
+        periodSeconds: 5
+        failureThreshold: 2
+      lifecycle:
+        preStop:
+          exec:
+            command: ["sleep", "5"]
+  volumes:
+    - name: data
+      emptyDir: {}
