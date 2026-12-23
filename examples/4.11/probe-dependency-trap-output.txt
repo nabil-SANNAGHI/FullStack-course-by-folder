@@ -1,0 +1,3 @@
+$ node examples/4.11/probe-dependency-trap.mts
+trap: restarts 4, in rotation true
+split: restarts 0, in rotation false

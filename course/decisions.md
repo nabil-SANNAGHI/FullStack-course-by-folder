@@ -10864,3 +10864,15 @@ Decisions:
    re-run: the `naive` primary reproduces its observation (no worker left; inference).
 3. No glossary rows: the plan assigns 4.11.5 no term.
 
+## 2026-12-23 Section 4.11.6 (probes)
+
+1. Differs from plan: the plan's single `probe-states.mts` and `probe-dependency-trap.mts`
+   are kept as two standalone files; the supervisor of the trap is a stub in the driver,
+   with the child a re-spawn of the same file (`server <mode>`), killed by pid.
+2. `/startupz` is shown in `probe-states.mts` (503 while starting, 200 after) because the
+   section needs a startup example; the library `withProbes` (Lab A, 4.11.11) still
+   decides whether it keeps a third route or reuses `/livez` (plan note).
+3. The `/livez` here answers 200 in every phase and `/readyz` carries `reasons` while not
+   ready (the plan's shape); no Acme file touched.
+4. Kubernetes statements (startup holds the other two probes off) are recalled, not run;
+   no field names or defaults stated.
