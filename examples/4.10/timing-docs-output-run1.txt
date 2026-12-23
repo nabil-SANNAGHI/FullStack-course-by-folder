@@ -1,0 +1,13 @@
+$ bash examples/4.10/probe-timing.sh (docs sentences)
+mark | When the observation is performed, the entries should be cleared from the
+    global Performance Timeline manually with performance.clearMarks.
+timerify | If the wrapped function returns a promise, a finally handler will be
+    attached to the promise and the duration will be reported once the finally handler
+    is invoked.
+subscribe | This message handler will be run synchronously whenever a message is
+    published to the channel.
+tracingChannel | v26.8.0: Marked as stable
+timerify | v16.0.0: Added the histogram option; v16.0.0: Re-implemented to use
+    pure-JavaScript and the ability to time async functions
+built-in HTTP channels | Stability 1 Experimental
+request.start | request, response, socket, server

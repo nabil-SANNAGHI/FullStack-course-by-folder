@@ -30,6 +30,10 @@ const ranges = {
   leakyFirst: grab(both("gc-floor-samples"), /^\s+1\s+(?:\S+\s+){3}(\S+)$/),
   checksumHits: grab(both("cpu-reader-samples"), /^checksum\s+(\d+)\s/),
   checksumMs: grab(both("cpu-reader-samples"), /^checksum\s+\d+\s+(\d+)\s/),
+  timerifyP99: grab(both("timerify-samples"), /p99 (\d+) ns/),
+  asyncMean: grab(both("timerify-samples"), /async: mean ([\d.]+) ms/),
+  heapBefore: grab(both("marks-samples"), /heapUsed (\d+) ->/),
+  heapAfter: grab(both("marks-samples"), /-> (\d+) MiB/),
   leakyLast: grab(both("gc-floor-samples"), /^\s+10\s+(?:\S+\s+){3}(\S+)$/),
 };
 

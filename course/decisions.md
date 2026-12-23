@@ -10451,3 +10451,23 @@ Decisions:
   from the main workload. No folded-stacks script, no `--cpu-prof-interval` run (docs
   sentence only). Capture uses the callback `Session` (Stability 2 module) to avoid the
   Stability 1 Promises API.
+
+## Section 4.10.5 (2026-12-23)
+
+- Lead L8 (a warning at one million buffered marks) is **left out**: the v26.x `perf_hooks`
+  JSON has no such sentence and the 1,000,001-mark loop was not run, so the section
+  says nothing about it. The buffer trap is taught from the docs sentence ("should be cleared
+  ... manually"), 40,000 marks and 20,000 measures, and `clearMarks()` / `clearMeasures()`.
+- Plan versus docs: the plan said `timerify` of an async function is "observed, docs not
+  explicit"; the docs are explicit (a `finally` handler reports the duration once the promise
+  settles). The run agrees (mean 50.6 ms for a 50 ms wait); both are in the section.
+- Scope of "a mark per request": taught here as a 20,000-iteration loop (counts, `heapUsed`
+  in a samples file); the per-request framing with 60,000 entries after 20,000 requests stays
+  with the clinic (Section 4.10.13), not repeated here.
+- `channel-timing.mts` keeps the start time in a `WeakMap` keyed by the request (forward
+  reference to Section 4.10.9). Payload keys (`request, response, socket, server`) were read
+  from the docs and printed by the run. The built-in HTTP channels are Stability 1 in the
+  docs; `diagnostics_channel` itself and `tracingChannel` (stable v26.8.0) are Stable.
+- Request durations are not printed (count and "all >= 0" only). Exercise 6 (`/debug/timing`)
+  and the lab drop of `request-timing.mts` are unchanged.
+
