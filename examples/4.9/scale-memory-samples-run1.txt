@@ -1,13 +1,13 @@
 $ env -u NODE_OPTIONS node examples/4.9/scale-memory.mts (run 1)
 primary 77 MiB
-worker 1 77 MiB
+worker 1 76 MiB
 worker 2 77 MiB
-worker 3 77 MiB
+worker 3 76 MiB
 worker 4 77 MiB
 $ env -u NODE_OPTIONS node examples/4.9/scale-memory.mts (run 2)
 primary 77 MiB
-worker 1 76 MiB
-worker 2 77 MiB
+worker 1 77 MiB
+worker 2 76 MiB
 worker 3 76 MiB
 worker 4 76 MiB
 $ env -u NODE_OPTIONS node examples/4.9/scale-memory.mts (run 3)
@@ -15,4 +15,4 @@ primary 77 MiB
 worker 1 77 MiB
 worker 2 76 MiB
 worker 3 76 MiB
-worker 4 77 MiB
+worker 4 76 MiB

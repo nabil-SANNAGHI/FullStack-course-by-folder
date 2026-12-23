@@ -8,7 +8,8 @@
 # worker listen: the tests give workers a bad PORT, and the script opens no port. Run
 # from the repository root; it changes into acme-orders/. The originals are copied
 # aside and restored on exit. Never run two copies of this script at once: they would
-# edit the same files.
+# edit the same files. It edits the files in the tree it lives in: run it in a scratch
+# copy (git archive HEAD), or check `git diff` afterwards (the last lines print it).
 cd "$(dirname "$0")/../../acme-orders" || exit 1
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 RP=server/src/cluster/restart-policy.mts
@@ -25,6 +26,8 @@ FILES="$RP $CM $WM $SC $LD $FX $T1 $T2 $T3 $T4"
 BK=$(mktemp -d)
 for f in $FILES; do cp $f $BK/$(basename $f); done
 restore() { for f in $FILES; do cp $BK/$(basename $f) $f; done; }
+gitdiff() { git rev-parse --git-dir >/dev/null 2>&1 && git diff -- $FILES | md5sum; }
+DIFF0=$(gitdiff)
 trap 'restore; rm -rf "$BK"' EXIT
 total=0; survived=0; leaks=0; names=()
 STRICT='^[^ ]*node( .*)? .*(serve-cluster\.mts|cluster-crasher\.mts|server/test/(restart-policy|cluster-main|serve-cluster|load)\.test\.mts)'
@@ -39,12 +42,17 @@ if text.count(old) != 1:
 open(path, "w").write(text.replace(old, new))
 PY
 }
-leftover() { # kills by pid what the run left behind (the pids are ones this run started)
-  local pids
-  pids=$(pgrep -f "$STRICT")
+# What a run left behind: pgrep -P cannot see it (a killed parent hands its children
+# to init), so a strict command-line match is kept to processes whose working
+# directory is this tree: another session's children, elsewhere, are not touched.
+leftover() { # kills by pid what the run left behind
+  local pids="" pid
+  for pid in $(pgrep -f "$STRICT"); do
+    [ "$(readlink /proc/$pid/cwd 2>/dev/null)" = "$PWD" ] && pids="$pids $pid"
+  done
   [ -z "$pids" ] && { echo 0; return; }
   kill -9 $pids 2>/dev/null
-  echo $(echo "$pids" | wc -l)
+  echo $(echo $pids | wc -w)
 }
 apply() { # label, then (file, old, new) triples; returns 1 on a bad pattern
   local label=$1; shift
@@ -82,6 +90,8 @@ FILTER='crashes = crashes.filter((at) => nowMs - at < windowMs);'
 echo '$ bash examples/4.9/probe-lab-b-mutants.sh'
 echo "-- restart-policy.mts: the delay"
 run "no doubling" $RP "$DELAY" 'const delayMs = backoffMs;'
+run "exponent capped at 2" $RP "$DELAY" \
+  'const delayMs = backoffMs * 2 ** Math.min(crashes.length, 2);'
 run "tripling" $RP "$DELAY" 'const delayMs = backoffMs * 3 ** crashes.length;'
 run "exponent one too high" $RP "$DELAY" \
   'const delayMs = backoffMs * 2 ** (crashes.length + 1);'
@@ -150,6 +160,7 @@ run "max instead of min" $CM 'return Math.min(Number(text), cores);' \
   'return Math.max(Number(text), cores);'
 run "regex not anchored" $CM '!/^\d+$/.test(text)' '!/\d+/.test(text)'
 run "regex allows a sign" $CM '!/^\d+$/.test(text)' '!/^-?\d+$/.test(text)'
+run "regex allows a plus sign" $CM '!/^\d+$/.test(text)' '!/^\+?\d+$/.test(text)'
 run "zero allowed" $CM 'Number(text) < 1' 'Number(text) < 0'
 run "no minimum" $CM ' || Number(text) < 1' ''
 run "regex allows a decimal point" $CM '!/^\d+$/.test(text)' '!/^[\d.]+$/.test(text)'
@@ -219,6 +230,8 @@ run "stop removes the wrong event" $CM 'cluster.off("exit", onExit);' 'cluster.o
 run "exit handler ignores the flag" $CM '    if (stopped) return;
     const fields' '    const fields'
 run "default timer never cancelled" $CM '  return () => clearTimeout(timer); //' '  return () => {}; //'
+run "default timer unref'd" $CM 'const timer = setTimeout(run, ms);' \
+  'const timer = setTimeout(run, ms).unref();'
 run "default timer in seconds" $CM 'setTimeout(run, ms);' 'setTimeout(run, ms * 1000);'
 run "default timer ignores the delay" $CM 'setTimeout(run, ms);' 'setTimeout(run, 0);'
 echo "-- cluster-main.mts: a timer that outlives the primary"
@@ -331,8 +344,11 @@ run "empty input not checked" $LD '  if (sorted.length === 0) throw new RangeErr
 run "empty input throws TypeError" $LD 'throw new RangeError("no samples")' 'throw new TypeError("no samples")'
 run "empty input returns NaN" $LD 'throw new RangeError("no samples");' 'return Number.NaN;'
 run "last sample never reachable" $LD 'sorted[rank - 1] as number' 'sorted[Math.min(rank, sorted.length - 1) - 1] as number'
-run "percentile of the unsorted order" $LD '  times.sort((a, b) => a - b);' ''
-run "sorted descending" $LD 'times.sort((a, b) => a - b);' 'times.sort((a, b) => b - a);'
+run "percentile of the unsorted order" $LD \
+  '  const sorted = [...times].sort((a, b) => a - b);' '  const sorted = times;'
+run "sorted descending" $LD '[...times].sort((a, b) => a - b);' \
+  '[...times].sort((a, b) => b - a);'
+run "sorted in place" $LD '[...times].sort((a, b) => a - b);' 'times.sort((a, b) => a - b);'
 run "one request too many" $LD 'while (started < options.requests) {' 'while (started <= options.requests) {'
 run "one request too few" $LD 'while (started < options.requests) {' 'while (started < options.requests - 1) {'
 run "requests not counted" $LD '      started++;' ''
@@ -351,8 +367,17 @@ run "time includes the whole run" $LD 'times.push(performance.now() - begin);' '
 run "throughput inverted" $LD 'options.requests / seconds' 'seconds / options.requests'
 run "throughput in requests per millisecond" $LD 'options.requests / seconds' 'options.requests / (seconds * 1000)'
 run "requests reported wrongly" $LD '    requests: options.requests,' '    requests: 0,'
-run "p50 reported as p95" $LD '    p50: tenth(percentile(times, 50)),' '    p50: tenth(percentile(times, 95)),'
-run "p99 reported as the maximum" $LD 'p99: tenth(percentile(times, 99))' 'p99: tenth(percentile(times, 100))'
+run "p50 reported as p95" $LD '    p50: tenth(percentile(sorted, 50)),' \
+  '    p50: tenth(percentile(sorted, 95)),'
+run "p95 reported as p99" $LD '    p95: tenth(percentile(sorted, 95)),' \
+  '    p95: tenth(percentile(sorted, 99)),'
+run "p99 reported as the maximum" $LD 'p99: tenth(percentile(sorted, 99))' \
+  'p99: tenth(percentile(sorted, 100))'
+run "rounded to an integer, not a tenth" $LD \
+  'const tenth = (ms: number): number => Math.round(ms * 10) / 10;' \
+  'const tenth = (ms: number): number => Math.round(ms);'
+run "failed counts only 5xx" $LD '        if (!res.ok) failed++;' \
+  '        if (res.status >= 500) failed++;'
 run "no rounding" $LD 'const tenth = (ms: number): number => Math.round(ms * 10) / 10;' \
   'const tenth = (ms: number): number => ms;'
 run "main guard removed (the import runs the CLI)" $LD 'if (import.meta.main) {' 'if (true) {'
@@ -367,4 +392,8 @@ echo "runs that left a process behind (killed by pid): $leaks"
 ok=yes
 for f in $FILES; do cmp -s $BK/$(basename $f) $f || ok=no; done
 [ $ok = yes ] && echo "after restore: all ten files equal the originals"
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  echo "git diff of the mutated files unchanged: \
+$([ "$DIFF0" = "$(gitdiff)" ] && echo yes || echo NO)"
+else echo "git diff: not a git tree"; fi
 echo "processes left now: $(pgrep -fc "$STRICT")"

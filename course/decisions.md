@@ -10309,3 +10309,37 @@ Decisions:
 - The cheat sheet is hand-written from saved lines; its ranges (97-98 and 575-595 rps,
   1,368-1,417 on the I/O route, thread 34-42 ms, child 58-73 ms) are min-max of saved
   samples. No new glossary terms.
+
+## 2026-12-23 Chapter 4.9 review fixes (author delegated every decision)
+
+- **Shared port (F-1).** A thread pool behind one accepting thread is the `worker_threads`
+  page's own design (a `net.Server` in `transferList` moves the listening socket; no
+  version is given); the plan's "never" was wrong and the first draft's "not run" was
+  unexplained. 4.9.10 now says: a move is not a share, the cluster is the tested way, the
+  thread pool was not run. No thread-pool lab (it would exceed the cap).
+- **`ToolError` messages (F-2).** An argument value must never appear in a message (the
+  4.8.7 rule on secrets); tests: the six messages as a table and an exit whose argument
+  stands for a secret. `summarize` is extracted from `loadRun` (exported, no clock) so the
+  report line is tested with fixed numbers; `+2` as `WORKERS` and a 404 are tested.
+  Not killable, listed with reasons: A6 (abort listener without `once`), A10 (nothing
+  reads the restored tenant), A12 (only an abort emits `error`), A13 (piped output, the
+  job writes none), A14 (the child sends one reply). The author asked for A10, A12, A14
+  to be killed; no input of `runSummary` reaches them, so they are listed, not hidden.
+  Extra kills: the listener-removed test and `child.kill()` in the SIGKILL test.
+- **`execFile` abort (F-3).** The docs do say an abort is "similar to calling .kill()";
+  `killSignal` has no `execFile` description. `child-abort.mts` is the saved run.
+- **Scheduler-dependent output (F-4).** `probe-scale.sh` renames worker ids `W1`, `W2`, ...;
+  numbers that vary stay in the samples files. `samples.mjs` computes every range the
+  prose and the cheat sheet quote (F-5), so the figures cannot drift.
+- **Broken sources (F-10)** are under `examples/4.9/broken/` with their own tsconfig.
+- **Checkpoint (F-19).** `lab-a-checkpoint-output.txt` deleted: a suite total at "Lab A
+  time" cannot be reproduced in the final tree; totals are Lab B's checkpoint. Mutant
+  scripts match leftovers by command line and working directory (an orphan has no `-P`
+  parent), and say to run in a copy; both were run in a scratch copy.
+- **4.9.5 cuts (F-20):** sending to an exited child and `NODE_OPTIONS` inheritance were
+  cut for words (the 4.9.6 cuts were recorded earlier); now one "Not run" line each.
+- **Test counts:** Lab A 16 tests, Lab B 16: `npm test` 476, `node --test server/test/`
+  170 (baseline 444 and 138).
+- **Words:** chapter prose cut back with the review's optional cuts plus a shorter
+  checklist (dropped from 4.9.16) and tighter fixes; see the word count in progress.md.
+

@@ -2,8 +2,8 @@
 # file: examples/4.9/probe-decision.sh
 # Runs the 4.9.10 examples twice. The thread crash run is diffed; the start-up and
 # memory comparison is a sample (saved in start-cost-samples*.txt, not diffed). Checks
-# that no process is left and prints the worker_threads sentences about sockets and
-# the environment (needs network). Run from the repository root.
+# that no process is left and prints the worker_threads sentences about sockets (a transferred
+# net.Server) and the environment (needs network). Run from the repository root.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=examples/4.9
 dir=$(mktemp -d)
@@ -29,7 +29,7 @@ echo "left: $(pgrep -fc '^[^ ]*node .*examples/4.9/(thread-crash|start-cost).mts
 DIR="$dir" timeout 30 node -e '
 const fs = require("node:fs");
 const text = (s) => s.replace(/<pre>[\s\S]*?<\/pre>/g, " ").replace(/<[^>]+>/g, " ")
-  .replace(/&#x3C;/g, "<").replace(/\s+/g, " ").trim();
+  .replace(/&#x3C;/g, "<").replace(/&#x27;/g, "\x27").replace(/\s+/g, " ").trim();
 const all = [];
 (function walk(n) {
   if (n && typeof n === "object") for (const k of Object.keys(n)) {
@@ -49,6 +49,8 @@ const pick = (start, end) => {
   return wrap("worker_threads: " + cut);
 };
 console.log(pick("<net.Server>", "transferList )"));
+console.log(pick("Transferring a <net.Server> moves", "its listening socket"));
+console.log(pick("This makes it possible", "pool of worker threads."));
 console.log(pick("process.exit() does not stop", "single thread"));
 ' > $out/thread-docs-output.txt
 cat $out/thread-docs-output.txt

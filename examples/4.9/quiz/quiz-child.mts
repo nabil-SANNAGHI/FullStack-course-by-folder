@@ -4,5 +4,5 @@ import { getContext } from "../request-context.mts";
 
 process.on("message", (message: { map: unknown }) => {
   const kind = message.map instanceof Map ? "Map" : JSON.stringify(message.map);
-  process.send?.(`map arrived as ${kind}; getStore() ${String(getContext())}`);
+  process.send?.(`map arrived as ${kind}; getContext() ${String(getContext())}`);
 });

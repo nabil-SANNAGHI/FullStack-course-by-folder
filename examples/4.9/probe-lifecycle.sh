@@ -70,6 +70,7 @@ for (const [p, s] of [
   ["cluster", "It also may be useful to implement a timeout"],
   ["cluster", "This property is true if the worker exited due"],
   ["cluster", "The kill() function kills"],
+  ["cluster", "In the primary worker, it does this"],
   ["worker_threads", "The \x27error\x27 event is emitted"],
   ["worker_threads", "The \x27exit\x27 event is emitted"],
 ]) console.log(p + ":\n" + sentence(p, s));

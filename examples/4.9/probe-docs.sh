@@ -7,7 +7,7 @@
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
-for page in child_process cluster os deprecations; do
+for page in child_process cluster os deprecations esm; do
   timeout 60 curl -sS -m 50 -o "$dir/$page.json" \
     "https://nodejs.org/docs/latest-v26.x/api/$page.json" || exit 1
 done
@@ -70,6 +70,7 @@ show("cluster", ">cluster>setupMaster", "cluster.setupMaster");
 show("cluster", ">cluster>setupPrimary", "cluster.setupPrimary");
 show("cluster", ">cluster>schedulingPolicy", "cluster.schedulingPolicy");
 show("os", ">os>availableParallelism", "os.availableParallelism()");
+show("esm", ">meta>main", "import.meta.main");
 const dep = ">Deprecated APIs>list_of_deprecated_apis>";
 for (const [key] of load("deprecations")) {
   if (key.startsWith(dep + "dep0190") || key.startsWith(dep + "dep0209")) {

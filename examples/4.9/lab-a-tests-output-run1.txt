@@ -2,17 +2,19 @@ $ node --test server/test/run-tool.test.mts server/test/run-summary.test.mts
 ✔ a Map of counts comes back; the last row per ref wins
 ✔ the request id travels to the child and comes back
 ✔ a missing log or a bad message gives no reply
-✔ a child killed by SIGKILL is signal
+✔ a child killed by SIGKILL is signal, killed or not
 ✔ the timeout kills the child and is retryable
 ✔ an abort kills the child
+✔ each failure kind has its own message, and no argument is in it
 ✔ stdout and stderr come back as text
 ✔ no shell: an argument with a semicolon stays one line
 ✔ a timeout kills a child that ignores SIGTERM
 ✔ the byte limit allows exactly maxBuffer and not one more
 ✔ an abort stops even a child that ignores SIGTERM
+✔ a finished run leaves no listener on the caller's signal
 ✔ a missing program is not-found; other start failures pass
 ✔ a non-zero exit is exit, with the code in the cause
 ✔ a child killed by a signal is signal, not exit
-ℹ tests 14
-ℹ pass 14
+ℹ tests 16
+ℹ pass 16
 ℹ fail 0

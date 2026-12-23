@@ -1,5 +1,6 @@
 // file: acme-orders/server/test/run-tool.test.mts
 import assert from "node:assert/strict";
+import { getEventListeners } from "node:events";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -7,7 +8,8 @@ import { test } from "node:test";
 import type { TestContext } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import { AppError } from "acme-orders";
-import { runTool, ToolError } from "../src/child/run-tool.mts";
+import { runTool, TOOL_FAILURES, ToolError } from "../src/child/run-tool.mts";
+import type { ToolFailure } from "../src/child/run-tool.mts";
 
 // A hung child fails its test after 30 s instead of hanging npm test.
 const limit = { timeout: 30_000 };
@@ -74,6 +76,21 @@ async function failure(call: Promise<unknown>): Promise<ToolError> {
   return assert.fail("expected runTool to reject");
 }
 
+test("each failure kind has its own message, and no argument is in it", () => {
+  const said: Record<ToolFailure, string> = {
+    timeout: "tool did not finish in time",
+    aborted: "tool was cancelled",
+    "output-too-large": "tool printed more than the byte limit",
+    "not-found": "tool was not found",
+    exit: "tool exited with an error",
+    signal: "tool was killed by a signal",
+  };
+  assert.deepEqual(Object.keys(said).sort(), [...TOOL_FAILURES].sort());
+  for (const reason of TOOL_FAILURES) {
+    assert.equal(new ToolError(reason, "tool", undefined).message, said[reason]);
+  }
+});
+
 test("stdout and stderr come back as text", limit, async () => {
   const script = "console.log('out'); console.error('err')";
   const result = await runTool(node, ["-e", script], roomy);
@@ -118,6 +135,15 @@ test("an abort stops even a child that ignores SIGTERM", limit, async (t) => {
   await child.assertGone();
 });
 
+test("a finished run leaves no listener on the caller's signal", limit, async () => {
+  const { signal } = new AbortController(); // a long-lived signal, never aborted
+  const listeners = (): number => getEventListeners(signal, "abort").length;
+  await runTool(node, ["-e", "1"], { ...roomy, signal });
+  assert.equal(listeners(), 0);
+  await failure(runTool(node, ["-e", "process.exit(1)"], { ...roomy, signal }));
+  assert.equal(listeners(), 0); // also after a failure
+});
+
 test("a missing program is not-found; other start failures pass", limit, async () => {
   const error = await failure(runTool("no-such-binary-xyz-4911", [], roomy));
   assert.equal(error.reason, "not-found");
@@ -129,9 +155,13 @@ test("a missing program is not-found; other start failures pass", limit, async (
 });
 
 test("a non-zero exit is exit, with the code in the cause", limit, async () => {
-  const error = await failure(runTool(node, ["-e", "process.exit(4)"], roomy));
+  // The last argument stands for a secret: it must not reach the message (Section 4.8.7).
+  const args = ["-e", "process.exit(4)", "s3cret-argument"];
+  const error = await failure(runTool(node, args, roomy));
   assert.equal(error.reason, "exit");
   assert.equal(error.retryable, false);
+  assert.equal(error.message, `${node} exited with an error`);
+  assert.ok(!error.message.includes("s3cret-argument"));
   assert.equal((error.cause as { code?: unknown }).code, 4);
 });
 

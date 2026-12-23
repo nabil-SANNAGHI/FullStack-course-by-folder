@@ -22,6 +22,18 @@ export function percentile(sorted: readonly number[], p: number): number {
 
 const tenth = (ms: number): number => Math.round(ms * 10) / 10;
 
+// The three percentiles of a run, in milliseconds to one decimal. It sorts a copy, so a
+// test can check the report line without a clock.
+type Percentiles = Pick<LoadReport, "p50" | "p95" | "p99">;
+export function summarize(times: readonly number[]): Percentiles {
+  const sorted = [...times].sort((a, b) => a - b);
+  return {
+    p50: tenth(percentile(sorted, 50)),
+    p95: tenth(percentile(sorted, 95)),
+    p99: tenth(percentile(sorted, 99)),
+  };
+}
+
 export async function loadRun(
   url: string,
   options: { readonly requests: number; readonly concurrency: number },
@@ -46,14 +58,11 @@ export async function loadRun(
   const begin = performance.now();
   await Promise.all(Array.from({ length: options.concurrency }, lane));
   const seconds = (performance.now() - begin) / 1000;
-  times.sort((a, b) => a - b);
   return {
     requests: options.requests,
     failed,
     throughput: Math.round(options.requests / seconds),
-    p50: tenth(percentile(times, 50)),
-    p95: tenth(percentile(times, 95)),
-    p99: tenth(percentile(times, 99)),
+    ...summarize(times),
   };
 }
 

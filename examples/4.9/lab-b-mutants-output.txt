@@ -1,24 +1,25 @@
 $ bash examples/4.9/probe-lab-b-mutants.sh
 -- restart-policy.mts: the delay
-killed (3 failed, 0 cancelled): no doubling
-killed (3 failed, 0 cancelled): tripling
-killed (5 failed, 0 cancelled): exponent one too high
-killed (1 failed, 0 cancelled): linear, not doubling
-killed (5 failed, 0 cancelled): delay in seconds
-killed (3 failed, 0 cancelled): delay capped at 25 ms
-killed (4 failed, 0 cancelled): backoff ignored, always 10
-killed (5 failed, 0 cancelled): crash recorded before the delay is computed
-killed (4 failed, 1 cancelled, 30 s limit): crash never recorded
+killed (4 failed, 0 cancelled): no doubling
+killed (1 failed, 0 cancelled): exponent capped at 2
+killed (4 failed, 0 cancelled): tripling
+killed (6 failed, 0 cancelled): exponent one too high
+killed (2 failed, 0 cancelled): linear, not doubling
+killed (6 failed, 0 cancelled): delay in seconds
+killed (4 failed, 0 cancelled): delay capped at 25 ms
+killed (5 failed, 0 cancelled): backoff ignored, always 10
+killed (6 failed, 0 cancelled): crash recorded before the delay is computed
+killed (5 failed, 1 cancelled, 30 s limit): crash never recorded
 killed (1 failed, 0 cancelled): crash recorded at time 0
 -- restart-policy.mts: the limit and the window
 killed (4 failed, 0 cancelled): one more restart allowed (>)
-killed (4 failed, 0 cancelled): one fewer restart allowed
+killed (5 failed, 0 cancelled): one fewer restart allowed
 killed (3 failed, 1 cancelled, 30 s limit): limit ignored
-killed (5 failed, 0 cancelled): limit of one
+killed (6 failed, 0 cancelled): limit of one
 killed (2 failed, 0 cancelled): window never slides
 killed (2 failed, 0 cancelled): filter result thrown away
 killed (1 failed, 0 cancelled): window edge inclusive (<=)
-killed (5 failed, 1 cancelled, 30 s limit): window inverted (>)
+killed (6 failed, 1 cancelled, 30 s limit): window inverted (>)
 killed (1 failed, 0 cancelled): window twice as long
 killed (1 failed, 0 cancelled): window half as long
 killed (1 failed, 0 cancelled): window measured from zero
@@ -29,13 +30,13 @@ killed (3 failed, 0 cancelled): planned exit not checked
 killed (3 failed, 0 cancelled): planned exit restarted
 killed (3 failed, 0 cancelled): planned exit gives up
 killed (2 failed, 0 cancelled): planned exit counted
-killed (9 failed, 1 cancelled, 30 s limit): planned means not planned
+killed (10 failed, 1 cancelled, 30 s limit): planned means not planned
 killed (1 failed, 0 cancelled): planned checked after EXIT_CONFIG
 killed (3 failed, 0 cancelled): EXIT_CONFIG not checked
-killed (9 failed, 0 cancelled): wrong config code (1)
-killed (10 failed, 0 cancelled): config check inverted
+killed (10 failed, 0 cancelled): wrong config code (1)
+killed (11 failed, 0 cancelled): config check inverted
 killed (3 failed, 0 cancelled): signal exit treated as config
-killed (6 failed, 0 cancelled): any non-zero code treated as config
+killed (7 failed, 0 cancelled): any non-zero code treated as config
 killed (3 failed, 0 cancelled): config reason says crash loop
 killed (4 failed, 0 cancelled): loop reason says configuration
 -- cluster-main.mts: the worker count
@@ -48,6 +49,7 @@ killed (1 failed, 0 cancelled): cap at two
 killed (1 failed, 0 cancelled): max instead of min
 killed (2 failed, 0 cancelled): regex not anchored
 SURVIVED: regex allows a sign
+killed (1 failed, 0 cancelled): regex allows a plus sign
 killed (2 failed, 0 cancelled): zero allowed
 killed (2 failed, 0 cancelled): no minimum
 killed (2 failed, 0 cancelled): regex allows a decimal point
@@ -97,6 +99,7 @@ killed (2 failed, 0 cancelled): stop keeps the listener
 killed (2 failed, 0 cancelled): stop removes the wrong event
 SURVIVED: exit handler ignores the flag
 SURVIVED: default timer never cancelled
+SURVIVED: default timer unref'd
 killed (1 failed, 0 cancelled): default timer in seconds
 killed (1 failed, 0 cancelled): default timer ignores the delay
 -- cluster-main.mts: a timer that outlives the primary
@@ -163,17 +166,18 @@ SURVIVED: policy: backoff 0
 SURVIVED: policy: backoff 10 s
 killed (1 failed, 0 cancelled): worker gets the wrong env
 -- load.mts
-killed (1 failed, 0 cancelled): rank rounded down
+killed (2 failed, 0 cancelled): rank rounded down
 killed (1 failed, 0 cancelled): rank rounded to nearest
-killed (2 failed, 0 cancelled): rank one too high
-killed (2 failed, 0 cancelled): p as a fraction of ten
+killed (3 failed, 0 cancelled): rank one too high
+killed (3 failed, 0 cancelled): p as a fraction of ten
 killed (1 failed, 0 cancelled): rank not clamped to 1
 killed (1 failed, 0 cancelled): empty input not checked
 killed (1 failed, 0 cancelled): empty input throws TypeError
 killed (1 failed, 0 cancelled): empty input returns NaN
-killed (1 failed, 0 cancelled): last sample never reachable
-killed (1 failed, 0 cancelled): percentile of the unsorted order
-killed (1 failed, 0 cancelled): sorted descending
+killed (2 failed, 0 cancelled): last sample never reachable
+killed (2 failed, 0 cancelled): percentile of the unsorted order
+killed (2 failed, 0 cancelled): sorted descending
+killed (1 failed, 0 cancelled): sorted in place
 killed (1 failed, 0 cancelled): one request too many
 killed (1 failed, 0 cancelled): one request too few
 killed (exit 124, 30 s limit): requests not counted
@@ -189,14 +193,17 @@ SURVIVED: time includes the whole run
 killed (1 failed, 0 cancelled): throughput inverted
 killed (1 failed, 0 cancelled): throughput in requests per millisecond
 killed (1 failed, 0 cancelled): requests reported wrongly
-SURVIVED: p50 reported as p95
-SURVIVED: p99 reported as the maximum
-killed (1 failed, 0 cancelled): no rounding
+killed (1 failed, 0 cancelled): p50 reported as p95
+killed (1 failed, 0 cancelled): p95 reported as p99
+killed (1 failed, 0 cancelled): p99 reported as the maximum
+killed (1 failed, 0 cancelled): rounded to an integer, not a tenth
+killed (1 failed, 0 cancelled): failed counts only 5xx
+killed (2 failed, 0 cancelled): no rounding
 killed (1 failed, 0 cancelled): main guard removed (the import runs the CLI)
 SURVIVED: CLI: default requests 1
 SURVIVED: CLI: usage error exits 1
 SURVIVED: CLI: no usage check
-mutants: 185, killed: 143, survived: 42
+mutants: 192, killed: 151, survived: 41
   survivor: regex allows a sign
   survivor: pending restart not forgotten
   survivor: clock frozen at 0
@@ -204,6 +211,7 @@ mutants: 185, killed: 143, survived: 42
   survivor: stop does not clear the set
   survivor: exit handler ignores the flag
   survivor: default timer never cancelled
+  survivor: default timer unref'd
   survivor: interval, unref'd
   survivor: crasher exit code ignored
   survivor: config error: not-ConfigError guard removed
@@ -234,11 +242,10 @@ mutants: 185, killed: 143, survived: 42
   survivor: policy: backoff 10 s
   survivor: body never read
   survivor: time includes the whole run
-  survivor: p50 reported as p95
-  survivor: p99 reported as the maximum
   survivor: CLI: default requests 1
   survivor: CLI: usage error exits 1
   survivor: CLI: no usage check
 runs that left a process behind (killed by pid): 0
 after restore: all ten files equal the originals
+git diff: not a git tree
 processes left now: 0

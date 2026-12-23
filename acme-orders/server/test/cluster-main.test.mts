@@ -73,7 +73,7 @@ test("the worker count defaults to one, is capped and rejects bad text", () => {
   assert.equal(workerCount(undefined, 4), 1);
   assert.equal(workerCount("3", 4), 3);
   assert.equal(workerCount("8", 4), 4);
-  for (const bad of ["", "0", "-1", "2.5", "two", " 2"]) {
+  for (const bad of ["", "0", "-1", "+2", "2.5", "two", " 2"]) {
     assert.throws(() => workerCount(bad, 4), (error: unknown) =>
       error instanceof ConfigError && error.names.join() === "WORKERS");
   }

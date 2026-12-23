@@ -1,0 +1,9 @@
+execFile signal: If the signal option is enabled, calling .abort() on the
+    corresponding AbortController is similar to calling .kill() on the child process
+    except the error passed to the callback will be an AbortError
+execFile killSignal: (no description in the page)
+spawn signal: If the signal option is enabled, calling .abort() on the corresponding
+    AbortController is similar to calling .kill() on the child process except the
+    error passed to the callback will be an AbortError
+spawn killSignal: The signal value to be used when the spawned process will be killed
+    by timeout or abort signal.

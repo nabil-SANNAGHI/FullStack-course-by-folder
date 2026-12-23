@@ -10,9 +10,12 @@
 //   @@code <lang> <path>@@        the whole file
 //   @@text <path>@@               the whole saved output
 //   @@slice <path> <name>@@       one exercise's check, from its `$` line to `exit 0`
-//   @@evidence@@ ... @@end@@      lines "path :: regex" or "path :: regex :: N" (N lines
-//                                 of context after each hit): one `$ grep -E` block
+//   @@evidence@@ ... @@end@@      lines "path :: regex" (a `$ grep -E` block of the
+//                                 matching lines) or "path :: regex :: N" (a `$ sed -n`
+//                                 block of each hit and the N lines after it)
+//   {{name}}, {{name:to}}         a range computed from the saved samples (samples.mjs)
 import { readFileSync, writeFileSync } from "node:fs";
+import { fill } from "./samples.mjs";
 
 const read = (path) => readFileSync(path, "utf8").replace(/\n$/, "");
 const fence = (lang, body) => `\`\`\`${lang}\n${body}\n\`\`\``;
@@ -33,13 +36,22 @@ function evidence(rows) {
     const re = new RegExp(pattern);
     const lines = read(path).split("\n");
     const n = Number(after ?? 0);
-    const hits = [];
-    lines.forEach((l, i) => {
-      if (re.test(l)) hits.push(...lines.slice(i, i + 1 + n));
-    });
-    if (hits.length === 0) throw new Error(`no match: ${row}`);
-    const flag = n > 0 ? ` -A${n}` : "";
-    return [`$ grep -E${flag} '${pattern}' ${path}`, ...hits].join("\n");
+    const found = lines.flatMap((l, i) => (re.test(l) ? [i] : []));
+    if (found.length === 0) throw new Error(`no match: ${row}`);
+    if (n === 0) {
+      return [`$ grep -E '${pattern}' ${path}`, ...found.map((i) => lines[i])].join("\n");
+    }
+    // With context: a `sed -n` over the merged line ranges prints exactly these lines.
+    const ranges = [];
+    for (const i of found) {
+      const to = Math.min(i + n, lines.length - 1);
+      const last = ranges.at(-1);
+      if (last !== undefined && i <= last[1] + 1) last[1] = Math.max(last[1], to);
+      else ranges.push([i, to]);
+    }
+    const script = ranges.map(([from, to]) => `${from + 1},${to + 1}p`).join(";");
+    const shown = ranges.flatMap(([from, to]) => lines.slice(from, to + 1));
+    return [`$ sed -n '${script}' ${path}`, ...shown].join("\n");
   });
   return fence("text", parts.join("\n"));
 }
@@ -61,7 +73,7 @@ function build(templatePath) {
       const body = [];
       while (rows[++i] !== "@@end@@") body.push(rows[i]);
       out.push(evidence(body));
-    } else out.push(line);
+    } else out.push(fill(line));
   }
   const text = out.join("\n");
   for (const [n, l] of text.split("\n").entries()) {

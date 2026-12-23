@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # file: examples/4.9/probe-lab-a.sh
-# Lab A (Section 4.9.11): the 14 new tests twice (durations removed), ten more runs idle
-# and ten under CPU load (pass counts only), the demo twice, the two compiler messages
-# the lab works around, then the checkpoint commands once. Every child is killed by pid
-# and the script ends by counting what is left. Run from the repository root.
+# Lab A (Section 4.9.11): the 15 new tests twice (durations removed), ten more runs idle
+# and ten under CPU load (pass counts only), the demo twice and the two compiler messages
+# the lab works around. The suite totals are Lab B's checkpoint (probe-lab-b.sh): Lab
+# A's own files are the only part of the suite that this probe runs. Every child is
+# killed by pid and the script ends by counting what is left. Run from the repository
+# root.
 cd "$(dirname "$0")/../../acme-orders" || exit 1
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=../examples/4.9
@@ -36,27 +38,7 @@ for i in 1 2 3 4; do node -e 'for (;;) {}' & busy+=($!); done
     | grep -E '^ℹ (pass|fail) '
 } > $out/lab-a-load-output.txt
 kill "${busy[@]}"; wait "${busy[@]}" 2>/dev/null
-# The two compiler messages: a scratch file in server/src/child, removed on exit.
-scratch=server/src/child/scratch-types.mts
-trap 'rm -f $scratch' EXIT
-cat > $scratch <<'TS'
-import type { ExecFileException } from "node:child_process";
-export const timed = (error: ExecFileException) => error.timedOut;
-export const stop = () => process.disconnect();
-TS
-{
-  echo '$ npx tsc -p server'
-  timeout 120 npx tsc -p server 2>&1 | grep scratch-types \
-    | sed 's#server/src/child/##' | fold -s -w 86 | sed "s/ *$//"
-} > $out/lab-a-types-output.txt
-rm -f $scratch
-{
-  echo '$ npm test'
-  timeout 500 npm test 2>&1 | grep -E '^ℹ (tests|pass|fail) '
-  echo '$ npm run typecheck; echo $?'
-  npm run typecheck > /dev/null 2>&1; echo $?
-  echo '$ node --test server/test/'
-  timeout 300 node --test server/test/ 2>&1 | grep -E '^ℹ (tests|pass|fail) '
-} > $out/lab-a-checkpoint-output.txt
-cat $out/lab-a-checkpoint-output.txt $out/lab-a-types-output.txt
+# The two compiler messages (source: examples/4.9/broken/lab-a-types.mts).
+(cd .. && bash examples/4.9/lab-a-types.sh) > $out/lab-a-types-output.txt
+cat $out/lab-a-types-output.txt
 echo "left: $(pgrep -fc '^[^ ]*node .*(summary-process\.mts|setInterval|for \(;;\))')"

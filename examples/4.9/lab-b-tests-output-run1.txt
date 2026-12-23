@@ -8,13 +8,15 @@ $ node --test server/test/restart-policy.test.mts \
 ✔ stop cancels a pending restart and removes the listener
 ✔ a real cluster of crashers gives up
 ✔ percentile is the nearest rank; no samples is an error
+✔ the report takes p50, p95 and p99 from three ranks, to one decimal
 ✔ a run makes every request and counts failures
 ✔ the delay doubles and the fourth crash gives up
+✔ the delay keeps doubling for as long as the budget lasts
 ✔ a crash leaves the window one millisecond before the window length
 ✔ a planned exit is left alone and not counted
 ✔ EXIT_CONFIG gives up at once and leaves the budget untouched
 ✔ a worker with a bad configuration: the primary exits 2
 ✔ a bad WORKERS is rejected before any worker starts
-ℹ tests 14
-ℹ pass 14
+ℹ tests 16
+ℹ pass 16
 ℹ fail 0

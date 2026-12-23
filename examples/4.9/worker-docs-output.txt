@@ -11,6 +11,9 @@ This property is true if the worker exited due to .disconnect().
 cluster:
 The kill() function kills the worker process without waiting for a graceful
     disconnect, it has the same behavior as worker.process.kill().
+cluster:
+In the primary worker, it does this by disconnecting the worker.process, and once
+    disconnected, killing with signal.
 worker_threads:
 The 'error' event is emitted if the worker thread throws an uncaught exception.
 worker_threads:

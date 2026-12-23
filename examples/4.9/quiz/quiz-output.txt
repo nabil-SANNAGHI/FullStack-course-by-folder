@@ -3,7 +3,7 @@ $ node examples/4.9/quiz/quiz.mts
 1 exec: "a\nb\n"
 1 execFile: ENOENT
 2 error close
-3 and 9 map arrived as {}; getStore() undefined
+3 and 9 map arrived as {}; getContext() undefined
 4 false
 5 code=null signal=SIGTERM
 7 ERR_CHILD_PROCESS_STDIO_MAXBUFFER

@@ -111,17 +111,21 @@ test("a missing log or a bad message gives no reply", limit, async (t) => {
   assert.deepEqual(replies, []);
 });
 
-test("a child killed by SIGKILL is signal", limit, async (t) => {
-  const dir = await stuck(t);
-  const { track } = tracker(t);
-  const onSpawn = (child: ChildProcess): void => {
-    track(child);
-    if (child.pid !== undefined) process.kill(child.pid, "SIGKILL"); // from outside
-  };
-  const error = await failure(runSummary(dir, "req-10", { ...roomy, onSpawn }));
-  assert.equal(error.reason, "signal");
-  assert.equal(error.retryable, false);
-  assert.equal((error.cause as { signal?: unknown }).signal, "SIGKILL");
+test("a child killed by SIGKILL is signal, killed or not", limit, async (t) => {
+  for (const how of ["by pid", "by kill()"]) {
+    const dir = await stuck(t);
+    const { track } = tracker(t);
+    const onSpawn = (child: ChildProcess): void => {
+      track(child);
+      // kill() sets child.killed, which says nothing about a deadline; a pid does not.
+      if (how === "by kill()") child.kill("SIGKILL");
+      else if (child.pid !== undefined) process.kill(child.pid, "SIGKILL");
+    };
+    const error = await failure(runSummary(dir, "req-10", { ...roomy, onSpawn }));
+    assert.equal(error.reason, "signal", how);
+    assert.equal(error.retryable, false, how);
+    assert.equal((error.cause as { signal?: unknown }).signal, "SIGKILL", how);
+  }
 });
 
 test("the timeout kills the child and is retryable", limit, async (t) => {

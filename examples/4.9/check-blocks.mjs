@@ -4,8 +4,9 @@
 //     after a `#!` line) equals that file;
 //   - a block titled `// excerpt: <path> (...)` has each line in the file, in order;
 //   - every line of a `text` block is a line of some saved file (examples/4.9,
-//     acme-orders, course), except the `$ grep -E ...` command lines that
-//     build-key.mjs generates;
+//     acme-orders, course), except the `$ grep -E ...` and `$ sed -n ...` command
+//     lines that build-key.mjs generates; a template line with a {{range}} counts
+//     with the range filled in (samples.mjs);
 //   - no code line is longer than 90 characters.
 // All sixteen sections are generated from templates; this script checks the result
 // independently of the builders. Run it after any edit to a section, an example or an
@@ -13,6 +14,7 @@
 // Usage (repository root): node examples/4.9/check-blocks.mjs
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fill } from "./samples.mjs";
 
 const dir = "book/04-nodejs";
 const skip = new Set(["node_modules", ".git", "dist", ".next"]);
@@ -23,7 +25,10 @@ function collect(path) {
     const full = join(path, name);
     if (statSync(full).isDirectory()) collect(full);
     else if (/\.(txt|mts|ts|sh|md|json|mjs|env)$/.test(name)) {
-      for (const line of readFileSync(full, "utf8").split("\n")) saved.add(line);
+      for (const line of readFileSync(full, "utf8").split("\n")) {
+        saved.add(line);
+        try { saved.add(fill(line)); } catch { /* a {{name}} in a comment: not a token */ }
+      }
     }
   }
 }
@@ -52,7 +57,8 @@ for (const name of readdirSync(dir).filter((f) => f.startsWith("4.9.")).sort()) 
       textBlocks++;
       for (const [k, line] of body.entries()) {
         textLines++;
-        if (line.trim() === "" || line.startsWith("$ grep -E")) continue;
+        if (line.trim() === "" || line.startsWith("$ grep -E") ||
+            line.startsWith("$ sed -n")) continue;
         if (!saved.has(line)) report(`${at}+${k}: text line in no saved file: ${line}`);
       }
       continue;

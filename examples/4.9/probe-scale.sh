@@ -1,21 +1,29 @@
 #!/usr/bin/env bash
 # file: examples/4.9/probe-scale.sh
 # Runs the 4.9.9 examples twice. Throughput, latency and memory are samples (saved in
-# *-samples*.txt, not diffed); the state run and the core count are diffed. Checks that
-# no worker is left and prints the os docs sentences (needs network). Run from the
-# repository root.
+# *-samples*.txt, not diffed); the state run and the core count are diffed. Which
+# worker takes the first connection is not fixed, so the state output renames worker
+# ids W1, W2, ... in order of appearance (as probe-cluster.sh does for its counts).
+# Checks that no worker is left and prints the os docs sentences (needs network). Run
+# from the repository root.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=examples/4.9
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 timeout 60 curl -sS -m 50 -o "$dir/os.json" \
   "https://nodejs.org/docs/latest-v26.x/api/os.json" || exit 1
+rename() { # worker ids W1, W2, ... in order of first appearance
+  node -e 'const m = new Map(); const t = require("node:fs").readFileSync(0, "utf8");
+    process.stdout.write(t.replace(/(worker |@)(\d+)/g, (_, a, n) =>
+      a + "W" + (m.get(n) ?? (m.set(n, m.size + 1), m.size))));'
+}
 for r in "" "-run1"; do
   { echo "node $(node -v)"
+    echo "\$ node examples/4.9/cores.mts"
     timeout 20 node $out/cores.mts
   } > $out/cores-output$r.txt
   { echo "\$ node examples/4.9/scale-state.mts"
-    timeout 60 node $out/scale-state.mts 2>&1
+    timeout 60 node $out/scale-state.mts 2>&1 | rename
   } > $out/scale-state-output$r.txt
   { for n in 1 2 3; do
       echo "\$ env -u NODE_OPTIONS node examples/4.9/scale-memory.mts (run $n)"
@@ -23,6 +31,7 @@ for r in "" "-run1"; do
     done
   } > $out/scale-memory-samples$r.txt
   { for n in 1 2 3; do
+      echo "\$ for w in 1 2 4 8; do node examples/4.9/scale-cpu-io.mts \$w; done (run $n)"
       for w in 1 2 4 8; do
         timeout 100 node $out/scale-cpu-io.mts $w 2>&1
       done

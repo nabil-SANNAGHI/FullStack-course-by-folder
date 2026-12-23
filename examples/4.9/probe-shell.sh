@@ -10,14 +10,19 @@ timeout 60 curl -sS -m 50 -o "$dir/d.json" \
   https://nodejs.org/docs/latest-v26.x/api/deprecations.json || exit 1
 for r in "" "-run1"; do
   {
+    echo "node $(node -v)"
     echo '$ node examples/4.9/shell-injection.mts'
     timeout 30 node $out/shell-injection.mts 2>&1
+  } > $out/shell-output$r.txt
+  {
     echo '$ node examples/4.9/shell-flag.mts'
     timeout 30 node $out/shell-flag.mts 2>&1 \
       | sed -E 's/^\(node:[0-9]+\)/(node:<pid>)/' | fold -s -w 86 | sed 's/ *$//'
-  } > $out/shell-output$r.txt
+  } > $out/shell-flag-output$r.txt
 done
-diff $out/shell-output.txt $out/shell-output-run1.txt && echo "runs identical"
+for f in shell shell-flag; do
+  diff $out/$f-output.txt $out/$f-output-run1.txt && echo "$f: runs identical"
+done
 DIR="$dir" timeout 30 node -e '
 const d = JSON.parse(require("node:fs").readFileSync(process.env.DIR + "/d.json"));
 const found = [];

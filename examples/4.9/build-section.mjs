@@ -4,6 +4,7 @@
 // are copied from saved files, so the book equals the files. Edit the template.
 // Names whose template does not exist yet are skipped (the chapter grows one section
 // at a time). 4.9.16 is built by build-key.mjs.
+// A {{name}} in prose is a range computed from the saved samples (samples.mjs).
 // Usage (repository root): node examples/4.9/build-section.mjs [--check]
 // Directives: @@generated@@, @@code <lang> <path>@@, @@text <path>@@ and
 // @@part <path>|<$ line>@@ (a saved `$` block, up to the next `$` line) and
@@ -12,6 +13,7 @@
 // first line containing <from> to the first later line containing <to> (an exact line
 // when <to> starts with "="); ranges are joined by a comment line.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { fill } from "./samples.mjs";
 
 const names = ["4.9.01-why-this-matters.md",
   "4.9.02-spawn-execfile-exec.md", "4.9.03-output-limits-deadlines.md",
@@ -67,7 +69,7 @@ for (const line of readFileSync(template, "utf8").split("\n")) {
   else if ((m = /^@@lines (\S+?)\|(.+)@@$/.exec(line))) out.push(matching(m[1], m[2]));
   else if ((m = /^@@code (\S+) (\S+)@@$/.exec(line))) out.push(fence(m[1], read(m[2])));
   else if ((m = /^@@text (\S+)@@$/.exec(line))) out.push(fence("text", read(m[1])));
-  else out.push(line);
+  else out.push(fill(line));
 }
 const text = out.join("\n");
 if (process.argv.includes("--check")) {

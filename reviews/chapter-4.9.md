@@ -460,3 +460,37 @@ Total about 130.
    `pgrep -P`.
 8. **F-20, cuts.** Recommendation: one "Not run:" sentence per cut, and a decisions.md
    entry for 4.9.5.
+
+## Resolution (2026-12-23)
+
+All decisions were delegated to the fix pass; the reviewer's recommendation was taken on every
+"Needs author decision" item. 4.9.2 to 4.9.16 are generated: every fix is in
+`examples/4.9/templates/` or `key-template.md`; both builders report "equal" and
+`check-blocks.mjs` reports 0 problems. Test counts: Lab A 16 tests, Lab B 16; `npm test` 476,
+`node --test server/test/` 170 (baseline 444 and 138). Mutants (each script run twice in a
+scratch copy, identical verdicts): Lab A 97 run, 75 killed, 22 survive; Lab B 192 run, 151
+killed, 41 survive. Chapter prose 6,993 words (cap 7,000).
+
+| Finding | Status | Where | What changed |
+| --- | --- | --- | --- |
+| F-1 | fixed | 4.9.10, `probe-decision.sh`, 4.9.16, decisions.md | A move of a `net.Server` is not a share; the docs sentences are printed (three lines saved twice); the rule says "the tested way"; cheat sheet "one port: cluster"; no thread-pool lab. |
+| F-2 | fixed, 5 listed | tests, both mutant scripts, 4.9.11, 4.9.12 | A1 to A5 killed (message table, exact exit message, a stand-in secret argument never in the message); B1 (fourth delay), B2, B9, p50/p99 (new `summarize`, tested with fixed numbers), B8 (404), `+2` as `WORKERS` killed; extra kills: listener left on the signal, `child.kill()` versus a pid. Listed with reasons: A6, A10, A12, A13, A14 (A10, A12 and A14 could not be killed: no input of `runSummary` reaches them) and B10. "Not observable" renamed where an input existed. |
+| F-3 | fixed | 4.9.11, `child-abort.mts`, `abort-docs.mjs`, `probe-limits.sh` | Docs sentences printed; "under-specified"; the run saved twice. |
+| F-4 | fixed | `probe-scale.sh`, 4.9.9, 4.9.13 | Worker ids renamed `W1`...; `404@W3` explained; command lines added; "six saved runs"; Linux-only note. |
+| F-5 | fixed | `samples.mjs`, builders, 4.9.9, 4.9.10, 4.9.16 | Every quoted range is computed from the samples files; one source of truth. |
+| F-6 | fixed | 4.9.10 | Memory cells explained as different quantities; two rows turned into a sentence; mistake and test sentences. |
+| F-7 | fixed | 4.9.9, 4.9.16 | "Not in the Node `os` page; libuv's page not read". |
+| F-8 | fixed | templates, key | Lines wrapped; trailing space removed. |
+| F-9 | fixed | 4.9.11, 4.9.12, `lab-b-demo.sh`, `build-key.mjs` | Directories named; demo transcript uses full commands and `#` comments; `sed -n` evidence blocks. |
+| F-10 | fixed | `examples/4.9/broken/`, 4.9.3, 4.9.5, 4.9.11 | Three sources saved and printed; scripts compile them alone. |
+| F-11 | fixed | 4.9.3, 4.9.6, 4.9.12, glossary, versions.md | `killed`, `signalCode`, `PPID`, `import.meta.main` (version callout, esm page read by `probe-docs.sh`). |
+| F-12 | fixed | 4.9.4, 4.9.6, 4.9.7, 4.9.9, 4.9.12, 4.9.16 | Causes marked inferences; "too heavily" quoted; 4.5.12 cross-reference; the load-sample note. |
+| F-13 | fixed | 4.9.7, 4.9.8, `probe-lifecycle.sh` | Full quote; "built-in smarts"; `maxRestarts + 1`; both `kill()` sentences; thread `'error'` pointer. |
+| F-14 | fixed | 4.9.8, 4.9.13 | Whole files printed; broken lines for cases 2 to 4; fifth case disclosed. |
+| F-15 | fixed | 4.9.14 | Signature and one expected line each; the one survivor explained (a check gap, inference). |
+| F-16 | fixed | `key-template.md` | Notes 100 to 110 words; generator comment on line 1. |
+| F-17 | fixed | `probe-shell.sh`, 4.9.4, 4.9.6 | `node` line first; flag output in its own file (no duplicate); Windows quote once. |
+| F-18 | fixed | `quiz-child.mts`, 4.9.15, 4.9.16 | `getContext()`; quiz re-run twice. |
+| F-19 | fixed | mutant scripts, checkpoint file | Leftovers matched by command line and working directory (`pgrep -P` cannot see orphans); header says use a copy and the end prints the `git diff` check; stale checkpoint deleted (totals are Lab B's). |
+| F-20 | fixed | 4.9.5, 4.9.6, decisions.md | "Not run" sentences; 4.9.5 decisions entry. |
+| F-21 | fixed, one rejected | 4.9.3, 4.9.6 | Signal 0 and `ps` POSIX sentences; the glossary order is not a 4.9 finding and was left. |

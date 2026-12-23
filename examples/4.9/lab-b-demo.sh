@@ -6,7 +6,9 @@
 # stdout is the deterministic part (pids become P1, P2, ..., the port PORT, times and
 # request ids are dropped, a log line is shortened to `level msg key=value ...` and its
 # null code or signal is left out); the load lines (numbers that vary) go to $SAMPLES.
-# Usage: SAMPLES=examples/4.9/lab-b-load-samples.txt bash examples/4.9/lab-b-demo.sh
+# The printed commands are the ones that run (a `# ...` line is a comment: the count or
+# the wait the script does between two commands). Usage:
+#   SAMPLES=examples/4.9/lab-b-load-samples.txt bash examples/4.9/lab-b-demo.sh
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 case "${SAMPLES:-/}" in /*) ;; *) SAMPLES=$ROOT/$SAMPLES ;; esac
 cd "$ROOT/acme-orders" || exit 1
@@ -14,6 +16,8 @@ source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 PORT=3681
 URL=http://127.0.0.1:$PORT
 TOKEN=tok_fake1_abcdefghijklmnop
+BODY='{"ref":"A-1","tenantId":"t1","currency":"EUR",
+  "lines":[{"sku":"MUG","quantity":1,"unitPrice":"9.50"}]}'
 D=$(mktemp -d)
 P=""
 trap '[ -n "$P" ] && kill -9 $(pgrep -P $P) $P 2>/dev/null; rm -rf "$D"' EXIT
@@ -59,6 +63,7 @@ stop() { # SIGTERM to the primary, then count which of its workers are still ali
   P=""
 }
 
+echo "# in acme-orders/ (the script changes into it)"
 echo "\$ curl -s -o /dev/null -w '%{http_code}\n' $URL/health"
 curl -s -m 2 -o /dev/null -w '%{http_code}\n' $URL/health
 
@@ -71,13 +76,16 @@ echo "exit ${PIPESTATUS[0]}"
 echo
 echo "\$ WORKERS=3 PORT=3681 API_TOKEN=tok_fake1_abcdefghijklmnop \\"
 echo "    node server/bin/serve-cluster.mts &"
+echo '$ PRIMARY=$!'
 start 3 info
 wait_for $D/out '"msg":"listening"' 3 || exit 1
-echo "listening lines: $(count '"msg":"listening"' $D/out)"
-echo "\$ curl -s -X POST $URL/orders -d '{\"ref\":\"A-1\", ...}'"
+echo "# wait until the primary's log has $(count '"msg":"listening"' $D/out) listening lines"
+echo "\$ BODY='{\"ref\":\"A-1\",\"tenantId\":\"t1\",\"currency\":\"EUR\","
+echo "    \"lines\":[{\"sku\":\"MUG\",\"quantity\":1,\"unitPrice\":\"9.50\"}]}'"
+echo "\$ curl -s -X POST $URL/orders -H 'content-type: application/json' \\"
+echo '    -d "$BODY" -w '"' %{http_code}\\n'"
 curl -s -m 3 -X POST $URL/orders -H 'content-type: application/json' \
-  -d '{"ref":"A-1","tenantId":"t1","currency":"EUR","lines":[{"sku":"MUG","quantity":1,"unitPrice":"9.50"}]}' \
-  -w ' %{http_code}\n'
+  -d "$BODY" -w ' %{http_code}\n'
 echo "\$ for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w '%{http_code} ' \\"
 echo "    --no-keepalive $URL/orders/A-1; done"
 for i in 1 2 3 4 5 6; do
@@ -86,19 +94,25 @@ done
 echo
 
 echo
-echo "\$ kill -9 <one worker>   # found with pgrep -P <primary>"
+echo '$ pgrep -P $PRIMARY | wc -l'
 workers=$(pgrep -P $P | sort -n)
-echo "workers before: $(echo "$workers" | wc -l)"
+echo "$workers" | wc -l
+echo '$ kill -9 $(pgrep -P $PRIMARY | sort -n | head -1)'
 kill -9 $(echo "$workers" | head -1)
 wait_for $D/out '"msg":"worker started"' 4 || exit 1
 wait_for $D/out '"msg":"listening"' 4 || exit 1
-echo "workers after: $(pgrep -P $P | wc -l)"
+echo '# wait until the log shows the fourth worker listening, then count again'
+echo '$ pgrep -P $PRIMARY | wc -l'
+pgrep -P $P | wc -l
+echo "# the primary's log, shortened: the killed worker, then its replacement"
 norm < $D/out | grep -E '^[a-z]+ (worker started|worker exited|listening) ' |
   sed -n '/worker exited/,$p'
+echo '$ kill $PRIMARY'
 stop
-echo "workers alive after SIGTERM to the primary: $LEFT"
+echo "# the workers still alive afterwards: $LEFT"
 
 echo
+echo "# in the repository root"
 echo "\$ node examples/4.9/lab-b-policy.mts crash-loop"
 cd "$ROOT"
 for mode in crash-loop config stop; do

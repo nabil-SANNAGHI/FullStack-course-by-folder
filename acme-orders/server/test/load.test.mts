@@ -5,7 +5,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
-import { loadRun, percentile } from "../bin/load.mts";
+import { loadRun, percentile, summarize } from "../bin/load.mts";
 
 const limit = { timeout: 30_000 };
 
@@ -26,6 +26,15 @@ test("percentile is the nearest rank; no samples is an error", () => {
   assert.throws(() => percentile([], 50), RangeError);
 });
 
+test("the report takes p50, p95 and p99 from three ranks, to one decimal", () => {
+  // 200 samples, 1.26 to 200.26, in descending order: summarize must sort them.
+  const times = Array.from({ length: 200 }, (_, i) => 200 - i + 0.26);
+  // Ranks 100, 190 and 198 (nearest rank); the maximum, rank 200, is 200.26.
+  assert.deepEqual(summarize(times), { p50: 100.3, p95: 190.3, p99: 198.3 });
+  assert.deepEqual(summarize([1.24, 1.26]), { p50: 1.2, p95: 1.3, p99: 1.3 });
+  assert.equal(times[0], 200.26); // the input is not sorted in place
+});
+
 test("a run makes every request and counts failures", limit, async (t: TestContext) => {
   let served = 0;
   let active = 0;
@@ -37,7 +46,8 @@ test("a run makes every request and counts failures", limit, async (t: TestConte
     peak = Math.max(peak, active);
     setTimeout(() => {
       active--;
-      res.statusCode = req.url === "/bad" ? 500 : 200;
+      const status = { "/bad": 500, "/missing": 404 }[req.url ?? ""];
+      res.statusCode = status ?? 200;
       res.end("ok");
     }, 5);
   });
@@ -58,7 +68,9 @@ test("a run makes every request and counts failures", limit, async (t: TestConte
   assert.ok(good.p50 <= good.p95 && good.p95 <= good.p99);
   const bad = await loadRun(`${base}/bad`, { requests: 5, concurrency: 2 });
   assert.equal(bad.failed, 5);
-  assert.equal(served, 35);
+  const missing = await loadRun(`${base}/missing`, { requests: 4, concurrency: 2 });
+  assert.equal(missing.failed, 4); // a 404 is a failure, not only a 5xx
+  assert.equal(served, 39);
   const dropped = await loadRun(`${base}/drop`, { requests: 3, concurrency: 1 });
   assert.equal(dropped.failed, 3); // a request that throws is a failure too
 });

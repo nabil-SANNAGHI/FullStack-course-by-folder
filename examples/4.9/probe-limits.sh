@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 # file: examples/4.9/probe-limits.sh
-# Runs the 4.9.3 examples twice and diffs the runs; prints the DEP0209 sentences from
-# the v26.x deprecations page (needs network). Run from the repository root.
+# Runs the 4.9.3 examples and child-abort.mts (used in 4.9.11) twice and diffs the runs;
+# prints the DEP0209 sentences from the v26.x deprecations page and the abort sentences
+# from the child_process page (needs network). Run from the repository root.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=examples/4.9
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 timeout 60 curl -sS -m 50 -o "$dir/d.json" \
   https://nodejs.org/docs/latest-v26.x/api/deprecations.json || exit 1
+timeout 60 curl -sS -m 50 -o "$dir/cp.json" \
+  https://nodejs.org/docs/latest-v26.x/api/child_process.json || exit 1
+node $out/abort-docs.mjs "$dir/cp.json" > $out/abort-docs-output.txt || exit 1
+cat $out/abort-docs-output.txt
 for r in "" "-run1"; do
-  for f in child-limits child-timedout; do
+  for f in child-limits child-timedout child-abort; do
     { echo "node $(node -v)"
       echo "\$ node examples/4.9/$f.mts"
       timeout 60 node examples/4.9/$f.mts 2>&1
@@ -46,8 +51,8 @@ for r in "" "-run1"; do
   '
   } > $out/dep0209-output$r.txt 2>&1
 done
-for f in child-limits child-timedout child-types dep0209; do
+for f in child-limits child-timedout child-abort child-types dep0209; do
   diff $out/$f-output.txt $out/$f-output-run1.txt && echo "$f: two runs identical"
 done
 sleep 1
-echo "leftover: $(pgrep -f "node.*examples/4.9/child|setInterval" | wc -l)"
+echo "leftover: $(pgrep -fc '^[^ ]*node (.*examples/4.9/child-[a-z]+\.mts|-e .*setInterval)')"

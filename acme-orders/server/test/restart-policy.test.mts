@@ -18,6 +18,15 @@ test("the delay doubles and the fourth crash gives up", () => {
   ]);
 });
 
+test("the delay keeps doubling for as long as the budget lasts", () => {
+  const policy = createRestartPolicy({ ...options, maxRestarts: 6 });
+  const delays = [0, 1, 2, 3, 4, 5].map((at) => {
+    const decision = policy.onExit(at, false, EXIT_FAILURE);
+    return decision.action === "restart" ? decision.delayMs : decision.action;
+  });
+  assert.deepEqual(delays, [25, 50, 100, 200, 400, 800]);
+});
+
 test("a crash leaves the window one millisecond before the window length", () => {
   const policy = createRestartPolicy({ ...options, maxRestarts: 2 });
   assert.deepEqual(policy.onExit(0, false, 1), { action: "restart", delayMs: 25 });

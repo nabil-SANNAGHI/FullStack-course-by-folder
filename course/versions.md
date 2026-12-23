@@ -404,6 +404,16 @@ Docs rows re-read 2026-12-22 from the full v26.x `.json` pages (`child_process`,
   `spawn` and `fork` v15.13.0 and v14.18.0. `killSignal` for AbortSignal v15.11.0 and
   v14.18.0 (`spawn`, `fork`). The `serialization` option v13.2.0 and v12.16.0 (advanced
   serialization section added v13.2.0 and v12.16.0).
+- `import.meta.main` (`esm` page): added v24.2.0 and v22.18.0, stability 1 (Early
+  development); used by `acme-orders/server/bin/load.mts` (Section 4.9.12). Re-read by
+  the fix pass after the chapter review (`probe-docs.sh` now fetches the `esm` page).
+- `execFile` `signal`: "similar to calling .kill() on the child process except the error
+  passed to the callback will be an AbortError"; `execFile` `killSignal` has no
+  description; `spawn` `killSignal` applies to "timeout or abort signal"
+  (`examples/4.9/abort-docs-output.txt`, `probe-limits.sh`). The `worker_threads` page
+  lists a `net.Server` (TCP only, in `transferList`) among transferable values and
+  says a transfer moves the listening socket; it gives no version for it
+  (`examples/4.9/thread-docs-output.txt`).
 - DEP0190 (`args` with `shell`): documentation-only v23.11.0 and v22.15.0, runtime
   v24.0.0. DEP0209 (AbortSignal to dispose of resources): documentation-only v26.8.2.
 - `cluster.isMaster` and `setupMaster` deprecated v16.0.0 (Stability 0); `isPrimary` and

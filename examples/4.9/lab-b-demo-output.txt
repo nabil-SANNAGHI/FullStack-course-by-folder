@@ -1,3 +1,4 @@
+# in acme-orders/ (the script changes into it)
 $ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3681/health
 000
 
@@ -10,21 +11,31 @@ exit 2
 
 $ WORKERS=3 PORT=3681 API_TOKEN=tok_fake1_abcdefghijklmnop \
     node server/bin/serve-cluster.mts &
-listening lines: 3
-$ curl -s -X POST http://127.0.0.1:3681/orders -d '{"ref":"A-1", ...}'
+$ PRIMARY=$!
+# wait until the primary's log has 3 listening lines
+$ BODY='{"ref":"A-1","tenantId":"t1","currency":"EUR",
+    "lines":[{"sku":"MUG","quantity":1,"unitPrice":"9.50"}]}'
+$ curl -s -X POST http://127.0.0.1:3681/orders -H 'content-type: application/json' \
+    -d "$BODY" -w ' %{http_code}\n'
 {"ref":"A-1"} 201
 $ for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w '%{http_code} ' \
     --no-keepalive http://127.0.0.1:3681/orders/A-1; done
 404 404 200 404 404 200 
 
-$ kill -9 <one worker>   # found with pgrep -P <primary>
-workers before: 3
-workers after: 3
+$ pgrep -P $PRIMARY | wc -l
+3
+$ kill -9 $(pgrep -P $PRIMARY | sort -n | head -1)
+# wait until the log shows the fourth worker listening, then count again
+$ pgrep -P $PRIMARY | wc -l
+3
+# the primary's log, shortened: the killed worker, then its replacement
 warn worker exited role=primary worker=1 pid=P1 signal=SIGKILL restartInMs=200
 info worker started role=primary worker=4 pid=P4
 info listening worker=4 pid=P4 port=PORT config=...
-workers alive after SIGTERM to the primary: 0
+$ kill $PRIMARY
+# the workers still alive afterwards: 0
 
+# in the repository root
 $ node examples/4.9/lab-b-policy.mts crash-loop
 info worker started worker=1 pid=P1
 warn worker exited worker=1 pid=P1 code=1 restartInMs=20

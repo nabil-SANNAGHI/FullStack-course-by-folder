@@ -6,7 +6,9 @@
 # and child processes still alive (a strict pattern), kills them by pid and reports
 # them, so a leak is data, not a surprise. Run from the repository root; it changes
 # into acme-orders/. The originals are copied aside and restored on exit. Never run
-# two copies of this script at once: they would edit the same files.
+# two copies of this script at once: they would edit the same files. It edits the files
+# in the tree it lives in: run it in a scratch copy (git archive HEAD), or check
+# `git diff` afterwards (the last lines print whether it changed).
 cd "$(dirname "$0")/../../acme-orders" || exit 1
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 RT=server/src/child/run-tool.mts
@@ -18,6 +20,8 @@ FILES="$RT $SP $RS $T1 $T2"
 BK=$(mktemp -d)
 for f in $FILES; do cp $f $BK/$(basename $f); done
 restore() { for f in $FILES; do cp $BK/$(basename $f) $f; done; }
+gitdiff() { git rev-parse --git-dir >/dev/null 2>&1 && git diff -- $FILES | md5sum; }
+DIFF0=$(gitdiff)
 trap 'restore; rm -rf "$BK"' EXIT
 total=0; survived=0; leaks=0; names=()
 STRICT='^[^ ]*node( .*)? .*(summary-process\.mts|server/test/run-(tool|summary)\.test\.mts|setInterval\(\(\) => \{\}, 1000\))'
@@ -32,12 +36,17 @@ if text.count(old) != 1:
 open(path, "w").write(text.replace(old, new))
 PY
 }
-leftover() { # kills by pid what the run left behind (the pids are ones this run started)
-  local pids
-  pids=$(pgrep -f "$STRICT")
+# What a run left behind: pgrep -P cannot see it (a killed parent hands its children
+# to init), so a strict command-line match is kept to processes whose working
+# directory is this tree: another session's children, elsewhere, are not touched.
+leftover() { # kills by pid what the run left behind
+  local pids="" pid
+  for pid in $(pgrep -f "$STRICT"); do
+    [ "$(readlink /proc/$pid/cwd 2>/dev/null)" = "$PWD" ] && pids="$pids $pid"
+  done
   [ -z "$pids" ] && { echo 0; return; }
   kill -9 $pids 2>/dev/null
-  echo $(echo "$pids" | wc -l)
+  echo $(echo $pids | wc -w)
 }
 apply() { # label, then (file, old, new) triples; returns 1 on a bad pattern
   local label=$1; shift
@@ -106,6 +115,9 @@ run "already-aborted signal not handled" $RT \
   'if (options.signal?.aborted === true) stop();' ''
 run "abort listener never removed" $RT \
   '    options.signal?.removeEventListener("abort", stop);' ''
+run "abort listener not once" $RT \
+  'options.signal?.addEventListener("abort", stop, { once: true });' \
+  'options.signal?.addEventListener("abort", stop);'
 echo "-- run-tool.mts: the mapping"
 run "retryable always" $RT 'retryable: reason === "timeout",' 'retryable: true,'
 run "retryable never" $RT 'retryable: reason === "timeout",' 'retryable: false,'
@@ -141,6 +153,15 @@ run "cause dropped" $RT $'      cause,\n' ''
 run "subject is not the file" $RT 'throw new ToolError(reason, file, error);' \
   'throw new ToolError(reason, "tool", error);'
 run "timeout message emptied" $RT 'timeout: "did not finish in time",' 'timeout: "",'
+run "aborted message changed" $RT 'aborted: "was cancelled",' 'aborted: "stopped",'
+run "exit message changed" $RT 'exit: "exited with an error",' 'exit: "failed",'
+run "signal message changed" $RT 'signal: "was killed by a signal",' \
+  'signal: "was stopped",'
+run "output-too-large message changed" $RT \
+  '"output-too-large": "printed more than the byte limit",' \
+  '"output-too-large": "printed too much",'
+run "message carries the arguments" $RT 'throw new ToolError(reason, file, error);' \
+  'throw new ToolError(reason, `${file} ${args.join(" ")}`, error);'
 run "name left as AppError" $RT 'name = "ToolError";' 'name = "AppError";'
 run "stdout and stderr swapped" $RT 'return { stdout, stderr };' \
   'return { stdout: stderr, stderr: stdout };'
@@ -181,6 +202,8 @@ run "serialization json" $RS 'serialization: "advanced",' 'serialization: "json"
 run "serialization left at the default" $RS '      serialization: "advanced",' ''
 run "child output inherited" $RS 'stdio: ["ignore", "ignore", "ignore", "ipc"],' \
   'stdio: ["ignore", "inherit", "inherit", "ipc"],'
+run "child output piped, never read" $RS \
+  'stdio: ["ignore", "ignore", "ignore", "ipc"],' 'stdio: ["pipe", "pipe", "pipe", "ipc"],'
 run "no timeout" $RS '      timeout: options.timeoutMs,' ''
 run "no killSignal" $RS '      killSignal: "SIGKILL",' ''
 run "killSignal SIGTERM" $RS 'killSignal: "SIGKILL",' 'killSignal: "SIGTERM",'
@@ -192,6 +215,8 @@ run "request carries a fixed id" $RS 'const request: SummaryRequest = { dir, req
 run "failed send does not kill" $RS '      if (error !== null) child.kill("SIGKILL");' ''
 run "onSpawn never called" $RS '    options.onSpawn?.(child);' ''
 run "reply ignored" $RS 'if (isReply(message)) reply = message;' 'void message;'
+run "reply kept only if first" $RS 'if (isReply(message)) reply = message;' \
+  'if (isReply(message) && reply === undefined) reply = message;'
 run "reply guard accepts anything" $RS \
   'return typeof m.requestId === "string" && m.counts instanceof Map;' 'return true;'
 run "reply guard ignores the Map" $RS \
@@ -201,6 +226,7 @@ run "reply discarded" $RS 'if (reply !== undefined) return resolve(reply);' ''
 run "exit instead of close" $RS 'child.on("close", (code, signal) => {' \
   'child.on("exit", (code, signal) => {'
 run "abort not recognised" $RS 'aborted = error.name === "AbortError";' 'aborted = false;'
+run "aborted set by any error" $RS 'aborted = error.name === "AbortError";' 'aborted = true;'
 run "timeout case dropped" $RS \
   '      else if (child.timedOut === true) reason = "timeout";' ''
 run "timeout read from killed" $RS 'child.timedOut === true' 'child.killed'
@@ -225,4 +251,8 @@ echo "runs that left a process behind (killed by pid): $leaks"
 ok=yes
 for f in $FILES; do cmp -s $BK/$(basename $f) $f || ok=no; done
 [ $ok = yes ] && echo "after restore: all five files equal the originals"
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  echo "git diff of the mutated files unchanged: \
+$([ "$DIFF0" = "$(gitdiff)" ] && echo yes || echo NO)"
+else echo "git diff: not a git tree"; fi
 echo "processes left now: $(pgrep -fc "$STRICT")"

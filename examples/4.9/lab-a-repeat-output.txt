@@ -1,23 +1,23 @@
 $ for i in $(seq 1 10); do node --test \
     server/test/run-tool.test.mts server/test/run-summary.test.mts; done \
     | grep -E '^ℹ (pass|fail) '
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
-ℹ pass 14
+ℹ pass 16
 ℹ fail 0
