@@ -1,0 +1,3 @@
+$ node examples/4.10/lab-a-heap-keys.mts
+getHeapStatistics: 15 keys, arrayBuffers among them: false, external_memory: true
+memoryUsage: rss, heapTotal, heapUsed, external, arrayBuffers

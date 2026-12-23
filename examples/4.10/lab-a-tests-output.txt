@@ -1,0 +1,23 @@
+$ cd acme-orders && node --test server/test/diag-config.test.mts \
+    server/test/memory-sampler.test.mts server/test/snapshot-trigger.test.mts \
+    server/test/diag-server.test.mts server/test/serve-diag.test.mts
+✔ an empty environment: off, no token needed, every default
+✔ enabled needs a token of 20 characters; the error names the variable
+✔ a setting out of bounds names its variable and not its value
+✔ the description of the configuration hides the token
+✔ no route answers without the exact token, and nothing runs
+✔ memory and loop answer JSON; others are refused
+✔ a snapshot: 201, then 429 too soon; 503 on a big heap; 500
+✔ loopback only, and an empty token is refused
+✔ a ring of `capacity` samples on a timer that is unref'd
+✔ growth is the least-squares slope in bytes per minute
+✔ floorRising: a rising floor under a sawtooth, not a flat one
+✔ a real sampler: real numbers, no active timer, stops
+✔ a short DIAG_TOKEN exits 2 and starts nothing
+✔ a second snapshot inside the interval is refused, then allowed
+✔ a large heap is refused before anything is written
+✔ only the newest files stay; names are fixed; modes are private
+✔ a real snapshot is a parseable file in a private folder
+ℹ tests 17
+ℹ pass 17
+ℹ fail 0

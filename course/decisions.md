@@ -10534,3 +10534,57 @@ Decisions:
 - `--heapsnapshot-signal` reached a cluster worker: a signal to one worker's pid wrote one
   file with that pid. The report's own signal flags and `--report-on-fatalerror` are named
   from the docs, not run.
+
+## 2026-12-23: Section 4.10.11 (Lab A: a guarded diagnostics endpoint)
+
+- Plan targets reached, not forced: 17 new tests (4 + 4 + 4 + 4 + 1); `npm test` 493 and
+  `node --test server/test/` 187 (baseline 476 and 170); `npm run typecheck` 0.
+- `DIAG_PORT` is 0 to 65,535, not 1 to 65,535 as the plan said: 0 means any free port, so
+  a test or a demo can ask for one. `loadConfig` (the order server's `PORT`) is unchanged
+  and still refuses 0. Default 3672 (free-checked with curl, answered 000).
+- A sample has five numbers (`at`, `rss`, `heapUsed`, `heapTotal`, `external`), not six:
+  `v8.getHeapStatistics()` has no `arrayBuffers` key (its keys were printed in a scratch
+  run, not saved) and `process.memoryUsage()` is the call the docs call slow.
+- The answer of `/debug/memory` adds `heapSizeLimit` to the plan's list (latest, `growth`,
+  `floorRising`, a sample count).
+- Files written: the snapshot gets an explicit `chmod 0600` and the folder `chmod 0700`
+  (also when it already existed). 4.10.6 observed 0600 from `writeHeapSnapshot()`; the
+  docs were not read for it, so the lab does not rely on it.
+- Added to the plan: `startDiagServer` (binds `DIAG_HOST`, loopback, through the order
+  server's `listen`) so that a test reads `address()`; the request id is generated and a
+  caller's `x-request-id` is ignored; the access line logs a route name, never caller text;
+  an empty token is refused by the factory; the `Bearer` scheme is matched without regard
+  to letter case (RFC 9110, from memory: not re-read).
+- Constant time cannot be seen from behaviour. The tests pin it in two ways: wrong tokens
+  of the same, a longer and a shorter length answer 401 (a raw `timingSafeEqual` would
+  throw), and the source of `diag-server.mts` must contain `timingSafeEqual(`. A mutant
+  that swaps in `===` is killed by the second only; this is stated, not hidden.
+- Only the earlier `acme-orders` file touched: `README.md`, one line. No `dev:diag` script
+  (the command is one line). `config.mts`, `http-server.mts`, `serve.mts` and
+  `worker-main.mts` are not edited; `serve-diag.mts` calls 4.9's `startWorker` and then
+  starts the endpoint only when `DIAG_ENABLED` is true (one process: a cluster worker would
+  bind the same port, Section 4.9.7).
+- Mutants: 189 run in a scratch copy of `acme-orders` (a `node_modules` link; the real tree
+  checked unchanged), the whole script twice with the same verdicts: 162 killed by the
+  tests, 27 survived (list and reasons in the saved output). Of the 27, 9 are wiring in
+  `serve-diag.mts` that the tests do not start and the demo's output catches (the probe runs
+  the demo against each); 3 remove a test's own cleanup (the probe counts the temp
+  entries left: 4, 6 and 1); 15 are listed with reasons (equal-valued fields, an
+  equivalent filter, a hash name, the logger's redaction, a mode that `chmod` fixes at once,
+  an unreachable guard, and four that neither tests nor demo output observe).
+- A first pass of the mutants (with fewer assertions) led to test changes, all kept: a
+  failed assertion before `stop()` left a real timer running (the process hung until
+  `timeout`), so `t.after()` stops it; `start()` registered its temp-folder cleanup after
+  `listen`, so a failed `listen` would leave it, now registered first; assertions were
+  added for the exact keys of the access line, the exact route names, the lower-case
+  scheme, a window count that differs between 4 and 6 samples, the first step of
+  `floorRising`, a retention list that sorts by number and an unrelated `heap-5.*.bak`
+  file, a pre-existing folder of mode 0755, a failed write that must not start the
+  interval, and the real default clock and `heapUsed`. That first pass is not saved.
+- The hang mutants end by `timeout` (exit 124) and left no process behind (0 by pid): GNU
+  `timeout` signals its whole process group. The 4.9 lesson (a child left by a missing
+  `t.after()`) did not reproduce here; the temp-entry count shows the leak instead.
+- The demo uses ports 3685 to 3688 (order and diagnostics, then a child with the endpoint
+  not enabled), all free-checked with curl before the run.
+- Glossary: three rows (`guarded diagnostics endpoint`, `memory sampler`, `snapshot
+  trigger`), not merged.

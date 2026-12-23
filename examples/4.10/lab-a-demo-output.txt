@@ -1,0 +1,22 @@
+$ env -u NODE_OPTIONS node examples/4.10/lab-a-demo.mts
+no token: 401
+wrong token: 401
+GET /debug/memory: 200
+  keys: latest, samples, heapSizeLimit, growthBytesPerMinute, floorRising
+  latest sample keys: at, rss, heapUsed, heapTotal, external
+GET /debug/loop: 200
+  keys: windowMs, utilization, samples, delayMeanMs, delayP99Ms, delayMaxMs
+POST /debug/heapsnapshot: 201, heap-<ms>.heapsnapshot
+POST again: 429, {"error":{"code":"too-soon"}}
+snapshot folder: 1 file, mode 700, file mode 600
+order port /debug/memory: 404 (its /health 200)
+access lines: 6
+  GET /debug/memory 401
+  GET /debug/memory 401
+  GET /debug/memory 200
+  GET /debug/loop 200
+  POST /debug/heapsnapshot 201
+  POST /debug/heapsnapshot 429
+request id in the log: true
+token in the child's output: false
+DIAG_ENABLED not set: the diagnostics port answers ECONNREFUSED

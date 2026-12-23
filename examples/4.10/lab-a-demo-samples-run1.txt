@@ -1,0 +1,2 @@
+$ env -u NODE_OPTIONS node examples/4.10/lab-a-demo.mts --samples
+heapUsed 17987704 rss 107737088 loop samples 7 utilization 0.32
