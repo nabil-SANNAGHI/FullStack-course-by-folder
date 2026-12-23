@@ -22,7 +22,10 @@ const span = (xs, sep) => {
   return lo === hi ? num(lo) : `${num(lo)}${sep}${num(hi)}`;
 };
 
-const ranges = {};
+const ranges = {
+  limitGap: grab(both("heap-limit-samples"), /minus flag (\d+)/),
+  defaultLimit: grab(both("heap-limit-samples"), /no flag: limit (\d+) MiB/),
+};
 
 export function fill(text) {
   return text.replace(/\{\{(\w+)(:to)?\}\}/g, (_, name, to) => {

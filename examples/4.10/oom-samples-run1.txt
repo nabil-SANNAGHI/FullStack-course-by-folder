@@ -1,0 +1,15 @@
+$ env -u NODE_OPTIONS node examples/4.10/oom.mts --report
+
+<--- Last few GCs --->
+
+[<pid>:<addr>]      173 ms: Mark-Compact 46.3 (49.5) -> 46.3 (49.5) MB, pooled: 0.8 MB,
+    7.53 / 0.00 ms (average mu = 0.077, current mu = 0.005) allocation failure; GC in
+    old space requested
+[<pid>:<addr>]      180 ms: Mark-Compact 46.3 (49.5) -> 46.3 (49.5) MB, pooled: 0.8 MB,
+    7.58 / 0.00 ms (average mu = 0.042, current mu = 0.004) allocation failure; GC in
+    old space requested
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript
+    heap out of memory
+----- Native stack trace -----
+shell status of the child run directly: 134

@@ -1,0 +1,15 @@
+$ bash examples/4.10/probe-memory.sh (docs sentences)
+process | heapTotal and heapUsed refer to V8's memory usage.
+process | external refers to the memory usage of C++ objects bound to JavaScript
+    objects managed by V8.
+process | arrayBuffers refers to memory allocated for ArrayBuffers and
+    SharedArrayBuffers, including all Node.js Buffers. This is also included in the
+    external value.
+process | The process.memoryUsage() method iterates over each page to gather
+    information about memory usage which might be slow depending on the program memory
+    allocations.
+v8 | heap_size_limit The value of heap_size_limit is the maximum size of the V8 heap,
+    in bytes (either the default limit, determined by system resources, or the value
+    passed to the --max_old_space_size option).
+cli | As memory consumption approaches the limit, V8 will spend more time on garbage
+    collection in an effort to free unused memory.

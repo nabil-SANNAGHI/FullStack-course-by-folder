@@ -10416,3 +10416,12 @@ Decisions:
   do not claim a stability value for it; `v8.setHeapProfileNearHeapLimit` is Stability 1.
 - The 4.10.1 version box keeps only tool versions and `v8.startCpuProfile` (150-word
   target); the remaining version facts are in the `course/versions.md` block.
+
+## Section 4.10.2 (2026-12-23)
+
+- Plan versus run: the OOM child at `--max-old-space-size=48` printed `46.3 (49.5) -> 46.3
+  (49.5)`, not the plan's 46.9; the exit status is `SIGABRT` with `code null` to a Node.js
+  parent and 134 only to a shell (`oom-samples.txt`). The text and times of V8's report are
+  samples; the section's diffed `oom-output.txt` asserts only the shape.
+- Not taught, to hold 340 words: `--max-old-space-size-percentage`, `constrainedMemory()`,
+  the 13 heap spaces, the 96 MiB what-if (4.10.9).

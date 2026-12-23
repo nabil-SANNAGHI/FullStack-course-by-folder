@@ -1,0 +1,6 @@
+$ env -u NODE_OPTIONS node examples/4.10/heap-limit.mts
+no flag: limit 2144 MiB
+--max-old-space-size=32: limit 128 MiB, minus flag 96
+--max-old-space-size=64: limit 160 MiB, minus flag 96
+--max-old-space-size=128: limit 224 MiB, minus flag 96
+--max-old-space-size=256: limit 352 MiB, minus flag 96
