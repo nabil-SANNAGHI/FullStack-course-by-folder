@@ -277,3 +277,24 @@ All eleven are inside 5,500-7,000 and inside the plan's "within 10% of budget" r
 
 Everything else above (m-1 to m-5, N-1 to N-5) is a meaning-preserving fix the fix pass can
 apply without a decision. Nothing found blocks starting Part 05.
+
+## Resolution (2026-12-23)
+
+Status: fixed (changed), accepted (recorded, no change), decided (author-delegated decision,
+decisions.md 2026-12-23 "Part 04 final review fixes").
+
+| Id | Status | What was done |
+| --- | --- | --- |
+| M-1 | decided | Rule corrected on the request side: the longest request must fit `SHUTDOWN_TIMEOUT_MS - READINESS_GRACE_MS`. `nested-timeouts.mts` checks the drain (5,000 ms) against an assumed 4 s request; `probe-orchestrator.sh` re-run twice (identical), saved outputs replaced; 4.11.10 and 4.11.16 rebuilt by the builders (`--check` equal, check-blocks 0 problems); glossary row, key item 10 and checklist line fixed. Defaults 10 s and 5 s kept. Exercise 3 and quiz item 3 state the grace-period side only, which is still right: unchanged, no mutant re-run. 4.11.16 cut a hedge ("the check is arithmetic only") and ends at 1,509 (ceiling 1,512). |
+| m-1 | fixed | 4.5.16:33 now says Chapter 4.9; no word change; recorded in decisions.md. |
+| m-2 | fixed | progress.md Part 04 block: Part status (11 chapters, 171 files, 75,385 words), Part review line, Next: Part 05 planning. |
+| m-3 | fixed | acme-orders/README.md lines 7-8 and GUIDE.md describe `npm test` and `npm run typecheck` with `server/`; GUIDE lists serve-cluster, serve-diag, serve-prod, load.mts and the Dockerfile build with pod.yaml (README already named serve-prod, Dockerfile and pod.yaml). |
+| m-4 | fixed | One wording, "(v26.15.1 current)", in every Part 04 version box that names it; added to 4.9, 4.10, 4.11 (Node row of course/versions.md confirms 26.15.1 and the kept pin), shortened in 4.1-4.6. |
+| m-5 | fixed | Part-level entry added to decisions.md. |
+| m-6 | decided | "As built (2026-12-23)" paragraph in course/plans/part-04.md section 6 names the five deviations. |
+| m-7 | decided | Generators and marker kept; one sentence each in course/style-guide.md section 6 and the CLAUDE.md file map. |
+| N-1 | fixed | The 4.8.6 glossary row points to the 4.7.11 row for the accept-or-UUID rule, which points back for the log side; no prose change. |
+| N-2 | fixed | `compaction (log)` -> 4.5.11; `torn tail` row renamed `torn last line (torn tail)` at 4.5.12. |
+| N-3 | fixed | Fifteen Part 04 rows moved to their alphabetical place; the remaining neighbour pairs are punctuation or space sort-key ambiguities or Parts 01-03 rows, left as in Part 03 L-4 (check-book does not enforce order). |
+| N-4 | accepted | Noted; every fix here was word-neutral or net-negative in 4.1, 4.2, 4.3, 4.7, 4.8 and 4.9. |
+| N-5 | accepted | fd number depends on the launcher: recorded in decisions.md; 4.5.3 unchanged (no word room). |

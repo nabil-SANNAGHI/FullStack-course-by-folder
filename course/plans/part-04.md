@@ -320,6 +320,19 @@ records the new count.
 | 4.10 | Diagnostics in the server: `diag.mts` (guarded `/debug/memory` JSON of `process.memoryUsage()` and heap statistics, `v8.writeHeapSnapshot` on demand, `--heapsnapshot-signal` documented), a deliberately leaking route kept in `examples/4.10/` (not in the server) and the fix applied to a server cache that had the same defect (an unbounded `Map` replaced by the core `lru-cache`); a performance mark per request | creates `server/src/diag/diag.mts`, `server/src/diag/request-timing.mts`, tests (the memory endpoint is off unless enabled in config; timing entries are recorded; the bounded cache holds a maximum), changes `http-server.mts` | 4.8 config, 4.9 load script; core `lib/lru-cache.mts` |
 | 4.11 | Shutdown, probes and a container: `shutdown.mts` (ordered `stop()`: stop accepting, `closeIdleConnections`, wait for in-flight requests up to a timeout, close the pool and log flush, exit code), `/livez` and `/readyz` (readiness false while draining), a `Dockerfile.server` reusing the 3.11 pattern (non-root, pinned base, `--init` run, `HEALTHCHECK` command, memory flag) and a `docker stop` run if a private daemon can be started | creates `server/src/shutdown.mts`, `server/src/http/probes.mts`, `acme-orders/server/Dockerfile`, tests (SIGTERM through `spawn`: exit 0 after in-flight request completes; second signal forces exit; `/readyz` flips to 503 during drain), changes `serve.mts` and `cluster-main.mts` | everything above; 3.11.3 Dockerfile style |
 
+**As built (2026-12-23, final review m-6).** The table above is the plan; five rows
+changed in delivery, each recorded in decisions.md and the chapter plan, and the next Part
+plan reads the real structure: (1) 4.9: `child/export-process.mts` became
+`src/child/summary-process.mts`, `run-summary.mts` and `run-tool.mts`; (2) 4.9:
+`server/scripts/load.mts` became `server/bin/load.mts`; (3) 4.10: `diag/diag.mts` became
+five modules under `src/diag/` plus `bin/serve-diag.mts`; `request-timing.mts` was dropped
+and no `lru-cache` bound was added, because the server has no cache to bound; (4) 4.11:
+`src/shutdown.mts` became `src/shutdown/shutdown.mts` and `shutdown-config.mts`; (5) 4.11:
+`cluster-main.mts` and `serve.mts` were not changed; new files are `cluster-stop.mts`,
+`app/start-app.mts` and `bin/serve-prod.mts`, plus `server/Dockerfile` and
+`server/deploy/pod.yaml`. `acme-orders/package.json` gained no dependency; `npm test` ends
+at 569 tests (263 in `server/`).
+
 If a chapter's lab cannot be delivered inside its word cap, record the deviation in the
 chapter plan and decisions.md as Part 03's final review recorded 3.6 (do not silently
 drop files). Labs are guided like those of Part 03: one run, real output, tests that

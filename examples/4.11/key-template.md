@@ -41,7 +41,8 @@ Timeouts   grace > preStop + shutdown + margin; 15 s < 20 000 ms
 - Keep dependencies out of liveness; its timeout above any stall.
 - Exec-form `CMD` with a handler, or `--init`.
 - Heap flag below the limit, shared by the processes.
-- Grace above `preStop`, the shutdown timeout (readiness wait inside) and a margin.
+- Grace above `preStop`, the shutdown timeout and a margin; requests fit the timeout
+  minus the wait.
 
 ### Further reading
 
@@ -223,10 +224,10 @@ which the primary can read (4.11.5). Failure mode: signalling only the primary: 
 upload failed with `ECONNRESET`, and the primary itself died of the signal.
 
 **10. How the timeouts nest.** The grace period must exceed the `preStop` sleep, the
-shutdown timeout and a margin; the readiness wait runs inside the timeout, and the
-timeout must exceed the longest request promised (4.11.10). Two waits look alike:
+shutdown timeout and a margin; the readiness wait runs inside the timeout, so the
+longest request must fit the timeout minus that wait (4.11.10). Two waits look alike:
 `preStop` is the platform's, `READINESS_GRACE_MS` the process's. Follow-up, grace too
 short: a 15 s grace against a need above 20,000 ms printed `KILL LANDS MID-DRAIN`; a 30
-s grace printed ok; the check is arithmetic only. Trade-off: a long grace lets slow
+s grace printed ok. Trade-off: a long grace lets slow
 requests finish but delays each rollout. Failure mode: nesting only on paper: no cluster
 ran and the field names are recalled.
