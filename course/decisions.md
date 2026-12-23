@@ -10668,3 +10668,13 @@ Decisions:
   compare, one-leak thresholds) were killed by strengthening the checks, not accepted.
 - No glossary rows: the section defines no term (mutant is Section 4.2.15; folded stacks
   are in Section 4.10.12's code).
+
+- 4.10.15 (2026-12-23): questions only, as 4.9.15. The section prints `quiz.mts` and the
+  nine questions; the saved lines (`quiz/quiz-output.txt`, run twice, identical) are
+  not printed, because each is an answer; 4.10.16 prints them. Plan leads adapted to
+  runs: the `47.0 (49.5) -> 46.9 (49.5)` line did not reproduce (the last two
+  Mark-Compact lines of the 48 MiB child have before = after at one decimal); a
+  zero-filled `Buffer.alloc(50 MiB)` grows `external` and `arrayBuffers`, not `rss`;
+  12 `abort` listeners on an AbortSignal give 0 warnings. Item 9 reports extra live
+  `Tracked` as a difference against the count taken before. Answers and interview
+  notes for 4.10.16: `examples/4.10/quiz/README-key-notes.md`. No glossary rows.
