@@ -10848,3 +10848,19 @@ Decisions:
    `FileStore`; the `Timeout` in the "still active" line is a stand-in for a kept-alive
    socket (the run holds an interval). The cause of the lost lines is a fit, not proved.
 3. **Glossary**: `graceful shutdown`, `shutdown order`, `shutdown timeout` added.
+
+## 2026-12-23 Section 4.11.5 (cluster stop)
+
+1. **Open question 2 decided by run: a tie.** With a 300 ms upload in flight, SIGTERM to
+   each worker (restart policy stopped first, worker closes its server and exits from the
+   `close` callback) and `worker.disconnect()` both lost no request (upload 200 both,
+   exit code 0, stop about 420 ms). SIGTERM is kept for the plan's reason (one shutdown
+   path for a lone process, a worker and `docker stop`); `cluster-stop.mts` in Lab B
+   (4.11.12) follows the plan, the tests do not change. `disconnect()` sets
+   `exitedAfterDisconnect` true, so a policy that honours the flag needs no stop; with
+   SIGTERM it is false and the policy must be stopped first (`no-stop` run: `forks 4`).
+2. Differs from plan: one example file `cluster-stop.mts` (four primaries) replaces
+   `cluster-stop.mts` plus `cluster-disconnect.mts`; the 4.9.12 `serve-cluster.mts` is not
+   re-run: the `naive` primary reproduces its observation (no worker left; inference).
+3. No glossary rows: the plan assigns 4.11.5 no term.
+
