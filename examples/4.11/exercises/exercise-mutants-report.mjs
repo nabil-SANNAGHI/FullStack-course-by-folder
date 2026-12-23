@@ -55,13 +55,21 @@ console.log("  137 would mean the -k kill was needed");
 for (const r of hung) {
   console.log(`  hung: ${r.file}:${r.line} ${r.cls}: ${r.from} => ${r.to}`);
 }
-console.log(`survivors (${survived.length}), file:line, class, change, reason:`);
+console.log(`survivors (${survived.length}), grouped by reason (count, reason, then ` +
+  "file:line, class, change):");
+const groups = new Map();
 for (const r of survived) {
-  const head = `${r.file}:${r.line} ${r.cls}: ${r.from} => ${r.to || "(deleted)"}`;
-  wrap(head, 84).forEach((row, i) => {
+  const reason = reasonOf(r) ?? "NO REASON GIVEN";
+  groups.set(reason, [...(groups.get(reason) ?? []), r]);
+}
+for (const [reason, members] of groups) {
+  wrap(`${members.length}x ${reason}`, 84).forEach((row, i) => {
     console.log(i === 0 ? `  ${row}` : `      ${row}`);
   });
-  for (const row of wrap(reasonOf(r) ?? "NO REASON GIVEN", 74)) {
-    console.log(`      ${row}`);
+  for (const r of members) {
+    const head = `${r.file}:${r.line} ${r.cls}: ${r.from} => ${r.to || "(deleted)"}`;
+    wrap(head, 78).forEach((row, i) => {
+      console.log(i === 0 ? `    - ${row}` : `        ${row}`);
+    });
   }
 }

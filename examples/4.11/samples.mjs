@@ -1,8 +1,8 @@
 // file: examples/4.11/samples.mjs
 // The ranges that the prose of Chapter 4.11 quotes where a number varies by machine or
 // timing, computed from the saved sample files (each with its -run1 twin), so that the
-// figures cannot drift from the samples. A template writes {{name}} ("97-98") or
-// {{name:to}} ("97 to 98"); build-section.mjs and build-key.mjs call `fill`, which fails
+// figures cannot drift from the samples. A template writes {{name}} ("97 and 98") or
+// {{name:to}} (the same text); build-section.mjs and build-key.mjs call `fill`, which fails
 // on an unknown name. A section that needs a range adds its extraction below.
 // Usage (repository root): node examples/4.11/samples.mjs   (prints every range)
 import { readFileSync } from "node:fs";
@@ -14,11 +14,15 @@ export const both = (base) =>
 export const grab = (lines, re) => lines.map((l) => re.exec(l)?.[1])
   .filter((x) => x !== undefined).map(Number);
 const num = (n) => n.toLocaleString("en-US");
-const span = (xs, sep) => {
+// Two saved runs are quoted as the two numbers ("5,148 and 5,168"), never as a range:
+// the book says so once (Section 4.11.1). One distinct value prints once.
+const span = (xs) => {
   if (xs.length === 0) throw new Error("no samples");
   const lo = Math.min(...xs);
   const hi = Math.max(...xs);
-  return lo === hi ? num(lo) : `${num(lo)}${sep}${num(hi)}`;
+  if (lo === hi) return num(lo);
+  if (xs.length !== 2) throw new Error(`expected two runs, got ${xs.length} samples`);
+  return `${num(lo)} and ${num(hi)}`;
 };
 
 // A section that needs a range adds its extraction here: a name, and `grab` over
@@ -45,13 +49,13 @@ const ranges = {
 export function fill(text) {
   return text.replace(/\{\{(\w+)(:to)?\}\}/g, (_, name, to) => {
     if (!(name in ranges)) throw new Error(`unknown sample range {{${name}}}`);
-    return span(ranges[name], to ? " to " : "-");
+    return span(ranges[name]);
   });
 }
 
 // Not `import.meta.main` (Stability 1, Section 4.9.12): compare the entry path.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const name of Object.keys(ranges)) {
-    console.log(`${name}: ${span(ranges[name], "-")} (${ranges[name].length} samples)`);
+    console.log(`${name}: ${span(ranges[name])} (${ranges[name].length} samples)`);
   }
 }

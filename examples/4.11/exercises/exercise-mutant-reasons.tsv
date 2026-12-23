@@ -1,11 +1,27 @@
 # file	line	class	from	to	reason
+heap-flag.mts	*	string	"processes must be a positive whole number"	*	Gap by design: the check reads the error class (RangeError), not the message; the exercise does not fix the wording.
 heap-flag.mts	*	string	"bad memory size"	*	Gap by design: the check reads the error class (RangeError), not the message; the exercise does not fix the wording.
 heap-flag.mts	*	string	"nothing is left for the heap"	*	Gap by design: the check reads the error class (RangeError), not the message; the exercise does not fix the wording.
+budget.mts	*	string	"bad input"	*	Gap by design: the check reads the error class (RangeError), not the message; the exercise does not fix the wording.
+budget.mts	*	string	"the grace period is too short"	*	Gap by design: the check reads the error class (RangeError), not the message; the exercise does not fix the wording.
 per-step.mts	11	string	"timed out"	*	Equivalent: this string is a type argument (Promise<"timed out">); types are stripped before the code runs.
-per-step.mts	24	abort check	*	*	Equivalent here: the expired promise already answers "timed out" first, so the abort check on the next line repeats it; either alone gives the same outcomes.
-per-step.mts	12	listener	*	*	Equivalent: an AbortSignal fires "abort" once, so the listener runs once with or without once.
-overrun-test.mts	11	string	"abort"	*	Equivalent: runPerStep does not wait for a step after its budget (exercise rule), so a hang that never resolves gives the same elapsed time.
-overrun-test.mts	17	string	"flush"	*	Equivalent: a step name is never read by showsOverrun's result.
+per-step.mts	*	string	"done"	*	Equivalent: the string is in a type annotation (Promise<"done" | "failed">); types are stripped before the code runs.
+per-step.mts	*	string	"failed"	*	Equivalent: the string is in a type annotation (Promise<"done" | "failed">); types are stripped before the code runs.
+per-step.mts	12	string	"timed out"	*	Equivalent: the next lines recompute the outcome from the signal, so the value that `expired` resolves with is never read.
+per-step.mts	*	abort check	*	*	Equivalent here: the expired promise already answers "timed out" first, so the abort check on the next line repeats it; either alone gives the same outcomes.
+per-step.mts	*	listener	*	*	Equivalent: an AbortSignal fires "abort" once, so the listener runs once with or without once.
+per-step.mts	*	boolean	true	false	Equivalent: an AbortSignal fires "abort" once, so the listener runs once with or without once.
+per-step.mts	*	statement deleted	timer.clear();	*	A gap: the fake clock fires the uncleared timer after the step ended and aborts a signal nobody reads, and no check counts pending timers; on a real clock it would keep the process alive until it fired.
+overrun-test.mts	*	string	"abort"	*	Equivalent: runPerStep does not wait for a step after its budget (exercise rule), so a hang that never resolves gives the same elapsed time.
+overrun-test.mts	*	statement deleted	signal.addEventListener("abort", () => resolve(), { once: true });	*	Equivalent: runPerStep does not wait for a step after its budget (exercise rule), so a hang that never resolves gives the same elapsed time.
+overrun-test.mts	*	boolean	true	false	Equivalent: an AbortSignal fires "abort" once, so the listener runs once with or without once.
+overrun-test.mts	*	string	"flush"	*	Equivalent: a step name is never read by showsOverrun's result.
+overrun-test.mts	*	string	"drain"	*	Equivalent: a step name is never read by showsOverrun's result.
+overrun-test.mts	*	string	"pool"	*	Equivalent: a step name is never read by showsOverrun's result.
+overrun-test.mts	*	number	2	1	Equivalent for the returned boolean: three steps of one grace period each still take more than the grace period; only the elapsed time differs and showsOverrun returns only the comparison.
+overrun-test.mts	*	await	*	*	Equivalent: the next line awaits the report, which cannot settle before the advance has fired its timers, so a missing await changes only when the advance is waited for.
+overrun-test.mts	*	relational	*	*	A gap: the check sees 1.5 grace periods, never exactly one, so > and >= give the same answer.
 drainz.mts	10	string	""	*	Equivalent: pathname starts empty and is only read after the try; the X value is not /drainz either, so the request goes on to the other listeners.
 drainz.mts	12	string	"http://localhost"	*	Equivalent: the base only completes a relative target; a different host name gives the same pathname.
+drainz.mts	12	string	"/"	*	Equivalent: req.url is a string for every request a server receives, so the fallback never runs.
 exit-code.mts	8	own property	*	*	Equivalent in Node.js 26.14.0: os.constants.signals has a null prototype (the proof line at the end prints null), so `in` finds only own keys. The solution keeps hasOwn for tables that have a prototype.

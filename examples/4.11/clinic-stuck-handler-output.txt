@@ -1,0 +1,11 @@
+$ node examples/4.11/clinic-stuck-handler.mts
+up
+broken: sending SIGTERM
+SIGTERM seen, stopping
+broken: alive 500 ms later: true
+broken: exit code null, signal SIGKILL
+up
+fixed: sending SIGTERM
+SIGTERM seen, stopping
+fixed: alive 500 ms later: false
+fixed: exit code 0, signal null

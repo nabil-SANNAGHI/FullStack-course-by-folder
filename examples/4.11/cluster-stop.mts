@@ -3,7 +3,8 @@
 // runs a primary of four kinds while a slow upload is in flight; `primary <kind>` is
 // that primary; a forked worker serves POSTs. Kinds: naive (the primary has no stop),
 // signal (SIGTERM to each worker), disconnect (worker.disconnect()), no-stop (as
-// signal, but the restart policy is left on).
+// signal, but the restart policy is left on), disconnect-on (as disconnect, policy
+// left on). The stand-in policy reads worker.exitedAfterDisconnect, as the real one.
 import cluster, { type Worker } from "node:cluster";
 import { spawn } from "node:child_process";
 import http from "node:http";
@@ -38,7 +39,7 @@ if (cluster.isWorker) {
   cluster.on("exit", (worker, code, signal) => {
     console.log(`worker exit: code ${code}, signal ${signal}, ` +
       `exitedAfterDisconnect ${worker.exitedAfterDisconnect}`);
-    if (restarting) fork();
+    if (restarting && !worker.exitedAfterDisconnect) fork();
   });
   let listening = 0;
   cluster.on("listening", (_worker, address) => {
@@ -50,11 +51,11 @@ if (cluster.isWorker) {
   fork();
   if (kind !== "naive") {
     process.once("SIGTERM", async () => {
-      if (kind !== "no-stop") restarting = false;
+      if (kind !== "no-stop" && kind !== "disconnect-on") restarting = false;
       const workers = Object.values(cluster.workers ?? {}) as Worker[];
       const gone = workers.map((worker) => once(worker, "exit"));
       for (const worker of workers) {
-        if (kind === "disconnect") worker.disconnect();
+        if (kind.startsWith("disconnect")) worker.disconnect();
         else worker.process.kill("SIGTERM");
       }
       const late = setTimeout(() => {
@@ -87,7 +88,7 @@ if (cluster.isWorker) {
     req.end("part two");
     return result;
   };
-  for (const name of ["naive", "signal", "disconnect", "no-stop"]) {
+  for (const name of ["naive", "signal", "disconnect", "no-stop", "disconnect-on"]) {
     console.log(`kind ${name}`);
     const args = [process.argv[1] ?? "", "primary", name];
     const child = spawn(process.execPath, args, { stdio: ["ignore", "pipe", "inherit"] });

@@ -8,8 +8,11 @@ export type HealthState = "starting" | "ready" | "draining";
 // A readiness check: false, a throw or no answer in time all mean "not ready".
 export type Check = () => boolean | Promise<boolean>;
 
+// One check's budget when the caller gives none: below the pod's 3 s liveness timeout.
+export const DEFAULT_CHECK_MS = 1_000;
+
 export interface HealthOptions {
-  readonly checkTimeoutMs?: number; // one check's budget; default 1 000
+  readonly checkTimeoutMs?: number; // one check's budget; default DEFAULT_CHECK_MS
 }
 
 export interface Snapshot {
@@ -40,7 +43,7 @@ async function passes(fn: Check, ms: number): Promise<boolean> {
 }
 
 export function createHealth(options: HealthOptions = {}): Health {
-  const { checkTimeoutMs = 1_000 } = options;
+  const { checkTimeoutMs = DEFAULT_CHECK_MS } = options;
   let state: HealthState = "starting";
   const checks = new Map<string, Check>();
   return {

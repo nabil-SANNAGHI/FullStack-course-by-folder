@@ -5,11 +5,11 @@ import http from "node:http";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { Readable } from "node:stream";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import type { TestContext } from "node:test";
 import type { SupplierOrder } from "acme-orders";
 import { createOrderServer } from "../src/http/http-server.mts";
-import { createHealth, withProbes } from "../src/http/probes.mts";
+import { DEFAULT_CHECK_MS, createHealth, withProbes } from "../src/http/probes.mts";
 import type { Health } from "../src/http/probes.mts";
 import type { OrderStore } from "../src/store/file-store.mts";
 
@@ -140,6 +140,26 @@ test("a passing check leaves no timer behind", limit, async () => {
   const before = timers();
   assert.deepEqual(await health.snapshot(), { state: "ready", reasons: [] });
   assert.equal(timers(), before); // the 600 s budget timer was cleared
+});
+
+test("the default check budget is a bounded, pinned number", limit, async (t) => {
+  // Below the pod's liveness timeoutSeconds (3), above a slow-but-healthy check.
+  assert.ok(DEFAULT_CHECK_MS >= 500 && DEFAULT_CHECK_MS <= 3_000);
+  t.after(() => mock.timers.reset());
+  mock.timers.enable({ apis: ["setTimeout"] });
+  const health = createHealth(); // no budget given: the default applies
+  health.markReady();
+  health.check("hangs", () => new Promise<boolean>(() => {}));
+  let settled = false;
+  const pending = health.snapshot().then((snap) => {
+    settled = true;
+    return snap;
+  });
+  mock.timers.tick(DEFAULT_CHECK_MS - 1);
+  await Promise.resolve();
+  assert.equal(settled, false); // the budget has not run out yet
+  mock.timers.tick(1);
+  assert.deepEqual(await pending, { state: "ready", reasons: ["hangs"] });
 });
 
 const order: SupplierOrder = {

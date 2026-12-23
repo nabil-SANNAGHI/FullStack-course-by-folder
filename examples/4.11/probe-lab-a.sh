@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-lab-a.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Lab A (Section 4.11.11): the new tests twice (durations removed), ten more runs idle and
 # ten under CPU load (eight busy loops on the four CPUs; counts only), the checkpoint
 # commands once (npm test, typecheck, node --test server/test/), the demo twice (port

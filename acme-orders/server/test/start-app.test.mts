@@ -75,10 +75,25 @@ test("ready after the start; draining: 503 and Connection: close", limit, async 
   await assert.rejects(get(app.port, "/livez"), { code: "ECONNREFUSED" });
 });
 
+test("readiness checks the data directory, liveness does not", limit, async (t) => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "start-app-dir-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { app } = await start(t, { DATA_DIR: dir });
+  assert.equal((await get(app.port, "/readyz")).status, 200);
+  await rm(dir, { recursive: true, force: true }); // the volume went away
+  const res = await fetch(`http://127.0.0.1:${app.port}/readyz`);
+  assert.equal(res.status, 503);
+  const body = (await res.json()) as { reasons: string[] };
+  assert.deepEqual(body.reasons, ["data directory"]); // the name an operator reads
+  assert.equal((await get(app.port, "/livez")).status, 200);
+});
+
 test("the steps run in order, every line names its process", limit, async (t) => {
   const { app, lines, codes } = await start(t, { HOST: "0.0.0.0" });
   assert.equal((app.server.address() as { address: string }).address, "0.0.0.0");
   const order = { ref: "PO-1", tenantId: "t1", currency: "EUR", lines: [] };
+  await app.store.put(order as never);
+  assert.ok(lines.some((l) => l["msg"] === "order stored" && l["ref"] === "PO-1"));
   await app.shutdown.run("test");
   assert.deepEqual(steps(lines), ["not ready", "drain", "store"]);
   await assert.rejects(app.store.put(order as never), /closed/); // the store step ran
@@ -150,6 +165,12 @@ test("a bad configuration names every variable and starts nothing", limit, async
     return true;
   });
   assert.deepEqual(lines, []);
+  // One bad variable alone still stops the start: here only HOST is wrong.
+  await assert.rejects(startApp({ API_TOKEN: TOKEN, HOST: "localhost" }), (e) => {
+    assert.ok(e instanceof ConfigError);
+    assert.deepEqual(e.names, ["HOST"]);
+    return true;
+  });
 });
 
 test("a stuck last step cannot end the process with code 0", limit, async (t) => {

@@ -5,7 +5,8 @@
 // the third copy of the wiring in bin/serve.mts and worker-main.mts, which stay as they
 // were; a shared function would remove all three. Signal listeners only when asked.
 import cluster from "node:cluster";
-import { createReadStream } from "node:fs";
+import { constants, createReadStream } from "node:fs";
+import { access } from "node:fs/promises";
 import type { Server } from "node:http";
 import { isIP } from "node:net";
 import path from "node:path";
@@ -101,6 +102,10 @@ export async function startApp(
     checkIntervalMs: app.CHECK_INTERVAL_MS,
   });
   const health = createHealth();
+  // Readiness asks what this instance needs to serve (Section 4.11.6): orders are
+  // appended to a file, so a data directory that is gone or read-only is "not ready".
+  health.check("data directory", () =>
+    access(app.DATA_DIR, constants.W_OK).then(() => true, () => false));
   withProbes(server, health);
   const port = await listen(server, options.port ?? app.PORT, host);
 

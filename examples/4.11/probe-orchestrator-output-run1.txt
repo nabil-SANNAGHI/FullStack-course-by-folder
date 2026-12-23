@@ -3,7 +3,7 @@ startup budget (s): 30
 startupProbe /livez
 livenessProbe /livez
 readinessProbe /readyz
-grace 30000 ms, need more than 25000 ms: ok
+grace 30000 ms, need more than 20000 ms: ok
 shutdown 10000 ms, longest request 8000 ms: ok
-grace 15000 ms, need more than 25000 ms: KILL LANDS MID-DRAIN
+grace 15000 ms, need more than 20000 ms: KILL LANDS MID-DRAIN
 shutdown 10000 ms, longest request 8000 ms: ok

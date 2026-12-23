@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-signals.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Runs the 4.11.2 examples twice and quotes the docs sentences from the v26.x JSON
 # pages. Outputs are diffed (nothing varies). Checks that no example process is left
 # and that the temp folder is removed. Needs network access for the docs. Run from the

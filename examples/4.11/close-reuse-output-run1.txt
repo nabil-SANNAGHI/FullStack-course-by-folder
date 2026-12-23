@@ -1,0 +1,7 @@
+$ node examples/4.11/close-reuse.mts
+no header: /a answered /a
+no header: /b answered /b
+no header: close callback ran: false
+Connection: close: /a answered /a
+Connection: close: /b error ECONNREFUSED
+Connection: close: close callback ran: true

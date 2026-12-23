@@ -1,24 +1,24 @@
 $ bash examples/4.11/probe-lab-b-mutants.sh
-baseline in the scratch copy: ℹ pass 21 ℹ fail 0  processes left: 0
-generated 119: skipped 4 (3 does not parse, 1 type position: no runtime effect)
-run 115: killed by the module's tests 83, killed only by the spawn tests 1, hung 14,
-    survived 17
-runs that left a process behind (killed by pid): 1 (start-app.mts:185 hung)
+baseline in the scratch copy: ℹ pass 23 ℹ fail 0  processes left: 0
+generated 297: skipped 24 (18 does not parse, 6 type position: no runtime effect)
+run 273: killed by the module's tests 164, killed only by the spawn tests 9, hung 51,
+    survived 49
+runs that left a process behind (killed by pid): 1 (start-app.mts:190 hung)
 by class (run: killed + hung / survived):
-  await              1    1 / 0
+  await              9    7 / 2
   base               4    4 / 0
-  boolean            1    1 / 0
+  boolean            5    5 / 0
   branch             3    3 / 0
   cleanup            2    1 / 1
-  cmd                3    2 / 1
-  condition          3    3 / 0
+  cmd                3    3 / 0
+  condition          28   24 / 4
   count              3    3 / 0
   deadline           4    3 / 1
   env                5    5 / 0
-  equality           4    4 / 0
+  equality           16   16 / 0
   exit code          3    3 / 0
   exit               1    1 / 0
-  grace              4    4 / 0
+  grace              4    3 / 1
   handlers           1    1 / 0
   healthcheck        4    1 / 3
   ignore             5    5 / 0
@@ -26,85 +26,162 @@ by class (run: killed + hung / survived):
   keep-alive         2    2 / 0
   layout             3    3 / 0
   logging            4    4 / 0
-  number             9    6 / 3
+  logical            9    7 / 2
+  negation           4    4 / 0
+  number             40   21 / 19
   option             3    3 / 0
+  optional chain     1    1 / 0
   order              3    3 / 0
   probe              3    1 / 2
   ready              2    1 / 1
+  relational         3    3 / 0
   resolve            2    2 / 0
   resources          1    0 / 1
-  return             3    2 / 1
+  return             6    5 / 1
   signal             3    3 / 0
-  statement deleted  2    2 / 0
-  statements swapped 2    0 / 2
+  statement deleted  29   28 / 1
+  statements swapped 10   3 / 7
   step               8    8 / 0
-  string             6    5 / 1
+  string             29   26 / 3
   user               2    2 / 0
   workers            5    5 / 0
 by file:
-  Dockerfile               19   15 / 4
+  Dockerfile               19   16 / 3
   Dockerfile.dockerignore  5    5 / 0
-  cluster-stop.mts         26   23 / 3
-  pod.yaml                 8    5 / 3
-  serve-prod.mts           21   18 / 3
-  start-app.mts            36   32 / 4
-hung (still running at the 20 s limit, ended by timeout): exit 124 x 14; 137 would
+  cluster-stop.mts         75   65 / 10
+  pod.yaml                 8    4 / 4
+  serve-prod.mts           61   47 / 14
+  start-app.mts            105  87 / 18
+hung (still running at the 20 s limit, ended by timeout): exit 124 x 51; 137 would
     mean the -k kill was needed
-survivors (17), file:line, class, change, reason:
-  start-app.mts:64 return: return undefined => return
-      Equivalent: attempt() gives undefined either way; a bare return is
-      undefined.
-  start-app.mts:115 number: 1_000_000 => 1000001
-      Equivalent: the interval only keeps the process alive; no test can see its
+survivors (49), grouped by reason (count, reason, then file:line, class, change):
+  1x A gap: the three loaders only ever throw ConfigError, so no test can make
+      attempt() meet another error; a test would need a seam to inject a failing loader.
+    - start-app.mts:63 condition: !(error instanceof ConfigError) => false
+  1x Equivalent: attempt() gives undefined either way; a bare return is undefined.
+    - start-app.mts:65 return: return undefined => return
+  2x Equivalent: a failed loader always pushes names, so names.length > 0 already
+      throws; the three undefined tests only narrow the types for the compiler.
+    - start-app.mts:74 logical: || => &&
+    - start-app.mts:74 logical: || => &&
+  1x Equivalent: two synchronous statements at the start of one step; nothing runs
+      between them.
+    - start-app.mts:120 statements swapped: held = setInterval(() => {}, 1_000_000);
+        => health.markDraining();
+  2x Equivalent: the interval only keeps the process alive; no test can see its
       period.
-  start-app.mts:176 statements swapped: clearInterval(held); => exit(code);
-      Equivalent in effect: both statements still run; the real exit ends the
-      process, the recorder returns.
-  cluster-stop.mts:72 statements swapped: waiting.clear(); => finished.resolve();
-      Equivalent: both calls are synchronous and the awaiting code resumes after
-      the callback.
-  serve-prod.mts:53 number: 60_000 => 60001
-      Equivalent: a restart window of 60 s against 60.001 s; no test runs a
-      crash loop through serve-prod (Section 4.9.12 tests the policy).
-  serve-prod.mts:61 number: 1_000 => 999
-      Equivalent for a test: a slack one millisecond shorter; seeing it needs a
-      timed SIGKILL of a worker that ignores SIGTERM.
-  serve-prod.mts:75 string: "not a clean stop" => "not a clean stopX"
-      Untested text: the message of the failed step is only logged; no test
-      reads it.
-  start-app.mts:105 ready: const port = await listen( => health.markReady();   const
-      port = await listen(
-      Equivalent: startApp returns after listen resolves, a failing listen
-      rejects before anyone holds health, and no request can arrive while the
-      port is unbound.
-  cluster-stop.mts:74 deadline: }, timeoutMs); => }, timeoutMs * 2);
-      A gap: no test asserts a duration (a rule of these tests) and a deadline
-      twice as long still fires. A fake timer option, as createShutdown has,
-      would let a test see the delay.
-  cluster-stop.mts:72 cleanup: waiting.clear(); => (deleted)
-      Equivalent: the exit listener is removed right after the deadline, before
-      another exit event can arrive, and waiting is not read again.
-  Dockerfile:28 cmd: percentage=75 => percentage=100
-      By design: 75 is a measured example (Section 4.11.8), not a rule, and a
-      test that pinned it would turn it into one.
-  Dockerfile:24 healthcheck: --interval=10s => --interval=11s
-      A constant no test pins: the value depends on the service (Section
-      4.11.9); the test pins the route and the exec form.
-  Dockerfile:24 healthcheck: --timeout=3s => --timeout=4s
-      A constant no test pins: the value depends on the service (Section
-      4.11.9).
-  Dockerfile:24 healthcheck: --retries=3 => --retries=4
-      A constant no test pins: the value depends on the service (Section
-      4.11.9).
-  pod.yaml:38 probe: periodSeconds: 5 => periodSeconds: 6
-      A constant no test pins; Section 4.11.10's arithmetic, not a test, says
-      how to choose it.
-  pod.yaml:30 probe: failureThreshold: 15 => failureThreshold: 16
-      A constant no test pins: the startup budget (period times threshold) is
-      not checked.
-  pod.yaml:24 resources: limits: { memory: 256Mi } => limits: { memory: 128Mi }
-      A gap: no test reads the memory limit, and the demo's --memory 256m is a
-      separate number.
+    - start-app.mts:120 number: 1_000_000 => 1000001
+    - start-app.mts:120 number: 1_000_000 => 999999
+  2x A duration no test asserts: the tests inject the sampler's timer and never let it
+      fire at 5 s.
+    - start-app.mts:132 number: 5_000 => 4999
+    - start-app.mts:132 number: 5_000 => 5001
+  2x A capacity no test fills: 120 samples at 5 s is ten minutes of history, and the
+      sampler's own tests cover its ring.
+    - start-app.mts:133 number: 120 => 119
+    - start-app.mts:133 number: 120 => 121
+  2x A unit conversion no test reads: the snapshot trigger's own tests cover its heap
+      limit; here the value is only passed on.
+    - start-app.mts:141 number: 1_048_576 => 1048575
+    - start-app.mts:141 number: 1_048_576 => 1048577
+  1x Equivalent: two independent stops in either order.
+    - start-app.mts:153 statements swapped: sampler.stop(); => loop.stop();
+  1x A gap: the later steps do not depend on the diagnostics drain having finished,
+      and no test asks when the diagnostics socket closed.
+    - start-app.mts:155 await: await  => (deleted)
+  1x Equivalent in effect: both statements still run; the real exit ends the process,
+      the recorder returns.
+    - start-app.mts:181 statements swapped: clearInterval(held); => exit(code);
+  1x A gap: no in-process test sends a signal to the test runner; the spawn tests
+      start serve-prod, which passes signals true, so always installing would only add
+      listeners.
+    - start-app.mts:188 condition: options.signals === true => true
+  1x Equivalent: the string is an index in a type (StopOptions["kill"]); types are
+      stripped before the code runs.
+    - cluster-stop.mts:38 string: "kill" => "killX"
+  2x Equivalent: a live worker has a pid; the test only narrows the type for the
+      compiler.
+    - cluster-stop.mts:69 condition: worker.process.pid !== undefined => true
+    - cluster-stop.mts:78 condition: worker.process.pid !== undefined => true
+  1x Equivalent: the map is not read again after the deadline fires, and
+      finished.resolve() ends the wait either way.
+    - cluster-stop.mts:72 statement deleted: waiting.clear(); => (deleted)
+  1x Equivalent: both calls are synchronous and the awaiting code resumes after the
+      callback.
+    - cluster-stop.mts:72 statements swapped: waiting.clear(); =>
+        finished.resolve();
+  1x Untested text: the log message is only logged; no test reads it.
+    - cluster-stop.mts:76 string: "stopping workers" => "stopping workersX"
+  1x Equivalent: two independent clean-up calls in either order.
+    - cluster-stop.mts:81 statements swapped: clearTimeout(deadline); =>
+        cluster.off("exit", onExit);
+  1x Equivalent: removing the listener and writing the log line are independent.
+    - cluster-stop.mts:82 statements swapped: cluster.off("exit", onExit); =>
+        log.info("workers stopped", { exited, failed, killed });
+  1x Equivalent: nothing follows the call and its rejection is still handled by
+      catch(refuse).
+    - serve-prod.mts:38 await: await  => (deleted)
+  1x Equivalent: two independent assignments in either order.
+    - serve-prod.mts:43 statements swapped: workers =
+        workerCount(process.env["WORKERS"], os.availableParallelism()); => timeoutMs =
+        loadShutdownConfig(process.env).SHUTDOWN_TIMEOUT_MS;
+  4x A constant of the restart policy that the policy's own tests cover (Section
+      4.9.12); no test runs a crash loop through serve-prod.
+    - serve-prod.mts:53 number: 5 => 4
+    - serve-prod.mts:53 number: 5 => 6
+    - serve-prod.mts:53 number: 200 => 199
+    - serve-prod.mts:53 number: 200 => 201
+  1x Equivalent: a restart window of 60 s against 59.999 s; no test runs a crash loop
+      through serve-prod (Section 4.9.12 tests the policy).
+    - serve-prod.mts:53 number: 60_000 => 59999
+  1x Equivalent: a restart window of 60 s against 60.001 s; no test runs a crash loop
+      through serve-prod (Section 4.9.12 tests the policy).
+    - serve-prod.mts:53 number: 60_000 => 60001
+  1x Equivalent for a test: a slack one millisecond longer; seeing it needs a timed
+      SIGKILL of a worker that ignores SIGTERM.
+    - serve-prod.mts:61 number: 1_000 => 1001
+  1x Equivalent for a test: a slack one millisecond shorter; seeing it needs a timed
+      SIGKILL of a worker that ignores SIGTERM.
+    - serve-prod.mts:61 number: 1_000 => 999
+  2x A net under stopCluster that no test reaches: the primary's own coordinator only
+      fires if stopCluster itself hangs.
+    - serve-prod.mts:63 number: 2 => 1
+    - serve-prod.mts:63 number: 2 => 3
+  1x A gap: a clean stop reports killed 0 and failed 0, and no worker ignores SIGTERM
+      (Limits), so the threshold is never tested at 1.
+    - serve-prod.mts:75 number: 0 => 1
+  1x Untested text: the message of the failed step is only logged; no test reads it.
+    - serve-prod.mts:75 string: "not a clean stop" => "not a clean stopX"
+  1x Equivalent: startApp returns after listen resolves, a failing listen rejects
+      before anyone holds health, and no request can arrive while the port is unbound.
+    - start-app.mts:110 ready: const port = await listen( => health.markReady();  
+        const port = await listen(
+  1x A gap: no test asserts a duration (a rule of these tests) and a deadline twice as
+      long still fires. A fake timer option, as createShutdown has, would let a test see
+      the delay.
+    - cluster-stop.mts:74 deadline: }, timeoutMs); => }, timeoutMs * 2);
+  1x Equivalent: the exit listener is removed right after the deadline, before another
+      exit event can arrive, and waiting is not read again.
+    - cluster-stop.mts:72 cleanup: waiting.clear(); => (deleted)
+  1x A constant no test pins: the value depends on the service (Section 4.11.9); the
+      test pins the route and the exec form.
+    - Dockerfile:24 healthcheck: --interval=10s => --interval=11s
+  2x A constant no test pins: the value depends on the service (Section 4.11.9).
+    - Dockerfile:24 healthcheck: --timeout=3s => --timeout=4s
+    - Dockerfile:24 healthcheck: --retries=3 => --retries=4
+  1x Equivalent under the rule: the test pins the inequality (grace above preStop +
+      timeout + margin = 20 s, Section 4.11.10), and 25 s still satisfies it.
+    - pod.yaml:8 grace: terminationGracePeriodSeconds: 30 =>
+        terminationGracePeriodSeconds: 25
+  1x A constant no test pins; Section 4.11.10's arithmetic, not a test, says how to
+      choose it.
+    - pod.yaml:38 probe: periodSeconds: 5 => periodSeconds: 6
+  1x A constant no test pins: the startup budget (period times threshold) is not
+      checked.
+    - pod.yaml:30 probe: failureThreshold: 15 => failureThreshold: 16
+  1x A gap: no test reads the memory limit, and the demo's --memory 256m is a separate
+      number.
+    - pod.yaml:24 resources: limits: { memory: 256Mi } => limits: { memory: 128Mi }
 lab files in the repository unchanged: yes
 git status and diff of acme-orders unchanged: yes
 processes left now: 0

@@ -33,7 +33,7 @@ if (process.argv[2] !== "child") {
   console.log("2 shell status:", status("SIGTERM"), status("SIGINT"), status("SIGKILL"));
 
   const graceMs = 20_000;
-  const need = 5_000 + 5_000 + 10_000 + 5_000; // preStop, readiness, shutdown, margin
+  const need = 5_000 + 10_000 + 5_000; // preStop, shutdown timeout, margin
   console.log(`3 grace ${graceMs} ms, need more than ${need} ms:`,
     graceMs > need ? "ok" : "KILL LANDS MID-DRAIN");
 }

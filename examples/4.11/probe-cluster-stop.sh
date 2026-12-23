@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-cluster-stop.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Runs examples/4.11/cluster-stop.mts twice. Its stdout is the output (diffed); its
 # stderr, the stop times, is the sample file. Quotes the cluster docs sentences from
 # the v26.x JSON page. Checks that no example process is left. Needs network access

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-docs.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Re-reads the docs entries that Chapter 4.11 cites for versions and stability, from
 # the official JSON pages of the v26.x docs (nodejs.org/docs/latest-v26.x/api). Prints
 # each entry's `added`, `changes` and its own stability value. Needs network access.

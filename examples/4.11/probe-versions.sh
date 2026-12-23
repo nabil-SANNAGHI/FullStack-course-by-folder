@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-versions.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Prints the versions and machine facts named in the Chapter 4.11 version box.
 # If no Docker daemon answers, starts a private dockerd (socket and pidfile in
 # /tmp/dk311, the data root of the Chapter 3.11 probes), and stops it by the pid in its

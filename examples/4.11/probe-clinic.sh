@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-clinic.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Runs case 4 of the 4.11.13 clinic (clinic-probe-stall.mts, probe timeout 200 ms and
 # 10000 ms, ports 3693 and 3694) twice, and checks that no process, no temp folder and
 # no .heapsnapshot file is left. Cases 1 to 3 reuse the saved Docker runs of 4.11.7

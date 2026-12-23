@@ -24,3 +24,10 @@ kind no-stop
   upload: 200 "got 17 bytes"
   primary exit: code 0, signal null
   original workers alive: 0
+kind disconnect-on
+  worker exit: code 0, signal null, exitedAfterDisconnect true
+  worker exit: code 0, signal null, exitedAfterDisconnect true
+  forks 2, workers left 0
+  upload: 200 "got 17 bytes"
+  primary exit: code 0, signal null
+  original workers alive: 0

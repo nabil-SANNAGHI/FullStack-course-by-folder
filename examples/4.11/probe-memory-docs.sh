@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-memory-docs.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Quotes the docs sentences that Section 4.11.8 cites, from the official JSON pages of
 # the v26.x docs (nodejs.org/docs/latest-v26.x/api): process.constrainedMemory(),
 # process.availableMemory(), --max-old-space-size-percentage and its NODE_OPTIONS

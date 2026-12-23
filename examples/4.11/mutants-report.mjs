@@ -1,5 +1,5 @@
 // file: examples/4.11/mutants-report.mjs
-// Summarises the verdicts of probe-lab-a-mutants.sh. Usage:
+// Summarises the verdicts of probe-lab-a-mutants.sh and probe-lab-b-mutants.sh. Usage:
 //   node mutants-report.mjs <verdicts.tsv> <reasons.tsv>
 // A reasons row is: file, line, class, from, to, reason (TAB-separated); line, from and
 // to may be * for "any". A survivor with no row prints "NO REASON GIVEN": the probe is
@@ -58,10 +58,18 @@ const exits = count(hung, (r) => /exit (\d+)/.exec(r.how)?.[1] ?? "?");
 const exitList = Object.entries(exits).map(([k, v]) => `exit ${k} x ${v}`).join(", ");
 say(`hung (still running at the 20 s limit, ended by timeout): ${exitList}; ` +
   `137 would mean the -k kill was needed`);
-console.log(`survivors (${survived.length}), file:line, class, change, reason:`);
+console.log(`survivors (${survived.length}), grouped by reason (count, reason, then ` +
+  "file:line, class, change):");
+const groups = new Map();
 for (const r of survived) {
   const reason = reasonOf(r) ?? "NO REASON GIVEN";
-  const head = `${r.file}:${r.line} ${r.cls}: ${r.from} => ${r.to || "(deleted)"}`;
-  wrap(head, 84).forEach((row, i) => console.log(i === 0 ? `  ${row}` : `      ${row}`));
-  for (const row of wrap(reason, 74)) console.log(`      ${row}`);
+  groups.set(reason, [...(groups.get(reason) ?? []), r]);
+}
+for (const [reason, members] of groups) {
+  wrap(`${members.length}x ${reason}`, 84).forEach((row, i) =>
+    console.log(i === 0 ? `  ${row}` : `      ${row}`));
+  for (const r of members) {
+    const head = `${r.file}:${r.line} ${r.cls}: ${r.from} => ${r.to || "(deleted)"}`;
+    wrap(head, 78).forEach((row, i) => console.log(i === 0 ? `    - ${row}` : `        ${row}`));
+  }
 }

@@ -3,7 +3,7 @@
 # Usage (repository root): bash examples/4.11/exercises/probe-exercise-mutants.sh [detail]
 # Section 4.11.14: one deliberate bug at a time in a solution, applied in a SCRATCH COPY
 # (a temp folder holding copies of exercises/ and solutions/); the exercise's check must
-# fail, or the mutant is a survivor (the check is too weak). Two sources: every third
+# fail, or the mutant is a survivor (the check is too weak). Two sources: EVERY
 # candidate of the generator (../mutate.mjs, through MUTATE_FILES) and the hand-written
 # list (manual-mutants.mjs). Each check runs under `timeout -k 3 15`: exit 124 (or 137,
 # the kill) is a hung mutant, counted apart. After every mutant the processes whose
@@ -50,7 +50,6 @@ echo "node $(node -v)"
 import json, sys
 for l in sys.stdin:
     m = json.loads(l)
-    if m["id"] % 3: continue
     f = lambda x: str(x).replace("\t", " ").replace("\n", " ")
     print("\x1f".join(f(x) for x in ("g%d" % m["id"], "gen", m["file"], m["line"],
         m["cls"], m.get("skip", ""), m["from"], m["to"])))
@@ -100,7 +99,5 @@ done
 echo "processes of the probe left: $(pgrep -fc "$S/examples")"
 TREE1=$(tree_hash)
 [ "$TREE0" = "$TREE1" ] && echo "real tree unchanged: git status, git diff, file hashes"
-changed=$(git diff --stat -- acme-orders course book | wc -l)
-echo "git diff of acme-orders, course, book: $changed lines"
 echo "proof, prototype of os.constants.signals: $(node -e \
   'console.log(Object.getPrototypeOf(require("node:os").constants.signals))')"

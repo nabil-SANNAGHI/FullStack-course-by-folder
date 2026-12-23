@@ -546,3 +546,55 @@ fragment; say "A container runtime's restart policy and 4.9.8's give-up were not
    counts.
 7. **F-14(a), `emptyDir` for the order store.** Recommendation: one sentence, not a persistent
    volume (the volume is Part 06's subject).
+
+## Resolution (2026-12-23)
+
+All seven "Needs author decision" items were delegated to the fix pass and the reviewer's
+recommendation was taken on each; no finding was declined. 4.11.2 to 4.11.15 are generated
+and 4.11.16 is built by `build-key.mjs`: every text fix is in `examples/4.11/templates/` or
+`key-template.md`; both builders report "equal" and `check-blocks.mjs` reports 0 problems.
+Test counts: Lab A 27 tests (was 26), Lab B 23 (was 21); `npm test` 569 (was 566),
+`node --test server/test/` 263 (was 260); each lab's tests pass 10 of 10 idle and 10 of 10
+under eight busy loops. Mutants (each script run twice in a scratch copy, identical
+verdicts, 0 processes left, git status and diff of `acme-orders` unchanged by the probe):
+Lab A 217 run (148 killed by the module's tests, 15 only by the spawn tests, 35 hung, 19
+survive; was 149, 15, 34, 19); Lab B 273 run, **every** generated candidate (213) and
+the 84 by hand, not a sample: 164 killed by the module's tests, 9 only by
+the spawn tests, 51 hung, 49 survive, printed grouped by reason; exercises
+181 run (146 generated, 35 by hand): 151 killed, 4 hung, 26 survive, grouped by reason. The reviewer's own mutants A1 and A2 (the check budget `1_000` changed to
+`1_000_000_000` and to `1`) and B1 (the heap percentage 100) are now killed (see F-3).
+Chapter prose 6,912 words (cap 7,000); 4.11.16 is 1,508 (ceiling 1,512).
+
+| Finding | Status | Where | What changed |
+| --- | --- | --- | --- |
+| F-1 | fixed | `nested-timeouts.mts`, `quiz/quiz.mts`, `exercises/ex-budget/*`, `solutions/ex-budget/budget.mts`, `manual-mutants.mjs`, `container-files.test.mts`, 4.11.10, 4.11.14, 4.11.15, 4.11.16, glossary | Option (a): the rule is `grace > preStop + SHUTDOWN_TIMEOUT_MS + margin` and the readiness wait is said to be spent inside the timeout. `nested-timeouts.mts` needs 20,000 ms (30 s ok, 15 s fails); `budget(graceSeconds, preStopSeconds)` lost its readiness argument (19,999 for 30 s and 5 s; a check that a third argument changes nothing); quiz item 3 names all four numbers and its answer is the equality case; cheat sheet, checklist, note 10, glossary and the pod test follow. Outputs re-run twice, identical. |
+| F-2 | fixed | `close-reuse.mts`, `probe-close-reuse.sh`, 4.11.3, 4.11.6, 4.11.16 note 8 | A kept-alive client with `/a` in flight when `close()` is called: without the header `/b` is answered by the "closed" server and the callback still waits; with it `/b` gets `ECONNREFUSED` and the callback runs. 4.11.6 points at the run; note 8 lost its four "inference" hedges; the "Not run" line no longer lists it. |
+| F-3 | fixed | `probes.mts` (`DEFAULT_CHECK_MS`), `probes.test.mts`, `container-files.test.mts`, `lab-a-mutant-reasons.tsv`, `lab-b-mutant-reasons.tsv`, 4.11.11, 4.11.12 | The default is exported and pinned to a band (500 to 3 000 ms) with a mock-timer test that a never-settling check on `createHealth()` is a reason at exactly the default; a container-files test pins the heap percentage to `0 < n < 100`. A1 and A2 (reviewer) are killed, B1 is killed, the two `1_000` rows are relabelled "pins a band, not the number", the B1 row is gone. Counts moved once, at the end. |
+| F-4 | fixed | `probe-lab-b-mutants.sh`, `probe-exercise-mutants.sh`, `mutants-report.mjs`, `exercise-mutants-report.mjs`, reasons files, 4.11.12, 4.11.14 | The `% 6` and `% 3` filters are gone; all of Lab B's candidates and all the exercises' were run twice with identical verdicts; the reports print survivors grouped by reason. Every survivor has a reason (0 "NO REASON GIVEN" in all four Lab outputs); where a test could be added the reason says "a gap". |
+| F-5 | fixed | 4.11.13 (cases 5 and 6, `clinic-stuck-handler.mts`, `probe-stuck-handler.sh`), 4.11.2 to 4.11.10 | Case 5 (a handler that logs and never exits: alive after 500 ms, ended by `SIGKILL`; the fix exits 0) and case 6 (restarting workers during shutdown, quoting the `no-stop` run) added; every "Common mistake" line that named a failure now points at the saved run that shows it, and "(not run)" is gone where a run exists. |
+| F-6 | fixed | `cluster-stop.mts`, 4.11.5, 4.11.13 | The stand-in forks only `if (restarting && !worker.exitedAfterDisconnect)`, as the real policy; a fifth kind, `disconnect-on` (policy left on), forked none; "Every worker's requests are cut" became "This upload was cut". Re-run twice. |
+| F-7 | fixed | `once-twice.mts`, `probe-once-twice.sh`, 4.11.4 | Run: both `process.once` listeners fire on the first signal, the second signal finds none and the child dies by it (`code null`, `SIGTERM`). The "would race" sentence is replaced by that. |
+| F-8 | fixed | 4.11.3, 4.11.5, 4.11.6, 4.11.7, 4.11.8, 4.11.9, 4.11.10, 4.11.12, 4.11.16, glossary | (a) "An HTTP probe reads"; (b) `docker inspect` showed it, `docker events` and the kernel log recalled; (c) cgroup counting marked recalled; (d) the flag formula is "a starting point"; (e) Docker's 10 s default observed, a 30 s grace recalled; (f) the shell-form run cited for PID 1 only; (g) the run used an explicit `/bin/sh -c`, the Dockerfile rule is recalled; (h) 0 and 1 recalled; (i) options "stored as named"; (j) the startup budget recalled; (k) the unsaved run is gone, the sentence says what the default does; (l) notes 2 and 7 corrected; (m) the cheat sheet says "end the process or empty the loop". |
+| F-9 | fixed | 4.11.2, 4.11.3, 4.11.8, 4.11.9, 4.11.10, 4.11.12 | `::: version` boxes added or extended: `--process-timeout` (v26.11.0, Stability 1.1); `server.close()` v19.0.0, `closeIdleConnections()`/`closeAllConnections()` v18.2.0, `requestTimeout` v18.0.0; `--max-old-space-size-percentage` (no version) with `constrainedMemory()` v19.6.0/v22.0.0; Next.js 16.4.6 with the `NEXT_MANUAL_SIG_HANDLE` condition; no Kubernetes version stated, verify against yours. |
+| F-10 | fixed | 4.11.4, 4.11.7, 4.11.10, glossary | One clause each for pod, `preStop`, pid namespace, balancer (Section 3.11.9) and `yq`/PyYAML; glossary rows `pod (Kubernetes)`, `preStop (Kubernetes)`, `pid namespace` added (25 rows for the chapter). |
+| F-11 | fixed | `start-app.mts`, `start-app.test.mts`, 4.11.6, 4.11.12 | 4.11.6 says what liveness may check (event-loop lag, a wedged flag) and why an always-200 `/livez` cannot act on Section 3.11.5's alive-but-500 case; `startApp` registers one check (the data directory is writable; a removed directory gives `/readyz` 503 with the reason `data directory`, `/livez` 200), with a test. |
+| F-12 | fixed | 4.11.6, 4.11.10, glossary | The lab has no `/startupz`: it binds its port last, so `/livez` is refused until boot ends. |
+| F-13 | fixed | 4.11.10 | Both waits kept; `preStop` is the platform's wait before SIGTERM, `READINESS_GRACE_MS` the process's after it; the arithmetic (5 s x 2 failures = 10 s against a 5 s wait) and the consequence are stated. |
+| F-14 | fixed | 4.11.12 | `emptyDir` is a placeholder lost with the pod (persistence is Part 06); with `WORKERS` above 1 lower the percentage (Section 4.11.8). |
+| F-15 | fixed | 4.11.10, 4.11.16 | The O9 sentence (a reverse proxy changes who meets the slow client) added; the summary says the forward promises of 4.1 to 4.10 are paid in 4.11.2 to 4.11.12 except the Next.js shutdown. 4.11.16 stayed under its ceiling by cutting hedges and wording. |
+| F-16 | fixed | 4.11.13 | The two-row table is gone, the section ends on a sentence; cases 1 and 2 quote only the lines that matter. |
+| F-17 | fixed | 4.11.11, 4.11.12, `lab-a-mutant-reasons.tsv` | (a) the Lab B mutant sentence says every candidate ran and that one run left a process, killed by pid; (b) Limits names Lab B's held interval; (c) the `drain.mts` reason says `close()` and the 25 ms reaper. Lab A's mutant script re-run after the wording change. |
+| F-18 | fixed | all templates | Long prose lines re-wrapped (a script check over the built sections finds none over 90 characters outside code). The generator comment line stays (a comment). |
+| F-19 | fixed | `samples.mjs`, 4.11.1, templates | Two saved runs are printed as "A and B" and 4.11.1 says so once; the cheat sheet and notes follow. |
+| F-20 | fixed | 4.11.15, 4.11.16 | Quiz item 3 states grace 20 s, `preStop` 5 s, shutdown 10 s and margin 5 s; the answer follows F-1. |
+| F-21 | no change needed | 4.11.16 | All ten notes are 100 to 104 words counted with the heading. |
+| F-22 | fixed | every `probe-*.sh` that writes saved files, `quiz/probe-quiz.sh` | A header warning that the script overwrites the saved outputs. |
+| F-23 | fixed | 4.11.16 | The cheat sheet figures come from the `samples.mjs` wording of F-19 ("A and B"). |
+| F-24 | fixed | 4.11.12 | The book says "see the comment in the code" instead of repeating the explanation. |
+| F-25 | fixed | 4.11.10 | "A container runtime's restart policy and Section 4.9.8's give-up were not run." |
+
+Changes beyond the findings: `start-app.test.mts` gained three assertions inside existing tests
+(the `order stored` log line, HOST wrong alone, the reason name `data directory`), which kill
+survivors that the full Lab B run exposed without changing a count; the exercise `budget`
+solution lost a redundant `Math.ceil`; the mutant reports group survivors by reason.
+Not edited: any file of Chapters 4.1 to 4.10 (no factual regression found).

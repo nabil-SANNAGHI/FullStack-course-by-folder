@@ -81,20 +81,29 @@ test("dev dependencies stay out; the context leaves out secrets and tests", () =
   }
 });
 
-test("the pod's grace period outlasts the preStop and the shutdown settings", () => {
+test("the pod's grace period outlasts the preStop and the shutdown timeout", () => {
   const yaml = read("deploy/pod.yaml");
   const grace = Number(/terminationGracePeriodSeconds: (\d+)/.exec(yaml)?.[1]);
   const preStop = Number(/command: \["sleep", "(\d+)"\]/.exec(yaml)?.[1]);
   assert.ok(grace > 0 && preStop > 0, "both numbers are in the file");
   const { SHUTDOWN_TIMEOUT_MS, READINESS_GRACE_MS } = loadShutdownConfig({});
   const marginMs = 5_000; // Section 4.11.10's rule
-  assert.ok(grace * 1_000 > preStop * 1_000 + READINESS_GRACE_MS + SHUTDOWN_TIMEOUT_MS
-    + marginMs);
+  // The readiness wait runs inside the shutdown timeout (Section 4.11.11): not added.
+  assert.ok(grace * 1_000 > preStop * 1_000 + SHUTDOWN_TIMEOUT_MS + marginMs);
   // The pod spells out the same defaults the code has.
   const defaults = { SHUTDOWN_TIMEOUT_MS, READINESS_GRACE_MS };
   for (const [name, value] of Object.entries(defaults)) {
     assert.match(yaml, new RegExp(`${name}\\n\\s+value: "${value}"`));
   }
+});
+
+test("the heap percentage is a bound below the container limit, not 100", () => {
+  const argv = JSON.parse(last("CMD ").slice(4)) as string[];
+  const flag = argv.find((arg) => arg.startsWith("--max-old-space-size-percentage="));
+  const percent = Number(flag?.split("=")[1]);
+  // The value itself (75) is a measured example; 100 would let the heap limit equal
+  // the container limit, which is the OOM kill of Section 4.11.8.
+  assert.ok(percent > 0 && percent < 100, `percentage ${percent}`);
 });
 
 test("one port: PORT, EXPOSE, the pod's container and its probes agree", () => {

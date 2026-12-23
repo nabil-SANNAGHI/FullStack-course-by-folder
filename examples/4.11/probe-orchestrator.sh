@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-orchestrator.sh
+# This script only prints; save with > probe-orchestrator-output.txt (and -run1).
 # Parses pod-probes.yaml for syntax (yq, PyYAML) and runs nested-timeouts.mts twice.
 # Run from the repository root; output saved twice (-output.txt, -output-run1.txt).
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null

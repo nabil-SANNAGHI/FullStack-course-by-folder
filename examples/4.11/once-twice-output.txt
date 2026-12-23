@@ -1,0 +1,6 @@
+$ node examples/4.11/once-twice.mts
+up
+first listener, seen 1
+second listener, seen 2
+after one signal: ended false
+after two signals: exit code null, signal SIGTERM

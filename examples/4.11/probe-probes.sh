@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-probes.sh
+# WARNING: this script overwrites the saved output files of its example (and their
+# -run1 twins) in examples/4.11; run it to re-save them, then read `git diff`.
 # Runs probe-states.mts and probe-dependency-trap.mts twice each (outputs diffed) and
 # checks that no example process is left. Run from the repository root.
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null

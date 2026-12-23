@@ -20,16 +20,16 @@ ok   a ready answer has no reasons key at all
 FAIL: readyzBody: 503 with reasons unless ready and nothing failing; close when draining
 exit 1
 $ node examples/4.11/exercises/ex-budget/check-budget.mjs
-FAIL 30 s grace, 5 s preStop, 5 000 ms readiness: 14 999
-FAIL no preStop: 19 999; a 60 s grace and 10 s preStop: 39 999
-FAIL no readiness wait: the margin alone is taken off
-FAIL fractions of a second are whole milliseconds: 16 s, 5 s, 5 000 ms is 999
-FAIL a fractional readiness: still the largest whole value strictly below
+FAIL 30 s grace, 5 s preStop: 19 999 (the readiness wait is not subtracted)
+FAIL no preStop: 24 999; a 60 s grace and 10 s preStop: 44 999
+FAIL a third argument changes nothing: the readiness wait is inside the timeout
+FAIL fractions of a second are whole milliseconds: 16 s, 5 s is 5 999
+FAIL a fractional preStop rounds to whole ms first: 5.0004 s is 5 000, 5.0006 is 5 001
 FAIL the nesting holds, and one millisecond more would break it
 FAIL never above 600 000, the largest SHUTDOWN_TIMEOUT_MS
 FAIL RangeError when nothing of at least 1 ms fits
 FAIL RangeError for a negative or non-finite input
-FAIL: budget: grace - preStop - readiness - 5 000 ms margin - 1, within 1 to 600 000
+FAIL: budget: grace - preStop - 5 000 ms margin - 1, within 1 to 600 000
 exit 1
 $ node examples/4.11/exercises/ex-heap/check-heap.mjs
 FAIL 256 MiB, 2 workers, 64 MiB outside the heap: 96 each
@@ -91,11 +91,11 @@ ok   a ready answer has no reasons key at all
 PASS: starting, ready, draining and failing checks
 exit 0
 $ node examples/4.11/exercises/ex-budget/check-budget.mjs
-ok   30 s grace, 5 s preStop, 5 000 ms readiness: 14 999
-ok   no preStop: 19 999; a 60 s grace and 10 s preStop: 39 999
-ok   no readiness wait: the margin alone is taken off
-ok   fractions of a second are whole milliseconds: 16 s, 5 s, 5 000 ms is 999
-ok   a fractional readiness: still the largest whole value strictly below
+ok   30 s grace, 5 s preStop: 19 999 (the readiness wait is not subtracted)
+ok   no preStop: 24 999; a 60 s grace and 10 s preStop: 44 999
+ok   a third argument changes nothing: the readiness wait is inside the timeout
+ok   fractions of a second are whole milliseconds: 16 s, 5 s is 5 999
+ok   a fractional preStop rounds to whole ms first: 5.0004 s is 5 000, 5.0006 is 5 001
 ok   the nesting holds, and one millisecond more would break it
 ok   never above 600 000, the largest SHUTDOWN_TIMEOUT_MS
 ok   RangeError when nothing of at least 1 ms fits

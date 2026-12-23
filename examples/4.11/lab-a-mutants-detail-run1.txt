@@ -70,105 +70,105 @@
 70 skipped (type position: no runtime effect) probes.mts:7 string: "draining" => "drainingX"
 71 skipped (type position: no runtime effect) probes.mts:9 relational: < => <=
 72 skipped (type position: no runtime effect) probes.mts:9 relational: > => >=
-73 skipped (type position: no runtime effect) probes.mts:25 relational: < => <=
-74 skipped (type position: no runtime effect) probes.mts:25 relational: > => >=
-75 skipped (does not parse) probes.mts:28 relational: < => <=
-76 skipped (does not parse) probes.mts:28 relational: > => >=
-77 killed (unit tests) probes.mts:30 relational: < => <=
-78 survived (spawn tests) probes.mts:30 boolean: false => true
-79 killed (unit tests) probes.mts:30 relational: > => >=
-80 killed (unit tests) probes.mts:31 statement deleted: timer = setTimeout(resolve, ms, false); => 
-81 killed (unit tests) probes.mts:31 boolean: false => true
-82 killed (unit tests) probes.mts:34 return: return (await Promise.race([(async () => fn())(), late])) === true => return
-83 killed (unit tests) probes.mts:34 await: await  => 
-84 killed (unit tests) probes.mts:34 equality: === => !==
-85 killed (unit tests) probes.mts:34 boolean: true => false
-86 survived (spawn tests) probes.mts:36 return: return false => return
-87 killed (unit tests) probes.mts:36 boolean: false => true
-88 hung (unit tests (timeout, exit 124)) probes.mts:38 statement deleted: clearTimeout(timer); => 
-89 survived (spawn tests) probes.mts:43 number: 1_000 => 1001
-90 survived (spawn tests) probes.mts:43 number: 1_000 => 999
-91 killed (unit tests) probes.mts:44 string: "starting" => "startingX"
-92 skipped (does not parse) probes.mts:45 relational: < => <=
-93 skipped (does not parse) probes.mts:45 relational: > => >=
-94 killed (unit tests) probes.mts:48 return: return state => return
-95 killed (unit tests) probes.mts:51 condition: state === "starting" => false
-96 killed (unit tests) probes.mts:51 condition: state === "starting" => true
-97 killed (unit tests) probes.mts:51 equality: === => !==
-98 killed (unit tests) probes.mts:51 string: "starting" => "startingX"
-99 killed (unit tests) probes.mts:51 string: "ready" => "readyX"
-100 killed (unit tests) probes.mts:54 statement deleted: state = "draining"; => 
-101 killed (unit tests) probes.mts:54 string: "draining" => "drainingX"
-102 killed (unit tests) probes.mts:57 statement deleted: checks.set(name, fn); => 
-103 killed (unit tests) probes.mts:60 condition: state !== "ready" => false
-104 killed (unit tests) probes.mts:60 condition: state !== "ready" => true
-105 killed (unit tests) probes.mts:60 equality: !== => ===
-106 killed (unit tests) probes.mts:60 string: "ready" => "readyX"
-107 killed (unit tests) probes.mts:60 return: return { state, reasons: [state] } => return
-108 killed (unit tests) probes.mts:62 await: await  => 
-109 killed (unit tests) probes.mts:65 return: return { state, reasons: names.filter((_name, i) => !results[i]) } => return
-110 killed (unit tests) probes.mts:65 negation: ! => 
-111 killed (unit tests) probes.mts:74 string: "content-type" => "content-typeX"
-112 killed (unit tests) probes.mts:74 string: "application/json" => "application/jsonX"
-113 killed (unit tests) probes.mts:75 string: "content-length" => "content-lengthX"
-114 killed (unit tests) probes.mts:76 string: "cache-control" => "cache-controlX"
-115 killed (unit tests) probes.mts:76 string: "no-store" => "no-storeX"
-116 hung (unit tests (timeout, exit 124)) probes.mts:78 statement deleted: res.end(text); => 
-117 hung (unit tests (timeout, exit 124)) probes.mts:85 string: "request" => "requestX"
-118 killed (unit tests) probes.mts:86 statement deleted: server.removeAllListeners("request"); => 
-119 killed (unit tests) probes.mts:86 string: "request" => "requestX"
-120 hung (unit tests (timeout, exit 124)) probes.mts:87 string: "request" => "requestX"
-121 survived (spawn tests) probes.mts:88 string: "" => "X"
-122 killed (unit tests) probes.mts:90 statement deleted: pathname = new URL(req.url ?? "/", "http://localhost").pathname; => 
-123 survived (spawn tests) probes.mts:90 string: "/" => "/X"
-124 survived (spawn tests) probes.mts:90 string: "http://localhost" => "http://localhostX"
-125 killed (unit tests) probes.mts:94 condition: health.state === "draining" => false
-126 killed (unit tests) probes.mts:94 condition: health.state === "draining" => true
-127 killed (unit tests) probes.mts:94 equality: === => !==
-128 killed (unit tests) probes.mts:94 string: "draining" => "drainingX"
-129 killed (unit tests) probes.mts:94 string: "connection" => "connectionX"
-130 killed (unit tests) probes.mts:94 string: "close" => "closeX"
-131 killed (unit tests) probes.mts:95 condition: pathname !== "/livez" && pathname !== "/readyz" => false
-132 killed (unit tests) probes.mts:95 condition: pathname !== "/livez" && pathname !== "/readyz" => true
-133 killed (unit tests) probes.mts:95 equality: !== => ===
-134 killed (unit tests) probes.mts:95 string: "/livez" => "/livezX"
-135 killed (unit tests) probes.mts:95 logical: && => ||
-136 killed (unit tests) probes.mts:95 equality: !== => ===
-137 killed (unit tests) probes.mts:95 string: "/readyz" => "/readyzX"
-138 killed (unit tests) probes.mts:99 condition: req.method !== "GET" && req.method !== "HEAD" => false
-139 killed (unit tests) probes.mts:99 condition: req.method !== "GET" && req.method !== "HEAD" => true
-140 killed (unit tests) probes.mts:99 equality: !== => ===
-141 killed (unit tests) probes.mts:99 string: "GET" => "GETX"
-142 killed (unit tests) probes.mts:99 logical: && => ||
-143 killed (unit tests) probes.mts:99 equality: !== => ===
-144 killed (unit tests) probes.mts:99 string: "HEAD" => "HEADX"
-145 killed (unit tests) probes.mts:100 statement deleted: res.setHeader("allow", "GET, HEAD"); => 
-146 killed (unit tests) probes.mts:100 string: "allow" => "allowX"
-147 killed (unit tests) probes.mts:100 string: "GET, HEAD" => "GET, HEADX"
-148 killed (unit tests) probes.mts:101 return: return reply(res, 405, { status: "method not allowed" }) => return
-149 killed (unit tests) probes.mts:101 number: 405 => 404
-150 killed (unit tests) probes.mts:101 number: 405 => 406
-151 killed (unit tests) probes.mts:101 string: "method not allowed" => "method not allowedX"
-152 killed (unit tests) probes.mts:103 condition: pathname === "/livez" => false
-153 killed (unit tests) probes.mts:103 condition: pathname === "/livez" => true
-154 killed (unit tests) probes.mts:103 equality: === => !==
-155 killed (unit tests) probes.mts:103 string: "/livez" => "/livezX"
-156 hung (unit tests (timeout, exit 124)) probes.mts:103 return: return reply(res, 200, { status: "ok" }) => return
-157 hung (unit tests (timeout, exit 124)) probes.mts:103 number: 200 => 199
-158 killed (unit tests) probes.mts:103 number: 200 => 201
-159 killed (unit tests) probes.mts:103 string: "ok" => "okX"
-160 killed (unit tests) probes.mts:105 condition: snap.reasons.length === 0 => false
-161 killed (unit tests) probes.mts:105 condition: snap.reasons.length === 0 => true
-162 killed (unit tests) probes.mts:105 equality: === => !==
-163 killed (unit tests) probes.mts:105 number: 0 => 1
-164 hung (unit tests (timeout, exit 124)) probes.mts:105 return: return reply(res, 200, { status: "ready" }) => return
-165 killed (unit tests) probes.mts:105 number: 200 => 199
-166 killed (unit tests) probes.mts:105 number: 200 => 201
-167 killed (unit tests) probes.mts:105 string: "ready" => "readyX"
-168 hung (unit tests (timeout, exit 124)) probes.mts:106 statement deleted: reply(res, 503, { status: "not ready", reasons: snap.reasons }); => 
-169 killed (unit tests) probes.mts:106 number: 503 => 502
-170 killed (unit tests) probes.mts:106 number: 503 => 504
-171 killed (unit tests) probes.mts:106 string: "not ready" => "not readyX"
+73 survived (spawn tests) probes.mts:12 number: 1_000 => 1001
+74 survived (spawn tests) probes.mts:12 number: 1_000 => 999
+75 skipped (type position: no runtime effect) probes.mts:28 relational: < => <=
+76 skipped (type position: no runtime effect) probes.mts:28 relational: > => >=
+77 skipped (does not parse) probes.mts:31 relational: < => <=
+78 skipped (does not parse) probes.mts:31 relational: > => >=
+79 killed (unit tests) probes.mts:33 relational: < => <=
+80 survived (spawn tests) probes.mts:33 boolean: false => true
+81 killed (unit tests) probes.mts:33 relational: > => >=
+82 hung (unit tests (timeout, exit 124)) probes.mts:34 statement deleted: timer = setTimeout(resolve, ms, false); => 
+83 killed (unit tests) probes.mts:34 boolean: false => true
+84 killed (unit tests) probes.mts:37 return: return (await Promise.race([(async () => fn())(), late])) === true => return
+85 killed (unit tests) probes.mts:37 await: await  => 
+86 killed (unit tests) probes.mts:37 equality: === => !==
+87 killed (unit tests) probes.mts:37 boolean: true => false
+88 survived (spawn tests) probes.mts:39 return: return false => return
+89 killed (unit tests) probes.mts:39 boolean: false => true
+90 hung (unit tests (timeout, exit 124)) probes.mts:41 statement deleted: clearTimeout(timer); => 
+91 killed (unit tests) probes.mts:47 string: "starting" => "startingX"
+92 skipped (does not parse) probes.mts:48 relational: < => <=
+93 skipped (does not parse) probes.mts:48 relational: > => >=
+94 killed (unit tests) probes.mts:51 return: return state => return
+95 killed (unit tests) probes.mts:54 condition: state === "starting" => false
+96 killed (unit tests) probes.mts:54 condition: state === "starting" => true
+97 killed (unit tests) probes.mts:54 equality: === => !==
+98 killed (unit tests) probes.mts:54 string: "starting" => "startingX"
+99 killed (unit tests) probes.mts:54 string: "ready" => "readyX"
+100 killed (unit tests) probes.mts:57 statement deleted: state = "draining"; => 
+101 killed (unit tests) probes.mts:57 string: "draining" => "drainingX"
+102 killed (unit tests) probes.mts:60 statement deleted: checks.set(name, fn); => 
+103 killed (unit tests) probes.mts:63 condition: state !== "ready" => false
+104 killed (unit tests) probes.mts:63 condition: state !== "ready" => true
+105 killed (unit tests) probes.mts:63 equality: !== => ===
+106 killed (unit tests) probes.mts:63 string: "ready" => "readyX"
+107 killed (unit tests) probes.mts:63 return: return { state, reasons: [state] } => return
+108 killed (unit tests) probes.mts:65 await: await  => 
+109 killed (unit tests) probes.mts:68 return: return { state, reasons: names.filter((_name, i) => !results[i]) } => return
+110 killed (unit tests) probes.mts:68 negation: ! => 
+111 killed (unit tests) probes.mts:77 string: "content-type" => "content-typeX"
+112 killed (unit tests) probes.mts:77 string: "application/json" => "application/jsonX"
+113 killed (unit tests) probes.mts:78 string: "content-length" => "content-lengthX"
+114 killed (unit tests) probes.mts:79 string: "cache-control" => "cache-controlX"
+115 killed (unit tests) probes.mts:79 string: "no-store" => "no-storeX"
+116 hung (unit tests (timeout, exit 124)) probes.mts:81 statement deleted: res.end(text); => 
+117 hung (unit tests (timeout, exit 124)) probes.mts:88 string: "request" => "requestX"
+118 killed (unit tests) probes.mts:89 statement deleted: server.removeAllListeners("request"); => 
+119 killed (unit tests) probes.mts:89 string: "request" => "requestX"
+120 hung (unit tests (timeout, exit 124)) probes.mts:90 string: "request" => "requestX"
+121 survived (spawn tests) probes.mts:91 string: "" => "X"
+122 killed (unit tests) probes.mts:93 statement deleted: pathname = new URL(req.url ?? "/", "http://localhost").pathname; => 
+123 survived (spawn tests) probes.mts:93 string: "/" => "/X"
+124 survived (spawn tests) probes.mts:93 string: "http://localhost" => "http://localhostX"
+125 killed (unit tests) probes.mts:97 condition: health.state === "draining" => false
+126 killed (unit tests) probes.mts:97 condition: health.state === "draining" => true
+127 killed (unit tests) probes.mts:97 equality: === => !==
+128 killed (unit tests) probes.mts:97 string: "draining" => "drainingX"
+129 killed (unit tests) probes.mts:97 string: "connection" => "connectionX"
+130 killed (unit tests) probes.mts:97 string: "close" => "closeX"
+131 killed (unit tests) probes.mts:98 condition: pathname !== "/livez" && pathname !== "/readyz" => false
+132 killed (unit tests) probes.mts:98 condition: pathname !== "/livez" && pathname !== "/readyz" => true
+133 killed (unit tests) probes.mts:98 equality: !== => ===
+134 killed (unit tests) probes.mts:98 string: "/livez" => "/livezX"
+135 killed (unit tests) probes.mts:98 logical: && => ||
+136 killed (unit tests) probes.mts:98 equality: !== => ===
+137 killed (unit tests) probes.mts:98 string: "/readyz" => "/readyzX"
+138 killed (unit tests) probes.mts:102 condition: req.method !== "GET" && req.method !== "HEAD" => false
+139 killed (unit tests) probes.mts:102 condition: req.method !== "GET" && req.method !== "HEAD" => true
+140 killed (unit tests) probes.mts:102 equality: !== => ===
+141 killed (unit tests) probes.mts:102 string: "GET" => "GETX"
+142 killed (unit tests) probes.mts:102 logical: && => ||
+143 killed (unit tests) probes.mts:102 equality: !== => ===
+144 killed (unit tests) probes.mts:102 string: "HEAD" => "HEADX"
+145 killed (unit tests) probes.mts:103 statement deleted: res.setHeader("allow", "GET, HEAD"); => 
+146 killed (unit tests) probes.mts:103 string: "allow" => "allowX"
+147 killed (unit tests) probes.mts:103 string: "GET, HEAD" => "GET, HEADX"
+148 killed (unit tests) probes.mts:104 return: return reply(res, 405, { status: "method not allowed" }) => return
+149 killed (unit tests) probes.mts:104 number: 405 => 404
+150 killed (unit tests) probes.mts:104 number: 405 => 406
+151 killed (unit tests) probes.mts:104 string: "method not allowed" => "method not allowedX"
+152 killed (unit tests) probes.mts:106 condition: pathname === "/livez" => false
+153 killed (unit tests) probes.mts:106 condition: pathname === "/livez" => true
+154 killed (unit tests) probes.mts:106 equality: === => !==
+155 killed (unit tests) probes.mts:106 string: "/livez" => "/livezX"
+156 hung (unit tests (timeout, exit 124)) probes.mts:106 return: return reply(res, 200, { status: "ok" }) => return
+157 hung (unit tests (timeout, exit 124)) probes.mts:106 number: 200 => 199
+158 killed (unit tests) probes.mts:106 number: 200 => 201
+159 killed (unit tests) probes.mts:106 string: "ok" => "okX"
+160 killed (unit tests) probes.mts:108 condition: snap.reasons.length === 0 => false
+161 killed (unit tests) probes.mts:108 condition: snap.reasons.length === 0 => true
+162 killed (unit tests) probes.mts:108 equality: === => !==
+163 killed (unit tests) probes.mts:108 number: 0 => 1
+164 hung (unit tests (timeout, exit 124)) probes.mts:108 return: return reply(res, 200, { status: "ready" }) => return
+165 killed (unit tests) probes.mts:108 number: 200 => 199
+166 killed (unit tests) probes.mts:108 number: 200 => 201
+167 killed (unit tests) probes.mts:108 string: "ready" => "readyX"
+168 hung (unit tests (timeout, exit 124)) probes.mts:109 statement deleted: reply(res, 503, { status: "not ready", reasons: snap.reasons }); => 
+169 killed (unit tests) probes.mts:109 number: 503 => 502
+170 killed (unit tests) probes.mts:109 number: 503 => 504
+171 killed (unit tests) probes.mts:109 string: "not ready" => "not readyX"
 172 skipped (type position: no runtime effect) shutdown.mts:10 relational: < => <=
 173 skipped (type position: no runtime effect) shutdown.mts:10 relational: > => >=
 174 skipped (type position: no runtime effect) shutdown.mts:30 relational: < => <=

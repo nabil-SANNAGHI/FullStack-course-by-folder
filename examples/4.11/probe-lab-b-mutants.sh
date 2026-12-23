@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/4.11/probe-lab-b-mutants.sh
 # Lab B mutants (Section 4.11.12), run ONE AT A TIME in a scratch copy of acme-orders.
-# Two sources: every sixth candidate of the generator (mutate.mjs, run on start-app.mts,
+# Two sources: EVERY candidate of the generator (mutate.mjs, run on start-app.mts,
 # cluster-stop.mts and serve-prod.mts through MUTATE_FILES) and the hand-written list of
 # lab-b-manual-mutants.mjs (semantic changes, and lines of the Dockerfile, the ignore
 # file and the pod). The module's own test file runs first; the spawn tests
@@ -74,7 +74,6 @@ echo "baseline in the scratch copy: $(grep -E '^ℹ (pass|fail) ' $S/out.txt | t
 import json, sys
 for l in sys.stdin:
     m = json.loads(l)
-    if m["id"] % 6: continue
     f = lambda x: str(x).replace("\t", " ").replace("\n", " ")
     print("\x1f".join(f(x) for x in ("g%d" % m["id"], "gen", m["file"], m["line"],
         m["cls"], m.get("skip", ""), m["from"], m["to"])))

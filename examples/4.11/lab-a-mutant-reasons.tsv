@@ -3,11 +3,11 @@ drain.mts	*	number	25	24	REAP_MS, the period of the idle reaper: 24 and 26 ms di
 drain.mts	*	number	25	26	REAP_MS, the period of the idle reaper: 24 and 26 ms differ by a duration, and no test asserts one
 drain.mts	*	statements swapped	clearInterval(reap);	clearTimeout(deadline);	equivalent: two independent clears in either order
 drain.mts	*	statements swapped	clearTimeout(deadline);	signal?.removeEventListener("abort", force);	equivalent: two independent clean-up calls in either order
-drain.mts	*	statement deleted	server.closeIdleConnections();	*	equivalent for a real server: close() already closes idle connections (the docs sentence of Section 4.11.3); a stub could count the call, which would test the code, not the behaviour
+drain.mts	*	statement deleted	server.closeIdleConnections();	*	equivalent for a real server: close() and the 25 ms reaper already close the idle connections (the docs sentence of Section 4.11.3); a stub could count the call, which would test the code, not the behaviour
 probes.mts	*	boolean	false	true	the type argument of Promise<false>: types are erased before the code runs
 probes.mts	*	return	return false	return	equivalent: undefined is falsy and the only reader tests !result
-probes.mts	*	number	1_000	1001	the default budget of one check (1 s): the tests pass their own, and 999 against 1 001 ms is a duration
-probes.mts	*	number	1_000	999	the default budget of one check (1 s): the tests pass their own, and 999 against 1 001 ms is a duration
+probes.mts	*	number	1_000	1001	DEFAULT_CHECK_MS: the test pins a band (500 to 3 000 ms, below the pod's 3 s liveness timeout) and a mock-timer run of the default, not the exact number; 999 and 1 001 ms differ by a duration.
+probes.mts	*	number	1_000	999	DEFAULT_CHECK_MS: the test pins a band (500 to 3 000 ms, below the pod's 3 s liveness timeout) and a mock-timer run of the default, not the exact number; 999 and 1 001 ms differ by a duration.
 probes.mts	*	string	""	"X"	equivalent: the starting value is replaced by the parsed path, and if parsing fails both values mean "not a probe"
 probes.mts	*	string	"/"	"/X"	equivalent: req.url is a string for every request a server receives, so the fallback never runs
 probes.mts	*	string	"http://localhost"	"http://localhostX"	equivalent: the base only completes a relative target, and its host never reaches the path

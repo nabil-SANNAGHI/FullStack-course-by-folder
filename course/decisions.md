@@ -11131,3 +11131,48 @@ Decisions:
 - Glossary: all 21 planned 4.11 rows exist; no row owned by this section; none added.
 - Chapter total 5,817 prose words (cap 7,000).
 
+
+## 2026-12-23: Chapter 4.11 review fixes
+
+The author delegated every "Needs author decision" item; the reviewer's recommendation
+was taken on all seven. No finding was declined. Generated sections were changed only
+through `examples/4.11/templates/` and `key-template.md`.
+
+- F-1, option (a): the nesting rule is `grace > preStop + SHUTDOWN_TIMEOUT_MS + margin`;
+  the readiness wait is the first shutdown step and is spent inside the timeout, so it is
+  not added. `budget(graceSeconds, preStopSeconds)` lost its `readinessMs` argument (the
+  check says a third argument changes nothing), the quiz item names all four numbers and
+  its answer is the equality case ("20,000 is not above 20,000"), and the pod test no
+  longer adds `READINESS_GRACE_MS`. This supersedes the "conservative sum" remark of the
+  4.11.11 entry (item 1).
+- F-2: `close-reuse.mts` runs the reason for `Connection: close` (a kept-alive client's
+  next request is answered by a "closed" server without the header, refused with it).
+- F-3: `DEFAULT_CHECK_MS` is exported and pinned to a band (500 to 3 000 ms) with a
+  mock-timer test of the default; a container-files test pins the heap percentage to
+  `0 < n < 100`, not to 75. Lab A 27 tests (was 26), Lab B 23 (was 21), `npm test` 569
+  (was 566), `node --test server/test/` 263 (was 260). Three Lab B assertions were added to
+  existing tests (the `order stored` log line, HOST wrong alone, the reason name
+  `data directory`), which kill three survivors without changing a count.
+- F-4: every generated candidate is run (Lab B 213 plus 84 by hand; the exercises 146 plus
+  35); the report prints survivors grouped by reason. Exercise `budget`'s hand-written
+  `ceil` mutant became "strictly below" because the solution no longer needs `Math.ceil`
+  (its inputs are whole milliseconds after `Math.round`).
+- F-5: two clinic cases added to 4.11.13 (a handler that never exits, with a saved run;
+  restarting workers during shutdown, quoting the `no-stop` run); the one-sentence
+  "common mistake" lines point at saved runs.
+- F-6: the stand-in primary of `cluster-stop.mts` reads `worker.exitedAfterDisconnect` as
+  the real policy does; a fifth kind, `disconnect-on`, leaves the policy on and forks none.
+- F-7: `once-twice.mts` ran two `process.once("SIGTERM")` listeners: both run on the first
+  signal and the second signal finds none, so the child dies by the signal (code null).
+- F-11: `startApp` registers one readiness check (the data directory is writable) with a
+  test; 4.11.6 says what liveness may check (event-loop lag, a wedged flag). F-12: the
+  lab has no `/startupz`; it binds its port last, and 4.11.10 says so.
+- F-13: both waits are kept; 4.11.10 says what each is and gives the arithmetic (readiness
+  probe 5 s x 2 failures = 10 s against a 5 s wait). F-14: `emptyDir` is a placeholder
+  (Part 06); lower the heap percentage when `WORKERS` is above 1.
+- F-19: two saved runs are quoted as "A and B" (`samples.mjs`), and 4.11.1 says so once.
+- F-22: every probe script that writes saved outputs says so in its header.
+- Glossary: rows `pod (Kubernetes)`, `preStop (Kubernetes)` and `pid namespace` added
+  (25 rows for Chapter 4.11); the termination grace period, OOM kill, startup probe,
+  readiness probe, probe routes, HEALTHCHECK and Kubernetes probe fields rows corrected.
+- No closed chapter (4.1 to 4.10) was edited.

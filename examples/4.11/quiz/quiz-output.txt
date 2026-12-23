@@ -3,4 +3,4 @@ $ env -u NODE_OPTIONS node examples/4.11/quiz/quiz.mts
 1 alive 300 ms after SIGINT: true
 1 after SIGKILL: code null, signal SIGKILL
 2 shell status: 143 130 137
-3 grace 20000 ms, need more than 25000 ms: KILL LANDS MID-DRAIN
+3 grace 20000 ms, need more than 20000 ms: KILL LANDS MID-DRAIN

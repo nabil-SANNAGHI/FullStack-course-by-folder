@@ -14,6 +14,7 @@ $ cd acme-orders && node --test server/test/shutdown-config.test.mts \
 ✔ connection: close only while draining, on all paths
 ✔ 405 with allow, HEAD, and exact path matching
 ✔ a passing check leaves no timer behind
+✔ the default check budget is a bounded, pinned number
 ✔ the order server behind the wrapper is untouched
 ✔ defaults, parsed values, the bounds and a frozen result
 ✔ a bad value names the variable and never prints the value
@@ -27,6 +28,6 @@ $ cd acme-orders && node --test server/test/shutdown-config.test.mts \
 ✔ run is idempotent: a second call gets the first promise
 ✔ flush finishes before exit is called
 ✔ a second signal exits at once; the remover works
-ℹ tests 26
-ℹ pass 26
+ℹ tests 27
+ℹ pass 27
 ℹ fail 0
