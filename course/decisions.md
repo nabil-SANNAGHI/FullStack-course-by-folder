@@ -10438,3 +10438,16 @@ Decisions:
 - Not taught, to hold 340 words: `v8.GCProfiler` (named, docs sentence quoted, not run),
   `v8.setFlagsFromString('--trace-gc')`, a loop-delay run under GC (cross-reference 4.1.8).
 
+
+## Section 4.10.4 (2026-12-23)
+
+- Open decision L5 (whose gap a sample owns): the V8 / DevTools profile-format page is not
+  reachable here (proxy refused chromedevtools.github.io). The `@types/node` 26 comment says
+  `timeDeltas` are "Time intervals between adjacent samples in microseconds. The first delta
+  is relative to the profile startTime." The section charges a sample the gap after it
+  (`timeDeltas[i + 1]`) and says so as the script's own choice, not checked against DevTools.
+- Plan versus run: `handle` was present in the profiles (no inlining observation), so the
+  `--no-turbo-inlining` run and the `k2.mts` GC run were dropped; the GC pseudo-frame comes
+  from the main workload. No folded-stacks script, no `--cpu-prof-interval` run (docs
+  sentence only). Capture uses the callback `Session` (Stability 2 module) to avoid the
+  Stability 1 Promises API.

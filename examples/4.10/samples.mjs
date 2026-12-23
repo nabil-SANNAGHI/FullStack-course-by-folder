@@ -28,6 +28,8 @@ const ranges = {
   gcEntries: grab(both("gc-observer-samples"), /^entries (\d+):/),
   fixedFloor: grab(both("gc-floor-samples"), /^\s+\d+\s+\S+\s+(\S+)\s+\S+\s+\S+$/),
   leakyFirst: grab(both("gc-floor-samples"), /^\s+1\s+(?:\S+\s+){3}(\S+)$/),
+  checksumHits: grab(both("cpu-reader-samples"), /^checksum\s+(\d+)\s/),
+  checksumMs: grab(both("cpu-reader-samples"), /^checksum\s+\d+\s+(\d+)\s/),
   leakyLast: grab(both("gc-floor-samples"), /^\s+10\s+(?:\S+\s+){3}(\S+)$/),
 };
 

@@ -1,0 +1,11 @@
+$ bash examples/4.10/probe-cpu.sh (docs sentences)
+cli | Starts the V8 CPU profiler on start up, and writes the CPU profile to disk
+    before exit.
+cli | The default is 1000 microseconds.
+cli | --cpu-prof-dir stable since: v22.4.0, v20.16.0
+v8 | Stopping collecting the profile and return the profile data.
+v8 | startCpuProfile added ["v25.0.0","v24.12.0"], stop() returns string
+inspector | Inspector: Stability 2; Promises API: Stability 1
+$ grep -B2 'timeDeltas?' acme-orders/node_modules/@types/node/inspector.generated.d.ts
+* Time intervals between adjacent samples in microseconds. The first delta
+is relative to the profile startTime.
