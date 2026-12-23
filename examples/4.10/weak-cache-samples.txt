@@ -1,0 +1,4 @@
+$ env -u NODE_OPTIONS node --expose-gc examples/4.10/weak-cache.mts
+same job, after gc()   alive 2000  map 2000  finalized 0
+next task, after gc()  alive 1  map 2000  finalized 0
+50 ms later            alive 1  map 1  finalized 1999

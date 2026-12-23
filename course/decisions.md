@@ -10512,3 +10512,13 @@ Decisions:
 - Retainer paths are not printed here: the emitter's varied between two runs, the
   context shape's ran through the tick queue; the grown constructor names are diffed.
 - A leak test asserts the live count from `queryObjects`, never `heapUsed` (Lab B).
+
+## 2026-12-23: Section 4.10.9 (what is not a fix)
+
+- The Node.js v26.x `v8`, `cli` and `globals` JSON pages do not mention `WeakRef` or
+  `FinalizationRegistry` (saved search); the section quotes MDN for both.
+- The 96 MiB what-if left by 4.10.2 is run in `bigger-heap.mts` (flags 48 and 96); the
+  counts reached are samples, only the SIGABRT outcome and "larger limit kept more" are
+  diffed.
+- The weak-cache table is a sample file: after one collection one record stayed alive
+  in both runs; the cause was not investigated.

@@ -49,6 +49,8 @@ const ranges = {
   readShallow: grab(both("snapshot-three-samples"), /snapshot 3: shallow (\d+)/),
   readRetained: grab(both("snapshot-three-samples"), /snapshot 3: shallow \d+ retained (\d+)/),
   readMs: grab(both("snapshot-three-samples"), /summarised three files in (\d+) ms/),
+  bigger48: grab(both("bigger-heap-samples"), /flag 48: last count (\d+)/),
+  bigger96: grab(both("bigger-heap-samples"), /flag 96: last count (\d+)/),
   leakyLast: grab(both("gc-floor-samples"), /^\s+10\s+(?:\S+\s+){3}(\S+)$/),
 };
 

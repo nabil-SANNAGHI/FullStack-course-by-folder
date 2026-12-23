@@ -1,0 +1,5 @@
+$ env -u NODE_OPTIONS node --disable-warning=ExperimentalWarning \
+    examples/4.10/weakmap-ok.mts
+Request objects kept by the WeakMap: 0
+Request objects kept by the Map:     2000
+the WeakMap is still in use: true 2000
