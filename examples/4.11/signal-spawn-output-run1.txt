@@ -1,0 +1,9 @@
+$ node examples/4.11/signal-spawn.mts
+none + SIGTERM: code null, signal SIGTERM
+none + SIGINT: code null, signal SIGINT
+none + SIGKILL: code null, signal SIGKILL
+handler + SIGTERM: code 0, signal null
+  SIGTERM seen
+  exit event, code 0
+reraise + SIGTERM: code null, signal SIGTERM
+  SIGTERM seen

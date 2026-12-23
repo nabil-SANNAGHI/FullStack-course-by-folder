@@ -1,0 +1,12 @@
+$ bash examples/4.11/probe-signals.sh (docs sentences)
+process | 'SIGTERM' and 'SIGINT' have default handlers on non-Windows platforms that
+    reset the terminal mode before exiting with code 128 + signal number. If one of
+    these signals has a listener installed, its default behavior will be removed.
+process | Signal events are emitted asynchronously, so Node.js may exit before the
+    listener is called if the event loop is otherwise empty.
+process | 'SIGKILL' cannot have a listener installed, it will unconditionally
+    terminate Node.js on all platforms.
+process | Signals are not available on Worker threads.
+process | If Node.js receives a fatal signal such as SIGKILL or SIGHUP, then its exit
+    code will be 128 plus the value of the signal code.
+cli | Process timed out after 5s (--process-timeout). Exiting with code 124.

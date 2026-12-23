@@ -10808,3 +10808,17 @@ Decisions:
    pidfile and removes the pidfile and socket; the data root `/tmp/dk311/data` is reused, not
    removed. Later Docker sections re-probe first and say "not run" if it cannot start.
 5. **Glossary**: no row owned by this section (the 21 planned rows start at 4.11.2).
+
+## 2026-12-23: Section 4.11.2 (signals and exit codes)
+
+1. **Plan facts re-run**: all of fact 1 and L1, L2 (exit 0 after a handler; the Next.js 143
+   stays 4.11.9's read), L3 (`getStore()` is `undefined` in the listener) reproduced. New
+   from the runs: the `exit` event is printed after a handler that clears the timer and not
+   after a default SIGTERM, SIGINT or SIGKILL, nor after a listener that re-raises.
+2. **Re-raise**: a listener that cleans up and then `process.kill(process.pid, "SIGTERM")`
+   (the listener was `once`, so the default is back) ends as `code null, signal SIGTERM`; the
+   shell number (143) was not run through bash for it.
+3. **Not run**: Windows, `SIGHUP`, `--process-timeout` (124 is the docs' own example text),
+   an empty loop exiting before the listener, a listener registered inside a request.
+4. **Glossary** rows added: signal exit code (143, 137); signal handling (SIGTERM, SIGINT)
+   (2 of the 21 planned rows; 19 to go).

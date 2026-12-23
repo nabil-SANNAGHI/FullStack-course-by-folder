@@ -1,0 +1,5 @@
+$ node examples/4.11/signal-context.mts
+request starts: req-1
+listener sees: undefined
+request ends: req-1
+client got: done

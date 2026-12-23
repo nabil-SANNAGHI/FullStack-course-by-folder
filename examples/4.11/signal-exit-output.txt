@@ -1,0 +1,9 @@
+$ bash examples/4.11/signal-exit.sh
+none + TERM -> status 143
+  up
+handler + TERM -> status 0
+  up
+  SIGTERM seen
+  exit event, code 0
+none + KILL -> status 137
+  up
