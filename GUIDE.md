@@ -160,10 +160,16 @@ The app built across the chapter labs. Run its commands from inside `acme-orders
 
 ```bash
 cd acme-orders
-npm test                    # all tests (node:test through tsx)
+npm test                    # all tests (src/, web/, web-next/ and server/, through tsx)
 npm run test:compiled       # the same tests with the React Compiler enabled
-npm run typecheck           # tsc for src/, web/ and web-next/ (needs web-next `npm ci`)
+npm run typecheck           # tsc for src/, web/, web-next/ and server/ (needs web-next `npm ci`)
 npm run dev:web             # start the web app; open the URL Vite prints
+npm run dev:server          # order HTTP server, port 3671; needs API_TOKEN (4.8.12)
+node server/bin/serve-cluster.mts   # cluster with a restart policy (4.9.12)
+node server/bin/serve-diag.mts      # server with optional diagnostics (4.10.11)
+node server/bin/serve-prod.mts      # entry point with shutdown and probes (4.11.12)
+node server/bin/load.mts URL        # hand-written load run (4.9.9)
+docker build -f server/Dockerfile .   # the 4.11.12 image; server/deploy/pod.yaml is its pod
 npm run build:web           # production build into web/dist/
 npm run build:web:profiling # production build with the React Profiler enabled
 npm run build:core          # bundle the core (src/index.mts) into dist/core/

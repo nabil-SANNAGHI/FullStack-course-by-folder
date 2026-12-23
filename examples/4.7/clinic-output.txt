@@ -1,0 +1,6 @@
+$ node examples/4.7/clinic.mts broken
+server socket destroyed: false
+broken client: still open ""
+$ node examples/4.7/clinic.mts fixed
+fixed client: closed "HTTP/1.1 400 Bad Request\r\n\r\n"
+server socket destroyed: true

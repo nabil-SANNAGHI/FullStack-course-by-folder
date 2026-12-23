@@ -1,0 +1,7 @@
+$ env -u NODE_OPTIONS node examples/4.7/backpressure.mts honour
+NODE_OPTIONS ""
+highWaterMark 65536
+stalled: no drain within 500 ms
+honour writes 60 write() false true
+honour peak writableLength MiB 0.1
+honour arrayBuffers MiB 0

@@ -1,0 +1,3 @@
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-write.mts --samples
+file bytes 6580123, nodes 78864, edges 317826
+strings 36255, orders kept 5000

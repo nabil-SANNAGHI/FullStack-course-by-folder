@@ -1,0 +1,4 @@
+$ node examples/4.11/drain-http.mts
+close() alone: callback called after 1000 ms: false; client saw complete
+drain(), ends: clean; client saw complete
+drain(), never ends: forced; client saw error ECONNRESET

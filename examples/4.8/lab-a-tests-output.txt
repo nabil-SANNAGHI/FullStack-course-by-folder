@@ -1,0 +1,22 @@
+$ node --test server/test/config.test.mts server/test/logger.test.mts
+✔ absent settings take their defaults
+✔ each number is read from digits and held to its range
+✔ an empty, signed, decimal or spaced number is rejected
+✔ a bad value is reported by name, never by value
+✔ the loaded configuration cannot be changed
+✔ describeConfig shows every setting except the secrets
+✔ a process variable beats a file value
+✔ a secret has no default and a short one is refused
+✔ an event is one JSON line; time, level and msg cannot be overridden
+✔ a line under the threshold is dropped before its fields are read
+✔ the request id comes from the context; a field cannot replace it
+✔ denied keys are redacted at any depth, in objects and arrays
+✔ an Error keeps name, message, code and a cause chain of three
+✔ a cycle and a deep object are bounded; a shared object is not a cycle
+✔ a bigint becomes a fallback line instead of a throw
+✔ a child adds its fields and keeps the parent's
+✔ a throwing toJSON, sink or rejection never escapes
+✔ flush resolves only after the sink has taken every line
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0

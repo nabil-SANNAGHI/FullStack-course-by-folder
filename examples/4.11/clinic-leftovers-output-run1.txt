@@ -1,0 +1,4 @@
+$ pgrep -f 'clinic-probe-stall'; ls -d /tmp/stall-*; find . -name '*.heapsnapshot'
+no process left
+no temp folder left
+no .heapsnapshot file

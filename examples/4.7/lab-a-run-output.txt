@@ -1,0 +1,25 @@
+$ bash examples/4.7/lab-a-demo.sh
+GET /health -> 200
+    {"status":"ok"}
+    x-request-id: <generated uuid>
+POST /orders -> 201
+    {"ref":"PO-9"}
+    x-request-id: demo-1
+    location: /orders/PO-9
+GET /orders/PO-9 -> 200
+    {"ref":"PO-9","tenantId":"t1","currency":"EUR","lines":[{"sku":"MUG","quantity":
+    2,"unitPrice":"9.50"}]}
+    x-request-id: <generated uuid>
+GET /orders/PO-8 -> 404
+    {"error":{"code":"NOT_FOUND"}}
+    x-request-id: <generated uuid>
+POST /orders (not JSON) -> 400
+    {"error":{"code":"BAD_JSON","message":"the body is not JSON"}}
+    x-request-id: <generated uuid>
+GET /orders/export -> 200
+    {"ref":"PO-9","tenantId":"t1","currency":"EUR","lines":[{"sku":"MUG","quantity":
+    2,"unitPrice":"9.50"}]}
+    x-request-id: <generated uuid>
+server stdout:
+    order server listening on http://127.0.0.1:PORT
+    stored PO-9 for request demo-1

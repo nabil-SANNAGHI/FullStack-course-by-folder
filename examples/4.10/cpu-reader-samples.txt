@@ -1,0 +1,10 @@
+$ node examples/4.10/cpu-self-total.mts <dir>/<profile> 8
+function                hits  self ms  total ms
+checksum                    482    557    557
+(garbage collector)         136    157    157
+__require                    12     14     25
+Module                        6     10     10
+parseLine                     9      9      9
+main                          6      5    573
+(idle)                        3      2      2
+wasm-function[91]             2      2     13

@@ -1,0 +1,4 @@
+$ env -u NODE_OPTIONS node examples/4.10/timerify.mts
+sync: count 200, p50 <= p99: true
+async: count 1, mean over 49 ms: true
+function checkout [ 'A-1', 2 ]

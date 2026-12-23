@@ -1,0 +1,4 @@
+$ node examples/4.6/hooks.mts console 2>&1 | sed -f examples/4.6/trim.sed; \
+  echo "exit ${PIPESTATUS[0]}"
+RangeError: Maximum call stack size exceeded
+exit 1

@@ -1,0 +1,4 @@
+$ node examples/4.7/client-error.mts default
+default after 1000 ms: closed
+default reply "HTTP/1.1 408 Request Timeout\r\nConnection: close\r\n\r\n"
+default handler calls 0

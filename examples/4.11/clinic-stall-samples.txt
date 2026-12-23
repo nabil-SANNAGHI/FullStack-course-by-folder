@@ -1,0 +1,2 @@
+timeout   200 ms: worst streak 6
+timeout 10000 ms: worst streak 0

@@ -1,0 +1,59 @@
+node v26.14.0
+=== solutions
+$ node examples/4.9/exercises/ex-exec/check-exec.mjs
+ok   a quick child gives its stdout and stderr
+ok   a non-zero exit is an ExitError with the code
+ok   output past maxBytes is an OutputLimitError
+ok   a child that does not finish is a TimeoutError
+ok   and it is gone afterwards
+ok   a child that ignores SIGTERM is also a TimeoutError
+ok   and it is gone too
+PASS: stdout, three named errors, no child left
+exit 0
+$ node examples/4.9/exercises/ex-ipc/check-ipc.mjs
+ok   plain data survives both modes
+ok   json changes a Date, NaN, undefined, a Set, a Map and a class
+ok   advanced keeps all of them but the class instance
+ok   the keys keep the order of the value
+ok   a Buffer comes back as another type under json only
+ok   an empty value changes nothing
+ok   no echo child is left running
+PASS: both modes tried, the changed keys listed, children ended
+exit 0
+$ node examples/4.9/exercises/ex-arg/check-arg.mjs
+ok   plain names pass unchanged
+ok   a command separator is rejected: "a; echo X"
+ok   an option is rejected: "--output=/x" and "-x"
+ok   an empty text, a space, a newline, a slash and a non-ASCII letter are rejected
+ok   the end of the text counts: "ok\n" is rejected
+ok   toolArgs puts "--" before the name
+ok   toolArgs checks the name
+ok   showName passes a good name to the child as one argument
+ok   showName never starts a child for a bad name
+PASS: a whitelist, no leading dash, "--", no shell
+exit 0
+$ node examples/4.9/exercises/ex-kill/check-kill.mjs
+ok   before: the shell and its descendant run
+ok   killTree returns a promise
+ok   the shell has exited
+ok   the descendant has ended too
+ok   a second call on a finished child resolves without throwing
+PASS: the shell and its descendant both ended
+exit 0
+$ node examples/4.9/exercises/ex-budget/check-budget.mjs
+ok   a slot may crash three times: delays 10, 20, 40, then give-up
+ok   another slot still has its whole budget
+ok   a slot that gave up stays down, even after the window
+ok   a slot that gave up reports a planned exit as leave
+ok   crashes older than the window are forgotten
+ok   exit code 2 gives up that slot at once, as invalid configuration
+ok   and the other slots go on
+ok   a planned exit is left alone
+ok   a planned exit uses no budget
+ok   two policies do not share state
+PASS: a budget per slot, give-up sticks, others keep running
+exit 0
+$ bash examples/4.9/exercises/ex-load/check-load.sh
+PASS: 2 workers, 200 requests, 0 failed, 404s counted, p50 <= p99
+exit 0
+children left alive: 0

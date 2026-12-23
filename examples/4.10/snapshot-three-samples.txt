@@ -1,0 +1,15 @@
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-three.mts --samples
+child exit status: 0
+snapshots written: 3
+file bytes 6145700,6290943,6437499
+read and summarised three files in 589 ms
+snapshot 3, top rows by retained size:
+name                    count   shallow  retained
+(string)                 17062   5744340   5744340
+Object                     811     45152   5712832
+(array)                   1057    578168   3466276
+system / Context           818     83472   2869488
+Map                         31       976   2843644
+LeakedOrder in snapshot 1: shallow 40000 retained 64000
+LeakedOrder in snapshot 2: shallow 80000 retained 128000
+LeakedOrder in snapshot 3: shallow 120000 retained 192000

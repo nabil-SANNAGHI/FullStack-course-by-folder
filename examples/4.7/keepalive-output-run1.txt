@@ -1,0 +1,9 @@
+$ node examples/4.7/keepalive.mts
+global agent                 requests 5 connections 1 reused false,true,true,true,true
+keepAlive: false             requests 5 connections 5 reused false,false,false,false,false
+agent: false                 requests 5 connections 5 reused false,false,false,false,false
+own keepAlive, maxSockets 2  requests 5 connections 1 reused false,true,true,true,true
+issued 10: queued 8 in use 2
+done: connections 2 free 2
+server sees open connections 2
+after destroy: server sees 0 free 0

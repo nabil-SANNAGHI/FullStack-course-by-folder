@@ -1,0 +1,7 @@
+$ bash examples/4.10/probe-reading.sh (docs sentences)
+v8 writeHeapSnapshot | The JSON schema is undocumented and specific to the V8 engine,
+    and may change from one version of V8 to the next.
+Node.js guide | You can find a memory leak by comparing two snapshots.
+Node.js guide | Let the process load all sources and finish bootstrapping.
+Node.js guide | Take one heap snapshot.
+Node.js guide | Take another heap snapshot.

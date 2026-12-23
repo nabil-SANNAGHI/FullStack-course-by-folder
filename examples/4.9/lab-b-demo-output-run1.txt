@@ -1,0 +1,63 @@
+# in acme-orders/ (the script changes into it)
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3681/health
+000
+
+$ PORT=abc API_TOKEN=tok_fake1_abcdefghijklmnop \
+    node server/bin/serve-cluster.mts; echo "exit $?"
+info worker started role=primary worker=1 pid=P1
+invalid configuration: PORT
+error giving up role=primary worker=1 pid=P1 code=2 reason=invalid configuration
+exit 2
+
+$ WORKERS=3 PORT=3681 API_TOKEN=tok_fake1_abcdefghijklmnop \
+    node server/bin/serve-cluster.mts &
+$ PRIMARY=$!
+# wait until the primary's log has 3 listening lines
+$ BODY='{"ref":"A-1","tenantId":"t1","currency":"EUR",
+    "lines":[{"sku":"MUG","quantity":1,"unitPrice":"9.50"}]}'
+$ curl -s -X POST http://127.0.0.1:3681/orders -H 'content-type: application/json' \
+    -d "$BODY" -w ' %{http_code}\n'
+{"ref":"A-1"} 201
+$ for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w '%{http_code} ' \
+    --no-keepalive http://127.0.0.1:3681/orders/A-1; done
+404 404 200 404 404 200 
+
+$ pgrep -P $PRIMARY | wc -l
+3
+$ kill -9 $(pgrep -P $PRIMARY | sort -n | head -1)
+# wait until the log shows the fourth worker listening, then count again
+$ pgrep -P $PRIMARY | wc -l
+3
+# the primary's log, shortened: the killed worker, then its replacement
+warn worker exited role=primary worker=1 pid=P1 signal=SIGKILL restartInMs=200
+info worker started role=primary worker=4 pid=P4
+info listening worker=4 pid=P4 port=PORT config=...
+$ kill $PRIMARY
+# the workers still alive afterwards: 0
+
+# in the repository root
+$ node examples/4.9/lab-b-policy.mts crash-loop
+info worker started worker=1 pid=P1
+warn worker exited worker=1 pid=P1 code=1 restartInMs=20
+info worker started worker=2 pid=P2
+warn worker exited worker=2 pid=P2 code=1 restartInMs=40
+info worker started worker=3 pid=P3
+warn worker exited worker=3 pid=P3 code=1 restartInMs=80
+info worker started worker=4 pid=P4
+error giving up worker=4 pid=P4 code=1 reason=crash loop
+forks 4, give-ups ["crash loop"]
+
+$ node examples/4.9/lab-b-policy.mts config
+info worker started worker=1 pid=P1
+error giving up worker=1 pid=P1 code=2 reason=invalid configuration
+forks 1, give-ups ["invalid configuration"]
+
+$ node examples/4.9/lab-b-policy.mts stop
+info worker started worker=1 pid=P1
+info worker started worker=2 pid=P2
+info worker left worker=1 pid=P1 code=0
+warn worker exited worker=2 pid=P2 signal=SIGKILL restartInMs=20
+info worker started worker=3 pid=P3
+forks 3, give-ups []
+
+left: 0

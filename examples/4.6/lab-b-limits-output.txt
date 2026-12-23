@@ -1,0 +1,19 @@
+$ for m in order error async; do echo "== $m"; \
+  node ../examples/4.6/lab-b-limits.mts $m 2>&1 | \
+  grep -E "^(put|stored|still|second|error l|Error)"; echo "exit ${PIPESTATUS[0]}"; done
+== order
+error listener got: first listener fails
+put resolved
+stored: 1
+still running
+exit 0
+== error
+put rejected: error listener fails
+stored: 1
+still running
+exit 0
+== async
+put resolved
+stored: 1
+Error: async listener fails
+exit 1

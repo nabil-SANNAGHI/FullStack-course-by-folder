@@ -1,0 +1,4 @@
+$ node examples/4.7/timeouts.mts slow-headers
+slow-headers reply "HTTP/1.1 408 Request Timeout\r\nConnection: close\r\n\r\n"
+slow-headers closed by the server true
+slow-headers handler calls 0

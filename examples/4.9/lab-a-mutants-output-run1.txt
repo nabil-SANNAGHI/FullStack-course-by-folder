@@ -1,0 +1,131 @@
+$ bash examples/4.9/probe-lab-a-mutants.sh
+-- run-tool.mts: the options
+killed (exit 124): shell: true
+killed (0 failed, 1 cancelled, 30 s limit): no timeout
+SURVIVED: timeout one millisecond more
+SURVIVED: timeout one millisecond less
+killed (0 failed, 1 cancelled, 30 s limit): timeout in seconds
+killed (0 failed, 1 cancelled, 30 s limit): no killSignal (SIGTERM by default)
+killed (0 failed, 1 cancelled, 30 s limit): killSignal SIGTERM
+killed (0 failed, 1 cancelled, 30 s limit): killSignal SIGINT
+killed (0 failed, 1 cancelled, 30 s limit): killSignal SIGHUP
+killed (1 failed, 0 cancelled): no byte limit (1 MiB default)
+killed (1 failed, 0 cancelled): byte limit one more
+killed (1 failed, 0 cancelled): byte limit one less
+killed (1 failed, 0 cancelled): byte limit unlimited
+killed (1 failed, 0 cancelled): signal not forwarded to execFile
+killed (exit 124): arguments dropped
+-- run-tool.mts: the abort escalation
+killed (0 failed, 1 cancelled, 30 s limit): abort does not send SIGKILL
+killed (0 failed, 1 cancelled, 30 s limit): abort sends SIGTERM only
+killed (0 failed, 1 cancelled, 30 s limit): abort listener never added
+SURVIVED: already-aborted signal not handled
+killed (1 failed, 0 cancelled): abort listener never removed
+SURVIVED: abort listener not once
+-- run-tool.mts: the mapping
+killed (8 failed, 0 cancelled): retryable always
+killed (2 failed, 0 cancelled): retryable never
+killed (2 failed, 0 cancelled): retryable also for signal
+killed (1 failed, 0 cancelled): retryable also for output-too-large
+killed (6 failed, 0 cancelled): retryable for everything but exit
+killed (1 failed, 0 cancelled): abort case dropped
+killed (1 failed, 0 cancelled): output-too-large case dropped
+killed (1 failed, 0 cancelled): not-found mapped to exit
+killed (1 failed, 0 cancelled): not-found case dropped
+killed (1 failed, 0 cancelled): timeout case dropped
+SURVIVED: timeout read from killed
+killed (1 failed, 0 cancelled): signal checked before timeout
+killed (2 failed, 0 cancelled): exit case dropped
+killed (2 failed, 0 cancelled): exit for any code but null-less
+killed (1 failed, 0 cancelled): signal case dropped
+SURVIVED: signal case loosened
+killed (1 failed, 0 cancelled): unknown failures become exit
+killed (1 failed, 0 cancelled): code SAVE_FAILED
+killed (4 failed, 0 cancelled): cause dropped
+killed (2 failed, 0 cancelled): subject is not the file
+killed (2 failed, 0 cancelled): timeout message emptied
+killed (1 failed, 0 cancelled): aborted message changed
+killed (2 failed, 0 cancelled): exit message changed
+killed (1 failed, 0 cancelled): signal message changed
+killed (1 failed, 0 cancelled): output-too-large message changed
+killed (1 failed, 0 cancelled): message carries the arguments
+killed (1 failed, 0 cancelled): name left as AppError
+killed (3 failed, 0 cancelled): stdout and stderr swapped
+-- summary-process.mts
+killed (1 failed, 0 cancelled): message not validated
+killed (1 failed, 0 cancelled): guard accepts anything
+killed (1 failed, 0 cancelled): guard ignores requestId
+SURVIVED: guard ignores dir
+SURVIVED: guard lets null reach the fields
+killed (1 failed, 0 cancelled): rows counted, not refs
+killed (1 failed, 0 cancelled): first row per ref wins
+killed (1 failed, 0 cancelled): every order counted for one tenant
+SURVIVED: a bad row is not rejected
+killed (1 failed, 0 cancelled): count adds two
+killed (1 failed, 0 cancelled): request id not restored
+SURVIVED: reply id read from the message
+killed (1 failed, 0 cancelled): reply id empty
+SURVIVED: restored tenant empty
+killed (1 failed, 0 cancelled): failure exits 0
+SURVIVED: failure not caught
+killed (1 failed, 0 cancelled): exit code never set
+SURVIVED: channel never disconnected
+SURVIVED: reply sent, child not finished
+-- run-summary.mts
+killed (2 failed, 0 cancelled): serialization json
+killed (2 failed, 0 cancelled): serialization left at the default
+SURVIVED: child output inherited
+SURVIVED: child output piped, never read
+killed (0 failed, 1 cancelled, 30 s limit): no timeout
+killed (2 failed, 0 cancelled): no killSignal
+killed (2 failed, 0 cancelled): killSignal SIGTERM
+killed (1 failed, 0 cancelled): signal not forwarded
+killed (3 failed, 0 cancelled): request never sent
+killed (1 failed, 0 cancelled): request carries a fixed id
+SURVIVED: failed send does not kill
+killed (3 failed, 0 cancelled): onSpawn never called
+killed (2 failed, 0 cancelled): reply ignored
+SURVIVED: reply kept only if first
+SURVIVED: reply guard accepts anything
+SURVIVED: reply guard ignores the Map
+killed (2 failed, 0 cancelled): reply discarded
+SURVIVED: exit instead of close
+killed (1 failed, 0 cancelled): abort not recognised
+SURVIVED: aborted set by any error
+killed (1 failed, 0 cancelled): timeout case dropped
+killed (1 failed, 0 cancelled): timeout read from killed
+killed (1 failed, 0 cancelled): signal case dropped
+killed (1 failed, 0 cancelled): cause without the signal
+killed (3 failed, 0 cancelled): failure always exit
+-- cleanup: what t.after() is for
+killed (0 failed, 1 cancelled, 30 s limit): no timeout, cleanup kept
+killed (exit 124, 30 s limit): no timeout, cleanup removed
+killed (0 failed, 1 cancelled, 30 s limit): no killSignal, cleanup kept
+killed (exit 124, 30 s limit, LEFT 1 by pid): no killSignal, cleanup removed
+mutants: 97, killed: 75, survived: 22
+  survivor: timeout one millisecond more
+  survivor: timeout one millisecond less
+  survivor: already-aborted signal not handled
+  survivor: abort listener not once
+  survivor: timeout read from killed
+  survivor: signal case loosened
+  survivor: guard ignores dir
+  survivor: guard lets null reach the fields
+  survivor: a bad row is not rejected
+  survivor: reply id read from the message
+  survivor: restored tenant empty
+  survivor: failure not caught
+  survivor: channel never disconnected
+  survivor: reply sent, child not finished
+  survivor: child output inherited
+  survivor: child output piped, never read
+  survivor: failed send does not kill
+  survivor: reply kept only if first
+  survivor: reply guard accepts anything
+  survivor: reply guard ignores the Map
+  survivor: exit instead of close
+  survivor: aborted set by any error
+runs that left a process behind (killed by pid): 1
+after restore: all five files equal the originals
+git diff: not a git tree
+processes left now: 0

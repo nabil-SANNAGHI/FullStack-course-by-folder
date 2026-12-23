@@ -1,0 +1,4 @@
+$ env -u NODE_OPTIONS node examples/4.10/gc-observer.mts
+kind constants: minor=1, minor_mark_sweep=2, major=4, incremental=8, weakcb=16
+entries arrived: true, kept 100000 rows
+entryType is gc: true

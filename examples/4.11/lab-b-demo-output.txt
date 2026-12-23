@@ -1,0 +1,64 @@
+$ bash examples/4.11/lab-b-demo.sh
+## One process, with the diagnostics endpoint
+$ node server/bin/serve-prod.mts   # PORT=3689 DIAG_ENABLED=true DIAG_PORT=3690
+before the signal: /livez 200, /readyz 200, diagnostics 200
+exit code: 0
+after the exit: order port 000, diagnostics port 000 (000: nothing listens)
+{"msg":"shutdown started","steps":["not ready","diagnostics","drain","store"]}
+{"msg":"shutdown step","step":"not ready","ms":<ms>}
+{"msg":"shutdown step","step":"diagnostics","ms":<ms>}
+{"msg":"drained","forced":false,"openAtDeadline":0}
+{"msg":"shutdown step","step":"drain","ms":<ms>}
+{"msg":"shutdown step","step":"store","ms":<ms>}
+## A cluster of two workers
+$ node server/bin/serve-prod.mts   # PORT=3692 WORKERS=2
+workers started: 2, /readyz 200
+exit code: 0
+workers still alive: 0
+{"msg":"drained","worker":1,"forced":false,"openAtDeadline":0}
+{"msg":"drained","worker":2,"forced":false,"openAtDeadline":0}
+{"msg":"shutdown started","role":"primary","steps":["workers"]}
+{"msg":"shutdown started","worker":1,"steps":["not ready","drain","store"]}
+{"msg":"shutdown started","worker":2,"steps":["not ready","drain","store"]}
+{"msg":"workers stopped","role":"primary","exited":2,"failed":0,"killed":0}
+## An invalid configuration
+$ PORT=not-a-port node server/bin/serve-prod.mts; echo "exit code $?"
+invalid configuration: PORT
+exit code 2
+## The image
+Docker 29.9.3, cgroup v1
+# sandbox only: npm ci runs on acme-node-ca (node image plus the egress proxy's CA)
+$ # the ARG lines of the Dockerfile alone: does tag plus digest build?
+built; node in it: v26.14.0
+$ cd acme-orders && docker build -f server/Dockerfile -t acme-orders-server .
+built
+$ docker image inspect acme-orders-server
+user node, cmd ["node","--max-old-space-size-percentage=75","server/bin/serve-prod.mts"]
+healthcheck, one argument a line:
+  CMD
+  node
+  -e
+  fetch(`http://127.0.0.1:${process.env.PORT}/livez`).then(r=>process.exit(+!r.ok))
+size 384 MB
+$ docker run --rm --entrypoint find IMAGE /app -name "*.test.mts" | wc -l
+with Dockerfile.dockerignore:    0
+without Dockerfile.dockerignore: 29
+## The container: --init --memory 256m, port 3691
+$ docker run -d --init --memory 256m --memory-swap 256m -p 127.0.0.1:3691:3000 IMAGE
+heap limit with --max-old-space-size-percentage=75: 198 MiB
+health: starting
+health: healthy
+$ docker stop -t 30 IMAGE   # a slow upload is in flight
+during the grace step: /readyz 503
+upload answered 201
+exit code of the container: 0, OOMKilled false
+{"msg":"shutdown started","steps":["not ready","drain","store"]}
+{"msg":"shutdown step","step":"not ready","ms":<ms>}
+{"msg":"drained","forced":false,"openAtDeadline":0}
+{"msg":"shutdown step","step":"drain","ms":<ms>}
+{"msg":"shutdown step","step":"store","ms":<ms>}
+## Before: today's serve.mts as PID 1 (no handler), same image
+$ docker stop IMAGE   # the default grace period, 10 s
+serve.mts              exit code 137
+serve.mts, --init      exit code 143
+containers left: 0

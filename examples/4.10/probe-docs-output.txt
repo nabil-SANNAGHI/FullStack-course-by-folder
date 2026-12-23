@@ -1,0 +1,33 @@
+$ bash examples/4.10/probe-docs.sh
+v8.startCpuProfile | added v25.0.0, v24.12.0
+v8.startHeapProfile | added v26.1.0
+v8.setHeapProfileNearHeapLimit | added v26.9.0 | stability 1 Experimental
+v8.setHeapSnapshotNearHeapLimit | added v18.10.0, v16.18.0 | changed v24.0.0,
+    v22.17.0: Marking the API stable.
+v8.queryObjects | added v22.0.0, v20.13.0 | changed v25.4.0, v24.13.1: This API is no
+    longer experimental.
+v8.GCProfiler | added v19.6.0, v18.15.0
+inspector (module) | stability 2 Stable
+inspector Promises API | added v19.0.0 | stability 1 Experimental
+--heapsnapshot-near-heap-limit | added v15.1.0, v14.18.0 | changed v25.4.0, v24.13.1,
+    v22.22.1: The flag is no longer experimental.
+--heapsnapshot-signal | added v12.0.0
+--report-exclude-env | added v23.3.0, v22.13.0
+--disable-sigusr1 | added v23.7.0, v22.14.0 | changed v24.8.0, v22.20.0: The option is
+    no longer experimental.
+--process-timeout | added v26.11.0 | stability 1.1 Active development
+--report-on-process-timeout | added v26.11.0 | stability 1.1 Active development
+--max-old-space-size-percentage | 
+performance.timerify | added v8.5.0 | changed v25.2.0, v24.12.0: Added
+    `perf_hooks.timerify` alias. | changed v16.0.0: Added the histogram option. |
+    changed v16.0.0: Re-implemented to use pure-JavaScript and the ability to time
+    async functions.
+process.getActiveResourcesInfo() | added v17.3.0, v16.14.0 | changed v24.0.0,
+    v22.16.0: Change stability index for this feature from Experimental to Stable.
+process.availableMemory() | added v22.0.0, v20.13.0 | changed v24.0.0, v22.16.0:
+    Change stability index for this feature from Experimental to Stable.
+Diagnostic report | changed v23.3.0, v22.13.0: Added `--report-exclude-env` option for
+    excluding environment variables from report generation. | changed v22.0.0,
+    v20.13.0: Added `--report-exclude-network` option for excluding networking
+    operations that can slow down report generation in some cases. | stability 2
+    Stable

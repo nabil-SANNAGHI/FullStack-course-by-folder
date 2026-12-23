@@ -1,0 +1,16 @@
+$ env -u NODE_OPTIONS node examples/4.10/cpu-capture.mts v8
+stop() returned a string
+parsed keys: nodes,startTime,endTime,samples,timeDeltas
+$ env -u NODE_OPTIONS node examples/4.10/cpu-capture.mts session
+result keys: profile
+profile keys: nodes,startTime,endTime,samples,timeDeltas
+$ env -u NODE_OPTIONS node --cpu-prof --cpu-prof-dir=<dir> \
+    examples/4.10/cpu-work.mts
+checksum total: -283787264
+$ ls <dir>   (digits shown as N)
+CPU.N.N.N.N.N.cpuprofile
+$ node examples/4.10/cpu-self-total.mts --handmade
+function                hits  self us  total us
+checksum                      3   1100   1100
+main                          1    100   1200
+(root)                        0      0   1200

@@ -1,0 +1,3 @@
+$ env -u NODE_OPTIONS node examples/4.10/channel-timing.mts
+payload: [ 'request', 'response', 'socket', 'server' ]
+timed 4 requests, all >= 0: true

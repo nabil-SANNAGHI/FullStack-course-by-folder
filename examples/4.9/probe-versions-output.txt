@@ -1,0 +1,12 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+@types/node mentions of timedOut: 0
+os.availableParallelism() 4
+os.cpus().length 4
+nproc 4
+process.platform linux
+platform Linux x86_64
+uid 0

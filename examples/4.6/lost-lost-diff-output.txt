@@ -1,0 +1,6 @@
+$ x=examples/4.6/lost-context.mts f=--no-async-context-frame m="emitter repair queue once"
+$ for i in $m; do diff <(node $x $i) <(node $f $x $i) && echo $i same; done
+emitter same
+repair same
+queue same
+once same

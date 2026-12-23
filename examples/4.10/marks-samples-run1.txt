@@ -1,0 +1,2 @@
+$ env -u NODE_OPTIONS node examples/4.10/marks-buffer.mts --samples
+heapUsed 8 -> 14 MiB after 60,000 entries

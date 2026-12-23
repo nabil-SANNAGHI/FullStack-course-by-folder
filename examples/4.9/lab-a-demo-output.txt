@@ -1,0 +1,12 @@
+$ node examples/4.9/lab-a-demo.mts
+works      stdout "a; echo X\n"
+exit 4     exit             retryable false <node> exited with an error
+timeout    timeout          retryable true  <node> did not finish in time
+abort      aborted          retryable false <node> was cancelled
+too much   output-too-large retryable false <node> printed more than the byte limit
+not found  not-found        retryable false no-such-binary-xyz was not found
+signal     signal           retryable false <node> was killed by a signal
+code of every failure: SUPPLIER_UNAVAILABLE
+info summary started requestId="req-42"
+info summary done counts={"t1":2,"t2":1} isMap=true child="req-42" requestId="req-42"
+warn summary failed reason="exit" retryable=false requestId="req-42"

@@ -1,0 +1,21 @@
+node v26.14.0
+$ node examples/4.8/error-mapping-demo.mts
+ValidationError    400 INVALID_INPUT        true false quantity below 1
+AppError SUPPLIER  503 SUPPLIER_UNAVAILABLE true false -
+AppError SAVE      500 SAVE_FAILED          true false -
+HttpError 413      413 BODY_TOO_LARGE       true false body over 10 bytes
+URIError           400 BAD_URL              true false bad %-escape
+new URL TypeError  500 INTERNAL             false false -
+TypeError          500 INTERNAL             false false -
+string             500 INTERNAL             false false -
+ECONNRESET         0 ECONNRESET           true true -
+/invalid 400 r-1 {"error":{"code":"INVALID_INPUT","message":"quantity below 1"}}
+/supplier 503 r-2 {"error":{"code":"SUPPLIER_UNAVAILABLE"}}
+/bug 500 r-3 {"error":{"code":"INTERNAL"}}
+{"level":"warn","msg":"request failed","requestId":"r-1","code":"INVALID_INPUT",
+  "err":{"name":"ValidationError","message":"quantity below 1","code":"INVALID_INPUT"}}
+{"level":"warn","msg":"request failed","requestId":"r-2","code":"SUPPLIER_UNAVAILABLE",
+  "err":{"name":"AppError","message":"10.0.0.7","code":"SUPPLIER_UNAVAILABLE"}}
+{"level":"error","msg":"request crashed","requestId":"r-3","code":"INTERNAL",
+  "err":{"name":"TypeError","message":"secret detail"}}
+{"level":"info","msg":"client left","requestId":"r-4","code":"ECONNRESET"}

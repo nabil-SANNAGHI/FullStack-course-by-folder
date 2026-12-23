@@ -1,0 +1,58 @@
+node v26.14.0
+$ node crash-handlers.mts none throw
+exit event: code 1
+Error: boom in timer
+exit 1
+$ node crash-handlers.mts none reject
+exit event: code 1
+Error: boom in promise
+exit 1
+$ node crash-handlers.mts log throw
+handler: uncaughtException: boom in timer
+timer ran
+exit event: code 0
+exit 0
+$ node crash-handlers.mts log reject
+handler: rejection: boom in promise
+timer ran
+exit event: code 0
+exit 0
+$ node crash-handlers.mts exitcode throw
+handler: uncaughtException: boom in timer
+timer ran
+exit event: code 70
+exit 70
+$ node crash-handlers.mts exitcode reject
+handler: rejection: boom in promise
+timer ran
+exit event: code 71
+exit 71
+$ node crash-handlers.mts exit throw
+handler: uncaughtException: boom in timer
+exit event: code 70
+exit 70
+$ node crash-handlers.mts exit reject
+handler: rejection: boom in promise
+exit event: code 70
+exit 70
+$ node crash-handlers.mts policy throw
+{"level":"fatal","origin":"uncaughtException","message":"boom in timer"}
+exit event: code 1
+exit 1
+$ node crash-handlers.mts policy reject
+{"level":"fatal","origin":"rejection","message":"boom in promise"}
+exit event: code 1
+exit 1
+$ node --unhandled-rejections=warn crash-handlers.mts none reject
+(node:<pid>) UnhandledPromiseRejectionWarning: Error: boom in promise
+(node:<pid>) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error ori
+timer ran
+exit event: code 0
+exit 0
+$ node process-warning.mts
+(node:<pid>) [ACME_W1] AcmeWarning: custom thing
+(Use `node --trace-warnings ...` to show where the warning was created)
+event: AcmeWarning code=ACME_W1
+(node:<pid>) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 t
+event: MaxListenersExceededWarning code=undefined
+exit 0

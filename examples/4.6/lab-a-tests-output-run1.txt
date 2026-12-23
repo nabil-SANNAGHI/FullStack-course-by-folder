@@ -1,0 +1,10 @@
+$ node --test server/test/request-context.test.mts
+✔ outside withContext there is no context
+✔ the context survives six kinds of wait and is gone after
+✔ two interleaved requests never see each other's id
+✔ the stored context is a frozen copy
+✔ a queued callback and a listener run in the caller's context
+✔ a worker thread sees no context
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0

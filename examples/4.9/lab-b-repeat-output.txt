@@ -1,0 +1,23 @@
+$ for i in $(seq 1 10); do node --test \
+    restart-policy cluster-main serve-cluster load; done \
+    | grep -E '^ℹ (pass|fail) '
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0
+ℹ pass 16
+ℹ fail 0

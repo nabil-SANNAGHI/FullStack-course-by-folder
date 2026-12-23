@@ -1,0 +1,17 @@
+$ node examples/4.11/shutdown-order.mts
+run 1: a failing step
+step not ready: ok
+step drain: failed (boom)
+step flush: ok
+exit code 1
+run 2: a step that never ends
+step not ready: ok
+timeout after 150 ms while running: drain
+still active: Timeout
+exit code 1
+run 3: two signals
+child: ready
+child: first signal: shutting down
+child: step not ready: ok
+child: second signal: exit at once
+child exit code 1

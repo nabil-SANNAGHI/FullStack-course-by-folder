@@ -1,0 +1,46 @@
+$ bash examples/4.8/probe-docs.sh
+--env-file | added v20.6.0 | changed v24.10.0, v22.21.0: The `--env-file` flag is no
+    longer experimental. | changed v21.7.0, v20.12.0: Add support to multi-line
+    values.
+--env-file-if-exists | added v22.9.0 | changed v24.10.0, v22.21.0: The
+    `--env-file-if-exists` flag is no longer experimental.
+process.loadEnvFile | added v21.7.0, v20.12.0 | changed v24.10.0, v22.21.0: This API
+    is no longer experimental.
+util.parseEnv | added v21.7.0, v20.12.0 | changed v24.10.0, v22.21.0: This API is no
+    longer experimental.
+process.env | added v0.1.27 | changed v11.14.0: Worker threads will now use a copy of
+    the parent thread's `process.env` by default, configurable through the `env`
+    option of the `Worker` constructor. | changed v10.0.0: Implicit conversion of
+    variable value to string is deprecated.
+process.addUncaughtExceptionCaptureCallback | added v25.9.0 | stability 1 Experimental
+--process-timeout | added v26.11.0 | stability 1.1 Active development
+util.styleText | added v21.7.0, v20.12.0 | changed v26.1.0: Add support for
+    hexadecimal colors. | changed v24.2.0, v22.17.0: Added the `'none'` format as a
+    non-op format. | changed v23.5.0, v22.13.0: styleText is now stable. | changed
+    v22.8.0, v20.18.0: Respect isTTY and environment variables such as NO_COLOR,
+    NODE_DISABLE_COLORS, and FORCE_COLOR.
+'uncaughtException' event | added v0.1.18 | changed v12.0.0, v10.17.0: Added the
+    `origin` argument.
+--unhandled-rejections | added v12.0.0, v10.17.0 | changed v15.0.0: Changed default
+    mode to `throw`. Previously, a warning was emitted.
+-- quoted sentences (text of the page, tags removed)
+uncaughtException | not safe to resume normal operation after 'uncaughtException'
+--no-warnings | the 'warning' event will still be emitted by the process object.
+exit event | Listener functions must only perform synchronous operations. The Node.js
+    process will exit immediately after calling the 'exit' event listeners causing any
+    additional work still queued in the event loop to be abandoned. In the following
+    example, for instance, the timeout will never occur
+exit code 7 | 7 Internal Exception Handler Run-Time Failure : There was an uncaught
+    exception, and the internal fatal exception handler function itself threw an error
+    while attempting to handle it. This can happen, for example, if an
+    'uncaughtException' or domain.on('error') handler throws an error.
+process.exit | even if there are still asynchronous operations pending that have not
+    yet completed fully, including I/O operations to process.stdout and process.stderr
+process I/O | Files: synchronous on Windows and POSIX TTYs (Terminals): asynchronous
+    on Windows, synchronous on POSIX Pipes (and sockets): synchronous on Windows,
+    asynchronous on POSIX
+process I/O | Synchronous writes block the event loop until the write has completed.
+console.error | Prints to stderr with newline.
+console | neither consistently synchronous like the browser APIs they resemble, nor
+    are they consistently asynchronous like all other Node.js streams.
+errors page: operational 0, programmer 0

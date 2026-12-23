@@ -1,0 +1,13 @@
+$ bash examples/4.10/probe-not-a-fix.sh (MDN sentences, Node.js docs search)
+MDN FinalizationRegistry | When a registered object is reclaimed, any cleanup
+    callbacks for it may be called then, or some time later, or not at all.
+MDN FinalizationRegistry | Developers shouldn't rely on cleanup callbacks for
+    essential program logic.
+MDN WeakRef | A WeakRef might never return undefined from deref , even if nothing
+    strongly holds the target, because the garbage collector may never decide to
+    reclaim the object.
+MDN WeakRef | that target object will not be reclaimed until the end of the current
+    JavaScript job
+nodejs.org v26.x v8.json: mentions of WeakRef or FinalizationRegistry: 0
+nodejs.org v26.x cli.json: mentions of WeakRef or FinalizationRegistry: 0
+nodejs.org v26.x globals.json: mentions of WeakRef or FinalizationRegistry: 0

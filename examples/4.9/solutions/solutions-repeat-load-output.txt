@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-exec: 10 of 10 runs passed
+ex-ipc: 10 of 10 runs passed
+ex-arg: 10 of 10 runs passed
+ex-kill: 10 of 10 runs passed
+ex-budget: 10 of 10 runs passed
+ex-load: 10 of 10 runs passed

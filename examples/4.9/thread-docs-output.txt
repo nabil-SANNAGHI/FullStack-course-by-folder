@@ -1,0 +1,5 @@
+worker_threads: <net.Server> (TCP only, when listed in transferList )
+worker_threads: Transferring a <net.Server> moves its listening socket
+worker_threads: This makes it possible to accept connections on one thread and
+    distribute them across a pool of worker threads.
+worker_threads: process.exit() does not stop the whole program, just the single thread

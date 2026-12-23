@@ -1,0 +1,24 @@
+$ bash examples/4.11/healthcheck.sh
+$ docker build -t acme-health examples/4.11/image
+built
+$ docker inspect acme-health (Config.Healthcheck)
+[CMD node check.mts]
+interval 1s, timeout 2s
+start period 1s, retries 2
+$ docker run --rm --entrypoint which BASE curl
+exit 1
+$ docker run -d acme-health; docker inspect each second (State.Status, Health)
+running starting streak 0
+running healthy streak 0
+running healthy streak 1
+running unhealthy streak 2
+running unhealthy streak 3
+running unhealthy streak 4
+running unhealthy streak 5
+running unhealthy streak 6
+last check exit code: 1
+restarts: 0
+$ docker stop (no -t), one container per line
+handler      exit 0
+no handler   exit 137
+containers left: 0

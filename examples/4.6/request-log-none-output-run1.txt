@@ -1,0 +1,9 @@
+$ node examples/4.6/request-log.mts none
+[-] A started
+[-] B started
+[-] order loaded
+[-] order loaded
+[-] stock reserved
+[-] A finished
+[-] stock reserved
+[-] B finished

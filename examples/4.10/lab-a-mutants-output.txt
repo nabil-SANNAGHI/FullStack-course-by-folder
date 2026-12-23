@@ -1,0 +1,273 @@
+$ bash examples/4.10/probe-lab-a-mutants.sh
+-- baseline: the five files unmutated
+baseline: ℹ pass 26, ℹ fail 0, temp entries left 0, processes left 0
+exit-check: the process ended
+-- diag-config.mts: enabled, port, token
+killed (4 failed): DIAG_ENABLED defaults to true
+killed (5 failed): DIAG_ENABLED reads true as false
+killed (1 failed): DIAG_ENABLED accepts any text
+killed (2 failed): DIAG_PORT default 3671
+killed (1 failed): DIAG_PORT minimum 1
+killed (1 failed): DIAG_PORT maximum one more
+killed (1 failed): DIAG_PORT maximum one less
+killed (3 failed): token required when disabled too
+killed (3 failed): token never required
+killed (1 failed): token length 19 is enough
+killed (1 failed): token length 21 is needed
+killed (2 failed): any non-empty token is enough
+killed (3 failed): token error names DIAG_ENABLED
+killed (5 failed): error names are the messages
+killed (5 failed): error names dropped
+-- diag-config.mts: snapshot settings, result
+killed (3 failed): SNAPSHOT_DIR defaults to the shared temp folder
+killed (2 failed): SNAPSHOT_DIR may be empty
+killed (2 failed): SNAPSHOT_DIR not required when enabled
+killed (3 failed): SNAPSHOT_DIR required when disabled too
+killed (2 failed): SNAPSHOT_DIR error names DIAG_TOKEN
+killed (1 failed): SNAPSHOT_MAX_FILES default 2
+killed (1 failed): SNAPSHOT_MAX_FILES default 4
+killed (1 failed): SNAPSHOT_MAX_FILES maximum one more
+killed (1 failed): SNAPSHOT_MAX_FILES maximum one less
+killed (1 failed): SNAPSHOT_MAX_FILES minimum 0
+killed (1 failed): SNAPSHOT_MIN_INTERVAL_MS default 60 s
+killed (1 failed): SNAPSHOT_MIN_INTERVAL_MS maximum one more
+killed (1 failed): SNAPSHOT_MIN_INTERVAL_MS maximum one less
+killed (1 failed): SNAPSHOT_MIN_INTERVAL_MS minimum 1
+killed (1 failed): SNAPSHOT_MAX_HEAP_MB default 256
+killed (1 failed): SNAPSHOT_MAX_HEAP_MB maximum one more
+killed (1 failed): SNAPSHOT_MAX_HEAP_MB maximum one less
+killed (1 failed): SNAPSHOT_MAX_HEAP_MB minimum 0
+killed (1 failed): result not frozen
+SURVIVED: undefined entries not filtered
+killed (1 failed): description shows the token
+killed (1 failed): description says redacted for an unset token
+killed (2 failed): description drops the other settings
+-- memory-sampler.mts: the ring and the timer
+killed (1 failed): ring one sample short
+killed (1 failed): ring one sample long
+killed (1 failed): ring evicts the newest
+killed (1 failed): ring never evicts
+killed (5 failed): no first sample
+killed (2 failed): timer not unref'd
+exit-check: still running after 5 s (killed, exit 124)
+killed (1 failed): default timer's unref does nothing
+exit-check: still running after 5 s (killed, exit 124)
+killed (2 failed): stop() does not cancel
+killed (1 failed): default timer's cancel does nothing
+killed (1 failed): interval ignored
+killed (1 failed): latest is the oldest
+killed (1 failed): samples() hands out the ring itself
+-- memory-sampler.mts: readMemory
+killed (1 failed): rss read from the heap total
+SURVIVED: heapUsed read from the heap total
+SURVIVED: heapTotal read from the used heap
+killed (1 failed): external is 0
+killed (1 failed): external read from malloced memory
+killed (1 failed): timestamp is 0
+-- memory-sampler.mts: growth and floorRising
+killed (2 failed): growth per second
+killed (2 failed): growth per hour
+killed (2 failed): growth sign flipped
+killed (1 failed): growth not rounded
+killed (1 failed): growth needs three samples
+killed (1 failed): growth with no time passed not handled
+killed (2 failed): growth of rss, not heapUsed
+killed (1 failed): growth last minus first
+killed (4 failed): floor may stay level (>=)
+killed (4 failed): floor must fall (<)
+killed (1 failed): floor taken as the maximum
+killed (2 failed): one window is enough
+killed (3 failed): a window of one sample is enough
+killed (3 failed): a window needs three samples
+killed (1 failed): newest samples dropped, not the oldest
+killed (1 failed): first step not compared
+killed (4 failed): floorRising reads external
+killed (3 failed): externalRising reads heapUsed
+killed (2 failed): externalRising always false
+killed (2 failed): externalRising always true
+-- snapshot-trigger.mts: the rate limit and the heap guard
+killed (1 failed): interval boundary refused (<=)
+killed (1 failed): interval one millisecond more
+killed (1 failed): interval one millisecond less
+killed (3 failed): rate limit removed
+killed (3 failed): rate limit never remembered
+killed (1 failed): rate limit recorded before the write
+killed (3 failed): too-soon reason says heap
+killed (3 failed): heap reason says too-soon
+killed (1 failed): heap guard at >=
+killed (1 failed): heap guard one byte more
+killed (3 failed): heap guard removed
+killed (1 failed): heap refusal starts the interval
+killed (1 failed): heap checked after the folder is made
+-- snapshot-trigger.mts: modes, the file name, rotation
+SURVIVED: mkdir mode 755
+killed (1 failed): folder chmod removed
+killed (3 failed): folder chmod 755
+killed (3 failed): folder chmod 750
+killed (3 failed): folder mkdir and chmod both 755
+killed (1 failed): file chmod removed
+killed (3 failed): file mode 644
+killed (3 failed): file mode 640
+killed (3 failed): file mode 700
+killed (4 failed): file name with another extension
+killed (1 failed): file name from the next millisecond
+killed (4 failed): file name with another prefix
+killed (4 failed): file written outside the folder
+killed (2 failed): file name from a request parameter
+killed (2 failed): rotation removed
+killed (2 failed): retention keeps one file more
+killed (3 failed): retention keeps one file fewer
+killed (1 failed): retention without the floor at 0
+killed (1 failed): oldest chosen by text
+killed (2 failed): newest removed first
+killed (1 failed): name pattern not anchored
+killed (1 failed): every file in the folder counts as a snapshot
+killed (7 failed): the snapshot is not written
+killed (2 failed): default writer writes nothing
+killed (1 failed): default heapUsed is 0
+SURVIVED: default heapUsed is the heap total
+killed (2 failed): default clock is 0
+killed (1 failed): default clock is performance.now
+killed (3 failed): result names the folder, not the file
+-- diag-server.mts: the token
+killed (1 failed): token compared with ===
+killed (2 failed): token compared with startsWith
+killed (4 failed): token: a prefix of it is accepted
+killed (2 failed): token: only the length compared
+killed (4 failed): token: raw buffers compared
+killed (3 failed): token: digest of the first 8 characters
+SURVIVED: token: md5 digests
+killed (4 failed): 401 branch removed
+killed (4 failed): 401 is 403
+killed (1 failed): no www-authenticate header
+killed (1 failed): www-authenticate with a realm
+killed (1 failed): token also accepted from the query string (?token=)
+killed (1 failed): token also accepted from x-api-key
+killed (1 failed): scheme not checked
+killed (1 failed): scheme compared with case
+killed (1 failed): empty token accepted by the factory
+-- diag-server.mts: routes and answers
+killed (3 failed): loop route serves the latest sample
+SURVIVED: memory: no sample reads as undefined
+killed (2 failed): memory: sample count one too many
+killed (1 failed): memory: heap limit from the heap total
+killed (1 failed): memory: growth always 0
+killed (2 failed): memory: externalRising missing
+killed (1 failed): memory: externalRising always false
+killed (2 failed): memory: externalRising from the floor
+killed (2 failed): memory: floorRising always true
+killed (1 failed): memory: two windows, not three
+killed (2 failed): memory: six windows
+killed (2 failed): memory and loop accept POST
+killed (1 failed): 405 on memory allows POST
+killed (1 failed): 405 on the snapshot allows GET
+killed (2 failed): snapshot accepts GET
+killed (2 failed): snapshot created is 200
+killed (2 failed): snapshot answers with the full path
+killed (2 failed): 429 and 503 swapped
+killed (1 failed): every refusal is 429
+killed (1 failed): refusal reason hidden
+killed (2 failed): unknown path is 200
+killed (3 failed): query string kept in the path
+killed (1 failed): content type text/plain
+-- diag-server.mts: request id, log, errors, bind address
+killed (1 failed): request id taken from the caller
+killed (1 failed): no x-request-id header
+killed (1 failed): no request context
+killed (1 failed): log names the path, not the route
+killed (1 failed): route set lacks the snapshot route
+killed (2 failed): access line at debug level
+killed (1 failed): access line without the method
+killed (1 failed): token logged under its own name (the logger redacts it)
+killed (2 failed): authorization header logged whole (the logger redacts it)
+killed (5 failed): token logged under an innocent name
+killed (5 failed): the given token logged under a plain key
+killed (1 failed): error log carries the Authorization header
+killed (1 failed): error log carries the URL
+killed (1 failed): access-control-allow-origin * on every answer
+killed (2 failed): error not logged
+killed (1 failed): error detail sent to the caller
+killed (2 failed): error rethrown
+killed (1 failed): bind 0.0.0.0
+killed (9 failed): bind ::
+killed (1 failed): bind localhost
+killed (1 failed): port ignored, a free one used
+-- bin/serve-diag.mts: the configuration check
+killed (2 failed): configuration read after the order server starts
+killed (2 failed): exit code 1
+killed (2 failed): message on stdout
+killed (2 failed): whole error printed
+SURVIVED: any error treated as a configuration error
+-- bin/serve-diag.mts: the wiring (tests, then the demo)
+killed (1 failed): endpoint started although not enabled
+killed (2 failed): order server not started
+killed (1 failed): wrong port passed
+killed (1 failed): wrong token passed
+killed (1 failed): snapshot folder not passed
+killed (1 failed): snapshot interval not passed
+killed (1 failed): snapshot file limit not passed
+killed (1 failed): snapshot heap limit in bytes, not megabytes
+killed (1 failed): loop probe replaced by a constant
+killed (1 failed): sampler replaced by an empty one
+killed (1 failed): sampler interval 5 ms
+killed (1 failed): log line without the configuration
+SURVIVED: log line shows the token
+SURVIVED: endpoint started without a token check in the launcher
+SURVIVED: endpoint started without a folder check in the launcher
+-- hangs: what t.after(), unref() and a spawn timeout are for
+killed (exit 124): server never closed (cleanup removed)
+killed (2 failed): timer not unref'd, cleanup kept (the test fails, no hang)
+killed (exit 124): timer not unref'd, cleanup removed
+killed (2 failed): serve-diag alive after the error, spawn timeout kept
+killed (exit 124, 1 temp left): serve-diag alive after the error, no spawn timeout
+SURVIVED, 4 temp left: snapshot folder not removed by its test
+SURVIVED, 10 temp left: diag-server folder not removed by its test
+SURVIVED, 4 temp left: serve-diag folder not removed by its test
+killed (exit 124): serve-diag child never killed (cleanup removed)
+mutants: 207, killed by the tests: 193, survived the tests: 14
+of the survivors, caught only by the demo: 0
+runs that left a process behind (killed by pid): 0
+  survivor: undefined entries not filtered
+      equivalent: zod reads an undefined value as absent (test 1 asserts it)
+  survivor: heapUsed read from the heap total
+      the test asserts heapUsed <= heapTotal and equal readings pass; a strict < held 
+      in every run here, but V8 does not promise it
+  survivor: heapTotal read from the used heap
+      the test asserts heapUsed <= heapTotal and equal readings pass; a strict < held 
+      in every run here, but V8 does not promise it
+  survivor: mkdir mode 755
+      same end state: chmod to 0700 follows at once; only the instant between the two 
+      calls differs, which no test can see
+  survivor: default heapUsed is the heap total
+      the real-heap tests use limits of 1 byte and 4 GiB: both fields fall on the 
+      same side of each
+  survivor: token: md5 digests
+      same behaviour: any hash gives equal-length buffers; no test can, or need, tell 
+      the hash
+  survivor: memory: no sample reads as undefined
+      reachable only with capacity 0 (the demo's empty-sampler mutant shows it); no 
+      test builds such a sampler
+  survivor: any error treated as a configuration error
+      unreachable: loadDiagConfig throws only ConfigError
+  survivor: log line shows the token
+      the logger redacts the key DIAG_TOKEN (Section 4.8.7): the line shows 
+      [redacted], and the demo's search for the token finds nothing
+  survivor: endpoint started without a token check in the launcher
+      unreachable: the schema already refuses an enabled endpoint without a token or 
+      a folder, so the launcher's own check never decides (tests 2 and 3 of 
+      serve-diag.test.mts show the refusal)
+  survivor: endpoint started without a folder check in the launcher
+      unreachable: the schema already refuses an enabled endpoint without a token or 
+      a folder, so the launcher's own check never decides (tests 2 and 3 of 
+      serve-diag.test.mts show the refusal)
+  survivor: snapshot folder not removed by its test
+      no test can assert its own cleanup; the temp count after the run shows the leak
+  survivor: diag-server folder not removed by its test
+      no test can assert its own cleanup; the temp count after the run shows the leak
+  survivor: serve-diag folder not removed by its test
+      no test can assert its own cleanup; the temp count after the run shows the leak
+after restore: the ten files of the scratch copy equal their originals: yes
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0
+snapshot files left in the scratch copy: 0

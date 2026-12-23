@@ -1,0 +1,5 @@
+$ env -u NODE_OPTIONS node examples/4.10/memory-fields.mts
+fields: rss, heapTotal, heapUsed, external, arrayBuffers
+typeof memoryUsage.rss(): number
+400000 strings, grew by over 5 MiB: rss, heapTotal, heapUsed
+50 MiB Buffer, grew by over 5 MiB: external, arrayBuffers

@@ -13,9 +13,11 @@ declare -A cmd=(
 )
 for r in "" "-run1"; do
   for k in once missed exits drain hwm; do
-    { echo "\$ ${cmd[$k]}"; timeout 60 bash -c "${cmd[$k]}" 2>&1; } > $out/awaiting-$k-output$r.txt
+    { echo "\$ ${cmd[$k]}"; timeout 60 bash -c "${cmd[$k]}" 2>&1; } \
+      > $out/awaiting-$k-output$r.txt
   done
 done
 for k in once missed exits drain hwm; do
-  diff $out/awaiting-$k-output.txt $out/awaiting-$k-output-run1.txt && echo "$k: two runs identical"
+  diff $out/awaiting-$k-output.txt $out/awaiting-$k-output-run1.txt &&
+    echo "$k: two runs identical"
 done

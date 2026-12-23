@@ -1,0 +1,12 @@
+node v26.14.0
+$ env -u NODE_OPTIONS node --disable-warning=ExperimentalWarning \
+    examples/4.10/quiz/quiz.mts
+1 grew by 40 MiB or more (50 MiB held): external arrayBuffers
+2 exit: code=null signal=SIGABRT
+3 last two GC kinds: Mark-Compact Mark-Compact | before = after: true true
+4 handle: self 100 us, total 1900 us
+5 stop() returns a string
+6 live Tracked after clear(): 1 (newest id 99)
+7 listeners after off(original): 3
+8 listeners 12, warnings 0
+9 bound: 7, plain: undefined, extra live Tracked: 1

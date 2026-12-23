@@ -1,0 +1,8 @@
+node v26.14.0
+$ node -e "console.log(1); console.error(2)" 2>/dev/null
+to stdout
+lines in file: 20000
+pipe, natural: exit 0, all delivered
+pipe, exit: exit 70, fewer than 20000 delivered
+pipe, exitcode: exit 70, all delivered
+pipe, callback: exit 70, all delivered

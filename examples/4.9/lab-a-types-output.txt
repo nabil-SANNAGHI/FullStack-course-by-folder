@@ -1,0 +1,5 @@
+$ npx tsc --noEmit -p examples/4.9/broken/tsconfig.json
+lab-a-types.mts(5,58): error TS2339: Property 'timedOut' does not exist on type
+'ExecFileException'.
+lab-a-types.mts(6,27): error TS2722: Cannot invoke an object which is possibly
+'undefined'.

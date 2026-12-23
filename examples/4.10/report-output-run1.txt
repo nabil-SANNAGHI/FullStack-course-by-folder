@@ -1,0 +1,11 @@
+$ env -u NODE_OPTIONS node examples/4.10/report-probe.mts
+top-level keys: header, javascriptStack, javascriptHeap, nativeStack,
+  resourceUsage, uvthreadResourceUsage, libuv, workers,
+  environmentVariables, userLimits, sharedObjects
+header.reportVersion 5, event "JavaScript API", trigger "GetReport"
+stderr: Writing Node.js report to file: report.<date>.<time>.<pid>.<tid>.<seq>.json
+stderr: Node.js report completed
+report file mode 644
+default: environmentVariables present, fake token found in the report
+--report-exclude-env: environmentVariables absent, fake token not found in the report
+files written: 2

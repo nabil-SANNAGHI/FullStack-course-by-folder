@@ -1,0 +1,12 @@
+$ node examples/4.7/body-caps.mts
+declared 4000 -> 413 declared too large close
+counted 500 -> 200 ok 500 keep-alive
+/counted cap hit at 4000
+/counted destroyed true socket null true
+counted 4000 -> 413 too large close
+/counted cap hit at 5000
+/counted destroyed true socket null true
+chunked 10x500 -> 413 too large close
+/kept cap hit at 4000
+/kept destroyed false socket null false
+kept 4000 -> 413 too large close

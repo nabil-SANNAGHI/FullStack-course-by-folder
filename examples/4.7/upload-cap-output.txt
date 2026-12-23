@@ -1,0 +1,4 @@
+$ node examples/4.7/upload-cap.mts
+/naive 500000 -> 200 saved | 500000 bytes on disk
+/naive 5000000 -> 413 BODY_TOO_LARGE | 982839 bytes on disk
+/clean 5000000 -> 413 BODY_TOO_LARGE | no file

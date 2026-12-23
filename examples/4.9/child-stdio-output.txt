@@ -1,0 +1,7 @@
+node v26.14.0
+$ node examples/4.9/child-stdio.mts
+pipe:    parent read "line from child\n"
+inherit: child.stdout is null
+line from child
+ignore:  child.stdout is null
+execFile: buffered "line from child\n"

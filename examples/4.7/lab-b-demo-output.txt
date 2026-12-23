@@ -1,0 +1,8 @@
+$ node examples/4.7/lab-b-demo.mts
+server: stored PO-9 for demo-1
+getOrder PO-9: EUR
+getOrder PO-8: undefined
+stub: call 1 -> 503
+stub: call 2 -> 503
+stub: call 3 -> 200
+putOrder resolved after 3 calls

@@ -18,6 +18,7 @@
     "test": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --test \"{src,web,web-next/test,server}/**/*.test.*\"",
     "test:compiled": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --import ./web/test/react-compiler.mts --test \"{src,web,web-next/test}/**/*.test.*\"",
     "typecheck": "tsc && tsc -p web && tsc -p web-next && tsc -p server",
+    "dev:server": "node --env-file-if-exists=.env server/bin/serve.mts --dir .dev-orders",
     "dev:web-next": "npm --prefix web-next run dev",
     "build:web-next": "npm --prefix web-next run build",
     "build:core": "vite build --config vite.core.config.mts",

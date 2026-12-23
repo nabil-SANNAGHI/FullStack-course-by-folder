@@ -1,0 +1,12 @@
+$ node --trace-warnings examples/4.10/warn-trace.mts (pid and path replaced)
+(node:<pid>) MaxListenersExceededWarning: Possible EventEmitter memory leak detected.
+    11 tick listeners added to [EventEmitter].
+    MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at warnMaxListenersExceeded (node:events:602:13)
+    at _addListener (node:events:593:7)
+    at EventEmitter.addListener (node:events:616:10)
+    at attachForRequest (<repo>/examples/4.10/warn-trace.mts:10:7)
+    at <repo>/examples/4.10/warn-trace.mts:12:34
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)

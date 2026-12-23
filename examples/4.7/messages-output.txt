@@ -1,0 +1,41 @@
+$ node examples/4.7/messages.mts
+== listener facts
+req Readable: true
+res Writable: false
+res OutgoingMessage: true
+one socket: true true
+GET "/orders?tenant=t1" HTTP 1.1
+pathname /orders tenant t1
+x-tenant: "a, b"
+raw: [ 'X-Tenant', 'x-tenant' ]
+before: status 200 headersSent false
+after end: headersSent true
+HTTP/1.1 201 Created\r\n
+Date: <date>\r\n
+Connection: close\r\n
+Content-Length: 11\r\n
+\r\n
+{"ok":true}
+== chunked
+HTTP/1.1 200 OK\r\n
+Date: <date>\r\n
+Connection: close\r\n
+Transfer-Encoding: chunked\r\n
+\r\n
+3\r\n
+abc\r\n
+0\r\n
+\r\n
+== late header
+setHeader after write: ERR_HTTP_HEADERS_SENT
+HTTP/1.1 200 OK\r\n
+Date: <date>\r\n
+Connection: close\r\n
+Transfer-Encoding: chunked\r\n
+\r\n
+1\r\n
+x\r\n
+0\r\n
+\r\n
+== fetch sends
+host connection accept accept-language sec-fetch-mode user-agent accept-encoding

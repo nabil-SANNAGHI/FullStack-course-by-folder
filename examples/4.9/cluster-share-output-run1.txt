@@ -1,0 +1,30 @@
+node v26.14.0
+$ node examples/4.9/cluster-share.mts rr close
+policy SCHED_RR, close
+distinct ports reported: 1
+worker 1: 10
+worker 2: 10
+worker 3: 10
+worker 4: 10
+$ node examples/4.9/cluster-share.mts none close
+policy SCHED_NONE, close
+distinct ports reported: 1
+worker 1: 11
+worker 2: 7
+worker 3: 5
+worker 4: 17
+$ node examples/4.9/cluster-share.mts rr keepalive
+policy SCHED_RR, keepalive
+distinct ports reported: 1
+worker 1: 40
+worker 2: 0
+worker 3: 0
+worker 4: 0
+$ node examples/4.9/cluster-share.mts none keepalive
+policy SCHED_NONE, keepalive
+distinct ports reported: 1
+worker 1: 0
+worker 2: 0
+worker 3: 40
+worker 4: 0
+cluster workers left: 0

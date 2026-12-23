@@ -1,0 +1,3 @@
+$ env -u NODE_OPTIONS node examples/4.10/bigger-heap.mts --samples
+flag 48: last count 147000
+flag 96: last count 320000

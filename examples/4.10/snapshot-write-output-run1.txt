@@ -1,0 +1,10 @@
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-write.mts
+default name: Heap.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.heapsnapshot
+pid in the name is this process: true
+timer ran after the call returned: returned,timer
+top-level keys: snapshot,nodes,edges,trace_function_infos,
+  trace_tree,samples,locations,strings
+node_fields: type,name,id,self_size,edge_count,detachedness
+stream parses, same keys: true
+token built from pieces is in the file: true
+file mode: 600

@@ -1,0 +1,9 @@
+two
+one
+three
+first emit: true
+count: 2
+two
+one
+second emit: true
+other event: false

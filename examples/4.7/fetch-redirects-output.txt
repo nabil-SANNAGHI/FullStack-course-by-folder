@@ -1,0 +1,10 @@
+$ node examples/4.7/fetch-redirects.mts
+301 GET       GET /301 auth=no; GET /new auth=no | status 200
+301 POST      POST /301 auth=no; GET /new auth=no | status 200
+303 POST      POST /303 auth=no; GET /new auth=no | status 200
+307 POST      POST /307 auth=no; POST /new auth=no | status 200
+manual        GET /301 auth=no | status 301 type basic location /new
+error         GET /301 auth=no | TypeError: fetch failed <- unexpected redirect
+loop          21 requests | TypeError: fetch failed <- redirect count exceeded
+same origin   GET /301 auth=yes; GET /new auth=yes | status 200
+cross origin  GET /cross auth=yes; GET /new auth=no | status 200

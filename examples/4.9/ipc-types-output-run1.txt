@@ -1,0 +1,3 @@
+$ npx tsc --noEmit -p examples/4.9/broken/tsconfig.json
+ipc-send.mts(4,1): error TS2722: Cannot invoke an object which is possibly
+'undefined'.

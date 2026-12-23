@@ -1,0 +1,9 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+zod (acme-orders) 4.6.7
+platform Linux x86_64
+uid 0
+npm view zod version 4.6.7

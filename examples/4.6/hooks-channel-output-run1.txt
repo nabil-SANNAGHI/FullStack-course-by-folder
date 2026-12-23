@@ -1,0 +1,8 @@
+$ node examples/4.6/channel.mts
+subscribers before: false
+publish with nobody: undefined
+subscribers after: true
+got { id: 2 } on acme:order
+publish returned: undefined
+built-in channel has a subscriber: true
+uncaught: subscriber failed

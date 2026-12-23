@@ -1,0 +1,16 @@
+$ bash examples/4.11/lab-a-demo.sh
+before the signal: /livez 200, /readyz 200
+signal: SIGTERM sent while the upload is in flight
+during the grace step: /readyz 503, /livez 200
+upload answered 201
+exit code of the app: 0
+after the exit: /livez 000 (000: nothing listens)
+log lines the app flushed before it exited:
+{"port":3689}
+{"msg":"shutdown started","reason":"SIGTERM","steps":["not ready","drain","store"]}
+{"msg":"shutdown step","step":"not ready","ms":<ms>}
+{"msg":"access","tenantId":"unknown","method":"POST","status":201,"requestId":"<id>"}
+{"msg":"drained","forced":false,"openAtDeadline":0}
+{"msg":"shutdown step","step":"drain","ms":<ms>}
+{"msg":"shutdown step","step":"store","ms":<ms>}
+app process gone

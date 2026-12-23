@@ -1,0 +1,20 @@
+# file, line, class, from, to, reason (TAB-separated; * means any)
+drain.mts	*	number	25	24	REAP_MS, the period of the idle reaper: 24 and 26 ms differ by a duration, and no test asserts one
+drain.mts	*	number	25	26	REAP_MS, the period of the idle reaper: 24 and 26 ms differ by a duration, and no test asserts one
+drain.mts	*	statements swapped	clearInterval(reap);	clearTimeout(deadline);	equivalent: two independent clears in either order
+drain.mts	*	statements swapped	clearTimeout(deadline);	signal?.removeEventListener("abort", force);	equivalent: two independent clean-up calls in either order
+drain.mts	*	statement deleted	server.closeIdleConnections();	*	equivalent for a real server: close() and the 25 ms reaper already close the idle connections (the docs sentence of Section 4.11.3); a stub could count the call, which would test the code, not the behaviour
+probes.mts	*	boolean	false	true	the type argument of Promise<false>: types are erased before the code runs
+probes.mts	*	return	return false	return	equivalent: undefined is falsy and the only reader tests !result
+probes.mts	*	number	1_000	1001	DEFAULT_CHECK_MS: the test pins a band (500 to 3 000 ms, below the pod's 3 s liveness timeout) and a mock-timer run of the default, not the exact number; 999 and 1 001 ms differ by a duration.
+probes.mts	*	number	1_000	999	DEFAULT_CHECK_MS: the test pins a band (500 to 3 000 ms, below the pod's 3 s liveness timeout) and a mock-timer run of the default, not the exact number; 999 and 1 001 ms differ by a duration.
+probes.mts	*	string	""	"X"	equivalent: the starting value is replaced by the parsed path, and if parsing fails both values mean "not a probe"
+probes.mts	*	string	"/"	"/X"	equivalent: req.url is a string for every request a server receives, so the fallback never runs
+probes.mts	*	string	"http://localhost"	"http://localhostX"	equivalent: the base only completes a relative target, and its host never reaches the path
+shutdown.mts	*	boolean	true	false	equivalent: an AbortSignal fires abort once, so the listener runs once with or without { once: true }
+shutdown.mts	*	string	""	"X"	equivalent: running is set when the first step starts, before any timer can fire; with no steps nothing can be forced
+graceful-fixture.mts	*	string	""	"X"	the default folder of a fixture whose every user (the tests, the demo) sets DATA_DIR
+graceful-fixture.mts	*	number	60_000	59999	the keep-alive of 60 s only has to be long; 60 s against 59.999 s is a duration
+graceful-fixture.mts	*	number	60_000	60001	the keep-alive of 60 s only has to be long; 60 s against 60.001 s is a duration
+graceful-fixture.mts	*	string	"PORT"	"PORTX"	demo-only: no test sets PORT; the demo asks for 3689 and would not find the app
+graceful-fixture.mts	*	statements swapped	health.markReady();	*	equivalent: two consecutive synchronous statements; nothing is served between them

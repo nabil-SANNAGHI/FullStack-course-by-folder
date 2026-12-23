@@ -1,0 +1,29 @@
+$ cd acme-orders && node --test server/test/start-app.test.mts \
+    server/test/cluster-stop.test.mts server/test/serve-prod.test.mts \
+    server/test/container-files.test.mts
+✔ restarts stop before the first signal; no worker is replaced
+✔ it resolves with the last exit and counts a failed worker
+✔ a worker that never exits is killed at the deadline
+✔ a worker that exited earlier is not signalled
+✔ CMD is exec form and starts serve-prod.mts
+✔ the final stage runs as node and listens beyond loopback
+✔ HEALTHCHECK and the pod's liveness ask /livez, readiness asks /readyz
+✔ the base image has a tag and a digest, and nothing floats
+✔ dev dependencies stay out; the context leaves out secrets and tests
+✔ the pod's grace period outlasts the preStop and the shutdown timeout
+✔ the heap percentage is a bound below the container limit, not 100
+✔ one port: PORT, EXPOSE, the pod's container and its probes agree
+✔ bad configuration exits 2 and names variables
+✔ one process: SIGTERM ends with exit 0 and the steps in order
+✔ WORKERS=2: SIGTERM ends with exit 0 and no worker is left
+✔ a stuck request forces the worker: the primary exits 1
+✔ a crash at start exits 1 and is logged
+✔ ready after the start; draining: 503 and Connection: close
+✔ readiness checks the data directory, liveness does not
+✔ the steps run in order, every line names its process
+✔ with DIAG_ENABLED the endpoint and the sampler stop first
+✔ a bad configuration names every variable and starts nothing
+✔ a stuck last step cannot end the process with code 0
+ℹ tests 23
+ℹ pass 23
+ℹ fail 0

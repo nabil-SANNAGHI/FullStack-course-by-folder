@@ -1,0 +1,10 @@
+$ bash examples/4.11/probe-cluster-stop.sh (docs sentences)
+Worker>disconnect | In a worker, this function will close all servers, wait for the
+    'close' event on those servers, and then disconnect the IPC channel.
+Worker>disconnect | The above applies only to server connections, client connections
+    are not automatically closed by workers, and disconnect does not wait for them to
+    close before exiting.
+Worker>kill | The kill() function kills the worker process without waiting for a
+    graceful disconnect
+Worker>exitedAfterDisconnect | This property is true if the worker exited due to
+    .disconnect(). If the worker exited any other way, it is false.

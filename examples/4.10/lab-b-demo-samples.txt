@@ -1,0 +1,15 @@
+$ bash examples/4.10/lab-b-demo.sh   # only the lines that vary
+sample: 12588086 bytes
+sample: 12819343 bytes
+sample: 13010583 bytes
+sample: table: grew in both steps                         first  second   third
+sample: table: (string)                                   24537   25541   26541
+sample: table: (concatenated string)                       2255    2761    3261
+sample: table: (object elements)                           1211    1712    2212
+sample: table: Array                                       1402    1903    2403
+sample: table: QuoteRecord                                  500    1000    1500
+sample: 12405852 bytes
+sample: 12478311 bytes
+sample: 12492028 bytes
+sample: table: grew in both steps                         first  second   third
+sample: table: (nothing grew in both steps)

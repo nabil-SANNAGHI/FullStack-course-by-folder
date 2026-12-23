@@ -1,0 +1,373 @@
+$ bash examples/4.10/probe-lab-b-mutants.sh
+-- baseline: the four files unmutated
+baseline: ℹ pass 17, ℹ fail 0, temp entries left 0, processes left 0
+-- heap-summary.mts: the layout check
+killed (6 failed): node stride 5
+killed (6 failed): node stride 7
+killed (7 failed): node field list without detachedness
+killed (1 failed): node field check removed
+killed (1 failed): edge field check removed
+killed (1 failed): node field check ignores the order
+killed (1 failed): node field check ignores the length
+killed (1 failed): non-object accepted as a snapshot
+killed (1 failed): missing meta accepted
+killed (1 failed): type lists unchecked
+killed (1 failed): arrays unchecked
+killed (1 failed): arrays checked loosely (any array)
+SURVIVED: layout error is a plain Error
+killed (1 failed): layout error named Error
+killed (2 failed): layout error message without the prefix
+killed (3 failed): readSnapshot parses an empty object
+-- heap-summary.mts: edges and sizes
+killed (3 failed): edge type read from the name field
+killed (6 failed): edge target read from the name field
+killed (6 failed): edge target not divided by the stride
+killed (3 failed): weak edges counted
+killed (3 failed): shortcut edges counted
+killed (3 failed): no edge dropped
+killed (3 failed): hidden edges dropped, weak kept
+killed (4 failed): edge count read from the size field
+killed (4 failed): node type read from the name field
+killed (3 failed): node name read from the id field
+killed (3 failed): shallow size read from the id field
+-- heap-summary.mts: names (never string text)
+killed (3 failed): string text printed
+killed (2 failed): unnamed objects shown as an empty name
+killed (1 failed): regexp text printed
+killed (1 failed): symbol text printed
+killed (1 failed): bigint text printed
+killed (1 failed): number nodes named by their text
+killed (1 failed): sliced strings named by their text
+killed (1 failed): concatenated strings named by their text
+killed (2 failed): closures named like objects
+killed (2 failed): code named like objects
+killed (2 failed): closures not told apart from code
+killed (2 failed): closure suffix without the type
+-- heap-summary.mts: dominators and retained sizes
+killed (1 failed): retained size not summed up
+killed (1 failed): retained size summed into the root only
+killed (1 failed): retained summed in the wrong direction
+killed (1 failed): dominator taken to be the tree parent
+killed (1 failed): dominator taken to be the semidominator
+killed (2 failed): dominator step taken from u only
+killed (1 failed): semidominator takes the larger
+SURVIVED: bucket not emptied
+killed (1 failed): predecessors skipped
+killed (1 failed): predecessor recorded as the root
+killed (1 failed): tree parent recorded as the root
+SURVIVED: node 1 skipped in the main loop
+killed (1 failed): evaluate returns the vertex itself
+killed (1 failed): path labels not updated
+SURVIVED: path links not compressed
+killed (1 failed): path compressed from the bottom up
+killed (3 failed): evaluate without the shortcut for a root
+killed (exit 124, 1 temp left): depth-first search never advances (a hang)
+killed (exit 124): empty snapshot not guarded (a hang)
+killed (1 failed): root not marked as seen
+-- heap-summary.mts: rows
+killed (1 failed): nested objects counted twice
+killed (2 failed): nesting depth never raised
+killed (2 failed): nesting depth never lowered
+killed (2 failed): nesting exit marker not pushed
+killed (2 failed): children not pushed
+killed (exit 124, 1 temp left): root counted as a row
+killed (1 failed): root's own retained size added
+killed (4 failed): rows with no object kept
+killed (3 failed): rows sorted by ascending size
+killed (1 failed): rows sorted by name
+killed (1 failed): rows sorted by shallow size
+killed (1 failed): no name tie-break in the rows
+killed (1 failed): ties sorted by reverse name
+killed (4 failed): count of the root's group lost
+killed (2 failed): shallow size not summed
+-- heap-summary.mts: the diff
+killed (1 failed): diff: first step only
+killed (1 failed): diff: second step only
+killed (2 failed): diff: first against third only
+killed (1 failed): diff: either step
+killed (2 failed): diff: equal counts count as growth
+killed (3 failed): diff: a step of exactly minStep not enough
+killed (2 failed): diff: minimum ignored
+killed (1 failed): diff: minimum default 0
+killed (1 failed): diff: minimum default 2
+killed (1 failed): diff: a name missing from the first list counted as 1
+killed (1 failed): diff: a name missing from the second list counted as 1
+killed (3 failed): diff: names taken from the second list
+killed (1 failed): diff: sorted by the last count
+killed (1 failed): diff: sorted by name only
+killed (3 failed): diff: ties in reverse name order
+killed (1 failed): diff: smallest growth first
+-- cpu-summary.mts
+killed (5 failed): cpu: the gap before the sample, not after
+killed (5 failed): cpu: the gap two samples on
+killed (5 failed): cpu: self time taken from hitCount
+killed (5 failed): cpu: one unit for each sample
+killed (2 failed): cpu: the last sample gets the first gap
+killed (3 failed): cpu: total without the children
+killed (1 failed): cpu: total summed from the top down
+killed (1 failed): cpu: total only one level up
+killed (1 failed): cpu: a recursive call counted twice in total
+killed (3 failed): cpu: every call counted as nested
+killed (2 failed): cpu: self not summed over nodes of one name
+killed (1 failed): cpu: total not summed over nodes of one name
+killed (3 failed): cpu: rows sorted by total
+killed (3 failed): cpu: rows sorted by ascending self
+killed (1 failed): cpu: ties in reverse name order
+killed (1 failed): cpu: no name shown as an empty name
+killed (5 failed): cpu: the first node is not the root
+killed (1 failed): cpu: a child missing from the list crashes
+killed (1 failed): cpu parse: lengths not compared
+killed (1 failed): cpu parse: nodes not checked
+killed (1 failed): cpu parse: deltas not checked
+killed (1 failed): cpu parse: id not checked
+SURVIVED: cpu parse: no id needed
+killed (1 failed): cpu parse: callFrame of any type
+killed (1 failed): cpu parse: callFrame may be null
+SURVIVED: cpu parse: functionName not needed
+killed (1 failed): cpu parse: functionName of any type
+killed (1 failed): cpu parse: no error for a wrong file
+killed (1 failed): folded: separator /
+killed (3 failed): folded: a tab before the weight
+killed (3 failed): folded: (root) kept
+killed (1 failed): folded: zero-time stacks listed
+killed (1 failed): folded: a stack of the root alone listed
+killed (1 failed): folded: equal stacks not summed
+killed (1 failed): folded: stacks not sorted
+killed (1 failed): folded: stacks sorted backwards
+killed (1 failed): folded: caller first changed to callee first
+killed (3 failed): folded: weight is the total
+-- diag-summary.mts
+killed (1 failed): cli: usage exits 1
+killed (1 failed): cli: usage on stdout
+killed (1 failed): cli: usage without a newline
+killed (1 failed): cli: top may be 0
+killed (1 failed): cli: top may be text
+killed (1 failed): cli: top default 3
+killed (2 failed): cli: min default 2
+killed (1 failed): cli: min not validated
+killed (1 failed): cli: top not validated
+killed (1 failed): cli: any number of files
+killed (2 failed): cli: diff needs two files
+killed (2 failed): cli: other commands need two files
+SURVIVED: cli: unknown option not refused
+killed (1 failed): cli: unknown command not refused
+killed (1 failed): cli: heap table not cut to top
+killed (1 failed): cli: diff table not cut to top
+killed (1 failed): cli: cpu table not cut to top
+killed (2 failed): cli: diff reads the files in reverse
+killed (1 failed): cli: diff ignores --min
+killed (1 failed): cli: diff without the nothing-grew line
+killed (1 failed): cli: folded cut to top
+killed (1 failed): cli: read error exits 2
+killed (1 failed): cli: read error with a stack trace
+killed (1 failed): cli: read error not caught
+killed (2 failed): cli: cpu column width 8
+killed (2 failed): cli: diff column width 6
+killed (1 failed): cli: diff header text
+killed (6 failed): fixture: the handler always returns req-0
+killed (1 failed): cli: heap shows the count column last
+killed (2 failed): cli: column width 6 for counts
+killed (2 failed): cli: names cut at 10 characters
+killed (2 failed): cli: names not cut
+killed (1 failed): cli: names not escaped
+killed (1 failed): cli: names cut before they are escaped
+killed (1 failed): cli: folded lines not escaped
+killed (1 failed): cli: only characters below 0x20 escaped
+killed (1 failed): cli: format characters not escaped
+killed (1 failed): cli: line separators not escaped
+killed (1 failed): cli: escape written as a bare code
+killed (2 failed): cli: table without a header (heap)
+killed (1 failed): cli: header names the wrong column
+killed (1 failed): cli: cpu in milliseconds
+-- leaky-handlers.mts: each fix reverted, and a fix that does not work
+killed (1 failed): cache fix reverted
+killed (1 failed): cache bound 1,000
+killed (2 failed): cache bound 5
+killed (2 failed): cache bound 1,000 (shared constant)
+killed (1 failed): cache evicts the newest
+killed (1 failed): cache fix applied to the leaky variant too
+killed (1 failed): emitter fix reverted
+killed (1 failed): emitter fix removes a different function
+killed (1 failed): emitter fix removes a different event
+killed (1 failed): emitter listener never added
+killed (1 failed): timer fix reverted
+SURVIVED: timer cleared with clearTimeout
+killed (exit 124): timer fix clears nothing
+killed (1 failed): timer unref'd, not cleared (still leaks)
+killed (1 failed): timer leaky variant clears too
+killed (1 failed): abort fix reverted
+killed (1 failed): abort fix removes a different function
+killed (1 failed): abort fix removes a different event
+killed (1 failed): abort listener never added
+killed (1 failed): context fix reverted
+killed (1 failed): context fix removes a different function
+killed (1 failed): context callback not bound (no store held)
+killed (1 failed): context store not run (no store held)
+killed (1 failed): array fix reverted
+killed (1 failed): array ring twice as large
+killed (1 failed): array ring never wraps
+killed (1 failed): array fix applied to the leaky variant too
+killed (6 failed): context of the request not used
+killed (6 failed): handler outside the request context
+SURVIVED: records without the fake token
+killed (2 failed): record class renamed
+SURVIVED: record without its lines
+killed (2 failed): listener count of the wrong event
+killed (3 failed): listener count always null
+killed (1 failed): listener count of the abort signal wrong
+killed (2 failed): listener limit warning left on
+-- leaky-handlers.mts: reset()
+killed (6 failed): reset leaves the cache
+killed (1 failed): reset leaves the recent list
+killed (5 failed): reset leaves the listeners
+killed (3 failed): reset keeps the old signal
+SURVIVED: reset leaves the timer set
+killed (exit 124): reset leaves the timers running (a hang)
+killed (1 failed): timer fix reverted, cleanup kept (the test fails, no hang)
+killed (exit 124): timer fix reverted, test cleanup removed (a hang)
+killed (exit 124): test cleanup removed, nothing failing (no difference)
+killed (6 failed): test's own reset() removed
+killed (1 failed): test does not wait a turn
+killed (6 failed): test counts records by heapUsed
+SURVIVED: test: 20 requests
+killed (2 failed): test: 5 requests (fewer than the bound)
+SURVIVED: test: the warning listener never removed
+-- hangs: what t.after(), unref() and a spawn timeout are for
+SURVIVED: spawn timeout removed, cli ends at once (no difference)
+killed (1 failed): cli stays alive after the usage line, spawn timeout kept
+killed (exit 124, 1 temp left): cli stays alive after the usage line, no spawn timeout
+SURVIVED, 1 temp left: real-snapshot folder not removed by its test
+SURVIVED, 1 temp left: cli folder not removed by its test
+SURVIVED, 1 temp left: cli names test: folder not removed
+killed (1 failed): real snapshot: 299 records
+killed (1 failed): real snapshot: records not kept alive
+-- leaky-server.mts (demo only: the tests do not start it; the demo does)
+SURVIVED the tests, the demo differs: server: variant ignored
+SURVIVED the tests, the demo differs: server: always the fixed variant
+SURVIVED the tests, the demo differs: server: request index not advanced
+SURVIVED the tests, the demo differs: server: handler not called
+SURVIVED the tests, the demo differs: server: a free port, not LEAK_PORT
+SURVIVED: server: wrong shape served
+SURVIVED: server: unknown route answers 204
+SURVIVED: server: POST served as GET
+SURVIVED the tests, the demo differs: server: token passed is wrong
+SURVIVED the tests, the demo differs: server: snapshot folder not passed
+SURVIVED the tests, the demo differs: server: snapshot interval not passed
+SURVIVED the tests, the demo differs: server: snapshot file limit 1
+SURVIVED the tests, the demo differs: server: snapshot heap limit in bytes
+SURVIVED the tests, the demo differs: server: diagnostics port ignored
+SURVIVED: server: endpoint started although not enabled
+SURVIVED the tests, the demo differs: server: endpoint never started
+SURVIVED the tests, the demo differs: server: endpoint logs nothing
+SURVIVED the tests, the demo differs: server: no start-up line for the app
+SURVIVED: server: the token logged
+SURVIVED the tests, the demo differs: server: the token logged under a plain key
+SURVIVED: server: loop probe replaced by a constant
+SURVIVED: server: sampler of capacity 0
+SURVIVED: server: sampler interval 5 ms
+SURVIVED: server: bad configuration exits 0
+SURVIVED: server: any error treated as a configuration error
+mutants: 254, killed by the tests: 212, survived the tests: 42
+of the survivors, caught only by the demo: 15
+runs that left a process behind (killed by pid): 0
+  survivor: layout error is a plain Error
+      still the class the tests name: nothing asks what it extends
+  survivor: bucket not emptied
+      no test or random graph (30 of them) tells it apart: a vertex handled twice 
+      gets the same idom on every graph tried (not proven equivalent)
+  survivor: node 1 skipped in the main loop
+      node 1 hangs directly below the root, the only object that can dominate it, and 
+      the root is also the starting value
+  survivor: path links not compressed
+      the same answers in more time (a worst case), and no test or demo measures time
+  survivor: cpu parse: no id needed
+      equivalent: the next test (typeof of the property) fails for a missing property 
+      too; the in-check is there for TypeScript's narrowing
+  survivor: cpu parse: functionName not needed
+      equivalent: the next test (typeof of the property) fails for a missing property 
+      too; the in-check is there for TypeScript's narrowing
+  survivor: cli: unknown option not refused
+      the replacement drops the unknown-option check, but a bad option leaves no 
+      command, so usage and exit 2 follow anyway
+  survivor: timer cleared with clearTimeout
+      equivalent: Node.js lets clearTimeout clear an interval (the leak test passes 
+      with it)
+  survivor: records without the fake token
+      the token text is also a literal in the test's own source, so it is in the heap 
+      anyway; nothing asserts the field
+  survivor: record without its lines
+      only the size of a record changes: the tests count records, not bytes
+  survivor: reset leaves the timer set
+      clearInterval already dropped each callback, so the live count stays 0 and only 
+      an empty set grows (an inference from this result)
+  survivor: test: 20 requests
+      20 is still above the bound of 10: the number of requests is a choice
+  survivor: test: the warning listener never removed
+      the listeners pile up only inside one test file's process, and no assertion 
+      counts them
+  survivor: spawn timeout removed, cli ends at once (no difference)
+      the child ends by itself; the timeout matters only when a bug makes it hang 
+      (the pair of hang mutants below shows that)
+  survivor: real-snapshot folder not removed by its test
+      no test can assert its own cleanup; the temp count after the run shows the leak
+  survivor: cli folder not removed by its test
+      no test can assert its own cleanup; the temp count after the run shows the leak
+  survivor: cli names test: folder not removed
+      no test can assert its own cleanup; the temp count after the run shows the leak
+  survivor: server: variant ignored [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: always the fixed variant [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: request index not advanced [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: handler not called [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: a free port, not LEAK_PORT [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: wrong shape served
+      the demo asks /leak/cache only; the array shape leaks and is fixed the same 
+      way, so the output is the same
+  survivor: server: unknown route answers 204
+      the demo's readiness probe asks /, and 404 or 204 both mean the app is up
+  survivor: server: POST served as GET
+      the demo sends only GET to the app
+  survivor: server: token passed is wrong [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: snapshot folder not passed [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: snapshot interval not passed [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: snapshot file limit 1 [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: snapshot heap limit in bytes [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: diagnostics port ignored [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: endpoint started although not enabled
+      the demo always sets DIAG_ENABLED=true: no run without it was made
+  survivor: server: endpoint never started [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: endpoint logs nothing [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: no start-up line for the app [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: the token logged
+      the logger redacts the key token (Section 4.8.7): the line shows [redacted], 
+      and the demo's search for the token finds nothing
+  survivor: server: the token logged under a plain key [demo differs]
+      no test starts the server; the demo's saved output differs under this mutant
+  survivor: server: loop probe replaced by a constant
+      the demo never calls /debug/loop
+  survivor: server: sampler of capacity 0
+      the demo never calls /debug/memory
+  survivor: server: sampler interval 5 ms
+      the demo never calls /debug/memory
+  survivor: server: bad configuration exits 0
+      the demo starts only with a valid configuration
+  survivor: server: any error treated as a configuration error
+      the demo starts only with a valid configuration
+after restore: the nine files of the scratch copy equal their originals: yes
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0
+snapshot files in the scratch copy (removed on exit; demo mutants make them): 3

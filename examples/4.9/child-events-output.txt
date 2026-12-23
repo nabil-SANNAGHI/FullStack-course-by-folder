@@ -1,0 +1,5 @@
+node v26.14.0
+$ node examples/4.9/child-events.mts
+prints, exits 3: spawn, data 3, exit 3 null, close 3 null
+exits early    : spawn, exit 0 null, data 5, close 0 null
+no such program: error ENOENT pid undefined, close -2 null

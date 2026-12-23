@@ -1,0 +1,4 @@
+$ node examples/4.11/clinic-probe-stall.mts 200
+timeout   200 ms: snapshot written true, 3 failures in a row: true
+$ node examples/4.11/clinic-probe-stall.mts 10000
+timeout 10000 ms: snapshot written true, 3 failures in a row: false

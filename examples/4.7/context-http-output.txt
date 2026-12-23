@@ -1,0 +1,24 @@
+$ node examples/4.7/context-http.mts
+server 'connection' event: none
+--- request A1
+handler          A1
+data             A1
+end              none
+end (bound)      A1
+req close        none
+after sleep      A1
+after fetch      A1
+after for await  A1
+res finish       A1
+res close        A1
+--- request B2
+handler          B2
+data             B2
+end              none
+end (bound)      B2
+req close        none
+after sleep      B2
+after fetch      B2
+after for await  B2
+res finish       B2
+res close        B2

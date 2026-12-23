@@ -1,0 +1,256 @@
+1 killed (unit tests) shutdown-config.mts:10 return: return z.string().regex(/^\d+$/).transform(Number).pipe(z.number().min(min).max(max)) => return
+2 killed (unit tests) shutdown-config.mts:15 number: 1 => 0
+3 killed (unit tests) shutdown-config.mts:15 number: 1 => 2
+4 killed (unit tests) shutdown-config.mts:15 number: 600_000 => 599999
+5 killed (unit tests) shutdown-config.mts:15 number: 600_000 => 600001
+6 killed (unit tests) shutdown-config.mts:15 number: 10_000 => 10001
+7 killed (unit tests) shutdown-config.mts:15 number: 10_000 => 9999
+8 killed (unit tests) shutdown-config.mts:17 number: 0 => 1
+9 killed (unit tests) shutdown-config.mts:17 number: 120_000 => 119999
+10 killed (unit tests) shutdown-config.mts:17 number: 120_000 => 120001
+11 killed (unit tests) shutdown-config.mts:17 number: 5_000 => 4999
+12 killed (unit tests) shutdown-config.mts:17 number: 5_000 => 5001
+13 skipped (type position: no runtime effect) shutdown-config.mts:20 relational: < => <=
+14 skipped (type position: no runtime effect) shutdown-config.mts:20 relational: < => <=
+15 skipped (type position: no runtime effect) shutdown-config.mts:20 relational: > => >=
+16 skipped (type position: no runtime effect) shutdown-config.mts:20 relational: > => >=
+17 skipped (does not parse) shutdown-config.mts:23 relational: < => <=
+18 skipped (does not parse) shutdown-config.mts:23 relational: < => <=
+19 skipped (does not parse) shutdown-config.mts:23 relational: > => >=
+20 skipped (does not parse) shutdown-config.mts:23 relational: > => >=
+21 killed (unit tests) shutdown-config.mts:25 equality: !== => ===
+22 killed (unit tests) shutdown-config.mts:27 condition: !result.success => false
+23 killed (unit tests) shutdown-config.mts:27 condition: !result.success => true
+24 killed (unit tests) shutdown-config.mts:27 negation: ! => 
+25 killed (unit tests) shutdown-config.mts:29 number: 0 => 1
+26 killed (unit tests) shutdown-config.mts:33 condition: result.data.READINESS_GRACE_MS >= result.data.SHUTDOWN_TIMEOUT_MS => false
+27 killed (unit tests) shutdown-config.mts:33 condition: result.data.READINESS_GRACE_MS >= result.data.SHUTDOWN_TIMEOUT_MS => true
+28 killed (unit tests) shutdown-config.mts:33 relational: >= => >
+29 killed (unit tests) shutdown-config.mts:34 string: "READINESS_GRACE_MS" => "READINESS_GRACE_MSX"
+30 killed (unit tests) shutdown-config.mts:36 return: return Object.freeze(result.data) => return
+31 skipped (type position: no runtime effect) drain.mts:18 relational: < => <=
+32 skipped (type position: no runtime effect) drain.mts:20 string: "close" => "closeX"
+33 skipped (type position: no runtime effect) drain.mts:20 string: "closeIdleConnections" => "closeIdleConnectionsX"
+34 skipped (type position: no runtime effect) drain.mts:20 string: "closeAllConnections" => "closeAllConnectionsX"
+35 skipped (type position: no runtime effect) drain.mts:20 string: "getConnections" => "getConnectionsX"
+36 skipped (type position: no runtime effect) drain.mts:21 relational: > => >=
+37 survived (spawn tests) drain.mts:23 number: 25 => 24
+38 survived (spawn tests) drain.mts:23 number: 25 => 26
+39 skipped (does not parse) drain.mts:30 relational: < => <=
+40 skipped (does not parse) drain.mts:30 relational: > => >=
+41 hung (unit tests (timeout, exit 124)) drain.mts:33 boolean: false => true
+42 killed (unit tests) drain.mts:34 number: 0 => 1
+43 hung (unit tests (timeout, exit 124)) drain.mts:39 condition: forced => false
+44 hung (unit tests (timeout, exit 124)) drain.mts:39 condition: forced => true
+45 hung (unit tests (timeout, exit 124)) drain.mts:40 statement deleted: forced = true; => 
+46 hung (unit tests (timeout, exit 124)) drain.mts:40 boolean: true => false
+47 killed (unit tests) drain.mts:42 statement deleted: openAtDeadline = count; => 
+48 hung (unit tests (timeout, exit 124)) drain.mts:48 statement deleted: clearInterval(reap); => 
+49 survived (spawn tests) drain.mts:48 statements swapped: clearInterval(reap); => clearTimeout(deadline);
+50 hung (unit tests (timeout, exit 124)) drain.mts:49 statement deleted: clearTimeout(deadline); => 
+51 survived (spawn tests) drain.mts:49 statements swapped: clearTimeout(deadline); => signal?.removeEventListener("abort", force);
+52 killed (unit tests) drain.mts:50 statement deleted: signal?.removeEventListener("abort", force); => 
+53 killed (unit tests) drain.mts:50 optional chain: ?. => .
+54 killed (unit tests) drain.mts:50 string: "abort" => "abortX"
+55 hung (unit tests (timeout, exit 124)) drain.mts:53 condition: signal?.aborted => false
+56 killed (unit tests) drain.mts:53 condition: signal?.aborted => true
+57 hung (unit tests (timeout, exit 124)) drain.mts:53 optional chain: ?. => .
+58 hung (unit tests (timeout, exit 124)) drain.mts:54 optional chain: ?. => .
+59 hung (unit tests (timeout, exit 124)) drain.mts:54 string: "abort" => "abortX"
+60 hung (unit tests (timeout, exit 124)) drain.mts:56 statement deleted: finish(); => 
+61 killed (unit tests) drain.mts:57 condition: error !== undefined && error.code !== "ERR_SERVER_NOT_RUNNING" => false
+62 killed (unit tests) drain.mts:57 condition: error !== undefined && error.code !== "ERR_SERVER_NOT_RUNNING" => true
+63 killed (unit tests) drain.mts:57 equality: !== => ===
+64 killed (unit tests) drain.mts:57 logical: && => ||
+65 killed (unit tests) drain.mts:57 equality: !== => ===
+66 killed (unit tests) drain.mts:57 string: "ERR_SERVER_NOT_RUNNING" => "ERR_SERVER_NOT_RUNNINGX"
+67 survived (spawn tests) drain.mts:60 statement deleted: server.closeIdleConnections(); => 
+68 skipped (type position: no runtime effect) probes.mts:7 string: "starting" => "startingX"
+69 skipped (type position: no runtime effect) probes.mts:7 string: "ready" => "readyX"
+70 skipped (type position: no runtime effect) probes.mts:7 string: "draining" => "drainingX"
+71 skipped (type position: no runtime effect) probes.mts:9 relational: < => <=
+72 skipped (type position: no runtime effect) probes.mts:9 relational: > => >=
+73 survived (spawn tests) probes.mts:12 number: 1_000 => 1001
+74 survived (spawn tests) probes.mts:12 number: 1_000 => 999
+75 skipped (type position: no runtime effect) probes.mts:28 relational: < => <=
+76 skipped (type position: no runtime effect) probes.mts:28 relational: > => >=
+77 skipped (does not parse) probes.mts:31 relational: < => <=
+78 skipped (does not parse) probes.mts:31 relational: > => >=
+79 killed (unit tests) probes.mts:33 relational: < => <=
+80 survived (spawn tests) probes.mts:33 boolean: false => true
+81 killed (unit tests) probes.mts:33 relational: > => >=
+82 hung (unit tests (timeout, exit 124)) probes.mts:34 statement deleted: timer = setTimeout(resolve, ms, false); => 
+83 killed (unit tests) probes.mts:34 boolean: false => true
+84 killed (unit tests) probes.mts:37 return: return (await Promise.race([(async () => fn())(), late])) === true => return
+85 killed (unit tests) probes.mts:37 await: await  => 
+86 killed (unit tests) probes.mts:37 equality: === => !==
+87 killed (unit tests) probes.mts:37 boolean: true => false
+88 survived (spawn tests) probes.mts:39 return: return false => return
+89 killed (unit tests) probes.mts:39 boolean: false => true
+90 hung (unit tests (timeout, exit 124)) probes.mts:41 statement deleted: clearTimeout(timer); => 
+91 killed (unit tests) probes.mts:47 string: "starting" => "startingX"
+92 skipped (does not parse) probes.mts:48 relational: < => <=
+93 skipped (does not parse) probes.mts:48 relational: > => >=
+94 killed (unit tests) probes.mts:51 return: return state => return
+95 killed (unit tests) probes.mts:54 condition: state === "starting" => false
+96 killed (unit tests) probes.mts:54 condition: state === "starting" => true
+97 killed (unit tests) probes.mts:54 equality: === => !==
+98 killed (unit tests) probes.mts:54 string: "starting" => "startingX"
+99 killed (unit tests) probes.mts:54 string: "ready" => "readyX"
+100 killed (unit tests) probes.mts:57 statement deleted: state = "draining"; => 
+101 killed (unit tests) probes.mts:57 string: "draining" => "drainingX"
+102 killed (unit tests) probes.mts:60 statement deleted: checks.set(name, fn); => 
+103 killed (unit tests) probes.mts:63 condition: state !== "ready" => false
+104 killed (unit tests) probes.mts:63 condition: state !== "ready" => true
+105 killed (unit tests) probes.mts:63 equality: !== => ===
+106 killed (unit tests) probes.mts:63 string: "ready" => "readyX"
+107 killed (unit tests) probes.mts:63 return: return { state, reasons: [state] } => return
+108 killed (unit tests) probes.mts:65 await: await  => 
+109 killed (unit tests) probes.mts:68 return: return { state, reasons: names.filter((_name, i) => !results[i]) } => return
+110 killed (unit tests) probes.mts:68 negation: ! => 
+111 killed (unit tests) probes.mts:77 string: "content-type" => "content-typeX"
+112 killed (unit tests) probes.mts:77 string: "application/json" => "application/jsonX"
+113 killed (unit tests) probes.mts:78 string: "content-length" => "content-lengthX"
+114 killed (unit tests) probes.mts:79 string: "cache-control" => "cache-controlX"
+115 killed (unit tests) probes.mts:79 string: "no-store" => "no-storeX"
+116 hung (unit tests (timeout, exit 124)) probes.mts:81 statement deleted: res.end(text); => 
+117 hung (unit tests (timeout, exit 124)) probes.mts:88 string: "request" => "requestX"
+118 killed (unit tests) probes.mts:89 statement deleted: server.removeAllListeners("request"); => 
+119 killed (unit tests) probes.mts:89 string: "request" => "requestX"
+120 hung (unit tests (timeout, exit 124)) probes.mts:90 string: "request" => "requestX"
+121 survived (spawn tests) probes.mts:91 string: "" => "X"
+122 killed (unit tests) probes.mts:93 statement deleted: pathname = new URL(req.url ?? "/", "http://localhost").pathname; => 
+123 survived (spawn tests) probes.mts:93 string: "/" => "/X"
+124 survived (spawn tests) probes.mts:93 string: "http://localhost" => "http://localhostX"
+125 killed (unit tests) probes.mts:97 condition: health.state === "draining" => false
+126 killed (unit tests) probes.mts:97 condition: health.state === "draining" => true
+127 killed (unit tests) probes.mts:97 equality: === => !==
+128 killed (unit tests) probes.mts:97 string: "draining" => "drainingX"
+129 killed (unit tests) probes.mts:97 string: "connection" => "connectionX"
+130 killed (unit tests) probes.mts:97 string: "close" => "closeX"
+131 killed (unit tests) probes.mts:98 condition: pathname !== "/livez" && pathname !== "/readyz" => false
+132 killed (unit tests) probes.mts:98 condition: pathname !== "/livez" && pathname !== "/readyz" => true
+133 killed (unit tests) probes.mts:98 equality: !== => ===
+134 killed (unit tests) probes.mts:98 string: "/livez" => "/livezX"
+135 killed (unit tests) probes.mts:98 logical: && => ||
+136 killed (unit tests) probes.mts:98 equality: !== => ===
+137 killed (unit tests) probes.mts:98 string: "/readyz" => "/readyzX"
+138 killed (unit tests) probes.mts:102 condition: req.method !== "GET" && req.method !== "HEAD" => false
+139 killed (unit tests) probes.mts:102 condition: req.method !== "GET" && req.method !== "HEAD" => true
+140 killed (unit tests) probes.mts:102 equality: !== => ===
+141 killed (unit tests) probes.mts:102 string: "GET" => "GETX"
+142 killed (unit tests) probes.mts:102 logical: && => ||
+143 killed (unit tests) probes.mts:102 equality: !== => ===
+144 killed (unit tests) probes.mts:102 string: "HEAD" => "HEADX"
+145 killed (unit tests) probes.mts:103 statement deleted: res.setHeader("allow", "GET, HEAD"); => 
+146 killed (unit tests) probes.mts:103 string: "allow" => "allowX"
+147 killed (unit tests) probes.mts:103 string: "GET, HEAD" => "GET, HEADX"
+148 killed (unit tests) probes.mts:104 return: return reply(res, 405, { status: "method not allowed" }) => return
+149 killed (unit tests) probes.mts:104 number: 405 => 404
+150 killed (unit tests) probes.mts:104 number: 405 => 406
+151 killed (unit tests) probes.mts:104 string: "method not allowed" => "method not allowedX"
+152 killed (unit tests) probes.mts:106 condition: pathname === "/livez" => false
+153 killed (unit tests) probes.mts:106 condition: pathname === "/livez" => true
+154 killed (unit tests) probes.mts:106 equality: === => !==
+155 killed (unit tests) probes.mts:106 string: "/livez" => "/livezX"
+156 hung (unit tests (timeout, exit 124)) probes.mts:106 return: return reply(res, 200, { status: "ok" }) => return
+157 hung (unit tests (timeout, exit 124)) probes.mts:106 number: 200 => 199
+158 killed (unit tests) probes.mts:106 number: 200 => 201
+159 killed (unit tests) probes.mts:106 string: "ok" => "okX"
+160 killed (unit tests) probes.mts:108 condition: snap.reasons.length === 0 => false
+161 killed (unit tests) probes.mts:108 condition: snap.reasons.length === 0 => true
+162 killed (unit tests) probes.mts:108 equality: === => !==
+163 killed (unit tests) probes.mts:108 number: 0 => 1
+164 hung (unit tests (timeout, exit 124)) probes.mts:108 return: return reply(res, 200, { status: "ready" }) => return
+165 killed (unit tests) probes.mts:108 number: 200 => 199
+166 killed (unit tests) probes.mts:108 number: 200 => 201
+167 killed (unit tests) probes.mts:108 string: "ready" => "readyX"
+168 hung (unit tests (timeout, exit 124)) probes.mts:109 statement deleted: reply(res, 503, { status: "not ready", reasons: snap.reasons }); => 
+169 killed (unit tests) probes.mts:109 number: 503 => 502
+170 killed (unit tests) probes.mts:109 number: 503 => 504
+171 killed (unit tests) probes.mts:109 string: "not ready" => "not readyX"
+172 skipped (type position: no runtime effect) shutdown.mts:10 relational: < => <=
+173 skipped (type position: no runtime effect) shutdown.mts:10 relational: > => >=
+174 skipped (type position: no runtime effect) shutdown.mts:30 relational: < => <=
+175 skipped (type position: no runtime effect) shutdown.mts:30 relational: > => >=
+176 killed (unit tests) shutdown.mts:37 return: return { unref: () => handle.unref(), clear: () => clearTimeout(handle) } => return
+177 killed (unit tests) shutdown.mts:43 string: "SIGTERM" => "SIGTERMX"
+178 killed (unit tests) shutdown.mts:43 string: "SIGINT" => "SIGINTX"
+179 skipped (does not parse) shutdown.mts:44 relational: < => <=
+180 skipped (does not parse) shutdown.mts:44 relational: > => >=
+181 skipped (does not parse) shutdown.mts:46 relational: < => <=
+182 skipped (does not parse) shutdown.mts:46 relational: > => >=
+183 killed (unit tests) shutdown.mts:47 statement deleted: log.info("shutdown started", { reason, steps: steps.map((s) => s.name) }); => 
+184 killed (unit tests) shutdown.mts:47 string: "shutdown started" => "shutdown startedX"
+185 skipped (does not parse) shutdown.mts:51 relational: < => <=
+186 skipped (does not parse) shutdown.mts:51 relational: > => >=
+187 hung (unit tests (timeout, exit 124)) shutdown.mts:52 statement deleted: deadline.signal.addEventListener("abort", () => resolve(), { once: true }); => 
+188 hung (unit tests (timeout, exit 124)) shutdown.mts:52 string: "abort" => "abortX"
+189 survived (spawn tests) shutdown.mts:52 boolean: true => false
+190 survived (spawn tests) shutdown.mts:54 string: "" => "X"
+191 killed (unit tests) shutdown.mts:55 boolean: false => true
+192 killed (unit tests) shutdown.mts:58 statement deleted: running = step.name; => 
+193 hung (unit tests (timeout, exit 124)) shutdown.mts:61 statement deleted: await step.run(deadline.signal); => 
+194 killed (unit tests) shutdown.mts:61 statements swapped: await step.run(deadline.signal); => log.info("shutdown step", { step: step.name, ms: Math.round(now() - began) });
+195 killed (unit tests) shutdown.mts:61 await: await  => 
+196 killed (unit tests) shutdown.mts:62 statement deleted: log.info("shutdown step", { step: step.name, ms: Math.round(now() - began) }); => 
+197 killed (unit tests) shutdown.mts:62 string: "shutdown step" => "shutdown stepX"
+198 killed (unit tests) shutdown.mts:64 boolean: true => false
+199 killed (unit tests) shutdown.mts:65 string: "shutdown step failed" => "shutdown step failedX"
+200 killed (unit tests) shutdown.mts:69 statement deleted: await Promise.race([work, expired]); => 
+201 hung (unit tests (timeout, exit 124)) shutdown.mts:69 statements swapped: await Promise.race([work, expired]); => timer.clear();
+202 killed (unit tests) shutdown.mts:69 await: await  => 
+203 killed (unit tests) shutdown.mts:70 statement deleted: timer.clear(); => 
+204 killed (unit tests) shutdown.mts:72 condition: forced => false
+205 killed (unit tests) shutdown.mts:72 condition: forced => true
+206 killed (unit tests) shutdown.mts:73 string: "shutdown forced" => "shutdown forcedX"
+207 killed (unit tests) shutdown.mts:78 await: await  => 
+208 killed (unit tests) shutdown.mts:79 logical: || => &&
+209 killed (unit tests) shutdown.mts:79 number: 1 => 0
+210 killed (unit tests) shutdown.mts:79 number: 1 => 2
+211 killed (unit tests) shutdown.mts:79 number: 0 => 1
+212 killed (unit tests) shutdown.mts:80 statement deleted: exit(code); => 
+213 killed (unit tests) shutdown.mts:81 return: return code => return
+214 skipped (does not parse) shutdown.mts:84 relational: < => <=
+215 skipped (does not parse) shutdown.mts:84 relational: > => >=
+216 killed (unit tests) shutdown.mts:84 assignment: ??= => =
+217 hung (unit tests (timeout, exit 124)) shutdown.mts:87 number: 0 => 1
+218 killed (unit tests) shutdown.mts:90 statement deleted: seen += 1; => 
+219 killed (unit tests) shutdown.mts:90 number: 1 => 0
+220 hung (unit tests (timeout, exit 124)) shutdown.mts:90 number: 1 => 2
+221 killed (unit tests) shutdown.mts:91 condition: seen > 1 => false
+222 hung (unit tests (timeout, exit 124)) shutdown.mts:91 condition: seen > 1 => true
+223 hung (unit tests (timeout, exit 124)) shutdown.mts:91 relational: > => >=
+224 hung (unit tests (timeout, exit 124)) shutdown.mts:91 number: 1 => 0
+225 killed (unit tests) shutdown.mts:91 number: 1 => 2
+226 killed (unit tests) shutdown.mts:92 statement deleted: log.warn("second signal: exit now", { signal }); => 
+227 killed (spawn tests) shutdown.mts:92 string: "second signal: exit now" => "second signal: exit nowX"
+228 killed (unit tests) shutdown.mts:93 number: 1 => 0
+229 killed (unit tests) shutdown.mts:93 number: 1 => 2
+230 hung (unit tests (timeout, exit 124)) shutdown.mts:96 statement deleted: void run(signal); => 
+231 killed (unit tests) shutdown.mts:98 statement deleted: target.on(signal, listener); => 
+232 killed (unit tests) shutdown.mts:99 return: return [signal, listener] as const => return
+233 killed (unit tests) shutdown.mts:106 return: return { run, installSignals } => return
+234 killed (spawn tests) graceful-fixture.mts:19 await: await  => 
+235 hung (spawn tests (timeout, exit 124)) graceful-fixture.mts:19 string: "DATA_DIR" => "DATA_DIRX"
+236 survived (spawn tests) graceful-fixture.mts:19 string: "" => "X"
+237 survived (spawn tests) graceful-fixture.mts:24 number: 60_000 => 59999
+238 survived (spawn tests) graceful-fixture.mts:24 number: 60_000 => 60001
+239 killed (spawn tests) graceful-fixture.mts:27 statement deleted: withProbes(server, health); => 
+240 hung (spawn tests (timeout, exit 124)) graceful-fixture.mts:35 string: "not ready" => "not readyX"
+241 killed (spawn tests) graceful-fixture.mts:37 statement deleted: health.markDraining(); => 
+242 killed (spawn tests) graceful-fixture.mts:37 statements swapped: health.markDraining(); => await sleep(config.READINESS_GRACE_MS, undefined, { signal });
+243 killed (spawn tests) graceful-fixture.mts:38 statement deleted: await sleep(config.READINESS_GRACE_MS, undefined, { signal }); => 
+244 killed (spawn tests) graceful-fixture.mts:38 await: await  => 
+245 killed (spawn tests) graceful-fixture.mts:42 string: "drain" => "drainX"
+246 killed (spawn tests) graceful-fixture.mts:44 await: await  => 
+247 killed (spawn tests) graceful-fixture.mts:48 statement deleted: log.info("drained", { ...result }); => 
+248 killed (spawn tests) graceful-fixture.mts:48 string: "drained" => "drainedX"
+249 killed (spawn tests) graceful-fixture.mts:51 string: "store" => "storeX"
+250 hung (spawn tests (timeout, exit 124)) graceful-fixture.mts:54 statement deleted: shutdown.installSignals(); => 
+251 killed (spawn tests) graceful-fixture.mts:56 await: await  => 
+252 survived (spawn tests) graceful-fixture.mts:56 string: "PORT" => "PORTX"
+253 killed (spawn tests) graceful-fixture.mts:56 number: 0 => 1
+254 killed (spawn tests) graceful-fixture.mts:57 statement deleted: health.markReady(); => 
+255 survived (spawn tests) graceful-fixture.mts:57 statements swapped: health.markReady(); => process.stdout.write(`${JSON.stringify({ port })}\n`);
+256 hung (spawn tests (timeout, exit 124), LEFT 1 by pid) graceful-fixture.mts:58 statement deleted: process.stdout.write(`${JSON.stringify({ port })}\n`); => 

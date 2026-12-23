@@ -1,0 +1,9 @@
+node v26.14.0
+$ node examples/4.9/shell-injection.mts
+exec: "a\nINJECTED\n"
+execFile: "a; echo INJECTED\n"
+report.txt: allowed=true
+--version: allowed=false
+a; echo INJECTED: allowed=false
+execFile node --version: "v26.14.0"
+execFile node -- --version: exit code 1

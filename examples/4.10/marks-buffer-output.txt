@@ -1,0 +1,4 @@
+$ env -u NODE_OPTIONS node examples/4.10/marks-buffer.mts
+marks 40000, measures 20000
+after clear: 0 entries
+observer saw 100; buffer still holds 100

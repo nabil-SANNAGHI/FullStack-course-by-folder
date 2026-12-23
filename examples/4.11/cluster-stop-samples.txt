@@ -1,0 +1,5 @@
+naive stop took 8 ms
+signal stop took 413 ms
+disconnect stop took 417 ms
+no-stop stop took 424 ms
+disconnect-on stop took 415 ms

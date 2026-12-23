@@ -1,0 +1,9 @@
+$ env -u NODE_OPTIONS node examples/4.9/start-cost.mts (run 1)
+worker thread: 36 ms, +18 MiB
+forked child:  64 ms, 64 MiB
+$ env -u NODE_OPTIONS node examples/4.9/start-cost.mts (run 2)
+worker thread: 42 ms, +18 MiB
+forked child:  63 ms, 64 MiB
+$ env -u NODE_OPTIONS node examples/4.9/start-cost.mts (run 3)
+worker thread: 42 ms, +18 MiB
+forked child:  71 ms, 64 MiB

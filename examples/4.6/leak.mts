@@ -1,3 +1,4 @@
+// file: examples/4.6/leak.mts
 // The listener limit warning. Pick a case: node leak.mts <mode>
 import { EventEmitter, getEventListeners, getMaxListeners } from "node:events";
 import { setMaxListeners } from "node:events";

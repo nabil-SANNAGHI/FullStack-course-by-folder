@@ -1,0 +1,5 @@
+$ pgrep -f '^[^ ]*node .*examples/4.10/'
+$ find . -name '*.heapsnapshot' -o -name 'report.*.json'
+no process left
+no .heapsnapshot or report file in the repository
+removed

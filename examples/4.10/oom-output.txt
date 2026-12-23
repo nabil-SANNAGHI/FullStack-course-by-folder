@@ -1,0 +1,6 @@
+$ env -u NODE_OPTIONS node examples/4.10/oom.mts
+exit code null, signal SIGABRT
+Mark-Compact lines in the report: true
+last two Mark-Compact lines have before equal to after: true,true
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript
+    heap out of memory

@@ -1,0 +1,2 @@
+stop handler 145 ms
+stop no handler 10158 ms

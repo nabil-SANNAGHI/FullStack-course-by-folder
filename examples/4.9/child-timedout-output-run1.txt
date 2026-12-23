@@ -1,0 +1,6 @@
+node v26.14.0
+$ node examples/4.9/child-timedout.mts
+SIGTERM: after 1 s alive=true timedOut=true
+SIGTERM: signalCode=SIGKILL killed=true
+SIGKILL: after 1 s alive=false timedOut=true
+SIGKILL: signalCode=SIGKILL killed=true

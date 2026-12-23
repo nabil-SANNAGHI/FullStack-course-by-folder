@@ -1,0 +1,66 @@
+node v26.14.0
+mutant: no captureRejections
+ℹ cancelled 0
+ℹ fail 1
+ℹ pass 6
+✖ 'error' throws unheard; an async rejection reaches a listener
+mutant: a throwing listener breaks the put
+ℹ cancelled 0
+ℹ fail 1
+ℹ pass 6
+✖ a throwing listener does not fail the put
+mutant: emit before the write completes
+ℹ cancelled 0
+ℹ fail 2
+ℹ pass 5
+✖ a failed put emits nothing; compact still works
+✖ listeners run in order, after the write, before put resolves
+mutant: subscription is never removed
+ℹ cancelled 0
+ℹ fail 1
+ℹ pass 6
+✖ a using subscription is gone after its block
+mutant: no warning when nobody listens for 'error'
+ℹ cancelled 1
+ℹ fail 0
+ℹ pass 6
+✖ a throwing listener does not fail the put
+mutant: request id read before the write
+ℹ cancelled 0
+ℹ fail 0
+ℹ pass 7
+mutant: emit name changed to order.created
+ℹ cancelled 1
+ℹ fail 3
+ℹ pass 3
+✖ a put outside any request reports no request id
+✖ a throwing listener does not fail the put
+✖ listeners run in order, after the write, before put resolves
+✖ twenty concurrent puts each report their own request id
+mutant: publish in finally (an event even when the put fails)
+ℹ cancelled 0
+ℹ fail 1
+ℹ pass 6
+✖ a failed put emits nothing; compact still works
+mutant: compact does nothing
+ℹ cancelled 0
+ℹ fail 1
+ℹ pass 6
+✖ a failed put emits nothing; compact still works
+mutant: logSize always 0
+ℹ cancelled 0
+ℹ fail 1
+ℹ pass 6
+✖ a failed put emits nothing; compact still works
+mutant: repairedTail always false
+ℹ cancelled 0
+ℹ fail 0
+ℹ pass 7
+mutant: async disposal does nothing
+ℹ cancelled 0
+ℹ fail 0
+ℹ pass 7
+mutant: a non-Error throw is not wrapped
+ℹ cancelled 0
+ℹ fail 0
+ℹ pass 7

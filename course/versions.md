@@ -326,3 +326,196 @@ stable", `boundedChannel` added v26.1.0, Stability 1.
 Taken from the chapter plan, not re-read by the 4.6.1 writer (the sections that teach them
 re-read before quoting): `bind` and `snapshot` stable v23.11.0 and v22.15.0; `events.on`
 options `close`, `highWaterMark`, `lowWaterMark`; `events.once` `signal` v15.0.0.
+
+## Runtime facts checked locally (Chapter 4.7, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.7/probe-versions.sh` (two runs, identical; Linux x86_64, 4 CPUs, uid 0):
+
+- `process.versions.undici` 8.12.4 (`node -p process.versions.undici`). `npm view undici
+  version` (8.14.1) is recorded in the Part plan; undici is not installed.
+- OpenSSL: `process.versions.openssl` is 3.5.9 (the runtime's own); `openssl version` (the
+  command the TLS example uses to make a certificate) is 3.0.13. They differ: say which.
+- Server defaults printed by `http.createServer()`: `headersTimeout` 60000, `requestTimeout`
+  300000, `keepAliveTimeout` 5000, `keepAliveTimeoutBuffer` 1000, `timeout` 0,
+  `connectionsCheckingInterval` 30000; `http.maxHeaderSize` 16384; the global agent:
+  `keepAlive` true, `maxSockets` Infinity, `maxFreeSockets` 256.
+- `typeof fetch` function, `typeof WebSocket` function, `typeof EventSource` undefined.
+
+Docs rows re-read 2026-12-21 from the full v26.x `.json` pages (they say v26.15.1):
+`message.signal` (`IncomingMessage`) added v26.1.0, changed v26.7.0 ("The signal is no
+longer aborted after the message completes normally."); the `createServer` option text says
+`keepAliveTimeout` **Default: 65000** while `server.keepAliveTimeout` says **Default:
+5000** (the run printed 5000: both are quoted, no side is picked);
+`server.keepAliveTimeoutBuffer` added v24.6.0 and v22.19.0 (default 1000); `fetch` added
+v17.5.0 and v16.15.0, "No longer experimental" v21.0.0; `WebSocket` no longer experimental
+v22.4.0; built-in proxy support (`NODE_USE_ENV_PROXY`) Stability 1.1, added v24.5.0 and
+v22.21.0 (not run); the built-in HTTP `diagnostics_channel` channels Stability 1.
+
+Taken from the chapter plan, not re-read by the 4.7.1 writer (the sections that teach them
+re-read before quoting): the agent default change v19.0.0 and `server.close()` closing idle
+connections since v19.0.0 (`http.json`).
+
+## Runtime facts checked locally (Chapter 4.8, 2026-12-21, Node.js 26.14.0)
+
+Run by `examples/4.8/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0):
+`node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15, zod 4.6.7 (read
+from `acme-orders/node_modules/zod/package.json`; `npm view zod version` printed 4.6.7).
+`pino` 10.4.0 is the Part plan's row (`npm view pino version`, 2026-12-21 plan run); it
+is not installed.
+
+Docs rows re-read 2026-12-21 from the full v26.x `.json` pages (`cli`, `process`, `util`)
+by `examples/4.8/probe-docs.sh` (two runs, identical):
+
+- `--env-file` added v20.6.0, multi-line values v21.7.0 and v20.12.0, "no longer
+  experimental" v24.10.0 and v22.21.0; `--env-file-if-exists` added v22.9.0, no longer
+  experimental v24.10.0 and v22.21.0. The entries carry no `stability` field.
+- `process.loadEnvFile` and `util.parseEnv` added v21.7.0 and v20.12.0, no longer
+  experimental v24.10.0 and v22.21.0.
+- `process.env`: implicit conversion of a value to a string deprecated v10.0.0; worker
+  threads get a copy of the parent's `process.env` since v11.14.0.
+- `process.addUncaughtExceptionCaptureCallback` added v25.9.0, Stability 1
+  (Experimental); `process.setUncaughtExceptionCaptureCallback` changed v25.9.0.
+- `--process-timeout` added v26.11.0, Stability 1.1 (Active development).
+- `util.styleText` stable v23.5.0 and v22.13.0, `'none'` format v24.2.0 and v22.17.0,
+  hexadecimal colours v26.1.0.
+
+Taken from the chapter plan, not re-read by the 4.8.1 writer (the sections that teach them
+re-read before quoting): the `uncaughtException` `origin` argument (v12.0.0 and v10.17.0
+in the docs; the plan said v12.0.0), `--unhandled-rejections` default `throw` since
+v15.0.0, `util.debuglog` v0.11.3 and `debuglog().enabled` v14.9.0, the exit-code table.
+
+## Runtime facts checked locally (Chapter 4.9, 2026-12-22, Node.js 26.14.0)
+
+Run by `examples/4.9/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0):
+`node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15,
+`os.availableParallelism()` 4, `os.cpus().length` 4, `nproc` 4, `process.platform`
+`linux`. `grep -rc timedOut` over `node_modules/@types/node/*.d.ts` summed to 0:
+`@types/node` 26.6.6 does not declare `subprocess.timedOut`. `autocannon` 9.0.0 is the
+Part plan's row (not installed here, not a dependency).
+
+Docs rows re-read 2026-12-22 from the full v26.x `.json` pages (`child_process`,
+`cluster`, `os`, `deprecations`) by `examples/4.9/probe-docs.sh` (two runs, identical):
+
+- `child_process`, `cluster` and `os` are Stability 2 (Stable) as modules.
+- `subprocess.timedOut` added v26.14.0. `subprocess[Symbol.dispose]` added v20.5.0 and
+  v18.18.0, no longer experimental v24.2.0. `'spawn'` event added v15.1.0 and v14.17.0.
+- `signal` (AbortSignal support) changed-entry: `exec` v15.4.0, `execFile` v15.4.0 and
+  v14.17.0, `spawn` v15.5.0 and v14.17.0, `fork` v15.6.0 and v14.17.0. `timeout` for
+  `spawn` and `fork` v15.13.0 and v14.18.0. `killSignal` for AbortSignal v15.11.0 and
+  v14.18.0 (`spawn`, `fork`). The `serialization` option v13.2.0 and v12.16.0 (advanced
+  serialization section added v13.2.0 and v12.16.0).
+- `import.meta.main` (`esm` page): added v24.2.0 and v22.18.0, stability 1 (Early
+  development); used by `acme-orders/server/bin/load.mts` (Section 4.9.12). Re-read by
+  the fix pass after the chapter review (`probe-docs.sh` now fetches the `esm` page).
+- `execFile` `signal`: "similar to calling .kill() on the child process except the error
+  passed to the callback will be an AbortError"; `execFile` `killSignal` has no
+  description; `spawn` `killSignal` applies to "timeout or abort signal"
+  (`examples/4.9/abort-docs-output.txt`, `probe-limits.sh`). The `worker_threads` page
+  lists a `net.Server` (TCP only, in `transferList`) among transferable values and
+  says a transfer moves the listening socket; it gives no version for it
+  (`examples/4.9/thread-docs-output.txt`).
+- DEP0190 (`args` with `shell`): documentation-only v23.11.0 and v22.15.0, runtime
+  v24.0.0. DEP0209 (AbortSignal to dispose of resources): documentation-only v26.8.2.
+- `cluster.isMaster` and `setupMaster` deprecated v16.0.0 (Stability 0); `isPrimary` and
+  `setupPrimary` added v16.0.0; `cluster.schedulingPolicy` added v0.11.2.
+  `os.availableParallelism()` added v19.4.0 and v18.14.0.
+- Quoted sentences found in the page text: `exec` "Never pass unsanitized user input to
+  this function."; `kill` "On Linux, child processes of child processes will not be
+  terminated when attempting to kill their parent"; cluster "Node.js does not provide
+  routing logic"; the round-robin policy is the default "on all platforms except Windows".
+
+Taken from the chapter plan, not re-read by the 4.9.1 writer (the sections that teach
+them re-read before quoting): `net.BoundSocket` can be sent v26.10.0, the libuv
+`uv_available_parallelism` page (blocked by the egress proxy), Node.js 26.15.1 behaviour.
+
+## Runtime facts checked locally (Chapter 4.10, 2026-12-23, Node.js 26.14.0)
+
+Run by `examples/4.10/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0):
+`node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15 (`npm test`
+only), `nproc` 4, `process.platform` `linux`, `typeof require("node:v8").startCpuProfile`
+`function`. `@types/node` 26.6.6 mentions `startCpuProfile` twice in `v8.d.ts`. The sandbox
+sets `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`: probes that measure memory
+run under `env -u NODE_OPTIONS`. `clinic` 13.0.0, `0x` 6.0.0 and Chrome DevTools are the
+Part plan's rows: considered, not used, nothing installed.
+
+Docs rows re-read 2026-12-23 from the v26.x `.json` pages (`v8`, `inspector`, `cli`,
+`perf_hooks`, `process`, `report`) by `examples/4.10/probe-docs.sh` (two runs,
+identical):
+
+- `v8.startCpuProfile` added v25.0.0 and v24.12.0. `v8.startHeapProfile` added v26.1.0
+  (the entry carries no stability value in the JSON; the chapter plan's "Stability 1" did
+  not reproduce here). `v8.setHeapProfileNearHeapLimit` added v26.9.0, Stability 1.
+- `v8.setHeapSnapshotNearHeapLimit` added v18.10.0 and v16.18.0, stable v24.0.0 and
+  v22.17.0. `v8.queryObjects` added v22.0.0 and v20.13.0, no longer experimental v25.4.0
+  and v24.13.1 (1.9.3: it still warns on 26.14.0). `v8.GCProfiler` added v19.6.0 and
+  v18.15.0.
+- `inspector` is Stability 2; its Promises API (`node:inspector/promises`) is Stability
+  1 (added v19.0.0).
+- `--heapsnapshot-near-heap-limit` added v15.1.0 and v14.18.0, no longer experimental
+  v25.4.0, v24.13.1 and v22.22.1. `--heapsnapshot-signal` added v12.0.0.
+  `--report-exclude-env` added v23.3.0 and v22.13.0. `--disable-sigusr1` added v23.7.0
+  and v22.14.0, no longer experimental v24.8.0 and v22.20.0. `--process-timeout` and
+  `--report-on-process-timeout` added v26.11.0, Stability 1.1.
+  `--max-old-space-size-percentage` has no version in the docs entry.
+- `performance.timerify` added v8.5.0; the `perf_hooks.timerify` alias v25.2.0 and
+  v24.12.0. `process.getActiveResourcesInfo()` added v17.3.0 and v16.14.0, stable v24.0.0
+  and v22.16.0. `process.availableMemory()` added v22.0.0 and v20.13.0, stable v24.0.0
+  and v22.16.0. The diagnostic report page is Stability 2.
+
+Taken from the chapter plan, not re-read by the 4.10.1 writer (the sections that teach
+them re-read before quoting): `process.memoryUsage.rss()` v15.6.0, `--cpu-prof` and
+`--heap-prof` stability versions, `diagnostics_channel.tracingChannel` stable v26.8.0,
+report version 5, the heap snapshot schema being undocumented, Node.js 26.15.1 behaviour.
+
+## Runtime facts checked locally (Chapter 4.11, 2026-12-23, Node.js 26.14.0, Docker 29.9.3)
+
+Run by `examples/4.11/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0,
+4 CPUs): `node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15 (`npm
+test` only). The sandbox sets `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`;
+a container does not inherit it, and a host probe that measures a heap limit runs under
+`env -u NODE_OPTIONS`.
+
+Docker, from a private `dockerd` that the probe started itself (socket and pidfile in
+`/tmp/dk311`, the data root of the Chapter 3.11 probes; no daemon answered before) and
+stopped by the pid in its pidfile (`pgrep` then found no `dockerd` and no `containerd`;
+`docker ps -a -q` listed no container):
+
+- `docker version --format ...`: client 29.9.3 (API 1.56), server 29.9.3 (API 1.56).
+- `docker info`: Storage Driver `overlayfs`, Cgroup Driver `cgroupfs`, **Cgroup Version
+  1**, Init Binary `docker-init`. The sandbox is cgroup v1: a number that depends on it
+  says so where it is quoted (Sections 4.11.7 and 4.11.8).
+- `docker image inspect --format '{{index .RepoDigests 0}}' node:26.14.0-bookworm-slim`
+  printed `node@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c`,
+  the digest of the Chapter 3.11 row; `docker run --rm` of that image printed `v26.14.0`.
+  The floating `node:26-bookworm-slim` is a different image: the book pins the full tag.
+- `docker stop` waits ten seconds by default before it kills: observed in the plan's
+  probe (a process that ignored SIGTERM ended after 10.16 s with exit code 137), to be
+  re-run and saved by Section 4.11.7; not claimed from the docs (docs.docker.com is
+  blocked here).
+
+Docs rows re-read 2026-12-23 from the v26.x `.json` pages (`process`, `http`, `cli`,
+`cluster`, `os`) by `examples/4.11/probe-docs.sh` (two runs, identical). The script
+prefers a method or property over an event of the same name:
+
+- `server.close()` added v0.1.90, changed v19.0.0 ("closes idle connections before
+  returning"). `server.closeIdleConnections()` and `server.closeAllConnections()` added
+  v18.2.0. `server.keepAliveTimeout` added v8.0.0; `server.requestTimeout` added
+  v14.11.0, default 300 s since v18.0.0.
+- `process.exit()` and `process.exitCode` added v0.1.13 and v0.11.8, changed v20.0.0
+  (a number, or a string that is an integer); `process.kill()` added v0.0.6. The
+  "Signal events" and "Exit codes" entries carry no version data.
+- `process.constrainedMemory()` added v19.6.0 and v18.15.0, return value aligned with
+  `uv_get_constrained_memory` v22.0.0 and v20.13.0, stable v24.0.0 and v22.16.0.
+  `process.availableMemory()` added v22.0.0 and v20.13.0, stable v24.0.0 and v22.16.0.
+- `--max-old-space-size-percentage` has no version or stability data in the docs entry.
+  `--disable-sigusr1` added v23.7.0 and v22.14.0, stable v24.8.0 and v22.20.0.
+  `--process-timeout` added v26.11.0, Stability 1.1; `--watch-kill-signal` added
+  v24.4.0 and v22.18.0, Stability 1.1 (named, not used).
+- `worker.disconnect()` added v0.7.7 (returns the worker since v7.3.0);
+  `worker.exitedAfterDisconnect` added v6.0.0; `worker.kill()` added v0.9.12;
+  `cluster.disconnect()` added v0.7.7. `os.totalmem()` and `os.freemem()` added v0.3.3.
+
+Taken from the chapter plan, not re-read by the 4.11.1 writer (the sections that teach
+them re-read before quoting): Kubernetes field names (kubernetes.io is blocked here,
+the YAML is parsed for syntax and not run), `HEALTHCHECK` options, `process.finalization`
+(Stability 1.2), Next.js 16.4.6's SIGTERM handler, Node.js 26.15.1 behaviour.

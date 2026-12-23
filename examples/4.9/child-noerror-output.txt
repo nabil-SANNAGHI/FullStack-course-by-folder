@@ -1,0 +1,18 @@
+node v26.14.0
+$ node examples/4.9/child-noerror.mts
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: spawn no-such-binary-xyz ENOENT
+Emitted 'error' event on ChildProcess instance at:
+    (stack frames omitted) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawn no-such-binary-xyz',
+  path: 'no-such-binary-xyz',
+  spawnargs: []
+}
+
+Node.js v26.14.0
+exit 1

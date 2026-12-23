@@ -1,0 +1,12 @@
+Returns an estimate of the default amount of parallelism a program should use. Always
+    returns a value greater than zero. This function is a small wrapper about libuv's
+    uv_available_parallelism() .
+
+Returns an array of objects containing information about each logical CPU core. The
+    array will be empty if no CPU information is available, such as if the /proc file
+    system is unavailable. The properties included on each object include: model
+    &#x3C;string> spe
+
+os.cpus().length should not be used to calculate the amount of parallelism available
+    to an application. Use os.availableParallelism() for this purpose.
+

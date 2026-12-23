@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-exit: 10 of 10 runs passed
+ex-readyz: 10 of 10 runs passed
+ex-budget: 10 of 10 runs passed
+ex-heap: 10 of 10 runs passed
+ex-steps: 10 of 10 runs passed
+ex-drainz: 10 of 10 runs passed

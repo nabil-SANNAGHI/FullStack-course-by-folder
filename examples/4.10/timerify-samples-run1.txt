@@ -1,0 +1,3 @@
+$ env -u NODE_OPTIONS node examples/4.10/timerify.mts --samples
+sync: p50 18127 ns, p99 75391 ns
+async: mean 50.6 ms for a 50 ms wait

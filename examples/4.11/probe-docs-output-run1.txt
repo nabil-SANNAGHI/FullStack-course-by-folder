@@ -1,0 +1,32 @@
+$ bash examples/4.11/probe-docs.sh
+process Signal events | no version or stability data
+process Exit codes | no version or stability data
+process.exit() | added v0.1.13 | changed v20.0.0: Only accepts a code of type number,
+    or of type string if it represents an integer.
+process.exitCode | added v0.11.8 | changed v20.0.0: Only accepts a code of type
+    number, or of type string if it represents an integer.
+process.kill() | added v0.0.6
+process.constrainedMemory() | added v19.6.0, v18.15.0 | changed v24.0.0, v22.16.0:
+    Change stability index for this feature from Experimental to Stable. | changed
+    v22.0.0, v20.13.0: Aligned return value with `uv_get_constrained_memory`.
+process.availableMemory() | added v22.0.0, v20.13.0 | changed v24.0.0, v22.16.0:
+    Change stability index for this feature from Experimental to Stable.
+server.close() | added v0.1.90 | changed v19.0.0: The method closes idle connections
+    before returning.
+server.closeIdleConnections() | added v18.2.0
+server.closeAllConnections() | added v18.2.0
+server.keepAliveTimeout | added v8.0.0
+server.requestTimeout | added v14.11.0 | changed v18.0.0: The default request timeout
+    changed from no timeout to 300s (5 minutes).
+--max-old-space-size-percentage | no version or stability data
+--disable-sigusr1 | added v23.7.0, v22.14.0 | changed v24.8.0, v22.20.0: The option is
+    no longer experimental.
+--process-timeout | added v26.11.0 | stability 1.1 Active development
+--watch-kill-signal | added v24.4.0, v22.18.0 | stability 1.1 Active Development
+worker.disconnect() | added v0.7.7 | changed v7.3.0: This method now returns a
+    reference to `worker`.
+worker.exitedAfterDisconnect | added v6.0.0
+worker.kill() | added v0.9.12
+cluster.disconnect() | added v0.7.7
+os.totalmem() | added v0.3.3
+os.freemem() | added v0.3.3

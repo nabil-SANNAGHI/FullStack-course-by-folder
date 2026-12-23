@@ -1,0 +1,7 @@
+subprocess.kill:
+This function returns true if kill(2) succeeds, and false otherwise.
+subprocess.kill:
+On Linux, child processes of child processes will not be terminated when attempting to
+    kill their parent.
+process.kill:
+Windows platforms will throw an error if the pid is used to kill a process group.

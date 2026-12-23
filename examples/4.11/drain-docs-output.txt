@@ -1,0 +1,10 @@
+$ bash examples/4.11/probe-drain.sh (docs sentences)
+close | Stops the server from accepting new connections and closes all connections
+    connected to this server which are not sending a request or waiting for a
+    response.
+closeIdleConnections | Closes all connections connected to this server which are not
+    sending a request or waiting for a response.
+closeAllConnections | Closes all established HTTP(S) connections connected to this
+    server, including active connections connected to this server which are sending a
+    request or waiting for a response. This does not destroy sockets upgraded to a
+    different protocol, such as WebSocket or HTTP/2.

@@ -1,0 +1,4 @@
+$ pgrep -f 'node .*examples/4.10/'; find . -name '*.heapsnapshot'; ls <temp folder>
+no process left
+no .heapsnapshot file in the repository
+removed

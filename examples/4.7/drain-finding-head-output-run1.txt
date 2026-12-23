@@ -1,0 +1,7 @@
+$ node examples/4.7/drain-finding.mts head
+head: HTTP/1.1 200 OK
+head: Connection: keep-alive
+head: Keep-Alive: timeout=1
+closed by the server: true
+socket lived 1400 ms or more after the response: true
+socket lived less than 4000 ms after the response: true

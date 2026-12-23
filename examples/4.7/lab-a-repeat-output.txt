@@ -1,0 +1,13 @@
+$ for i in $(seq 1 10); do node --test \
+    server/test/body.test.mts server/test/http-server.test.mts; done \
+    | grep -E '^ℹ pass '
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15
+ℹ pass 15

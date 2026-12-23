@@ -1,0 +1,4 @@
+$ node examples/4.7/drain-finding.mts
+busy: open 1 closed event false
+response ended: open 1 closed event false
+second sweep: open 0 closed event true

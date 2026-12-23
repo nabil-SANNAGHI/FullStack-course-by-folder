@@ -1,0 +1,22 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+tsx 4.23.15
+nproc 4
+platform Linux x86_64
+uid 0
+dockerd started by this probe: yes
+client 29.9.3 api 1.56
+server 29.9.3 api 1.56
+ Server Version: 29.9.3
+ Storage Driver: overlayfs
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 1
+ Init Binary: docker-init
+image node:26.14.0-bookworm-slim: present
+digest node@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+node in image: v26.14.0
+containers left: 0
+dockerd left: 0
+containerd left: 0

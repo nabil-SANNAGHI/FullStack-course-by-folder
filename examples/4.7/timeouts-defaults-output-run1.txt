@@ -1,0 +1,10 @@
+$ node examples/4.7/timeouts.mts defaults
+headersTimeout 60000
+requestTimeout 300000
+keepAliveTimeout 5000
+keepAliveTimeoutBuffer 1000
+timeout 0
+connectionsCheckingInterval 30000
+passed keepAliveTimeout 65000
+keepAliveTimeout default -> Keep-Alive: timeout=5
+keepAliveTimeout 2000 -> Keep-Alive: timeout=2

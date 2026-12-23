@@ -1,0 +1,11 @@
+$ node examples/4.7/fetch-basics.mts
+404: 404 ok false { error: 'no such order' }
+read twice     TypeError: Body is unusable: Body has already been read | cause: none
+bodyUsed true
+clone: ok | body: ReadableStream
+timeout 100ms  TimeoutError: The operation was aborted due to timeout | cause: none
+abort(reason) is it: true
+closed port    TypeError: fetch failed | cause: Error ECONNREFUSED
+bad url        TypeError: Failed to parse URL from nope | cause: TypeError ERR_INVALID_URL
+channel events after fetch: 0
+channel events after http.get: 1

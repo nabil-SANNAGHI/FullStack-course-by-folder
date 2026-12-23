@@ -1,0 +1,15 @@
+node v26.14.0
+$ node examples/4.8/error-kinds.mts
+operational | ValidationError | INVALID_INPUT retry=false | stack: true
+operational | AppError | SUPPLIER_UNAVAILABLE retry=true | stack: true
+programmer | TypeError | - | stack: true
+programmer | string | - | stack: false
+cause kept true
+JSON plain {}
+JSON AppError {"name":"AppError","code":"SUPPLIER_UNAVAILABLE","retryable":true}
+own names stack,message,cause,name,code,retryable
+message enumerable false
+stack enumerable false
+cause enumerable false
+code enumerable true
+TypeError: Cannot read properties of undefined (reading 'name')

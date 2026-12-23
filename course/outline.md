@@ -624,10 +624,90 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.6.15 Interview questions and self-check quiz (interview) -> 4.6.15-interview-quiz.md
   - 4.6.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.6.16-summary-answer-key.md
 - 4.7 HTTP, Networking & the Fetch API
+  - 4.7.1 Why this matters, objectives and prerequisites -> 4.7.01-why-this-matters.md
+  - 4.7.2 Sockets: `node:net`, ports and bytes that are not messages (core) -> 4.7.02-sockets-net.md
+  - 4.7.3 `http.createServer`: a request and a response are streams (core) -> 4.7.03-http-server.md
+  - 4.7.4 Reading a request body: size caps and `413` (core) -> 4.7.04-body-caps.md
+  - 4.7.5 Writing a response: backpressure over a socket and the client that leaves (core) -> 4.7.05-backpressure-disconnect.md
+  - 4.7.6 Server timeouts: `headersTimeout`, `requestTimeout`, `keepAliveTimeout` (core) -> 4.7.06-server-timeouts.md
+  - 4.7.7 Keep-alive, `http.Agent` and closing a server (core) -> 4.7.07-keepalive-agent.md
+  - 4.7.8 `fetch`: undici, bodies, redirects and deadlines (core) -> 4.7.08-fetch.md
+  - 4.7.9 Names, certificates and connection errors (core) -> 4.7.09-dns-tls-errors.md
+  - 4.7.10 The request context across a real server (core) -> 4.7.10-context-http.md
+  - 4.7.11 Guided lab A: the order HTTP server (guided lab) -> 4.7.11-lab-http-server.md
+  - 4.7.12 Guided lab B: an API client with a deadline, retry and the request id (guided lab) -> 4.7.12-lab-api-client.md
+  - 4.7.13 Common mistakes and debugging clinic (debugging clinic) -> 4.7.13-common-mistakes.md
+  - 4.7.14 Exercises (exercises) -> 4.7.14-exercises.md
+  - 4.7.15 Interview questions and self-check quiz (interview) -> 4.7.15-interview-quiz.md
+  - 4.7.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.7.16-summary-answer-key.md
 - 4.8 Configuration, Logging & Error Strategy
+  - 4.8.1 Why this matters, objectives and prerequisites -> 4.8.01-why-this-matters.md
+  - 4.8.2 Configuration sources: `process.env`, `--env-file` and precedence (core) -> 4.8.02-config-sources.md
+  - 4.8.3 Validating configuration at start: a schema that fails fast (core) -> 4.8.03-config-validation.md
+  - 4.8.4 Operational errors, programmer errors and the error family (core) -> 4.8.04-error-kinds.md
+  - 4.8.5 Structured logging: JSON lines, levels and fields (core) -> 4.8.05-structured-logging.md
+  - 4.8.6 Correlation: the request id on every line (core) -> 4.8.06-correlation.md
+  - 4.8.7 Secrets in logs: redaction (core) -> 4.8.07-redaction.md
+  - 4.8.8 The error-to-response mapping (core) -> 4.8.08-error-mapping.md
+  - 4.8.9 Where logs go: stdout, a slow reader and the cost (core) -> 4.8.09-log-output.md
+  - 4.8.10 When the process itself fails: handlers, warnings and exit codes (core) -> 4.8.10-process-failure.md
+  - 4.8.11 Guided lab A: configuration and a logger (guided lab) -> 4.8.11-lab-config-logger.md
+  - 4.8.12 Guided lab B: error mapping, process handlers and the wiring (guided lab) -> 4.8.12-lab-errors-wiring.md
+  - 4.8.13 Common mistakes and debugging clinic (debugging clinic) -> 4.8.13-common-mistakes.md
+  - 4.8.14 Exercises (exercises) -> 4.8.14-exercises.md
+  - 4.8.15 Interview questions and self-check quiz (interview) -> 4.8.15-interview-quiz.md
+  - 4.8.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.8.16-summary-answer-key.md
 - 4.9 Child Processes, Clustering & Scaling a Node Process
+  - 4.9.1 Why this matters, objectives and prerequisites -> 4.9.01-why-this-matters.md
+  - 4.9.2 Starting a program: `spawn`, `execFile`, `exec` and the events (core) -> 4.9.02-spawn-execfile-exec.md
+  - 4.9.3 Output, limits and deadlines: `maxBuffer`, `timeout`, `AbortSignal` (core) -> 4.9.03-output-limits-deadlines.md
+  - 4.9.4 Shell injection: `exec` against `execFile` (core) -> 4.9.04-shell-injection.md
+  - 4.9.5 `fork` and the IPC channel: `'json'` and `'advanced'` (core) -> 4.9.05-fork-ipc.md
+  - 4.9.6 Stopping a child: signals, the process tree and zombies (core) -> 4.9.06-stopping-process-tree.md
+  - 4.9.7 `node:cluster`: primary, workers and a shared socket (core) -> 4.9.07-cluster-shared-socket.md
+  - 4.9.8 The worker lifecycle: exit, restart and a crash-loop guard (core) -> 4.9.08-worker-lifecycle.md
+  - 4.9.9 Scaling a Node process: cores, memory and state (core) -> 4.9.09-scaling-cores-state.md
+  - 4.9.10 Threads, child processes or a cluster: the decision (core) -> 4.9.10-decision.md
+  - 4.9.11 Guided lab A: a bounded runner and a forked job (guided lab) -> 4.9.11-lab-runner-job.md
+  - 4.9.12 Guided lab B: the cluster launcher, restart policy and load script (guided lab) -> 4.9.12-lab-cluster.md
+  - 4.9.13 Common mistakes and debugging clinic (debugging clinic) -> 4.9.13-common-mistakes.md
+  - 4.9.14 Exercises (exercises) -> 4.9.14-exercises.md
+  - 4.9.15 Interview questions and self-check quiz (interview) -> 4.9.15-interview-quiz.md
+  - 4.9.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.9.16-summary-answer-key.md
 - 4.10 Diagnostics: Profiling, Heap Snapshots & Memory Leaks
+  - 4.10.1 Why this matters, objectives and prerequisites -> 4.10.01-why-this-matters.md
+  - 4.10.2 The memory of a process: RSS, heap, external and the limit (core) -> 4.10.02-memory-model.md
+  - 4.10.3 The garbage collector as seen from outside (core) -> 4.10.03-gc-visible.md
+  - 4.10.4 CPU profiles: capture, then read (core) -> 4.10.04-cpu-profiles.md
+  - 4.10.5 Timing a hot path: marks, `timerify` and a channel (core) -> 4.10.05-timing-hot-paths.md
+  - 4.10.6 Heap snapshots: capture and what it costs (core) -> 4.10.06-heap-snapshots.md
+  - 4.10.7 Reading a heap snapshot: sizes, retainers, three snapshots (core) -> 4.10.07-reading-snapshots.md
+  - 4.10.8 Six leak shapes, measured and fixed (core) -> 4.10.08-leak-shapes.md
+  - 4.10.9 What is not a fix: `WeakRef`, finalizers and a bigger heap (core) -> 4.10.09-not-a-fix.md
+  - 4.10.10 Diagnosing a live process safely: the decision (core) -> 4.10.10-production-diagnostics.md
+  - 4.10.11 Guided lab A: a guarded diagnostics endpoint (guided lab) -> 4.10.11-lab-diag-endpoint.md
+  - 4.10.12 Guided lab B: the summariser, a leaky fixture and a leak hunt (guided lab) -> 4.10.12-lab-leak-hunt.md
+  - 4.10.13 Common mistakes and debugging clinic (debugging clinic) -> 4.10.13-common-mistakes.md
+  - 4.10.14 Exercises (exercises) -> 4.10.14-exercises.md
+  - 4.10.15 Interview questions and self-check quiz (interview) -> 4.10.15-interview-quiz.md
+  - 4.10.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.10.16-summary-answer-key.md
 - 4.11 Graceful Shutdown, Health Checks & Running in Containers
+  - 4.11.1 Why this matters, objectives and prerequisites -> 4.11.01-why-this-matters.md
+  - 4.11.2 Signals and exit codes: how a process is told to stop (core) -> 4.11.02-signals-exit-codes.md
+  - 4.11.3 Draining one HTTP server: `close`, idle, in-flight and kept-alive (core) -> 4.11.03-draining-http.md
+  - 4.11.4 The shutdown order, one timeout and a second signal (core) -> 4.11.04-shutdown-order.md
+  - 4.11.5 Stopping a tree: cluster workers and the restart policy (core) -> 4.11.05-stopping-cluster.md
+  - 4.11.6 Liveness, readiness and startup: what a probe may ask (core) -> 4.11.06-probes.md
+  - 4.11.7 PID 1, init processes and zombies (core) -> 4.11.07-pid1-init.md
+  - 4.11.8 Memory in a container: the heap flag, the limit and the OOM kill (core) -> 4.11.08-container-memory.md
+  - 4.11.9 The image and `HEALTHCHECK`: what the container says about itself (core) -> 4.11.09-image-healthcheck.md
+  - 4.11.10 Orchestrator probes and nested timeouts: what the platform adds (core) -> 4.11.10-orchestrator-timeouts.md
+  - 4.11.11 Guided lab A: the shutdown coordinator, the drain and the probes (guided lab) -> 4.11.11-lab-shutdown-probes.md
+  - 4.11.12 Guided lab B: one entry point, a cluster stop and a container (guided lab) -> 4.11.12-lab-entry-container.md
+  - 4.11.13 Common mistakes and debugging clinic (debugging clinic) -> 4.11.13-common-mistakes.md
+  - 4.11.14 Exercises (exercises) -> 4.11.14-exercises.md
+  - 4.11.15 Interview questions and self-check quiz (interview) -> 4.11.15-interview-quiz.md
+  - 4.11.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.11.16-summary-answer-key.md
 
 ## Part 05 — Express & NestJS (book/05-express-nestjs/)
 

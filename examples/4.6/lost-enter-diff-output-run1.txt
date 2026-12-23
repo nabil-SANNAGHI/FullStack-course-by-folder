@@ -1,0 +1,5 @@
+$ x=examples/4.6/run-enter.mts f=--no-async-context-frame m="enter run scope"
+$ for i in $m; do diff <(node $x $i) <(node $f $x $i) && echo $i same; done
+enter same
+run same
+scope same

@@ -1,0 +1,38 @@
+$ bash examples/4.11/container-memory.sh
+$ docker run --memory M IMAGE node [flag] memory-app.mts limits
+256m, no flag:
+  constrained 268435456 B, available 234 MiB
+  heap_size_limit 262 MiB, os.totalmem 16087 MiB
+256m, size=128:
+  constrained 268435456 B, available 234 MiB
+  heap_size_limit 134 MiB, os.totalmem 16087 MiB
+256m, percentage=50:
+  constrained 268435456 B, available 234 MiB
+  heap_size_limit 134 MiB, os.totalmem 16087 MiB
+256m, NODE_OPTIONS 75:
+  constrained 268435456 B, available 234 MiB
+  heap_size_limit 198 MiB, os.totalmem 16087 MiB
+512m, no flag:
+  constrained 536870912 B, available 490 MiB
+  heap_size_limit 268 MiB, os.totalmem 16087 MiB
+1g, no flag:
+  constrained 1073741824 B, available 1002 MiB
+  heap_size_limit 536 MiB, os.totalmem 16087 MiB
+no limit, no flag:
+  constrained 18446744073709552000 B, available <host free> MiB
+  heap_size_limit 4192 MiB, os.totalmem 16087 MiB
+$ docker run --memory 128m --memory-swap 128m IMAGE node [flag] memory-app.mts heap
+flag 1024 (above)       exit 137, OOMKilled true, V8 FATAL lines 0
+flag 64 (below), run 1  exit 139, OOMKilled false, V8 FATAL lines 1
+flag 64 (below), run 2  exit 139, OOMKilled false, V8 FATAL lines 1
+flag 64 (below), run 3  exit 139, OOMKilled false, V8 FATAL lines 1
+$ env -u NODE_OPTIONS node --max-old-space-size=64 memory-app.mts heap (host)
+host run 1: exit 134
+host run 2: exit 134
+host run 3: exit 134
+$ docker run --memory 256m IMAGE node --max-old-space-size-percentage=75 ... cluster
+256m, two workers:
+  primary execArgv --max-old-space-size-percentage=75
+  worker 1 execArgv --max-old-space-size-percentage=75 heap_size_limit 198 MiB
+  worker 2 execArgv --max-old-space-size-percentage=75 heap_size_limit 198 MiB
+containers left: 0

@@ -1,0 +1,9 @@
+$ node examples/4.7/channels.mts
+http.get:
+  http.client.request.start
+  http.server.request.start
+  http.server.response.finish
+  http.client.response.finish
+fetch:
+  http.server.request.start
+  http.server.response.finish

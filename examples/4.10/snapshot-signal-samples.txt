@@ -1,0 +1,8 @@
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-signal.mts --samples
+child heapUsed 60 MiB
+file bytes 86967713
+longest timer gap 2264 ms
+VmRSS before 153024 kB, VmHWM before 153024 kB, after 461676 kB
+VmHWM after / VmRSS before = 3.0
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-near-limit.mts --samples
+snapshot bytes 5212163

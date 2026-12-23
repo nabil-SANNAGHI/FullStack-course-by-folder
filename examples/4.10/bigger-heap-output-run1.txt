@@ -1,0 +1,4 @@
+$ env -u NODE_OPTIONS node examples/4.10/bigger-heap.mts
+flag 48 ended: code null, signal SIGABRT
+flag 96 ended: code null, signal SIGABRT
+the larger limit kept more records before the abort: true

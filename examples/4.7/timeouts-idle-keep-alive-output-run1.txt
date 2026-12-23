@@ -1,0 +1,4 @@
+$ node examples/4.7/timeouts.mts idle-keep-alive
+idle-keep-alive closed by the server true
+idle-keep-alive idle for at least 150 ms: true
+idle-keep-alive idle for less than 2000 ms: true

@@ -1,0 +1,5 @@
+$ node examples/4.7/client-error.mts listener
+clientError ERR_HTTP_REQUEST_TIMEOUT writable true
+listener after 1000 ms: still open
+listener reply ""
+listener handler calls 0

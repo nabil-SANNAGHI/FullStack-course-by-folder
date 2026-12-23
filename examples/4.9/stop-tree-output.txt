@@ -1,0 +1,16 @@
+node v26.14.0
+$ node examples/4.9/stop-tree.mts
+pid 1 is process_api
+-- plain kill
+before: grandchild STAT S PPID <shell>
+child.kill() -> true
+child: exitCode null signalCode SIGTERM
+after:  grandchild STAT S PPID 1
+end:    grandchild gone within 5 s: true
+-- group kill
+before: grandchild STAT S PPID <shell>
+process.kill(-pid) -> true
+child: exitCode null signalCode SIGTERM
+after:  grandchild STAT Z PPID 1
+end:    grandchild gone within 5 s: true
+live sleep children left: 0

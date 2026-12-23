@@ -1,0 +1,16 @@
+$ node examples/4.9/worker-events.mts kill
+worker says: id 1, getContext() undefined, MODE kill
+mode kill: online, listening, disconnect, exit code=null signal=SIGKILL
+exitedAfterDisconnect false, isDead true
+$ node examples/4.9/worker-events.mts kill9
+worker says: id 1, getContext() undefined, MODE kill9
+mode kill9: online, listening, disconnect, exit code=null signal=SIGKILL
+exitedAfterDisconnect false, isDead true
+$ node examples/4.9/worker-events.mts disc
+worker says: id 1, getContext() undefined, MODE disc
+mode disc: online, listening, disconnect, exit code=0 signal=null
+exitedAfterDisconnect true, isDead true
+$ node examples/4.9/worker-events.mts exit
+worker says: id 1, getContext() undefined, MODE exit
+mode exit: online, listening, disconnect, exit code=7 signal=null
+exitedAfterDisconnect false, isDead true

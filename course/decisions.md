@@ -9734,3 +9734,1499 @@ Plan: `course/plans/chapter-4.6.md` (approved automatically). Decisions:
 ## Section 4.6.6 (2026-12-21)
 
 - The plan's `awaited.mts target` became a new `target.mts` (modes `once`, `throw`, `reject`, `error`, `shapes`); `misc.mts` is not used. `AbortSignal.any`, `timeout` and abort reasons are Section 1.7.5's and are named as not run. The already-aborted `addAbortListener` case was run (listener ran) because the v26 docs record a v26.11.0 change.
+
+## Section 4.6.9 (2026-12-21)
+
+- Plan facts that differed from runs: top-level `executionAsyncId()` in an ES module was nonzero, and a promise callback printed `eid 0 tid 0` in ESM and CommonJS alike (docs example: `eid 1 tid 0`); the book reports both and prints no varying ids. `console.log` inside `init` was run (stack overflow, exit 1), so it is no longer docs-only. `examples/4.6/docs-promise.cjs` is the one CommonJS file (not type-checked; `examples/tsconfig.json` includes `.mts` only for 4.6).
+
+## Section 4.6.10 (2026-12-21)
+
+- Plan per-call samples (no context 342, `run` 710, hook 1,105, flag `run` 2,302) were not reproduced on this run: the three-run ranges are in progress.md; the book quotes ranges as samples from one machine and makes no claim about a request. The hook is about 3x the no-context loop here (not the plan's about 4x); the book gives no ratio. `impl.mts` became the `impl` mode of `cost.mts`. The `request-log.mts` ids come from `randomUUID`, so its saved outputs differ per run by a 4-hex suffix and the probe diffs them after normalising it.
+
+## Section 4.6.11 (2026-12-21)
+
+- The lab module lives at `acme-orders/server/src/context/request-context.mts` (the chapter plan's path). Test 5 holds both the callback queue (unbound against `bindContext`) and an emitter listener (sees the emitter's context), keeping the plan's six tests. The worker test cannot be failed by any module mutant: the book says so. Mutant runs saved in `examples/4.6/lab-a-mutants-output.txt`.
+
+## Section 4.6.12 (2026-12-21)
+
+- The lab module is `acme-orders/server/src/events/server-events.mts` (the plan's path). A throwing listener does not fail `put`: the write is done before the emit, so `publish` catches the throw and emits `'error'` when a listener exists, else calls `process.emitWarning`. The plan's pitfall ("fails the put's caller") describes a bare `emit`.
+- `subscribe` is cast-free: it keeps the typed generic signature and reaches `on`/`off` through `const untyped: EventEmitter = this`. Run: `emit` and `on` accept an unknown event name (`order.created` compiled); only `subscribe` rejects it.
+- Plan tests 2 and 3 were re-split to fit six: test 2 is the throwing listener, test 3 holds the `'error'`-with-no-listener throw and the async rejection.
+
+## Section 4.6.14 (2026-12-21)
+
+- Exercises live in `examples/4.6/exercises/ex-*/` (starter plus `check-*.mjs`), solutions in `examples/4.6/solutions/ex-*/`, run by `exercises/run-all.sh`. Exercise 3 uses its own `AsyncLocalStorage` (the lab's context storage is private and frozen); 1 and 4 to 6 use or mirror the lab modules. Exercise 5's solution passes `signal` to `Readable.from` as well as to `on`: with `on` alone the abort surfaced only at the next read (run).
+
+## Chapter 4.6 review fixes (2026-12-21)
+
+Review: `reviews/chapter-4.6.md` (21 findings). Decisions taken with the author's
+delegation, each following the review's recommendation:
+
+1. F-2: text first, no code change. Lab B (4.6.12) teaches the three failures `publish`
+   does not contain (a throwing listener stops the later ones; a throwing `'error'`
+   listener makes `put` reject although the order is stored; an `async` rejection with no
+   `'error'` listener ends the process after the put resolves), runs them in the new
+   `examples/4.6/lab-b-limits.mts` (saved twice) and keeps item 4 of "Chapter 4.6 plan"
+   (`ServerEvents` adds no default `'error'` listener). A default listener that calls
+   `process.emitWarning` is a possible later change; it would close the third failure.
+2. F-3: a seventh lab B test ("a failed put emits nothing; compact still works": a put
+   on a closed store rejects and emits nothing; `compact` and `logSize` are exercised).
+   Test counts are now 381 (`npm test`) and 75 (`node --test server/test/`); Lab B adds
+   7 tests, so Lab A's saved baseline of 374 and 68 stays as printed. The mutant scripts
+   grew: lab A 8 mutants, lab B 13 (the publish-in-`finally` mutant now fails 1 test).
+   Surviving mutants are listed in 4.6.11 and 4.6.12: error message or `name` changed,
+   the listener half of lab A test 5, `repairedTail`, async disposal, a non-`Error`
+   throw not wrapped.
+3. F-4: `examples/4.6/leak.mts` and `leakmem.mts` carry the `// file:` title line like
+   every other file; the `--trace-warnings` line is now `leak.mts:30:12`.
+4. F-17: three one-line forward pointers (4.10 in 4.6.4, 4.9 and 4.11 in 4.6.8); the
+   React and NestJS comparisons are left out. Correction to item 5 of "Chapter 4.6
+   plan": `executionAsyncId()` at an ES module's top level was **not** 0 on 26.14.0; it
+   was nonzero (`top level has an id: true`, Section 4.6.9 entry above).
+5. F-16: the exercise `FAIL:` lines stay as hints; `check-logger.mjs` gained a token
+   inside an array (the solution already recursed into arrays).
+6. F-10 rejected: the v26 `async_context.json` `enterWith` entry says "That is why
+   `run()` should be preferred over `enterWith()` unless there are strong reasons to use
+   the latter method" (re-fetched 2026-12-21); 4.6.8 now quotes it. F-9: the docs list
+   "No longer experimental" (v17.4.0, v16.14.0) on `events.captureRejections` and
+   `Symbol.for('nodejs.rejection')`, not on the constructor option (added v13.4.0).
+7. F-5 and F-12: the typing check prints the commands as run; "the emitter's context" is
+   "the context of the code that calls `emit`" (see the 4.6.11 entry above, which keeps
+   its old wording as history).
+8. `probe-leakmem-load.sh` (new, one saved run): 6 of 30 `off` runs printed 17 to 77 MiB
+   under eight busy loops, so 4.6.4 says the 1 MiB is a sample.
+
+## Chapter 4.7 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.7.md` (approved automatically). Decisions:
+
+1. Section list: 16 sections (why; sockets and `node:net`; `http.createServer`; request body
+   caps and `413`; response backpressure and the client that leaves; server timeouts;
+   keep-alive, `http.Agent` and closing; `fetch`; names, certificates and connection errors;
+   the request context across a real server; lab A (the HTTP server); lab B (the API client);
+   clinic; exercises; interview and quiz; summary and key). Nine core sections. Budget 5,900
+   prose words (Part plan 6,400); the answer key is planned at 850 because the 4.4 to 4.6
+   review fixes grew each chapter by 500 to 900 words (4.6: 5,833 first draft, 6,471 final).
+2. Deviations from the Part plan: no `GET /orders` list route (the 4.5 store has `get` by
+   ref and no iteration; editing it would break the printed 4.5.12 blocks), so the lab has
+   `GET /orders/:ref` and the export streams the raw NDJSON log (superseded lines
+   included) with `createReadStream`; `retry` is imported as `#lib/retry.mts` because the
+   core's `index.mts` exports none (the package `imports` map resolves under `tsc -p
+   server`, `tsx` and `node --test`); TLS gets one run and one glossary row although the
+   Part plan says "named only"; `/health` stays a placeholder (4.11 owns it); proxies, HTTP/2,
+   WebSocket and `EventSource` are named in one sentence each.
+3. Test counts: baseline 381 (re-run in the scratch copy, 15.6 s); Lab A +12 (body 4, server
+   8) = 393; Lab B +7 (client) = 400 (prototype: 400 of 400 twice, typecheck 0, `node
+   --test server/test/` 94); the lab edits `package.json` (a `dev:server` script) and
+   `.gitignore` only.
+4. Lab design: `readBody` checks the declared length and the counted bytes, the `413` carries
+   `Connection: close`; the request id from a header is accepted only if it matches `^[\w.-]{1,64}$`
+   and is used for logs, never for access; `createOrderServer` passes `headersTimeout`,
+   `requestTimeout`, `keepAliveTimeout` and `connectionsCheckingInterval` explicitly (the
+   interval is a test knob: the default 30,000 ms made the prototype's slow-head test wait
+   30 s); the client puts one `AbortSignal.timeout` on each try, joins the caller's signal with
+   `AbortSignal.any`, reads every reply, never retries a caller's abort or a 4xx, and retries a
+   `POST` only because the store is last-write-wins by ref.
+5. Observed on 26.14.0 and not in the docs pages read (each says "observed"): the `fetch`
+   connection counts (2, or 1 with a 5 ms pause, for five sequential requests); the
+   cross-origin redirect dropping `Authorization`; `fetch` firing no `http.client.*`
+   channel; the request's `'end'` listener running outside the request's context; `enterWith` in
+   a handler leaking to the next keep-alive request only under `--no-async-context-frame`;
+   the slow-body request reaching the handler before the `408`; the `clientError` hang; the
+   partial file of a capped upload; the `lookup` position behind a busy pool. **Docs
+   against run, both printed, no side picked**: the `keepAliveTimeout` default (65000 in the
+   `createServer` option text, 5000 in the property text; the run printed 5000) and "without
+   forwarding the request to the request listener" (true for slow headers, not for a slow
+   body).
+6. Term amendments: the Part plan's first row is split (`socket; node:net` and `listen; port 0;
+   EADDRINUSE` in 4.7.2, `node:http server` in 4.7.3), the timeouts row is split (`server
+   timeouts` in 4.7.6, `keep-alive; http.Agent` in 4.7.7); added rows `request body cap
+   (413)`, `TLS; certificate; certificate authority (CA)` and `connection error codes`; `fetch`,
+   `Request`, `Response`, `Headers` and the timeout rule are one row; 10 glossary rows.
+7. The docs for this chapter are fetched as the full `.json` pages; the converter must walk
+   `options` lists (the `createServer` defaults sit there). Blocked by the egress proxy:
+   `fetch.spec.whatwg.org`, `undici.nodejs.org`, `www.rfc-editor.org` (MDN is reachable).
+8. Ports 3661 to 3664 reserved; only 3661 is opened (the lab A demo, `serve.mts`); every
+   other server uses port 0. Memory probes run with `env -u NODE_OPTIONS`. Servers a script
+   starts in the background are started without `setsid` and killed by pid (a `setsid`
+   wrapper made `$!` the wrapper's pid and left the real process running).
+9. 2026-12-21 (4.7.1): `process.versions.openssl` is 3.5.9 and the `openssl` command is
+   3.0.13; the TLS section (4.7.9) says which one made the certificate and which one the
+   runtime uses. The 4.7.1 version box keeps to the 187-word ceiling: the `req.signal`,
+   `fetch` and `keepAliveTimeout` facts stay in it; `keepAliveTimeoutBuffer` (4.7.6), the
+   proxy variables (4.7.8) and the HTTP channels (4.7.10) are flagged where taught.
+10. 2026-12-21 (4.7.2): `events.once(server, "error")` resolves with an array (it does not
+    reject) because the awaited event is `"error"` itself; later sections that wait for a
+    failure through `once` must destructure `[err]` or wait for another event. Observed on
+    26.14.0; the docs `once` sentence does not cover this case.
+11. 2026-12-21 (4.7.6): `connectionsCheckingInterval` is a runtime option and property of
+    `http.Server` (printed 30000) that `@types/node` does not declare; `createServer`
+    accepts it in the options, reading it needs a cast. The 30 s pitfall is saved as a run
+    that asserts `408 came after more than 10 s`, not a duration. The docs' two
+    `keepAliveTimeout` defaults and the 408 sentence are printed against the runs.
+12. 2026-12-21 (4.7.7): the plan's idle-only `closeIdleConnections()` step is not a separate result on 26.14.0: `server.close()` had already closed the idle connection (open 2 to 1), so `closeIdleConnections()` changed nothing; the section prints that run beside the docs' v19.0.0 note. `agent.requests`, `sockets` and `freeSockets` are summed over their arrays; `http.globalAgent.destroy()` runs before the pool count so its idle socket is not counted.
+13. 2026-12-21 (4.7.9): the TLS example generates its self-signed certificate with the `openssl` CLI (3.0.13) into a temp dir inside `tls.mts` and removes it in `finally`, so no key or certificate is committed and no PEM text is saved; Node's bundled OpenSSL is 3.5.9 (`process.versions.openssl`), so the section names which one made the certificate. Three `dns.lookup` trials ran in one process (pool already warm after trial 1) and printed the same position each time; the plan's 3, 2, 2 did not recur, so the book quotes only the saved lines.
+14. 2026-12-21 (4.7.10): the examples use `examples/4.7/request-context.mts`, a cut copy of the lab's `withContext`, `getContext` and `bindContext`, because the plan forbids importing `acme-orders` from examples. `dc1.mts` (message keys, `*.created` channels) was reduced to `channels.mts` (four channel names, `http.get` against `fetch`) for the word target. Under `--no-async-context-frame` `run` gave `E1 none none`, the same as by default.
+15. 2026-12-21 (4.7.11): Lab A follows plan deviation 2: `createOrderServer` takes `exportLines: () => Readable` and `serve.mts` passes `createReadStream` of the store's log, so the export route streams the raw NDJSON log (superseded lines included) instead of reusing the 4.4 CSV exporter, which takes core `Order` objects, not `SupplierOrder` rows. The slow-head test passes `checkIntervalMs: 20`; the mutant run (nine mutants, plan said five) is saved in `examples/4.7/probe-lab-a-mutants.sh`.
+16. 2026-12-21 (4.7.12): Lab B's `createApiClient` reads every reply body before it branches on the status, a 404 included (the plan's prototype returned `undefined` on a 404 first and left that body unread: the 4.7.7 finding). It exposes no `onRetry`, so the demo shows retries through the stub's call log. The demo lives at `examples/4.7/lab-b-demo.mts` and imports the lab files by relative path (it type-checks under `examples/tsconfig.json`; plan fact 10's "examples never import acme-orders" is kept for every other 4.7 example). Mutants: nine, two survivors disclosed (body read only for a 2xx; ref not encoded).
+17. 2026-12-21 (4.7.14): exercise 6 (`drainingServer`) needs more than the plan's order `close()`, `closeIdleConnections()`, deadline, `closeAllConnections()`: on 26.14.0 a keep-alive connection whose response ends after `close()` stays open until it times out, so a single `closeIdleConnections()` call forced a drain that should have finished (run in the solution check). The solution sweeps every 50 ms and the starter comment says so; Chapter 4.11 owns the complete shutdown. Exercise 3's `NetworkError` codes are `REFUSED`, `RESET`, `TIMEOUT`, `HTTP`, `OTHER` (the plan named the flags only). Exercise checks run real servers on port 0 and no `acme-orders` import.
+18. 2026-12-21 (4.7.16): the answer key is generated, not typed: `examples/4.7/build-key.mjs` copies each solution file, quiz output, per-exercise slice of `solutions-output.txt` and `$ grep -E` evidence block from saved files into the section, so printed code and output equal the files (the 4.5 and 4.6 reviews' finding). Prose is 1,533 words against the plan's 850 (ceiling raised to about 1,500 by the author so the key is not thin). Exercise 6's finding is saved as `drain-finding.mts` (two identical runs): the connection busy at `close()` was still open 300 ms after its response ended and closed at the second `closeIdleConnections()`; the cause is not run. Quiz 3's body-not-read is answered from the code because the program prints nothing about it.
+
+## Chapter 4.7 review fixes (2026-12-21)
+
+Review: `reviews/chapter-4.7.md` (19 findings). Decisions taken with the author's
+delegation, each following the review's recommendation:
+
+1. F-1: tests close their server and sockets in `t.after()` (`withServer(t, ...)`,
+   `serving(t, ...)`), so a test cancelled by its 30 s limit still ends the run. Proved
+   with the hang-type mutants (`.pipe`, no interval, export renamed: the whole mutant
+   run ends); the wrong comment is fixed in all three test files and 4.7.11 and 4.7.12.
+2. F-2: 4.7.11 prints the whole of `body.test.mts` and `http-server.test.mts`.
+3. F-4: the surviving mutants are listed (Lab A: 8 of 20; Lab B: 8 of 16) and three tests
+   were added: `POST /health` is 405, a declared length exactly at the limit is accepted,
+   and a malformed target is 400. Counts are now `npm test` 403 and `node --test
+   server/test/` 97; Lab A alone is 396 and 90 (the checkpoint script sets Lab B's test
+   file aside, so the count is the Lab-A-time one).
+4. F-14: `new URL` failing in `http-server.mts` throws `HttpError(400, "BAD_URL")`.
+5. F-9: the clinic has a fourth case (`headersTimeout: 100` with the default interval),
+   with the broken code of cases 2 and 3; `grep` blocks are generated from saved files.
+6. F-18: the retry codes of 4.7.9 are a five-row table.
+7. F-11: generated sections (4.7.6, 4.7.11 to 4.7.16) start with a hidden
+   `[//]: # (Generated by ...; edit it.)` line, not an HTML comment (the site renders raw
+   HTML as text, and its test fails). Their templates are `examples/4.7/key-template.md`,
+   `examples/4.7/templates/*.md` and `examples/4.7/quiz/section-template.md`; edit the
+   template and re-run `node examples/4.7/build-key.mjs` (`--check` compares) and
+   `node examples/4.7/quiz/build-section.mjs`. No check-book rule.
+8. F-5: the check interval governs `headersTimeout` and `requestTimeout`; an idle
+   keep-alive connection is closed by `keepAliveTimeout` alone (`timeouts.mts` mode
+   `idle-keep-alive`). F-7: `probe-docs.sh` saves the docs entries the version boxes
+   quote. F-15: three exercise checks gained tests (`probe-mutants.sh`: 4 mutants die).
+9. Plan deviations: Lab A has 20 mutants and Lab B 16 (plan: 8 and 9); the exercise
+   checks gained a stand-in request that counts reads and a connection-counting server.
+
+Consequences for Chapter 4.8: (1) baselines 403 and 97; ports from 3671 (3661 is the
+only port 4.7 opens); (2) `fail` in `http-server.mts` is replaced, and `HttpError`
+and `AppError` meet there; (3) config knobs: `bodyLimit` (default 1,048,576, untested),
+the three timeouts, `checkIntervalMs`, the port, the store directory; a default must be
+checked by a run (the docs give two `keepAliveTimeout` defaults); (4) the request id
+pattern `^[\w.-]{1,64}$` has an untested length bound; listeners for `end`, `close`
+and `connection` read no context without `bindContext`; `fetch` fires no
+`http.client.*` channel; (5) no process-level handlers and no signal handling (4.11);
+(6) not run: proxies, HTTP/2, WebSocket, `431`, `ETIMEDOUT` on connect, `dns.resolve`,
+the reset race, `requestTimeout` alone, Windows and macOS, undici 8.14.1; (7) quote
+the templates, not the generated 4.7.15 and 4.7.16.
+
+## Chapter 4.8 plan (2026-12-21)
+
+Plan: `course/plans/chapter-4.8.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; configuration sources; validating configuration at
+   start; operational and programmer errors; structured logging; correlation; redaction; the
+   error-to-response mapping; where logs go; process-level failure; lab A (configuration and
+   logger); lab B (error mapping, process handlers, wiring); clinic; exercises; interview and
+   quiz; summary and key). Nine core sections. Budget 5,970 prose words (Part plan 6,400);
+   the answer-key prose is held to 900 (4.7.16 was planned at 850 and ended at 1,533).
+   Sections 4.8.13 to 4.8.16 are generated from templates with the 4.7 scripts copied into
+   `examples/4.8/` (4.7 review F-11).
+2. Deviations from the Part plan: the mapping gets its own section (4.7 deferred it by
+   name); `pino` is one comparison table in 4.8.5 from the npm README text (`npm view pino
+   readme`, version 10.4.0, not installed, no speed claim); the logger gets `flush()` (the
+   Part plan's 4.11 row flushes logs); the lab edits `http-server.mts`, `serve.mts`,
+   `package.json` (`dev:server`) and `.gitignore` (`.env`); `serve.mts`'s default port moves
+   from 3661 to 3671 (the config default).
+3. **Exit codes follow the book convention of 4.5.10 (0 done, 1 failed, 2 bad command line):
+   invalid configuration exits 2, an uncaught exception or unhandled rejection exits 1.** The
+   BSD `sysexits.h` values (70, 78) are named as the alternative, not adopted. The plan
+   author's prototype used 70 and 78 and is not the plan.
+4. Test counts: baseline 403 and 97 (re-run 2026-12-21); Lab A +18 = 421 (115); Lab B +19 =
+   440 (134). The scratch prototype reached 433 and 127 with 30 tests (feasibility only).
+5. Lab design: `loadConfig(env)` over a Zod object (digits-only strings piped to number
+   limits, because `z.coerce.number()` reads `""` as 0), `ConfigError` with names only;
+   `createLogger({ level, sink, now, base })` with an injected sink, `child`, `flush`,
+   redaction by key, `serializeError` with a cause chain, a fallback line instead of a throw;
+   `mapError` (`STATUS_BY_CODE ... satisfies Record<ErrorCode, number>`, an `AppError` 5xx shows
+   no message, a programmer error is 500 `INTERNAL` with no message, a client that left writes no
+   response and logs at `info`); `installProcessHandlers` over an injected target and `exit`
+   (log once, exit 1); the 4.7 `fail` function is replaced; `createOrderServer`'s `logger` is
+   optional and defaults to a silent logger so the 403 existing tests are unchanged.
+6. Tests assert statuses, ids, codes, counts, variable names and listener counts, never a
+   duration, a port or a message holding a value; every server test closes its server and
+   sockets in `t.after()` and carries `{ timeout: 30_000 }` (4.7 review F-1); the request-id
+   length bound gets its test (4.7 review F-4).
+7. Observed-only statements to flag "observed on 26.14.0": an unquoted `#` truncating a
+   value, a log-only handler exiting 0 (the docs agree), `process.exit` losing queued stdout
+   lines through a slow pipe, the pipe queue length, `styleText` returning plain text off a
+   TTY, `MaxListenersExceededWarning` having no `code`. Docs against run to print both: the
+   `--env-file` and `loadEnvFile` sentences on `NODE_OPTIONS` (not run).
+8. Ports 3671 to 3674 reserved; only 3671 is opened (`lab-b-demo.sh`). A slow reader is a
+   script with a fixed sleep, not `sleep 1; wc -l`. Memory and timing: counts only.
+9. Docs fetched as full `.json` pages (`cli`, `process`, `util`, `errors`, `console`);
+   `github.com`, `docs.libuv.org`, `nextjs.org`, `web.dev` blocked; the npm registry is reachable.
+
+## Section 4.8.1 (2026-12-21)
+
+1. The chapter's `::: version` box holds the pinned tool versions and the one fact this
+   chapter's text leans on from the start (`--env-file`, `process.loadEnvFile` and
+   `util.parseEnv` stable since v24.10.0 and v22.21.0). The plan listed ten more
+   version facts for the box; with the 170-word target they are recorded in
+   `course/versions.md` (re-read from the docs by `examples/4.8/probe-docs.sh`) and each
+   section that teaches one flags it with its own `::: version` callout.
+2. The `::: version` box does not name Linux or root (4.7 did not either); the probe
+   output has both. The plan's 4.8.1 sentence on `--env-file`'s stability is exact: the
+   docs give no stability field, only the "no longer experimental" change entry.
+
+## Section 4.8.2 (2026-12-21)
+
+1. The plan listed `NODE_OPTIONS` in an env file as a docs conflict (`--env-file`
+   applies it, `loadEnvFile` has no effect). It was run: the heap limit with
+   `--max-old-space-size=64` in the file was 160 MiB through `--env-file` and
+   2144 MiB (the no-file value) through `loadEnvFile`. Run and both docs entries
+   agree, so the section prints the run and states no conflict.
+2. The layering definition names command-line flags as the last layer (`parseArgs`,
+   4.5.10) but no run shows a flag layer; the section says so by naming it only.
+
+4.8.3 (2026-12-21): the config schema example reports variable names from
+`issue.path[0]`, deduplicated, in schema order (the run printed PORT, LOG_LEVEL,
+DATABASE_URL, API_TOKEN for a four-issue environment). The plan's prototype exit codes
+70 and 78 are not used: a bad configuration exits 2 (4.5.10 convention), named
+`sysexits.h` 78 as the alternative. The example type-checks with
+`.default(3671)` after `.pipe` (typecheck ok) and the default applied in the run.
+
+- 2026-12-21, 4.8.4: `Error.captureStackTrace` and `--enable-source-maps` are not taught
+  in 4.8.4 (word target 380); not run, no claim made. They move to 4.8.8 or stay named
+  only. `JSON.stringify` of an `AppError` printed `{"name","code","retryable"}`, not `{}`
+  as the plan said for a plain `Error`: its own fields are enumerable. The example
+  imports the real `acme-orders/src/lib/errors.mts` rather than copying it.
+- 2026-12-21, 4.8.5: the plan's `log-shape`, `log-levels`, `log-never-throws` and
+  `log-error-json` examples are one run, `log-demo.mts`, over a prototype `log.mts`
+  (levels are 10 to 40; `stack` and the `util.styleText` pipe fact are left out for the
+  400-word target). The pino README says "Very low overhead", and only links a
+  Redaction page; the table quotes only what the README text shows. The section is
+  generated by `examples/4.8/build-section.mjs` from its template.
+- 2026-12-22, 4.8.8: the plan's `map-error.mts` and `map-server.mts` are one prototype
+  pair, `error-mapping.mts` (mapper) and `error-mapping-demo.mts` (table plus one
+  server), importing the real `AppError`, `ErrorCode` and `HttpError`; `acme-orders`
+  is untouched (the lab is 4.8.12). The prototype's logger line has no stack (the 4.8.5
+  `serializeError` copies name, message and code), so no stack claim is made. The
+  TS7053 workaround from the prototype reproduced under TypeScript 6.0.3 (the compiler
+  calls the index `any`); its cause is an inference, not run. Not run: the
+  headers-sent `destroy` branch, `Error.captureStackTrace`, `--enable-source-maps`
+  (neither moved here; both stay out of 4.8).
+- 2026-12-22, 4.8.9: the plan's `stdout-slow-pipe.mts`, `slow-reader.mts` and `exit-flush.mts` are
+  `log-burst.mts` (modes natural, exit, exitcode, callback) plus `slow-reader.mts`. Sampled sizes
+  live in `log-output-samples*.txt` and are not diffed. The plan's file-sink paragraph, TTY and
+  `console.error` merge-or-split stay not run and out of the text.
+- 2026-12-22, 4.8.10: examples are `crash-handlers.mts` (five handler policies for a
+  timer throw and a rejection, one `policy` mode that logs once with `writeSync` and exits 1)
+  and `process-warning.mts`; the plan's `exit-codes.sh` is not built (invalid config exits 2 is
+  taught in 4.8.3 and 4.5.10). The run confirmed plan fact 6: a log-only handler leaves the
+  process running with exit 0. The `exit code convention` glossary row extends 4.5.10 by
+  sentence; the 4.5.10 row is not edited. `--process-timeout` and the capture callbacks are
+  named only (not run).
+- 2026-12-22, 4.8.11: Lab A files written afresh (the plan's prototype is not in the repo).
+  Differences from the plan's sketch: `loadConfig(env, fileText = "")` takes the text of a
+  `.env` file and layers it under the environment with `util.parseEnv`, so the precedence
+  test exercises the product code (no `process.env` read anywhere in Lab A); the schema has
+  nine settings (`PORT`, `DATA_DIR`, `BODY_LIMIT_BYTES`, three timeouts, `CHECK_INTERVAL_MS`,
+  `LOG_LEVEL`, `API_TOKEN`; no `DATABASE_URL`, the server has no database), one secret
+  (`SECRET_NAMES`), and `ConfigError.names` is not de-duplicated (one issue per key was
+  observed). The logger's `Sink` is `(line) => void | Promise<void>` (not the 4.8.5 glossary
+  row's `void` alone) so `flush()` can wait; `stdoutSink(out = process.stdout)` takes a
+  `TextOut` so a test passes a fake stream; the child shares the parent's pending set.
+  `redact` is path-based (a shared object is not a cycle), calls `toJSON` (a `Date` is an
+  ISO string) and serializes an `Error` with `stack` and a cause chain of three; `time`,
+  `level` and `msg` cannot be overridden by a field. 66 mutants: 63 killed (one cancelled by
+  the 30 s limit, one ended by `timeout`), 3 survive (default stream of `stdoutSink`,
+  default clock, a printing `silentLogger`). A first run had 3 more survivors; two
+  assertions were added. `npm test` 421, `node --test server/test/` 115.
+- 2026-12-22, 4.8.12: Lab B files written afresh. `handleError(res, error, log)` (answer and log
+  in one place) sits in `error-handler.mts` next to `mapError`; a client that left gets no
+  response and an `info` line, a 5xx an `error` line holding the error and a body with the
+  code only, a 4xx a `warn` line with code and status. `http-server.mts` takes an optional
+  `logger` (silent by default), gives each request a child logger with its tenant, logs an
+  `access` line on `res.on("close", bindContext(...))` and loses `fail` and `send`'s unused
+  `close` parameter. `serve.mts` loads the configuration from `process.env` with `--dir` and
+  `--port` laid over it, exits 2 through `writeSync` on a `ConfigError`, and gives
+  `installProcessHandlers` a logger with a synchronous sink (a queued line is lost at
+  `process.exit`, 4.8.9). `API_TOKEN` is required by the Lab A schema though nothing reads it
+  yet, so the closed 4.7.11 demo script no longer starts without it. The README port line
+  (3661 to 3671) was edited. 4.7.11's printed `http-server.mts` is the before picture; the
+  excerpts here are titled `// excerpt: path (what)` (style guide section 8) and check-book
+  compares no block with a file. Mutants: 78, 15 survive (listed in the section and the
+  progress row); `bindContext` on the `close` listener is not needed on Node 26.14.0, as 4.8.6
+  found. `npm test` 440, `node --test server/test/` 134.
+
+
+2026-12-22 Section 4.8.14 (Exercises): the six exercises and their rules are fixed in
+`examples/4.8/exercises/*` (the starter comments state each rule). Decided: exercise 5
+(`boundedSink`) is the "exercise 5" of 4.8.9; its queue does not count the line in
+flight, an idle sink gets a line whatever its size, a warn or error pushes out the
+oldest debug or info lines and is itself dropped only when none is left, and the summary
+(`log lines dropped`, level warn) is sent when the queue has emptied. Exercise 6 is
+checked by `check-main.sh` through `drive-main.mts`; it requires `process.exitCode`
+(a timer left by `main` must still run) and an awaited `flush()`. Checks: 61 mutants, all
+killed (`probe-mutants.sh`); mutants whose damage cannot be seen (for instance a
+non-awaited flush that changes nothing observable) are covered by the driver's
+`RETURNED ... written=` line. `npm test` 440, `node --test server/test/` 134 (acme-orders
+untouched, not re-run).
+
+2026-12-22 Section 4.8.16 (Summary, cheat sheet, answer key): generated by
+`examples/4.8/build-key.mjs` from `examples/4.8/key-template.md` (copy of the 4.7
+builder: `@@code`, `@@text`, `@@slice`, `@@evidence@@`; fails on a missing match or a
+line over 90 characters; `--check`). Decided: the key's prose is 1,209 words against a
+plan of 900 and a report threshold of 1,100, because ten interview notes of at least 60
+words are 637 words by themselves; chapter prose is 6,078. The cheat sheet is hand-written
+(numbers checked against saved files). Quiz item 7 prints `log-output-samples.txt` as
+labelled samples (not diffed). Docs fetched in this chapter: `process`, `cli`, `util`
+(probe-docs.sh) and `errors` (probe-error-kinds.sh); the `console` page and the
+process-I/O sentence of 4.8.9 have no saved fetch, and the list says so. The 4.7 demo:
+`examples/4.7/lab-a-demo.sh` no longer starts without `API_TOKEN` (the Lab A schema of
+4.8.11 requires it, recorded in 4.8.12); not re-run here (it needs port 3661). 4.7.11
+prints the script's run as it was; a reader who runs it now gets a configuration error
+(exit 2), so 4.7.11 needs a one-line note (for example "from Chapter 4.8 on, set
+`API_TOKEN`"); closed sections are not edited here, so the author or the 4.8 review
+decides. `npm test` 440, `node --test server/test/` 134 (re-run, acme-orders untouched).
+
+## Chapter 4.8 review fixes (2026-12-22)
+
+Review: `reviews/chapter-4.8.md` (20 findings). The "Needs author decision" items were
+delegated; each follows the review's recommendation.
+
+1. F-1: the `bindContext` on the `access` close listener stays and is now proved: a test
+   with raw sockets (a client that resets mid-body and one that leaves mid-export) fails
+   when the listener is unbound (mutant "access listener not bound" dies). The earlier
+   wording "not needed on Node 26.14.0" (4.8.12 and the 4.8.12 decision entry above) was
+   wrong for a client that leaves, and is corrected in the section.
+2. F-3: the request context wins over a caller's `requestId` field, and a child's field
+   beats its parent's (`{ ...head, ...extra, ...ids, ...head }`; the id follows the
+   fields). `log-correlation.mts` has the same rule; its saved output changed order.
+3. F-6: `serve.test.mts` (three spawn tests: exit 2 without values, a flag beats the
+   environment, `API_TOKEN` errors) runs `serve.mts` with `process.execPath`,
+   `NODE_OPTIONS` removed and a timeout. Counts: Lab A 18 tests (421 and 115), Lab B 23
+   tests, `npm test` 444, `node --test server/test/` 138.
+4. F-5: mutants (3) to (9) are killed by assertions in existing tests; (1), (10) and (11)
+   stay as disclosed survivors. Lab A: 72 mutants, 4 survive; Lab B: 84, 11 survive.
+5. F-7: `loadConfig` skips `undefined` environment values (they count as unset).
+6. F-8: `API_TOKEN` stays required (it keeps the redaction demo real) and both labs say
+   so. `describeConfig` prints `[redacted]`, the same marker as the logger.
+7. F-2: Section 4.7.11 is not re-run. It prints the Chapter 4.7 files from
+   `examples/4.7/chapter-state/` (snapshots of the 4.7 closing state, taken from commit
+   8de3df9) and carries a note about `API_TOKEN`; `examples/4.7/lab-a-demo.sh` sets a fake
+   one. The saved 4.7 run output is kept as it was.
+8. F-12: Sections 4.8.1 to 4.8.4 are hand-written (no template, no builder). Their blocks
+   were checked once by a script, now saved as `examples/4.8/check-blocks.mjs` with its
+   output `check-blocks-output.txt`; it covers all 16 sections.
+9. F-4: the claim that a failure inside one request never reaches the process handlers
+   was false; `examples/4.8/request-throw.mts` shows an awaited route answered by
+   `handleError` and a timer's throw reaching the handler.
+10. F-15: each interview note is 100 to 116 words, with the follow-up, a trade-off and a
+    failure mode; "not run" hedges are in the not-verified list. Prose: 6,974 words.
+11. F-11: glossary rows were moved into order; `supervisor` is defined in 4.8.10.
+
+Consequences for Chapter 4.9: the review's list ("Consequences for Chapter 4.9") stands,
+with F-1 and F-3 now fixed. Baselines are 444 and 138; the only port opened is 3671
+(`lab-b-demo.sh`), so 4.9 takes 3681 onward and free-checks it. A worker thread has an
+empty `AsyncLocalStorage`, so its lines carry no `requestId` unless the id travels in
+the message; `installProcessHandlers` covers the main thread only and the `writeSync`
+crash logger is a main-thread pattern (not run in a worker); a per-worker logger needs
+its own `flush()`. 4.11 calls `flush()` at shutdown. Quote the templates, not the
+generated sections.
+
+## Chapter 4.9 plan (2026-12-22)
+
+Plan: `course/plans/chapter-4.9.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; spawn, execFile, exec and the events; output limits and
+   deadlines; shell injection; fork and IPC; stopping a child and the process tree; cluster
+   and the shared socket; the worker lifecycle and a crash-loop guard; scaling: cores, memory
+   and state; the decision between threads, child processes and a cluster; lab A; lab B;
+   clinic; exercises; interview and quiz; summary and key). Nine core sections. Budget 6,030
+   prose words (Part plan 6,400); the answer-key prose is held to 1,050 (the 4.8 key was
+   planned at 900 and ran 1,209; if it would pass 1,200 the writer reports). **All sixteen
+   sections are generated from templates** with the 4.8 scripts (`build-section.mjs`,
+   `build-key.mjs`, `check-blocks.mjs`) copied into `examples/4.9/` (4.8 generated 7 to 16 and
+   its review F-12 had to add a block checker for 1 to 4). Quote templates, never the generated
+   4.8.15 and 4.8.16.
+2. Deviations from the Part plan: the decision table is its own section (the brief's one
+   comparison); the forked job is `summary-process.mts`, not `export-process.mts` (it counts
+   orders per tenant and returns a `Map` over `serialization: "advanced"`, so it teaches IPC
+   and does not re-teach 4.4's export); a bounded runner `run-tool.mts` is added (execFile
+   with timeout, `AbortSignal`, `maxBuffer`); `worker-main.mts` repeats `serve.mts`'s wiring
+   rather than editing a tested, printed and closed file; `serve-cluster.mts` defaults to ONE
+   worker because the store keeps orders in a `Map` per process (the plan's run: six `GET`s
+   behind three workers returned `404 404 200 404 404 200`); `load.mts` lives in `server/bin/`
+   (no tsconfig edit) instead of `server/scripts/`.
+3. **Child-process failures map to the existing core code `SUPPLIER_UNAVAILABLE`** with a
+   `reason` field (`timeout`, `aborted`, `output-too-large`, `not-found`, `exit`, `signal`); `retryable`
+   only for `timeout`. No core change and no new `STATUS_BY_CODE` entry (a new `ErrorCode`
+   is a compile error until mapped: 4.8.8).
+4. **A worker that exits with `EXIT_CONFIG` (2) is never restarted** (a bad configuration cannot
+   heal); a crash loop (more than `maxRestarts` unplanned exits inside `windowMs`, backoff
+   doubling) ends in `give-up`, an `error` log and exit 1 of the primary. A planned exit
+   (`exitedAfterDisconnect`) restarts at once and is not counted. Shutdown, draining and
+   signals stay in Chapter 4.11.
+5. Test counts: baseline 444 and 138 (re-run 2026-12-22); Lab A +14 = 458 (152); Lab B +14 = 472
+   (166). The scratch prototype reached 461 and 155 with 17 tests (feasibility only). Tests
+   assert counts, states, reasons and exit codes, never a rate, a duration or a per-worker
+   split; no test depends on `PORT=0` (the config forbids it: the real server is the demo's
+   job); a test that starts a process closes it in `t.after()` and carries `{ timeout: 30_000 }`.
+6. Ports: 3681 to 3684 reserved (all answered `000` to `curl` on 2026-12-22); only 3681 is
+   opened, by Lab B's demo. Every other example that listens uses 127.0.0.1 and port 0 (a
+   cluster's workers share one port).
+7. Measurements: only shapes are claimed (four workers beat one on a CPU-bound route and do not
+   on an I/O-bound one); rates, percentiles, RSS, the `SCHED_NONE` split and the start time are
+   samples from a 4-CPU sandbox whose load generator shares the CPUs. `autocannon` 9.0.0 is
+   named; it installed in a temp folder (exit 0) and may be run once from there, never a
+   dependency of the repo.
+8. Findings the writers must handle: `subprocess.timedOut` is documented (v26.14.0) and exists
+   at run time but `@types/node` 26.6.6 does not declare it (TS2339); `process.send` is
+   optional in the types (TS2722); the sandbox's PID 1 does not reap orphans (a grandchild
+   stayed `Z`), so zombie text is labelled as this sandbox's property; DEP0209
+   (documentation-only, v26.8.2) says `signal` is for cancellation and deadlines, not for
+   disposing of long-lived children; DEP0190 (runtime since v24.0.0) warns when `args` go with
+   `shell`.
+9. Open items inherited from the 4.8 review and kept as "not run": `fs.writeSync(1, ...)` in a
+   worker thread, concurrent appends and compaction from several processes, container log
+   collectors, Windows and macOS, Node.js 26.15.1, `NODE_CLUSTER_SCHED_POLICY`, `sendHandle`.
+
+## 2026-12-22 Section 4.9.5 (plan against run)
+
+- The plan lead "a `Buffer` arrived as a `Uint8Array` under `'advanced'`" was not
+  reproduced: `examples/4.9/ipc-modes.mts` showed `Buffer.isBuffer` true in the child
+  and in the parent (child to parent), constructor name `Buffer`. The docs list Buffer.
+  The book reports the run only and takes no side beyond it.
+- `process.disconnect` is optional in `@types/node` like `process.send`; the examples
+  call `process.disconnect?.()` after the guard on `process.send` (narrowing does not
+  survive into the next statement of a callback for the other method).
+
+## 2026-12-22 Section 4.9.6 (plan against run)
+
+- The plan lead "the zombie stayed `Z` because this sandbox's PID 1 does not reap" did
+  not hold as stated: in `examples/4.9/stop-tree.mts` the group-killed grandchild was `Z`
+  with `PPID 1` after 500 ms and gone within 5 s in both saved runs. The book says the
+  delay is a property of this sandbox (process 1 is `process_api`) and that the cause
+  is an inference. Later sections must not say "PID 1 never reaps here".
+- Zombie observed with `ps` only; the `python3` parent probe and `Symbol.dispose` were
+  not shown (word budget).
+
+## 2026-12-22 Section 4.9.11 (Lab A: plan against run)
+
+- **Abort escalates to `SIGKILL`.** In the lab prototype's shape (`execFile` with
+  `killSignal: "SIGKILL"` and `signal`), the first demo run hung: the `execFile` abort
+  rejected at once with `AbortError` while the child, which ignored `SIGTERM`, kept
+  running (observed on 26.14.0; the docs read do not say which signal an abort sends).
+  `runTool` therefore adds an `abort` listener that calls `child.kill("SIGKILL")` and
+  handles an already-aborted signal; the abort test uses a child that ignores `SIGTERM`,
+  `SIGINT` and `SIGHUP`, and waits for the child to be gone (the call rejects first).
+- **Unknown start failures are not wrapped.** `runTool` maps the six reasons; any other
+  error (a directory is `EACCES`) is rethrown untouched as a bug, not an operational
+  failure. The message of a `ToolError` is `<program> <what happened>` and never holds
+  the arguments; exit code and signal are in `cause`.
+- **`ToolError` takes `(reason, subject, cause)`** and builds its message from one table
+  (`runSummary` reuses it with the subject "summary job"); no `ErrorCode` and no
+  `STATUS_BY_CODE` change (plan deviation 3 kept).
+- **`runSummary(dir, requestId, { timeoutMs, signal, onSpawn })`**: `onSpawn` is added
+  (the plan lists none) so a supervisor or a test can see the child; the tests need
+  its pid. The restored context carries `tenantId: "*"` because a summary spans tenants.
+  A named pipe (`mkfifo`) as the log holds a child mid-job for the SIGKILL, timeout and
+  abort tests (Linux and macOS only). The child's stdout and stderr are dropped
+  (`stdio: ["ignore", "ignore", "ignore", "ipc"]`).
+- **The tests' request-id test cannot tell the context from the message** (a mutant that
+  echoes `message.requestId` survives); said in the survivors. Tests: 8 + 6 = 14 as
+  planned; `npm test` 458 and `node --test server/test/` 152 (both run).
+- **Mutants: 88, not about 12**, 20 survivors disclosed; hang-type mutants (no timeout,
+  no `killSignal`, `shell: true`, dropped arguments) end at the 30 s test limit or by
+  `timeout`; with `t.after()` removed, the `killSignal` hang left one child, killed by pid.
+
+## 2026-12-22 Section 4.9.12 (Lab B: plan against run)
+
+- **A planned exit is left alone, not restarted at once.** The plan's policy test said
+  "a planned exit restarts at once and is not counted"; 4.9.8's `restart-loop.mts`
+  already returned `leave` for `exitedAfterDisconnect`, and a worker told to stop that
+  came back would defeat the stop. `Decision` has three actions: `leave`, `restart`
+  (with `delayMs`) and `give-up` (`crash loop` or `invalid configuration`).
+  `createRestartPolicy({ maxRestarts, windowMs, backoffMs })` is stateful inside (the
+  crash times) but takes the time as an argument; the `maxRestarts + 1`th crash inside
+  the window gives up; a crash exactly `windowMs` old has left the window.
+- **`runPrimary` takes `{ cluster, workers, policy, log, onGiveUp, now?, delay? }`** (the
+  plan's list had `delay` and `now` too). `delay(ms, run)` returns its cancel function:
+  a pending timer would keep the primary alive. `stop` cancels pending restarts and
+  removes the listener but does not stop workers (Chapter 4.11). `ClusterLike` is
+  `fork`, `on("exit")` and `off("exit")`; `node:cluster` satisfies it with no cast.
+- **The primary does not validate the configuration; each worker does.** A worker with
+  a bad configuration exits 2 (stderr names the variables), the policy gives up and the
+  primary exits 2; `WORKERS` is validated by the primary (`workerCount`, exit 2 naming
+  `WORKERS`). `--workers` beats the environment, as `--port` does in `serve.mts`.
+- **Test split 4 + 6 + 2 + 2 = 14, not 4 + 5 + 2 + 3.** The primary's planned-exit and
+  `EXIT_CONFIG` case and the `workerCount` case are tests of their own; the load file's
+  empty-input case is a line of the percentile test, and the 24-sample p99 case too.
+  `percentile([])` throws `RangeError` (the 4.9.9 copy returned `undefined`). `load.mts`
+  guards its command line with `import.meta.main` so a test can import `loadRun`.
+- **Tests give workers a bad `PORT` as a net**: a mutant that let the primary accept a
+  bad `WORKERS` would start workers that stop on `PORT`, never ones that listen (the
+  config forbids `PORT=0`, so a listening test would need a fixed port). The mutant
+  probe opened no port. `t.mock.timers` mocks `setTimeout` for the one test that runs
+  the primary's own timer.
+- **Demo outputs**: `lab-b-demo.sh` (port 3681, the real `serve-cluster.mts`) and
+  `lab-b-policy.mts` (the primary over a real cluster of the crasher fixture, three
+  modes: `crash-loop`, `config`, `stop`) give the crash loop, `EXIT_CONFIG` and the
+  planned-exit and `stop` cases; the crash-loop and `EXIT_CONFIG` cases are not
+  reachable through `serve-cluster.mts` because the server has no crash route (plan).
+  The load lines (`/health`, 400 requests, 16 connections, 1 and 3 workers) are samples
+  in `lab-b-load-samples*.txt`; three workers were not faster than one on `/health`
+  (the handler is tiny and the generator shares the 4 CPUs).
+- **Plan facts re-run**: `404 404 200 404 404 200` again (real `serve-cluster.mts`, 3
+  workers); a `kill -9` worker was replaced as a new worker id (4) after 200 ms; SIGTERM
+  to the primary left no worker alive (observed, Chapter 4.11).
+- **Edits to earlier files: one README line** (the plan lists it); no `dev:cluster`
+  script (`node server/bin/serve-cluster.mts` is short enough); `package.json` untouched.
+- **Mutants: 185, 143 killed, 42 survivors disclosed.** The two runs gave the same
+  verdict for every mutant; the failed-test count of one differed (`restart starts two
+  workers`: 3 and 2), a timing-dependent real-cluster test. A hang ends at the 30 s test
+  limit or by `timeout`; no run left a process, **also with the `t.after()` kill
+  removed** (unlike Lab A): the workers exited once the killed primary's channel closed
+  (observed; the closed channel is the likely cause, not run). First pass: 185 mutants,
+  57 survivors; the weak points that were test gaps (no clock injection, level and
+  pid of log lines, `percentile` rank rounding, concurrency, a thrown request, the
+  default timer's delay, a crasher's exit code) got assertions inside the 14 tests.
+- **Glossary**: two rows (`ClusterLike` (`runPrimary`), `workerCount` (`WORKERS`)); the
+  plan names no term owned by 4.9.12. Running count of the chapter's added rows: 23
+  planned + `bounded runner`, `ToolError`, `decision rule` + these two.
+- **Demo `left` count**: one probe run printed `left: 1` for the final strict `pgrep` (a
+  process on its way out; not reproduced in six runs with a listing). The demo now waits up
+  to 3 s for the count to reach 0 and prints it; the saved runs show 0.
+
+## 2026-12-22 Section 4.9.16 (ceiling raised)
+
+- The plan's 1,050-word target could not hold: the ten interview notes alone were 1,011
+  words, and the 4.8.16 equivalent ran 1,684 prose words. The coordinator raised the
+  ceiling to about 1,800 (hard limit 1,850). Result: 1,494 prose words; chapter 4.9
+  6,281 of 7,000, leaving about 700 for review fixes.
+- Typos in `examples/4.9/quiz/interview-notes.md` (a stray "3 again." paragraph and a
+  duplicated "5.") were fixed; the book text lives in `key-template.md`.
+- The cheat sheet is hand-written from saved lines; its ranges (97-98 and 575-595 rps,
+  1,368-1,417 on the I/O route, thread 34-42 ms, child 58-73 ms) are min-max of saved
+  samples. No new glossary terms.
+
+## 2026-12-23 Chapter 4.9 review fixes (author delegated every decision)
+
+- **Shared port (F-1).** A thread pool behind one accepting thread is the `worker_threads`
+  page's own design (a `net.Server` in `transferList` moves the listening socket; no
+  version is given); the plan's "never" was wrong and the first draft's "not run" was
+  unexplained. 4.9.10 now says: a move is not a share, the cluster is the tested way, the
+  thread pool was not run. No thread-pool lab (it would exceed the cap).
+- **`ToolError` messages (F-2).** An argument value must never appear in a message (the
+  4.8.7 rule on secrets); tests: the six messages as a table and an exit whose argument
+  stands for a secret. `summarize` is extracted from `loadRun` (exported, no clock) so the
+  report line is tested with fixed numbers; `+2` as `WORKERS` and a 404 are tested.
+  Not killable, listed with reasons: A6 (abort listener without `once`), A10 (nothing
+  reads the restored tenant), A12 (only an abort emits `error`), A13 (piped output, the
+  job writes none), A14 (the child sends one reply). The author asked for A10, A12, A14
+  to be killed; no input of `runSummary` reaches them, so they are listed, not hidden.
+  Extra kills: the listener-removed test and `child.kill()` in the SIGKILL test.
+- **`execFile` abort (F-3).** The docs do say an abort is "similar to calling .kill()";
+  `killSignal` has no `execFile` description. `child-abort.mts` is the saved run.
+- **Scheduler-dependent output (F-4).** `probe-scale.sh` renames worker ids `W1`, `W2`, ...;
+  numbers that vary stay in the samples files. `samples.mjs` computes every range the
+  prose and the cheat sheet quote (F-5), so the figures cannot drift.
+- **Broken sources (F-10)** are under `examples/4.9/broken/` with their own tsconfig.
+- **Checkpoint (F-19).** `lab-a-checkpoint-output.txt` deleted: a suite total at "Lab A
+  time" cannot be reproduced in the final tree; totals are Lab B's checkpoint. Mutant
+  scripts match leftovers by command line and working directory (an orphan has no `-P`
+  parent), and say to run in a copy; both were run in a scratch copy.
+- **4.9.5 cuts (F-20):** sending to an exited child and `NODE_OPTIONS` inheritance were
+  cut for words (the 4.9.6 cuts were recorded earlier); now one "Not run" line each.
+- **Test counts:** Lab A 16 tests, Lab B 16: `npm test` 476, `node --test server/test/`
+  170 (baseline 444 and 138).
+- **Words:** chapter prose cut back with the review's optional cuts plus a shorter
+  checklist (dropped from 4.9.16) and tighter fixes; see the word count in progress.md.
+
+
+## Chapter 4.10 plan (2026-12-23)
+
+Plan: `course/plans/chapter-4.10.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; the memory of a process; the garbage collector as seen from
+   outside; CPU profiles; timing a hot path; heap snapshots (capture and cost); reading a heap
+   snapshot; six leak shapes; what is not a fix; diagnosing a live process safely (the decision);
+   lab A; lab B; clinic; exercises; interview and quiz; summary and key). Nine core sections.
+   Budget **5,990** prose words (Part plan 6,400); the answer-key prose is planned at **1,400**
+   (the 4.9 key planned 1,050 and ran 1,494; if it would pass 1,600 the writer reports). **All
+   sixteen sections are generated from templates** with 4.9's scripts (`build-section.mjs`,
+   `build-key.mjs`, `check-blocks.mjs`, `samples.mjs`) copied into `examples/4.10/`.
+2. **No Chrome DevTools**: no browser session is used (the Part plan's open question). Every
+   `.cpuprofile` and `.heapsnapshot` is read by a script, and the book says "not run" wherever
+   DevTools would show the same numbers; the reader script's dominator and size rules are
+   **this book's approximation**, not DevTools' (the source is on a blocked host).
+3. Deviations from the Part plan: the leaky route is a **test fixture** (`server/test/fixtures/
+   leaky-handlers.mts`, six shapes with fixed twins, proven by six tests that fail on the leak),
+   not `examples/4.10/`; the fix is a **12-line bounded map**, not the core `LruCache`, because no
+   server code caches anything and **the core does not export `LruCache`**; `request-timing.mts` is
+   dropped (a mark per request is the leak 4.10.5 and the clinic teach; the `diagnostics_channel`
+   subscription is exercise 6); `diag.mts` is split into `diag-config`, `memory-sampler`,
+   `snapshot-trigger`, `diag-server`.
+4. **A second config schema, `loadDiagConfig`, and no edit of `config.mts`**: `config.test.mts`
+   `deepEqual`s the whole `loadConfig` result, so new keys in `configSchema` would break a
+   closed 4.8 test (and 4.8.3 prints the file). The same pattern and the same `ConfigError` are
+   reused; the seven-line `limit` helper is duplicated and the duplication is named as a cost.
+5. **No edit of `http-server.mts`, `serve.mts` or `worker-main.mts`**: the diagnostics endpoint
+   is a **separate `http.Server` on `127.0.0.1`**, off by default (`DIAG_ENABLED`), started by a
+   new `bin/serve-diag.mts` that calls 4.9's `startWorker`; token-guarded in constant time; its
+   snapshot trigger refuses when `heapUsed` is above `SNAPSHOT_MAX_HEAP_MB` (the capture needs
+   about twice the heap) and when called again inside `SNAPSHOT_MIN_INTERVAL_MS`; files mode 0600
+   in a mode 0700 folder with a fixed name pattern. It is per process: not wired into a cluster
+   (a worker would bind the same port); a cluster is diagnosed by signalling one worker's pid.
+6. **A leak test counts live objects with `v8.queryObjects` and asserts a bound; it never reads
+   `heapUsed` or `rss`**; the leaky variant is asserted to leak and the fixed one not, so
+   reverting a fix fails a test.
+7. Test counts: baseline **476 and 170** (re-run 2026-12-23 in the real tree, git clean);
+   Lab A +17 = **493** (187); Lab B +16 = **509** (203). **Targets, not results**: no lab file was
+   written in the plan (only the two readers and the leak harness were probed); the writers report
+   the real counts.
+8. Ports: **3685 to 3688 reserved** (all answered `000` to `curl` on 2026-12-23); only 3685 (the
+   leaky app) and 3686 (the endpoint) are opened, by Lab B's demo; the endpoint's default port is
+   **3672**; every other server listens on port 0.
+9. Measurements: only shapes are claimed (a snapshot blocks the loop and raises the RSS well above
+   the heap; the floor rises for a leak and not for its fix); GC counts, pauses, snapshot seconds,
+   peak RSS and profile sample counts are samples from one saved run; the **overhead of a profile
+   or a report is not measured and not claimed**.
+10. Snapshots, profiles and reports are **never saved in the repository** (only printed
+    summaries); they hold data: fake secrets only; a probe that searches an artifact for a secret
+    does not contain the secret as a literal in its own command line (the plan's first attempt did).
+11. Closed promises 4.10 must keep (from 4.1.9, 4.1.11, 4.3.6, 4.5.3, 4.6.4, 4.6.10, 4.7.16, 1.9.3,
+    1.9.8, 1.9.10, 4.9.16): `getEventListeners`, `--trace-warnings`, `process.getActiveResourcesInfo()`,
+    a slow-handler profile, the `LoopProbe` served by an endpoint, secrets in a snapshot, the
+    two-snapshot comparison (the book says **three**, and why). `diagnostics_channel` is the 4.6.9
+    row and is relied on, not redefined; `queryObjects` is the 1.9.3 row.
+12. Glossary: **31 rows planned** (29 if the sampler and the trigger merge into the endpoint
+    row); no existing row is edited. **"Detached object" is defined as a browser notion** with the
+    measured Node.js fact (`detachedness` 0 for all nodes of the probed snapshot).
+
+## Section 4.10.1 (2026-12-23)
+
+- `examples/4.10/samples.mjs` tests `process.argv[1]` against its own path instead of
+  `import.meta.main` (Stability 1; the 4.10 plan forbids copying it before a callout
+  exists). It starts with no ranges: each section that quotes a varying number adds its
+  extraction (`both` and `grab` are exported for that).
+- Plan versus run: `v8.startHeapProfile`'s docs entry carries no stability value in the
+  v26.x JSON (the plan said Stability 1). Sections 4.10.6 onward say "added v26.1.0" and
+  do not claim a stability value for it; `v8.setHeapProfileNearHeapLimit` is Stability 1.
+- The 4.10.1 version box keeps only tool versions and `v8.startCpuProfile` (150-word
+  target); the remaining version facts are in the `course/versions.md` block.
+
+## Section 4.10.2 (2026-12-23)
+
+- Plan versus run: the OOM child at `--max-old-space-size=48` printed `46.3 (49.5) -> 46.3
+  (49.5)`, not the plan's 46.9; the exit status is `SIGABRT` with `code null` to a Node.js
+  parent and 134 only to a shell (`oom-samples.txt`). The text and times of V8's report are
+  samples; the section's diffed `oom-output.txt` asserts only the shape.
+- Not taught, to hold 340 words: `--max-old-space-size-percentage`, `constrainedMemory()`,
+  the 13 heap spaces, the 96 MiB what-if (4.10.9).
+
+## Section 4.10.3 (2026-12-23)
+
+- Plan versus run: the plan's `Mark-Compact` kind appears only in the OOM trace (4.10.2); a
+  400,000-row loop printed `Scavenge` and `Incremental Mark-Compact`; the guide prints
+  `Mark-sweep` and no `pooled` field. The section's `::: version` callout reports all three
+  and picks no side. The `'gc'` entry count was 14 (plan: 13, a sample).
+- The floor is forced with `gc()` under `--expose-gc` (1.9.2) instead of `v8.queryObjects`,
+  which prints an `ExperimentalWarning` in 26.14.0 (glossary, 1.9.3). The stable
+  `gc-floor-output.txt` holds only the verdict; the columns are a sample.
+- Not taught, to hold 340 words: `v8.GCProfiler` (named, docs sentence quoted, not run),
+  `v8.setFlagsFromString('--trace-gc')`, a loop-delay run under GC (cross-reference 4.1.8).
+
+
+## Section 4.10.4 (2026-12-23)
+
+- Open decision L5 (whose gap a sample owns): the V8 / DevTools profile-format page is not
+  reachable here (proxy refused chromedevtools.github.io). The `@types/node` 26 comment says
+  `timeDeltas` are "Time intervals between adjacent samples in microseconds. The first delta
+  is relative to the profile startTime." The section charges a sample the gap after it
+  (`timeDeltas[i + 1]`) and says so as the script's own choice, not checked against DevTools.
+- Plan versus run: `handle` was present in the profiles (no inlining observation), so the
+  `--no-turbo-inlining` run and the `k2.mts` GC run were dropped; the GC pseudo-frame comes
+  from the main workload. No folded-stacks script, no `--cpu-prof-interval` run (docs
+  sentence only). Capture uses the callback `Session` (Stability 2 module) to avoid the
+  Stability 1 Promises API.
+
+## Section 4.10.5 (2026-12-23)
+
+- Lead L8 (a warning at one million buffered marks) is **left out**: the v26.x `perf_hooks`
+  JSON has no such sentence and the 1,000,001-mark loop was not run, so the section
+  says nothing about it. The buffer trap is taught from the docs sentence ("should be cleared
+  ... manually"), 40,000 marks and 20,000 measures, and `clearMarks()` / `clearMeasures()`.
+- Plan versus docs: the plan said `timerify` of an async function is "observed, docs not
+  explicit"; the docs are explicit (a `finally` handler reports the duration once the promise
+  settles). The run agrees (mean 50.6 ms for a 50 ms wait); both are in the section.
+- Scope of "a mark per request": taught here as a 20,000-iteration loop (counts, `heapUsed`
+  in a samples file); the per-request framing with 60,000 entries after 20,000 requests stays
+  with the clinic (Section 4.10.13), not repeated here.
+- `channel-timing.mts` keeps the start time in a `WeakMap` keyed by the request (forward
+  reference to Section 4.10.9). Payload keys (`request, response, socket, server`) were read
+  from the docs and printed by the run. The built-in HTTP channels are Stability 1 in the
+  docs; `diagnostics_channel` itself and `tracingChannel` (stable v26.8.0) are Stable.
+- Request durations are not printed (count and "all >= 0" only). Exercise 6 (`/debug/timing`)
+  and the lab drop of `request-timing.mts` are unchanged.
+
+## Section 4.10.6 (2026-12-23)
+
+- Docs against run, both reported, no side picked: the `v8.writeHeapSnapshot` docs give the
+  default name `Heap-${yyyymmdd}-${hhmmss}-${pid}-${thread_id}.heapsnapshot`; on 26.14.0 the
+  call with no argument wrote `Heap.<date>.<time>.<pid>.<tid>.<seq>.heapsnapshot`, the
+  pattern of the signal's docs example (examples/4.10/snapshot-write-output.txt).
+- Plan versus run: the plan's 107 MB, 2.3 s gap and 2.9 times were one sample; the two saved
+  runs gave 87 MB, 1.7 to 2.3 s and 3 to 3.1 times. Sections 4.10.7 onward quote shapes and the
+  saved ranges only.
+- Not run in 4.10.6 (named from the docs, said so): `--heap-prof` (a probe is cheap if 4.10.10
+  has words), a cluster worker's signal, a worker-thread snapshot, `exposeInternals`,
+  `exposeNumericValues`, the effect of `--diagnostic-dir` on snapshots. `v8.startHeapProfile`
+  is mentioned only as added in v26.1.0 (no stability claimed).
+- `snapshot-signal.mts` reads `/proc/<pid>/status` (Linux only) for VmRSS and VmHWM and stops
+  if a snapshot file passes 150 MiB.
+
+## Section 4.10.7 (2026-12-23)
+
+- The reader (examples/4.10/snapshot-reader.mts) is a standalone example; the lab's tested
+  `heap-summary.mts` (Section 4.10.12) is not created here. Rules: weak and shortcut edges
+  dropped, iterative dominators, retained size summed up the dominator tree, groups by
+  constructor name, string-like nodes masked as `(string)`, edge names printed only for
+  context and property edges. Pinned by a hand-built graph; DevTools' rules were not read.
+- Plan versus run: the first reader run counted 1004 `LeakedOrder` nodes (two closure and two code nodes
+  share the name); the reader now labels closures and code `name (type)`
+  and masks string-like nodes, giving 1000, 2000, 3000. Sizes of the 5,000-object table in
+  the plan were not re-quoted.
+- Not run (said or left out): DevTools views, `detachedness`, the weak-edge-counted,
+  string-leak and no-warm-up what-ifs (word budget; 4.10.12 may take one).
+
+## 2026-12-23: Section 4.10.8 (leak shapes)
+
+- The harness is `examples/4.10/leak-shapes-lib.mts` (six handlers, variants `leaky`,
+  `fixed` and trap variants) and `leak-shapes.mts` (one child per row); Section 4.10.12's
+  lab ships the tested fixture in acme-orders.
+- The three-snapshot runs use 200 requests per step: the 4.10.7 reader took 19.7 to
+  23.3 s (samples) to summarise three timer snapshots and under a second for the other
+  shapes; the cause was not investigated (the reader's file was not changed).
+- Retainer paths are not printed here: the emitter's varied between two runs, the
+  context shape's ran through the tick queue; the grown constructor names are diffed.
+- A leak test asserts the live count from `queryObjects`, never `heapUsed` (Lab B).
+
+## 2026-12-23: Section 4.10.9 (what is not a fix)
+
+- The Node.js v26.x `v8`, `cli` and `globals` JSON pages do not mention `WeakRef` or
+  `FinalizationRegistry` (saved search); the section quotes MDN for both.
+- The 96 MiB what-if left by 4.10.2 is run in `bigger-heap.mts` (flags 48 and 96); the
+  counts reached are samples, only the SIGABRT outcome and "larger limit kept more" are
+  diffed.
+- The weak-cache table is a sample file: after one collection one record stayed alive
+  in both runs; the cause was not investigated.
+
+## 2026-12-23: Section 4.10.10 (diagnosing a live process)
+
+- The decision table is by tool (memory sample, report, CPU profile, snapshot by signal,
+  near-limit snapshot, inspector) against loop and memory cost, secrets and a verdict, not
+  by symptom as the chapter plan drew it. Cells say "not measured" or "not run" where no
+  run or docs sentence backs them; the verdict column is labelled a judgement.
+- A diagnostic report file was mode 644 here, a snapshot's 600; the cause (umask) is an
+  inference, not run.
+- `--heapsnapshot-signal` reached a cluster worker: a signal to one worker's pid wrote one
+  file with that pid. The report's own signal flags and `--report-on-fatalerror` are named
+  from the docs, not run.
+
+## 2026-12-23: Section 4.10.11 (Lab A: a guarded diagnostics endpoint)
+
+- Plan targets reached, not forced: 17 new tests (4 + 4 + 4 + 4 + 1); `npm test` 493 and
+  `node --test server/test/` 187 (baseline 476 and 170); `npm run typecheck` 0.
+- `DIAG_PORT` is 0 to 65,535, not 1 to 65,535 as the plan said: 0 means any free port, so
+  a test or a demo can ask for one. `loadConfig` (the order server's `PORT`) is unchanged
+  and still refuses 0. Default 3672 (free-checked with curl, answered 000).
+- A sample has five numbers (`at`, `rss`, `heapUsed`, `heapTotal`, `external`), not six:
+  `v8.getHeapStatistics()` has no `arrayBuffers` key (its keys were printed in a scratch
+  run, not saved) and `process.memoryUsage()` is the call the docs call slow.
+- The answer of `/debug/memory` adds `heapSizeLimit` to the plan's list (latest, `growth`,
+  `floorRising`, a sample count).
+- Files written: the snapshot gets an explicit `chmod 0600` and the folder `chmod 0700`
+  (also when it already existed). 4.10.6 observed 0600 from `writeHeapSnapshot()`; the
+  docs were not read for it, so the lab does not rely on it.
+- Added to the plan: `startDiagServer` (binds `DIAG_HOST`, loopback, through the order
+  server's `listen`) so that a test reads `address()`; the request id is generated and a
+  caller's `x-request-id` is ignored; the access line logs a route name, never caller text;
+  an empty token is refused by the factory; the `Bearer` scheme is matched without regard
+  to letter case (RFC 9110, from memory: not re-read).
+- Constant time cannot be seen from behaviour. The tests pin it in two ways: wrong tokens
+  of the same, a longer and a shorter length answer 401 (a raw `timingSafeEqual` would
+  throw), and the source of `diag-server.mts` must contain `timingSafeEqual(`. A mutant
+  that swaps in `===` is killed by the second only; this is stated, not hidden.
+- Only the earlier `acme-orders` file touched: `README.md`, one line. No `dev:diag` script
+  (the command is one line). `config.mts`, `http-server.mts`, `serve.mts` and
+  `worker-main.mts` are not edited; `serve-diag.mts` calls 4.9's `startWorker` and then
+  starts the endpoint only when `DIAG_ENABLED` is true (one process: a cluster worker would
+  bind the same port, Section 4.9.7).
+- Mutants: 189 run in a scratch copy of `acme-orders` (a `node_modules` link; the real tree
+  checked unchanged), the whole script twice with the same verdicts: 162 killed by the
+  tests, 27 survived (list and reasons in the saved output). Of the 27, 9 are wiring in
+  `serve-diag.mts` that the tests do not start and the demo's output catches (the probe runs
+  the demo against each); 3 remove a test's own cleanup (the probe counts the temp
+  entries left: 4, 6 and 1); 15 are listed with reasons (equal-valued fields, an
+  equivalent filter, a hash name, the logger's redaction, a mode that `chmod` fixes at once,
+  an unreachable guard, and four that neither tests nor demo output observe).
+- A first pass of the mutants (with fewer assertions) led to test changes, all kept: a
+  failed assertion before `stop()` left a real timer running (the process hung until
+  `timeout`), so `t.after()` stops it; `start()` registered its temp-folder cleanup after
+  `listen`, so a failed `listen` would leave it, now registered first; assertions were
+  added for the exact keys of the access line, the exact route names, the lower-case
+  scheme, a window count that differs between 4 and 6 samples, the first step of
+  `floorRising`, a retention list that sorts by number and an unrelated `heap-5.*.bak`
+  file, a pre-existing folder of mode 0755, a failed write that must not start the
+  interval, and the real default clock and `heapUsed`. That first pass is not saved.
+- The hang mutants end by `timeout` (exit 124) and left no process behind (0 by pid): GNU
+  `timeout` signals its whole process group. The 4.9 lesson (a child left by a missing
+  `t.after()`) did not reproduce here; the temp-entry count shows the leak instead.
+- The demo uses ports 3685 to 3688 (order and diagnostics, then a child with the endpoint
+  not enabled), all free-checked with curl before the run.
+- Glossary: three rows (`guarded diagnostics endpoint`, `memory sampler`, `snapshot
+  trigger`), not merged.
+
+## 2026-12-23: Section 4.10.12 (Lab B: the summariser, a leaky fixture and a leak hunt)
+
+- The 4.10.7 reader's dominator loop made one pass per timer (200 timers: 200 passes;
+  600: 600; the cache shape: 5), so it was quadratic: 600 timers took about 10 s. The
+  lab reader uses Lengauer and Tarjan's algorithm (simple version, iterative DFS and
+  path compression). 600 timers: about 145 ms. Equal counts and shallow sizes on 8,146
+  rows. That timers form a chain is an inference, not run. The 4.10.8 finding is fixed
+  in the lab reader; the 4.10.7 file is not edited (earlier files are read-only).
+- A nested object of one name is counted once in its row's retained size (the 4.10.7
+  reader counted it twice).
+- `diffSnapshots` takes three row lists (summaries), not snapshots, and a `minStep`;
+  the command gained `--min N` because JIT rows (`(code)`, `system / ...`) grow by about
+  110 per step even in the fixed variant. The demo uses 500-request bursts and
+  `--min 400`.
+- `parseProfile` and `readProfile` were added; the command exits 1 for an unreadable
+  file or an unknown layout (one line on stderr), 2 for bad arguments (usage).
+- The fixture makes one record per case (`make()`): a record shared by the cases is
+  captured by every closure of the function scope, so even a callback that never names
+  it would keep it alive (found by a surviving mutant). `handle` returns the request id
+  it read from the real context; `keptIds`, `listenerCount` and `reset` are exported;
+  `QuoteRecord` takes a request id.
+- Leak tests assert exact fixed counts (10 for the bounded shapes, 0 otherwise), not
+  "at most", and watch for `MaxListenersExceededWarning`.
+- The demo prints only deterministic rows; generic rows (varying by +-1) go to the
+  samples file. Ports 3685 and 3686, free-checked with curl. A snapshot rate limit of
+  2 s makes the demo sleep 2.5 s between bursts.
+- `examples/4.10/lab-b-reader-speed.mts` added (old reader with a pass counter against
+  the lab reader).
+- Counts: 16 new tests (6 + 3 + 1 + 6); `npm test` 509 and `node --test server/test/`
+  203 as planned (see progress.md for the saved run).
+- No README edit for Lab B. The `queryObjects` ExperimentalWarning on 26.14.0 is
+  already covered in Section 4.10.8.
+- Glossary: two rows (`heap summary (summariseSnapshot)`, `leak test (live count)`).
+- Saved mutant outputs: the final echo line was shortened after the two identical runs
+  (to keep the printed block within 90 columns) and the same edit made to both saved
+  outputs; no verdict changed. The reader-speed example was re-run twice after its
+  message was shortened for the same reason.
+- Survivors (41 of 245): 16 in the lab files and tests, each with a printed reason
+  (equivalent: `clearTimeout` clearing an interval, the in-checks before `typeof`,
+  the unknown-option check; unmeasured: time-only changes, record size; test
+  cleanups that cannot assert themselves), and 25 in the demo-only server, 15 of them
+  caught by the demo. "Bucket not emptied" is not proven equivalent.
+
+## 2026-12-23: Section 4.10.13 (common mistakes and debugging clinic)
+
+- Case 4 kept with a corrected diagnosis. The plan's lead said a heap snapshot's
+  constructor table shows small `Buffer` objects and not the bytes. The run shows both:
+  `Buffer` rows are small (shallow 0.1 MiB for 604 nodes) and the bytes are a separate
+  `system / JSArrayBufferData` row (39.3 MiB), counted by the 4.10.7 reader. The
+  "leak only a floor shows" fallback was not used.
+- Section 4.10.2 said a snapshot "sees only the first kind" (heap fields). That is
+  contradicted by this run; the sentence now points to Section 4.10.13. Template and
+  book file changed, nothing else.
+- Case 1 uses `AsyncLocalStorage.bind` (the name in 4.10.8), not the plan's `bindContext`.
+- No fifth case (word ceiling); no glossary rows (no term is owned here).
+
+## 2026-12-23: Section 4.10.14 (exercises)
+
+- Exercise 6 has no learner-written test: the check holds the missing-token 401, wrong
+  token, other scheme, bare token, 405 and `allow` cases, and one source check that the
+  copy still calls `timingSafeEqual` (as Lab A pins constant time). The route lives in a
+  scratch copy (`diag-copy.mts`); acme-orders is not edited.
+- `startTiming` ignores `/debug/` urls (the endpoint is not timed) and reports
+  milliseconds from a histogram of nanoseconds; the check warms up before timing starts,
+  because a cold first batch made one percentile mutant survive in one probe run.
+- Exercise 5 is two files: `cache.mts` (fix `close()`) and `leak-check.mts` (`leaks()`),
+  checked against five given versions in `refs.mts` (the leak, two half fixes, and two
+  that leak one thing from one cache in fifty).
+- `queryObjects` prints an ExperimentalWarning (Section 4.10.8); `check-guard.mjs`
+  removes the default warning printer so the saved output is stable.
+- Probe: 101 mutants in a scratch copy, run twice with identical output: 97 killed, 4
+  survived, none hung. Survivors are equivalent: the short-input guard of
+  `growthPerMinute` (variance 0 returns 0 anyway), the two heap-mean changes (constants
+  cancel in the covariance; algebra, not a proof run) and the missing `format` of
+  `queryObjects` (the default is a count, shown by a proof line). Survivors of earlier
+  probe versions (sweep boundary, sweep cadence, unref'd timer, 0 ns record, token
+  compare, one-leak thresholds) were killed by strengthening the checks, not accepted.
+- No glossary rows: the section defines no term (mutant is Section 4.2.15; folded stacks
+  are in Section 4.10.12's code).
+
+- 4.10.15 (2026-12-23): questions only, as 4.9.15. The section prints `quiz.mts` and the
+  nine questions; the saved lines (`quiz/quiz-output.txt`, run twice, identical) are
+  not printed, because each is an answer; 4.10.16 prints them. Plan leads adapted to
+  runs: the `47.0 (49.5) -> 46.9 (49.5)` line did not reproduce (the last two
+  Mark-Compact lines of the 48 MiB child have before = after at one decimal); a
+  zero-filled `Buffer.alloc(50 MiB)` grows `external` and `arrayBuffers`, not `rss`;
+  12 `abort` listeners on an AbortSignal give 0 warnings. Item 9 reports extra live
+  `Tracked` as a difference against the count taken before. Answers and interview
+  notes for 4.10.16: `examples/4.10/quiz/README-key-notes.md`. No glossary rows.
+
+2026-12-23 (4.10.16): The Answer Key is built by `examples/4.10/build-key.mjs` from
+`key-template.md`; its `@@slice@@` directive now searches after the `=== solutions` line
+of `exercises-output.txt` (the file lists the six failing starters first, so the old
+search would have printed a starter and its failures). No nodejs.org diagnostics guide is
+linked in Further reading: this writer did not read them in full (earlier sections read
+two and cite them in text). The 134 exit code and the `rss` reason for a zero-filled
+`Buffer.alloc` stay flagged as arithmetic and inference. Interview note 1 uses the
+4.10.13 correction (`system / JSArrayBufferData`). 4.10.16 owns no glossary term.
+Chapter 4.10 status: written, awaiting review.
+
+## 2026-12-23 Chapter 4.10 review fixes (author delegated every decision)
+
+- **Buffer leaks (F-1).** `/debug/memory` now returns `externalRising` (same window test on
+  `external`) beside `floorRising`; the order of questions in 4.10.10 and the cheat sheet is
+  "does `rss` rise? heap floor or external? snapshot, else report"; if only `rss` moves, stop
+  and say what was not measured. One new Lab A test (flat heap, climbing external).
+- **Endpoint guards (F-2).** Tests for a token in the URL or any header but Authorization,
+  an error log without credentials, no CORS headers, and a serve-diag start-up test. The
+  launcher test uses ports chosen by the OS (`freePort()`), not the reserved 3685/3686,
+  because tests use port 0 or OS ports. Two launcher-check mutants cannot be killed (the
+  schema refuses first) and are listed.
+- **Printers (F-5).** The readers return names as found; the printers escape control, format
+  and line-separator characters (`show()`, `\uXXXX`) and cut after escaping.
+- **`SNAPSHOT_DIR` (F-10).** No default; required when `DIAG_ENABLED`. A predictable path in the
+  shared temp folder is a risk, so the operator names a private folder.
+- **Leftover evidence (F-7).** Strict pgrep `'^[^ ]*node .*examples/4.10/'` in the five probes
+  whose leftovers files are cited or re-run (diagnostics, cpu, gc, reading, clinic); eight older
+  probes keep the loose pattern, and their saved files print "no process left".
+- **GC guide (F-11).** `probe-gc.sh` fetches the GC-traces guide and prints the mention counts;
+  4.10.16 lists both guides read.
+- **Exercise 6 (F-9).** The constant-time check is still a source-text check; it now strips
+  comments, refuses a token in the URL, and has two more mutants. The text says so.
+- **Counts.** Lab A 26 tests, Lab B 17; `npm test` 519, `node --test server/test/` 213. Mutants:
+  Lab A 207/193/14, Lab B 254/212/42, exercises 103/99/4. Prose 6,649 words (cap 7,000).
+
+## Chapter 4.11 plan (2026-12-23)
+
+Plan: `course/plans/chapter-4.11.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; signals and exit codes; draining one HTTP server; the
+   shutdown order, one timeout and a second signal; stopping a cluster; liveness, readiness and
+   startup; PID 1, init and zombies; memory in a container; the image and `HEALTHCHECK`;
+   orchestrator probes and nested timeouts; lab A; lab B; clinic; exercises; interview and quiz;
+   summary and key). **Nine core sections** (the image and the orchestrator are two sections so
+   the Kubernetes caveat, YAML parsed and not run, does not leak into the all-run image section).
+   Budget **5,900** prose words (Part plan 6,400); answer-key prose **1,400** (hard stop 1,600);
+   1,100 under the 7,000 cap for the fix pass (4.9 and 4.10 fix passes added 700 and 660). All
+   sixteen sections are generated from templates with 4.10's scripts copied into `examples/4.11/`.
+2. **Docker runs.** The Part plan's open question is answered: a private `dockerd` (data root
+   `/tmp/dk311/data`, socket `/tmp/dk311/d.sock`, pidfile `/tmp/dk311/d.pid`) started in 4 s,
+   cgroup v1, 29.9.3; `--init`, `docker stop`, `HEALTHCHECK`, `--memory` OOM kill (137), an image
+   build and a container run of the lab server all worked (probe table D1 to D17 in the plan).
+   Each Docker-dependent writer re-probes first and says "not run" for what cannot start; a probe
+   starts the daemon only if none answers and stops **only the pid it started**. The sandbox's
+   TLS interception still needs 3.11.3's `acme-node-ca` base for `npm ci` inside a build.
+3. **Kubernetes cannot be verified here** (kubernetes.io, docs.docker.com, man7.org and
+   github.com answer 403): the probe YAML is shown, **parsed for syntax** (`yq`, PyYAML 6.0.3),
+   **not run and not schema-checked**; its field names are flagged "recalled, verify at the page"
+   in a `::: version` callout and the key's not-verified list; no kubernetes.io, docs.docker.com or
+   man7.org link is used.
+4. **Deviations from the Part plan's lab row**: no edit of `http-server.mts`, `serve.mts`,
+   `worker-main.mts`, `cluster-main.mts` or `serve-diag.mts` (printed in closed sections 4.7.11,
+   4.8.12, 4.9.12, 4.10.11; each says "no shutdown handling: see Chapter 4.11"); new
+   `src/shutdown/shutdown.mts`, `src/shutdown/shutdown-config.mts` (a second zod schema, as 4.10's
+   `loadDiagConfig`, because `config.test.mts` `deepEqual`s the whole `loadConfig` result),
+   `src/http/drain.mts`, `src/http/probes.mts` (`withProbes` wraps the server's `'request'`
+   listeners; the 4.7.11 `/health` stays as printed), `src/app/start-app.mts` (a **third copy** of
+   the wiring: `startWorker` returns nothing, so the server handle is lost; named cost),
+   `src/cluster/cluster-stop.mts` (beside `runPrimary`, which already returns `stop`),
+   `bin/serve-prod.mts` (one entry point: one process, or a cluster when `WORKERS` is set),
+   `server/Dockerfile`, `server/Dockerfile.dockerignore`, `server/deploy/pod.yaml`.
+5. **One shutdown path** serves a lone process, a cluster worker and `docker stop`; the primary
+   stops the restart policy first and then forwards SIGTERM to workers (to be confirmed by the
+   4.11.5 run against `worker.disconnect()`; if `disconnect()` loses fewer requests the design
+   changes, the tests do not). **One deadline for the whole shutdown**, one `AbortSignal`; the
+   readiness grace is a separate step before it; the nested-timeouts rule (grace period greater
+   than `preStop` plus `READINESS_GRACE_MS` plus `SHUTDOWN_TIMEOUT_MS` plus a margin) is a test
+   that reads the YAML and the config defaults.
+6. **Exit codes**: 0 clean, 1 failed or forced, 2 configuration (4.8.10's convention); 143 and
+   137 are what a shell, a supervisor or `docker inspect` reports, not what the service chooses.
+   Next.js's `process.exit(143)` after draining (read in `start-server.js`, `next` 16.4.6, not
+   run) is shown as the alternative and explains 3.11.3's 0.2 s and 143.
+7. **A liveness route never calls a dependency; the diagnostics endpoint is never a probe**
+   (4.10's consequence). `HEALTHCHECK` probes `/livez`; readiness belongs to the orchestrator.
+8. The image's heap flag is `--max-old-space-size-percentage=75` **as a measured example**; the
+   book teaches the arithmetic, the per-process multiplication in a cluster (to be run) and
+   "measure". 4.10's "+96 MiB" is that machine's: in containers the run showed +6 and +12 MiB
+   (observed, not explained).
+9. Docs against run, printed both ways: `constrainedMemory()` "0 if no constraint" against about
+   2^64 in a no-limit container; "available system memory" against the percentage taken from the
+   container limit; 4.10.2's exit 134 for a V8 heap OOM against 139 in a container (a lead).
+10. Obligations: 23 promises of closed chapters (58 "Chapter 4.11" hits in 1.9, 3.11, 4.1 to
+    4.10) are listed in the plan with the paying section; closed sections are not edited; the
+    Part plan's "Graceful shutdown and `next start`" item is decided: read once, not re-run.
+11. Test counts: baseline **519 and 213** (re-run 2026-12-23, git clean). Lab A 21 tests
+    (**540 and 234**), Lab B 16 (**556 and 250**). **Targets, not results**: no lab file was
+    written in the plan; the writers report the real counts.
+12. Mutants: about **225** across the labs (Lab A about 125, Lab B about 100) plus about 100 for
+    the exercises; the 4.10 lessons are binding: mutants generated by operator class, every
+    survivor listed with file, line, operator and reason, none predicted as "few", each survivor
+    reviewed, two identical runs, `hung` counted separately.
+13. Ports: **3689 to 3692 reserved** (all answered `000` to `curl`, as did 3671 and 3672): 3689 Lab
+    A demo, 3690 Lab B local wiring check, 3691 the container demo's published port, 3692 the
+    cluster demo; every other server listens on port 0.
+14. Glossary: **21 rows planned** (20 if `probe routes` merges into `readiness probe`); no
+    existing row is edited; `draining` says in its first clause that the stream event `'drain'`
+    (4.4.4) is a different thing.
+
+## 2026-12-23: Section 4.11.1 (why this matters, objectives, prerequisites)
+
+1. **Machinery**: `examples/4.11/{build-section,build-key,check-blocks,samples}.mjs` copied from
+   4.10 with the chapter number and the plan's 15 file names; both builders skip while their
+   template is missing (`build-key.mjs` printed `skipped` instead of failing, so the gate
+   `build-key.mjs --check` passes until 4.11.16). Directives unchanged (`@@generated@@`,
+   `@@code`, `@@text`, `@@part`, `@@lines`, `@@excerpt`, `@@slice`, `@@evidence@@`).
+2. **Word budget**: the 150-word target includes the heading, the chapter title and the
+   version box, so the box names Node.js, Docker, the image with its digest, TypeScript,
+   `@types/node` and cgroup v1 and nothing more; the 4.11.1 section has no forward-reference
+   sentence (the plan names none for it). Terms used there are cross-referenced, not defined.
+3. **Docs probe fix**: 4.10's `probe-docs.sh` walk takes the first entry of a name; for
+   `server.close` that is the `'close'` event (added v0.1.4), not the method (added v0.1.90,
+   changed v19.0.0). 4.11's script prefers a non-event entry. Closed 4.10 files unchanged; no
+   a 4.10 entry shared such a name was not re-checked.
+4. **Docker re-probe**: the daemon started by hand in the plan's session did not exist now;
+   `probe-versions.sh` starts it with `nohup ... &` (no `setsid`), stops it by the pid in its
+   pidfile and removes the pidfile and socket; the data root `/tmp/dk311/data` is reused, not
+   removed. Later Docker sections re-probe first and say "not run" if it cannot start.
+5. **Glossary**: no row owned by this section (the 21 planned rows start at 4.11.2).
+
+## 2026-12-23: Section 4.11.2 (signals and exit codes)
+
+1. **Plan facts re-run**: all of fact 1 and L1, L2 (exit 0 after a handler; the Next.js 143
+   stays 4.11.9's read), L3 (`getStore()` is `undefined` in the listener) reproduced. New
+   from the runs: the `exit` event is printed after a handler that clears the timer and not
+   after a default SIGTERM, SIGINT or SIGKILL, nor after a listener that re-raises.
+2. **Re-raise**: a listener that cleans up and then `process.kill(process.pid, "SIGTERM")`
+   (the listener was `once`, so the default is back) ends as `code null, signal SIGTERM`; the
+   shell number (143) was not run through bash for it.
+3. **Not run**: Windows, `SIGHUP`, `--process-timeout` (124 is the docs' own example text),
+   an empty loop exiting before the listener, a listener registered inside a request.
+4. **Glossary** rows added: signal exit code (143, 137); signal handling (SIGTERM, SIGINT)
+   (2 of the 21 planned rows; 19 to go).
+
+## 2026-12-23: Section 4.11.3 (Draining one HTTP server)
+
+1. `examples/4.11/drain-http.mts` holds a standalone `drain(server, graceMs)` (close,
+   `closeIdleConnections()` every 25 ms, `closeAllConnections()` at the deadline); the
+   library `src/http/drain.mts` stays with Lab A (4.11.11). Elapsed times go to stderr
+   and are saved as samples (`drain-http-samples*.txt`; ranges `cleanMs`, `forcedMs`).
+2. Differs from plan: the keep-alive `Connection: close` example
+   (`drain-connection-close.mts`), the request on a reused socket after `close()` (L4),
+   and the streaming export torn down (L5, `pipeline`) were not run (word budget); named
+   "not run" in the section. Plain `close()` with a response that ends later left the
+   callback uncalled for 1,000 ms (that is the late-idle trap); the cause is an
+   inference. L6 (callback after the last response) is shown by the `drain()` case.
+3. **Glossary**: `draining` added (3 of the 21 planned rows; 18 to go).
+
+## 2026-12-23: Section 4.11.4 (Shutdown order, one timeout, second signal)
+
+1. `examples/4.11/shutdown-order.mts` holds a standalone cut coordinator (steps in order,
+   one timeout, an `AbortSignal`, a second signal run in a child sent SIGTERM twice);
+   the library coordinator stays with Lab A (4.11.11). The "injected clock" of the plan
+   is an injected timeout (150 ms), not a fake clock. `shutdown-lines-lost.mts` is a
+   two-line shape (a sink 20 ms late), not 4.8.9's 20,000-line measurement.
+2. Differs from plan: the step list is taught in prose, not run against the real
+   `FileStore`; the `Timeout` in the "still active" line is a stand-in for a kept-alive
+   socket (the run holds an interval). The cause of the lost lines is a fit, not proved.
+3. **Glossary**: `graceful shutdown`, `shutdown order`, `shutdown timeout` added.
+
+## 2026-12-23 Section 4.11.5 (cluster stop)
+
+1. **Open question 2 decided by run: a tie.** With a 300 ms upload in flight, SIGTERM to
+   each worker (restart policy stopped first, worker closes its server and exits from the
+   `close` callback) and `worker.disconnect()` both lost no request (upload 200 both,
+   exit code 0, stop about 420 ms). SIGTERM is kept for the plan's reason (one shutdown
+   path for a lone process, a worker and `docker stop`); `cluster-stop.mts` in Lab B
+   (4.11.12) follows the plan, the tests do not change. `disconnect()` sets
+   `exitedAfterDisconnect` true, so a policy that honours the flag needs no stop; with
+   SIGTERM it is false and the policy must be stopped first (`no-stop` run: `forks 4`).
+2. Differs from plan: one example file `cluster-stop.mts` (four primaries) replaces
+   `cluster-stop.mts` plus `cluster-disconnect.mts`; the 4.9.12 `serve-cluster.mts` is not
+   re-run: the `naive` primary reproduces its observation (no worker left; inference).
+3. No glossary rows: the plan assigns 4.11.5 no term.
+
+## 2026-12-23 Section 4.11.6 (probes)
+
+1. Differs from plan: the plan's single `probe-states.mts` and `probe-dependency-trap.mts`
+   are kept as two standalone files; the supervisor of the trap is a stub in the driver,
+   with the child a re-spawn of the same file (`server <mode>`), killed by pid.
+2. `/startupz` is shown in `probe-states.mts` (503 while starting, 200 after) because the
+   section needs a startup example; the library `withProbes` (Lab A, 4.11.11) still
+   decides whether it keeps a third route or reuses `/livez` (plan note).
+3. The `/livez` here answers 200 in every phase and `/readyz` carries `reasons` while not
+   ready (the plan's shape); no Acme file touched.
+4. Kubernetes statements (startup holds the other two probes off) are recalled, not run;
+   no field names or defaults stated.
+
+## 2026-12-23 Section 4.11.7 (PID 1, init processes, zombies)
+
+1. One script, `examples/4.11/pid1-app.mts`, is bind-mounted read-only into
+   `node:26.14.0-bookworm-slim`; `pid1.sh` starts a private dockerd only if none answers and
+   stops it by the pid in its own pidfile. Stop times are samples (stderr files).
+2. New finding against the plan: a shell-form command (`/bin/sh -c "node app handler"`)
+   made the shell PID 1, and `docker stop -t 5` ended it with 137 after the deadline; the
+   handler never ran. Cause not run. D2 (handler with `--init`) was not re-run.
+3. Causes (the kernel's no-default-action for PID 1, Node.js not reaping) are stated as
+   inference, not run; `man 7 signal` named for verification. tini named only.
+
+## 2026-12-23 Section 4.11.8 (heap flag vs container limit, the OOM kill)
+
+1. `examples/4.11/memory-app.mts` (modes limits, heap, cluster) is bind-mounted read-only
+   into `node:26.14.0-bookworm-slim` by `container-memory.sh` (private dockerd started by
+   hand only if none answers, stopped by the pid in its own pidfile; strict pgrep for
+   dockerd and containerd found none; 0 containers left). Two runs identical after
+   replacing the no-limit `available` figure (host free memory) with `<host free>`.
+   Docs sentences from `probe-memory-docs.sh` (v26.x JSON, two identical runs).
+2. Results against the plan: D13 confirmed (flag 64 below a 128m limit: V8 FATAL, exit
+   139, `OOMKilled false`, three container runs; the host exited 134 in three runs; the
+   cause of 139 against 134 is not run). D12 confirmed (flag 1024: exit 137,
+   `OOMKilled true`, 0 FATAL lines). D7 confirmed: `constrainedMemory()` printed
+   18446744073709552000 with no limit; docs say `0`; both printed, no side picked.
+   Differs: D6 `availableMemory()` was 234 MiB at 256m (plan 244); the default
+   `heap_size_limit` at 256m was 262 MiB, above the limit (plan: "about half" held only at
+   512m and 1g: 268, 536). Increments here: flag 128 -> 134, 75% -> 198 (192 + 6), so 4.10's
+   "+96 MiB" is that machine's and 4.11 does not generalise. `os.totalmem()` printed the
+   host's 16087 MiB in every container (plan lead L24 confirmed). Cluster: each of two
+   workers printed the percentage flag in `execArgv` and `heap_size_limit` 198 MiB.
+3. Not run: D11 (`Buffer` grower), D9 (host percentage), flag 384, `--memory-swap` beyond
+   keeping it equal to the limit, `--max-semi-space-size`, cgroup v2, Kubernetes. Docs:
+   `--max-old-space-size-percentage` has no `added` version; both it and
+   `--max-old-space-size` are in the `NODE_OPTIONS` allow-list; the docs' libuv links
+   (blocked) were not read. Forward references in 1.9.2, 4.1.3, 4.2.8, 4.10.2 and 4.10.9
+   are consistent with this section; none needs correcting.
+
+2026-12-23 (Section 4.11.9, The image and HEALTHCHECK)
+
+1. Standalone teaching files, no acme-orders edit: `examples/4.11/image/` (Dockerfile,
+   `health-app.mts`, `check.mts`) built as `acme-health` by `healthcheck.sh` (private
+   dockerd by hand, stopped by its pidfile pid; strict pgrep found none; 0 containers;
+   the image removed; base images kept). Lab B's `server/Dockerfile` and `deploy/pod.yaml`
+   stay with 4.11.12. The check is a file (`check.mts`) so the Dockerfile fits 90 columns.
+2. Results against the plan: D14 confirmed in shape (`starting`, `healthy` with streak 0
+   and 1, then `unhealthy` from streak 2; `State.Status` `running`, 0 restarts). The 4 s
+   failure point is this section's own app, not the plan's server. D16's 10 s default
+   re-run on this section's app: 10.2 s, exit 137 without a handler; 0.15 s, exit 0 with
+   one. D15 (server image 7 s, 384 MB, `acme-node-ca`) not re-run: the teaching image has
+   no `npm ci`, so no CA image was needed; it belongs to 4.11.12. No `curl` in the slim
+   image (`which curl` exit 1). Next.js: `start-server.js` 16.4.6 read, not run; quoted
+   only the `process.on('SIGTERM', cleanup)`, `server.close()` and `process.exit(143)`
+   (it also exits 130 for SIGINT and skips the handlers when `NEXT_MANUAL_SIG_HANDLE`
+   is set; not quoted for length).
+3. `.dockerignore` per-file form (`Dockerfile.dockerignore`) not taught here (word
+   budget); 4.11.12 verifies it by the build. Dropped for 250 words: the `/readyz`
+   comparison is one clause, "root user" mistake dropped (`USER node` is shown).
+
+2026-12-23 (Section 4.11.10, Kubernetes probe fields and nested timeouts)
+
+1. Standalone `examples/4.11/pod-probes.yaml` (not `acme-orders/server/deploy/pod.yaml`,
+   which stays with 4.11.12). Parsed with `yq` (python wrapper: prints strings quoted
+   unless `-r`) and PyYAML 6.0.3; syntax only. `preStop` uses the `exec` `sleep` form
+   (recalled as the long-standing one). All field names recalled, none verified.
+2. Plan wording corrected: the plan said the proxy's idle timeout must be longer than the
+   server's `keepAliveTimeout`. The widely cited rule is the reverse: the server's
+   `keepAliveTimeout` must exceed the proxy's idle timeout, or the server closes a
+   connection the proxy still reuses. Written that way, as a known rule, not run.
+3. `SHUTDOWN_TIMEOUT_MS` (10 000) and `READINESS_GRACE_MS` (5 000, the plan's
+   "Kubernetes-style" value; the default would be 0) are Lab A's planned values, not code
+   yet; the 8 s longest request is an assumption. The script takes the grace and preStop
+   numbers from the YAML via `yq`; Lab B's test is what ties YAML to real config.
+4. No Docker demo: the plan's entry has none (4.11.7 ran `docker stop -t`).
+
+2026-12-23 (Section 4.11.11, Guided lab A: the shutdown coordinator, the drain and the probes)
+
+1. Config defaults: `SHUTDOWN_TIMEOUT_MS` 10 000 (1 to 600 000) and `READINESS_GRACE_MS`
+   5 000 (0 to 120 000), the two inputs 4.11.10's `nested-timeouts.mts` used. The chapter
+   plan's default for the grace was 0 ("Kubernetes-style setups set 5 000"); 5 000 was
+   chosen so that the printed defaults and 4.11.10's arithmetic agree. Consequence
+   (tested): a short `SHUTDOWN_TIMEOUT_MS` alone (3 000) is refused naming
+   `READINESS_GRACE_MS`, because the default grace no longer fits under it. The deadline
+   covers the grace step (4.11.4: one clock), so 4.11.10's sum rule is conservative.
+2. The rule grace < timeout is checked after the zod parse, not with `.refine()`: zod
+   4.6.7 ran the refine after a field had failed and added a second, wrong variable name
+   (examples/4.11/zod-refine-order.mts, two runs identical). Deviation from the plan's
+   "refine".
+3. API differences from the plan, none breaking: `drainServer` has no `now?` (the
+   coordinator times steps itself) and takes a `Drainable` (a `Pick` of `Server`) so a
+   stub can test a failing `close`; `createHealth({ checkTimeoutMs })` replaces the
+   clock argument (a hanging readiness check must not hang the probe; default 1 s);
+   `createShutdown` adds `now?`; the timer is `{ unref, clear }`. `/startupz` is dropped:
+   4.11.10's YAML startup probe reuses `/livez`. HEAD answers send the GET body to
+   `res.end` and rely on Node sending none (a test shows it; an earlier explicit HEAD
+   branch was an equivalent mutant and was removed).
+4. Tests: 26 against the plan's 21 (config 3, drain 8, probes 6, coordinator 6, spawn 3);
+   `npm test` 545 (plan 540), `node --test server/test/` 239 (plan 234). Extra tests came
+   from unsaved exploratory mutant runs whose survivors were real gaps: a drain forced
+   by both the signal and the timer; an abort after the drain finished (the listener was
+   left on the signal); the HEAD `content-length`; the 405 body; a `Timeout` left behind
+   by a passing check; a request target `new URL` refuses (`//[`) reaching the order
+   server's 400 (a removed `try` would crash the wrapper: no operator class deletes a
+   `try`, so this one is by reading, then checked once by hand); `/readyz` 200 before the
+   signal (the fake timer also stopped firing after `clear()`, as a real one does).
+5. The fixture `graceful-fixture.mts` reads `PORT` (default 0); only the demo sets it
+   (3689). Fixture steps: not ready (+ grace), drain, store; Lab B's `startApp` is the
+   real wiring. README: one line naming the Lab A modules and the two variables (the
+   plan's line names `serve-prod.mts`, Lab B's; Lab B extends this line).
+6. Mutants: `examples/4.11/mutate.mjs` lexes the five files and emits 256 candidates by
+   operator class (relational, equality, logical, assignment, optional chain, negation,
+   boolean, await, number +-1, string, condition true/false, return, statement
+   deleted, statements swapped); 39 skipped (21 in a type position, 18 do not parse),
+   217 run one at a time in a scratch copy; the module's test file first, the spawn
+   tests only for survivors; 20 s limit per run (plan: 60) so 34 hung runs stay
+   affordable; two full runs had identical verdicts. 19 survivors, each with a reason
+   (`lab-a-mutant-reasons.tsv`; the report prints NO REASON GIVEN for a missing one).
+   Known limit: the generator has no operator that deletes a `try` or a whole block.
+7. Equivalent or constant survivors kept, not "fixed": `closeIdleConnections()` after
+   `close()` (the docs say `close()` already closes idle connections), REAP_MS 25 +-1,
+   the 1 s default check budget +-1, `Promise<false>` (a type argument the generator
+   mutates inside a function body), two `""` initial values, `{ once: true }`.
+8. Open for Lab B and the chapter review: a stuck step that holds nothing alive lets the
+   process end without `exit` being called (the deadline timer is `unref`'d, as the plan
+   says); `startApp` should keep a ref'd handle during shutdown or call `exit` itself.
+
+2026-12-23 (Section 4.11.12, Guided lab B: the entry point, the cluster stop and the container)
+
+1. Files: `server/src/app/start-app.mts`, `server/src/cluster/cluster-stop.mts`,
+   `server/bin/serve-prod.mts`, `server/Dockerfile`, `server/Dockerfile.dockerignore`,
+   `server/deploy/pod.yaml`, five test files and the fixture `test/fixtures/stuck-app.mts`.
+   No earlier file is edited (the "no shutdown handling: see Chapter 4.11" comments in the
+   four launchers stay as printed). Only additive edits to tools: `mutate.mjs` reads
+   `MUTATE_FILES` (default: Lab A's five files, so Lab A's probe is unchanged),
+   `check-blocks.mjs` treats a `text` block that opens with `# file:` as code (the ignore
+   file), `samples.mjs` has three new ranges.
+2. Tests: 21 against the plan's 16 (start-app 5, cluster-stop 4, serve-prod 5, container
+   files 7); `npm test` 566 (545 + 21; the brief's 561 counted 16), `node --test
+   server/test/` 260 (239 + 21). Extra tests came from mutant survivors that an untested
+   input exposed: a forced worker makes the primary exit 1; a crash at start exits 1 and
+   is logged; a cluster with `DIAG_ENABLED` starts no endpoint; one port in Dockerfile and
+   pod; liveness and readiness paths in the pod; `chown` before `USER`.
+3. `startApp` differs from the plan: options `exit`, `sink`, `port` (`PORT` starts at 1, so
+   a unit test passes 0; spawn tests use a free port), `diag`, `signals`, `extraSteps`
+   (run after the store, before the flush: the stuck-step test needs a last step),
+   `setSampleTimer`, `startLoop` (so a test sees the sampler and the loop probe stopped);
+   it returns also `diagPort` and `store`. One `ConfigError` names the bad variables of all
+   three schemas and `HOST`. `HOST` (not in the closed `config.mts`) is read by `startApp`,
+   default `127.0.0.1`, checked with `net.isIP`; the image sets `0.0.0.0`. Reason: a first,
+   unsaved demo run showed a server on loopback unreachable through `-p`
+   (connection reset); the fix is in the image, the default stays loopback.
+4. The open item of Lab A (decisions of 4.11.11, point 8): the coordinator's deadline timer
+   is `unref`'d, so `startApp` keeps a ref'd `setInterval` from the first step until its
+   `exit` wrapper runs. Tested by a spawned fixture whose last step never ends and holds
+   nothing (exit 1 after the deadline); the mutant without the interval is killed.
+5. `signals: true` installs the listeners before the "listening" line. An unsaved run of
+   the stuck-step test under 8 CPU burners ended with `null !== 1`: the parent read the
+   line and signalled before the child had run the next statement, and SIGTERM with no
+   listener ends a process by default. After the fix, 12 unsaved runs of four files under
+   burners and the saved ten idle and ten loaded runs passed. The same window exists in
+   any program that announces readiness before installing its handlers.
+6. `stopCluster` returns `{ exited, failed, killed }` (plan: `exited`, `killed`; `failed`
+   counts exit codes other than 0). It resolves right after the `SIGKILL` calls. In
+   `serve-prod.mts` the primary is a second `createShutdown` with the one step "workers";
+   its `stopCluster` deadline is `SHUTDOWN_TIMEOUT_MS` + 1 s and its coordinator's + 2 s.
+   With equal deadlines an unsaved manual run showed the primary's `SIGKILL` racing the
+   worker's own forced exit (`killed: 1`); with the slack the worker exits 1 by itself
+   (tested). Workers start no diagnostics endpoint (the port would be bound by all).
+7. Container: `ARG DIGEST` is split from `ARG BASE_IMAGE` (a 90-column limit); the sandbox
+   builds with `--build-arg BASE_IMAGE=acme-node-ca` (3.11.3's trick), and the ARG lines
+   alone were built with the tag-and-digest reference (`node -v` printed v26.14.0). The
+   exec-form `HEALTHCHECK` reads `PORT` from the environment and continues over lines.
+   Build context: a scratch copy of `package*.json`, `src` and `server` (what
+   `docker build -f server/Dockerfile .` sends). `Dockerfile.dockerignore` is honoured:
+   0 test files in the image, 29 without the file. Heap limit 198 MiB at `--memory 256m`
+   with the percentage flag (one measurement, an example). Docker 29.9.3, cgroup v1 on
+   every container number; the demo was run twice, identical; the stop times are samples
+   (`lab-b-demo-samples*.txt`). Kubernetes YAML: parsed with `yq` and PyYAML (syntax),
+   field names recalled; verify at "Configure Liveness, Readiness and Startup Probes" and
+   "Pod Lifecycle". The private daemon was started by the script and stopped by its pid;
+   strict `pgrep -x dockerd` and `pgrep -f containerd` printed nothing; 0 containers;
+   base images kept.
+8. Mutants: 119 listed (35 generated, every sixth candidate of `mutate.mjs` on the three
+   code files, plus 84 hand-written in `lab-b-manual-mutants.mjs`: steps, timers, exit
+   codes, and lines of the Dockerfile, the ignore file and the pod); 4 skipped, 115 run
+   one at a time in a scratch copy: 83 killed by the module's tests, 1 only by the spawn
+   tests, 14 hung (all ended by `timeout` with exit 124; none needed the `-k` kill; one
+   left a fixture child, killed by pid), 17 survived, each with a reason in
+   `lab-b-mutant-reasons.tsv`; two runs identical; real tree unchanged (hash and git diff
+   check). A first run had 25 survivors; eight changes followed (`chown` before `USER`, `COPY`
+   of `node_modules`, two ignore entries, one port across Dockerfile and pod, the
+   worker-killed log line, an exit event of a worker nobody stopped, a cluster with
+   diagnostics enabled, an injectable loop probe). The mutant that moved `cluster.on` was a bad
+   mutant (equivalent) and was rewritten before the final runs. Survivors that are gaps,
+   not equivalents: the stop deadline twice as long (no test asserts a duration), the
+   pod's memory limit, constants of `HEALTHCHECK` and the probes (not pinned on purpose).
+9. Glossary: `cluster stop (stopCluster)` as planned, plus `Dockerfile.dockerignore`.
+    README: Lab A's line extended (names `serve-prod.mts`, `HOST`, the exit codes, the
+    two container files). No `start:prod` script (a one-line command in the README
+    suffices). Prose 363 words (target 370).
+
+## 2026-12-23 Section 4.11.13 (clinic)
+
+- Cases 1 to 3 reuse saved Docker and probe runs; only case 4 is a new run. The plan's
+  case 4 ("a health check that triggers a snapshot") became `clinic-probe-stall.mts`:
+  a probe timeout of 500 ms gave a streak of 3 in one run and not in the next, so 200 ms
+  (streak 6-7) was pinned. The checklist table has two rows (word budget); no glossary
+  terms are owned by this section.
+
+## 2026-12-23 Section 4.11.14 (exercises)
+
+- Six exercises in `examples/4.11/exercises/ex-*` (checks `check-*.mjs`, shared
+  `harness.mjs`, `run-all.sh`), solutions in `examples/4.11/solutions/ex-*`; the saved
+  `exercises-output.txt` has the `=== solutions` area that `build-key.mjs` slices (names
+  `exit`, `readyz`, `budget`, `heap`, `steps`, `drainz`). The plan's exercise 5 became
+  two files (`per-step.mts`, `overrun-test.mts`) driven by a given fake clock
+  (`ex-steps/clock.mts`), so no check waits or depends on speed; `runGlobal` (one budget
+  for all steps) lives in the check as the reference the learner's test must tell apart.
+  The solutions of `ex-steps` import the types and `fakeClock` from the exercises folder
+  (one copy, no drift). The `/readyz` body follows 4.11.6 (`ok`/`unavailable`), not Lab A's
+  `ready`/`not ready`. No port in 3696 to 3699 was needed (port 0, loopback).
+- `budget` has no fourth parameter: the 5 000 ms margin is a constant. Largest whole value
+  strictly below the room is `ceil(x) - 1`, not `floor(x - 1)`; the first probe showed the
+  latter wrong for a fractional readiness (a bug in the first solution, fixed with a test).
+- Mutants: 53 generated (every third candidate of `mutate.mjs` with MUTATE_FILES) and 35
+  hand-written (`manual-mutants.mjs`); 82 ran. 10 survive, all disclosed in the saved
+  output with reasons; `os.constants.signals` has a null prototype (printed by the probe),
+  so `Object.hasOwn` is not needed in Node.js 26.14.0 and the survivor is equivalent.
+- Docs read 2026-12-23 (`nodejs.org/docs/latest-v26.x/api/` `.json`): `os` (signal
+  constants table) and `net` (`server.getConnections(callback)`, added v0.9.7).
+- Glossary: no term owned by this section.
+
+## 2026-12-23: Section 4.11.15 (quiz)
+
+- Plan named `quiz/README-key-notes.md`; the key notes are `examples/4.11/quiz-answers.md`
+  (request of the orchestrator). Three run items (`quiz/quiz.mts`), six answered from
+  saved outputs of 4.11.2-4.11.6 and 4.11.10; Docker facts are interview notes only.
+- Glossary: no term owned by this section.
+
+## 2026-12-23: Section 4.11.16 (summary and answer key)
+
+- Built from saved files only; no new run, no Docker. Notes' ranges come from
+  `samples.mjs` (`{{name:to}}`).
+- Further reading links only the five nodejs.org pages read as JSON (process, http,
+  cluster, cli, os) and two MDN pages (503, Connection) whose title and status were
+  fetched for this section. `child_process` (promised by obligation O21) and `net` are
+  named without a link: they were not read for this chapter. Kubernetes and Docker pages
+  are named as recalled, with no link (blocked hosts).
+- Quiz item 3's answer states that the quiz file adds a 5 s readiness wait and a 5 s
+  margin to the 5 s `preStop` and 10 s shutdown that the question names.
+- Cheat sheet figures are saved lines or arithmetic (143, 130, 137 from the quiz output;
+  15, 2, 9 are 143, 130, 137 less 128).
+- Glossary: all 21 planned 4.11 rows exist; no row owned by this section; none added.
+- Chapter total 5,817 prose words (cap 7,000).
+
+
+## 2026-12-23: Chapter 4.11 review fixes
+
+The author delegated every "Needs author decision" item; the reviewer's recommendation
+was taken on all seven. No finding was declined. Generated sections were changed only
+through `examples/4.11/templates/` and `key-template.md`.
+
+- F-1, option (a): the nesting rule is `grace > preStop + SHUTDOWN_TIMEOUT_MS + margin`;
+  the readiness wait is the first shutdown step and is spent inside the timeout, so it is
+  not added. `budget(graceSeconds, preStopSeconds)` lost its `readinessMs` argument (the
+  check says a third argument changes nothing), the quiz item names all four numbers and
+  its answer is the equality case ("20,000 is not above 20,000"), and the pod test no
+  longer adds `READINESS_GRACE_MS`. This supersedes the "conservative sum" remark of the
+  4.11.11 entry (item 1).
+- F-2: `close-reuse.mts` runs the reason for `Connection: close` (a kept-alive client's
+  next request is answered by a "closed" server without the header, refused with it).
+- F-3: `DEFAULT_CHECK_MS` is exported and pinned to a band (500 to 3 000 ms) with a
+  mock-timer test of the default; a container-files test pins the heap percentage to
+  `0 < n < 100`, not to 75. Lab A 27 tests (was 26), Lab B 23 (was 21), `npm test` 569
+  (was 566), `node --test server/test/` 263 (was 260). Three Lab B assertions were added to
+  existing tests (the `order stored` log line, HOST wrong alone, the reason name
+  `data directory`), which kill three survivors without changing a count.
+- F-4: every generated candidate is run (Lab B 213 plus 84 by hand; the exercises 146 plus
+  35); the report prints survivors grouped by reason. Exercise `budget`'s hand-written
+  `ceil` mutant became "strictly below" because the solution no longer needs `Math.ceil`
+  (its inputs are whole milliseconds after `Math.round`).
+- F-5: two clinic cases added to 4.11.13 (a handler that never exits, with a saved run;
+  restarting workers during shutdown, quoting the `no-stop` run); the one-sentence
+  "common mistake" lines point at saved runs.
+- F-6: the stand-in primary of `cluster-stop.mts` reads `worker.exitedAfterDisconnect` as
+  the real policy does; a fifth kind, `disconnect-on`, leaves the policy on and forks none.
+- F-7: `once-twice.mts` ran two `process.once("SIGTERM")` listeners: both run on the first
+  signal and the second signal finds none, so the child dies by the signal (code null).
+- F-11: `startApp` registers one readiness check (the data directory is writable) with a
+  test; 4.11.6 says what liveness may check (event-loop lag, a wedged flag). F-12: the
+  lab has no `/startupz`; it binds its port last, and 4.11.10 says so.
+- F-13: both waits are kept; 4.11.10 says what each is and gives the arithmetic (readiness
+  probe 5 s x 2 failures = 10 s against a 5 s wait). F-14: `emptyDir` is a placeholder
+  (Part 06); lower the heap percentage when `WORKERS` is above 1.
+- F-19: two saved runs are quoted as "A and B" (`samples.mjs`), and 4.11.1 says so once.
+- F-22: every probe script that writes saved outputs says so in its header.
+- Glossary: rows `pod (Kubernetes)`, `preStop (Kubernetes)` and `pid namespace` added
+  (25 rows for Chapter 4.11); the termination grace period, OOM kill, startup probe,
+  readiness probe, probe routes, HEALTHCHECK and Kubernetes probe fields rows corrected.
+- No closed chapter (4.1 to 4.10) was edited.
+
+## 2026-12-23: Part 04 final review fixes (reviews/part-04.md, Resolution)
+
+Author delegation applied to the three decision items; the other findings were
+meaning-preserving fixes. Part 04 is complete.
+
+- M-1 (decided): the nesting rule is corrected on the request side. The readiness wait is
+  the first step of shutdown and is spent inside `SHUTDOWN_TIMEOUT_MS` (so it is not added
+  to the grace period, as before), which leaves the drain `SHUTDOWN_TIMEOUT_MS -
+  READINESS_GRACE_MS`; the longest request promised must fit that (4 s of the 5 s the
+  defaults leave), not the whole timeout. `nested-timeouts.mts` now checks the drain and
+  assumes a 4 s request; `probe-orchestrator.sh` re-run twice, identical, outputs replaced;
+  4.11.10 and 4.11.16 rebuilt from template and key-template (never edited by hand), the
+  glossary nesting row and the key's item 10 and checklist line corrected. Lab defaults (10 s,
+  5 s), pod.yaml, tests and every saved lab run are unchanged. Exercise 3 (`budget`) states
+  only the grace-period side ("the readiness wait is not subtracted"), which stays true; its
+  solution, check and mutants did not change, so the mutant probe was not re-run. Quiz item 3
+  has the same grace-side arithmetic and is unchanged. Words: 4.11.10 +8, 4.11.16 net +1
+  (the hedge "the check is arithmetic only" was cut; "no cluster ran" stays).
+- m-1: 4.5.16:33 now sends `child_process` to Chapter 4.9 (its owner), a factual
+  regression only; same word count; closed chapter 4.5 otherwise untouched.
+- m-2: progress.md Part 04 block: status, Part review line, Next: Part 05 planning.
+- m-3: acme-orders/README.md and GUIDE.md describe `npm test` and `npm run typecheck` with
+  `server/`; GUIDE lists the Part 04 run commands (`serve-cluster`, `serve-diag`,
+  `serve-prod`, `load.mts`, the Dockerfile build and pod.yaml).
+- m-4: version boxes use one wording, "(v26.15.1 current)": added to 4.9, 4.10 and 4.11
+  (verified against the Node row of course/versions.md, which records v26.15.1 and the
+  kept pin) and shortened in 4.1-4.6 (from "is current; the pin is kept" and "current; pin
+  kept"), so no closed chapter gained words. 4.9 gained 2 words in the box and lost 3
+  ("at 3 a.m.") in its first section; the Part 04 chapters' totals only fell or stayed.
+- m-5: this entry is the Part-level decision record.
+- m-6 (decided): course/plans/part-04.md section 6 has an "As built (2026-12-23)" paragraph
+  naming the five deviations (4.9 twice, 4.10, 4.11 twice).
+- m-7 (decided): the generators and the "Generated by build-section.mjs" marker stay;
+  course/style-guide.md section 6 and the CLAUDE.md file map each say it in one sentence
+  (edit the template, never the book file).
+- N-1: the `correlation id (request id)` row no longer repeats the `^[\w.-]{1,64}$` rule;
+  it points to `request id at the edge` (4.7.11), which points back to 4.8.6 for the log
+  side. No book prose changed (4.7 has 19 words of room and none was used).
+- N-2: `compaction (log)` now points to 4.5.11 (the only section with the word);
+  `torn tail` became `torn last line (torn tail)` at 4.5.12 (the phrase the section uses).
+- N-3: fifteen Part 04 glossary rows moved to their alphabetical place (the glossary
+  header says sorted; check-book.mjs does not enforce it). About 60 remaining neighbours
+  look out of order only through punctuation, space and backtick sort keys (for example
+  "async params" before `AsyncLocalStorage`) or belong to Parts 01-03 rows; they were left
+  alone. Convention if someone sorts the rest: ignore backticks, compare letters and digits
+  only, a leading `--` flag first.
+- N-4: noted only: 4.1, 4.2, 4.3, 4.7, 4.8 and 4.9 sit within 30 words of the 7,000 cap
+  and 4.11.16 at its ceiling; later fixes must cut what they add.
+- N-5: `examples/4.5/fd-baseline.mts` prints the next descriptor number, which depends on
+  how many descriptors the launching process passes on (20 in the saved run, 21 in the
+  review's session, both with the same listing logic). 4.5.3 prints 20 as the saved run;
+  the book was not changed (no word room); a re-run may print another number and that is
+  not a regression.

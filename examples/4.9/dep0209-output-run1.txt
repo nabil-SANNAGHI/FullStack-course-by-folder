@@ -1,0 +1,6 @@
+$ bash examples/4.9/probe-limits.sh
+DEP0209 changes: v26.8.2 Documentation-only deprecation.
+text: Type: Documentation-only Using AbortSignal to destroy long-lived resources is
+    deprecated. Prefer using for resource cleanup. AbortSignal is still a good fit
+    for canceling actions, propagating cancellation from the outside, and timeouts.
+spawn example marked Deprecated: true

@@ -1,0 +1,4 @@
+$ env -u NODE_OPTIONS node examples/4.10/report-probe.mts --samples
+default: getReport() took 2.2 ms, writeReport() 2.3 ms (about 200 env entries)
+--report-exclude-env: getReport() took 2.1 ms, writeReport() 2.2 ms (about 0 env entries)
+files written: 2

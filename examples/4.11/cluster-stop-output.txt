@@ -1,0 +1,33 @@
+$ node examples/4.11/cluster-stop.mts
+kind naive
+  upload: error ECONNRESET
+  primary exit: code null, signal SIGTERM
+  original workers alive: 0
+kind signal
+  worker exit: code 0, signal null, exitedAfterDisconnect false
+  worker exit: code 0, signal null, exitedAfterDisconnect false
+  forks 2, workers left 0
+  upload: 200 "got 17 bytes"
+  primary exit: code 0, signal null
+  original workers alive: 0
+kind disconnect
+  worker exit: code 0, signal null, exitedAfterDisconnect true
+  worker exit: code 0, signal null, exitedAfterDisconnect true
+  forks 2, workers left 0
+  upload: 200 "got 17 bytes"
+  primary exit: code 0, signal null
+  original workers alive: 0
+kind no-stop
+  worker exit: code 0, signal null, exitedAfterDisconnect false
+  worker exit: code 0, signal null, exitedAfterDisconnect false
+  forks 4, workers left 2
+  upload: 200 "got 17 bytes"
+  primary exit: code 0, signal null
+  original workers alive: 0
+kind disconnect-on
+  worker exit: code 0, signal null, exitedAfterDisconnect true
+  worker exit: code 0, signal null, exitedAfterDisconnect true
+  forks 2, workers left 0
+  upload: 200 "got 17 bytes"
+  primary exit: code 0, signal null
+  original workers alive: 0

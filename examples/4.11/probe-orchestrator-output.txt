@@ -1,0 +1,9 @@
+$ bash examples/4.11/probe-orchestrator.sh
+startup budget (s): 30
+startupProbe /livez
+livenessProbe /livez
+readinessProbe /readyz
+grace 30000 ms, need more than 20000 ms: ok
+drain 5000 ms, longest request 4000 ms: ok
+grace 15000 ms, need more than 20000 ms: KILL LANDS MID-DRAIN
+drain 5000 ms, longest request 4000 ms: ok

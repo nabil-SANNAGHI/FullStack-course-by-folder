@@ -1,0 +1,27 @@
+$ for w in 1 2 4 8; do node examples/4.9/scale-cpu-io.mts $w; done (run 1)
+/cpu workers 1, rps 97, p50 153 ms, p99 710 ms
+/io workers 1, rps 1444, p50 11 ms, p99 16 ms
+/cpu workers 2, rps 193, p50 72 ms, p99 182 ms
+/io workers 2, rps 1405, p50 11 ms, p99 18 ms
+/cpu workers 4, rps 367, p50 41 ms, p99 119 ms
+/io workers 4, rps 1424, p50 11 ms, p99 16 ms
+/cpu workers 8, rps 592, p50 24 ms, p99 59 ms
+/io workers 8, rps 1395, p50 11 ms, p99 18 ms
+$ for w in 1 2 4 8; do node examples/4.9/scale-cpu-io.mts $w; done (run 2)
+/cpu workers 1, rps 97, p50 153 ms, p99 1125 ms
+/io workers 1, rps 1428, p50 11 ms, p99 14 ms
+/cpu workers 2, rps 193, p50 72 ms, p99 180 ms
+/io workers 2, rps 1435, p50 11 ms, p99 15 ms
+/cpu workers 4, rps 367, p50 42 ms, p99 101 ms
+/io workers 4, rps 1396, p50 11 ms, p99 17 ms
+/cpu workers 8, rps 596, p50 24 ms, p99 56 ms
+/io workers 8, rps 1391, p50 11 ms, p99 17 ms
+$ for w in 1 2 4 8; do node examples/4.9/scale-cpu-io.mts $w; done (run 3)
+/cpu workers 1, rps 97, p50 153 ms, p99 700 ms
+/io workers 1, rps 1460, p50 10 ms, p99 13 ms
+/cpu workers 2, rps 192, p50 81 ms, p99 254 ms
+/io workers 2, rps 1437, p50 11 ms, p99 15 ms
+/cpu workers 4, rps 366, p50 42 ms, p99 94 ms
+/io workers 4, rps 1433, p50 11 ms, p99 15 ms
+/cpu workers 8, rps 597, p50 24 ms, p99 57 ms
+/io workers 8, rps 1443, p50 11 ms, p99 16 ms

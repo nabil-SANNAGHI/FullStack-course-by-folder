@@ -1,0 +1,2 @@
+$ for i in $(seq 1 10); do node --test server/test/; done \
+    | grep -E '^ℹ (pass|fail) '

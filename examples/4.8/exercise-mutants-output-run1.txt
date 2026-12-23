@@ -1,0 +1,128 @@
+$ bash examples/4.8/exercises/probe-mutants.sh
+KILLED   [layers] flags ignored (exit 1)
+           first: FAIL values: flag beats env beats file
+KILLED   [layers] env above flags (exit 1)
+           first: FAIL values: flag beats env beats file
+KILLED   [layers] file above env (exit 1)
+           first: FAIL values: flag beats env beats file
+KILLED   [layers] undefined overrides (exit 1)
+           first: FAIL values: flag beats env beats file
+KILLED   [layers] empty string skipped (exit 1)
+           first: FAIL values: flag beats env beats file
+KILLED   [layers] source keeps first layer (exit 1)
+           first: FAIL source: the layer that won each name
+KILLED   [layers] values left in the input (exit 1)
+KILLED   [url] user name kept (exit 1)
+           first: FAIL the password and the user name are gone
+KILLED   [url] password kept (exit 1)
+           first: FAIL the password and the user name are gone
+KILLED   [url] name test case-sensitive (exit 1)
+           first: FAIL a name is matched without regard to case, with _ or -
+KILLED   [url] regex with g flag (exit 1)
+           first: FAIL a name is matched without regard to case, with _ or -
+KILLED   [url] every value redacted (exit 1)
+           first: FAIL other parameters keep their values and their order
+KILLED   [url] value tested, not name (exit 1)
+           first: FAIL a secret value is replaced, its name kept
+KILLED   [url] invalid text echoed (exit 1)
+           first: FAIL text that is not a URL gives "[invalid url]" and does not throw
+KILLED   [url] invalid text throws (exit 1)
+           first: FAIL text that is not a URL gives "[invalid url]" and does not throw
+KILLED   [url] fragment dropped (exit 1)
+           first: FAIL scheme, host, port, path and fragment are kept
+KILLED   [url] query dropped (exit 1)
+           first: FAIL a secret value is replaced, its name kept
+KILLED   [sample] warn sampled (exit 1)
+           first: FAIL every third debug or info line is kept, from the first, with the drop count
+KILLED   [sample] error sampled (exit 1)
+           first: FAIL every third debug or info line is kept, from the first, with the drop count
+KILLED   [sample] first line dropped (exit 1)
+           first: FAIL every third debug or info line is kept, from the first, with the drop count
+KILLED   [sample] count not reset (exit 1)
+           first: FAIL every third debug or info line is kept, from the first, with the drop count
+KILLED   [sample] dropped always present (exit 1)
+           first: FAIL every third debug or info line is kept, from the first, with the drop count
+KILLED   [sample] drops not counted (exit 1)
+           first: FAIL every third debug or info line is kept, from the first, with the drop count
+KILLED   [sample] 1.5 accepted (exit 1)
+           first: FAIL an everyN that is not an integer of at least 1 throws RangeError
+KILLED   [sample] caller's fields changed (exit 1)
+KILLED   [sample] debug sent as info (exit 1)
+           first: FAIL everyN of 1 keeps every line, with no dropped field
+KILLED   [fserr] ENOENT is a 500 (exit 1)
+           first: FAIL a real ENOENT is a 404 NOT_FOUND, operational
+KILLED   [fserr] ENOENT not operational (exit 1)
+           first: FAIL a real ENOENT is a 404 NOT_FOUND, operational
+KILLED   [fserr] ENOENT message is the original (exit 1)
+           first: FAIL a real ENOENT is a 404 NOT_FOUND, operational
+KILLED   [fserr] ENOSPC unmapped (exit 1)
+           first: FAIL ENOSPC is a 500 STORAGE_FAILED that says nothing, operational
+KILLED   [fserr] EACCES unmapped (exit 1)
+           first: FAIL EACCES is a 500 STORAGE_FAILED that says nothing, operational
+KILLED   [fserr] cause dropped everywhere (exit 1)
+           first: FAIL ... with the original as its cause
+KILLED   [fserr] cause dropped for a disk fault (exit 1)
+           first: FAIL the cause is kept for both
+KILLED   [fserr] disk fault tells the message (exit 1)
+           first: FAIL EACCES is a 500 STORAGE_FAILED that says nothing, operational
+KILLED   [fserr] unknown code operational (exit 1)
+           first: FAIL another code is a 500 INTERNAL, not operational, cause kept
+KILLED   [fserr] reads the text, not the code (exit 1)
+           first: FAIL EACCES is a 500 STORAGE_FAILED that says nothing, operational
+KILLED   [fserr] null or string breaks it (exit 1)
+KILLED   [bounded] exact fit refused (exit 1)
+           first: FAIL a full queue drops info, a new error pushes out the oldest, a summary follows
+KILLED   [bounded] dropped line not counted (exit 1)
+           first: FAIL a full queue drops info, a new error pushes out the oldest, a summary follows
+KILLED   [bounded] evicted line not counted (exit 1)
+           first: FAIL a full queue drops info, a new error pushes out the oldest, a summary follows
+KILLED   [bounded] no summary (exit 1)
+           first: FAIL a full queue drops info, a new error pushes out the oldest, a summary follows
+KILLED   [bounded] summary is info (exit 1)
+           first: FAIL the summary is a warn line named "log lines dropped"
+KILLED   [bounded] warn never evicts (exit 1)
+           first: FAIL a full queue drops info, a new error pushes out the oldest, a summary follows
+KILLED   [bounded] evicts any level (exit 1)
+           first: FAIL a warn or error pushes out only debug and info; when none is left it is dropped
+KILLED   [bounded] evicts the newest (exit 1)
+           first: FAIL a full queue drops info, a new error pushes out the oldest, a summary follows
+KILLED   [bounded] unreadable level kept (exit 1)
+           first: FAIL a line with no readable level counts as info
+KILLED   [bounded] idle line limited (exit 1)
+           first: FAIL an idle sink gets each line at once, whatever its size, in order
+KILLED   [bounded] queued bytes never freed (exit 1)
+           first: FAIL a full queue drops info, a new error pushes out the oldest, a summary follows
+KILLED   [bounded] bytes counted as characters (exit 1)
+           first: FAIL the limit counts bytes, not characters: two 100-byte lines fit in 250, not three
+KILLED   [bounded] rejection stops the queue (exit 1)
+           first: FAIL a rejected write does not stop the queue and leaks no rejection
+KILLED   [bounded] sync throw escapes (exit 1)
+           first: FAIL a sink that throws does not break the caller or the next line
+KILLED   [bounded] never idle again (exit 1)
+           first: FAIL an idle sink gets each line at once, whatever its size, in order
+KILLED   [main] process.exit after flush (exit 1)
+           first: FAIL prints: RETURNED code=2 written=1
+KILLED   [main] no flush (exit 1)
+           first: FAIL prints: RETURNED code=2 written=1
+KILLED   [main] flush not awaited (exit 1)
+           first: FAIL prints: RETURNED code=2 written=1
+KILLED   [main] ConfigError is 1 (exit 1)
+           first: FAIL exit code 2 (got 1)
+KILLED   [main] everything is 2 (exit 1)
+           first: FAIL exit code 1 (got 2)
+KILLED   [main] logged twice (exit 1)
+           first: FAIL prints: RETURNED code=2 written=1
+KILLED   [main] synchronous throw escapes (exit 1)
+           first: FAIL prints: LOG main failed RangeError
+KILLED   [main] error rethrown (exit 1)
+           first: FAIL exit code 2 (got 1)
+KILLED   [main] success logged (exit 1)
+           first: FAIL prints: errors=0
+mutants: 61 run, 61 killed, 0 survived
+  ex-layers: 7 of 7 mutants killed
+  ex-url: 10 of 10 mutants killed
+  ex-sample: 9 of 9 mutants killed
+  ex-fserr: 11 of 11 mutants killed
+  ex-bounded: 15 of 15 mutants killed
+  ex-main: 9 of 9 mutants killed
+after restore: the six solution files equal the originals

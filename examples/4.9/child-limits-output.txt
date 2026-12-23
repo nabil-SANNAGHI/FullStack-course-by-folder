@@ -1,0 +1,11 @@
+node v26.14.0
+$ node examples/4.9/child-limits.mts
+case       name        timedOut stdout signalCode code
+exit 4     Error       false    0      null       4
+timeout    Error       true     0      SIGTERM    null
+abort      AbortError  false    0      null       ABORT_ERR
+maxBuffer  RangeError  false    1000   SIGTERM    ERR_CHILD_PROCESS_STDIO_MAXBUFFER
+not found  Error       false    0      null       ENOENT
+"中文测试": 4 characters, 12 bytes (console.log adds a newline: 13)
+maxBuffer 12: ERR_CHILD_PROCESS_STDIO_MAXBUFFER
+maxBuffer 13: stdout 13 bytes

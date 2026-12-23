@@ -1,0 +1,42 @@
+# file	line	class	from	to	reason
+start-app.mts	*	return	return undefined	return	Equivalent: attempt() gives undefined either way; a bare return is undefined.
+start-app.mts	*	number	1_000_000	1000001	Equivalent: the interval only keeps the process alive; no test can see its period.
+start-app.mts	*	statements swapped	clearInterval(held);	exit(code);	Equivalent in effect: both statements still run; the real exit ends the process, the recorder returns.
+start-app.mts	*	ready	*	*	Equivalent: startApp returns after listen resolves, a failing listen rejects before anyone holds health, and no request can arrive while the port is unbound.
+cluster-stop.mts	*	statements swapped	waiting.clear();	finished.resolve();	Equivalent: both calls are synchronous and the awaiting code resumes after the callback.
+cluster-stop.mts	*	cleanup	waiting.clear();	(deleted)	Equivalent: the exit listener is removed right after the deadline, before another exit event can arrive, and waiting is not read again.
+cluster-stop.mts	*	deadline	}, timeoutMs);	}, timeoutMs * 2);	A gap: no test asserts a duration (a rule of these tests) and a deadline twice as long still fires. A fake timer option, as createShutdown has, would let a test see the delay.
+serve-prod.mts	*	number	60_000	60001	Equivalent: a restart window of 60 s against 60.001 s; no test runs a crash loop through serve-prod (Section 4.9.12 tests the policy).
+serve-prod.mts	*	number	1_000	999	Equivalent for a test: a slack one millisecond shorter; seeing it needs a timed SIGKILL of a worker that ignores SIGTERM.
+serve-prod.mts	*	string	"not a clean stop"	*	Untested text: the message of the failed step is only logged; no test reads it.
+Dockerfile	*	healthcheck	--interval=10s	--interval=11s	A constant no test pins: the value depends on the service (Section 4.11.9); the test pins the route and the exec form.
+Dockerfile	*	healthcheck	--timeout=3s	--timeout=4s	A constant no test pins: the value depends on the service (Section 4.11.9).
+Dockerfile	*	healthcheck	--retries=3	--retries=4	A constant no test pins: the value depends on the service (Section 4.11.9).
+pod.yaml	*	probe	periodSeconds: 5	periodSeconds: 6	A constant no test pins; Section 4.11.10's arithmetic, not a test, says how to choose it.
+pod.yaml	*	probe	failureThreshold: 15	failureThreshold: 16	A constant no test pins: the startup budget (period times threshold) is not checked.
+pod.yaml	*	resources	limits: { memory: 256Mi }	limits: { memory: 128Mi }	A gap: no test reads the memory limit, and the demo's --memory 256m is a separate number.
+start-app.mts	*	condition	!(error instanceof ConfigError)	false	A gap: the three loaders only ever throw ConfigError, so no test can make attempt() meet another error; a test would need a seam to inject a failing loader.
+start-app.mts	*	logical	*	*	Equivalent: a failed loader always pushes names, so names.length > 0 already throws; the three undefined tests only narrow the types for the compiler.
+start-app.mts	*	number	1_000_000	999999	Equivalent: the interval only keeps the process alive; no test can see its period.
+start-app.mts	*	statements swapped	held = setInterval(() => {}, 1_000_000);	health.markDraining();	Equivalent: two synchronous statements at the start of one step; nothing runs between them.
+start-app.mts	*	number	5_000	*	A duration no test asserts: the tests inject the sampler's timer and never let it fire at 5 s.
+start-app.mts	*	number	120	*	A capacity no test fills: 120 samples at 5 s is ten minutes of history, and the sampler's own tests cover its ring.
+start-app.mts	*	number	1_048_576	*	A unit conversion no test reads: the snapshot trigger's own tests cover its heap limit; here the value is only passed on.
+start-app.mts	*	statements swapped	sampler.stop();	loop.stop();	Equivalent: two independent stops in either order.
+start-app.mts	*	await	*	*	A gap: the later steps do not depend on the diagnostics drain having finished, and no test asks when the diagnostics socket closed.
+start-app.mts	*	condition	options.signals === true	true	A gap: no in-process test sends a signal to the test runner; the spawn tests start serve-prod, which passes signals true, so always installing would only add listeners.
+cluster-stop.mts	*	string	"kill"	*	Equivalent: the string is an index in a type (StopOptions["kill"]); types are stripped before the code runs.
+cluster-stop.mts	*	condition	worker.process.pid !== undefined	true	Equivalent: a live worker has a pid; the test only narrows the type for the compiler.
+cluster-stop.mts	*	string	"stopping workers"	*	Untested text: the log message is only logged; no test reads it.
+cluster-stop.mts	*	statements swapped	clearTimeout(deadline);	cluster.off("exit", onExit);	Equivalent: two independent clean-up calls in either order.
+cluster-stop.mts	*	statements swapped	cluster.off("exit", onExit);	*	Equivalent: removing the listener and writing the log line are independent.
+serve-prod.mts	*	await	*	*	Equivalent: nothing follows the call and its rejection is still handled by catch(refuse).
+serve-prod.mts	*	statements swapped	workers = workerCount(process.env["WORKERS"], os.availableParallelism());	*	Equivalent: two independent assignments in either order.
+serve-prod.mts	*	number	60_000	59999	Equivalent: a restart window of 60 s against 59.999 s; no test runs a crash loop through serve-prod (Section 4.9.12 tests the policy).
+serve-prod.mts	*	number	5	*	A constant of the restart policy that the policy's own tests cover (Section 4.9.12); no test runs a crash loop through serve-prod.
+serve-prod.mts	*	number	200	*	A constant of the restart policy that the policy's own tests cover (Section 4.9.12); no test runs a crash loop through serve-prod.
+serve-prod.mts	*	number	1_000	1001	Equivalent for a test: a slack one millisecond longer; seeing it needs a timed SIGKILL of a worker that ignores SIGTERM.
+serve-prod.mts	*	number	2	*	A net under stopCluster that no test reaches: the primary's own coordinator only fires if stopCluster itself hangs.
+serve-prod.mts	*	number	0	1	A gap: a clean stop reports killed 0 and failed 0, and no worker ignores SIGTERM (Limits), so the threshold is never tested at 1.
+pod.yaml	*	grace	terminationGracePeriodSeconds: 30	terminationGracePeriodSeconds: 25	Equivalent under the rule: the test pins the inequality (grace above preStop + timeout + margin = 20 s, Section 4.11.10), and 25 s still satisfies it.
+cluster-stop.mts	*	statement deleted	waiting.clear();	*	Equivalent: the map is not read again after the deadline fires, and finished.resolve() ends the wait either way.

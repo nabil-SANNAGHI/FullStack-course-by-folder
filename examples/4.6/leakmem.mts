@@ -1,3 +1,4 @@
+// file: examples/4.6/leakmem.mts
 // What a forgotten listener holds. Run each mode in its own process.
 import { EventEmitter } from "node:events";
 

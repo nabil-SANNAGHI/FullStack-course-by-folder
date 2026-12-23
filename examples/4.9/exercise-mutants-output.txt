@@ -1,0 +1,62 @@
+$ bash examples/4.9/exercises/probe-mutants.sh
+KILLED   [exec] no killSignal (exit 1)
+KILLED   [exec] no timeout (exit 1)
+KILLED   [exec] no maxBuffer (exit 1)
+KILLED   [exec] limit ten times too big (exit 1)
+KILLED   [exec] output limit not mapped (exit 1)
+KILLED   [exec] timeout not mapped (exit 1)
+KILLED   [exec] exit code lost (exit 1)
+KILLED   [exec] exit not mapped (exit 1)
+KILLED   [exec] stderr dropped (exit 1)
+KILLED   [exec] stdout dropped (exit 1)
+KILLED   [exec] TimeoutError renamed (exit 1)
+KILLED   [ipc] json not tried (exit 1)
+KILLED   [ipc] advanced sent as json (exit 1)
+KILLED   [ipc] compared by identity (exit 1)
+KILLED   [ipc] missing key not reported (exit 1)
+KILLED   [ipc] child not killed (exit 1)
+SURVIVED [ipc] child not awaited
+KILLED   [ipc] keys sorted (exit 1)
+KILLED   [ipc] serialization ignored (exit 1)
+KILLED   [arg] pattern not anchored (exit 1)
+KILLED   [arg] start not anchored (exit 1)
+KILLED   [arg] end not anchored (exit 1)
+KILLED   [arg] empty accepted (exit 1)
+KILLED   [arg] leading dash allowed (exit 1)
+KILLED   [arg] space allowed (exit 1)
+KILLED   [arg] multiline flag (exit 1)
+KILLED   [arg] no end-of-options (exit 1)
+KILLED   [arg] name not checked in toolArgs (exit 1)
+KILLED   [arg] a plain Error (exit 1)
+KILLED   [kill] only the child (exit 1)
+KILLED   [kill] the pid, not the group (exit 1)
+KILLED   [kill] exit not awaited (exit 1)
+KILLED   [kill] no SIGKILL (exit 1)
+KILLED   [budget] one budget for all (exit 1)
+KILLED   [budget] give-up forgotten (exit 1)
+KILLED   [budget] planned exit after give-up (exit 1)
+KILLED   [budget] give-up for every slot (exit 1)
+KILLED   [budget] four crashes allowed (exit 1)
+KILLED   [budget] window ignored (exit 1)
+KILLED   [budget] no backoff (exit 1)
+KILLED   [load] failed status not counted (exit 1)
+KILLED   [load] thrown request not counted (exit 1)
+KILLED   [load] one lane (exit 1)
+KILLED   [load] twice the lanes (exit 1)
+KILLED   [load] rank off by one (exit 1)
+KILLED   [load] rank rounded down (exit 1)
+KILLED   [load] no RangeError (exit 1)
+KILLED   [load] rank may be 0 (exit 1)
+KILLED   [load] throughput not rounded (exit 1)
+KILLED   [load] p50 not rounded (exit 1)
+KILLED   [load] times sorted down (exit 1)
+KILLED   [load] wrong request count (exit 1)
+mutants: 52 run, 51 killed, 1 survived
+  ex-exec: 11 of 11 mutants killed
+  ex-ipc: 7 of 8 mutants killed
+  ex-arg: 10 of 10 mutants killed
+  ex-kill: 4 of 4 mutants killed
+  ex-budget: 7 of 7 mutants killed
+  ex-load: 12 of 12 mutants killed
+after restore: the six solution files equal the originals
+children left alive: 0

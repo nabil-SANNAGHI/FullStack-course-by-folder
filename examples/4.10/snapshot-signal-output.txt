@@ -1,0 +1,13 @@
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-signal.mts
+files written: 1
+name: Heap.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.heapsnapshot
+name matches that shape: true
+pid in the name is the child's: true
+file starts with "{\"snapshot\":"
+a timer gap of 100 ms or more followed the signal: true
+file mode: 600
+$ env -u NODE_OPTIONS node examples/4.10/snapshot-near-limit.mts
+child ended with code null, signal SIGABRT
+snapshot files written: 1
+"Wrote snapshot" lines in the output: 1
+output contains FATAL ERROR: true
