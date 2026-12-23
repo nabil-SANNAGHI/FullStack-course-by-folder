@@ -11114,3 +11114,20 @@ Decisions:
   (request of the orchestrator). Three run items (`quiz/quiz.mts`), six answered from
   saved outputs of 4.11.2-4.11.6 and 4.11.10; Docker facts are interview notes only.
 - Glossary: no term owned by this section.
+
+## 2026-12-23: Section 4.11.16 (summary and answer key)
+
+- Built from saved files only; no new run, no Docker. Notes' ranges come from
+  `samples.mjs` (`{{name:to}}`).
+- Further reading links only the five nodejs.org pages read as JSON (process, http,
+  cluster, cli, os) and two MDN pages (503, Connection) whose title and status were
+  fetched for this section. `child_process` (promised by obligation O21) and `net` are
+  named without a link: they were not read for this chapter. Kubernetes and Docker pages
+  are named as recalled, with no link (blocked hosts).
+- Quiz item 3's answer states that the quiz file adds a 5 s readiness wait and a 5 s
+  margin to the 5 s `preStop` and 10 s shutdown that the question names.
+- Cheat sheet figures are saved lines or arithmetic (143, 130, 137 from the quiz output;
+  15, 2, 9 are 143, 130, 137 less 128).
+- Glossary: all 21 planned 4.11 rows exist; no row owned by this section; none added.
+- Chapter total 5,817 prose words (cap 7,000).
+
