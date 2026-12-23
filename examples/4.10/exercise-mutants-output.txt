@@ -1,0 +1,128 @@
+$ bash examples/4.10/exercises/probe-mutants.sh
+SURVIVED [growth] no short-input guard (exit 0)
+KILLED   [growth] guard needs 3 samples (exit 1)
+KILLED   [growth] mean of time over n - 1 (exit 1)
+SURVIVED [growth] mean of heap over n - 1 (exit 0)
+SURVIVED [growth] heap plus mean (exit 0)
+KILLED   [growth] time not centred (exit 1)
+KILLED   [growth] variance to the power 1 (exit 1)
+KILLED   [growth] variance of the heap (exit 1)
+KILLED   [growth] equal times not caught (exit 1)
+KILLED   [growth] per second, not minute (exit 1)
+KILLED   [growth] rounded down (exit 1)
+KILLED   [growth] rounded up (exit 1)
+KILLED   [growth] not rounded (exit 1)
+KILLED   [top] shallow size as the key (exit 1)
+KILLED   [top] smallest first (exit 1)
+KILLED   [top] no tie-break (exit 1)
+KILLED   [top] names in reverse (exit 1)
+KILLED   [top] unstable name compare (exit 1)
+KILLED   [top] sorted in place (exit 1)
+KILLED   [top] n plus one rows (exit 1)
+KILLED   [top] the first row skipped (exit 1)
+KILLED   [top] all rows (exit 1)
+KILLED   [top] at least one row (exit 1)
+KILLED   [folded] gap before the sample (exit 1)
+KILLED   [folded] gap two after (exit 1)
+KILLED   [folded] last sample charged 1 (exit 1)
+KILLED   [folded] samples not summed (exit 1)
+KILLED   [folded] anonymous left empty (exit 1)
+KILLED   [folded] root kept in the path (exit 1)
+KILLED   [folded] zero-time paths printed (exit 1)
+KILLED   [folded] empty path printed (exit 1)
+KILLED   [folded] same path not summed (exit 1)
+KILLED   [folded] not sorted (exit 1)
+KILLED   [folded] sorted backwards (exit 1)
+KILLED   [folded] empty profile not handled (exit 1)
+KILLED   [folded] unknown child id not skipped (exit 1)
+KILLED   [folded] leaf without children (exit 1)
+KILLED   [guard] work made for each call (exit 1)
+KILLED   [guard] index from 1 (exit 1)
+KILLED   [guard] one call too many (exit 1)
+KILLED   [guard] bound exclusive (exit 1)
+KILLED   [guard] always ok (exit 1)
+KILLED   [guard] counts Object (exit 1)
+SURVIVED [guard] count format left out (exit 0)
+KILLED   [guard] live off by one (exit 1)
+KILLED   [fix] timer not cleared (exit 1)
+KILLED   [fix] listener not removed (exit 1)
+KILLED   [fix] entries kept (exit 1)
+KILLED   [fix] off with another function (exit 1)
+KILLED   [fix] timer unref'd, not cleared (exit 1)
+KILLED   [fix] listener once (exit 1)
+KILLED   [fix] wrong event name (exit 1)
+KILLED   [fix] flush removes one key (exit 1)
+KILLED   [fix] sweep keeps equal time (exit 1)
+KILLED   [fix] sweep removes the fresh (exit 1)
+KILLED   [fix] sweep removes all (exit 1)
+KILLED   [fix] no expiry time (exit 1)
+KILLED   [fix] expiry ten times later (exit 1)
+KILLED   [fix] sweep 100 times rarer (exit 1)
+KILLED   [fix] sweep every millisecond (exit 1)
+KILLED   [fix] get adds a value (exit 1)
+KILLED   [leakcheck] no caches made (exit 1)
+KILLED   [leakcheck] close not called (exit 1)
+KILLED   [leakcheck] two listeners needed (exit 1)
+KILLED   [leakcheck] fifty listeners needed (exit 1)
+KILLED   [leakcheck] wrong event name (exit 1)
+KILLED   [leakcheck] timer count may not change (exit 1)
+KILLED   [leakcheck] two timers needed (exit 1)
+KILLED   [leakcheck] both must leak (exit 1)
+KILLED   [leakcheck] immediates counted (exit 1)
+KILLED   [leakcheck] timer baseline 50 too high (exit 1)
+KILLED   [timing] nanoseconds divided by 1e3 (exit 1)
+KILLED   [timing] seconds recorded (exit 1)
+KILLED   [timing] microseconds recorded (exit 1)
+KILLED   [timing] floor of 0 allowed (exit 1)
+KILLED   [timing] not rounded (exit 1)
+KILLED   [timing] only /debug/t skipped (exit 1)
+KILLED   [timing] nothing skipped (exit 1)
+KILLED   [timing] finish without start recorded (exit 1)
+KILLED   [timing] request.start not unsubscribed (exit 1)
+KILLED   [timing] response.finish not unsubscribed (exit 1)
+KILLED   [timing] no finish subscriber (exit 1)
+KILLED   [timing] count plus one (exit 1)
+KILLED   [timing] p50 is the 5th percentile (exit 1)
+KILLED   [timing] p99 is the median (exit 1)
+KILLED   [timing] p99 is the maximum (exit 1)
+KILLED   [timing] p99 is the 100th percentile (exit 1)
+KILLED   [timing] max is the minimum (exit 1)
+KILLED   [timing] guard removed (exit 1)
+KILLED   [timing] token compared with === (exit 1)
+KILLED   [timing] scheme case-sensitive (exit 1)
+KILLED   [timing] bare token accepted (exit 1)
+KILLED   [timing] any scheme accepted (exit 1)
+KILLED   [timing] no www-authenticate (exit 1)
+KILLED   [timing] POST served (exit 1)
+KILLED   [timing] GET refused (exit 1)
+KILLED   [timing] 405 as 404 (exit 1)
+KILLED   [timing] no allow header (exit 1)
+KILLED   [timing] empty answer (exit 1)
+KILLED   [timing] query string kept in the path (exit 1)
+KILLED   [timing] unknown route 200 (exit 1)
+mutants: 101 run, 97 killed, 4 survived, 0 hung
+  ex-growth: 10 of 13 mutants killed
+  ex-top: 10 of 10 mutants killed
+  ex-folded: 14 of 14 mutants killed
+  ex-guard: 7 of 8 mutants killed
+  ex-fix: 26 of 26 mutants killed
+  ex-timing: 30 of 30 mutants killed
+after restore: the solution files in the scratch copy equal the originals
+processes left by the mutants (killed by pid): 0
+scratch temp files: 0 heapsnapshots
+real tree unchanged: git status, git diff, file hashes
+git diff of acme-orders, course, book: 0 lines
+processes of the probe left: 0
+survivor [growth] no short-input guard
+  equivalent: fewer than 2 samples give variance 0, and the next
+  line already returns 0 for variance 0
+survivor [growth] mean of heap over n - 1
+  equivalent: the time deviations sum to 0, so a constant added to
+  every heap value cancels (algebra, not a proof run)
+survivor [growth] heap plus mean
+  equivalent: the time deviations sum to 0, so a constant added to
+  every heap value cancels (algebra, not a proof run)
+survivor [guard] count format left out
+  equivalent here: with no format queryObjects returns the count
+  (the proof line below prints its type)
+proof, queryObjects without a format: number 0

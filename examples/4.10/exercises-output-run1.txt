@@ -1,0 +1,161 @@
+$ bash examples/4.10/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/4.10/exercises/ex-growth/check-growth.mjs
+FAIL a steady climb: 10 MiB every 30 s is 20 MiB a minute
+FAIL a sawtooth: the slope of all samples (7.5 MiB a minute), not the ends (10)
+FAIL a falling heap gives a negative number
+FAIL equal first and last samples: slope 0; the first two alone: -180 MiB
+ok   fewer than 2 samples, or one instant: 0
+FAIL rounded to a whole number: 1 byte in 7 s is 9, in 25 s is 2
+ok   the input is not changed
+FAIL: growthPerMinute: the least-squares slope in bytes per minute, a whole number
+exit 1
+$ node examples/4.10/exercises/ex-top/check-top.mjs
+FAIL sorted by retained size, largest first
+FAIL equal retained sizes are in name order: Buffer, Order, Quote
+FAIL only the first n rows come back
+ok   n larger than the table gives the whole table
+FAIL shallow size is not the key: Quote beats Order only by name
+FAIL a new array, the same row objects, the input unchanged
+ok   an empty table gives an empty array
+FAIL two rows of one name and size keep their order
+FAIL: topConstructors: sort by retained size (largest first), then by name
+exit 1
+$ node examples/4.10/exercises/ex-folded/check-folded.mjs
+FAIL the exact lines, in text order
+ok   (root) is in no line
+ok   a node with no samples has no line
+ok   the last sample is charged 0, not the gap before it
+ok   a profile of only the root is empty
+FAIL the weights add up to the gaps charged outside the root: 5,525
+FAIL: foldedLines: a sample is charged the gap after it; sum, sort, no (root)
+exit 1
+$ node examples/4.10/exercises/ex-guard/check-guard.mjs
+FAIL a leaky handler: 500 calls leave 500 live, ok is false
+FAIL a fixed handler: 10 live, ok is true
+FAIL the bound is inclusive: maxLive 10 is ok, 9 is not
+FAIL the work function gets i = 0, 1, 2 ...
+FAIL makeWork is called once, work `calls` times
+ok   it counts the class it is given, not another
+FAIL after the guard returns, nothing of the fixture is held
+FAIL: leakGuard: run the work, then queryObjects(cls, { format: "count" })
+exit 1
+$ node examples/4.10/exercises/ex-fix/check-fix.mjs
+ok   the cache works: get returns what set stored
+ok   a flush on the bus empties it
+ok   a second flush empties it again
+FAIL close() empties the cache
+FAIL close() removes the bus listener
+FAIL close() stops the timer
+ok   close() twice does not throw
+FAIL after close(), a flush no longer reaches the cache
+ok   the sweep runs every ttl: setInterval(sweep, 123)
+ok   an entry survives a sweep one ms before it expires
+ok   an entry whose expiry time has come is swept
+FAIL after close() no sweep runs: an old entry is still there
+ok   the sweep removes an expired entry and keeps a fresh one
+FAIL your test: the original leak is found
+FAIL your test: a leaked listener is found
+FAIL your test: a leaked timer is found
+FAIL your test: one leaked timer in 50 caches is found
+FAIL your test: one leaked listener in 50 caches is found
+ok   your test: the fixed cache passes
+FAIL: fix close() in cache.mts, then make leaks() true for the five refs
+exit 1
+$ node examples/4.10/exercises/ex-timing/check-timing.mjs
+FAIL GET /debug/timing with the token answers 200
+FAIL it counts the 100 order requests and not its own
+FAIL milliseconds: p50 between 15 and 60, p99 between 70 and 150, max over 190
+FAIL asking twice, or with a query string, does not change the count
+FAIL the scheme is case-insensitive: "bearer" works
+ok   another scheme, or the bare token, is 401
+ok   no token: 401 with www-authenticate
+ok   a wrong token, same length: 401
+FAIL POST with the token: 405 and allow GET
+ok   an unknown route with the token is 404, without it 401
+FAIL after stop(), a request is not counted and no channel has a subscriber
+FAIL a request of 0 ns is recorded as 1 ns: max is 0.000001 ms
+ok   the token is compared with timingSafeEqual (a source check, as in Lab A)
+FAIL: add GET /debug/timing and startTiming() in diag-copy.mts (token guard, 401, 405)
+exit 1
+=== solutions
+$ node examples/4.10/exercises/ex-growth/check-growth.mjs
+ok   a steady climb: 10 MiB every 30 s is 20 MiB a minute
+ok   a sawtooth: the slope of all samples (7.5 MiB a minute), not the ends (10)
+ok   a falling heap gives a negative number
+ok   equal first and last samples: slope 0; the first two alone: -180 MiB
+ok   fewer than 2 samples, or one instant: 0
+ok   rounded to a whole number: 1 byte in 7 s is 9, in 25 s is 2
+ok   the input is not changed
+PASS: a rise, a sawtooth, a fall, and the edge cases
+exit 0
+$ node examples/4.10/exercises/ex-top/check-top.mjs
+ok   sorted by retained size, largest first
+ok   equal retained sizes are in name order: Buffer, Order, Quote
+ok   only the first n rows come back
+ok   n larger than the table gives the whole table
+ok   shallow size is not the key: Quote beats Order only by name
+ok   a new array, the same row objects, the input unchanged
+ok   an empty table gives an empty array
+ok   two rows of one name and size keep their order
+PASS: by retained size, then by name; n rows; the input is not changed
+exit 0
+$ node examples/4.10/exercises/ex-folded/check-folded.mjs
+ok   the exact lines, in text order
+ok   (root) is in no line
+ok   a node with no samples has no line
+ok   the last sample is charged 0, not the gap before it
+ok   a profile of only the root is empty
+ok   the weights add up to the gaps charged outside the root: 5,525
+PASS: exact folded lines: root left out, gap after the sample, sorted
+exit 0
+$ node examples/4.10/exercises/ex-guard/check-guard.mjs
+ok   a leaky handler: 500 calls leave 500 live, ok is false
+ok   a fixed handler: 10 live, ok is true
+ok   the bound is inclusive: maxLive 10 is ok, 9 is not
+ok   the work function gets i = 0, 1, 2 ...
+ok   makeWork is called once, work `calls` times
+ok   it counts the class it is given, not another
+ok   after the guard returns, nothing of the fixture is held
+PASS: a leaky and a fixed handler told apart by live count
+exit 0
+$ node examples/4.10/exercises/ex-fix/check-fix.mjs
+ok   the cache works: get returns what set stored
+ok   a flush on the bus empties it
+ok   a second flush empties it again
+ok   close() empties the cache
+ok   close() removes the bus listener
+ok   close() stops the timer
+ok   close() twice does not throw
+ok   after close(), a flush no longer reaches the cache
+ok   the sweep runs every ttl: setInterval(sweep, 123)
+ok   an entry survives a sweep one ms before it expires
+ok   an entry whose expiry time has come is swept
+ok   after close() no sweep runs: an old entry is still there
+ok   the sweep removes an expired entry and keeps a fresh one
+ok   your test: the original leak is found
+ok   your test: a leaked listener is found
+ok   your test: a leaked timer is found
+ok   your test: one leaked timer in 50 caches is found
+ok   your test: one leaked listener in 50 caches is found
+ok   your test: the fixed cache passes
+PASS: close() stops the timer and the listener; your test sees each leak
+exit 0
+$ node examples/4.10/exercises/ex-timing/check-timing.mjs
+ok   GET /debug/timing with the token answers 200
+ok   it counts the 100 order requests and not its own
+ok   milliseconds: p50 between 15 and 60, p99 between 70 and 150, max over 190
+ok   asking twice, or with a query string, does not change the count
+ok   the scheme is case-insensitive: "bearer" works
+ok   another scheme, or the bare token, is 401
+ok   no token: 401 with www-authenticate
+ok   a wrong token, same length: 401
+ok   POST with the token: 405 and allow GET
+ok   an unknown route with the token is 404, without it 401
+ok   after stop(), a request is not counted and no channel has a subscriber
+ok   a request of 0 ns is recorded as 1 ns: max is 0.000001 ms
+ok   the token is compared with timingSafeEqual (a source check, as in Lab A)
+PASS: GET /debug/timing: 100 requests in ms, guarded, stop() works
+exit 0
+children left alive: 0

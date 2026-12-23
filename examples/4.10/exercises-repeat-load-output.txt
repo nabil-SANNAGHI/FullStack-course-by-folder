@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-growth: 10 of 10 runs passed
+ex-top: 10 of 10 runs passed
+ex-folded: 10 of 10 runs passed
+ex-guard: 10 of 10 runs passed
+ex-fix: 10 of 10 runs passed
+ex-timing: 10 of 10 runs passed

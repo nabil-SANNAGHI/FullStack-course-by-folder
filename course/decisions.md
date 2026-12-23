@@ -10644,3 +10644,27 @@ Decisions:
   book file changed, nothing else.
 - Case 1 uses `AsyncLocalStorage.bind` (the name in 4.10.8), not the plan's `bindContext`.
 - No fifth case (word ceiling); no glossary rows (no term is owned here).
+
+## 2026-12-23: Section 4.10.14 (exercises)
+
+- Exercise 6 has no learner-written test: the check holds the missing-token 401, wrong
+  token, other scheme, bare token, 405 and `allow` cases, and one source check that the
+  copy still calls `timingSafeEqual` (as Lab A pins constant time). The route lives in a
+  scratch copy (`diag-copy.mts`); acme-orders is not edited.
+- `startTiming` ignores `/debug/` urls (the endpoint is not timed) and reports
+  milliseconds from a histogram of nanoseconds; the check warms up before timing starts,
+  because a cold first batch made one percentile mutant survive in one probe run.
+- Exercise 5 is two files: `cache.mts` (fix `close()`) and `leak-check.mts` (`leaks()`),
+  checked against five given versions in `refs.mts` (the leak, two half fixes, and two
+  that leak one thing from one cache in fifty).
+- `queryObjects` prints an ExperimentalWarning (Section 4.10.8); `check-guard.mjs`
+  removes the default warning printer so the saved output is stable.
+- Probe: 101 mutants in a scratch copy, run twice with identical output: 97 killed, 4
+  survived, none hung. Survivors are equivalent: the short-input guard of
+  `growthPerMinute` (variance 0 returns 0 anyway), the two heap-mean changes (constants
+  cancel in the covariance; algebra, not a proof run) and the missing `format` of
+  `queryObjects` (the default is a count, shown by a proof line). Survivors of earlier
+  probe versions (sweep boundary, sweep cadence, unref'd timer, 0 ns record, token
+  compare, one-leak thresholds) were killed by strengthening the checks, not accepted.
+- No glossary rows: the section defines no term (mutant is Section 4.2.15; folded stacks
+  are in Section 4.10.12's code).
