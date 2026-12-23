@@ -1,0 +1,11 @@
+$ bash examples/4.10/probe-gc.sh (docs sentences)
+perf_hooks | When performanceEntry.type is equal to 'gc', the
+    performanceNodeEntry.detail property will be an <Object> with two properties:
+perf_hooks | Because PerformanceObserver instances introduce their own additional
+    performance overhead, instances should not be left subscribed to notifications
+    indefinitely.
+v8 | This API collects GC data in current thread.
+cli | occurrences of trace-gc in the cli page: 0
+$ node --v8-options | grep -A1 -e '--trace-gc ('
+  --trace-gc (print one trace line following each garbage collection)
+        type: bool  default: --no-trace-gc

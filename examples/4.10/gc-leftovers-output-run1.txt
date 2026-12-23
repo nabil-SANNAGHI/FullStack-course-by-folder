@@ -1,0 +1,3 @@
+$ pgrep -f 'node .*examples/4.10/'; ls <temp folder>
+19625
+removed

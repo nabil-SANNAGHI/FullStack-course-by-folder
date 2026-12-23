@@ -10425,3 +10425,16 @@ Decisions:
   samples; the section's diffed `oom-output.txt` asserts only the shape.
 - Not taught, to hold 340 words: `--max-old-space-size-percentage`, `constrainedMemory()`,
   the 13 heap spaces, the 96 MiB what-if (4.10.9).
+
+## Section 4.10.3 (2026-12-23)
+
+- Plan versus run: the plan's `Mark-Compact` kind appears only in the OOM trace (4.10.2); a
+  400,000-row loop printed `Scavenge` and `Incremental Mark-Compact`; the guide prints
+  `Mark-sweep` and no `pooled` field. The section's `::: version` callout reports all three
+  and picks no side. The `'gc'` entry count was 14 (plan: 13, a sample).
+- The floor is forced with `gc()` under `--expose-gc` (1.9.2) instead of `v8.queryObjects`,
+  which prints an `ExperimentalWarning` in 26.14.0 (glossary, 1.9.3). The stable
+  `gc-floor-output.txt` holds only the verdict; the columns are a sample.
+- Not taught, to hold 340 words: `v8.GCProfiler` (named, docs sentence quoted, not run),
+  `v8.setFlagsFromString('--trace-gc')`, a loop-delay run under GC (cross-reference 4.1.8).
+

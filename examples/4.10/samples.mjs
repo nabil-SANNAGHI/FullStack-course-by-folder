@@ -3,8 +3,7 @@
 // timing, computed from the saved sample files (each with its -run1 twin), so that the
 // figures cannot drift from the samples. A template writes {{name}} ("97-98") or
 // {{name:to}} ("97 to 98"); build-section.mjs and build-key.mjs call `fill`, which fails
-// on an unknown name. No sample file exists yet: a section that needs a range adds
-// its extraction below, as Chapter 4.9's samples.mjs did.
+// on an unknown name. A section that needs a range adds its extraction below.
 // Usage (repository root): node examples/4.10/samples.mjs   (prints every range)
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -25,6 +24,11 @@ const span = (xs, sep) => {
 const ranges = {
   limitGap: grab(both("heap-limit-samples"), /minus flag (\d+)/),
   defaultLimit: grab(both("heap-limit-samples"), /no flag: limit (\d+) MiB/),
+  scavenges: grab(both("trace-gc-samples"), /Scavenge=(\d+)/),
+  gcEntries: grab(both("gc-observer-samples"), /^entries (\d+):/),
+  fixedFloor: grab(both("gc-floor-samples"), /^\s+\d+\s+\S+\s+(\S+)\s+\S+\s+\S+$/),
+  leakyFirst: grab(both("gc-floor-samples"), /^\s+1\s+(?:\S+\s+){3}(\S+)$/),
+  leakyLast: grab(both("gc-floor-samples"), /^\s+10\s+(?:\S+\s+){3}(\S+)$/),
 };
 
 export function fill(text) {

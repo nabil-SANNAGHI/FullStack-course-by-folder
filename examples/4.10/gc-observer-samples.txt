@@ -1,0 +1,3 @@
+$ env -u NODE_OPTIONS node examples/4.10/gc-observer.mts --counts
+entries 14: incremental=1 major=1 minor=12, total 28.2 ms
+first entry: gc gc kind=1 flags=0

@@ -1,0 +1,4 @@
+$ env -u NODE_OPTIONS node examples/4.10/trace-gc.mts
+trace lines: true, all parsed: true
+trace went to stdout: true, to stderr: false
+child's own line in the same stream: true

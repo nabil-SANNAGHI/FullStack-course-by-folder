@@ -1,0 +1,3 @@
+$ env -u NODE_OPTIONS node --expose-gc examples/4.10/gc-floor.mts
+leaky floor rose at every checkpoint: true
+fixed floor stayed within 1 MiB: true
