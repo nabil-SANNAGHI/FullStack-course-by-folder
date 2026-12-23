@@ -39,6 +39,7 @@ const LOOP: LoopReport = {
 interface Setup {
   readonly heap?: number; // what the trigger sees as heapUsed
   readonly failWrite?: boolean;
+  readonly bufferLeak?: boolean; // the sampler's heapUsed stays flat, external climbs
 }
 
 async function start(t: TestContext, setup: Setup = {}) {
@@ -46,7 +47,8 @@ async function start(t: TestContext, setup: Setup = {}) {
   t.after(() => rmSync(dir, { recursive: true, force: true })); // even if start fails
   const lines: string[] = [];
   const calls = { writes: 0, loops: 0 };
-  // A sampler that grows by 1,000 bytes a minute; tick() takes the next sample.
+  // A sampler whose heapUsed grows by 1,000 bytes a minute (or, with bufferLeak, whose
+  // external does and heapUsed does not); tick() takes the next sample.
   let n = 0;
   let tick = (): void => {};
   const sampler = createMemorySampler({
@@ -54,7 +56,14 @@ async function start(t: TestContext, setup: Setup = {}) {
     capacity: 8,
     read: (): MemorySample => {
       n++;
-      return { at: n * MINUTE, rss: 2, heapUsed: n * 1_000, heapTotal: 4, external: 5 };
+      const leak = setup.bufferLeak === true;
+      return {
+        at: n * MINUTE,
+        rss: 2,
+        heapUsed: leak ? 1_000 : n * 1_000,
+        heapTotal: 4,
+        external: leak ? n * 1_000 : 5,
+      };
     },
     setTimer: (fn): Timer => {
       tick = fn;
@@ -143,10 +152,12 @@ test("memory and loop answer JSON; others are refused", limit, async (t) => {
   for (let i = 0; i < 3; i++) tick(); // four samples: too few for three windows
   const four = (await (await call("/debug/memory")).json()) as Record<string, unknown>;
   assert.deepEqual([four["samples"], four["floorRising"]], [4, false]);
+  assert.deepEqual([one["externalRising"], four["externalRising"]], [false, false]);
   for (let i = 0; i < 2; i++) tick(); // six samples: three windows of two
   const six = (await (await call("/debug/memory")).json()) as Record<string, unknown>;
   assert.deepEqual([six["samples"], six["growthBytesPerMinute"]], [6, 1_000]);
   assert.deepEqual([one["floorRising"], six["floorRising"]], [false, true]);
+  assert.equal(six["externalRising"], false); // external stayed at 5
   assert.deepEqual(await (await call("/debug/loop")).json(), LOOP);
   const post = await call("/debug/memory", "POST");
   assert.deepEqual([post.status, post.headers.get("allow")], [405, "GET"]);
@@ -170,6 +181,71 @@ test("memory and loop answer JSON; others are refused", limit, async (t) => {
     [logged[1]?.["msg"], logged[1]?.["method"], logged[1]?.["status"]],
     ["diag access", "GET", 200],
   );
+});
+
+test("a flat heap, a climbing `external`: the two verdicts differ", limit, async (t) => {
+  const { call, tick } = await start(t, { bufferLeak: true });
+  for (let i = 0; i < 5; i++) tick(); // six samples: three windows of two
+  const body = (await (await call("/debug/memory")).json()) as Record<string, unknown>;
+  assert.equal(body["samples"], 6);
+  assert.deepEqual([body["floorRising"], body["externalRising"]], [false, true]);
+  assert.equal(body["growthBytesPerMinute"], 0); // growth reads heapUsed, which is flat
+});
+
+test("only the Authorization header carries a token", limit, async (t) => {
+  const { call, calls, lines, dir } = await start(t);
+  const query = `?token=${TOKEN}&access_token=${TOKEN}`;
+  const other = {
+    cookie: `token=${TOKEN}`,
+    "x-api-key": TOKEN,
+    "x-auth-token": TOKEN,
+    "proxy-authorization": `Bearer ${TOKEN}`,
+  };
+  for (const [method, route] of [["GET", "/debug/memory"], ["GET", "/debug/loop"],
+    ["POST", "/debug/heapsnapshot"]] as const) {
+    const url = await call(route + query, method, null);
+    assert.equal(url.status, 401, `${method} ${route} with the token in the URL`);
+    const header = await call(route, method, null, other);
+    assert.equal(header.status, 401, `${method} ${route} with the token elsewhere`);
+  }
+  // In the URL and in the header, the header decides: a wrong header wins over the URL.
+  assert.equal((await call(`/debug/loop${query}`, "GET", SAME_LENGTH)).status, 401);
+  assert.equal((await call(`/debug/loop${query}`)).status, 200); // right header, any URL
+  assert.deepEqual([calls.loops, calls.writes], [1, 0]);
+  assert.throws(() => readdirSync(path.join(dir, "snapshots")), { code: "ENOENT" });
+  assert.ok(!lines.join("\n").includes(TOKEN), "a token is in the log");
+});
+
+test("an error is logged without the request's credentials", limit, async (t) => {
+  const { call, lines } = await start(t, { failWrite: true });
+  const failed = await call(`/debug/heapsnapshot?token=${TOKEN}`, "POST", TOKEN, {
+    cookie: `token=${TOKEN}`,
+  });
+  assert.equal(failed.status, 500);
+  const text = lines.join("\n");
+  assert.match(text, /"msg":"diag failed"/); // the error path was taken and logged
+  assert.match(text, /disk full/);
+  assert.ok(!text.includes(TOKEN), "the token is in the log");
+  assert.ok(!/bearer|authorization|cookie/i.test(text), "a credential header is logged");
+});
+
+test("no answer grants a browser origin any access (no CORS)", limit, async (t) => {
+  const { call } = await start(t);
+  const origin = { origin: "https://evil.example" };
+  const preflight = { ...origin, "access-control-request-method": "POST" };
+  const answers = [
+    await call("/debug/memory", "GET", TOKEN, origin), // 200
+    await call("/debug/memory", "GET", null, origin), // 401
+    await call("/debug/memory", "POST", TOKEN, origin), // 405
+    await call("/nope", "GET", TOKEN, origin), // 404
+    await call("/debug/heapsnapshot", "OPTIONS", TOKEN, preflight), // a preflight
+    await call("/debug/heapsnapshot", "OPTIONS", null, preflight), // and without a token
+  ];
+  assert.deepEqual(answers.map((r) => r.status), [200, 401, 405, 404, 405, 401]);
+  for (const res of answers) {
+    const names = [...res.headers.keys()].filter((n) => n.startsWith("access-control"));
+    assert.deepEqual(names, [], `${res.status} carries ${names.join(", ")}`);
+  }
 });
 
 test("a snapshot: 201, then 429 too soon; 503 on a big heap; 500", limit, async (t) => {

@@ -1,3 +1,3 @@
-$ pgrep -f 'node .*examples/4.10/'; ls <temp folder>
-19625
+$ pgrep -f '^[^ ]*node .*examples/4.10/'; ls <temp folder>
+no process left
 removed

@@ -67,8 +67,8 @@ say(/Take another heap snapshot\./);
 cp $out/reading-docs-output.txt $out/reading-docs-output-run1.txt
 rm -rf "$dir"
 leftovers=$out/reading-leftovers-output.txt
-echo "\$ pgrep -f 'node .*examples/4.10/'; find . -name '*.heapsnapshot'; ls <temp folder>" > $leftovers
-{ pgrep -f 'node .*examples/4.10/' || echo "no process left"
+echo "\$ pgrep -f '^[^ ]*node .*examples/4.10/'; find . -name '*.heapsnapshot'; ls <temp folder>" > $leftovers
+{ pgrep -f '^[^ ]*node .*examples/4.10/' || echo "no process left"
   find . -name node_modules -prune -o -name '*.heapsnapshot' -print | grep . || \
     echo "no .heapsnapshot file in the repository"
   ls "$dir" 2>/dev/null || echo "removed"; } >> $leftovers

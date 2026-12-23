@@ -97,7 +97,7 @@ types=acme-orders/node_modules/@types/node/inspector.generated.d.ts
 cp $out/cpu-docs-output.txt $out/cpu-docs-output-run1.txt
 rm -rf "$dir"
 leftovers=$out/cpu-leftovers-output.txt
-echo "\$ pgrep -f 'node .*examples/4.10/'; ls <temp folder>" > $leftovers
-{ pgrep -f 'node .*examples/4.10/' || echo "no process left"
+echo "\$ pgrep -f '^[^ ]*node .*examples/4.10/'; ls <temp folder>" > $leftovers
+{ pgrep -f '^[^ ]*node .*examples/4.10/' || echo "no process left"
   ls "$dir" 2>/dev/null || echo "removed"; } >> $leftovers
 cp $leftovers $out/cpu-leftovers-output-run1.txt

@@ -11,7 +11,7 @@ import { listen } from "../http/http-server.mts";
 import { silentLogger } from "../log/logger.mts";
 import type { Logger } from "../log/logger.mts";
 import type { LoopReport } from "../loop-probe.mts";
-import { floorRising, growth } from "./memory-sampler.mts";
+import { externalRising, floorRising, growth } from "./memory-sampler.mts";
 import type { MemorySampler } from "./memory-sampler.mts";
 import type { SnapshotTrigger } from "./snapshot-trigger.mts";
 
@@ -65,7 +65,8 @@ export function createDiagServer(options: DiagServerOptions): Server {
           samples: samples.length,
           heapSizeLimit: getHeapStatistics().heap_size_limit,
           growthBytesPerMinute: growth(samples),
-          floorRising: floorRising(samples, FLOOR_WINDOWS),
+          floorRising: floorRising(samples, FLOOR_WINDOWS), // the JavaScript heap only
+          externalRising: externalRising(samples, FLOOR_WINDOWS), // Buffers (4.10.13)
         },
       };
     }
@@ -82,6 +83,7 @@ export function createDiagServer(options: DiagServerOptions): Server {
     const requestId = randomUUID(); // never taken from the caller
     res.setHeader("x-request-id", requestId);
     withContext({ requestId, tenantId: "diag" }, () => {
+      // The Authorization header is the only place a token is read: never the URL.
       const header = req.headers.authorization ?? "";
       const given = /^Bearer /i.test(header) ? header.slice(7) : ""; // any letter case
       const pathname = (req.url ?? "").split("?")[0] ?? "";
@@ -92,6 +94,7 @@ export function createDiagServer(options: DiagServerOptions): Server {
         const allowed = sameToken(given, token);
         result = allowed ? route(method, pathname) : answer(401, "UNAUTHORIZED");
       } catch (error) {
+        // The error only: never the request, its headers or its URL.
         logger.error("diag failed", { error });
         result = answer(500, "INTERNAL");
       }

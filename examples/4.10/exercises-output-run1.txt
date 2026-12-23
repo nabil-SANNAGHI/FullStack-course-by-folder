@@ -70,13 +70,14 @@ FAIL milliseconds: p50 between 15 and 60, p99 between 70 and 150, max over 190
 FAIL asking twice, or with a query string, does not change the count
 FAIL the scheme is case-insensitive: "bearer" works
 ok   another scheme, or the bare token, is 401
+ok   a token in the query string is 401: only the header counts
 ok   no token: 401 with www-authenticate
 ok   a wrong token, same length: 401
 FAIL POST with the token: 405 and allow GET
 ok   an unknown route with the token is 404, without it 401
 FAIL after stop(), a request is not counted and no channel has a subscriber
 FAIL a request of 0 ns is recorded as 1 ns: max is 0.000001 ms
-ok   the token is compared with timingSafeEqual (a source check, as in Lab A)
+ok   the token is compared by `return timingSafeEqual(digest(..), digest(..))`
 FAIL: add GET /debug/timing and startTiming() in diag-copy.mts (token guard, 401, 405)
 exit 1
 === solutions
@@ -149,13 +150,14 @@ ok   milliseconds: p50 between 15 and 60, p99 between 70 and 150, max over 190
 ok   asking twice, or with a query string, does not change the count
 ok   the scheme is case-insensitive: "bearer" works
 ok   another scheme, or the bare token, is 401
+ok   a token in the query string is 401: only the header counts
 ok   no token: 401 with www-authenticate
 ok   a wrong token, same length: 401
 ok   POST with the token: 405 and allow GET
 ok   an unknown route with the token is 404, without it 401
 ok   after stop(), a request is not counted and no channel has a subscriber
 ok   a request of 0 ns is recorded as 1 ns: max is 0.000001 ms
-ok   the token is compared with timingSafeEqual (a source check, as in Lab A)
+ok   the token is compared by `return timingSafeEqual(digest(..), digest(..))`
 PASS: GET /debug/timing: 100 requests in ms, guarded, stop() works
 exit 0
 children left alive: 0

@@ -3,8 +3,10 @@
 //        folded FILE   (each with [--top N]; Section 4.10.12)
 // Reads a .heapsnapshot or .cpuprofile written by the diagnostics endpoint, in another
 // process than the one being diagnosed: parsing a file needs memory of its own. Prints
-// constructor names and numbers, never a string. Exit 2: bad arguments; exit 1: a file
-// that cannot be read or has an unknown layout.
+// constructor and function names and numbers, never the text of a string value. A name
+// comes from the program (a class built from data is the usual case), so it is printed
+// as found except that control characters are escaped. Exit 2: bad arguments; exit 1: a
+// file that cannot be read or has an unknown layout.
 import { parseArgs } from "node:util";
 import { foldedStacks, readProfile, summariseProfile } from "../src/diag/cpu-summary.mts";
 import {
@@ -43,7 +45,12 @@ const top = Number(topText);
 
 const cell = (value: string | number, width: number): string =>
   String(value).padStart(width);
-const label = (name: string): string => name.slice(0, 40).padEnd(40);
+// A newline would forge a row and an escape sequence would drive the terminal: show
+// every control and format character (and the line separators) as \uXXXX.
+const show = (name: string): string =>
+  name.replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+const label = (name: string): string => show(name).slice(0, 40).padEnd(40);
 const print = (lines: string[]): void => {
   process.stdout.write(`${lines.join("\n")}\n`);
 };
@@ -70,7 +77,7 @@ try {
     print([`${label("function")}${cell("self us", 10)}${cell("total us", 10)}`,
       ...rows.map((r) => label(r.name) + cell(r.self, 10) + cell(r.total, 10))]);
   } else if (command === "folded") {
-    print(foldedStacks(readProfile(file)));
+    print(foldedStacks(readProfile(file)).map(show));
   } else usage();
 } catch (error) {
   // A missing file, bad JSON or an unknown layout: say what, without a stack trace.

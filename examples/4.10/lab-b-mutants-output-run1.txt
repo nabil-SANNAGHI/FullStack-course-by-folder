@@ -1,10 +1,10 @@
 $ bash examples/4.10/probe-lab-b-mutants.sh
 -- baseline: the four files unmutated
-baseline: ℹ pass 16, ℹ fail 0, temp entries left 0, processes left 0
+baseline: ℹ pass 17, ℹ fail 0, temp entries left 0, processes left 0
 -- heap-summary.mts: the layout check
-killed (5 failed): node stride 5
-killed (5 failed): node stride 7
-killed (6 failed): node field list without detachedness
+killed (6 failed): node stride 5
+killed (6 failed): node stride 7
+killed (7 failed): node field list without detachedness
 killed (1 failed): node field check removed
 killed (1 failed): edge field check removed
 killed (1 failed): node field check ignores the order
@@ -17,18 +17,18 @@ killed (1 failed): arrays checked loosely (any array)
 SURVIVED: layout error is a plain Error
 killed (1 failed): layout error named Error
 killed (2 failed): layout error message without the prefix
-killed (2 failed): readSnapshot parses an empty object
+killed (3 failed): readSnapshot parses an empty object
 -- heap-summary.mts: edges and sizes
 killed (3 failed): edge type read from the name field
-killed (5 failed): edge target read from the name field
-killed (5 failed): edge target not divided by the stride
+killed (6 failed): edge target read from the name field
+killed (6 failed): edge target not divided by the stride
 killed (3 failed): weak edges counted
 killed (3 failed): shortcut edges counted
 killed (3 failed): no edge dropped
 killed (3 failed): hidden edges dropped, weak kept
-killed (3 failed): edge count read from the size field
+killed (4 failed): edge count read from the size field
 killed (4 failed): node type read from the name field
-killed (2 failed): node name read from the id field
+killed (3 failed): node name read from the id field
 killed (3 failed): shallow size read from the id field
 -- heap-summary.mts: names (never string text)
 killed (3 failed): string text printed
@@ -60,8 +60,8 @@ killed (1 failed): evaluate returns the vertex itself
 killed (1 failed): path labels not updated
 SURVIVED: path links not compressed
 killed (1 failed): path compressed from the bottom up
-killed (2 failed): evaluate without the shortcut for a root
-killed (exit 124): depth-first search never advances (a hang)
+killed (3 failed): evaluate without the shortcut for a root
+killed (exit 124, 1 temp left): depth-first search never advances (a hang)
 killed (exit 124): empty snapshot not guarded (a hang)
 killed (1 failed): root not marked as seen
 -- heap-summary.mts: rows
@@ -70,12 +70,13 @@ killed (2 failed): nesting depth never raised
 killed (2 failed): nesting depth never lowered
 killed (2 failed): nesting exit marker not pushed
 killed (2 failed): children not pushed
-killed (exit 124): root counted as a row
+killed (exit 124, 1 temp left): root counted as a row
 killed (1 failed): root's own retained size added
-killed (3 failed): rows with no object kept
-killed (2 failed): rows sorted by ascending size
+killed (4 failed): rows with no object kept
+killed (3 failed): rows sorted by ascending size
 killed (1 failed): rows sorted by name
 killed (1 failed): rows sorted by shallow size
+killed (1 failed): no name tie-break in the rows
 killed (1 failed): ties sorted by reverse name
 killed (4 failed): count of the root's group lost
 killed (2 failed): shallow size not summed
@@ -85,22 +86,22 @@ killed (1 failed): diff: second step only
 killed (2 failed): diff: first against third only
 killed (1 failed): diff: either step
 killed (2 failed): diff: equal counts count as growth
-killed (2 failed): diff: a step of exactly minStep not enough
+killed (3 failed): diff: a step of exactly minStep not enough
 killed (2 failed): diff: minimum ignored
 killed (1 failed): diff: minimum default 0
 killed (1 failed): diff: minimum default 2
 killed (1 failed): diff: a name missing from the first list counted as 1
 killed (1 failed): diff: a name missing from the second list counted as 1
-killed (2 failed): diff: names taken from the second list
+killed (3 failed): diff: names taken from the second list
 killed (1 failed): diff: sorted by the last count
 killed (1 failed): diff: sorted by name only
-killed (2 failed): diff: ties in reverse name order
+killed (3 failed): diff: ties in reverse name order
 killed (1 failed): diff: smallest growth first
 -- cpu-summary.mts
-killed (4 failed): cpu: the gap before the sample, not after
-killed (4 failed): cpu: the gap two samples on
-killed (4 failed): cpu: self time taken from hitCount
-killed (4 failed): cpu: one unit for each sample
+killed (5 failed): cpu: the gap before the sample, not after
+killed (5 failed): cpu: the gap two samples on
+killed (5 failed): cpu: self time taken from hitCount
+killed (5 failed): cpu: one unit for each sample
 killed (2 failed): cpu: the last sample gets the first gap
 killed (3 failed): cpu: total without the children
 killed (1 failed): cpu: total summed from the top down
@@ -113,7 +114,7 @@ killed (3 failed): cpu: rows sorted by total
 killed (3 failed): cpu: rows sorted by ascending self
 killed (1 failed): cpu: ties in reverse name order
 killed (1 failed): cpu: no name shown as an empty name
-killed (4 failed): cpu: the first node is not the root
+killed (5 failed): cpu: the first node is not the root
 killed (1 failed): cpu: a child missing from the list crashes
 killed (1 failed): cpu parse: lengths not compared
 killed (1 failed): cpu parse: nodes not checked
@@ -126,15 +127,15 @@ SURVIVED: cpu parse: functionName not needed
 killed (1 failed): cpu parse: functionName of any type
 killed (1 failed): cpu parse: no error for a wrong file
 killed (1 failed): folded: separator /
-killed (2 failed): folded: a tab before the weight
-killed (2 failed): folded: (root) kept
+killed (3 failed): folded: a tab before the weight
+killed (3 failed): folded: (root) kept
 killed (1 failed): folded: zero-time stacks listed
 killed (1 failed): folded: a stack of the root alone listed
 killed (1 failed): folded: equal stacks not summed
 killed (1 failed): folded: stacks not sorted
 killed (1 failed): folded: stacks sorted backwards
 killed (1 failed): folded: caller first changed to callee first
-killed (2 failed): folded: weight is the total
+killed (3 failed): folded: weight is the total
 -- diag-summary.mts
 killed (1 failed): cli: usage exits 1
 killed (1 failed): cli: usage on stdout
@@ -142,33 +143,40 @@ killed (1 failed): cli: usage without a newline
 killed (1 failed): cli: top may be 0
 killed (1 failed): cli: top may be text
 killed (1 failed): cli: top default 3
-killed (1 failed): cli: min default 2
+killed (2 failed): cli: min default 2
 killed (1 failed): cli: min not validated
 killed (1 failed): cli: top not validated
 killed (1 failed): cli: any number of files
-killed (1 failed): cli: diff needs two files
-killed (1 failed): cli: other commands need two files
+killed (2 failed): cli: diff needs two files
+killed (2 failed): cli: other commands need two files
 SURVIVED: cli: unknown option not refused
 killed (1 failed): cli: unknown command not refused
 killed (1 failed): cli: heap table not cut to top
 killed (1 failed): cli: diff table not cut to top
 killed (1 failed): cli: cpu table not cut to top
-killed (1 failed): cli: diff reads the files in reverse
+killed (2 failed): cli: diff reads the files in reverse
 killed (1 failed): cli: diff ignores --min
 killed (1 failed): cli: diff without the nothing-grew line
 killed (1 failed): cli: folded cut to top
 killed (1 failed): cli: read error exits 2
 killed (1 failed): cli: read error with a stack trace
 killed (1 failed): cli: read error not caught
-killed (1 failed): cli: cpu column width 8
-killed (1 failed): cli: diff column width 6
+killed (2 failed): cli: cpu column width 8
+killed (2 failed): cli: diff column width 6
 killed (1 failed): cli: diff header text
 killed (6 failed): fixture: the handler always returns req-0
 killed (1 failed): cli: heap shows the count column last
-killed (1 failed): cli: column width 6 for counts
-killed (1 failed): cli: names cut at 10 characters
-killed (1 failed): cli: names not cut
-killed (1 failed): cli: table without a header (heap)
+killed (2 failed): cli: column width 6 for counts
+killed (2 failed): cli: names cut at 10 characters
+killed (2 failed): cli: names not cut
+killed (1 failed): cli: names not escaped
+killed (1 failed): cli: names cut before they are escaped
+killed (1 failed): cli: folded lines not escaped
+killed (1 failed): cli: only characters below 0x20 escaped
+killed (1 failed): cli: format characters not escaped
+killed (1 failed): cli: line separators not escaped
+killed (1 failed): cli: escape written as a bare code
+killed (2 failed): cli: table without a header (heap)
 killed (1 failed): cli: header names the wrong column
 killed (1 failed): cli: cpu in milliseconds
 -- leaky-handlers.mts: each fix reverted, and a fix that does not work
@@ -230,6 +238,7 @@ killed (1 failed): cli stays alive after the usage line, spawn timeout kept
 killed (exit 124, 1 temp left): cli stays alive after the usage line, no spawn timeout
 SURVIVED, 1 temp left: real-snapshot folder not removed by its test
 SURVIVED, 1 temp left: cli folder not removed by its test
+SURVIVED, 1 temp left: cli names test: folder not removed
 killed (1 failed): real snapshot: 299 records
 killed (1 failed): real snapshot: records not kept alive
 -- leaky-server.mts (demo only: the tests do not start it; the demo does)
@@ -258,7 +267,7 @@ SURVIVED: server: sampler of capacity 0
 SURVIVED: server: sampler interval 5 ms
 SURVIVED: server: bad configuration exits 0
 SURVIVED: server: any error treated as a configuration error
-mutants: 245, killed by the tests: 204, survived the tests: 41
+mutants: 254, killed by the tests: 212, survived the tests: 42
 of the survivors, caught only by the demo: 15
 runs that left a process behind (killed by pid): 0
   survivor: layout error is a plain Error
@@ -302,6 +311,8 @@ runs that left a process behind (killed by pid): 0
   survivor: real-snapshot folder not removed by its test
       no test can assert its own cleanup; the temp count after the run shows the leak
   survivor: cli folder not removed by its test
+      no test can assert its own cleanup; the temp count after the run shows the leak
+  survivor: cli names test: folder not removed
       no test can assert its own cleanup; the temp count after the run shows the leak
   survivor: server: variant ignored [demo differs]
       no test starts the server; the demo's saved output differs under this mutant

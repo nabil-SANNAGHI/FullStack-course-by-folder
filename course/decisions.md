@@ -10688,3 +10688,28 @@ two and cite them in text). The 134 exit code and the `rss` reason for a zero-fi
 `Buffer.alloc` stay flagged as arithmetic and inference. Interview note 1 uses the
 4.10.13 correction (`system / JSArrayBufferData`). 4.10.16 owns no glossary term.
 Chapter 4.10 status: written, awaiting review.
+
+## 2026-12-23 Chapter 4.10 review fixes (author delegated every decision)
+
+- **Buffer leaks (F-1).** `/debug/memory` now returns `externalRising` (same window test on
+  `external`) beside `floorRising`; the order of questions in 4.10.10 and the cheat sheet is
+  "does `rss` rise? heap floor or external? snapshot, else report"; if only `rss` moves, stop
+  and say what was not measured. One new Lab A test (flat heap, climbing external).
+- **Endpoint guards (F-2).** Tests for a token in the URL or any header but Authorization,
+  an error log without credentials, no CORS headers, and a serve-diag start-up test. The
+  launcher test uses ports chosen by the OS (`freePort()`), not the reserved 3685/3686,
+  because tests use port 0 or OS ports. Two launcher-check mutants cannot be killed (the
+  schema refuses first) and are listed.
+- **Printers (F-5).** The readers return names as found; the printers escape control, format
+  and line-separator characters (`show()`, `\uXXXX`) and cut after escaping.
+- **`SNAPSHOT_DIR` (F-10).** No default; required when `DIAG_ENABLED`. A predictable path in the
+  shared temp folder is a risk, so the operator names a private folder.
+- **Leftover evidence (F-7).** Strict pgrep `'^[^ ]*node .*examples/4.10/'` in the five probes
+  whose leftovers files are cited or re-run (diagnostics, cpu, gc, reading, clinic); eight older
+  probes keep the loose pattern, and their saved files print "no process left".
+- **GC guide (F-11).** `probe-gc.sh` fetches the GC-traces guide and prints the mention counts;
+  4.10.16 lists both guides read.
+- **Exercise 6 (F-9).** The constant-time check is still a source-text check; it now strips
+  comments, refuses a token in the URL, and has two more mutants. The text says so.
+- **Counts.** Lab A 26 tests, Lab B 17; `npm test` 519, `node --test server/test/` 213. Mutants:
+  Lab A 207/193/14, Lab B 254/212/42, exercises 103/99/4. Prose 6,649 words (cap 7,000).

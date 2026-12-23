@@ -466,3 +466,42 @@ explicit stack (the Lab B `foldedStacks` already uses a loop).
 6. **Counts after the fixes.** Test counts, mutant counts and the `npm test` figure change once
    in 4.10.11, 4.10.12, 4.10.14 (if F-9 is taken), 4.10.16, progress.md, decisions.md and the
    saved output files; do it in one pass after all test additions, as in the 4.9 fix pass.
+
+
+## Resolution (2026-12-23)
+
+All decisions were delegated to the fix pass; the reviewer's recommendation was taken on every
+"Needs author decision" item. 4.10.2 to 4.10.15 are generated: every text fix is in
+`examples/4.10/templates/` or `key-template.md`; both builders report "equal" and
+`check-blocks.mjs` reports 0 problems. Test counts: Lab A 26 tests (was 17), Lab B 17 (was 16);
+`npm test` 519 (was 509), `node --test server/test/` 213 (was 203); Lab A's tests pass 10 of 10
+idle and 10 of 10 under load. Mutants (each script run twice in a scratch copy, identical
+verdicts, 0 processes left, git diff unchanged): Lab A 207 run, 193 killed, 14 survive (was
+189, 162, 27); Lab B 254 run, 212 killed, 42 survive (was 245, 204, 41); exercises 103 run,
+99 killed, 4 survive (was 101, 97, 4). Every survivor has a reason in the saved output.
+Chapter prose 6,649 words (was 5,800; cap 7,000).
+
+| Finding | Status | Where | What changed |
+| --- | --- | --- | --- |
+| F-1 | fixed | `memory-sampler.mts`, `diag-server.mts`, their tests, `lab-a-heap-keys.mts`, 4.10.10, 4.10.11, 4.10.16 | `externalRising` added beside `floorRising` and returned by `/debug/memory`; a flat heap with a climbing `external` is tested; the decision rule asks "does `rss` rise, then heap floor or external", and says to stop and name what was not measured if only `rss` moves; the cheat sheet follows. |
+| F-2 | fixed | `diag-server.mts`, `serve-diag.mts`, `diag-server.test.mts`, `serve-diag.test.mts`, `probe-lab-a-mutants.sh`, 4.10.11 | A token in the URL or in another header is refused (tested, two mutants killed); the error log carries no Authorization header or URL (tested); no CORS headers (tested); serve-diag has a start-up test: the endpoint is off unless `DIAG_ENABLED`, the configured port and redacted config line, 401/401/200, a snapshot then 429, file and folder modes, `max files` rotation, the order port has no `/debug/memory`. The sentence in Step 5 is now true and says what the tests cover. The launcher tests use ports chosen by the OS, not the reserved 3685/3686 (decision recorded). Two launcher-check mutants are listed as survivors with a reason (the schema already refuses). |
+| F-3 | fixed | 4.10.2 template | The `rss` claim says what the saved run shows (a zero-filled Buffer did not move it) instead of "catches everything". |
+| F-4 | fixed | 4.10.7 template, `snapshot-graph.mts` | `(string)` tops both sorts in the saved run, so 4.10.7 now says `(string)` tops both sorts and tells the reader to read the rows below it and the count growth of three snapshots; checked against the re-saved `snapshot-three` output (shallow equals retained for `(string)`); interview note 6 follows. |
+| F-5 | fixed | `diag-summary.mts`, `heap-summary.mts`, `snapshot-reader.mts`, `snapshot-graph.mts`, `snapshot-three.mts`, tests, both Lab B mutant scripts, 4.10.7, 4.10.12 | The printers escape control, format and line-separator characters as `\uXXXX` (`show()`), cut after escaping; the claim now says names are returned as found and only printed escaped. Row E in the graph fixture has an escape-sequence name; a CLI test covers ESC, BEL, C1, newline, bidi and line separators; the new escape mutants are killed. |
+| F-6 | fixed | 4.10.9 template | "None gives a bound you can test or promise"; the 50 ms-later sentence; security and cost sentence added. |
+| F-7 | fixed | `probe-diagnostics.sh`, `probe-cpu.sh`, `probe-gc.sh`, `probe-reading.sh`, `probe-clinic.sh`, their leftovers files, 4.10.10 | Pattern is `'^[^ ]*node .*examples/4.10/'`; all five probes re-run twice, each prints "no process left"; the pasted pid is gone. Eight older probes still use the loose pattern (their saved files print "no process left"). |
+| F-8 | fixed | `heap-summary.test.mts`, `probe-lab-b-mutants.sh`, 4.10.12 | The tie fixture lists the `code` node before the `closure` node, so removing the name tie-break fails; hang mutants are ended by `timeout -k 5` (stated in the text). |
+| F-9 | fixed | `exercises/ex-timing/check-timing.mjs`, `exercises/probe-mutants.sh`, 4.10.14, 4.10.16 | The exercise check refuses `?token=` and strips comments before the source check; two mutants added (call left in a comment, token also accepted from the query string) and killed. The check is still a source-text check, and the text says so. |
+| F-10 | fixed | `diag-config.mts`, `serve-diag.mts`, `leaky-server.mts`, `diag-config.test.mts`, 4.10.11 | `SNAPSHOT_DIR` has no default; `DIAG_ENABLED` without it fails the configuration check, naming `SNAPSHOT_DIR`; tests and five mutants; a sentence in the text and in Limits. |
+| F-11 | fixed | `probe-gc.sh`, `gc-docs-output.txt`, 4.10.16 template | The GC-traces guide and the heap snapshot guide are listed as read (the guide's mention counts are in the saved run); "other `diagnostics` guides" were not fetched. |
+| F-12 | fixed | all templates, `key-template.md` | Prose lines re-wrapped to 90 characters or fewer (check-book: 0 problems). |
+| F-13 | fixed | 4.10.3, 4.10.10, 4.10.11 templates, glossary | Sawtooth, least-squares slope and loopback are defined where first used; `umask` cross-refers to Section 4.5.6; glossary rows added. |
+| F-14 | fixed | 4.10.3, 4.10.6, 4.10.8, 4.10.9, 4.10.12 templates | "free" became "no code change"; cost "not measured" where it was not; stop-the-world flagged as inference; the timer read time cross-refers to 4.10.12. |
+| F-15 | fixed | 4.10.7, 4.10.9, 4.10.10 templates | "Common mistake", trade-off and test sentences added. |
+| F-16 | fixed | 4.10.10 template | The garbled sentence is two sentences; the cluster result follows its setup. |
+| F-17 | fixed | 4.10.10, 4.10.13, 4.10.11, 4.10.12, 4.10.8, `lab-b-demo.sh`, `probe-lab-a-mutants.sh`, key template | (1) the table names `getReport` and `writeReport`; (2) Buffer rows "small in shallow size, not in retained size"; (3) checkpoints say "the whole tree, both labs"; (4) cross-reference added; (5) script comment that the token is fake and on the command line; (6) 3672 in the free-port check and header; (7) the recursion-depth limit is stated for exercise 3. |
+
+Changes beyond the findings: `memory-sampler.test.mts` gained a Buffer test for `external` (kills two
+more mutants); `serve-diag.test.mts` also checks rotation, the loop probe and the sampler timer;
+the Lab B mutant script has two separate mutants for the two CLI tests' folder clean-up (both survive,
+with the same reason as the others of that kind: the leftover is a temp folder, not a failure).

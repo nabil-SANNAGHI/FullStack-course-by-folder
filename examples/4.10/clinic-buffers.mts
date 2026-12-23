@@ -3,7 +3,8 @@
 // <broken|fixed> [--samples]. 600 "requests" each make a 64 KiB Buffer; "broken" keeps
 // all of them, "fixed" keeps the newest 10. Prints whether three memoryUsage()
 // fields grew by over 5 MiB, then (broken) the heap snapshot's rows, read with the
-// reader of Section 4.10.7. The snapshot goes to a temp folder that is removed.
+// reader of Section 4.10.7 (with --samples: shallow and retained sizes). The snapshot
+// goes to a temp folder that is removed.
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -41,7 +42,8 @@ if (mode === "broken") {
     const data = row("system / JSArrayBufferData");
     const mb = (n = 0): string => (n / MIB).toFixed(1);
     if (samples) {
-      console.log(`Buffer: ${small?.count} nodes, shallow ${mb(small?.shallow)} MiB`);
+      console.log(`Buffer: ${small?.count} nodes, shallow ${mb(small?.shallow)} MiB, ` +
+        `retained ${mb(small?.retained)} MiB`);
       console.log(`JSArrayBufferData: shallow ${mb(data?.shallow)} MiB`);
     } else {
       console.log(`Buffer shallow under 1 MiB: ${(small?.shallow ?? MIB) < MIB}`);

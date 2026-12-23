@@ -1,12 +1,11 @@
 // file: acme-orders/server/test/diag-config.test.mts
 import assert from "node:assert/strict";
-import os from "node:os";
-import path from "node:path";
 import { test } from "node:test";
 import { ConfigError } from "../src/config.mts";
 import { describeDiagConfig, loadDiagConfig } from "../src/diag/diag-config.mts";
 
 const TOKEN = "tok_fake1_abcdefghijklmnop"; // 26 characters
+const DIR = "/var/lib/acme/snapshots"; // an absolute path; nothing is created here
 
 function failure(env: Record<string, string | undefined>): ConfigError {
   try {
@@ -18,29 +17,43 @@ function failure(env: Record<string, string | undefined>): ConfigError {
   assert.fail("expected a ConfigError");
 }
 
-test("an empty environment: off, no token needed, every default", () => {
+test("an empty environment: off, no token and no folder needed, every default", () => {
   const config = loadDiagConfig({});
   assert.deepEqual(config, {
     DIAG_ENABLED: false,
     DIAG_PORT: 3672,
-    SNAPSHOT_DIR: path.join(os.tmpdir(), "acme-snapshots"),
     SNAPSHOT_MAX_FILES: 3,
     SNAPSHOT_MIN_INTERVAL_MS: 600_000,
     SNAPSHOT_MAX_HEAP_MB: 512,
   });
   assert.ok(Object.isFrozen(config));
   assert.equal(loadDiagConfig({ DIAG_PORT: undefined }).DIAG_PORT, 3672); // as unset
+  // No default folder: a fixed name in the shared temp folder could be made by another
+  // user first (Section 4.10.11, Limits).
+  assert.equal(config.SNAPSHOT_DIR, undefined);
+  assert.equal(loadDiagConfig({ SNAPSHOT_DIR: DIR }).SNAPSHOT_DIR, DIR); // allowed
 });
 
 test("enabled needs a token of 20 characters; the error names the variable", () => {
   for (const token of [undefined, "", "short-secret", TOKEN.slice(0, 19)]) {
-    const error = failure({ DIAG_ENABLED: "true", DIAG_TOKEN: token });
+    const error = failure({ DIAG_ENABLED: "true", DIAG_TOKEN: token, SNAPSHOT_DIR: DIR });
     assert.deepEqual(error.names, ["DIAG_TOKEN"]);
     assert.ok(!error.message.includes("short-secret"));
   }
-  const config = loadDiagConfig({ DIAG_ENABLED: "true", DIAG_TOKEN: TOKEN.slice(0, 20) });
+  const enabled = { DIAG_ENABLED: "true", SNAPSHOT_DIR: DIR };
+  const config = loadDiagConfig({ ...enabled, DIAG_TOKEN: TOKEN.slice(0, 20) });
   assert.equal(config.DIAG_ENABLED, true);
   assert.deepEqual(failure({ DIAG_ENABLED: "yes" }).names, ["DIAG_ENABLED"]);
+});
+
+test("enabled needs a snapshot folder; the error names it", () => {
+  const withToken = { DIAG_ENABLED: "true", DIAG_TOKEN: TOKEN };
+  assert.deepEqual(failure(withToken).names, ["SNAPSHOT_DIR"]);
+  assert.deepEqual(failure({ ...withToken, SNAPSHOT_DIR: "" }).names, ["SNAPSHOT_DIR"]);
+  // Both missing: both named, in the order of the schema.
+  const both = failure({ DIAG_ENABLED: "true" });
+  assert.deepEqual(both.names, ["DIAG_TOKEN", "SNAPSHOT_DIR"]);
+  assert.equal(loadDiagConfig({ ...withToken, SNAPSHOT_DIR: DIR }).SNAPSHOT_DIR, DIR);
 });
 
 test("a setting out of bounds names its variable and not its value", () => {
@@ -87,7 +100,11 @@ test("a setting out of bounds names its variable and not its value", () => {
 });
 
 test("the description of the configuration hides the token", () => {
-  const config = loadDiagConfig({ DIAG_ENABLED: "true", DIAG_TOKEN: TOKEN });
+  const config = loadDiagConfig({
+    DIAG_ENABLED: "true",
+    DIAG_TOKEN: TOKEN,
+    SNAPSHOT_DIR: DIR,
+  });
   const description = describeDiagConfig(config);
   assert.ok(!JSON.stringify(description).includes(TOKEN));
   assert.equal(description["DIAG_TOKEN"], "[redacted]");

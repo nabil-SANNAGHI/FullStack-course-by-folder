@@ -6,6 +6,9 @@ perf_hooks | Because PerformanceObserver instances introduce their own additiona
     indefinitely.
 v8 | This API collects GC data in current thread.
 cli | occurrences of trace-gc in the cli page: 0
+Node.js guide (Tracing garbage collection) | mentions of Mark-sweep: 11, of pooled: 0,
+    of Mark-Compact: 0
+Node.js guide | We'll only focus on two events here: Scavenge Mark-sweep
 $ node --v8-options | grep -A1 -e '--trace-gc ('
   --trace-gc (print one trace line following each garbage collection)
         type: bool  default: --no-trace-gc

@@ -57,6 +57,9 @@ test("another scheme, or the bare token, is 401",
     { headers: { authorization: `Digest ${TOKEN}` } })).status === 401 &&
   (await get(diagPort, "/debug/timing",
     { headers: { authorization: TOKEN } })).status === 401);
+test("a token in the query string is 401: only the header counts",
+  (await get(diagPort, `/debug/timing?token=${TOKEN}`)).status === 401 &&
+  (await get(diagPort, `/debug/timing?access_token=${TOKEN}`)).status === 401);
 test("no token: 401 with www-authenticate",
   await get(diagPort, "/debug/timing").then((r) =>
     r.status === 401 && r.headers.get("www-authenticate") === "Bearer"));
@@ -85,9 +88,13 @@ delete performance.now;
 test("a request of 0 ns is recorded as 1 ns: max is 0.000001 ms",
   second.summary().count === 1 && second.summary().maxMs === 1e-6);
 second.stop();
-test("the token is compared with timingSafeEqual (a source check, as in Lab A)",
-  readFileSync(file(import.meta.dirname, "diag-copy.mts"), "utf8")
-    .includes("timingSafeEqual(digest(given), digest(expected))"));
+// A source check by shape: comments are removed first, and the call must be the one
+// that returns. It cannot prove constant time; it only refuses a comparison that is
+// written elsewhere and mentioned here.
+const code = readFileSync(file(import.meta.dirname, "diag-copy.mts"), "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+test("the token is compared by `return timingSafeEqual(digest(..), digest(..))`",
+  /return\s+timingSafeEqual\(digest\(given\),\s*digest\(expected\)\)/.test(code));
 await Promise.all([orders, diag].map((s) => new Promise((r) => s.close(r))));
 finish("GET /debug/timing: 100 requests in ms, guarded, stop() works",
   "add GET /debug/timing and startTiming() in diag-copy.mts (token guard, 401, 405)");

@@ -18,8 +18,8 @@ for r in "" "-run1"; do
   } > $out/clinic-buffers-samples$r.txt
 done
 leftovers=$out/clinic-leftovers-output.txt
-echo "\$ pgrep -f 'node .*examples/4.10/'; find . -name '*.heapsnapshot'" > $leftovers
-{ pgrep -f 'node .*examples/4.10/' || echo "no process left"
+echo "\$ pgrep -f '^[^ ]*node .*examples/4.10/'; find . -name '*.heapsnapshot'" > $leftovers
+{ pgrep -f '^[^ ]*node .*examples/4.10/' || echo "no process left"
   find . -name '*.heapsnapshot' -not -path './node_modules/*' | grep . \
     || echo "no .heapsnapshot file"; } >> $leftovers
 cp $leftovers $out/clinic-leftovers-output-run1.txt

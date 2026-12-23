@@ -80,15 +80,31 @@ export function growth(samples: readonly MemorySample[]): number {
   return variance === 0 ? 0 : Math.round((covariance / variance) * 60_000);
 }
 
-// True when the lowest heapUsed of every window is above the one before: the floor
-// rises (Section 4.10.3), whatever the sawtooth does between collections.
-export function floorRising(samples: readonly MemorySample[], windows: number): boolean {
+// True when the lowest value of every window is above the one before: a floor that
+// rises, whatever the sawtooth does between collections (Section 4.10.3). The window
+// floors are those of one field of the samples.
+function rising(
+  samples: readonly MemorySample[],
+  windows: number,
+  field: "heapUsed" | "external",
+): boolean {
   const size = Math.floor(samples.length / windows);
   if (windows < 2 || size < 2) return false;
-  const used = samples.slice(samples.length - windows * size).map((s) => s.heapUsed);
+  const used = samples.slice(samples.length - windows * size).map((s) => s[field]);
   const floors: number[] = [];
   for (let w = 0; w < windows; w++) {
     floors.push(Math.min(...used.slice(w * size, (w + 1) * size)));
   }
   return floors.every((floor, i) => i === 0 || floor > (floors[i - 1] ?? Infinity));
 }
+
+// The JavaScript heap's floor (Section 4.10.3).
+export const floorRising = (samples: readonly MemorySample[], windows: number): boolean =>
+  rising(samples, windows, "heapUsed");
+
+// The same verdict for `external`, where a Buffer's bytes are counted: a leak of
+// Buffers leaves the heap floor flat (Section 4.10.13).
+export const externalRising = (
+  samples: readonly MemorySample[],
+  windows: number,
+): boolean => rising(samples, windows, "external");

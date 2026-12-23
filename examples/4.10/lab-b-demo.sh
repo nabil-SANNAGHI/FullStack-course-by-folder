@@ -3,7 +3,9 @@
 # Lab B's demo (Section 4.10.12): a leaky app and Lab A's diagnostics endpoint in one
 # process (ports 3685 and 3686), three bursts of requests, a snapshot after each, and
 # the three-snapshot diff; then the same with the fixed variant. All files are in a temp
-# folder removed on exit; the token is a fake. Lines starting "sample:" vary between
+# folder removed on exit; the token is a fake. It is passed on the curl command line,
+# where a real token must never be (any process can read a command line; Section 4.10.10
+# keeps its needle out of every command line). Lines starting "sample:" vary between
 # runs (sizes, the generic rows of the diff); the others do not. Run from the
 # repository root; it needs about 20 s.
 cd "$(dirname "$0")/../../acme-orders" || exit 1

@@ -1,8 +1,8 @@
 $ node examples/4.10/cpu-self-total.mts <dir>/<profile> 6 total
 function                hits  self ms  total ms
-(root)                        0      0    696
-(anonymous)                   0      0    514
-executeUserEntryPoint         0      0    513
-importForEntryPoint           0      0    513
-traceSync                     0      0    513
-(anonymous)                   0      0    513
+(root)                        0      0    788
+(anonymous)                   0      0    665
+executeUserEntryPoint         0      0    664
+importForEntryPoint           0      0    664
+traceSync                     0      0    664
+(anonymous)                   0      0    664

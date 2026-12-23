@@ -5,6 +5,7 @@ $ cd acme-orders && node --test server/test/heap-summary.test.mts \
 ✔ time is weighted by the gaps, not by the number of samples
 ✔ folded stacks name each path once; a function under two parents sums
 ✔ a tiny file gives a table and exit 0; bad arguments give usage and exit 2
+✔ control characters in a name are printed escaped, never raw
 ✔ rows count objects and add their own sizes, string text never shown
 ✔ retained sizes follow dominators: a diamond, nesting, a random graph
 ✔ a weak or shortcut edge does not keep its target alive
@@ -17,6 +18,6 @@ $ cd acme-orders && node --test server/test/heap-summary.test.mts \
 ✔ abort: the leaky handler keeps every record, the fixed one does not
 ✔ context: the leaky handler keeps every record, the fixed one does not
 ✔ array: the leaky handler keeps every record, the fixed one does not
-ℹ tests 16
-ℹ pass 16
+ℹ tests 17
+ℹ pass 17
 ℹ fail 0

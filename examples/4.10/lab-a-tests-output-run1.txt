@@ -1,23 +1,32 @@
 $ cd acme-orders && node --test server/test/diag-config.test.mts \
     server/test/memory-sampler.test.mts server/test/snapshot-trigger.test.mts \
     server/test/diag-server.test.mts server/test/serve-diag.test.mts
-✔ an empty environment: off, no token needed, every default
+✔ an empty environment: off, no token and no folder needed, every default
 ✔ enabled needs a token of 20 characters; the error names the variable
+✔ enabled needs a snapshot folder; the error names it
 ✔ a setting out of bounds names its variable and not its value
 ✔ the description of the configuration hides the token
 ✔ no route answers without the exact token, and nothing runs
 ✔ memory and loop answer JSON; others are refused
+✔ a flat heap, a climbing `external`: the two verdicts differ
+✔ only the Authorization header carries a token
+✔ an error is logged without the request's credentials
+✔ no answer grants a browser origin any access (no CORS)
 ✔ a snapshot: 201, then 429 too soon; 503 on a big heap; 500
 ✔ loopback only, and an empty token is refused
 ✔ a ring of `capacity` samples on a timer that is unref'd
 ✔ growth is the least-squares slope in bytes per minute
 ✔ floorRising: a rising floor under a sawtooth, not a flat one
+✔ externalRising: Buffers raise `external` while the heap floor stays flat
 ✔ a real sampler: real numbers, no active timer, stops
 ✔ a short DIAG_TOKEN exits 2 and starts nothing
+✔ enabled with no SNAPSHOT_DIR exits 2 and starts nothing
+✔ DIAG_ENABLED not set: the order port listens, the diagnostics port does not
+✔ DIAG_ENABLED true: the endpoint listens as configured, guarded, one snapshot
 ✔ a second snapshot inside the interval is refused, then allowed
 ✔ a large heap is refused before anything is written
 ✔ only the newest files stay; names are fixed; modes are private
 ✔ a real snapshot is a parseable file in a private folder
-ℹ tests 17
-ℹ pass 17
+ℹ tests 26
+ℹ pass 26
 ℹ fail 0

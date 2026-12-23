@@ -192,6 +192,12 @@ run timing "max is the minimum" 'ms(histogram.max)' 'ms(histogram.min)'
 run timing "guard removed" 'if (!sameToken(given, options.token)) {' 'if (false) {'
 run timing "token compared with ===" 'timingSafeEqual(digest(given), digest(expected))' \
   'given === expected'
+run timing "=== written, the call left in a comment" \
+  'return timingSafeEqual(digest(given), digest(expected));' \
+  'return given === expected; // timingSafeEqual(digest(given), digest(expected))'
+run timing "token also accepted from the query string" \
+  '/^Bearer /i.test(header) ? header.slice(7) : ""' \
+  '/^Bearer /i.test(header) ? header.slice(7) : new URL(req.url ?? "", "http://x").searchParams.get("token") ?? ""'
 run timing "scheme case-sensitive" '/^Bearer /i' '/^Bearer /'
 run timing "bare token accepted" '/^Bearer /i.test(header) ? header.slice(7) : ""' \
   '/^Bearer /i.test(header) ? header.slice(7) : header'

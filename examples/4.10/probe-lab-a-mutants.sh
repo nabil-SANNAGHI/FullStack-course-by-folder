@@ -8,13 +8,15 @@
 # working directory is the scratch copy, kills them by pid and reports them, and counts
 # what the run left in the scratch temp folder (TMPDIR points there). Run from the
 # repository root. Never run two copies at once. The last lines check that the real tree
-# is unchanged. Ports 3671 (the order server's default), 3685 and 3686 must be free.
+# is unchanged. Ports 3671 (the order server's default), 3672 (the diagnostics default,
+# which the "wrong port passed" mutant binds), 3685 and 3686 must be free. The tests use
+# ports the operating system picks; the demo (run for some survivors) uses 3685-3688.
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$repo" || exit 1
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 [ -f examples/4.10/lab-a-demo-output.txt ] ||
   { echo "run examples/4.10/probe-lab-a.sh first: it saves the demo output"; exit 1; }
-for p in 3671 3685 3686; do
+for p in 3671 3672 3685 3686; do
   [ "$(curl -s -o /dev/null -m 2 -w '%{http_code}' http://127.0.0.1:$p/)" = 000 ] ||
     { echo "port $p is in use"; exit 1; }
 done
@@ -108,11 +110,6 @@ reason() { # a survivor's true reason (written after reading the first run)
     "heapUsed read from the heap total"|"heapTotal read from the used heap")
       echo "the test asserts heapUsed <= heapTotal and equal readings pass; a strict <" \
         "held in every run here, but V8 does not promise it" ;;
-    "external is 0")
-      echo "the test asserts external >= 0; a Node.js process holds buffers, so" \
-        "nonzero is likely, but no run or page promised it" ;;
-    "external read from malloced memory")
-      echo "another non-negative number of the same kind: no reference value to compare" ;;
     "mkdir mode 755")
       echo "same end state: chmod to 0700 follows at once; only the instant between" \
         "the two calls differs, which no test can see" ;;
@@ -125,20 +122,13 @@ reason() { # a survivor's true reason (written after reading the first run)
     "memory: no sample reads as undefined")
       echo "reachable only with capacity 0 (the demo's empty-sampler mutant shows it);" \
         "no test builds such a sampler" ;;
-    "port ignored, a free one used")
-      echo "every test passes port 0; the demo's fixed port shows it (run below)" ;;
     "any error treated as a configuration error")
       echo "unreachable: loadDiagConfig throws only ConfigError" ;;
-    "snapshot file limit not passed")
-      echo "the demo takes one snapshot, so a limit of 1 or 3 looks the same: no test" \
-        "or demo output sees it" ;;
-    "loop probe replaced by a constant")
-      echo "the demo prints the keys of the loop report, not its values: a constant" \
-        "report has the same keys" ;;
-    "sampler interval 5 ms")
-      echo "nothing prints the sample count: the demo shows the keys of one sample only" ;;
-    "log line without the configuration")
-      echo "nothing reads the config field of the start-up line" ;;
+    "endpoint started without a token check in the launcher"|\
+    "endpoint started without a folder check in the launcher")
+      echo "unreachable: the schema already refuses an enabled endpoint without a token" \
+        "or a folder, so the launcher's own check never decides (tests 2 and 3 of" \
+        "serve-diag.test.mts show the refusal)" ;;
     "log line shows the token")
       echo "the logger redacts the key DIAG_TOKEN (Section 4.8.7): the line shows" \
         "[redacted], and the demo's search for the token finds nothing" ;;
@@ -202,9 +192,17 @@ run "error names are the messages" $CFG 'String(issue.path[0])' 'issue.message'
 run "error names dropped" $CFG 'new ConfigError(result.error.issues.map((issue) => String(issue.path[0])))' \
   'new ConfigError([])'
 echo "-- diag-config.mts: snapshot settings, result"
-run "SNAPSHOT_DIR default is relative" $CFG 'path.join(os.tmpdir(), "acme-snapshots")' \
-  '"acme-snapshots"'
-run "SNAPSHOT_DIR may be empty" $CFG 'z.string().min(1).default(' 'z.string().default('
+run "SNAPSHOT_DIR defaults to the shared temp folder" $CFG \
+  'SNAPSHOT_DIR: z.string().min(1).optional(),' \
+  'SNAPSHOT_DIR: z.string().min(1).default(path.join(os.tmpdir(), "acme-snapshots")),' \
+  $CFG 'import * as z from "zod";' \
+  $'import os from "node:os";\nimport path from "node:path";\nimport * as z from "zod";'
+run "SNAPSHOT_DIR may be empty" $CFG 'z.string().min(1).optional()' 'z.string().optional()'
+run "SNAPSHOT_DIR not required when enabled" $CFG \
+  '.refine((v) => v.SNAPSHOT_DIR !== undefined || !v.DIAG_ENABLED, {' '.refine(() => true, {'
+run "SNAPSHOT_DIR required when disabled too" $CFG \
+  'v.SNAPSHOT_DIR !== undefined || !v.DIAG_ENABLED' 'v.SNAPSHOT_DIR !== undefined'
+run "SNAPSHOT_DIR error names DIAG_TOKEN" $CFG 'path: ["SNAPSHOT_DIR"],' 'path: ["DIAG_TOKEN"],'
 run "SNAPSHOT_MAX_FILES default 2" $CFG 'limit(1, 20).default(3)' 'limit(1, 20).default(2)'
 run "SNAPSHOT_MAX_FILES default 4" $CFG 'limit(1, 20).default(3)' 'limit(1, 20).default(4)'
 run "SNAPSHOT_MAX_FILES maximum one more" $CFG 'limit(1, 20)' 'limit(1, 21)'
@@ -285,6 +283,12 @@ run "a window needs three samples" $MS 'size < 2' 'size < 3'
 run "newest samples dropped, not the oldest" $MS \
   'samples.slice(samples.length - windows * size)' 'samples.slice(0, windows * size)'
 run "first step not compared" $MS 'i === 0 || floor >' 'i <= 1 || floor >'
+run "floorRising reads external" $MS 'rising(samples, windows, "heapUsed")' \
+  'rising(samples, windows, "external")'
+run "externalRising reads heapUsed" $MS 'rising(samples, windows, "external")' \
+  'rising(samples, windows, "heapUsed")'
+run "externalRising always false" $MS 'rising(samples, windows, "external")' 'false'
+run "externalRising always true" $MS 'rising(samples, windows, "external")' 'true'
 
 echo "-- snapshot-trigger.mts: the rate limit and the heap guard"
 run "interval boundary refused (<=)" $ST 'at - lastAt < minIntervalMs' \
@@ -391,6 +395,12 @@ run "no www-authenticate header" $DS \
   'if (result.status === 401) headers["www-authenticate"] = "Bearer";' ''
 run "www-authenticate with a realm" $DS 'headers["www-authenticate"] = "Bearer";' \
   'headers["www-authenticate"] = "Bearer realm=\"diag\"";'
+run "token also accepted from the query string (?token=)" $DS \
+  '/^Bearer /i.test(header) ? header.slice(7) : ""' \
+  '/^Bearer /i.test(header) ? header.slice(7) : (new URL(req.url ?? "", "http://x").searchParams.get("token") ?? "")'
+run "token also accepted from x-api-key" $DS \
+  '/^Bearer /i.test(header) ? header.slice(7) : ""' \
+  '/^Bearer /i.test(header) ? header.slice(7) : String(req.headers["x-api-key"] ?? "")'
 run "scheme not checked" $DS '/^Bearer /i.test(header) ? header.slice(7) : ""' \
   'header.slice(7)'
 run "scheme compared with case" $DS '/^Bearer /i.test(header)' '/^Bearer /.test(header)'
@@ -407,6 +417,13 @@ run "memory: heap limit from the heap total" $DS 'getHeapStatistics().heap_size_
   'getHeapStatistics().total_heap_size'
 run "memory: growth always 0" $DS 'growthBytesPerMinute: growth(samples),' \
   'growthBytesPerMinute: 0,'
+run "memory: externalRising missing" $DS \
+  '          externalRising: externalRising(samples, FLOOR_WINDOWS), // Buffers (4.10.13)' ''
+run "memory: externalRising always false" $DS \
+  'externalRising: externalRising(samples, FLOOR_WINDOWS),' 'externalRising: false,'
+run "memory: externalRising from the floor" $DS \
+  'externalRising: externalRising(samples, FLOOR_WINDOWS),' \
+  'externalRising: floorRising(samples, FLOOR_WINDOWS),'
 run "memory: floorRising always true" $DS 'floorRising: floorRising(samples, FLOOR_WINDOWS),' \
   'floorRising: true,'
 run "memory: two windows, not three" $DS 'FLOOR_WINDOWS = 3' 'FLOOR_WINDOWS = 2'
@@ -452,6 +469,14 @@ run "token logged under an innocent name" $DS \
 run "the given token logged under a plain key" $DS \
   '{ method, route: known, status: result.status }' \
   '{ method, route: known, status: result.status, note: header }'
+run "error log carries the Authorization header" $DS \
+  '        logger.error("diag failed", { error });' \
+  '        logger.error("diag failed", { error, header });'
+run "error log carries the URL" $DS '        logger.error("diag failed", { error });' \
+  '        logger.error("diag failed", { error, url: req.url });'
+run "access-control-allow-origin * on every answer" $DS \
+  'const headers: Record<string, string> = { "content-type": "application/json" };' \
+  'const headers: Record<string, string> = { "content-type": "application/json", "access-control-allow-origin": "*" };'
 run "error not logged" $DS '        logger.error("diag failed", { error });' ''
 run "error detail sent to the caller" $DS 'result = answer(500, "INTERNAL");' \
   'result = { status: 500, body: { error: String(error) } };'
@@ -464,7 +489,7 @@ DEMO=demo run "port ignored, a free one used" $DS 'listen(server, port, DIAG_HOS
 
 echo "-- bin/serve-diag.mts: the configuration check"
 run "configuration read after the order server starts" $SD \
-  $'await startWorker(process.env);\n\nif (diag.DIAG_ENABLED' 'if (diag.DIAG_ENABLED' \
+  $'await startWorker(process.env);\n\nconst { DIAG_TOKEN' 'const { DIAG_TOKEN' \
   $SD 'let diag: DiagConfig;' $'await startWorker(process.env);\nlet diag: DiagConfig;'
 run "exit code 1" $SD 'process.exit(EXIT_CONFIG);' 'process.exit(1);'
 run "message on stdout" $SD 'writeSync(2,' 'writeSync(1,'
@@ -473,14 +498,14 @@ run "any error treated as a configuration error" $SD \
   '  if (!(error instanceof ConfigError)) throw error;' ''
 echo "-- bin/serve-diag.mts: the wiring (tests, then the demo)"
 DEMO=demo run "endpoint started although not enabled" $SD \
-  'if (diag.DIAG_ENABLED && diag.DIAG_TOKEN !== undefined) {' \
-  'if (diag.DIAG_TOKEN !== undefined) {'
+  'if (diag.DIAG_ENABLED && token !== undefined && dir !== undefined) {' \
+  'if (token !== undefined && dir !== undefined) {'
 DEMO=demo run "order server not started" $SD \
-  $'await startWorker(process.env);\n\nif (diag.DIAG_ENABLED' 'if (diag.DIAG_ENABLED'
+  $'await startWorker(process.env);\n\nconst { DIAG_TOKEN' 'const { DIAG_TOKEN'
 DEMO=demo run "wrong port passed" $SD '    diag.DIAG_PORT,' '    3672,'
-DEMO=demo run "wrong token passed" $SD 'token: diag.DIAG_TOKEN,' 'token: "x".repeat(20),'
-DEMO=demo run "snapshot folder not passed" $SD 'dir: diag.SNAPSHOT_DIR,' \
-  'dir: "snapshots",'
+DEMO=demo run "wrong token passed" $SD '      token,' '      token: "x".repeat(20),'
+DEMO=demo run "snapshot folder not passed" $SD '        dir,' \
+  '        dir: "snapshots",'
 DEMO=demo run "snapshot interval not passed" $SD 'minIntervalMs: diag.SNAPSHOT_MIN_INTERVAL_MS,' \
   'minIntervalMs: 0,'
 DEMO=demo run "snapshot file limit not passed" $SD 'maxFiles: diag.SNAPSHOT_MAX_FILES,' \
@@ -500,6 +525,12 @@ DEMO=demo run "log line without the configuration" $SD \
   'log.info("diagnostics listening", { port });'
 DEMO=demo run "log line shows the token" $SD 'config: describeDiagConfig(diag)' \
   'config: { ...diag, DIAG_TOKEN: diag.DIAG_TOKEN }'
+run "endpoint started without a token check in the launcher" $SD \
+  'if (diag.DIAG_ENABLED && token !== undefined && dir !== undefined) {' \
+  'if (diag.DIAG_ENABLED && dir !== undefined) {'
+run "endpoint started without a folder check in the launcher" $SD \
+  'if (diag.DIAG_ENABLED && token !== undefined && dir !== undefined) {' \
+  'if (diag.DIAG_ENABLED && token !== undefined) {'
 
 echo "-- hangs: what t.after(), unref() and a spawn timeout are for"
 LIMIT=40 run "server never closed (cleanup removed)" $TD \
@@ -514,13 +545,16 @@ run "serve-diag alive after the error, spawn timeout kept" $SD \
   'process.exit(EXIT_CONFIG);' 'await new Promise(() => setInterval(() => {}, 1000));'
 LIMIT=40 run "serve-diag alive after the error, no spawn timeout" $SD \
   'process.exit(EXIT_CONFIG);' 'await new Promise(() => setInterval(() => {}, 1000));' \
-  $TS '    timeout: 20_000,' ''
+  $TS '    timeout: 10_000,' ''
 run "snapshot folder not removed by its test" $TT \
   '  t.after(() => rmSync(root, { recursive: true, force: true }));' ''
 run "diag-server folder not removed by its test" $TD \
   '  t.after(() => rmSync(dir, { recursive: true, force: true })); // even if start fails' ''
 run "serve-diag folder not removed by its test" $TS \
   '  t.after(() => rm(cwd, { recursive: true, force: true }));' ''
+LIMIT=40 run "serve-diag child never killed (cleanup removed)" $TS \
+  '    child.kill("SIGKILL"); // by pid, our own child; the folder is removed by scratch()' \
+  '    void child;'
 
 restore
 echo "mutants: $total, killed by the tests: $((total - survived)), survived the tests: $survived"

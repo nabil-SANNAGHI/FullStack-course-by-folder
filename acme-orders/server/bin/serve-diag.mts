@@ -27,14 +27,15 @@ try {
 
 await startWorker(process.env);
 
-if (diag.DIAG_ENABLED && diag.DIAG_TOKEN !== undefined) {
+const { DIAG_TOKEN: token, SNAPSHOT_DIR: dir } = diag;
+if (diag.DIAG_ENABLED && token !== undefined && dir !== undefined) {
   const log = createLogger({ sink: stdoutSink() }).child({ role: "diag" });
   const { port } = await startDiagServer(
     {
-      token: diag.DIAG_TOKEN,
+      token,
       sampler: createMemorySampler({ intervalMs: 5_000, capacity: 120 }),
       trigger: createSnapshotTrigger({
-        dir: diag.SNAPSHOT_DIR,
+        dir,
         maxFiles: diag.SNAPSHOT_MAX_FILES,
         minIntervalMs: diag.SNAPSHOT_MIN_INTERVAL_MS,
         maxHeapBytes: diag.SNAPSHOT_MAX_HEAP_MB * 1_048_576,

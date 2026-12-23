@@ -11,6 +11,8 @@ for page in perf_hooks v8 cli; do
   timeout 60 curl -sS -m 50 -o "$dir/$page.json" \
     "https://nodejs.org/docs/latest-v26.x/api/$page.json" || exit 1
 done
+timeout 60 curl -sSL -m 50 -o "$dir/guide.html" \
+  "https://nodejs.org/learn/diagnostics/memory/using-gc-traces" || exit 1
 for r in "" "-run1"; do
   { echo "\$ env -u NODE_OPTIONS node examples/4.10/trace-gc.mts"
     env -u NODE_OPTIONS timeout 60 node $out/trace-gc.mts 2>&1
@@ -68,13 +70,23 @@ quote("v8", /This API collects GC data in current thread\./, "v8");
 const cli = text("cli");
 console.log("cli | occurrences of trace-gc in the cli page: " +
   (cli.match(/trace-gc|trace_gc/g) ?? []).length);
+const guide = fs.readFileSync(process.env.DIR + "/guide.html", "utf8")
+  .replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "\x27").replace(/&#x3C;/g, "<")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ");
+const count = (word) => (guide.match(new RegExp(word, "g")) ?? []).length;
+console.log(wrap("Node.js guide (Tracing garbage collection) | mentions of Mark-sweep: " +
+  count("Mark-sweep") + ", of pooled: " + count("pooled") + ", of Mark-Compact: " +
+  count("Mark-Compact")));
+const two = /We.ll only focus on two events here: [A-Z][a-z]+ [A-Za-z-]+/.exec(guide);
+if (two === null) throw new Error("no two-events sentence");
+console.log(wrap("Node.js guide | " + two[0]));
 ' >> $out/gc-docs-output.txt 2>&1
 { echo "\$ node --v8-options | grep -A1 -e '--trace-gc ('"
   env -u NODE_OPTIONS node --v8-options | grep -A1 -e '--trace-gc ('
 } >> $out/gc-docs-output.txt
 cp $out/gc-docs-output.txt $out/gc-docs-output-run1.txt
 rm -rf "$dir"
-echo "\$ pgrep -f 'node .*examples/4.10/'; ls <temp folder>" > $out/gc-leftovers-output.txt
-{ pgrep -f 'node .*examples/4.10/' || echo "no process left"
+echo "\$ pgrep -f '^[^ ]*node .*examples/4.10/'; ls <temp folder>" > $out/gc-leftovers-output.txt
+{ pgrep -f '^[^ ]*node .*examples/4.10/' || echo "no process left"
   ls "$dir" 2>/dev/null || echo "removed"; } >> $out/gc-leftovers-output.txt
 cp $out/gc-leftovers-output.txt $out/gc-leftovers-output-run1.txt

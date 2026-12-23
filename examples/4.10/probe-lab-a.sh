@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # file: examples/4.10/probe-lab-a.sh
-# Lab A (Section 4.10.11): the 17 new tests twice (durations removed), ten more runs idle
+# Lab A (Section 4.10.11): the 26 new tests twice (durations removed), ten more runs idle
 # and ten under CPU load (8 busy loops on the 4 CPUs; pass counts only), the checkpoint
 # commands once (npm test, typecheck, node --test server/test/), the demo twice (ports
 # 3685 and 3686; the numbers that vary go to the samples files). Every child is killed

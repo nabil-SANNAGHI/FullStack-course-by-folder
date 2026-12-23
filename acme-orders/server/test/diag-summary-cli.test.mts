@@ -27,13 +27,14 @@ const layout = {
   edge_types: [EDGES],
 };
 // A root holding `count` Widgets of 16 bytes and `count` Gadgets of 24, in V8's layout.
-const things = (count: number) => ({
+// The two names can be changed: a name comes from the program.
+const things = (count: number, [widget, gadget] = ["Widget", "Gadget"]) => ({
   snapshot: { meta: layout },
   nodes: [0, 0, 1, 1, 2 * count, 0,
     ...Array(count).fill([1, 1, 2, 16, 0, 0]).flat(),
     ...Array(count).fill([1, 2, 3, 24, 0, 0]).flat()],
   edges: Array.from({ length: 2 * count }, (_, i) => [2, 0, (i + 1) * 6]).flat(),
-  strings: ["", "Widget", "Gadget"],
+  strings: ["", widget, gadget],
 });
 // A profile whose root calls each of `names`; every function owns 10 microseconds.
 const profileOf = (names: string[]) => ({
@@ -125,4 +126,49 @@ test("a tiny file gives a table and exit 0; bad arguments give usage and exit 2"
       assert.match(refused.stderr, usage);
       assert.equal(refused.stdout, "");
     }
+  });
+
+test("control characters in a name are printed escaped, never raw", { timeout: 30_000 },
+  async (t) => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "diag-summary-names-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const write = async (name: string, content: unknown): Promise<string> => {
+      const file = path.join(dir, name);
+      await writeFile(file, JSON.stringify(content));
+      return file;
+    };
+    // A terminal escape, a bell and a C1 control, a newline that would forge a row, a
+    // right-to-left override and a line separator: what data could put in a name.
+    const widget = "Widget\u001b]0;pwned\u0007\u009b";
+    const gadget = "Gadget\nfake 999 999 999\u202e\u2028";
+    const files = await Promise.all([1, 2, 3].map((n) =>
+      write(`n${n}.heapsnapshot`, things(n, [widget, gadget]))));
+    const long = "a".repeat(38) + "\n"; // the escape of its newline crosses column 40
+    const profile = await write("n.cpuprofile", profileOf([widget, long]));
+    const outputs = [
+      run("heap", files[2] ?? ""),
+      run("diff", ...files),
+      run("cpu", profile),
+      run("folded", profile),
+    ];
+    for (const out of outputs) {
+      assert.equal(out.status, 0);
+      // Only the line ends are control characters; nothing is left of the raw ones.
+      assert.doesNotMatch(out.stdout.replace(/\n/g, ""), /[\p{Cc}\p{Cf}\u2028\u2029]/u);
+    }
+    const [heap, diff, cpu, folded] = outputs.map((out) => out.stdout.split("\n"));
+    assert.equal(heap?.length, 4); // header, two rows, the end: no forged row
+    assert.equal(diff?.length, 4);
+    assert.ok(heap?.[1]?.startsWith("Gadget\\u000afake 999 999 999\\u202e"));
+    assert.ok(heap?.[2]?.startsWith("Widget\\u001b]0;pwned\\u0007"));
+    assert.ok(diff?.[1]?.startsWith("Gadget\\u000afake"));
+    // Escaping comes before the cut to 40 columns, so every row is as wide as the header.
+    for (const lines of [heap, diff, cpu]) {
+      const widths = lines?.slice(0, -1).map((line) => line.length) ?? [];
+      assert.equal(new Set(widths).size, 1, `row widths ${widths.join(", ")}`);
+    }
+    assert.equal(cpu?.length, 5); // header, two functions, the root, the end
+    assert.ok(cpu?.some((line) => line.startsWith("Widget\\u001b]0;pwned\\u0007")));
+    assert.ok(folded?.includes("Widget\\u001b]0;pwned\\u0007\\u009b 10"));
+    assert.equal(folded?.length, 3); // two stacks and the end
   });

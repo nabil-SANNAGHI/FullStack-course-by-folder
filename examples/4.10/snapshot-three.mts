@@ -10,7 +10,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:f
 import { writeHeapSnapshot } from "node:v8";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseSnapshot, retainerPath, summarise } from "./snapshot-reader.mts";
+import { parseSnapshot, retainerPath, show, summarise } from "./snapshot-reader.mts";
 import type { Row } from "./snapshot-reader.mts";
 
 class LeakedOrder {
@@ -65,7 +65,8 @@ if (process.argv[2] === "child") {
       console.log("snapshot 3, top rows by retained size:");
       console.log("name                    count   shallow  retained");
       for (const r of (tables[2] ?? []).slice(0, 5)) {
-        console.log(`${r.name.slice(0, 22).padEnd(22)} ${String(r.count).padStart(7)} ` +
+        const name = show(r.name).slice(0, 22).padEnd(22);
+        console.log(`${name} ${String(r.count).padStart(7)} ` +
           `${String(r.shallow).padStart(9)} ${String(r.retained).padStart(9)}`);
       }
       for (const [i, t] of tables.entries()) {
@@ -78,7 +79,7 @@ if (process.argv[2] === "child") {
       console.log(`Scratch ${counts("Scratch")}`);
       const path = retainerPath(loaded[2] ?? parseSnapshot({}), "LeakedOrder");
       console.log(`retainer path, ${path.length} links:`);
-      for (const link of path) console.log(`  ${link}`);
+      for (const link of path) console.log(`  ${show(link)}`);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

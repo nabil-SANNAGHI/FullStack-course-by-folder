@@ -52,6 +52,7 @@ const ranges = {
   bigger48: grab(both("bigger-heap-samples"), /flag 48: last count (\d+)/),
   bigger96: grab(both("bigger-heap-samples"), /flag 96: last count (\d+)/),
   reportMs: grab(both("report-samples"), /^default: getReport\(\) took ([\d.]+) ms/),
+  reportWriteMs: grab(both("report-samples"), /^default: .*writeReport\(\) ([\d.]+) ms/),
   oldTimerMs: grab(both("lab-b-reader-speed-samples"), /timer 600: old (\d+) ms/),
   labTimerMs: grab(both("lab-b-reader-speed-samples"), /timer 600: old \d+ ms, lab (\d+) ms/),
   leakyLast: grab(both("gc-floor-samples"), /^\s+10\s+(?:\S+\s+){3}(\S+)$/),

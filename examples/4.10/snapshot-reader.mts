@@ -3,12 +3,21 @@
 // weak and shortcut edges, finds dominators (Cooper, Harvey and Kennedy's iterative
 // algorithm over reverse post-order), sums shallow sizes up the dominator tree and
 // groups by constructor name (closures and code as "name (closure)"). An approximation,
-// not DevTools' rules. It never returns a string value: string-like nodes are grouped
-// as "(string)" and so on, and the root, which has no name, is left out of the rows.
+// not DevTools' rules. It never returns the text of a string value: string-like nodes
+// are grouped as "(string)" and so on, and the root, which has no name, is left out of
+// the rows. A constructor name comes from the program and is returned as found, so a
+// printer passes it through show(), which escapes control characters.
 const NODE_FIELDS = ["type", "name", "id", "self_size", "edge_count", "detachedness"];
 const EDGE_FIELDS = ["type", "name_or_index", "to_node"];
 const MASKED = new Set(["string", "concatenated string", "sliced string", "number",
   "regexp", "symbol", "bigint"]);
+
+// A newline in a name would forge a table row and an escape sequence would drive the
+// terminal: every control and format character (and the line separators) as \uXXXX.
+export function show(name: string): string {
+  return name.replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
 
 export interface Snapshot {
   nodes: number[];

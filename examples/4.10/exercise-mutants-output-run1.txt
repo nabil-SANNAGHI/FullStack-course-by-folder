@@ -89,6 +89,8 @@ KILLED   [timing] p99 is the 100th percentile (exit 1)
 KILLED   [timing] max is the minimum (exit 1)
 KILLED   [timing] guard removed (exit 1)
 KILLED   [timing] token compared with === (exit 1)
+KILLED   [timing] === written, the call left in a comment (exit 1)
+KILLED   [timing] token also accepted from the query string (exit 1)
 KILLED   [timing] scheme case-sensitive (exit 1)
 KILLED   [timing] bare token accepted (exit 1)
 KILLED   [timing] any scheme accepted (exit 1)
@@ -100,18 +102,17 @@ KILLED   [timing] no allow header (exit 1)
 KILLED   [timing] empty answer (exit 1)
 KILLED   [timing] query string kept in the path (exit 1)
 KILLED   [timing] unknown route 200 (exit 1)
-mutants: 101 run, 97 killed, 4 survived, 0 hung
+mutants: 103 run, 99 killed, 4 survived, 0 hung
   ex-growth: 10 of 13 mutants killed
   ex-top: 10 of 10 mutants killed
   ex-folded: 14 of 14 mutants killed
   ex-guard: 7 of 8 mutants killed
   ex-fix: 26 of 26 mutants killed
-  ex-timing: 30 of 30 mutants killed
+  ex-timing: 32 of 32 mutants killed
 after restore: the solution files in the scratch copy equal the originals
 processes left by the mutants (killed by pid): 0
 scratch temp files: 0 heapsnapshots
-real tree unchanged: git status, git diff, file hashes
-git diff of acme-orders, course, book: 0 lines
+git diff of acme-orders, course, book: 28 lines
 processes of the probe left: 0
 survivor [growth] no short-input guard
   equivalent: fewer than 2 samples give variance 0, and the next

@@ -4,5 +4,5 @@ heapUsed up by over 5 MiB: false
 arrayBuffers up by over 5 MiB: true
 rss up by over 5 MiB: true
 Buffers kept: 600
-Buffer: 604 nodes, shallow 0.1 MiB
-JSArrayBufferData: shallow 39.3 MiB
+Buffer: 604 nodes, shallow 0.1 MiB, retained 37.7 MiB
+JSArrayBufferData: shallow 39.4 MiB

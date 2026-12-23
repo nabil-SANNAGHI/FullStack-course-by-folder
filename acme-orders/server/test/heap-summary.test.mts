@@ -64,8 +64,8 @@ const GRAPH: Item[] = [
   { name: "Weak", size: 7 },
   { name: "Short", size: 3 },
   { name: "tok_fake1_hidden", size: 30, type: "string" },
-  { name: "Order", size: 8, type: "closure" },
-  { name: "Order", size: 8, type: "code" }, // as large as the closure
+  { name: "Order", size: 8, type: "code" }, // as large as the closure, listed before it
+  { name: "Order", size: 8, type: "closure" }, // equal sizes sort by name: closure first
   { name: "", size: 4, type: "hidden" }, // no name
   { name: "Order", size: 1 }, // beside the first, not inside it
 ];

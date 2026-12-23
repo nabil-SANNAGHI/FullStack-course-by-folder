@@ -87,8 +87,9 @@ console.log(wrap("process signal events | " + sig[0]));
 cp $out/diagnostics-docs-output.txt $out/diagnostics-docs-output-run1.txt
 rm -rf "$dir"
 leftovers=$out/diagnostics-leftovers-output.txt
-echo "\$ pgrep -f 'node .*examples/4.10/'; find . -name '*.heapsnapshot' -o -name 'report.*.json'" > $leftovers
-{ pgrep -f 'node .*examples/4.10/' || echo "no process left"
+{ echo "\$ pgrep -f '^[^ ]*node .*examples/4.10/'"
+  echo "\$ find . -name '*.heapsnapshot' -o -name 'report.*.json'"; } > $leftovers
+{ pgrep -f '^[^ ]*node .*examples/4.10/' || echo "no process left"
   find . -name node_modules -prune -o \( -name '*.heapsnapshot' -o -name 'report.*.json' \) \
     -print | grep . || echo "no .heapsnapshot or report file in the repository"
   ls "$dir" 2>/dev/null || echo "removed"; } >> $leftovers

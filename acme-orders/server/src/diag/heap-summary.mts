@@ -3,8 +3,10 @@
 // checks the field layout, drops weak and shortcut edges, finds each object's
 // dominator (Lengauer and Tarjan's algorithm: Section 4.10.12 says why not the one of
 // 4.10.7), sums sizes up the dominator tree and groups by constructor name. It returns
-// names and numbers, never a string's text. A teaching tool, not DevTools: the rules
-// are an approximation, and the whole file is parsed in memory.
+// names and numbers, never the text of a string value. A name comes from the program and
+// is returned as found: whoever prints it escapes control characters (bin/diag-summary).
+// A teaching tool, not DevTools: the rules are an approximation, and the whole file is
+// parsed in memory.
 import { readFileSync } from "node:fs";
 
 const NODE_FIELDS = ["type", "name", "id", "self_size", "edge_count", "detachedness"];

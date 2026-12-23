@@ -159,7 +159,7 @@ reason() { # a survivor's true reason (written after reading the first run)
     "spawn timeout removed, cli ends at once (no difference)")
       echo "the child ends by itself; the timeout matters only when a bug makes it" \
         "hang (the pair of hang mutants below shows that)" ;;
-    *"folder not removed by its test")
+    *"folder not removed by its test"|"cli names test: folder not removed")
       echo "no test can assert its own cleanup; the temp count after the run shows the leak" ;;
     "server: the token logged")
       echo "the logger redacts the key token (Section 4.8.7): the line shows" \
@@ -293,6 +293,7 @@ run "rows with no object kept" $HS '    .filter((row) => row.count > 0)
 run "rows sorted by ascending size" $HS 'b.retained - a.retained ||' 'a.retained - b.retained ||'
 run "rows sorted by name" $HS 'b.retained - a.retained || (a.name < b.name ? -1 : 1)' '(a.name < b.name ? -1 : 1)'
 run "rows sorted by shallow size" $HS 'b.retained - a.retained ||' 'b.shallow - a.shallow ||'
+run "no name tie-break in the rows" $HS 'b.retained - a.retained || (a.name < b.name ? -1 : 1)' 'b.retained - a.retained'
 run "ties sorted by reverse name" $HS '(a.name < b.name ? -1 : 1));' '(a.name < b.name ? 1 : -1));'
 run "count of the root's group lost" $HS '    count[labelOf[i] as number]!++;' '    count[labelOf[i] as number]! += 2;'
 run "shallow size not summed" $HS '    own[labelOf[i] as number]! += shallow[i] as number;' '    own[labelOf[i] as number] = shallow[i] as number;'
@@ -382,7 +383,7 @@ run "cli: cpu table not cut to top" $CLI 'summariseProfile(readProfile(file)).sl
 run "cli: diff reads the files in reverse" $CLI 'const lists = files.map((f) => summariseSnapshot(readSnapshot(f)));' 'const lists = files.map((f) => summariseSnapshot(readSnapshot(f))).reverse();'
 run "cli: diff ignores --min" $CLI '      Number(minText));' '      1);'
 run "cli: diff without the nothing-grew line" $CLI '    if (grown.length === 0) print(["(nothing grew in both steps)"]);' ''
-run "cli: folded cut to top" $CLI 'print(foldedStacks(readProfile(file)));' 'print(foldedStacks(readProfile(file)).slice(0, top));'
+run "cli: folded cut to top" $CLI 'print(foldedStacks(readProfile(file)).map(show));' 'print(foldedStacks(readProfile(file)).map(show).slice(0, top));'
 run "cli: read error exits 2" $CLI '  process.exit(1);
 }' '  process.exit(2);
 }'
@@ -396,8 +397,15 @@ run "cli: heap shows the count column last" $CLI 'label(r.name) + cell(r.count, 
         cell(r.retained, 10)' 'label(r.name) + cell(r.shallow, 10) + cell(r.count, 8) +
         cell(r.retained, 10)'
 run "cli: column width 6 for counts" $CLI 'label(r.name) + cell(r.count, 8) + cell(r.shallow, 10) +' 'label(r.name) + cell(r.count, 6) + cell(r.shallow, 10) +'
-run "cli: names cut at 10 characters" $CLI 'name.slice(0, 40).padEnd(40)' 'name.slice(0, 10).padEnd(40)'
-run "cli: names not cut" $CLI 'name.slice(0, 40).padEnd(40)' 'name.padEnd(40)'
+run "cli: names cut at 10 characters" $CLI 'show(name).slice(0, 40).padEnd(40)' 'show(name).slice(0, 10).padEnd(40)'
+run "cli: names not cut" $CLI 'show(name).slice(0, 40).padEnd(40)' 'show(name).padEnd(40)'
+run "cli: names not escaped" $CLI 'show(name).slice(0, 40).padEnd(40)' 'name.slice(0, 40).padEnd(40)'
+run "cli: names cut before they are escaped" $CLI 'show(name).slice(0, 40).padEnd(40)' 'show(name.slice(0, 40)).padEnd(40)'
+run "cli: folded lines not escaped" $CLI 'print(foldedStacks(readProfile(file)).map(show));' 'print(foldedStacks(readProfile(file)));'
+run "cli: only characters below 0x20 escaped" $CLI '/[\p{Cc}\p{Cf}\u2028\u2029]/gu' '/[\u0000-\u001f]/gu'
+run "cli: format characters not escaped" $CLI '/[\p{Cc}\p{Cf}\u2028\u2029]/gu' '/[\p{Cc}\u2028\u2029]/gu'
+run "cli: line separators not escaped" $CLI '/[\p{Cc}\p{Cf}\u2028\u2029]/gu' '/[\p{Cc}\p{Cf}]/gu'
+run "cli: escape written as a bare code" $CLI '`\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`' '`${c.charCodeAt(0)}`'
 run "cli: table without a header (heap)" $CLI '    print([`${label("constructor")}${cell("count", 8)}${cell("shallow", 10)}` +
       cell("retained", 10),' '    print(['
 run "cli: header names the wrong column" $CLI 'cell("retained", 10),' 'cell("size", 10),'
@@ -476,7 +484,12 @@ run "cli stays alive after the usage line, spawn timeout kept" $CLI '  process.e
 LIMIT=40 run "cli stays alive after the usage line, no spawn timeout" $CLI '  process.exit(2);' '  setInterval(() => {}, 1000);' \
   $TI '    timeout: 20_000,' ''
 run "real-snapshot folder not removed by its test" $TH '  t.after(() => rmSync(dir, { recursive: true, force: true }));' ''
-run "cli folder not removed by its test" $TI '    t.after(() => rm(dir, { recursive: true, force: true }));' ''
+run "cli folder not removed by its test" $TI \
+  '"diag-summary-test-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));' '"diag-summary-test-"));'
+run "cli names test: folder not removed" $TI \
+  '"diag-summary-names-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));' '"diag-summary-names-"));'
 run "real snapshot: 299 records" $TH 'Array.from({ length: 300 }' 'Array.from({ length: 299 }'
 run "real snapshot: records not kept alive" $TH '  const records = Array.from({ length: 300 }, (_, i) => new QuoteRecord(i, `req-${i}`));' '  const records = Array.from({ length: 300 }, (_, i) => new QuoteRecord(i, `req-${i}`)); records.length = 0;'
 
@@ -489,14 +502,14 @@ DEMO=demo run "server: a free port, not LEAK_PORT" $LS 'Number(process.env["LEAK
 DEMO=demo run "server: wrong shape served" $LS '  handle(shape, variant, served++);' '  handle("array", variant, served++);'
 DEMO=demo run "server: unknown route answers 204" $LS '    res.writeHead(404).end();' '    res.writeHead(204).end();'
 DEMO=demo run "server: POST served as GET" $LS 'req.method !== "GET" || ' ''
-DEMO=demo run "server: token passed is wrong" $LS 'token: diag.DIAG_TOKEN,' 'token: "x".repeat(20),'
-DEMO=demo run "server: snapshot folder not passed" $LS 'dir: diag.SNAPSHOT_DIR,' 'dir: "snapshots",'
+DEMO=demo run "server: token passed is wrong" $LS '      token,' '      token: "x".repeat(20),'
+DEMO=demo run "server: snapshot folder not passed" $LS '        dir,' '        dir: "snapshots",'
 DEMO=demo run "server: snapshot interval not passed" $LS 'minIntervalMs: diag.SNAPSHOT_MIN_INTERVAL_MS,' 'minIntervalMs: 0,'
 DEMO=demo run "server: snapshot file limit 1" $LS 'maxFiles: diag.SNAPSHOT_MAX_FILES,' 'maxFiles: 1,'
 DEMO=demo run "server: snapshot heap limit in bytes" $LS 'maxHeapBytes: diag.SNAPSHOT_MAX_HEAP_MB * 1_048_576,' 'maxHeapBytes: diag.SNAPSHOT_MAX_HEAP_MB,'
 DEMO=demo run "server: diagnostics port ignored" $LS '    diag.DIAG_PORT,' '    0,'
-DEMO=demo run "server: endpoint started although not enabled" $LS 'if (diag.DIAG_ENABLED && diag.DIAG_TOKEN !== undefined) {' 'if (diag.DIAG_TOKEN !== undefined) {'
-DEMO=demo run "server: endpoint never started" $LS 'if (diag.DIAG_ENABLED && diag.DIAG_TOKEN !== undefined) {' 'if (false) {'
+DEMO=demo run "server: endpoint started although not enabled" $LS 'if (diag.DIAG_ENABLED && token !== undefined && dir !== undefined) {' 'if (token !== undefined && dir !== undefined) {'
+DEMO=demo run "server: endpoint never started" $LS 'if (diag.DIAG_ENABLED && token !== undefined && dir !== undefined) {' 'if (false) {'
 DEMO=demo run "server: endpoint logs nothing" $LS '      logger: log,' ''
 DEMO=demo run "server: no start-up line for the app" $LS 'log.info("leaky app listening", { port: appPort, variant });' ''
 DEMO=demo run "server: the token logged" $LS 'log.info("diagnostics listening", { port });' 'log.info("diagnostics listening", { port, token: diag.DIAG_TOKEN });'

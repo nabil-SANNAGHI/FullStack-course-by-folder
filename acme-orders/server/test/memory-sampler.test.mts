@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import {
   createMemorySampler,
+  externalRising,
   floorRising,
   growth,
   readMemory,
@@ -82,6 +83,27 @@ test("floorRising: a rising floor under a sawtooth, not a flat one", () => {
   assert.equal(floorRising(rising, 1), false); // one window has nothing to compare
 });
 
+test("externalRising: Buffers raise `external` while the heap floor stays flat", () => {
+  const withExternal = (heap: number[], external: number[]): MemorySample[] =>
+    heap.map((heapUsed, i) => ({ ...sample(i, heapUsed), external: external[i] ?? 0 }));
+  // A sawtooth of heapUsed with a flat floor, and an external that only goes up.
+  const flatHeap = [10, 50, 10, 50, 10, 50, 10, 50, 10, 50, 10, 50];
+  const climbing = withExternal(flatHeap, flatHeap.map((_, i) => 100 + i * 10));
+  assert.equal(floorRising(climbing, 3), false); // the heap verdict misses it
+  assert.equal(externalRising(climbing, 3), true);
+  // The reverse: a heap leak with a constant external.
+  const leaky = withExternal([10, 50, 12, 52, 14, 54, 16, 56, 18, 58, 20, 60],
+    flatHeap.map(() => 100));
+  assert.equal(floorRising(leaky, 3), true);
+  assert.equal(externalRising(leaky, 3), false);
+  // The same limits as floorRising: windows of two or more samples, two or more windows.
+  assert.equal(externalRising(climbing.slice(0, 3), 3), false);
+  assert.equal(externalRising(climbing, 1), false);
+  // A falling external is not rising.
+  const falling = withExternal(flatHeap, flatHeap.map((_, i) => 500 - i * 10));
+  assert.equal(externalRising(falling, 3), false);
+});
+
 test("a real sampler: real numbers, no active timer, stops", limit, async (t) => {
   const active = (): number =>
     process.getActiveResourcesInfo().filter((name) => name === "Timeout").length;
@@ -95,6 +117,12 @@ test("a real sampler: real numbers, no active timer, stops", limit, async (t) =>
   assert.ok(first.heapUsed > 0 && first.heapUsed <= first.heapTotal);
   assert.ok(first.heapTotal < first.rss && first.external >= 0);
   assert.equal(readMemory().heapUsed > 0, true);
+  // `external` is where a Buffer's bytes are counted (Section 4.10.13): 20 MiB written
+  // are at least 10 MiB more, so the sample is not reading another number.
+  const base = readMemory().external;
+  const kept = Buffer.alloc(20 * 1_048_576, 1);
+  assert.ok(readMemory().external - base > 10 * 1_048_576, "external counts a Buffer");
+  assert.equal(kept.length, 20 * 1_048_576); // alive until here
   while (sampler.samples().length < 3) await sleep(5); // bounded by the test's limit
   sampler.stop();
   const count = sampler.samples().length;
