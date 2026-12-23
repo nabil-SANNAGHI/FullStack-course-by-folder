@@ -10787,3 +10787,24 @@ Decisions:
 14. Glossary: **21 rows planned** (20 if `probe routes` merges into `readiness probe`); no
     existing row is edited; `draining` says in its first clause that the stream event `'drain'`
     (4.4.4) is a different thing.
+
+## 2026-12-23: Section 4.11.1 (why this matters, objectives, prerequisites)
+
+1. **Machinery**: `examples/4.11/{build-section,build-key,check-blocks,samples}.mjs` copied from
+   4.10 with the chapter number and the plan's 15 file names; both builders skip while their
+   template is missing (`build-key.mjs` printed `skipped` instead of failing, so the gate
+   `build-key.mjs --check` passes until 4.11.16). Directives unchanged (`@@generated@@`,
+   `@@code`, `@@text`, `@@part`, `@@lines`, `@@excerpt`, `@@slice`, `@@evidence@@`).
+2. **Word budget**: the 150-word target includes the heading, the chapter title and the
+   version box, so the box names Node.js, Docker, the image with its digest, TypeScript,
+   `@types/node` and cgroup v1 and nothing more; the 4.11.1 section has no forward-reference
+   sentence (the plan names none for it). Terms used there are cross-referenced, not defined.
+3. **Docs probe fix**: 4.10's `probe-docs.sh` walk takes the first entry of a name; for
+   `server.close` that is the `'close'` event (added v0.1.4), not the method (added v0.1.90,
+   changed v19.0.0). 4.11's script prefers a non-event entry. Closed 4.10 files unchanged; no
+   a 4.10 entry shared such a name was not re-checked.
+4. **Docker re-probe**: the daemon started by hand in the plan's session did not exist now;
+   `probe-versions.sh` starts it with `nohup ... &` (no `setsid`), stops it by the pid in its
+   pidfile and removes the pidfile and socket; the data root `/tmp/dk311/data` is reused, not
+   removed. Later Docker sections re-probe first and say "not run" if it cannot start.
+5. **Glossary**: no row owned by this section (the 21 planned rows start at 4.11.2).

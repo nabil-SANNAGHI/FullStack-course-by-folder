@@ -466,3 +466,56 @@ Taken from the chapter plan, not re-read by the 4.10.1 writer (the sections that
 them re-read before quoting): `process.memoryUsage.rss()` v15.6.0, `--cpu-prof` and
 `--heap-prof` stability versions, `diagnostics_channel.tracingChannel` stable v26.8.0,
 report version 5, the heap snapshot schema being undocumented, Node.js 26.15.1 behaviour.
+
+## Runtime facts checked locally (Chapter 4.11, 2026-12-23, Node.js 26.14.0, Docker 29.9.3)
+
+Run by `examples/4.11/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0,
+4 CPUs): `node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15 (`npm
+test` only). The sandbox sets `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`;
+a container does not inherit it, and a host probe that measures a heap limit runs under
+`env -u NODE_OPTIONS`.
+
+Docker, from a private `dockerd` that the probe started itself (socket and pidfile in
+`/tmp/dk311`, the data root of the Chapter 3.11 probes; no daemon answered before) and
+stopped by the pid in its pidfile (`pgrep` then found no `dockerd` and no `containerd`;
+`docker ps -a -q` listed no container):
+
+- `docker version --format ...`: client 29.9.3 (API 1.56), server 29.9.3 (API 1.56).
+- `docker info`: Storage Driver `overlayfs`, Cgroup Driver `cgroupfs`, **Cgroup Version
+  1**, Init Binary `docker-init`. The sandbox is cgroup v1: a number that depends on it
+  says so where it is quoted (Sections 4.11.7 and 4.11.8).
+- `docker image inspect --format '{{index .RepoDigests 0}}' node:26.14.0-bookworm-slim`
+  printed `node@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c`,
+  the digest of the Chapter 3.11 row; `docker run --rm` of that image printed `v26.14.0`.
+  The floating `node:26-bookworm-slim` is a different image: the book pins the full tag.
+- `docker stop` waits ten seconds by default before it kills: observed in the plan's
+  probe (a process that ignored SIGTERM ended after 10.16 s with exit code 137), to be
+  re-run and saved by Section 4.11.7; not claimed from the docs (docs.docker.com is
+  blocked here).
+
+Docs rows re-read 2026-12-23 from the v26.x `.json` pages (`process`, `http`, `cli`,
+`cluster`, `os`) by `examples/4.11/probe-docs.sh` (two runs, identical). The script
+prefers a method or property over an event of the same name:
+
+- `server.close()` added v0.1.90, changed v19.0.0 ("closes idle connections before
+  returning"). `server.closeIdleConnections()` and `server.closeAllConnections()` added
+  v18.2.0. `server.keepAliveTimeout` added v8.0.0; `server.requestTimeout` added
+  v14.11.0, default 300 s since v18.0.0.
+- `process.exit()` and `process.exitCode` added v0.1.13 and v0.11.8, changed v20.0.0
+  (a number, or a string that is an integer); `process.kill()` added v0.0.6. The
+  "Signal events" and "Exit codes" entries carry no version data.
+- `process.constrainedMemory()` added v19.6.0 and v18.15.0, return value aligned with
+  `uv_get_constrained_memory` v22.0.0 and v20.13.0, stable v24.0.0 and v22.16.0.
+  `process.availableMemory()` added v22.0.0 and v20.13.0, stable v24.0.0 and v22.16.0.
+- `--max-old-space-size-percentage` has no version or stability data in the docs entry.
+  `--disable-sigusr1` added v23.7.0 and v22.14.0, stable v24.8.0 and v22.20.0.
+  `--process-timeout` added v26.11.0, Stability 1.1; `--watch-kill-signal` added
+  v24.4.0 and v22.18.0, Stability 1.1 (named, not used).
+- `worker.disconnect()` added v0.7.7 (returns the worker since v7.3.0);
+  `worker.exitedAfterDisconnect` added v6.0.0; `worker.kill()` added v0.9.12;
+  `cluster.disconnect()` added v0.7.7. `os.totalmem()` and `os.freemem()` added v0.3.3.
+
+Taken from the chapter plan, not re-read by the 4.11.1 writer (the sections that teach
+them re-read before quoting): Kubernetes field names (kubernetes.io is blocked here,
+the YAML is parsed for syntax and not run), `HEALTHCHECK` options, `process.finalization`
+(Stability 1.2), Next.js 16.4.6's SIGTERM handler, Node.js 26.15.1 behaviour.
