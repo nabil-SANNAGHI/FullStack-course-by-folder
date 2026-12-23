@@ -1,0 +1,145 @@
+$ bash examples/4.11/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/4.11/exercises/ex-exit/check-exit.mjs
+FAIL the two signals of a stop: SIGTERM is 143, SIGINT is 130
+FAIL SIGKILL is 137 (the OOM kill) and SIGHUP is 129
+FAIL every name in os.constants.signals: 128 plus its number
+FAIL a short name or a wrong case throws RangeError
+FAIL names that every object has are not signals
+FAIL: exitCodeFor: 128 plus os.constants.signals[name]; RangeError for a name not there
+exit 1
+$ node examples/4.11/exercises/ex-readyz/check-readyz.mjs
+ok   ready with nothing failing: 200 ok, keep-alive
+FAIL starting: 503 and the reason "starting", keep-alive
+FAIL draining: 503 and the reason "draining", Connection: close
+FAIL ready with failing checks: 503 and their names in order, keep-alive
+FAIL failing checks are ignored while starting or draining
+ok   the input is not changed, and reasons is a new array
+ok   a ready answer has no reasons key at all
+FAIL: readyzBody: 503 with reasons unless ready and nothing failing; close when draining
+exit 1
+$ node examples/4.11/exercises/ex-budget/check-budget.mjs
+FAIL 30 s grace, 5 s preStop, 5 000 ms readiness: 14 999
+FAIL no preStop: 19 999; a 60 s grace and 10 s preStop: 39 999
+FAIL no readiness wait: the margin alone is taken off
+FAIL fractions of a second are whole milliseconds: 16 s, 5 s, 5 000 ms is 999
+FAIL a fractional readiness: still the largest whole value strictly below
+FAIL the nesting holds, and one millisecond more would break it
+FAIL never above 600 000, the largest SHUTDOWN_TIMEOUT_MS
+FAIL RangeError when nothing of at least 1 ms fits
+FAIL RangeError for a negative or non-finite input
+FAIL: budget: grace - preStop - readiness - 5 000 ms margin - 1, within 1 to 600 000
+exit 1
+$ node examples/4.11/exercises/ex-heap/check-heap.mjs
+FAIL 256 MiB, 2 workers, 64 MiB outside the heap: 96 each
+FAIL one process, nothing outside the heap: the whole limit
+FAIL the limit is shared: 1 024 MiB, 4 processes, 100 outside is 231
+FAIL rounded down, not to nearest: 100 MiB over 7 processes is 14
+FAIL exactly 1 MiB left is allowed
+FAIL RangeError when nothing is left: 64 MiB limit, 64 outside
+FAIL RangeError for zero, negative or fractional processes
+FAIL RangeError for a negative or non-finite size
+FAIL: heapFlagFor: floor((limit - nonHeap) / processes) MiB; RangeError below 1
+exit 1
+$ node examples/4.11/exercises/ex-steps/check-steps.mjs
+FAIL outcomes in order: done, timed out, failed (throw), failed (reject)
+FAIL only the step that hung used its budget: 100 ms in all
+FAIL one step after another, each with a signal of its own that is not yet aborted
+FAIL two hanging steps took 200 ms: the budgets add up
+FAIL a step that ignores its signal is left behind: timed out, the next one runs
+FAIL a step ending at 99 ms is done; one needing 101 ms is timed out
+ok   no timer of the runner is left running
+FAIL nothing is cut before its budget: still running at 99 ms, over at 200 ms
+ok   no steps: no results, 0 ms
+FAIL your test: true for runPerStep at grace 1 000 and at 4 000
+ok   your test: false for one budget for all steps
+ok   your test: false for steps run all at once, and for a runner that does nothing
+FAIL: runPerStep: in order, a budget per step; showsOverrun: true only per step
+exit 1
+$ node examples/4.11/exercises/ex-drainz/check-drainz.mjs
+FAIL GET /drainz alone: 200 and {"open":1}, the caller's own connection
+FAIL content-type application/json, cache-control no-store, a content-length
+FAIL three idle connections and the caller: {"open":4}
+FAIL a query string does not matter
+FAIL after the idle connections left: {"open":1} again
+FAIL HEAD /drainz: 200, a content-length, no body
+FAIL POST /drainz: 405 and allow: GET, HEAD
+ok   another path reaches the listener that was there
+ok   a target that is not a URL ("//") also reaches the listener that was there
+ok   /drainzz and /x/drainz are other paths, not /drainz
+FAIL a getConnections error: 500 and {"error":"unavailable"}
+FAIL: withDrainz: GET and HEAD /drainz answer {open} from getConnections; 405; 500; pass
+exit 1
+=== solutions
+$ node examples/4.11/exercises/ex-exit/check-exit.mjs
+ok   the two signals of a stop: SIGTERM is 143, SIGINT is 130
+ok   SIGKILL is 137 (the OOM kill) and SIGHUP is 129
+ok   every name in os.constants.signals: 128 plus its number
+ok   a short name or a wrong case throws RangeError
+ok   names that every object has are not signals
+PASS: 128 plus the number, and a RangeError for anything else
+exit 0
+$ node examples/4.11/exercises/ex-readyz/check-readyz.mjs
+ok   ready with nothing failing: 200 ok, keep-alive
+ok   starting: 503 and the reason "starting", keep-alive
+ok   draining: 503 and the reason "draining", Connection: close
+ok   ready with failing checks: 503 and their names in order, keep-alive
+ok   failing checks are ignored while starting or draining
+ok   the input is not changed, and reasons is a new array
+ok   a ready answer has no reasons key at all
+PASS: starting, ready, draining and failing checks
+exit 0
+$ node examples/4.11/exercises/ex-budget/check-budget.mjs
+ok   30 s grace, 5 s preStop, 5 000 ms readiness: 14 999
+ok   no preStop: 19 999; a 60 s grace and 10 s preStop: 39 999
+ok   no readiness wait: the margin alone is taken off
+ok   fractions of a second are whole milliseconds: 16 s, 5 s, 5 000 ms is 999
+ok   a fractional readiness: still the largest whole value strictly below
+ok   the nesting holds, and one millisecond more would break it
+ok   never above 600 000, the largest SHUTDOWN_TIMEOUT_MS
+ok   RangeError when nothing of at least 1 ms fits
+ok   RangeError for a negative or non-finite input
+PASS: the largest timeout that nests, capped, or a RangeError
+exit 0
+$ node examples/4.11/exercises/ex-heap/check-heap.mjs
+ok   256 MiB, 2 workers, 64 MiB outside the heap: 96 each
+ok   one process, nothing outside the heap: the whole limit
+ok   the limit is shared: 1 024 MiB, 4 processes, 100 outside is 231
+ok   rounded down, not to nearest: 100 MiB over 7 processes is 14
+ok   exactly 1 MiB left is allowed
+ok   RangeError when nothing is left: 64 MiB limit, 64 outside
+ok   RangeError for zero, negative or fractional processes
+ok   RangeError for a negative or non-finite size
+PASS: limit less non-heap, shared by the processes, or a RangeError
+exit 0
+$ node examples/4.11/exercises/ex-steps/check-steps.mjs
+ok   outcomes in order: done, timed out, failed (throw), failed (reject)
+ok   only the step that hung used its budget: 100 ms in all
+ok   one step after another, each with a signal of its own that is not yet aborted
+ok   two hanging steps took 200 ms: the budgets add up
+ok   a step that ignores its signal is left behind: timed out, the next one runs
+ok   a step ending at 99 ms is done; one needing 101 ms is timed out
+ok   no timer of the runner is left running
+ok   nothing is cut before its budget: still running at 99 ms, over at 200 ms
+ok   no steps: no results, 0 ms
+ok   your test: true for runPerStep at grace 1 000 and at 4 000
+ok   your test: false for one budget for all steps
+ok   your test: false for steps run all at once, and for a runner that does nothing
+PASS: each step cut at its own budget, and the test that shows the overrun
+exit 0
+$ node examples/4.11/exercises/ex-drainz/check-drainz.mjs
+ok   GET /drainz alone: 200 and {"open":1}, the caller's own connection
+ok   content-type application/json, cache-control no-store, a content-length
+ok   three idle connections and the caller: {"open":4}
+ok   a query string does not matter
+ok   after the idle connections left: {"open":1} again
+ok   HEAD /drainz: 200, a content-length, no body
+ok   POST /drainz: 405 and allow: GET, HEAD
+ok   another path reaches the listener that was there
+ok   a target that is not a URL ("//") also reaches the listener that was there
+ok   /drainzz and /x/drainz are other paths, not /drainz
+ok   a getConnections error: 500 and {"error":"unavailable"}
+PASS: GET /drainz counts the open connections; other paths are untouched
+exit 0
+children left alive: 0

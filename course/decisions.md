@@ -11084,3 +11084,26 @@ Decisions:
   a probe timeout of 500 ms gave a streak of 3 in one run and not in the next, so 200 ms
   (streak 6-7) was pinned. The checklist table has two rows (word budget); no glossary
   terms are owned by this section.
+
+## 2026-12-23 Section 4.11.14 (exercises)
+
+- Six exercises in `examples/4.11/exercises/ex-*` (checks `check-*.mjs`, shared
+  `harness.mjs`, `run-all.sh`), solutions in `examples/4.11/solutions/ex-*`; the saved
+  `exercises-output.txt` has the `=== solutions` area that `build-key.mjs` slices (names
+  `exit`, `readyz`, `budget`, `heap`, `steps`, `drainz`). The plan's exercise 5 became
+  two files (`per-step.mts`, `overrun-test.mts`) driven by a given fake clock
+  (`ex-steps/clock.mts`), so no check waits or depends on speed; `runGlobal` (one budget
+  for all steps) lives in the check as the reference the learner's test must tell apart.
+  The solutions of `ex-steps` import the types and `fakeClock` from the exercises folder
+  (one copy, no drift). The `/readyz` body follows 4.11.6 (`ok`/`unavailable`), not Lab A's
+  `ready`/`not ready`. No port in 3696 to 3699 was needed (port 0, loopback).
+- `budget` has no fourth parameter: the 5 000 ms margin is a constant. Largest whole value
+  strictly below the room is `ceil(x) - 1`, not `floor(x - 1)`; the first probe showed the
+  latter wrong for a fractional readiness (a bug in the first solution, fixed with a test).
+- Mutants: 53 generated (every third candidate of `mutate.mjs` with MUTATE_FILES) and 35
+  hand-written (`manual-mutants.mjs`); 82 ran. 10 survive, all disclosed in the saved
+  output with reasons; `os.constants.signals` has a null prototype (printed by the probe),
+  so `Object.hasOwn` is not needed in Node.js 26.14.0 and the survivor is equivalent.
+- Docs read 2026-12-23 (`nodejs.org/docs/latest-v26.x/api/` `.json`): `os` (signal
+  constants table) and `net` (`server.getConnections(callback)`, added v0.9.7).
+- Glossary: no term owned by this section.

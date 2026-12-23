@@ -1,0 +1,88 @@
+g3 skipped (does not parse) exit-code.mts:5 relational: > => >=
+g6 killed (ex-exit, exit 1) exit-code.mts:9 condition: number === undefined => true
+g9 killed (ex-exit, exit 1) exit-code.mts:10 number: 128 => 127
+g12 skipped (type position: no runtime effect) readyz.mts:4 string: "ready" => "readyX"
+g15 killed (ex-readyz, exit 1) readyz.mts:12 condition: state !== "ready" => true
+g18 killed (ex-readyz, exit 1) readyz.mts:13 string: "unavailable" => "unavailableX"
+g21 killed (ex-readyz, exit 1) readyz.mts:14 number: 503 => 504
+g24 killed (ex-readyz, exit 1) readyz.mts:16 condition: failing.length === 0 => false
+g27 killed (ex-readyz, exit 1) readyz.mts:16 number: 0 => 1
+g30 killed (ex-readyz, exit 1) readyz.mts:16 number: 200 => 201
+g33 killed (ex-readyz, exit 1) readyz.mts:18 number: 503 => 502
+g36 killed (ex-readyz, exit 1) readyz.mts:20 boolean: false => true
+g39 killed (ex-budget, exit 1) budget.mts:5 number: 600_000 => 599999
+g42 killed (ex-budget, exit 1) budget.mts:13 condition: !Number.isFinite(value) || value < 0 => true
+g45 killed (ex-budget, exit 1) budget.mts:13 relational: < => <=
+g48 killed (ex-budget, exit 1) budget.mts:15 number: 1_000 => 1001
+g51 killed (ex-budget, exit 1) budget.mts:16 number: 1_000 => 999
+g54 killed (ex-budget, exit 1) budget.mts:18 condition: room < 1 => false
+g57 killed (ex-budget, exit 1) budget.mts:18 number: 1 => 0
+g60 killed (ex-budget, exit 1) budget.mts:19 return: return Math.min(room, MAX_MS) => return
+g63 killed (ex-heap, exit 1) heap-flag.mts:9 negation: ! => 
+g66 killed (ex-heap, exit 1) heap-flag.mts:9 number: 1 => 0
+g69 killed (ex-heap, exit 1) heap-flag.mts:13 condition: !Number.isFinite(value) || value < 0 => false
+g72 killed (ex-heap, exit 1) heap-flag.mts:13 logical: || => &&
+g75 survived (ex-heap, exit 0) heap-flag.mts:13 string: "bad memory size" => "bad memory sizeX"
+g78 killed (ex-heap, exit 1) heap-flag.mts:16 relational: < => <=
+g81 survived (ex-heap, exit 0) heap-flag.mts:16 string: "nothing is left for the heap" => "nothing is left for the heapX"
+g84 survived (ex-steps, exit 0) per-step.mts:11 string: "timed out" => "timed outX"
+g87 killed (ex-steps, exit 13) per-step.mts:12 string: "abort" => "abortX"
+g90 skipped (does not parse) per-step.mts:14 relational: < => <=
+g93 skipped (does not parse) per-step.mts:14 relational: > => >=
+g96 killed (ex-steps, exit 1) per-step.mts:17 return: return "done" => return
+g99 killed (ex-steps, exit 1) per-step.mts:19 string: "failed" => "failedX"
+g102 killed (ex-steps, exit 1) per-step.mts:24 string: "timed out" => "timed outX"
+g105 skipped (does not parse) overrun-test.mts:10 relational: < => <=
+g108 survived (ex-steps, exit 0) overrun-test.mts:11 string: "abort" => "abortX"
+g111 skipped (does not parse) overrun-test.mts:15 relational: > => >=
+g114 survived (ex-steps, exit 0) overrun-test.mts:17 string: "flush" => "flushX"
+g117 killed (ex-steps, exit 13) overrun-test.mts:20 statement deleted: await clock.advance(perStepMs * steps.length); => 
+g120 killed (ex-steps, exit 1) overrun-test.mts:21 await: await  => 
+g123 killed (ex-drainz, exit 1) drainz.mts:8 statement deleted: server.removeAllListeners("request"); => 
+g126 survived (ex-drainz, exit 0) drainz.mts:10 string: "" => "X"
+g129 survived (ex-drainz, exit 0) drainz.mts:12 string: "http://localhost" => "http://localhostX"
+g132 killed (ex-drainz, exit 1) drainz.mts:16 equality: !== => ===
+g135 killed (ex-drainz, exit 1) drainz.mts:20 condition: req.method !== "GET" && req.method !== "HEAD" => true
+g138 killed (ex-drainz, exit 1) drainz.mts:20 logical: && => ||
+g141 killed (ex-drainz, exit 1) drainz.mts:21 statement deleted: res.writeHead(405, { allow: "GET, HEAD" }); => 
+g144 killed (ex-drainz, exit 1) drainz.mts:21 number: 405 => 406
+g147 killed (ex-drainz, exit 1) drainz.mts:26 equality: === => !==
+g150 killed (ex-drainz, exit 1) drainz.mts:27 number: 200 => 199
+g153 killed (ex-drainz, exit 1) drainz.mts:27 number: 500 => 501
+g156 killed (ex-drainz, exit 1) drainz.mts:29 string: "content-length" => "content-lengthX"
+g159 hung (ex-drainz, exit 124) drainz.mts:32 statement deleted: res.end(text); => 
+m1 survived (ex-exit, exit 0) exit-code.mts:8 own property: Object.hasOwn(table, signal) => signal in table
+m2 killed (ex-exit, exit 1) exit-code.mts:9 unknown name: if (number === undefined) throw new RangeError(`not a signal name: ${signal}`); => if (number === undefined) return 128;
+m3 killed (ex-exit, exit 1) exit-code.mts:9 error type: throw new RangeError( => throw new Error(
+m4 killed (ex-readyz, exit 1) readyz.mts:14 close: close: state === "draining" => close: state !== "ready"
+m5 killed (ex-readyz, exit 1) readyz.mts:14 close: close: state === "draining" => close: true
+m6 killed (ex-readyz, exit 1) readyz.mts:19 copy: reasons: [...failing] => reasons: failing
+m7 killed (ex-readyz, exit 1) readyz.mts:13 reasons: reasons: [state] => reasons: [state, ...failing]
+m8 killed (ex-readyz, exit 1) readyz.mts:13 reasons: const body = { status: "unavailable", reasons: [state] }; => const body = { status: "unavailable", reasons: [...failing, state] };
+m9 killed (ex-readyz, exit 1) readyz.mts:16 body: body: { status: "ok" } => body: { status: "ok", reasons: [] }
+m10 killed (ex-budget, exit 1) budget.mts:15 rounding: Math.round(graceSeconds * 1_000) => graceSeconds * 1_000
+m11 killed (ex-budget, exit 1) budget.mts:17 rounding: Math.ceil(graceMs - preStopMs - readinessMs - MARGIN_MS) - 1 => Math.floor(graceMs - preStopMs - readinessMs - MARGIN_MS - 1)
+m12 killed (ex-budget, exit 1) budget.mts:19 cap: Math.min(room, MAX_MS) => room
+m13 killed (ex-budget, exit 1) budget.mts:13 input: || value < 0) => || value <= 0)
+m14 killed (ex-budget, exit 1) budget.mts:13 input: !Number.isFinite(value) || value < 0 => value < 0
+m15 killed (ex-budget, exit 1) budget.mts:16 input: Math.round(preStopSeconds * 1_000) => preStopSeconds * 1_000
+m16 killed (ex-heap, exit 1) heap-flag.mts:15 rounding: Math.floor((limitMiB => Math.round((limitMiB
+m17 killed (ex-heap, exit 1) heap-flag.mts:9 processes: !Number.isInteger(processes) || processes < 1 => processes < 1
+m18 killed (ex-heap, exit 1) heap-flag.mts:9 processes: !Number.isInteger(processes) || processes < 1 => !(processes > 0)
+m19 killed (ex-heap, exit 1) heap-flag.mts:13 input: !Number.isFinite(value) || value < 0 => value < 0
+m20 killed (ex-steps, exit 1) per-step.mts:19 failed: return "failed"; => return "done";
+m21 survived (ex-steps, exit 0) per-step.mts:24 abort check: budget.signal.aborted ? "timed out" : outcome => outcome
+m22 survived (ex-steps, exit 0) per-step.mts:12 listener: { once: true } => { once: false }
+m23 killed (ex-steps, exit 13) per-step.mts:8 shared signal: for (const step of steps) {     const budget = new AbortController(); => const budget = new AbortController();   for (const step of steps) {
+m24 killed (ex-steps, exit 13) per-step.mts:10 timer: clock.setTimer(() => budget.abort(), perStepMs) => clock.setTimer(() => budget.abort(), perStepMs + 1)
+m25 killed (ex-steps, exit 13) per-step.mts:22 race: await Promise.race([work, expired]) => await work
+m26 killed (ex-drainz, exit 1) drainz.mts:8 removal: server.removeAllListeners("request"); => (deleted)
+m27 killed (ex-drainz, exit 1) drainz.mts:16 path: pathname !== "/drainz" => !pathname.startsWith("/drainz")
+m28 killed (ex-drainz, exit 1) drainz.mts:16 path: pathname !== "/drainz" => !(req.url ?? "").startsWith("/drainz")
+m29 killed (ex-drainz, exit 1) drainz.mts:17 this: listener.call(server, req, res) => listener(req, res)
+m30 killed (ex-drainz, exit 1) drainz.mts:21 405: allow: "GET, HEAD" => allow: "GET"
+m31 killed (ex-drainz, exit 1) drainz.mts:27 500: error === null ? 200 : 500 => 200
+m32 killed (ex-drainz, exit 1) drainz.mts:26 500: error === null ? { open } : { error: "unavailable" } => { open }
+m33 killed (ex-drainz, exit 1) drainz.mts:29 header: "content-length": Buffer.byteLength(text), => (deleted)
+m34 killed (ex-drainz, exit 1) drainz.mts:30 header: "cache-control": "no-store", => (deleted)
+m35 killed (ex-drainz, exit 1) drainz.mts:25 count: server.getConnections((error, open) => { => server.getConnections((error, open0) => {       const open = open0 - 1;
