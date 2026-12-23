@@ -29,6 +29,10 @@ const ranges = {
   cleanMs: grab(both("drain-http-samples"), /^drain\(\), ends took (\d+) ms/),
   forcedMs: grab(both("drain-http-samples"), /^drain\(\), never ends took (\d+) ms/),
   signalMs: grab(both("cluster-stop-samples"), /^signal stop took (\d+) ms/),
+  noHandlerMs: grab(both("pid1-samples"), /^stop no handler (\d+) ms/),
+  initMs: grab(both("pid1-samples"), /^stop no handler, --init (\d+) ms/),
+  handlerMs: grab(both("pid1-samples"), /^stop handler (\d+) ms/),
+  shellMs: grab(both("pid1-samples"), /^stop handler, shell form (\d+) ms/),
   disconnectMs: grab(both("cluster-stop-samples"), /^disconnect stop took (\d+) ms/),
 };
 

@@ -1,0 +1,19 @@
+$ bash examples/4.11/pid1.sh
+$ docker info --format '{{.InitBinary}}'
+docker-init
+$ docker run --help | grep -- --init
+      --init                             Run an init inside the container
+$ docker stop -t 5, one container per line
+no handler                   exit 137
+  ready, PID 1 runs: node /app/pid1-app.mts none
+no handler, --init           exit 143
+  ready, PID 1 runs: /sbin/docker-init -- docker-entrypoint.sh node /app/pid1-app.mts none
+handler                      exit 0
+  ready, PID 1 runs: node /app/pid1-app.mts handler
+  got SIGTERM
+handler, shell form          exit 137
+  ready, PID 1 runs: /bin/sh -c node /app/pid1-app.mts handler
+$ node pid1-app.mts zombie, count of zombies after 1.5 s
+(none)  zombies: 1
+--init  zombies: 0
+containers left: 0

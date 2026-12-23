@@ -10876,3 +10876,14 @@ Decisions:
    ready (the plan's shape); no Acme file touched.
 4. Kubernetes statements (startup holds the other two probes off) are recalled, not run;
    no field names or defaults stated.
+
+## 2026-12-23 Section 4.11.7 (PID 1, init processes, zombies)
+
+1. One script, `examples/4.11/pid1-app.mts`, is bind-mounted read-only into
+   `node:26.14.0-bookworm-slim`; `pid1.sh` starts a private dockerd only if none answers and
+   stops it by the pid in its own pidfile. Stop times are samples (stderr files).
+2. New finding against the plan: a shell-form command (`/bin/sh -c "node app handler"`)
+   made the shell PID 1, and `docker stop -t 5` ended it with 137 after the deadline; the
+   handler never ran. Cause not run. D2 (handler with `--init`) was not re-run.
+3. Causes (the kernel's no-default-action for PID 1, Node.js not reaping) are stated as
+   inference, not run; `man 7 signal` named for verification. tini named only.
