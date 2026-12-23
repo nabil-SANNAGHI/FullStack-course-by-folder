@@ -11107,3 +11107,10 @@ Decisions:
 - Docs read 2026-12-23 (`nodejs.org/docs/latest-v26.x/api/` `.json`): `os` (signal
   constants table) and `net` (`server.getConnections(callback)`, added v0.9.7).
 - Glossary: no term owned by this section.
+
+## 2026-12-23: Section 4.11.15 (quiz)
+
+- Plan named `quiz/README-key-notes.md`; the key notes are `examples/4.11/quiz-answers.md`
+  (request of the orchestrator). Three run items (`quiz/quiz.mts`), six answered from
+  saved outputs of 4.11.2-4.11.6 and 4.11.10; Docker facts are interview notes only.
+- Glossary: no term owned by this section.
