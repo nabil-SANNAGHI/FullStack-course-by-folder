@@ -34,6 +34,9 @@ const ranges = {
   asyncMean: grab(both("timerify-samples"), /async: mean ([\d.]+) ms/),
   heapBefore: grab(both("marks-samples"), /heapUsed (\d+) ->/),
   heapAfter: grab(both("marks-samples"), /-> (\d+) MiB/),
+  snapBytes: grab(both("snapshot-signal-samples"), /^file bytes (\d+)/),
+  snapGap: grab(both("snapshot-signal-samples"), /^longest timer gap (\d+) ms/),
+  snapRatio: grab(both("snapshot-signal-samples"), /^VmHWM after.* = ([\d.]+)/),
   leakyLast: grab(both("gc-floor-samples"), /^\s+10\s+(?:\S+\s+){3}(\S+)$/),
 };
 

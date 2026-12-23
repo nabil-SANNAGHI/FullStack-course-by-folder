@@ -1,0 +1,30 @@
+$ bash examples/4.10/probe-snapshot.sh (docs sentences)
+writeHeapSnapshot | The JSON schema is undocumented and specific to the V8 engine, and
+    may change from one version of V8 to the next.
+writeHeapSnapshot | A heap snapshot is specific to a single V8 isolate.
+writeHeapSnapshot | Creating a heap snapshot requires memory about twice the size of
+    the heap at the time the snapshot is created.
+writeHeapSnapshot | Generating a snapshot is a synchronous operation which blocks the
+    event loop for a duration depending on the heap size.
+writeHeapSnapshot default name |
+    `'Heap-${yyyymmdd}-${hhmmss}-${pid}-${thread_id}.heapsnapshot'`
+getHeapSnapshot | returns a Readable Stream that may be used to read the JSON
+    serialized representation.
+getHeapSnapshot | Generating a snapshot is a synchronous operation which blocks the
+    event loop for a duration depending on the heap size.
+--heapsnapshot-signal | Enables a signal handler that causes the Node.js process to
+    write a heap dump when the specified signal is received.
+--heapsnapshot-signal example | $ ls Heap.20190718.133405.15554.0.001.heapsnapshot
+--heapsnapshot-near-heap-limit | Writes a V8 heap snapshot to disk when the V8 heap
+    usage is approaching the heap limit.
+--heapsnapshot-near-heap-limit | It's not guaranteed that Node.js will write exactly
+    max_count snapshots
+--heapsnapshot-near-heap-limit | no longer experimental: v25.4.0, v24.13.1, v22.22.1
+--diagnostic-dir | Affects the default output directory of: --cpu-prof-dir
+    --heap-prof-dir --redirect-warnings
+--heap-prof | Starts the V8 heap profiler on start up, and writes the heap profile to
+    disk before exit.
+--heap-prof name | is named
+    Heap.${yyyymmdd}.${hhmmss}.${pid}.${tid}.${seq}.heapprofile.
+--heap-prof | stable since: v22.4.0, v20.16.0
+v8.startHeapProfile | added ["v26.1.0"], stability field: undefined

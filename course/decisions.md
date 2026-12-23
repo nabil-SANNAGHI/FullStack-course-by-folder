@@ -10471,3 +10471,18 @@ Decisions:
 - Request durations are not printed (count and "all >= 0" only). Exercise 6 (`/debug/timing`)
   and the lab drop of `request-timing.mts` are unchanged.
 
+## Section 4.10.6 (2026-12-23)
+
+- Docs against run, both reported, no side picked: the `v8.writeHeapSnapshot` docs give the
+  default name `Heap-${yyyymmdd}-${hhmmss}-${pid}-${thread_id}.heapsnapshot`; on 26.14.0 the
+  call with no argument wrote `Heap.<date>.<time>.<pid>.<tid>.<seq>.heapsnapshot`, the
+  pattern of the signal's docs example (examples/4.10/snapshot-write-output.txt).
+- Plan versus run: the plan's 107 MB, 2.3 s gap and 2.9 times were one sample; the two saved
+  runs gave 87 MB, 1.7 to 2.3 s and 3 to 3.1 times. Sections 4.10.7 onward quote shapes and the
+  saved ranges only.
+- Not run in 4.10.6 (named from the docs, said so): `--heap-prof` (a probe is cheap if 4.10.10
+  has words), a cluster worker's signal, a worker-thread snapshot, `exposeInternals`,
+  `exposeNumericValues`, the effect of `--diagnostic-dir` on snapshots. `v8.startHeapProfile`
+  is mentioned only as added in v26.1.0 (no stability claimed).
+- `snapshot-signal.mts` reads `/proc/<pid>/status` (Linux only) for VmRSS and VmHWM and stops
+  if a snapshot file passes 150 MiB.
