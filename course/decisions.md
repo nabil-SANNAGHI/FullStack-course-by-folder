@@ -10822,3 +10822,17 @@ Decisions:
    an empty loop exiting before the listener, a listener registered inside a request.
 4. **Glossary** rows added: signal exit code (143, 137); signal handling (SIGTERM, SIGINT)
    (2 of the 21 planned rows; 19 to go).
+
+## 2026-12-23: Section 4.11.3 (Draining one HTTP server)
+
+1. `examples/4.11/drain-http.mts` holds a standalone `drain(server, graceMs)` (close,
+   `closeIdleConnections()` every 25 ms, `closeAllConnections()` at the deadline); the
+   library `src/http/drain.mts` stays with Lab A (4.11.11). Elapsed times go to stderr
+   and are saved as samples (`drain-http-samples*.txt`; ranges `cleanMs`, `forcedMs`).
+2. Differs from plan: the keep-alive `Connection: close` example
+   (`drain-connection-close.mts`), the request on a reused socket after `close()` (L4),
+   and the streaming export torn down (L5, `pipeline`) were not run (word budget); named
+   "not run" in the section. Plain `close()` with a response that ends later left the
+   callback uncalled for 1,000 ms (that is the late-idle trap); the cause is an
+   inference. L6 (callback after the last response) is shown by the `drain()` case.
+3. **Glossary**: `draining` added (3 of the 21 planned rows; 18 to go).

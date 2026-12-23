@@ -1,0 +1,3 @@
+close() alone took 1001 ms
+drain(), ends took 102 ms
+drain(), never ends took 601 ms

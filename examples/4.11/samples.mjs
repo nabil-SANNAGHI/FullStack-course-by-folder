@@ -25,7 +25,10 @@ const span = (xs, sep) => {
 // `both("<base>-samples")` (the saved sample file and its -run1 twin) with a regex
 // whose first group is the number. Example (a future section):
 //   stopMs: grab(both("signal-samples"), /^stop (\d+) ms/),
-const ranges = {};
+const ranges = {
+  cleanMs: grab(both("drain-http-samples"), /^drain\(\), ends took (\d+) ms/),
+  forcedMs: grab(both("drain-http-samples"), /^drain\(\), never ends took (\d+) ms/),
+};
 
 export function fill(text) {
   return text.replace(/\{\{(\w+)(:to)?\}\}/g, (_, name, to) => {
