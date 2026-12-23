@@ -1,0 +1,12 @@
+$ env -u NODE_OPTIONS node --expose-gc examples/4.10/clinic-buffers.mts broken
+heapUsed up by over 5 MiB: false
+arrayBuffers up by over 5 MiB: true
+rss up by over 5 MiB: true
+Buffers kept: 600
+Buffer shallow under 1 MiB: true
+bytes row over 30 MiB: true
+$ env -u NODE_OPTIONS node --expose-gc examples/4.10/clinic-buffers.mts fixed
+heapUsed up by over 5 MiB: false
+arrayBuffers up by over 5 MiB: false
+rss up by over 5 MiB: true
+Buffers kept: 10

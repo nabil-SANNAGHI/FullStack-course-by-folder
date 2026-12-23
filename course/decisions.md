@@ -10631,3 +10631,16 @@ Decisions:
   the unknown-option check; unmeasured: time-only changes, record size; test
   cleanups that cannot assert themselves), and 25 in the demo-only server, 15 of them
   caught by the demo. "Bucket not emptied" is not proven equivalent.
+
+## 2026-12-23: Section 4.10.13 (common mistakes and debugging clinic)
+
+- Case 4 kept with a corrected diagnosis. The plan's lead said a heap snapshot's
+  constructor table shows small `Buffer` objects and not the bytes. The run shows both:
+  `Buffer` rows are small (shallow 0.1 MiB for 604 nodes) and the bytes are a separate
+  `system / JSArrayBufferData` row (39.3 MiB), counted by the 4.10.7 reader. The
+  "leak only a floor shows" fallback was not used.
+- Section 4.10.2 said a snapshot "sees only the first kind" (heap fields). That is
+  contradicted by this run; the sentence now points to Section 4.10.13. Template and
+  book file changed, nothing else.
+- Case 1 uses `AsyncLocalStorage.bind` (the name in 4.10.8), not the plan's `bindContext`.
+- No fifth case (word ceiling); no glossary rows (no term is owned here).

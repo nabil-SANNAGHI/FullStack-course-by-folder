@@ -1,0 +1,8 @@
+$ env -u NODE_OPTIONS node --expose-gc examples/4.10/clinic-buffers.mts \
+    broken --samples
+heapUsed up by over 5 MiB: false
+arrayBuffers up by over 5 MiB: true
+rss up by over 5 MiB: true
+Buffers kept: 600
+Buffer: 604 nodes, shallow 0.1 MiB
+JSArrayBufferData: shallow 39.3 MiB

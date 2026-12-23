@@ -1,0 +1,3 @@
+$ pgrep -f 'node .*examples/4.10/'; find . -name '*.heapsnapshot'
+no process left
+no .heapsnapshot file
