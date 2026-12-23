@@ -10836,3 +10836,15 @@ Decisions:
    callback uncalled for 1,000 ms (that is the late-idle trap); the cause is an
    inference. L6 (callback after the last response) is shown by the `drain()` case.
 3. **Glossary**: `draining` added (3 of the 21 planned rows; 18 to go).
+
+## 2026-12-23: Section 4.11.4 (Shutdown order, one timeout, second signal)
+
+1. `examples/4.11/shutdown-order.mts` holds a standalone cut coordinator (steps in order,
+   one timeout, an `AbortSignal`, a second signal run in a child sent SIGTERM twice);
+   the library coordinator stays with Lab A (4.11.11). The "injected clock" of the plan
+   is an injected timeout (150 ms), not a fake clock. `shutdown-lines-lost.mts` is a
+   two-line shape (a sink 20 ms late), not 4.8.9's 20,000-line measurement.
+2. Differs from plan: the step list is taught in prose, not run against the real
+   `FileStore`; the `Timeout` in the "still active" line is a stand-in for a kept-alive
+   socket (the run holds an interval). The cause of the lost lines is a fit, not proved.
+3. **Glossary**: `graceful shutdown`, `shutdown order`, `shutdown timeout` added.
