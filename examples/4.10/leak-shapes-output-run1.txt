@@ -1,0 +1,22 @@
+$ env -u NODE_OPTIONS node --disable-warning=ExperimentalWarning \
+    examples/4.10/leak-shapes.mts
+shape    variant                 live listeners timeouts warnings
+cache    leaky                  2000         -        0        0
+cache    fixed                    10         -        0        0
+emitter  leaky                  2000      2000        0        1
+emitter  fixed                     0         0        0        0
+timer    leaky                  2000         -     2000        0
+timer    unref                  2000         -        0        0
+timer    fixed                     0         -        0        0
+abort    leaky                  2000      2000        0        0
+abort    fixed                     0         0        0        0
+abort    target                 2000      2000        0        1
+context  leaky                  2000      2000        0        1
+context  badoff                 2000      2000        0        1
+context  fixed                     0         0        0        0
+context  unbound                   0      2000        0        1
+context  timer                  2000         0     2000        0
+context  timer-cleared             0         0        0        0
+context  leaky (no frame)       2000      2000        0        1
+array    leaky                  2000         -        0        0
+array    fixed                    10         -        0        0

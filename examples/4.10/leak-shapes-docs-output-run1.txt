@@ -1,0 +1,14 @@
+$ bash examples/4.10/probe-shapes.sh (docs sentences, ExperimentalWarning)
+events.defaultMaxListeners | By default, a maximum of 10 listeners can be registered
+    for any single event.
+events.defaultMaxListeners | This is not a hard limit.
+events.defaultMaxListeners | defaultMaxListeners has no effect on AbortSignal
+    instances.
+events.defaultMaxListeners | per default AbortSignal instances will not warn.
+events.getEventListeners | This is useful for debugging and diagnostic purposes.
+v8.queryObjects | after a full garbage collection, which can be useful for memory leak
+    regression tests.
+v8.queryObjects | this API does not return raw references to the objects found.
+AsyncLocalStorage.bind | Binds the given function to the current execution context.
+(node:<pid>) ExperimentalWarning: v8.queryObjects()
+    is an experimental feature and might change at any time

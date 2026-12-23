@@ -21,7 +21,16 @@ const span = (xs, sep) => {
   return lo === hi ? num(lo) : `${num(lo)}${sep}${num(hi)}`;
 };
 
+// Read times of leak-shapes-snapshots-samples*.txt: the line after "<shape>:".
+const shapeMs = (keep) => both("leak-shapes-snapshots-samples").flatMap((l, i, all) => {
+  const shape = /^(\w+): child exit/.exec(all[i - 1] ?? "")?.[1];
+  const ms = /files in (\d+) ms/.exec(l)?.[1];
+  return ms !== undefined && shape !== undefined && keep(shape) ? [Number(ms)] : [];
+});
+
 const ranges = {
+  timerReadMs: shapeMs((shape) => shape === "timer"),
+  otherReadMs: shapeMs((shape) => shape !== "timer"),
   limitGap: grab(both("heap-limit-samples"), /minus flag (\d+)/),
   defaultLimit: grab(both("heap-limit-samples"), /no flag: limit (\d+) MiB/),
   scavenges: grab(both("trace-gc-samples"), /Scavenge=(\d+)/),

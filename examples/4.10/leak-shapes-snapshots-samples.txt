@@ -1,0 +1,7 @@
+$ env -u NODE_OPTIONS node examples/4.10/leak-shapes-snapshots.mts --samples
+emitter: child exit status 0
+  read and summarised three files in 760 ms
+timer: child exit status 0
+  read and summarised three files in 26344 ms
+context: child exit status 0
+  read and summarised three files in 714 ms

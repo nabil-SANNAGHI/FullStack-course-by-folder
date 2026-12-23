@@ -10500,3 +10500,15 @@ Decisions:
   the plan were not re-quoted.
 - Not run (said or left out): DevTools views, `detachedness`, the weak-edge-counted,
   string-leak and no-warm-up what-ifs (word budget; 4.10.12 may take one).
+
+## 2026-12-23: Section 4.10.8 (leak shapes)
+
+- The harness is `examples/4.10/leak-shapes-lib.mts` (six handlers, variants `leaky`,
+  `fixed` and trap variants) and `leak-shapes.mts` (one child per row); Section 4.10.12's
+  lab ships the tested fixture in acme-orders.
+- The three-snapshot runs use 200 requests per step: the 4.10.7 reader took 19.7 to
+  23.3 s (samples) to summarise three timer snapshots and under a second for the other
+  shapes; the cause was not investigated (the reader's file was not changed).
+- Retainer paths are not printed here: the emitter's varied between two runs, the
+  context shape's ran through the tick queue; the grown constructor names are diffed.
+- A leak test asserts the live count from `queryObjects`, never `heapUsed` (Lab B).

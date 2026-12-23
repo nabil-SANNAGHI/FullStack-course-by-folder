@@ -1,0 +1,15 @@
+$ env -u NODE_OPTIONS node examples/4.10/leak-shapes-snapshots.mts
+emitter: child exit status 0
+  grew twice: Tracked: 200 -> 400 -> 600
+  grew twice: onTick (closure): 200 -> 400 -> 600
+timer: child exit status 0
+  grew twice: (closure): 1544 -> 1744 -> 1944
+  grew twice: Timeout: 200 -> 400 -> 600
+  grew twice: Tracked: 200 -> 400 -> 600
+context: child exit status 0
+  grew twice: AsyncContextFrame: 201 -> 401 -> 601
+  grew twice: AsyncResource: 201 -> 401 -> 601
+  grew twice: Object: 1028 -> 1228 -> 1428
+  grew twice: Tracked: 200 -> 400 -> 600
+  grew twice: bound (closure): 200 -> 400 -> 600
+  grew twice: fn (closure): 203 -> 403 -> 603
