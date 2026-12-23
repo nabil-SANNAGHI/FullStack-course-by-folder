@@ -675,6 +675,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 4.9.15 Interview questions and self-check quiz (interview) -> 4.9.15-interview-quiz.md
   - 4.9.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.9.16-summary-answer-key.md
 - 4.10 Diagnostics: Profiling, Heap Snapshots & Memory Leaks
+  - 4.10.1 Why this matters, objectives and prerequisites -> 4.10.01-why-this-matters.md
+  - 4.10.2 The memory of a process: RSS, heap, external and the limit (core) -> 4.10.02-memory-model.md
+  - 4.10.3 The garbage collector as seen from outside (core) -> 4.10.03-gc-visible.md
+  - 4.10.4 CPU profiles: capture, then read (core) -> 4.10.04-cpu-profiles.md
+  - 4.10.5 Timing a hot path: marks, `timerify` and a channel (core) -> 4.10.05-timing-hot-paths.md
+  - 4.10.6 Heap snapshots: capture and what it costs (core) -> 4.10.06-heap-snapshots.md
+  - 4.10.7 Reading a heap snapshot: sizes, retainers, three snapshots (core) -> 4.10.07-reading-snapshots.md
+  - 4.10.8 Six leak shapes, measured and fixed (core) -> 4.10.08-leak-shapes.md
+  - 4.10.9 What is not a fix: `WeakRef`, finalizers and a bigger heap (core) -> 4.10.09-not-a-fix.md
+  - 4.10.10 Diagnosing a live process safely: the decision (core) -> 4.10.10-production-diagnostics.md
+  - 4.10.11 Guided lab A: a guarded diagnostics endpoint (guided lab) -> 4.10.11-lab-diag-endpoint.md
+  - 4.10.12 Guided lab B: the summariser, a leaky fixture and a leak hunt (guided lab) -> 4.10.12-lab-leak-hunt.md
+  - 4.10.13 Common mistakes and debugging clinic (debugging clinic) -> 4.10.13-common-mistakes.md
+  - 4.10.14 Exercises (exercises) -> 4.10.14-exercises.md
+  - 4.10.15 Interview questions and self-check quiz (interview) -> 4.10.15-interview-quiz.md
+  - 4.10.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 4.10.16-summary-answer-key.md
 - 4.11 Graceful Shutdown, Health Checks & Running in Containers
 
 ## Part 05 — Express & NestJS (book/05-express-nestjs/)

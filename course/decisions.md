@@ -10343,3 +10343,64 @@ Decisions:
 - **Words:** chapter prose cut back with the review's optional cuts plus a shorter
   checklist (dropped from 4.9.16) and tighter fixes; see the word count in progress.md.
 
+
+## Chapter 4.10 plan (2026-12-23)
+
+Plan: `course/plans/chapter-4.10.md` (approved automatically, the author's delegation).
+Decisions:
+
+1. Section list: 16 sections (why; the memory of a process; the garbage collector as seen from
+   outside; CPU profiles; timing a hot path; heap snapshots (capture and cost); reading a heap
+   snapshot; six leak shapes; what is not a fix; diagnosing a live process safely (the decision);
+   lab A; lab B; clinic; exercises; interview and quiz; summary and key). Nine core sections.
+   Budget **5,990** prose words (Part plan 6,400); the answer-key prose is planned at **1,400**
+   (the 4.9 key planned 1,050 and ran 1,494; if it would pass 1,600 the writer reports). **All
+   sixteen sections are generated from templates** with 4.9's scripts (`build-section.mjs`,
+   `build-key.mjs`, `check-blocks.mjs`, `samples.mjs`) copied into `examples/4.10/`.
+2. **No Chrome DevTools**: no browser session is used (the Part plan's open question). Every
+   `.cpuprofile` and `.heapsnapshot` is read by a script, and the book says "not run" wherever
+   DevTools would show the same numbers; the reader script's dominator and size rules are
+   **this book's approximation**, not DevTools' (the source is on a blocked host).
+3. Deviations from the Part plan: the leaky route is a **test fixture** (`server/test/fixtures/
+   leaky-handlers.mts`, six shapes with fixed twins, proven by six tests that fail on the leak),
+   not `examples/4.10/`; the fix is a **12-line bounded map**, not the core `LruCache`, because no
+   server code caches anything and **the core does not export `LruCache`**; `request-timing.mts` is
+   dropped (a mark per request is the leak 4.10.5 and the clinic teach; the `diagnostics_channel`
+   subscription is exercise 6); `diag.mts` is split into `diag-config`, `memory-sampler`,
+   `snapshot-trigger`, `diag-server`.
+4. **A second config schema, `loadDiagConfig`, and no edit of `config.mts`**: `config.test.mts`
+   `deepEqual`s the whole `loadConfig` result, so new keys in `configSchema` would break a
+   closed 4.8 test (and 4.8.3 prints the file). The same pattern and the same `ConfigError` are
+   reused; the seven-line `limit` helper is duplicated and the duplication is named as a cost.
+5. **No edit of `http-server.mts`, `serve.mts` or `worker-main.mts`**: the diagnostics endpoint
+   is a **separate `http.Server` on `127.0.0.1`**, off by default (`DIAG_ENABLED`), started by a
+   new `bin/serve-diag.mts` that calls 4.9's `startWorker`; token-guarded in constant time; its
+   snapshot trigger refuses when `heapUsed` is above `SNAPSHOT_MAX_HEAP_MB` (the capture needs
+   about twice the heap) and when called again inside `SNAPSHOT_MIN_INTERVAL_MS`; files mode 0600
+   in a mode 0700 folder with a fixed name pattern. It is per process: not wired into a cluster
+   (a worker would bind the same port); a cluster is diagnosed by signalling one worker's pid.
+6. **A leak test counts live objects with `v8.queryObjects` and asserts a bound; it never reads
+   `heapUsed` or `rss`**; the leaky variant is asserted to leak and the fixed one not, so
+   reverting a fix fails a test.
+7. Test counts: baseline **476 and 170** (re-run 2026-12-23 in the real tree, git clean);
+   Lab A +17 = **493** (187); Lab B +16 = **509** (203). **Targets, not results**: no lab file was
+   written in the plan (only the two readers and the leak harness were probed); the writers report
+   the real counts.
+8. Ports: **3685 to 3688 reserved** (all answered `000` to `curl` on 2026-12-23); only 3685 (the
+   leaky app) and 3686 (the endpoint) are opened, by Lab B's demo; the endpoint's default port is
+   **3672**; every other server listens on port 0.
+9. Measurements: only shapes are claimed (a snapshot blocks the loop and raises the RSS well above
+   the heap; the floor rises for a leak and not for its fix); GC counts, pauses, snapshot seconds,
+   peak RSS and profile sample counts are samples from one saved run; the **overhead of a profile
+   or a report is not measured and not claimed**.
+10. Snapshots, profiles and reports are **never saved in the repository** (only printed
+    summaries); they hold data: fake secrets only; a probe that searches an artifact for a secret
+    does not contain the secret as a literal in its own command line (the plan's first attempt did).
+11. Closed promises 4.10 must keep (from 4.1.9, 4.1.11, 4.3.6, 4.5.3, 4.6.4, 4.6.10, 4.7.16, 1.9.3,
+    1.9.8, 1.9.10, 4.9.16): `getEventListeners`, `--trace-warnings`, `process.getActiveResourcesInfo()`,
+    a slow-handler profile, the `LoopProbe` served by an endpoint, secrets in a snapshot, the
+    two-snapshot comparison (the book says **three**, and why). `diagnostics_channel` is the 4.6.9
+    row and is relied on, not redefined; `queryObjects` is the 1.9.3 row.
+12. Glossary: **31 rows planned** (29 if the sampler and the trigger merge into the endpoint
+    row); no existing row is edited. **"Detached object" is defined as a browser notion** with the
+    measured Node.js fact (`detachedness` 0 for all nodes of the probed snapshot).
