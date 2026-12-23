@@ -10404,3 +10404,15 @@ Decisions:
 12. Glossary: **31 rows planned** (29 if the sampler and the trigger merge into the endpoint
     row); no existing row is edited. **"Detached object" is defined as a browser notion** with the
     measured Node.js fact (`detachedness` 0 for all nodes of the probed snapshot).
+
+## Section 4.10.1 (2026-12-23)
+
+- `examples/4.10/samples.mjs` tests `process.argv[1]` against its own path instead of
+  `import.meta.main` (Stability 1; the 4.10 plan forbids copying it before a callout
+  exists). It starts with no ranges: each section that quotes a varying number adds its
+  extraction (`both` and `grab` are exported for that).
+- Plan versus run: `v8.startHeapProfile`'s docs entry carries no stability value in the
+  v26.x JSON (the plan said Stability 1). Sections 4.10.6 onward say "added v26.1.0" and
+  do not claim a stability value for it; `v8.setHeapProfileNearHeapLimit` is Stability 1.
+- The 4.10.1 version box keeps only tool versions and `v8.startCpuProfile` (150-word
+  target); the remaining version facts are in the `course/versions.md` block.

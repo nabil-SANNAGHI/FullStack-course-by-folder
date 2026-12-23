@@ -1,0 +1,39 @@
+// file: examples/4.10/samples.mjs
+// The ranges that the prose of Chapter 4.10 quotes where a number varies by machine or
+// timing, computed from the saved sample files (each with its -run1 twin), so that the
+// figures cannot drift from the samples. A template writes {{name}} ("97-98") or
+// {{name:to}} ("97 to 98"); build-section.mjs and build-key.mjs call `fill`, which fails
+// on an unknown name. No sample file exists yet: a section that needs a range adds
+// its extraction below, as Chapter 4.9's samples.mjs did.
+// Usage (repository root): node examples/4.10/samples.mjs   (prints every range)
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+export const both = (base) =>
+  [`${base}.txt`, `${base}-run1.txt`]
+    .map((f) => readFileSync(`examples/4.10/${f}`, "utf8")).join("\n").split("\n");
+export const grab = (lines, re) => lines.map((l) => re.exec(l)?.[1])
+  .filter((x) => x !== undefined).map(Number);
+const num = (n) => n.toLocaleString("en-US");
+const span = (xs, sep) => {
+  if (xs.length === 0) throw new Error("no samples");
+  const lo = Math.min(...xs);
+  const hi = Math.max(...xs);
+  return lo === hi ? num(lo) : `${num(lo)}${sep}${num(hi)}`;
+};
+
+const ranges = {};
+
+export function fill(text) {
+  return text.replace(/\{\{(\w+)(:to)?\}\}/g, (_, name, to) => {
+    if (!(name in ranges)) throw new Error(`unknown sample range {{${name}}}`);
+    return span(ranges[name], to ? " to " : "-");
+  });
+}
+
+// Not `import.meta.main` (Stability 1, Section 4.9.12): compare the entry path.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  for (const name of Object.keys(ranges)) {
+    console.log(`${name}: ${span(ranges[name], "-")} (${ranges[name].length} samples)`);
+  }
+}

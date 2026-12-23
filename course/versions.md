@@ -427,3 +427,42 @@ Docs rows re-read 2026-12-22 from the full v26.x `.json` pages (`child_process`,
 Taken from the chapter plan, not re-read by the 4.9.1 writer (the sections that teach
 them re-read before quoting): `net.BoundSocket` can be sent v26.10.0, the libuv
 `uv_available_parallelism` page (blocked by the egress proxy), Node.js 26.15.1 behaviour.
+
+## Runtime facts checked locally (Chapter 4.10, 2026-12-23, Node.js 26.14.0)
+
+Run by `examples/4.10/probe-versions.sh` (two runs, identical; Linux x86_64, uid 0):
+`node -v` v26.14.0, typescript 6.0.3, `@types/node` 26.6.6, tsx 4.23.15 (`npm test`
+only), `nproc` 4, `process.platform` `linux`, `typeof require("node:v8").startCpuProfile`
+`function`. `@types/node` 26.6.6 mentions `startCpuProfile` twice in `v8.d.ts`. The sandbox
+sets `NODE_OPTIONS=--use-openssl-ca --max-old-space-size=8192`: probes that measure memory
+run under `env -u NODE_OPTIONS`. `clinic` 13.0.0, `0x` 6.0.0 and Chrome DevTools are the
+Part plan's rows: considered, not used, nothing installed.
+
+Docs rows re-read 2026-12-23 from the v26.x `.json` pages (`v8`, `inspector`, `cli`,
+`perf_hooks`, `process`, `report`) by `examples/4.10/probe-docs.sh` (two runs,
+identical):
+
+- `v8.startCpuProfile` added v25.0.0 and v24.12.0. `v8.startHeapProfile` added v26.1.0
+  (the entry carries no stability value in the JSON; the chapter plan's "Stability 1" did
+  not reproduce here). `v8.setHeapProfileNearHeapLimit` added v26.9.0, Stability 1.
+- `v8.setHeapSnapshotNearHeapLimit` added v18.10.0 and v16.18.0, stable v24.0.0 and
+  v22.17.0. `v8.queryObjects` added v22.0.0 and v20.13.0, no longer experimental v25.4.0
+  and v24.13.1 (1.9.3: it still warns on 26.14.0). `v8.GCProfiler` added v19.6.0 and
+  v18.15.0.
+- `inspector` is Stability 2; its Promises API (`node:inspector/promises`) is Stability
+  1 (added v19.0.0).
+- `--heapsnapshot-near-heap-limit` added v15.1.0 and v14.18.0, no longer experimental
+  v25.4.0, v24.13.1 and v22.22.1. `--heapsnapshot-signal` added v12.0.0.
+  `--report-exclude-env` added v23.3.0 and v22.13.0. `--disable-sigusr1` added v23.7.0
+  and v22.14.0, no longer experimental v24.8.0 and v22.20.0. `--process-timeout` and
+  `--report-on-process-timeout` added v26.11.0, Stability 1.1.
+  `--max-old-space-size-percentage` has no version in the docs entry.
+- `performance.timerify` added v8.5.0; the `perf_hooks.timerify` alias v25.2.0 and
+  v24.12.0. `process.getActiveResourcesInfo()` added v17.3.0 and v16.14.0, stable v24.0.0
+  and v22.16.0. `process.availableMemory()` added v22.0.0 and v20.13.0, stable v24.0.0
+  and v22.16.0. The diagnostic report page is Stability 2.
+
+Taken from the chapter plan, not re-read by the 4.10.1 writer (the sections that teach
+them re-read before quoting): `process.memoryUsage.rss()` v15.6.0, `--cpu-prof` and
+`--heap-prof` stability versions, `diagnostics_channel.tracingChannel` stable v26.8.0,
+report version 5, the heap snapshot schema being undocumented, Node.js 26.15.1 behaviour.
