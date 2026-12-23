@@ -1,0 +1,6 @@
+$ env -u NODE_OPTIONS node examples/4.10/cluster-signal.mts
+signalled the first worker; a file appeared: true
+files: 1
+pid in the name is the first worker's: true
+... the second worker's: false
+... the primary's: false

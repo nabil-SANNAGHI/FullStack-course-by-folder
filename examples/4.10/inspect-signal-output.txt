@@ -1,0 +1,10 @@
+$ node examples/4.10/inspect-signal.mts
+before the signal: stderr is ""
+flagless child, after SIGUSR1: listening line seen true
+  Debugger listening on ws://127.0.0.1:<port>/<id>
+  host 127.0.0.1, port is the docs default 9229: true
+GET /json/list: 1 entry, 9 keys:
+  description, devtoolsFrontendUrl, devtoolsFrontendUrlCompat, faviconUrl,
+  id, title, type, url, webSocketDebuggerUrl
+  still running: true
+--disable-sigusr1 child, 3 s after SIGUSR1: still running true, "ws://" in stderr false

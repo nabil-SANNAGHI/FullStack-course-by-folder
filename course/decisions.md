@@ -10522,3 +10522,15 @@ Decisions:
   diffed.
 - The weak-cache table is a sample file: after one collection one record stayed alive
   in both runs; the cause was not investigated.
+
+## 2026-12-23: Section 4.10.10 (diagnosing a live process)
+
+- The decision table is by tool (memory sample, report, CPU profile, snapshot by signal,
+  near-limit snapshot, inspector) against loop and memory cost, secrets and a verdict, not
+  by symptom as the chapter plan drew it. Cells say "not measured" or "not run" where no
+  run or docs sentence backs them; the verdict column is labelled a judgement.
+- A diagnostic report file was mode 644 here, a snapshot's 600; the cause (umask) is an
+  inference, not run.
+- `--heapsnapshot-signal` reached a cluster worker: a signal to one worker's pid wrote one
+  file with that pid. The report's own signal flags and `--report-on-fatalerror` are named
+  from the docs, not run.

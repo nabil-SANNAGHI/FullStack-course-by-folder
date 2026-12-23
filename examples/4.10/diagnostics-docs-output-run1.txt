@@ -1,0 +1,20 @@
+$ bash examples/4.10/probe-diagnostics.sh (docs sentences)
+report page | Stability 2: Stable
+report page | The report is intended for development, test, and production use, to
+    capture and preserve information for problem determination.
+--report-exclude-env | When --report-exclude-env is passed the diagnostic report
+    generated will not contain the environmentVariables data.
+--report-exclude-env | added ["v23.3.0","v22.13.0"]
+--report-signal | Default signal is SIGUSR2.
+--report-on-fatalerror | Enables the report to be triggered on fatal errors (internal
+    errors within the Node.js runtime such as out of memory) that lead to termination
+    of the application.
+--disable-sigusr1 | Disable the ability of starting a debugging session by sending a
+    SIGUSR1 signal to the process.
+--disable-sigusr1 | added ["v23.7.0","v22.14.0"]
+--inspect | Activate inspector on host:port. Default is 127.0.0.1:9229
+inspector warning | Binding the inspector to a public IP (including 0.0.0.0) with an
+    open port is insecure, as it allows external hosts to connect to the inspector and
+    perform a remote code execution attack.
+process signal events | 'SIGUSR1' is reserved by Node.js to start the debugger. It's
+    possible to install a listener but doing so might interfere with the debugger.
