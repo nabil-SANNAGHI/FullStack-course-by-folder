@@ -1,0 +1,10 @@
+$ cd acme-orders && npm test
+ℹ tests 545
+ℹ pass 545
+ℹ fail 0
+$ cd acme-orders && npm run typecheck; echo $?
+0
+$ cd acme-orders && node --test server/test/
+ℹ tests 239
+ℹ pass 239
+ℹ fail 0

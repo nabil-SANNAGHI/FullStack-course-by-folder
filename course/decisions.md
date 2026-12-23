@@ -10950,3 +10950,54 @@ Decisions:
    yet; the 8 s longest request is an assumption. The script takes the grace and preStop
    numbers from the YAML via `yq`; Lab B's test is what ties YAML to real config.
 4. No Docker demo: the plan's entry has none (4.11.7 ran `docker stop -t`).
+
+2026-12-23 (Section 4.11.11, Guided lab A: the shutdown coordinator, the drain and the probes)
+
+1. Config defaults: `SHUTDOWN_TIMEOUT_MS` 10 000 (1 to 600 000) and `READINESS_GRACE_MS`
+   5 000 (0 to 120 000), the two inputs 4.11.10's `nested-timeouts.mts` used. The chapter
+   plan's default for the grace was 0 ("Kubernetes-style setups set 5 000"); 5 000 was
+   chosen so that the printed defaults and 4.11.10's arithmetic agree. Consequence
+   (tested): a short `SHUTDOWN_TIMEOUT_MS` alone (3 000) is refused naming
+   `READINESS_GRACE_MS`, because the default grace no longer fits under it. The deadline
+   covers the grace step (4.11.4: one clock), so 4.11.10's sum rule is conservative.
+2. The rule grace < timeout is checked after the zod parse, not with `.refine()`: zod
+   4.6.7 ran the refine after a field had failed and added a second, wrong variable name
+   (examples/4.11/zod-refine-order.mts, two runs identical). Deviation from the plan's
+   "refine".
+3. API differences from the plan, none breaking: `drainServer` has no `now?` (the
+   coordinator times steps itself) and takes a `Drainable` (a `Pick` of `Server`) so a
+   stub can test a failing `close`; `createHealth({ checkTimeoutMs })` replaces the
+   clock argument (a hanging readiness check must not hang the probe; default 1 s);
+   `createShutdown` adds `now?`; the timer is `{ unref, clear }`. `/startupz` is dropped:
+   4.11.10's YAML startup probe reuses `/livez`. HEAD answers send the GET body to
+   `res.end` and rely on Node sending none (a test shows it; an earlier explicit HEAD
+   branch was an equivalent mutant and was removed).
+4. Tests: 26 against the plan's 21 (config 3, drain 8, probes 6, coordinator 6, spawn 3);
+   `npm test` 545 (plan 540), `node --test server/test/` 239 (plan 234). Extra tests came
+   from unsaved exploratory mutant runs whose survivors were real gaps: a drain forced
+   by both the signal and the timer; an abort after the drain finished (the listener was
+   left on the signal); the HEAD `content-length`; the 405 body; a `Timeout` left behind
+   by a passing check; a request target `new URL` refuses (`//[`) reaching the order
+   server's 400 (a removed `try` would crash the wrapper: no operator class deletes a
+   `try`, so this one is by reading, then checked once by hand); `/readyz` 200 before the
+   signal (the fake timer also stopped firing after `clear()`, as a real one does).
+5. The fixture `graceful-fixture.mts` reads `PORT` (default 0); only the demo sets it
+   (3689). Fixture steps: not ready (+ grace), drain, store; Lab B's `startApp` is the
+   real wiring. README: one line naming the Lab A modules and the two variables (the
+   plan's line names `serve-prod.mts`, Lab B's; Lab B extends this line).
+6. Mutants: `examples/4.11/mutate.mjs` lexes the five files and emits 256 candidates by
+   operator class (relational, equality, logical, assignment, optional chain, negation,
+   boolean, await, number +-1, string, condition true/false, return, statement
+   deleted, statements swapped); 39 skipped (21 in a type position, 18 do not parse),
+   217 run one at a time in a scratch copy; the module's test file first, the spawn
+   tests only for survivors; 20 s limit per run (plan: 60) so 34 hung runs stay
+   affordable; two full runs had identical verdicts. 19 survivors, each with a reason
+   (`lab-a-mutant-reasons.tsv`; the report prints NO REASON GIVEN for a missing one).
+   Known limit: the generator has no operator that deletes a `try` or a whole block.
+7. Equivalent or constant survivors kept, not "fixed": `closeIdleConnections()` after
+   `close()` (the docs say `close()` already closes idle connections), REAP_MS 25 +-1,
+   the 1 s default check budget +-1, `Promise<false>` (a type argument the generator
+   mutates inside a function body), two `""` initial values, `{ once: true }`.
+8. Open for Lab B and the chapter review: a stuck step that holds nothing alive lets the
+   process end without `exit` being called (the deadline timer is `unref`'d, as the plan
+   says); `startApp` should keep a ref'd handle during shutdown or call `exit` itself.

@@ -1,0 +1,89 @@
+$ bash examples/4.11/probe-lab-a-mutants.sh
+baseline in the scratch copy: ℹ pass 26 ℹ fail 0  processes left: 0
+generated 256: skipped 39 (21 type position: no runtime effect, 18 does not parse)
+run 217: killed by the module's tests 149, killed only by the spawn tests 15, hung 34,
+    survived 19
+runs that left a process behind (killed by pid): 1 (graceful-fixture.mts:58 hung)
+by class (run: killed + hung / survived):
+  assignment         1    1 / 0
+  await              9    9 / 0
+  boolean            9    7 / 2
+  condition          28   28 / 0
+  equality           13   13 / 0
+  logical            4    4 / 0
+  negation           2    2 / 0
+  number             39   33 / 6
+  optional chain     3    3 / 0
+  relational         4    4 / 0
+  return             14   13 / 1
+  statement deleted  35   34 / 1
+  statements swapped 6    3 / 3
+  string             50   44 / 6
+by file:
+  drain.mts                29   24 / 5
+  graceful-fixture.mts     23   18 / 5
+  probes.mts               93   86 / 7
+  shutdown-config.mts      22   22 / 0
+  shutdown.mts             50   48 / 2
+hung (still running at the 20 s limit, ended by timeout): exit 124 x 34; 137 would
+    mean the -k kill was needed
+survivors (19), file:line, class, change, reason:
+  drain.mts:23 number: 25 => 24
+      REAP_MS, the period of the idle reaper: 24 and 26 ms differ by a duration,
+      and no test asserts one
+  drain.mts:23 number: 25 => 26
+      REAP_MS, the period of the idle reaper: 24 and 26 ms differ by a duration,
+      and no test asserts one
+  drain.mts:48 statements swapped: clearInterval(reap); => clearTimeout(deadline);
+      equivalent: two independent clears in either order
+  drain.mts:49 statements swapped: clearTimeout(deadline); =>
+      signal?.removeEventListener("abort", force);
+      equivalent: two independent clean-up calls in either order
+  drain.mts:60 statement deleted: server.closeIdleConnections(); => (deleted)
+      equivalent for a real server: close() already closes idle connections (the
+      docs sentence of Section 4.11.3); a stub could count the call, which would
+      test the code, not the behaviour
+  probes.mts:30 boolean: false => true
+      the type argument of Promise<false>: types are erased before the code runs
+  probes.mts:36 return: return false => return
+      equivalent: undefined is falsy and the only reader tests !result
+  probes.mts:43 number: 1_000 => 1001
+      the default budget of one check (1 s): the tests pass their own, and 999
+      against 1 001 ms is a duration
+  probes.mts:43 number: 1_000 => 999
+      the default budget of one check (1 s): the tests pass their own, and 999
+      against 1 001 ms is a duration
+  probes.mts:88 string: "" => "X"
+      equivalent: the starting value is replaced by the parsed path, and if
+      parsing fails both values mean "not a probe"
+  probes.mts:90 string: "/" => "/X"
+      equivalent: req.url is a string for every request a server receives, so
+      the fallback never runs
+  probes.mts:90 string: "http://localhost" => "http://localhostX"
+      equivalent: the base only completes a relative target, and its host never
+      reaches the path
+  shutdown.mts:52 boolean: true => false
+      equivalent: an AbortSignal fires abort once, so the listener runs once
+      with or without { once: true }
+  shutdown.mts:54 string: "" => "X"
+      equivalent: running is set when the first step starts, before any timer
+      can fire; with no steps nothing can be forced
+  graceful-fixture.mts:19 string: "" => "X"
+      the default folder of a fixture whose every user (the tests, the demo)
+      sets DATA_DIR
+  graceful-fixture.mts:24 number: 60_000 => 59999
+      the keep-alive of 60 s only has to be long; 60 s against 59.999 s is a
+      duration
+  graceful-fixture.mts:24 number: 60_000 => 60001
+      the keep-alive of 60 s only has to be long; 60 s against 60.001 s is a
+      duration
+  graceful-fixture.mts:56 string: "PORT" => "PORTX"
+      demo-only: no test sets PORT; the demo asks for 3689 and would not find
+      the app
+  graceful-fixture.mts:57 statements swapped: health.markReady(); =>
+      process.stdout.write(`${JSON.stringify({ port })}\n`);
+      equivalent: two consecutive synchronous statements; nothing is served
+      between them
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

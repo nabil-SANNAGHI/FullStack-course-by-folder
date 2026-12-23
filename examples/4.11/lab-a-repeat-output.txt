@@ -1,0 +1,14 @@
+$ cd acme-orders && for i in $(seq 1 10); do node --test \
+    server/test/shutdown-config.test.mts server/test/drain.test.mts \
+    server/test/probes.test.mts server/test/shutdown.test.mts \
+    server/test/shutdown-signal.test.mts; done
+run 1: pass 26 fail 0
+run 2: pass 26 fail 0
+run 3: pass 26 fail 0
+run 4: pass 26 fail 0
+run 5: pass 26 fail 0
+run 6: pass 26 fail 0
+run 7: pass 26 fail 0
+run 8: pass 26 fail 0
+run 9: pass 26 fail 0
+run 10: pass 26 fail 0
