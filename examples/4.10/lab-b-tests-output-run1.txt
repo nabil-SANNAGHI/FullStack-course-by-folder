@@ -1,0 +1,22 @@
+$ cd acme-orders && node --test server/test/heap-summary.test.mts \
+    server/test/cpu-summary.test.mts server/test/diag-summary-cli.test.mts \
+    server/test/leaky-handlers.test.mts
+✔ a parent's total holds its child's time; a recursive call counts once
+✔ time is weighted by the gaps, not by the number of samples
+✔ folded stacks name each path once; a function under two parents sums
+✔ a tiny file gives a table and exit 0; bad arguments give usage and exit 2
+✔ rows count objects and add their own sizes, string text never shown
+✔ retained sizes follow dominators: a diamond, nesting, a random graph
+✔ a weak or shortcut edge does not keep its target alive
+✔ the diff lists a name only when its count grew in both steps
+✔ a real snapshot of this process lists 300 live QuoteRecords
+✔ a layout it does not know is refused by name
+✔ cache: the leaky handler keeps every record, the fixed one does not
+✔ emitter: the leaky handler keeps every record, the fixed one does not
+✔ timer: the leaky handler keeps every record, the fixed one does not
+✔ abort: the leaky handler keeps every record, the fixed one does not
+✔ context: the leaky handler keeps every record, the fixed one does not
+✔ array: the leaky handler keeps every record, the fixed one does not
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0

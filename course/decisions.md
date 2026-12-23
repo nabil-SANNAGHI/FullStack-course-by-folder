@@ -10588,3 +10588,46 @@ Decisions:
   not enabled), all free-checked with curl before the run.
 - Glossary: three rows (`guarded diagnostics endpoint`, `memory sampler`, `snapshot
   trigger`), not merged.
+
+## 2026-12-23: Section 4.10.12 (Lab B: the summariser, a leaky fixture and a leak hunt)
+
+- The 4.10.7 reader's dominator loop made one pass per timer (200 timers: 200 passes;
+  600: 600; the cache shape: 5), so it was quadratic: 600 timers took about 10 s. The
+  lab reader uses Lengauer and Tarjan's algorithm (simple version, iterative DFS and
+  path compression). 600 timers: about 145 ms. Equal counts and shallow sizes on 8,146
+  rows. That timers form a chain is an inference, not run. The 4.10.8 finding is fixed
+  in the lab reader; the 4.10.7 file is not edited (earlier files are read-only).
+- A nested object of one name is counted once in its row's retained size (the 4.10.7
+  reader counted it twice).
+- `diffSnapshots` takes three row lists (summaries), not snapshots, and a `minStep`;
+  the command gained `--min N` because JIT rows (`(code)`, `system / ...`) grow by about
+  110 per step even in the fixed variant. The demo uses 500-request bursts and
+  `--min 400`.
+- `parseProfile` and `readProfile` were added; the command exits 1 for an unreadable
+  file or an unknown layout (one line on stderr), 2 for bad arguments (usage).
+- The fixture makes one record per case (`make()`): a record shared by the cases is
+  captured by every closure of the function scope, so even a callback that never names
+  it would keep it alive (found by a surviving mutant). `handle` returns the request id
+  it read from the real context; `keptIds`, `listenerCount` and `reset` are exported;
+  `QuoteRecord` takes a request id.
+- Leak tests assert exact fixed counts (10 for the bounded shapes, 0 otherwise), not
+  "at most", and watch for `MaxListenersExceededWarning`.
+- The demo prints only deterministic rows; generic rows (varying by +-1) go to the
+  samples file. Ports 3685 and 3686, free-checked with curl. A snapshot rate limit of
+  2 s makes the demo sleep 2.5 s between bursts.
+- `examples/4.10/lab-b-reader-speed.mts` added (old reader with a pass counter against
+  the lab reader).
+- Counts: 16 new tests (6 + 3 + 1 + 6); `npm test` 509 and `node --test server/test/`
+  203 as planned (see progress.md for the saved run).
+- No README edit for Lab B. The `queryObjects` ExperimentalWarning on 26.14.0 is
+  already covered in Section 4.10.8.
+- Glossary: two rows (`heap summary (summariseSnapshot)`, `leak test (live count)`).
+- Saved mutant outputs: the final echo line was shortened after the two identical runs
+  (to keep the printed block within 90 columns) and the same edit made to both saved
+  outputs; no verdict changed. The reader-speed example was re-run twice after its
+  message was shortened for the same reason.
+- Survivors (41 of 245): 16 in the lab files and tests, each with a printed reason
+  (equivalent: `clearTimeout` clearing an interval, the in-checks before `typeof`,
+  the unknown-option check; unmeasured: time-only changes, record size; test
+  cleanups that cannot assert themselves), and 25 in the demo-only server, 15 of them
+  caught by the demo. "Bucket not emptied" is not proven equivalent.

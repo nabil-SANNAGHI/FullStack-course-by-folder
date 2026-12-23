@@ -1,0 +1,28 @@
+$ bash examples/4.10/lab-b-demo.sh
+== the leaky variant
+burst 1: "failed":0
+POST /debug/heapsnapshot -> 201 {"file":"heap-<ms>.heapsnapshot"}
+POST /debug/heapsnapshot -> 429 {"error":{"code":"too-soon"}}
+burst 2: "failed":0
+POST /debug/heapsnapshot -> 201 {"file":"heap-<ms>.heapsnapshot"}
+burst 3: "failed":0
+POST /debug/heapsnapshot -> 201 {"file":"heap-<ms>.heapsnapshot"}
+snapshot files: 3, modes 600 700 
+$ cd acme-orders && node server/bin/diag-summary.mts diff A B C --min 400
+grew in both steps                         first  second   third
+QuoteRecord                                  500    1000    1500
+token in the log: 0 lines of 6, diagnostics access lines: 4
+== the fixed variant
+burst 1: "failed":0
+POST /debug/heapsnapshot -> 201 {"file":"heap-<ms>.heapsnapshot"}
+POST /debug/heapsnapshot -> 429 {"error":{"code":"too-soon"}}
+burst 2: "failed":0
+POST /debug/heapsnapshot -> 201 {"file":"heap-<ms>.heapsnapshot"}
+burst 3: "failed":0
+POST /debug/heapsnapshot -> 201 {"file":"heap-<ms>.heapsnapshot"}
+snapshot files: 3, modes 600 700 
+$ cd acme-orders && node server/bin/diag-summary.mts diff A B C --min 400
+grew in both steps                         first  second   third
+(nothing grew in both steps)
+token in the log: 0 lines of 6, diagnostics access lines: 4
+left in <tmp> before cleanup: body fixed fixed.log leaky leaky.log 

@@ -1,0 +1,5 @@
+$ env -u NODE_OPTIONS node --disable-warning=ExperimentalWarning \
+    examples/4.10/lab-b-reader-speed.mts
+cache 600: child exit 0, old passes 5, same counts and shallow sizes: true
+timer 200: child exit 0, old passes 200, same counts and shallow sizes: true
+timer 600: child exit 0, old passes 600, same counts and shallow sizes: true

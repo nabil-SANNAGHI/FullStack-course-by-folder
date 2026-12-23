@@ -1,0 +1,4 @@
+$ pgrep -fc for the lab processes; find the snapshot files in the repository
+processes left: 0
+snapshot files in the repository: 0
+files in examples/4.10 named tmp or raw: 0

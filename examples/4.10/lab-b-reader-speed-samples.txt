@@ -1,0 +1,5 @@
+$ env -u NODE_OPTIONS node --disable-warning=ExperimentalWarning \
+    examples/4.10/lab-b-reader-speed.mts   # only the lines that vary
+sample: cache 600: old 215 ms, lab 158 ms
+sample: timer 200: old 2235 ms, lab 124 ms
+sample: timer 600: old 10766 ms, lab 197 ms
