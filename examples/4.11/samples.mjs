@@ -39,6 +39,7 @@ const ranges = {
   labStopMs: grab(both("lab-b-demo-samples"), /^stop with handler (\d+) ms/),
   labOldMs: grab(both("lab-b-demo-samples"), /^stop serve\.mts (\d+) ms/),
   labInitMs: grab(both("lab-b-demo-samples"), /^stop serve\.mts, --init (\d+) ms/),
+  stallStreak: grab(both("clinic-stall-samples"), /^timeout +200 ms: worst streak (\d+)/),
 };
 
 export function fill(text) {

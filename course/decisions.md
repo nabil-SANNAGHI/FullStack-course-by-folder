@@ -11076,3 +11076,11 @@ Decisions:
     README: Lab A's line extended (names `serve-prod.mts`, `HOST`, the exit codes, the
     two container files). No `start:prod` script (a one-line command in the README
     suffices). Prose 363 words (target 370).
+
+## 2026-12-23 Section 4.11.13 (clinic)
+
+- Cases 1 to 3 reuse saved Docker and probe runs; only case 4 is a new run. The plan's
+  case 4 ("a health check that triggers a snapshot") became `clinic-probe-stall.mts`:
+  a probe timeout of 500 ms gave a streak of 3 in one run and not in the next, so 200 ms
+  (streak 6-7) was pinned. The checklist table has two rows (word budget); no glossary
+  terms are owned by this section.
