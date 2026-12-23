@@ -1,0 +1,21 @@
+$ bash examples/4.11/probe-memory-docs.sh
+constrainedMemory | Gets the amount of memory available to the process (in bytes)
+    based on limits imposed by the OS. If there is no such constraint, or the
+    constraint is unknown, 0 is returned.
+availableMemory | Gets the amount of free memory that is still available to the
+    process (in bytes).
+--max-old-space-size-percentage meta: {}
+percentage | Sets the maximum memory size of V8's old memory section as a percentage
+    of available system memory. This flag takes precedence over --max-old-space-size
+    when both are specified. The percentage parameter must be a number greater than 0
+    and up to 100, representing the percentage of available system memory to allocate
+    to the V8 heap.
+NODE_OPTIONS list has --max-old-space-size-percentage: true
+NODE_OPTIONS list has --max-old-space-size: true
+max-old-space-size | Sets the max memory size of V8's old memory section. As memory
+    consumption approaches the limit, V8 will spend more time on garbage collection in
+    an effort to free unused memory. On a machine with 2 GiB of memory, consider
+    setting this to 1536 (1.5 GiB) to leave some memory for other uses and avoid
+    swapping.
+cluster.settings.execArgv | `execArgv` {string}[] List of string arguments passed to
+    the Node.js executable. **Default:** `process.execArgv`.

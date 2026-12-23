@@ -10887,3 +10887,29 @@ Decisions:
    handler never ran. Cause not run. D2 (handler with `--init`) was not re-run.
 3. Causes (the kernel's no-default-action for PID 1, Node.js not reaping) are stated as
    inference, not run; `man 7 signal` named for verification. tini named only.
+
+## 2026-12-23 Section 4.11.8 (heap flag vs container limit, the OOM kill)
+
+1. `examples/4.11/memory-app.mts` (modes limits, heap, cluster) is bind-mounted read-only
+   into `node:26.14.0-bookworm-slim` by `container-memory.sh` (private dockerd started by
+   hand only if none answers, stopped by the pid in its own pidfile; strict pgrep for
+   dockerd and containerd found none; 0 containers left). Two runs identical after
+   replacing the no-limit `available` figure (host free memory) with `<host free>`.
+   Docs sentences from `probe-memory-docs.sh` (v26.x JSON, two identical runs).
+2. Results against the plan: D13 confirmed (flag 64 below a 128m limit: V8 FATAL, exit
+   139, `OOMKilled false`, three container runs; the host exited 134 in three runs; the
+   cause of 139 against 134 is not run). D12 confirmed (flag 1024: exit 137,
+   `OOMKilled true`, 0 FATAL lines). D7 confirmed: `constrainedMemory()` printed
+   18446744073709552000 with no limit; docs say `0`; both printed, no side picked.
+   Differs: D6 `availableMemory()` was 234 MiB at 256m (plan 244); the default
+   `heap_size_limit` at 256m was 262 MiB, above the limit (plan: "about half" held only at
+   512m and 1g: 268, 536). Increments here: flag 128 -> 134, 75% -> 198 (192 + 6), so 4.10's
+   "+96 MiB" is that machine's and 4.11 does not generalise. `os.totalmem()` printed the
+   host's 16087 MiB in every container (plan lead L24 confirmed). Cluster: each of two
+   workers printed the percentage flag in `execArgv` and `heap_size_limit` 198 MiB.
+3. Not run: D11 (`Buffer` grower), D9 (host percentage), flag 384, `--memory-swap` beyond
+   keeping it equal to the limit, `--max-semi-space-size`, cgroup v2, Kubernetes. Docs:
+   `--max-old-space-size-percentage` has no `added` version; both it and
+   `--max-old-space-size` are in the `NODE_OPTIONS` allow-list; the docs' libuv links
+   (blocked) were not read. Forward references in 1.9.2, 4.1.3, 4.2.8, 4.10.2 and 4.10.9
+   are consistent with this section; none needs correcting.
