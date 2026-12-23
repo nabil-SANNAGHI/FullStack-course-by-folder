@@ -33,6 +33,8 @@ const ranges = {
   initMs: grab(both("pid1-samples"), /^stop no handler, --init (\d+) ms/),
   handlerMs: grab(both("pid1-samples"), /^stop handler (\d+) ms/),
   shellMs: grab(both("pid1-samples"), /^stop handler, shell form (\d+) ms/),
+  stopHandlerMs: grab(both("healthcheck-samples"), /^stop handler (\d+) ms/),
+  stopNoHandlerMs: grab(both("healthcheck-samples"), /^stop no handler (\d+) ms/),
   disconnectMs: grab(both("cluster-stop-samples"), /^disconnect stop took (\d+) ms/),
 };
 

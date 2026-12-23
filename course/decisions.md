@@ -10913,3 +10913,24 @@ Decisions:
    `--max-old-space-size` are in the `NODE_OPTIONS` allow-list; the docs' libuv links
    (blocked) were not read. Forward references in 1.9.2, 4.1.3, 4.2.8, 4.10.2 and 4.10.9
    are consistent with this section; none needs correcting.
+
+2026-12-23 (Section 4.11.9, The image and HEALTHCHECK)
+
+1. Standalone teaching files, no acme-orders edit: `examples/4.11/image/` (Dockerfile,
+   `health-app.mts`, `check.mts`) built as `acme-health` by `healthcheck.sh` (private
+   dockerd by hand, stopped by its pidfile pid; strict pgrep found none; 0 containers;
+   the image removed; base images kept). Lab B's `server/Dockerfile` and `deploy/pod.yaml`
+   stay with 4.11.12. The check is a file (`check.mts`) so the Dockerfile fits 90 columns.
+2. Results against the plan: D14 confirmed in shape (`starting`, `healthy` with streak 0
+   and 1, then `unhealthy` from streak 2; `State.Status` `running`, 0 restarts). The 4 s
+   failure point is this section's own app, not the plan's server. D16's 10 s default
+   re-run on this section's app: 10.2 s, exit 137 without a handler; 0.15 s, exit 0 with
+   one. D15 (server image 7 s, 384 MB, `acme-node-ca`) not re-run: the teaching image has
+   no `npm ci`, so no CA image was needed; it belongs to 4.11.12. No `curl` in the slim
+   image (`which curl` exit 1). Next.js: `start-server.js` 16.4.6 read, not run; quoted
+   only the `process.on('SIGTERM', cleanup)`, `server.close()` and `process.exit(143)`
+   (it also exits 130 for SIGINT and skips the handlers when `NEXT_MANUAL_SIG_HANDLE`
+   is set; not quoted for length).
+3. `.dockerignore` per-file form (`Dockerfile.dockerignore`) not taught here (word
+   budget); 4.11.12 verifies it by the build. Dropped for 250 words: the `/readyz`
+   comparison is one clause, "root user" mistake dropped (`USER node` is shown).
