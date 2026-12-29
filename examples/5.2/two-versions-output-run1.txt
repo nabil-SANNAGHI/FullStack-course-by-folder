@@ -1,0 +1,7 @@
+$ node examples/5.2/two-versions.mts
+GET /livez 200 {"ok":true}
+GET /v1/orders/A-1 200 {"ref":"A-1","qty":1}
+GET /v2/orders/A-1 200 {"data":{"ref":"A-1","qty":1}}
+GET /v3/orders/A-1 404 {"error":"no route"}
+log: original /v2/orders base "" url /v2/orders
+POST /v2/orders 400 {"error":"rejected"}

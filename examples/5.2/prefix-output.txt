@@ -1,0 +1,8 @@
+$ node examples/5.2/prefix.mts
+columns: /v1/orders/A-1 /orders/A-1 /V1/orders/A-1 /v1/orders/A-1/
+defaults                                 200 404 200 200
+case sensitive routing                   200 404 404 200
+case sensitive routing + strict routing  200 404 404 200
+prefix "": 200 {"label":"/orders"}
+prefix "/": 200 {"label":"/orders"}
+prefix "/v1": 200 {"label":"/v1/orders"}

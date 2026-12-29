@@ -1,0 +1,4 @@
+$ node examples/5.2/broken/bad-prefix.mts
+GET /v1/orders/A-1 404
+GET /orders/A-1 404
+GET /V1/orders/A-1 404
