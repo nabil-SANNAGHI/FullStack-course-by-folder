@@ -1,0 +1,13 @@
+$ node examples/5.1/lab-a-package.mts
+dependencies.express: 5.3.0
+devDependencies.@types/express: 5.0.6
+scripts.typecheck:
+  tsc && tsc -p web && tsc -p web-next && tsc -p server && tsc -p api-express
+scripts.dev:express:
+  node --env-file-if-exists=.env api-express/bin/serve-express.mts --dir .dev-orders
+scripts.test (the glob): {src,web,web-next/test,server,api-express,api-contract}
+$ git diff --shortstat db8c469 -- acme-orders/package-lock.json
+ 1 file changed, 950 insertions(+), 4 deletions(-)
+$ # packages in the lockfile before and after, and those that lost "dev": true
+before 155, after 230
+lost dev: @types/react, csstype, debug, ms

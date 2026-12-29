@@ -1,0 +1,32 @@
+$ cd acme-orders && node --test api-express/test/contract.test.mts \
+    api-express/test/orders-router.test.mts server/test/contract.test.mts
+✔ Express app: GET /health is 200 {"status":"ok"}
+✔ Express app: POST /orders is 201 with Location and { ref }
+✔ Express app: POST then GET returns the stored order
+✔ Express app: an invalid order is 400 INVALID_ORDER
+✔ Express app: an unknown ref is 404 NOT_FOUND
+✔ Express app: a ref with %2F round-trips
+✔ Express app: GET /orders/export is NDJSON of every order
+✔ Express app: GET /orders is 405 with Allow POST
+✔ Express app: POST /health is 405 with Allow GET
+✔ Express app: POST /orders/PO-1 is 405 with Allow GET
+✔ Express app: POST /orders/export is 405 with Allow GET
+✔ /orders/export is not captured by :ref
+✔ a body over bodyLimit is 413 with the default HTML page
+✔ a wrong content-type leaves req.body unset: 400
+✔ a rejecting store.put is 500 with no try/catch (Express 5)
+✔ HEAD /orders/PO-1 is 200: Express answers it from the GET
+✔ Part 04 server: GET /health is 200 {"status":"ok"}
+✔ Part 04 server: POST /orders is 201 with Location and { ref }
+✔ Part 04 server: POST then GET returns the stored order
+✔ Part 04 server: an invalid order is 400 INVALID_ORDER
+✔ Part 04 server: an unknown ref is 404 NOT_FOUND
+✔ Part 04 server: a ref with %2F round-trips
+✔ Part 04 server: GET /orders/export is NDJSON of every order
+✔ Part 04 server: GET /orders is 405 with Allow POST
+✔ Part 04 server: POST /health is 405 with Allow GET
+✔ Part 04 server: POST /orders/PO-1 is 405 with Allow GET
+✔ Part 04 server: POST /orders/export is 405 with Allow GET
+ℹ tests 27
+ℹ pass 27
+ℹ fail 0

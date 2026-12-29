@@ -1,0 +1,11 @@
+// file: acme-orders/api-express/tsconfig.json
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": [
+    "src/**/*.mts",
+    "test/**/*.mts",
+    "bin/**/*.mts",
+    "../api-contract/**/*.mts"
+  ]
+}

@@ -1,0 +1,13 @@
+# file, line, class, from, to, reason (TAB-separated; * means any)
+router.mts	*	number	1_048_576	1048575	the default bodyLimit, used when the options carry none: no test sends a body near 1 MiB, and 1 byte more or less is a size, not a behaviour the suite names
+router.mts	*	number	1_048_576	1048577	the default bodyLimit, used when the options carry none: no test sends a body near 1 MiB, and 1 byte more or less is a size, not a behaviour the suite names
+router.mts	*	boolean	true	false	strict and caseSensitive: observable (GET /orders/ and GET /ORDERS/PO-1 change from 404 to 200 or 405) but untested here; Lab A's suite has no such case, Section 5.1.12 adds one and the router would then lose these survivors
+router.mts	*	await	await 	*	observable but untested: no test makes the export stream fail; without the await a failing stream no longer reaches next (an inference from Section 5.1.8, not run); Chapter 5.2 owns that error
+router.mts	*	export	await pipeline(exportLines(), res);	pipeline(exportLines(), res);	the same change as the await row: no test makes the export stream fail
+router.mts	*	.all removed	*	*	equivalent: a POST to /orders/export then matches /orders/:ref, whose own .all answers the same 405 with Allow GET
+app.mts	*	statements swapped	*	*	equivalent: a setting is read when a response is sent, so app.set and app.use may come in either order
+store-fixture.mts	*	string	"order-api-"	"order-api-X"	equivalent: only the prefix of a temporary folder's name
+store-fixture.mts	*	statement deleted	*	*	the fixture has no test of its own (it is exercised by every suite run): a skipped close or rm is observable (an open store, a folder left in the temp directory) but no case looks
+store-fixture.mts	*	statements swapped	*	*	the fixture has no test of its own: no suite answer depends on the order of the two calls (the run)
+store-fixture.mts	*	await	await 	*	the fixture has no test of its own: the call still starts and the folder is still removed; no case waits for it or looks
+store-fixture.mts	*	boolean	true	false	force: true only matters for a path that does not exist, and the folder always exists

@@ -1,0 +1,102 @@
+g1 killed (suite) router.mts:11 string: "NOT_FOUND" => "NOT_FOUNDX"
+g2 killed (suite) router.mts:16 statement deleted: res.set("allow", allow); => 
+g3 killed (suite) router.mts:16 statements swapped: res.set("allow", allow); => res.status(405).json({ error: { code: "METHOD_NOT_ALLOWED" } });
+g4 killed (suite) router.mts:16 string: "allow" => "allowX"
+g5 hung (suite (timeout, exit 124)) router.mts:17 statement deleted: res.status(405).json({ error: { code: "METHOD_NOT_ALLOWED" } }); => 
+g6 killed (suite) router.mts:17 number: 405 => 404
+g7 killed (suite) router.mts:17 number: 405 => 406
+g8 killed (suite) router.mts:17 string: "METHOD_NOT_ALLOWED" => "METHOD_NOT_ALLOWEDX"
+g9 survived (router tests) router.mts:22 number: 1_048_576 => 1048575
+g10 survived (router tests) router.mts:22 number: 1_048_576 => 1048577
+g11 survived (router tests) router.mts:25 boolean: true => false
+g12 survived (router tests) router.mts:25 boolean: true => false
+g13 killed (suite) router.mts:27 string: "/health" => "/healthX"
+g14 killed (suite) router.mts:28 number: 200 => 199
+g15 killed (suite) router.mts:28 number: 200 => 201
+g16 killed (suite) router.mts:28 string: "ok" => "okX"
+g17 killed (suite) router.mts:29 string: "GET" => "GETX"
+g18 killed (suite) router.mts:32 string: "/orders/export" => "/orders/exportX"
+g19 killed (suite) router.mts:34 statement deleted: res.status(200).type("application/x-ndjson"); => 
+g20 killed (suite) router.mts:34 statements swapped: res.status(200).type("application/x-ndjson"); => await pipeline(exportLines(), res);
+g21 killed (suite) router.mts:34 number: 200 => 199
+g22 killed (suite) router.mts:34 number: 200 => 201
+g23 killed (suite) router.mts:34 string: "application/x-ndjson" => "application/x-ndjsonX"
+g24 hung (suite (timeout, exit 124)) router.mts:35 statement deleted: await pipeline(exportLines(), res); => 
+g25 survived (router tests) router.mts:35 await: await  => 
+g26 killed (suite) router.mts:37 string: "GET" => "GETX"
+g27 killed (suite) router.mts:39 string: "/orders/:ref" => "/orders/:refX"
+g28 killed (suite) router.mts:42 condition: order === undefined => false
+g29 killed (suite) router.mts:42 condition: order === undefined => true
+g30 killed (suite) router.mts:42 equality: === => !==
+g31 hung (suite (timeout, exit 124)) router.mts:42 return: return void res.status(404).json(notFound) => return
+g32 killed (suite) router.mts:42 number: 404 => 403
+g33 killed (suite) router.mts:42 number: 404 => 405
+g34 hung (suite (timeout, exit 124)) router.mts:43 statement deleted: res.status(200).json(order); => 
+g35 killed (suite) router.mts:43 number: 200 => 199
+g36 killed (suite) router.mts:43 number: 200 => 201
+g37 killed (suite) router.mts:45 string: "GET" => "GETX"
+g38 killed (suite) router.mts:48 string: "/orders" => "/ordersX"
+g39 killed (suite) router.mts:52 condition: !parsed.ok => false
+g40 killed (suite) router.mts:52 condition: !parsed.ok => true
+g41 killed (suite) router.mts:52 negation: ! => 
+g42 hung (suite (timeout, exit 124)) router.mts:54 return: return void res.status(400).json({ error: { code: "INVALID_ORDER", message } }) => return
+g43 killed (suite) router.mts:54 number: 400 => 399
+g44 killed (suite) router.mts:54 number: 400 => 401
+g45 killed (suite) router.mts:54 string: "INVALID_ORDER" => "INVALID_ORDERX"
+g46 killed (suite) router.mts:56 statement deleted: await store.put(parsed.value); => 
+g47 killed (router tests) router.mts:56 statements swapped: await store.put(parsed.value); => res.set("location", `/orders/${encodeURIComponent(parsed.value.ref)}`);
+g48 killed (router tests) router.mts:56 await: await  => 
+g49 killed (suite) router.mts:57 statement deleted: res.set("location", `/orders/${encodeURIComponent(parsed.value.ref)}`); => 
+g50 killed (suite) router.mts:57 statements swapped: res.set("location", `/orders/${encodeURIComponent(parsed.value.ref)}`); => res.status(201).json({ ref: parsed.value.ref });
+g51 killed (suite) router.mts:57 string: "location" => "locationX"
+g52 hung (suite (timeout, exit 124)) router.mts:58 statement deleted: res.status(201).json({ ref: parsed.value.ref }); => 
+g53 killed (suite) router.mts:58 number: 201 => 200
+g54 killed (suite) router.mts:58 number: 201 => 202
+g55 killed (suite) router.mts:60 string: "POST" => "POSTX"
+g56 killed (suite) router.mts:62 return: return router => return
+g57 killed (suite) app.mts:11 statement deleted: app.disable("x-powered-by"); => 
+g58 survived (router tests) app.mts:11 statements swapped: app.disable("x-powered-by"); => app.set("etag", false);
+g59 killed (suite) app.mts:11 string: "x-powered-by" => "x-powered-byX"
+g60 killed (suite) app.mts:12 statement deleted: app.set("etag", false); => 
+g61 survived (router tests) app.mts:12 statements swapped: app.set("etag", false); => app.use(ordersRouter(options));
+g62 killed (suite) app.mts:12 string: "etag" => "etagX"
+g63 killed (suite) app.mts:12 boolean: false => true
+g64 killed (suite) app.mts:13 statement deleted: app.use(ordersRouter(options)); => 
+g65 hung (suite (timeout, exit 124)) app.mts:14 return: return app => return
+g66 skipped (type position: no runtime effect) store-fixture.mts:13 relational: < => <=
+g67 skipped (type position: no runtime effect) store-fixture.mts:13 relational: > => >=
+g68 skipped (does not parse) store-fixture.mts:16 relational: < => <=
+g69 skipped (does not parse) store-fixture.mts:16 relational: > => >=
+g70 killed (suite) store-fixture.mts:17 await: await  => 
+g71 survived (suite) store-fixture.mts:17 string: "order-api-" => "order-api-X"
+g72 killed (suite) store-fixture.mts:18 await: await  => 
+g73 survived (suite) store-fixture.mts:25 statement deleted: await store.close(); => 
+g74 survived (suite) store-fixture.mts:25 statements swapped: await store.close(); => await rm(dir, { recursive: true, force: true });
+g75 survived (suite) store-fixture.mts:25 await: await  => 
+g76 survived (suite) store-fixture.mts:26 statement deleted: await rm(dir, { recursive: true, force: true }); => 
+g77 survived (suite) store-fixture.mts:26 await: await  => 
+g78 killed (suite) store-fixture.mts:26 boolean: true => false
+g79 survived (suite) store-fixture.mts:26 boolean: true => false
+m1 killed (suite) router.mts:32 route order: /orders/export before /orders/:ref => /orders/export after /orders/:ref
+m2 killed (suite) router.mts:28 .all removed: status(200).json({ status: "ok" }))... => status(200).json({ status: "ok" }));
+m3 survived (router tests) router.mts:36 .all removed: })... => });    router.route("/orders/:ref")
+m4 killed (suite) router.mts:43 .all removed: res.status(200).json(order);... => res.status(200).json(order);     });
+m5 killed (suite) router.mts:59 .all removed: })     .all(notAllowed("POST")); => });
+m6 killed (suite) router.mts:49 body parser: express.json on the POST only => express.json on every route
+m7 killed (router tests) router.mts:49 body parser: express.json({ limit: bodyLimit }) => express.json()
+m8 killed (suite) router.mts:57 location: encodeURIComponent(parsed.value.ref) => parsed.value.ref
+m9 killed (suite) router.mts:57 location: res.set("location", `/orders/${encodeURIComponent(parsed.... => (deleted)
+m10 killed (suite) router.mts:34 export: res.status(200).type("application/x-ndjson"); => res.status(200);
+m11 survived (router tests) router.mts:35 export: await pipeline(exportLines(), res); => pipeline(exportLines(), res);
+m12 killed (suite) http-server.mts:58 allow: if (method !== "GET") return notAllowed(res, "GET");... => if (method !== "GET") return notAllowed(res, "POST");...
+m13 killed (suite) http-server.mts:62 allow: if (method !== "POST") return notAllowed(res, "POST"); => if (method !== "POST") return notAllowed(res, "GET");
+m14 killed (suite) http-server.mts:70 allow: if (method !== "GET") return notAllowed(res, "GET");... => if (method !== "GET") return notAllowed(res, "POST");...
+m15 killed (suite) http-server.mts:41 allow: res.setHeader("allow", allow); => (deleted)
+m16 killed (suite) http-server.mts:66 location: res.setHeader("location", `/orders/${encodeURIComponent(p... => (deleted)
+m17 killed (suite) http-server.mts:66 location: encodeURIComponent(parsed.value.ref) => parsed.value.ref
+m18 killed (suite) http-server.mts:67 status: return send(res, 201, { ref: parsed.value.ref }); => return send(res, 200, { ref: parsed.value.ref });
+m19 killed (suite) http-server.mts:77 status: if (order === undefined) return send(res, 404, => if (order === undefined) return send(res, 200,
+m20 killed (suite) http-server.mts:64 status: throw new HttpError(400, "INVALID_ORDER", parsed.error.me... => throw new HttpError(422, "INVALID_ORDER", parsed.error.me...
+m21 killed (suite) http-server.mts:59 body: return send(res, 200, { status: "ok" }); => return send(res, 200, { status: "up" });
+m22 killed (suite) http-server.mts:72 export: "content-type": "application/x-ndjson" => "content-type": "text/plain"
+m23 killed (suite) http-server.mts:71 export: if (pathname === "/orders/export") { => if (pathname === "/orders/exports") {
