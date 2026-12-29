@@ -1,0 +1,8 @@
+$ node examples/5.1/methods.mts
+GET /orders -> 200 allow: null
+HEAD /orders -> 200 allow: null
+PUT /orders -> 405 allow: GET, HEAD, POST
+OPTIONS /orders -> 405 allow: GET, HEAD, POST
+HEAD /only-get -> 200 allow: null
+OPTIONS /only-get -> 200 allow: GET, HEAD
+POST /only-get -> 404 allow: null

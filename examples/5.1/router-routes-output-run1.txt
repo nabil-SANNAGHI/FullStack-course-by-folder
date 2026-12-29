@@ -1,0 +1,4 @@
+$ node examples/5.1/router-routes.mts
+GET /merged/PO-1/lines/2 -> 200 {"params":{"ref":"PO-1","n":"2"},"base":"/merged/PO-1"}
+GET /plain/PO-1/lines/2 -> 200 {"params":{"n":"2"},"base":"/plain/PO-1"}
+GET /orders/PO-9 -> 200 {"seen":"ref=PO-9","ref":"PO-9"}
