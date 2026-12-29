@@ -1,0 +1,4 @@
+$ node examples/5.2/headers-swallowed.mts
+  handler caught ERR_HTTP_HEADERS_SENT
+answers without a check: no end of body in 1500 ms
+delegates: fetch failed: other side closed

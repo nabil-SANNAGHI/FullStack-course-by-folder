@@ -1,0 +1,18 @@
+$ node examples/5.2/final-handler.mts
+NODE_ENV=(unset)
+plain     500 Error: secret detail nosniff
+status503 503 Error: later nosniff
+status200 500 Error: weird nosniff
+string    500 a string nosniff
+null      404 Cannot GET /null nosniff
+inside    500 Error: the handler itself threw nosniff
+console.error saw: Error: secret detail | Error: later | Error: weird | a string
+$ NODE_ENV=production node examples/5.2/final-handler.mts
+NODE_ENV=production
+plain     500 Internal Server Error nosniff
+status503 503 Service Unavailable nosniff
+status200 500 Internal Server Error nosniff
+string    500 Internal Server Error nosniff
+null      404 Cannot GET /null nosniff
+inside    500 Internal Server Error nosniff
+console.error saw: Error: secret detail | Error: later | Error: weird | a string

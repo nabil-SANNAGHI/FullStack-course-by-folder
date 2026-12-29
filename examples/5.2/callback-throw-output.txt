@@ -1,0 +1,8 @@
+$ node examples/5.2/callback-throw.mts
+== /timer
+client got 200 sent
+process failing origin=uncaughtException
+exit 1
+== /forgotten
+process failing origin=unhandledRejection
+exit 1

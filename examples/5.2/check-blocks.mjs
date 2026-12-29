@@ -3,7 +3,7 @@
 //   - a code block titled `// file: <path>` (or `# file: <path>`, on the second line
 //     after a `#!` line) equals that file;
 //   - a block titled `// excerpt: <path> (...)` has each line in the file, in order;
-//   - every line of a `text` block is a line of some saved file (examples/5.2,
+//   - every line of a `text` block is a line of some saved file (examples/5.2, 5.1,
 //     acme-orders, course), except the `$ grep -E ...` and `$ sed -n ...` command
 //     lines that build-key.mjs generates; a template line with a {{range}} counts
 //     with the range filled in (samples.mjs);
@@ -33,7 +33,7 @@ function collect(path) {
     }
   }
 }
-for (const root of ["examples/5.2", "acme-orders", "course"]) collect(root);
+for (const root of ["examples/5.2", "examples/5.1", "acme-orders", "course"]) collect(root);
 
 let problems = 0;
 const report = (message) => {
