@@ -1,0 +1,259 @@
+g1 killed (unit tests) known-errors.mts:8 condition: error instanceof HttpError || typeof error !== "object" || error === null => false
+g2 killed (suite) known-errors.mts:8 condition: error instanceof HttpError || typeof error !== "object" || error === null => true
+g3 survived (unit tests) known-errors.mts:8 logical: || => &&
+g4 killed (suite) known-errors.mts:8 equality: !== => ===
+g5 killed (unit tests) known-errors.mts:8 logical: || => &&
+g6 killed (suite) known-errors.mts:8 equality: === => !==
+g7 skipped (does not parse) known-errors.mts:11 relational: < => <=
+g8 skipped (does not parse) known-errors.mts:11 relational: > => >=
+g9 killed (unit tests) known-errors.mts:12 condition: typeof status !== "number" || !Number.isInteger(status) => false
+g10 killed (suite) known-errors.mts:12 condition: typeof status !== "number" || !Number.isInteger(status) => true
+g11 killed (suite) known-errors.mts:12 equality: !== => ===
+g12 killed (unit tests) known-errors.mts:12 logical: || => &&
+g13 killed (suite) known-errors.mts:12 negation: ! => 
+g14 killed (suite) known-errors.mts:13 condition: status < 400 || status > 499 || typeof type !== "string" => false
+g15 killed (suite) known-errors.mts:13 condition: status < 400 || status > 499 || typeof type !== "string" => true
+g16 killed (suite) known-errors.mts:13 relational: < => <=
+g17 killed (unit tests) known-errors.mts:13 number: 400 => 399
+g18 killed (suite) known-errors.mts:13 number: 400 => 401
+g19 killed (unit tests) known-errors.mts:13 logical: || => &&
+g20 killed (unit tests) known-errors.mts:13 relational: > => >=
+g21 killed (unit tests) known-errors.mts:13 number: 499 => 498
+g22 killed (unit tests) known-errors.mts:13 number: 499 => 500
+g23 killed (suite) known-errors.mts:13 logical: || => &&
+g24 killed (suite) known-errors.mts:13 equality: !== => ===
+g25 killed (unit tests) known-errors.mts:14 condition: type === "entity.too.large" => false
+g26 killed (suite) known-errors.mts:14 condition: type === "entity.too.large" => true
+g27 killed (suite) known-errors.mts:14 equality: === => !==
+g28 killed (unit tests) known-errors.mts:15 equality: === => !==
+g29 killed (unit tests) known-errors.mts:18 number: 413 => 412
+g30 killed (unit tests) known-errors.mts:18 number: 413 => 414
+g31 killed (suite) known-errors.mts:20 condition: type === "entity.parse.failed" => false
+g32 killed (unit tests) known-errors.mts:20 condition: type === "entity.parse.failed" => true
+g33 killed (suite) known-errors.mts:20 equality: === => !==
+g34 killed (suite) known-errors.mts:21 number: 400 => 399
+g35 killed (suite) known-errors.mts:21 number: 400 => 401
+g36 killed (unit tests) error-handler.mts:14 optional chain: ?. => .
+g37 hung (suite (timeout, exit 124)) error-handler.mts:15 statement deleted: handleError(res, toKnownError(error), logger.child({ tenantId })); => 
+g38 skipped (type position: no runtime effect) validate.mts:17 relational: < => <=
+g39 skipped (type position: no runtime effect) validate.mts:17 relational: > => >=
+g40 skipped (type position: no runtime effect) validate.mts:18 relational: < => <=
+g41 skipped (type position: no runtime effect) validate.mts:18 relational: > => >=
+g42 skipped (type position: no runtime effect) validate.mts:19 relational: < => <=
+g43 skipped (type position: no runtime effect) validate.mts:19 relational: > => >=
+g44 skipped (type position: no runtime effect) validate.mts:20 relational: < => <=
+g45 skipped (type position: no runtime effect) validate.mts:20 relational: > => >=
+g46 skipped (type position: no runtime effect) validate.mts:21 relational: < => <=
+g47 skipped (type position: no runtime effect) validate.mts:21 relational: > => >=
+g48 skipped (type position: no runtime effect) validate.mts:22 relational: < => <=
+g49 skipped (type position: no runtime effect) validate.mts:22 relational: > => >=
+g50 skipped (type position: no runtime effect) validate.mts:23 relational: < => <=
+g51 skipped (type position: no runtime effect) validate.mts:23 relational: > => >=
+g52 skipped (type position: no runtime effect) validate.mts:24 relational: < => <=
+g53 skipped (type position: no runtime effect) validate.mts:24 relational: > => >=
+g54 survived (unit tests) validate.mts:28 statement deleted: readonly where: Where; => 
+g55 killed (suite) validate.mts:30 statement deleted: super(400, code, formatIssues(issues)); => 
+g56 killed (suite) validate.mts:30 number: 400 => 399
+g57 killed (suite) validate.mts:30 number: 400 => 401
+g58 killed (unit tests) validate.mts:31 statement deleted: this.where = where; => 
+g59 skipped (does not parse) validate.mts:41 relational: < => <=
+g60 skipped (does not parse) validate.mts:41 relational: > => >=
+g61 skipped (does not parse) validate.mts:43 relational: < => <=
+g62 skipped (does not parse) validate.mts:43 relational: < => <=
+g63 skipped (does not parse) validate.mts:43 relational: > => >=
+g64 skipped (does not parse) validate.mts:43 relational: > => >=
+g65 skipped (does not parse) validate.mts:44 relational: < => <=
+g66 skipped (does not parse) validate.mts:44 relational: < => <=
+g67 skipped (does not parse) validate.mts:44 relational: > => >=
+g68 skipped (does not parse) validate.mts:44 relational: < => <=
+g69 skipped (does not parse) validate.mts:44 relational: > => >=
+g70 skipped (does not parse) validate.mts:44 relational: < => <=
+g71 skipped (does not parse) validate.mts:44 relational: > => >=
+g72 skipped (does not parse) validate.mts:44 relational: > => >=
+g73 killed (suite) validate.mts:48 condition: schema === undefined => false
+g74 killed (suite) validate.mts:48 condition: schema === undefined => true
+g75 killed (suite) validate.mts:48 equality: === => !==
+g76 killed (suite) validate.mts:50 condition: !result.success => false
+g77 killed (suite) validate.mts:50 condition: !result.success => true
+g78 killed (suite) validate.mts:50 negation: ! => 
+g79 killed (suite) validate.mts:54 condition: where === "query" => false
+g80 killed (unit tests) validate.mts:54 condition: where === "query" => true
+g81 killed (suite) validate.mts:54 equality: === => !==
+g82 killed (unit tests) validate.mts:58 boolean: true => false
+g83 killed (unit tests) validate.mts:59 boolean: true => false
+g84 hung (suite (timeout, exit 124)) validate.mts:65 statement deleted: next(); => 
+g85 killed (unit tests) issues.mts:9 equality: === => !==
+g86 killed (unit tests) issues.mts:9 number: 0 => 1
+g87 survived (unit tests) schemas.mts:15 condition: !(error instanceof CursorError) => false
+g88 killed (suite) schemas.mts:15 condition: !(error instanceof CursorError) => true
+g89 killed (suite) schemas.mts:15 negation: ! => 
+g90 killed (suite) schemas.mts:16 statement deleted: ctx.issues.push({ code: "custom", message: error.message, input: text }); => 
+g91 survived (unit tests) schemas.mts:22 number: 1 => 0
+g92 killed (suite) schemas.mts:22 number: 1 => 2
+g93 killed (unit tests) schemas.mts:22 number: 3 => 2
+g94 survived (unit tests) schemas.mts:22 number: 3 => 4
+g95 killed (suite) schemas.mts:23 number: 1 => 0
+g96 killed (unit tests) schemas.mts:23 number: 1 => 2
+g97 killed (suite) schemas.mts:23 number: 100 => 101
+g98 killed (unit tests) schemas.mts:23 number: 100 => 99
+g99 killed (suite) schemas.mts:23 number: 20 => 19
+g100 killed (suite) schemas.mts:23 number: 20 => 21
+g101 killed (suite) schemas.mts:29 condition: parsed.ok => false
+g102 killed (suite) schemas.mts:29 condition: parsed.ok => true
+g103 killed (suite) schemas.mts:30 statement deleted: ctx.issues.push({ code: "custom", message: parsed.error.message, input }); => 
+g104 killed (suite) declared-length.mts:12 condition: declared > limit => false
+g105 killed (suite) declared-length.mts:12 condition: declared > limit => true
+g106 killed (unit tests) declared-length.mts:12 relational: > => >=
+g107 killed (suite) declared-length.mts:13 number: 413 => 412
+g108 killed (suite) declared-length.mts:13 number: 413 => 414
+g109 hung (suite (timeout, exit 124)) declared-length.mts:15 statement deleted: next(); => 
+g110 killed (suite) router.mts:25 statement deleted: res.set("allow", allow); => 
+g111 hung (suite (timeout, exit 124)) router.mts:26 statement deleted: res.status(405).json({ error: { code: "METHOD_NOT_ALLOWED" } }); => 
+g112 killed (suite) router.mts:26 number: 405 => 404
+g113 killed (suite) router.mts:26 number: 405 => 406
+g114 skipped (does not parse) router.mts:41 relational: < => <=
+g115 skipped (does not parse) router.mts:41 relational: > => >=
+g116 skipped (does not parse) router.mts:42 relational: < => <=
+g117 skipped (does not parse) router.mts:42 relational: > => >=
+g118 survived (unit tests) router.mts:45 condition: !parsed.ok => false
+g119 killed (suite) router.mts:45 condition: !parsed.ok => true
+g120 killed (suite) router.mts:45 negation: ! => 
+g121 killed (suite) router.mts:47 optional chain: ?. => .
+g122 killed (suite) router.mts:47 number: 1 => 0
+g123 survived (unit tests) router.mts:47 number: 1 => 2
+g124 killed (suite) router.mts:48 statement deleted: byRef.set(ref, { position, order: parsed.value }); => 
+g125 killed (suite) router.mts:50 relational: > => >=
+g126 killed (suite) router.mts:50 number: 0 => 1
+g127 killed (suite) router.mts:51 number: 1 => 0
+g128 killed (suite) router.mts:51 number: 1 => 2
+g129 killed (suite) router.mts:52 number: 1 => 0
+g130 killed (suite) router.mts:52 number: 1 => 2
+g131 killed (suite) router.mts:54 condition: last === undefined || items.length === rest.length => false
+g132 killed (suite) router.mts:54 condition: last === undefined || items.length === rest.length => true
+g133 killed (suite) router.mts:54 equality: === => !==
+g134 killed (suite) router.mts:54 logical: || => &&
+g135 killed (suite) router.mts:54 equality: === => !==
+g136 survived (unit tests) router.mts:60 number: 1_048_576 => 1048575
+g137 survived (unit tests) router.mts:60 number: 1_048_576 => 1048577
+g138 killed (suite) router.mts:63 boolean: true => false
+g139 killed (suite) router.mts:63 boolean: true => false
+g140 killed (suite) router.mts:66 number: 200 => 199
+g141 killed (suite) router.mts:66 number: 200 => 201
+g142 killed (suite) router.mts:72 statement deleted: res.status(200).type("application/x-ndjson"); => 
+g143 killed (suite) router.mts:72 number: 200 => 199
+g144 killed (suite) router.mts:72 number: 200 => 201
+g145 hung (suite (timeout, exit 124)) router.mts:73 statement deleted: await pipeline(exportLines(), res); => 
+g146 killed (suite) router.mts:73 await: await  => 
+g147 killed (suite) router.mts:80 condition: order === undefined => false
+g148 killed (suite) router.mts:80 condition: order === undefined => true
+g149 killed (suite) router.mts:80 equality: === => !==
+g150 killed (suite) router.mts:80 number: 404 => 403
+g151 killed (suite) router.mts:80 number: 404 => 405
+g152 hung (suite (timeout, exit 124)) router.mts:81 statement deleted: res.status(200).json(order); => 
+g153 killed (suite) router.mts:81 number: 200 => 199
+g154 killed (suite) router.mts:81 number: 200 => 201
+g155 killed (suite) router.mts:90 optional chain: ?. => .
+g156 hung (suite (timeout, exit 124)) router.mts:91 statement deleted: res.status(200).json(await readPage(exportLines, { after, limit })); => 
+g157 killed (suite) router.mts:91 number: 200 => 199
+g158 killed (suite) router.mts:91 number: 200 => 201
+g159 killed (suite) router.mts:91 await: await  => 
+g160 killed (suite) router.mts:99 statement deleted: await store.put(order); => 
+g161 killed (suite) router.mts:99 await: await  => 
+g162 killed (suite) router.mts:100 statement deleted: res.set("location", `/orders/${encodeURIComponent(order.ref)}`); => 
+g163 hung (suite (timeout, exit 124)) router.mts:101 statement deleted: res.status(201).json({ ref: order.ref }); => 
+g164 killed (suite) router.mts:101 number: 201 => 200
+g165 killed (suite) router.mts:101 number: 201 => 202
+g166 killed (suite) app.mts:19 statement deleted: app.disable("x-powered-by"); => 
+g167 killed (suite) app.mts:20 statement deleted: app.set("etag", false); => 
+g168 killed (suite) app.mts:20 boolean: false => true
+g169 killed (suite) app.mts:21 statement deleted: app.use(requestContext()); => 
+g170 killed (unit tests) app.mts:22 statement deleted: app.use(accessLog(logger)); => 
+g171 killed (suite) app.mts:23 statement deleted: app.use(ordersRouter(options)); => 
+g172 killed (suite) app.mts:24 statement deleted: app.use(notFound); => 
+g173 killed (suite) app.mts:25 statement deleted: app.use(errorHandler(logger)); => 
+g174 skipped (type position: no runtime effect) store-fixture.mts:18 relational: < => <=
+g175 skipped (type position: no runtime effect) store-fixture.mts:18 relational: > => >=
+g176 skipped (does not parse) store-fixture.mts:23 relational: < => <=
+g177 skipped (does not parse) store-fixture.mts:23 relational: > => >=
+g178 killed (suite) store-fixture.mts:24 statement deleted: yield '{"ref":"PO-1"}\n'; => 
+g179 skipped (does not parse) store-fixture.mts:28 relational: < => <=
+g180 skipped (does not parse) store-fixture.mts:28 relational: > => >=
+g181 killed (suite) store-fixture.mts:29 await: await  => 
+g182 killed (suite) store-fixture.mts:30 await: await  => 
+g183 killed (suite) store-fixture.mts:31 equality: === => !==
+g184 killed (suite) store-fixture.mts:39 equality: === => !==
+g185 killed (suite) store-fixture.mts:42 equality: === => !==
+g186 killed (suite) store-fixture.mts:42 number: 64 => 63
+g187 killed (suite) store-fixture.mts:42 number: 64 => 65
+g188 survived (suite) store-fixture.mts:45 statement deleted: await real.close(); => 
+g189 survived (suite) store-fixture.mts:45 await: await  => 
+g190 survived (suite) store-fixture.mts:46 statement deleted: await rm(dir, { recursive: true, force: true }); => 
+g191 survived (suite) store-fixture.mts:46 await: await  => 
+g192 killed (suite) store-fixture.mts:46 boolean: true => false
+g193 survived (suite) store-fixture.mts:46 boolean: true => false
+m1 killed (suite) router.mts:94 layer removed: declaredLength(bodyLimit), => (deleted)
+m2 killed (suite) router.mts:94 layer order: declaredLength before express.json => declaredLength after express.json
+m3 killed (suite) router.mts:96 layer removed: validate({ body: orderBody }, { body: "INVALID_ORDER" }),... => (deleted)
+m4 killed (suite) router.mts:88 layer removed: .get(validate({ query: listQuery }), async (req, res) => { => .get(async (req, res) => {
+m5 killed (suite) router.mts:96 code: { body: "INVALID_ORDER" } => {}
+m6 killed (suite) router.mts:104 allow: .all(notAllowed("GET, POST")) => .all(notAllowed("POST"))
+m7 killed (suite) router.mts:104 allow: .all(notAllowed("GET, POST")) => .all(notAllowed("GET"))
+m8 killed (suite) router.mts:103 .all removed: )     .all(notAllowed("GET, POST")); => );
+m9 killed (suite) router.mts:48 position: byRef.set(ref, { position, order: parsed.value }); => if (!byRef.has(ref)) byRef.set(ref, { position, order: pa...
+m10 killed (suite) router.mts:47 position: const position = byRef.get(ref)?.position ?? byRef.size + 1; => const position = byRef.size + 1;
+m11 killed (suite) router.mts:51 page: pageAt(rest, 1, limit) => pageAt(rest, 1, 20)
+m12 killed (suite) router.mts:90 page: const after = cursor?.createdAtMs; => const after = undefined;
+m13 survived (unit tests) router.mts:55 cursor: id: last.order.ref }) => id: "x" })
+m14 killed (suite) router.mts:55 cursor: createdAtMs: last.position, => createdAtMs: last.position + 1,
+m15 killed (suite) router.mts:100 location: encodeURIComponent(order.ref) => order.ref
+m16 killed (suite) app.mts:25 layer removed: app.use(errorHandler(logger)); => (deleted)
+m17 killed (suite) app.mts:23 layer order: errorHandler after the router => errorHandler before the router
+m18 survived (unit tests) app.mts:24 layer order: errorHandler after notFound => errorHandler before notFound
+m19 survived (unit tests) app.mts:25 logger: app.use(errorHandler(logger)); => app.use(errorHandler(silentLogger));
+m20 killed (suite) error-handler.mts:13 arity: (error: unknown, _req, res, _next) => => (error: unknown, _req, res) =>
+m21 killed (unit tests) error-handler.mts:14 fallback: ?? "unknown" => ?? "x"
+m22 killed (unit tests) error-handler.mts:15 child: logger.child({ tenantId }) => logger
+m23 killed (suite) error-handler.mts:15 adapter: handleError(res, toKnownError(error), => handleError(res, error,
+m24 survived (unit tests) known-errors.mts:8 passthrough: error instanceof HttpError || typeof error => typeof error
+m25 killed (unit tests) known-errors.mts:14 type: "entity.too.large" => "entity.too.larg"
+m26 killed (suite) known-errors.mts:20 type: "entity.parse.failed" => "entity.parse.fail"
+m27 killed (unit tests) known-errors.mts:18 code: "BODY_TOO_LARGE" => "BODY_LARGE"
+m28 killed (suite) known-errors.mts:21 code: "BAD_JSON" => "BAD_JSN"
+m29 killed (unit tests) known-errors.mts:23 code: "BAD_REQUEST" => "BAD_REQ"
+m30 killed (suite) known-errors.mts:21 message: "the body is not JSON" => "not JSON"
+m31 killed (unit tests) known-errors.mts:16 message: `body over ${limit} bytes` => "body over the limit"
+m32 killed (unit tests) known-errors.mts:23 message: "the request cannot be read" => "bad request"
+m33 killed (unit tests) validate.mts:46 order: ["params", "query", "body"] as const => ["body", "query", "params"] as const
+m34 killed (unit tests) validate.mts:46 order: ["params", "query", "body"] as const => ["query", "params", "body"] as const
+m35 killed (suite) validate.mts:56 replace: Object.defineProperty(req, "query", {... => (req as { query: unknown }).query = result.data;
+m36 killed (suite) validate.mts:56 replace: Object.defineProperty(req, "query", {... => (deleted)
+m37 killed (unit tests) validate.mts:62 replace: req[where] = result.data as never; // params and body are... => (deleted)
+m38 hung (suite (timeout, exit 124)) validate.mts:65 next: next();   }; } => }; }
+m39 killed (unit tests) validate.mts:36 code: "INVALID_PARAMS" => "INVALID_PARAM"
+m40 killed (suite) validate.mts:37 code: "INVALID_QUERY" => "INVALID_QUERIES"
+m41 killed (unit tests) validate.mts:38 code: "INVALID_BODY" => "INVALID_BODIES"
+m42 killed (suite) validate.mts:51 code: codes[where] ?? DEFAULT_CODES[where] => DEFAULT_CODES[where]
+m43 killed (unit tests) issues.mts:10 joiner: .join("; ") => .join(", ")
+m44 killed (unit tests) issues.mts:9 path: path.map(String).join(".") => path.map(String).join("/")
+m45 killed (unit tests) schemas.mts:22 regex: /^\d{1,3}$/ => /^\d{1,2}$/
+m46 survived (unit tests) schemas.mts:22 regex: /^\d{1,3}$/ => /^\d{1,4}$/
+m47 survived (unit tests) schemas.mts:22 regex: /^\d{1,3}$/ => /^\d{0,3}$/
+m48 killed (suite) schemas.mts:22 regex: /^\d{1,3}$/ => /^\d{1,3}/
+m49 killed (suite) schemas.mts:23 transform: .transform(Number).pipe( => .pipe(
+m50 killed (suite) schemas.mts:23 default: .max(100)).default(20) => .max(100))
+m51 killed (suite) schemas.mts:16 cursor: ctx.issues.push({ code: "custom", message: error.message,... => (deleted)
+m52 killed (suite) schemas.mts:24 cursor: cursor: cursor.optional(), => cursor: z.string().optional(),
+m53 killed (suite) declared-length.mts:11 header: req.headers["content-length"] => req.headers["content-type"]
+m54 killed (suite) declared-length.mts:13 message: `body over ${limit} bytes` => "body over the limit"
+m55 killed (suite) store-fixture.mts:39 scenario: scenario === "failing-export" => scenario === "failing-exports"
+m56 killed (suite) store-fixture.mts:31 scenario: scenario === "failing-put" => scenario === "failing-puts"
+m57 killed (suite) store-fixture.mts:42 scenario: scenario === "small-limit" => scenario === "small-limits"
+m58 killed (suite) error-handler.mts:47 mapping: if (error instanceof URIError) return shape(400, "BAD_URL... => (deleted)
+m59 killed (suite) error-handler.mts:32 mapping: return status < 500 ? { ...mapped, message } : mapped; => return { ...mapped, message };
+m60 killed (suite) error-handler.mts:61 headers sent: if (res.headersSent) return void res.destroy(); // too la... => (deleted)
+m61 killed (Part 04 tests) error-handler.mts:64 connection: if (mapped.status === 413) headers["connection"] = "close... => (deleted)
+m62 killed (suite) body.mts:22 declared length: if (declared > limit) { => if (false) {
+m63 killed (suite) body.mts:43 code: "BAD_JSON" => "BAD_JSN"
+m64 killed (suite) body.mts:23 status: throw new HttpError(413, "BODY_TOO_LARGE", `body over ${l... => throw new HttpError(400, "BODY_TOO_LARGE", `body over ${l...
+m65 killed (suite) http-server.mts:73 export: return pipeline(exportLines(), res); // a client => pipeline(exportLines(), res); // a client
+m66 hung (suite (timeout, exit 124)) http-server.mts:101 route: route(req, res).catch((error: unknown) => handleError(res... => route(req, res).catch(() => {});

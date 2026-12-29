@@ -1,0 +1,12 @@
+$ bash examples/5.2/probe-lab-a-survivor.sh
+the line in router.mts: 73: await pipeline(exportLines(), res);
+unchanged: ℹ cancelled 0
+unchanged: ℹ fail 0
+unchanged: ℹ pass 24
+the mutant:    73: pipeline(exportLines(), res);
+mutant: ℹ cancelled 0
+mutant: ℹ fail 1
+mutant: ℹ pass 23
+mutant: ✖ Express app: a failing export ends the body, the server lives
+real router.mts unchanged: yes
+processes left: 0

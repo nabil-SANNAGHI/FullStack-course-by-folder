@@ -1,11 +1,14 @@
 // file: acme-orders/api-contract/order-api.suite.mts
 // The behaviour every implementation of the order API keeps. Each case starts its own
 // instance on port 0 and closes it in t.after(), which also runs when a case is
-// cancelled. A body that is too big, bad JSON, an empty body, a bad %-escape, a
-// throwing handler, HEAD and OPTIONS are not here: the Express app answers them
-// differently until Chapter 5.2 (Section 5.1.11 lists the differences). The last four
-// cases (an unknown path, strict paths, the request id) were added in Section 5.1.12.
+// cancelled. A scenario says how the fixture breaks (Section 5.2.11). An empty body,
+// HEAD and OPTIONS are not here: the two servers still answer them differently
+// (Section 5.2.11 prints the differences). The cases that follow the two-server errors
+// (an unknown path, strict paths, the request id) were added in Section 5.1.12, and
+// the list cases run only where `features.list` says the server has the list.
 import assert from "node:assert/strict";
+import { once } from "node:events";
+import net from "node:net";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
 
@@ -14,7 +17,13 @@ export interface RunningApi {
   close(): Promise<void>;
 }
 
-export type StartApi = () => Promise<RunningApi>;
+export type Scenario = "normal" | "small-limit" | "failing-put" | "failing-export";
+
+export type StartApi = (scenario?: Scenario) => Promise<RunningApi>;
+
+export interface ApiFeatures {
+  readonly list?: boolean; // GET /orders pages through the orders (Section 5.2.11)
+}
 
 const limit = { timeout: 30_000 };
 
@@ -35,9 +44,13 @@ const post = (url: string, body: unknown) =>
 const codeOf = async (res: Response): Promise<string> =>
   ((await res.json()) as { error: { code: string } }).error.code;
 
-export function describeOrderApi(name: string, start: StartApi): void {
-  async function api(t: TestContext): Promise<string> {
-    const running = await start();
+export function describeOrderApi(
+  name: string,
+  start: StartApi,
+  features: ApiFeatures = {},
+): void {
+  async function api(t: TestContext, scenario?: Scenario): Promise<string> {
+    const running = await start(scenario);
     t.after(() => running.close());
     return running.url;
   }
@@ -103,7 +116,7 @@ export function describeOrderApi(name: string, start: StartApi): void {
   });
 
   const wrong: [string, string, string][] = [
-    ["GET", "/orders", "POST"],
+    features.list ? ["DELETE", "/orders", "GET, POST"] : ["GET", "/orders", "POST"],
     ["POST", "/health", "GET"],
     ["POST", "/orders/PO-1", "GET"],
     ["POST", "/orders/export", "GET"],
@@ -117,6 +130,114 @@ export function describeOrderApi(name: string, start: StartApi): void {
       assert.equal(res.status, 405);
       assert.equal(res.headers.get("allow"), allow);
       assert.equal(await codeOf(res), "METHOD_NOT_ALLOWED");
+    });
+  }
+
+  test(`${name}: a body that is not JSON is 400 BAD_JSON`, limit, async (t) => {
+    const headers = { "content-type": "application/json" };
+    const url = `${await api(t)}/orders`;
+    const res = await fetch(url, { method: "POST", headers, body: "{" });
+    assert.equal(res.status, 400);
+    assert.deepEqual(await res.json(), {
+      error: { code: "BAD_JSON", message: "the body is not JSON" },
+    });
+  });
+
+  test(`${name}: a body over the limit is 413 BODY_TOO_LARGE`, limit, async (t) => {
+    const res = await post(await api(t, "small-limit"), order("PO-1")); // 64-byte limit
+    assert.equal(res.status, 413);
+    assert.ok(res.headers.get("content-type")?.startsWith("application/json"));
+    assert.deepEqual(await res.json(), {
+      error: { code: "BODY_TOO_LARGE", message: "body over 64 bytes" },
+    });
+  });
+
+  // The header says 1000 bytes and no byte follows. A raw socket, since fetch would
+  // not send a length it does not fill. The 5 s is a tolerance for a slow machine, not
+  // a measurement: an answer at once passes, no answer at all fails.
+  test(`${name}: a declared length over the limit is answered at once`, limit,
+    async (t) => {
+      const url = new URL(await api(t, "small-limit"));
+      const socket = net.connect({ host: url.hostname, port: Number(url.port) });
+      t.after(() => socket.destroy());
+      socket.write("POST /orders HTTP/1.1\r\nhost: x\r\n"
+        + "content-type: application/json\r\ncontent-length: 1000\r\n\r\n");
+      const [chunk] = await once(socket, "data", { signal: AbortSignal.timeout(5_000) });
+      assert.match(String(chunk), /^HTTP\/1\.1 413 /);
+    });
+
+  test(`${name}: a bad %-escape in the path is 400 BAD_URL`, limit, async (t) => {
+    const res = await fetch(`${await api(t)}/orders/%E0%A4%A`);
+    assert.equal(res.status, 400);
+    assert.equal(await codeOf(res), "BAD_URL");
+  });
+
+  test(`${name}: a failing store is 500 INTERNAL with no message`, limit, async (t) => {
+    const res = await post(await api(t, "failing-put"), order("PO-1"));
+    assert.equal(res.status, 500);
+    assert.equal(await res.text(), '{"error":{"code":"INTERNAL"}}');
+    assert.equal(res.headers.get("location"), null);
+  });
+
+  test(`${name}: a failing export ends the body, the server lives`, limit, async (t) => {
+    const url = await api(t, "failing-export");
+    const res = await fetch(`${url}/orders/export`);
+    assert.equal(res.status, 200); // the status line left before the failure
+    const reader = res.body!.getReader();
+    const first = await reader.read();
+    assert.equal(new TextDecoder().decode(first.value), '{"ref":"PO-1"}\n');
+    // The body never ends cleanly: a read after the first line rejects.
+    await assert.rejects(async () => {
+      for (;;) if ((await reader.read()).done) return;
+    });
+    assert.equal((await fetch(`${url}/health`)).status, 200);
+  });
+
+  if (features.list) {
+    interface Page {
+      items: { ref: string; currency: string }[];
+      next?: string;
+    }
+    const page = async (res: Response): Promise<Page> => {
+      assert.equal(res.status, 200);
+      return (await res.json()) as Page;
+    };
+    const refs = (p: Page): string[] => p.items.map((o) => o.ref);
+
+    test(`${name}: GET /orders pages in order, an update keeps its place`, limit,
+      async (t) => {
+        const url = await api(t);
+        for (const n of [1, 2, 3, 4, 5]) await post(url, order(`PO-${n}`));
+        await post(url, { ...order("PO-2"), currency: "USD" });
+        const one = await page(await fetch(`${url}/orders?limit=2`));
+        assert.deepEqual(refs(one), ["PO-1", "PO-2"]);
+        assert.equal(one.items[1]?.currency, "USD"); // the last line of PO-2 wins
+        const two = await page(await fetch(`${url}/orders?limit=2&cursor=${one.next}`));
+        assert.deepEqual(refs(two), ["PO-3", "PO-4"]);
+        const three = await page(await fetch(`${url}/orders?limit=2&cursor=${two.next}`));
+        assert.deepEqual(refs(three), ["PO-5"]);
+        assert.equal(three.next, undefined); // the last page has no cursor
+      });
+
+    test(`${name}: a bad limit or cursor is 400 INVALID_QUERY`, limit, async (t) => {
+      const url = await api(t);
+      const bad = ["limit=0", "limit=abc", "limit=0x10", "limit=1e2", "limit=101",
+        "limit=1&limit=2", "cursor=%%%", "cursor=AAAA"];
+      for (const query of bad) {
+        const res = await fetch(`${url}/orders?${query}`);
+        assert.equal(res.status, 400, query);
+        assert.equal(await codeOf(res), "INVALID_QUERY", query);
+      }
+    });
+
+    test(`${name}: a page has at most 20 orders by default`, limit, async (t) => {
+      const url = await api(t);
+      for (let n = 1; n <= 21; n++) await post(url, order(`PO-${n}`));
+      const first = await page(await fetch(`${url}/orders`));
+      assert.equal(first.items.length, 20);
+      assert.equal(typeof first.next, "string");
+      const second = await page(await fetch(`${url}/orders?cursor=${first.next}`));
+      assert.deepEqual(refs(second), ["PO-21"]);
     });
   }
 

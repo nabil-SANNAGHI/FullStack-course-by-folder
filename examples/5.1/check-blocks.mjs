@@ -35,6 +35,15 @@ function collect(path) {
 }
 for (const root of ["examples/5.1", "acme-orders", "course"]) collect(root);
 
+// Every saved state of a file that a later lab changed (trailing newline removed).
+const states = new Set();
+for (const chapter of ["examples/5.1/chapter-state", "examples/5.2/chapter-state"]) {
+  if (!existsSync(chapter)) continue;
+  for (const name of readdirSync(chapter)) {
+    states.add(readFileSync(join(chapter, name), "utf8").replace(/\n$/, ""));
+  }
+}
+
 let problems = 0;
 const report = (message) => {
   problems++;
@@ -81,11 +90,10 @@ for (const name of readdirSync(dir).filter((f) => f.startsWith("5.1.")).sort()) 
     const fileLines = readFileSync(path, "utf8").replace(/\n$/, "").split("\n");
     if (kind === "file") {
       // A later lab may change a file an earlier section printed: the earlier section
-      // then prints the copy in examples/5.1/chapter-state/ (a file's state at that lab).
-      const state = `examples/5.1/chapter-state/${path.split("/").pop()}.txt`;
-      const old = existsSync(state)
-        ? readFileSync(state, "utf8").replace(/\n$/, "") : undefined;
-      const same = fileLines.join("\n") === body.join("\n") || old === body.join("\n");
+      // then prints a copy of the file's state at that lab, kept in a chapter-state
+      // folder (examples/5.1/chapter-state, examples/5.2/chapter-state).
+      const same = fileLines.join("\n") === body.join("\n") ||
+        states.has(body.join("\n"));
       if (!same) report(`${at}: differs from ${path}`);
     } else {
       let position = 0;

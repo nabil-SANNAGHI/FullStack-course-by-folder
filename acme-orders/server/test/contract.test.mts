@@ -4,8 +4,8 @@ import { openTempStore } from "../../api-contract/store-fixture.mts";
 import { createOrderServer, listen } from "../src/http/http-server.mts";
 
 // The Part 04 server is the baseline: the suite defines "the same API".
-describeOrderApi("Part 04 server", async () => {
-  const fixture = await openTempStore();
+describeOrderApi("Part 04 server", async (scenario) => {
+  const fixture = await openTempStore(scenario);
   const server = createOrderServer(fixture.options);
   const port = await listen(server);
   return {

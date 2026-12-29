@@ -7,8 +7,10 @@ import type { TestContext } from "node:test";
 import express from "express";
 import type { SupplierOrder } from "acme-orders";
 import { listen } from "../../server/src/http/http-server.mts";
+import { silentLogger } from "../../server/src/log/logger.mts";
 import type { OrderServerOptions } from "../../server/src/http/http-server.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
+import { errorHandler } from "../src/errors/error-handler.mts";
 import { ordersRouter } from "../src/orders/router.mts";
 
 const limit = { timeout: 30_000 };
@@ -34,18 +36,19 @@ function stubStore(put: OrderStore["put"] = async () => {}): OrderStore {
   };
 }
 
-// The router on a bare express() (no settings, no other layer) and a real server.
+// The router and the error layer on a bare express() (no settings, no other layer),
+// on a real server.
 async function serve(
   t: TestContext,
   options: Partial<OrderServerOptions> = {},
 ): Promise<string> {
   const app = express();
-  app.set("env", "test"); // the default error page then leaves out the stack
   app.use(ordersRouter({
     store: stubStore(),
     exportLines: () => Readable.from(["x\n"]),
     ...options,
   }));
+  app.use(errorHandler(silentLogger));
   const server = http.createServer(app);
   t.after(() => {
     server.closeAllConnections();
@@ -60,7 +63,7 @@ test("/orders/export is not captured by :ref", limit, async (t) => {
   assert.equal(await res.text(), "x\n");
 });
 
-test("a body over bodyLimit is 413 with the default HTML page", limit, async (t) => {
+test("a body over bodyLimit is 413 BODY_TOO_LARGE as JSON", limit, async (t) => {
   const url = await serve(t, { bodyLimit: 10 });
   const res = await fetch(`${url}/orders`, {
     method: "POST",
@@ -68,8 +71,9 @@ test("a body over bodyLimit is 413 with the default HTML page", limit, async (t)
     body: JSON.stringify(sample),
   });
   assert.equal(res.status, 413);
-  // The documented gap: the Part 04 server answers JSON. Chapter 5.2 replaces this.
-  assert.ok(res.headers.get("content-type")?.startsWith("text/html"));
+  assert.ok(res.headers.get("content-type")?.startsWith("application/json"));
+  const body = (await res.json()) as { error: { code: string } };
+  assert.equal(body.error.code, "BODY_TOO_LARGE");
 });
 
 test("a wrong content-type leaves req.body unset: 400", limit, async (t) => {
@@ -83,7 +87,7 @@ test("a wrong content-type leaves req.body unset: 400", limit, async (t) => {
   assert.equal(body.error.code, "INVALID_ORDER");
 });
 
-test("a rejecting store.put is 500 with no try/catch (Express 5)", limit, async (t) => {
+test("a rejecting store.put is 500 INTERNAL, with no try/catch", limit, async (t) => {
   const store = stubStore(async () => {
     throw new Error("disk full");
   });
@@ -94,6 +98,7 @@ test("a rejecting store.put is 500 with no try/catch (Express 5)", limit, async 
   });
   assert.equal(res.status, 500);
   assert.equal(res.headers.get("location"), null); // nothing was stored: no Location
+  assert.equal(await res.text(), '{"error":{"code":"INTERNAL"}}'); // no "disk full"
 });
 
 test("HEAD /orders/PO-1 is 200: Express answers it from the GET", limit, async (t) => {

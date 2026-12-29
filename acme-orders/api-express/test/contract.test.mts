@@ -6,8 +6,8 @@ import { listen } from "../../server/src/http/http-server.mts";
 import { createExpressApp } from "../src/app.mts";
 
 // The same suite as server/test/contract.test.mts, against the Express app.
-describeOrderApi("Express app", async () => {
-  const fixture = await openTempStore();
+describeOrderApi("Express app", async (scenario) => {
+  const fixture = await openTempStore(scenario);
   const server = http.createServer(createExpressApp(fixture.options));
   const port = await listen(server);
   return {
@@ -18,4 +18,4 @@ describeOrderApi("Express app", async () => {
       await fixture.dispose();
     },
   };
-});
+}, { list: true });
