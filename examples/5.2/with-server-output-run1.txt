@@ -1,0 +1,7 @@
+$ node --test examples/5.2/testing/with-server.test.mts
+✔ a bad body is 400 INVALID_ORDER
+✔ broken JSON is 400 BAD_JSON: the body parser ran
+✔ a placed order can be read back; another is 404
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0

@@ -1,0 +1,9 @@
+$ node --test examples/5.2/testing/no-server.test.mts
+✔ validate passes a good body on and keeps the parsed value
+✔ validate sends a bad body to next as a 400 error
+✔ the error layer answers 500 with a code only
+✔ a handler with four parameters is an error handler
+✔ the service enforces the quantity rule over a fake repository
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0

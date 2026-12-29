@@ -1,0 +1,22 @@
+$ node --test examples/5.2/broken/stub-lies.test.mts
+✔ loose stub: broken handler answers 404
+✖ strict stub: broken handler answers once
+✖ server: broken handler raises no error
+✔ strict stub: fixed handler answers once
+✔ server: fixed handler raises no error
+ℹ tests 5
+ℹ pass 3
+ℹ fail 2
+✖ strict stub: broken handler answers once
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "header after the answer"
+✖ server: broken handler raises no error
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+    {
+      status: 404,
+  +   thrown: [
+  +     'ERR_HTTP_HEADERS_SENT'
+  +   ]
+  -   thrown: []
+    }
