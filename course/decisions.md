@@ -11556,3 +11556,4 @@ Consequences: 5.4 reuses `listQuery` and the body adapter and runs the same suit
 true); 5.5's exception filter wraps the same `mapError`; Part 07 starts pagination and error
 format from this chapter's query and body; Part 08 receives the chunked-body gap, `query
 parser: extended` with `allowPrototypes` and `trust proxy`.
+- **D60** 5.2.1 is 189 prose words (target 190, ceiling 205). The 5.2 build machinery is copied from `examples/5.1/` (D47); `probe-versions.sh` reads the root `node_modules` instead of installing in a temp folder (express and zod are already installed). The scenario cites the saved 5.1.11 table and 5.1.7 run, no new run; the box omits the resolved-dependency rows (the plan's versions.md rows), which 5.2.3's writer prints from `probe-versions-output.txt` if needed.
