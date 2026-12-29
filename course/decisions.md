@@ -11385,3 +11385,11 @@ apply; the planner's recommendation was taken on every open point:
   of D22 and D26; (2) lockfiles are ignored by git, so `router` below 2.3.0 is possible on
   an old checkout (the chapter guards with `typeof`); (3) the Express guide pages stay
   unreadable (403): the chapter marks guide-only facts "recalled, verify".
+
+## 2026-12-29: Section 5.1.1 (Why this matters)
+
+- **D28** The 5.1 build machinery is copied from `examples/4.11/` (build-section, build-key,
+  check-blocks, samples) with chapter ids and the plan's 15 file names; `mutate.mjs` and
+  `mutants-report.mjs` stay with the Lab A writer. The 5.1.1 version box lists `router`
+  2.3.0 as resolved, not pinned (`examples/5.1/probe-versions.sh`, two equal runs).
+  CLAUDE.md and style-guide section 6 now say "4.7-5.x" (D18). 149 prose words, target 150.
