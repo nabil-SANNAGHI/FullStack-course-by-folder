@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 5.2 plan
+Next: Section 5.2.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-29 | Chapter 5.2 plan | course/plans/chapter-5.2.md (Status: approved, automatic), course/{outline,progress,decisions}.md, examples/5.2/plan-probes/ (14 scratch probes with saved outputs) | 16 files, 5,850 planned prose words (Part budget 6,400; about 1,050 left for the fix pass; key budget 1,400, hard stop 1,450); lab +49 tests (about 669: Lab A 656, Lab B 669; server 287; api-express 76); D46-D59; express 5.3.0 and zod 4.6.7 probed on Node 26.14.0; baseline 620 / 281 / 33 re-run; finding: the declared-length wait is body-parser's `dump`, not only `finalhandler` (5.1.7 attribution, D54). |
 | 2026-12-29 | 5.1 review fixes | reviews/chapter-5.1.md (Resolution), book/05-express-nestjs/5.1.01 to .16 (generated), acme-orders/api-express/{src/orders/router.mts,src/middleware/request-context.mts,test/{express-server,serve-express}.test.mts}, examples/5.1/{templates/,key-template.md,body.mts,probe-lab-a-package.sh,probe-lab-b.sh,exercises/exercise-mutant-reasons.tsv,lab-a-differences.mts,probe-lab-a-mutants.sh,lab-b-await-check.sh} + re-saved outputs (body, lab-a-package, lab-b tests/checkpoint/repeat/load/diff/mutants, exercise-mutants), course/{decisions,glossary,progress}.md | All 25 findings fixed, none declined (the eight author decisions taken at the reviewer's recommendation, D45). Lab B 24 tests, `npm test` 620, `node --test server/test/` 281; Lab B and exercise mutants re-run twice, identical (Lab B 110 run: 89 killed, 18 hung, 3 survive; exercises 193 run: 132 killed, 17 hung, 44 survive); the reviewer's mutants B1 to B5 are killed. Chapter prose 6,817 words (5.1.16 1,442). Chapter 5.1 complete. Next: Chapter 5.2 plan |
 | 2026-12-29 | 5.1.16 Summary, cheat sheet, further reading and answer key | book/05-express-nestjs/5.1.16-summary-answer-key.md (generated), examples/5.1/key-template.md, course/{decisions,progress}.md | Node v26.14.0, express 5.3.0. Built by `node examples/5.1/build-key.mjs` from saved files only; no new run, no new example. Summary (one sentence per core section and both labs, through-line, forward chapters 5.2, 5.3, 5.10, 9.7, Part 08), a 16-line text cheat sheet, checklist, further reading (four fetched pages, status 200 on 2026-12-29: Node `http`, Express `History.md`, router and body-parser READMEs; the Express guides and Nest docs named as recalled, no link), a not-verified list, quiz answers 1-9 (saved `quiz-output.txt` plus five `@@evidence@@` blocks), six full exercise solutions with their saved checks (mutants 193 run, 132 killed, 17 hung, 44 survived) and ten interview notes of 100 to 103 words each, each with a follow-up, a trade-off and a failure mode. 1,440 prose words (plan 1,150, hard stop 1,450); chapter 5,916. Glossary: all plan terms of 5.1 already present, none added. Gates: check-book, check-refs, `--check` (key and sections), check-blocks, typecheck:examples, site `npm test` 14 pass, acme-orders typecheck 0 and `npm test` 619 pass. Next: review of Chapter 5.1 |
 | 2026-12-29 | 5.1.15 Interview questions and quiz | book/05-express-nestjs/5.1.15-interview-quiz.md (generated), examples/5.1/{templates/5.1.15-interview-quiz.md,quiz-answers.md,quiz/quiz.mts,quiz/probe-quiz.sh,quiz/quiz-output.txt,quiz/quiz-output-run1.txt} | Node v26.14.0, express 5.3.0, router 2.3.0. Ten interview questions (questions only, each with a section ref and a follow-up) and nine quiz items; all nine run by one script (`quiz/quiz.mts`, one in-process server on port 0, no child), two runs identical, nothing printed that varies. Answers only in `examples/5.1/quiz-answers.md` (quiz lines and interview outlines with saved-output names) for 5.1.16. 253 prose words by word-count (target 280, ceiling 302). No new term; no closed section edited. Gates: check-book, check-refs, check-blocks, builder --check, typecheck:examples. Next: 5.1.16 |
@@ -819,7 +820,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 | Chapter | Title | Status |
 | --- | --- | --- |
 | 5.1 | Express Internals: Middleware, Routing & the Request Lifecycle | complete |
-| 5.2 | Express Error Handling, Validation & Project Structure | not started |
+| 5.2 | Express Error Handling, Validation & Project Structure | planned |
 | 5.3 | NestJS Architecture: Modules, Providers & Dependency Injection | not started |
 | 5.4 | Controllers, DTOs & Validation with Standard Schema | not started |
 | 5.5 | The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters | not started |

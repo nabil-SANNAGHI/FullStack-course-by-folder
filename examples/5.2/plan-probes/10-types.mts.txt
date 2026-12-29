@@ -1,0 +1,49 @@
+// Probe 10 (kept as .txt so typecheck:examples ignores it; copied to .mts to check).
+// Typed requests: Request<Params, ResBody, ReqBody, Query> and a validate() that
+// returns a RequestHandler with the same four type arguments.
+import express from "express";
+import type { Request, RequestHandler, Response } from "express";
+import * as z from "zod";
+
+type Schemas = { params?: z.ZodType; query?: z.ZodType; body?: z.ZodType };
+type P<S extends Schemas> = S["params"] extends z.ZodType ? z.output<S["params"]> : Record<string, string>;
+type Q<S extends Schemas> = S["query"] extends z.ZodType ? z.output<S["query"]> : Record<string, unknown>;
+type B<S extends Schemas> = S["body"] extends z.ZodType ? z.output<S["body"]> : unknown;
+
+function validate<const S extends Schemas>(schemas: S): RequestHandler<P<S>, unknown, B<S>, Q<S>> {
+  return (req, _res, next) => {
+    const out = [schemas.params?.safeParse(req.params), schemas.query?.safeParse(req.query), schemas.body?.safeParse(req.body)];
+    void out;
+    next();
+  };
+}
+
+const list = {
+  query: z.object({ limit: z.coerce.number().int().min(1).max(100).default(20), cursor: z.string().optional() }),
+};
+const router = express.Router();
+// 1. validate() first: the handler after it is typed from the same schemas
+router.get("/orders", validate(list), (req, res) => {
+  const limit: number = req.query.limit; // number, not string | ParsedQs | ...
+  const cursor: string | undefined = req.query.cursor;
+  // @ts-expect-error `nope` is not in the query schema
+  req.query.nope;
+  res.json({ limit, cursor });
+});
+// 2. A handler written on its own, with the generics spelled out
+type ListReq = Request<Record<string, string>, unknown, unknown, z.output<typeof list.query>>;
+async function listOrders(req: ListReq, res: Response): Promise<void> {
+  res.json({ limit: req.query.limit });
+}
+router.get("/orders2", validate(list), listOrders);
+// 3. Without validate(): the default types
+router.get("/raw", (req) => {
+  // @ts-expect-error the default query value is a union, not a number
+  const n: number = req.query.limit;
+  void n;
+});
+// 4. A route-string param type and a validate() param type together
+router.get("/orders/:ref", validate({ params: z.object({ ref: z.string().min(1) }) }), (req, res) => {
+  const ref: string = req.params.ref;
+  res.json({ ref });
+});

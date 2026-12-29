@@ -11465,3 +11465,94 @@ was taken on each; no finding was declined.
   output now says "now devOptional" and "now production"; the `lab-b-diff` command is limited
   to `server/src`. (8) Chapter prose 6,817 words (was 5,916); 5.1.16 is 1,442 (hard stop
   1,450). No closed section edited.
+
+## 2026-12-29: Chapter 5.2 plan (Express Error Handling, Validation & Project Structure; approved automatically by standing delegation)
+
+Plan: course/plans/chapter-5.2.md (Status: approved, automatic, 2026-12-29). Section list:
+5.2.01 why; 5.2.02 error-handling middleware and the catch-all 404; 5.2.03 the paths that
+skip the handler (final handler, headers sent, a client that left, a callback throw, the
+declared-length wait); 5.2.04 the query string; 5.2.05 validation middleware and typed
+requests; 5.2.06 structure by hand: layers and feature folders; 5.2.07 the composition
+root `createApp(deps)`; 5.2.08 prefixes and versioned mounts; 5.2.09 testing Express
+without a server and with one; 5.2.10 where Express stops helping; 5.2.11 lab A: errors,
+validation and the list; 5.2.12 lab B: feature folders and the composition root; 5.2.13
+clinic; 5.2.14 exercises (6); 5.2.15 interview (10) and quiz (9); 5.2.16 summary and key.
+Default mapping kept (one why, nine core, two labs, clinic, exercises, one questions file,
+one answers file). Scratch probes: examples/5.2/plan-probes/ (Node.js 26.14.0, express
+5.3.0, zod 4.6.7; the tree at the end of Chapter 5.1, `npm test` 620). The Part 05
+decisions D1-D17 and the 5.1 decisions D18-D45 apply; the planner's recommendation was
+taken on every open point:
+
+- **D46** 16 files, 5,850 planned prose words (Part plan budget 6,400; 550 under on
+  purpose, about 1,050 left for the fix pass under the 7,000 cap). The 5.1 lessons applied:
+  sections landed at 90 to 95% of target, the key ran 290 words over (so it is budgeted at
+  1,400, with a hard stop at 1,450: ten interview notes alone are about 1,014 words by the
+  D44 count), the fix pass added about 900 words.
+- **D47** Generated sections continue (D18); the writer of 5.2.01 copies the builders from
+  `examples/5.1/` into `examples/5.2/`; CLAUDE.md and the style guide already say "4.7-5.x"
+  and are not edited.
+- **D48** The error layer reuses `handleError`, `mapError` and `HttpError`
+  (`server/src/http/`) unchanged. A `toKnownError` adapter turns the body-parser shape
+  (`status`, `type`: `entity.too.large` 413 `BODY_TOO_LARGE`, `entity.parse.failed` 400
+  `BAD_JSON`, any other 4xx `BAD_REQUEST`) into an `HttpError`; everything else passes
+  through to `mapError`. One function answers; the layer does not read `NODE_ENV` and never
+  copies `err.body` (probe: a `SyntaxError` from the JSON parser carries the raw body text).
+- **D49** Validation is Zod 4 in `validate({ params, query, body }, codes?)`, typed by its
+  schemas (`RequestHandler<P, unknown, B, Q>`). A failure is a `RequestValidationError`
+  (an `HttpError`, 400) whose message is the issues as `path: message` joined by `; `, the
+  format of `parseSupplierOrder`, so the `INVALID_ORDER` bytes do not change; the body carries
+  no `issues` array (error-format policy: Chapter 7.1). `req.query` is a getter in Express 5
+  (assignment throws `TypeError`), so it is replaced by `Object.defineProperty`; `req.params`
+  and `req.body` by assignment. Default codes `INVALID_PARAMS`, `INVALID_QUERY`,
+  `INVALID_BODY`; the order route passes `INVALID_ORDER`.
+- **D50** The body schema is an adapter over `parseSupplierOrder` (`z.unknown().transform`
+  with `ctx.issues.push`). `supplierOrderSchema` stays unexported: exporting it would change
+  the export-name contract test of Section 1.8.8 (closed); `src/` is unchanged in Part 05.
+  5.4 may revisit this with its own recorded reason.
+- **D51** Query numbers use a regex, `transform(Number)` and `pipe(z.int().min(1).max(100))`
+  with a default of 20, not `z.coerce.number()` (probe: `"0x10"` is 16, `"1e2"` is 100,
+  `" 7 "` is 7, `""` is 0). Unknown query keys are stripped (`z.object`); the app's `query
+  parser` stays `simple`.
+- **D52** `GET /orders?limit&cursor` pages over the log lines: the position of first
+  appearance rides in the cursor's `createdAtMs` field (the store has no clock; a comment
+  says so), `id` is the ref, `pageAt` takes the page. The service checks that the cursor's id
+  is the ref at that position (`AppError("INVALID_INPUT")`): a consistency check, not a
+  signature (Chapter 8.11). Maximum limit 100, default 20.
+- **D53** The shared suite takes a **scenario** (`normal`, `small-limit`, `failing-put`,
+  `failing-export`) built by `openTempStore`, and `features.list`; six new cases run on both
+  servers (bad JSON, oversize, declared length answered at once, bad `%`, store failure is 500
+  `INTERNAL`, export failure) and three list cases on Express; the 405 table is per feature.
+  `server/test/contract.test.mts`, `api-express/test/contract.test.mts` and
+  `api-contract/*` change; no `server/src` file changes.
+- **D54** The declared-length wait of Section 5.1.7 is closed by a `declaredLength(limit)`
+  layer before the parser (Part 04's `readBody` rule). **Finding**: 5.1.7 attributed the wait
+  to `finalhandler` from source lines; with a custom error handler the client still waits,
+  because `body-parser/lib/read.js` calls `dump(req, ...)` (`onFinished(req, callback);
+  req.resume()`, lines 156 and 244-251) before `next(err)`. A chunked body over the limit
+  still waits (disclosed, Part 08). 5.2.3 states the correction in one sentence; 5.1.7 is
+  **not** edited (closed); the author may order an edit of its template.
+- **D55** Structure: `orders/{router,controller,service,repository,schemas}.mts` under
+  `createApp(deps)` (`repository`, `logger`, `bodyLimit`, `prefix`); `createExpressApp(
+  options)` stays as the 5.1 adapter, so `createExpressServer`, `serve-express.mts` and the
+  seam do not change; `/health` is a small router outside the prefix; `prefix` is `""` or
+  `/segment...` (a `RangeError` at start: `app.use("v1", r)` matches nothing and raises no
+  error); the app enables `case sensitive routing` and `strict routing` (`/V1/orders` is 200
+  without it); the error layer is mounted last.
+- **D56** Test target +49 (about 669): Lab A +36 (656), Lab B +13 (669); `node --test
+  server/test/` 281 to 287; `node --test api-express/test/` 33 to 76. This replaces the Part
+  plan's +34 (about 635), computed from the pre-5.1 baseline of 569; the targets of 5.3 to
+  5.10 move up by the difference and each chapter records its real numbers.
+- **D57** Testing: stubs for middleware (no server), a hand-written fake repository for the
+  service, port 0 with `fetch` for the app. A hand-built `IncomingMessage` over a `PassThrough`
+  runs an app without a port (probe) but leans on `assignSocket`: shown once, not used.
+  `supertest` is named (Chapter 10.4), not installed (D17).
+- **D58** `Request` has five type parameters in `@types/express-serve-static-core` 5.1.5 (the
+  fifth is `Locals`); the chapter says "four, and a fifth for `res.locals`".
+- **D59** `HEAD` stays a documented difference (Express answers it from the `GET` handler,
+  including `HEAD /orders/export`; Part 04 answers 405) and is pinned by a test, not made the
+  same; `OPTIONS` is already equal (405 with the same `Allow`) and is not added to the suite.
+
+Consequences: 5.4 reuses `listQuery` and the body adapter and runs the same suite (`features.list`
+true); 5.5's exception filter wraps the same `mapError`; Part 07 starts pagination and error
+format from this chapter's query and body; Part 08 receives the chunked-body gap, `query
+parser: extended` with `allowPrototypes` and `trust proxy`.

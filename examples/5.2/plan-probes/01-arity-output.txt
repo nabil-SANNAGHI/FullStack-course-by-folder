@@ -1,0 +1,34 @@
+handler.length 4
+A four params last:
+ /ok -> 200 ok
+ /throw -> 500 {"handled":"boom"}
+ /next-err -> 500 {"handled":"via next"}
+ /string -> 500 {"handled":"just a string"}
+ /status -> 500 {"handled":"gone"}
+handler.length 3
+B three params:
+ /ok -> 200 ok
+ /throw -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /next-err -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /string -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /status -> 410 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+handler.length with default 3
+C default on 4th:
+ /ok -> 200 ok
+ /throw -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /next-err -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /string -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /status -> 410 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+D before routes:
+ /ok -> 200 ok
+ /throw -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /next-err -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /string -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /status -> 410 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+handler.length rest 0
+E rest params:
+ /ok -> 200 ok
+ /throw -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /next-err -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /string -> 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8
+ /status -> 410 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8

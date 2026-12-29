@@ -1,0 +1,5 @@
+""     /orders=200 /v1/orders=404 /v1orders=404
+"/"    /orders=200 /v1/orders=404 /v1orders=404
+"/v1"  /orders=404 /v1/orders=200 /v1orders=404
+"/v1/" /orders=404 /v1/orders=200 /v1orders=404
+"v1"   /orders=404 /v1/orders=404 /v1orders=404

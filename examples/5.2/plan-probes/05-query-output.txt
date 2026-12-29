@@ -1,0 +1,10 @@
+simple {"a":["1","2"],"b[c]":"3","d[]":"4","e":"","f":"","limit":["5","6"],"__proto__":"x","g":"�"}
+extended {"a":["1","2"],"b":{"c":"3"},"d":["4"],"e":"","f":"","limit":["5","6"],"g":"%E0%A4"}
+false-fn {"raw":"a=1&a=2&b[c]=3&d[]=4&e=&f&limit=5&__proto__=x&limit=6&g=%E0%A4"}
+extended 30 a[]: {"keys":1,"type":"object","isArr":false}
+extended a[0..29] index form: {"keys":1,"type":"object","isArr":false}
+extended 1100 keys: {"keys":1000,"type":"undefined","isArr":false}
+simple 1100 keys: {"keys":1000}
+after plain assignment: {"limit":"1"}
+inside: {"assignQuery":"TypeError: Cannot set property query of #<IncomingMessage> which has only a getter","defineQuery":"{\"limit\":9}","assignParams":"{\"ref\":\"REPLACED\"}","locals":["keep"]}
+replace: {"then":"REPLACED","query":{"limit":9}}

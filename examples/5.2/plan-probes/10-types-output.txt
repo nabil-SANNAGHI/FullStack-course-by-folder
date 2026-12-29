@@ -1,0 +1,1 @@
+tsc -p (strict, erasableSyntaxOnly, repository options) on 10-types.mts.txt copied to .mts: exit 0; the two @ts-expect-error lines held (a wrong query key, and a number read from an untyped query).

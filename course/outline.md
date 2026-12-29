@@ -729,6 +729,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.1.15 Interview questions and self-check quiz (interview) -> 5.1.15-interview-quiz.md
   - 5.1.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.1.16-summary-answer-key.md
 - 5.2 Express Error Handling, Validation & Project Structure
+  - 5.2.1 Why this matters, objectives and prerequisites -> 5.2.01-why-this-matters.md
+  - 5.2.2 Error-handling middleware and the catch-all 404 (core) -> 5.2.02-error-middleware.md
+  - 5.2.3 The paths that skip the handler: final handler, headers sent, a client that left (core) -> 5.2.03-failure-paths.md
+  - 5.2.4 The query string: parsers, arrays and coercion (core) -> 5.2.04-query-string.md
+  - 5.2.5 Validation middleware and typed requests (core) -> 5.2.05-validation-middleware.md
+  - 5.2.6 Structure by hand: layers and feature folders (core) -> 5.2.06-layers-feature-folders.md
+  - 5.2.7 The composition root: `createApp(deps)` (core) -> 5.2.07-composition-root.md
+  - 5.2.8 Prefixes and versioned mounts (core) -> 5.2.08-prefix-versioned-mount.md
+  - 5.2.9 Testing Express without a server and with one (core) -> 5.2.09-testing-express.md
+  - 5.2.10 Where Express stops helping (core) -> 5.2.10-where-express-stops.md
+  - 5.2.11 Guided lab A: errors, validation and the list (guided lab) -> 5.2.11-lab-errors-validation.md
+  - 5.2.12 Guided lab B: feature folders and the composition root (guided lab) -> 5.2.12-lab-structure-root.md
+  - 5.2.13 Common mistakes and debugging clinic (debugging clinic) -> 5.2.13-common-mistakes.md
+  - 5.2.14 Exercises (exercises) -> 5.2.14-exercises.md
+  - 5.2.15 Interview questions and self-check quiz (interview) -> 5.2.15-interview-quiz.md
+  - 5.2.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.2.16-summary-answer-key.md
 - 5.3 NestJS Architecture: Modules, Providers & Dependency Injection
 - 5.4 Controllers, DTOs & Validation with Standard Schema
 - 5.5 The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters

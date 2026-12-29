@@ -1,0 +1,18 @@
+page 1: {"refs":["PO-1","PO-2"],"next":true}
+page 2: {"refs":["PO-3:EUR","PO-4:EUR"],"next":true}
+page 3: {"refs":["PO-5"]}
+GET ?limit=0             400 {"error":{"code":"INVALID_QUERY","message":"limit: Too small: expected number to be >=1"}}
+GET ?limit=abc           400 {"error":{"code":"INVALID_QUERY","message":"limit: limit must be a whole number"}}
+GET ?limit=0x10          400 {"error":{"code":"INVALID_QUERY","message":"limit: limit must be a whole number"}}
+GET ?limit=1e2           400 {"error":{"code":"INVALID_QUERY","message":"limit: limit must be a whole number"}}
+GET ?limit=101           400 {"error":{"code":"INVALID_QUERY","message":"limit: Too big: expected number to be <=100"}}
+GET ?limit=1&limit=2     400 {"error":{"code":"INVALID_QUERY","message":"limit: Invalid input: expected string, received array"}}
+GET ?cursor=%%          400 {"error":{"code":"INVALID_QUERY","message":"cursor: cursor has bad characters"}}
+GET ?cursor=AAAA         400 {"error":{"code":"INVALID_QUERY","message":"cursor: cursor has an unknown version or is too short"}}
+GET ?limit=3&extra=1     200 {"items":[{"ref":"PO-1","tenantId":"t","currency":"EUR","lines":[]},{"ref":"PO-2","tenantId":"t","currency":"USD","l
+GET ?                    200 {"items":[{"ref":"PO-1","tenantId":"t","currency":"EUR","lines":[]},{"ref":"PO-2","tenantId":"t","currency":"USD","l
+POST invalid: 400 {"error":{"code":"INVALID_ORDER","message":"supplier row is invalid: tenantId: Invalid input: expected string, received undefined; currency:
+POST bad json: 400 {"error":{"code":"BAD_JSON","message":"the body is not JSON"}}
+POST too big: 413 {"error":{"code":"BODY_TOO_LARGE","message":"body too large"}}
+GET /boom: 500 {"error":{"code":"INTERNAL"}}
+log rows: [["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_QUERY",400],["warn","request rejected","INVALID_ORDER",400],["warn","request rejected","BAD_JSON",400],["warn","request rejected","BODY_TOO_LARGE",413],["error","request failed","INTERNAL",null]]

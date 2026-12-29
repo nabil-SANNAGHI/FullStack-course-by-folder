@@ -1,0 +1,10 @@
+a /export: fetch failed: other side closed
+a /late: status 200, fetch failed: other side closed
+  b: headersSent, delegating with next(err)
+b /export: fetch failed: other side closed
+  b: headersSent, delegating with next(err)
+b /late: status 200, fetch failed: other side closed
+  c: handler threw ERR_HTTP_HEADERS_SENT
+c /export: fetch failed: other side closed
+  c: handler threw ERR_HTTP_HEADERS_SENT
+c /late: status 200, no end of body within 1.5 s (client hangs)
