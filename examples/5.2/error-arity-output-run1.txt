@@ -1,0 +1,6 @@
+$ node examples/5.2/error-arity.mts
+four parameters, last    length 4  /ok 200  /throw 500 application/json
+three parameters, last   length 3  /ok 200  /throw 500 text/html + stack
+default on the fourth    length 3  /ok 200  /throw 500 text/html + stack
+rest parameters          length 0  /ok 200  /throw 500 text/html + stack
+four parameters, first   length 4  /ok 200  /throw 500 text/html + stack

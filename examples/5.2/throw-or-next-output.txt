@@ -1,0 +1,8 @@
+$ node examples/5.2/throw-or-next.mts
+/sync      500 {"handled":"sync throw"}
+/next      500 {"handled":"next(err)"}
+/async     500 {"handled":"async throw"}
+/reject    500 {"handled":"rejection"}
+/text      500 {"handled":"a string"}
+/null      404 (html)
+/next-null 404 (html)
