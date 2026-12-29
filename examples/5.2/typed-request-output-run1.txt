@@ -1,0 +1,5 @@
+$ node examples/5.2/typed-request.mts
+/orders            200 {"limit":20,"plusOne":21}
+/orders?limit=7    200 {"limit":7,"plusOne":8}
+/named?limit=3     200 {"limit":3}
+/untyped?limit=4   200 {"limit":"4","type":"string"}
