@@ -1,0 +1,3 @@
+$ node examples/5.1/params-types.mts
+GET /v1/orders/PO-1 -> 200 {"ref":"PO-1"}
+GET /v1/files/a/b -> 200 {"parts":["a","b"]}
