@@ -1,0 +1,4 @@
+$ node examples/5.2/broken/service-reads-req.mts
+takes req, given {}: TypeError: Cannot read properties of undefined (reading 'limit')
+takes req, given a fake: AppError: limit above 100
+takes a number, given 500: AppError: limit above 100

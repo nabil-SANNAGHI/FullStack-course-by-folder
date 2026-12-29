@@ -1,0 +1,23 @@
+$ node examples/5.2/grow.mts
+by-feature
+  invoices/controller.mts
+  invoices/repository.mts
+  invoices/router.mts
+  invoices/schemas.mts
+  invoices/service.mts
+  orders/controller.mts
+  orders/repository.mts
+  orders/router.mts
+  orders/schemas.mts
+  orders/service.mts
+by-layer
+  controller/invoices.mts
+  controller/orders.mts
+  repository/invoices.mts
+  repository/orders.mts
+  router/invoices.mts
+  router/orders.mts
+  schemas/invoices.mts
+  schemas/orders.mts
+  service/invoices.mts
+  service/orders.mts

@@ -1,0 +1,6 @@
+$ grep -c 'from "express"' examples/5.2/layers/orders/*.mts
+examples/5.2/layers/orders/controller.mts:1
+examples/5.2/layers/orders/repository.mts:0
+examples/5.2/layers/orders/router.mts:1
+examples/5.2/layers/orders/schemas.mts:0
+examples/5.2/layers/orders/service.mts:0
