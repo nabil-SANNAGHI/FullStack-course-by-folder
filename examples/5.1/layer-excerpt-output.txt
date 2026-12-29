@@ -1,0 +1,29 @@
+$ sed -n '154,181p' node_modules/router/lib/layer.js
+Layer.prototype.handleRequest = function handleRequest (req, res, next) {
+  const fn = this.handle
+
+  if (fn.length > 3) {
+    // not a standard request handler
+    return next()
+  }
+
+  // Skip tracing for route dispatch wrappers (this.route is only set on the
+  // internal layer that calls route.dispatch); the user handlers inside the
+  // route are traced individually. Also skip when there are no subscribers,
+  // to avoid allocating a context object on every request.
+  if (this.route || !shouldTrace(requestChannel)) {
+    try {
+      // invoke function
+      const ret = handlePromise(fn(req, res, next))
+
+      // wait for returned promise
+      if (ret) {
+        ret.then(noop, function (error) {
+          next(error || new Error('Rejected promise'))
+        })
+      }
+    } catch (err) {
+      next(err)
+    }
+    return
+  }

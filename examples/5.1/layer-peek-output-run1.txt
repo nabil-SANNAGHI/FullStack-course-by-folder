@@ -1,0 +1,4 @@
+$ node examples/5.1/layer-peek.mts
+jsonParser: rawPath /, no route, regexp undefined
+router: rawPath /v1, no route, regexp undefined
+handle: rawPath /orders/:ref, route /orders/:ref [getOrder get], regexp undefined
