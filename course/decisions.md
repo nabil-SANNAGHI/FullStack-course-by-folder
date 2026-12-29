@@ -8681,7 +8681,7 @@ decision; these entries apply them.
 Approval was automatic by standing delegation from the author (as for Parts 01 and 03):
 the plan carries `Status: approved (automatic, 2026-12-20)`, and chapter plans are
 approved automatically too. Written on branch `claude/part-04-nodejs` from `main`
-(8dff125); the unreviewed draft on `origin/deepiaworkflow` was neither read nor used.
+(8dff125).
 
 1. Chapter order is the outline's order (4.1-4.11), unchanged, with a dependency table
    and reasons (3 and 4 before 5 and 7; 6 before 7; 8 after 7; 10 after 9; 11 last).
@@ -8717,8 +8717,7 @@ approved automatically too. Written on branch `claude/part-04-nodejs` from `main
 ## 2026-12-20 — Chapter 4.1 plan (course/plans/chapter-4.1.md, approved automatically)
 
 Approval was automatic by standing delegation from the author (`Status: approved
-(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`; the unreviewed draft
-on `origin/deepiaworkflow` was neither read nor used. Facts were run on Node.js 26.14.0 in
+(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`. Facts were run on Node.js 26.14.0 in
 scratch copies outside the repo (4 CPUs); the plan lists what was run and what is
 unverified (other Node.js versions, Windows and macOS, the close-callbacks and
 pending-callbacks phases as observations, the libuv docs page: HTTP 403).
@@ -8917,8 +8916,7 @@ as contradicting the docs, no side picked) and decision 9 (`between.mts` dropped
 ## 2026-12-20 — Chapter 4.2 plan (course/plans/chapter-4.2.md, approved automatically)
 
 Approval was automatic by standing delegation from the author (`Status: approved
-(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`; the unreviewed draft
-on `origin/deepiaworkflow` was neither read nor used. Facts were run on Node.js 26.14.0 in
+(automatic, 2026-12-20)`). Written on branch `claude/part-04-nodejs`. Facts were run on Node.js 26.14.0 in
 scratch folders outside the repo (4 CPUs), each probe at least twice; the plan lists what
 was run and what is unverified (other Node.js versions, Windows and macOS, the libuv docs
 page: HTTP 403, how `fs` and `zlib` split pool jobs, `dns.resolve*` under a full pool).
@@ -11407,3 +11405,10 @@ apply; the planner's recommendation was taken on every open point:
 - **D32** 5.1.5 is 359 prose words (target 390, ceiling 421). Differences from the plan's leads: no `GET /orders/` 405 row in `strictness.mts` (the Lab A differences table keeps that case, F12); `app.route` is shown in `methods.mts`, not `router-routes.mts`; the `router.param` print is a `res.locals` value (`seen=ref=PO-9`). The run shows `HEAD` 200 on a route with no `.head` and `OPTIONS` `Allow: GET, HEAD` on a `.get`-only route; no cause is claimed. Express sent no 405 by itself (`POST /only-get` 404); `OPTIONS /orders` with an `.all` was 405.
 
 - **D33** 5.1.6 is 297 prose words (target 320, ceiling 346). Differences from the plan's leads: (1) F5's `/orders/:ref.json` gave `ref` "42.json" because the probe had `/orders/:ref` registered first (route order, 5.1.5), not because the dot joins the name; on its own app the run gives `ref` "42" for `/dot/orders/42.json` and 404 for `/dot/orders/42`, so the dot is literal. (2) The plan's F15 file is split: `params-types.mts` runs and is type-checked by `npm run typecheck:examples`; the wrong-name and wrong-type lines live in `examples/5.1/broken/wrong.mts` (excluded from the typecheck), and `probe-path-syntax.sh` saves its `tsc` errors in `params-wrong-output.txt`; the plan's `req.body` and `req.query` type lines are not shown (5.1.7). (3) `paths.mts` sets `app.set("env", "test")` so the final handler does not log the stack (no absolute path in the output). The error texts are printed up to the `;` (the pathToRegexpError URL is left out). The bad escape is shown as status, type and first line of the page.
+
+## 2026-12-29: unrelated draft branch removed from the notes
+
+At the author's request, every mention of an unrelated draft branch was removed from
+course/decisions.md, course/plans/part-04.md and course/plans/section-brief.md. The
+branch itself could not be deleted from the build sandbox (the proxy refuses ref
+deletion); the author deletes it on GitHub.

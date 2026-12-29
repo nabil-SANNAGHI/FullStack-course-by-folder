@@ -1,7 +1,7 @@
 # Section writer brief (Part 04; shared rules)
 
 Context: course-book in /home/user/FullStack-course-by-folder, branch
-claude/part-04-nodejs (stay on it; never read or use origin/deepiaworkflow).
+claude/part-04-nodejs (stay on it).
 One section per agent. Read: CLAUDE.md, course/style-guide.md section 2,
 the chapter plan (binding: this section's entry, plan facts, deviations, "Not verified"),
 course/plans/part-04.md, course/decisions.md (plan facts often differed from runs; the
