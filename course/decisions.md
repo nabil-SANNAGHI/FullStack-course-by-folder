@@ -11401,3 +11401,5 @@ apply; the planner's recommendation was taken on every open point:
   (target 360).
 
 - **D30** 5.1.3 is 342 prose words (target 370). Run facts differ from F7 in one detail: the plan's `res.json` against `res.send({})` comparison is shown as equal JSON bodies (`res.status(201).send({ n: 1 })` and `res.json({ n: 1 })`). `res.locals` and `app.locals` are shown in the same run as `req` (`req-res.mts`), not a separate one.
+
+- **D31** 5.1.4 is 366 prose words (target 400). Plan facts differ from runs in two details: (1) the plan said a layer that never answers hangs "until `requestTimeout`"; `hang.mts` (`requestTimeout` 400, check interval 100) shows 0 bytes and an open socket at 1500 ms, so the section states only that run and claims no timeout ending; (2) the `next(err)` path is named, not run, because without error middleware it prints the default error page with a stack (5.1.13 and Chapter 5.2).

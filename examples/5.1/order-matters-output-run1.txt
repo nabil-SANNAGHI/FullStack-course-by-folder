@@ -1,0 +1,7 @@
+$ node examples/5.1/order-matters.mts
+json and gate last
+  POST /orders 200 {"bodyType":"undefined"}
+  GET /admin, no authorization 200 {"secret":"totals"}
+json and gate before the routes
+  POST /orders 200 {"bodyType":"object"}
+  GET /admin, no authorization 401 {"error":"unauthorized"}

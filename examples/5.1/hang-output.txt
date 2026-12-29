@@ -1,0 +1,4 @@
+$ node examples/5.1/hang.mts
+requestTimeout 400 ms; after 1500 ms:
+  bytes received: 0
+  server closed the socket: false
