@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-trail: 10 of 10 runs passed
+ex-json: 10 of 10 runs passed
+ex-port: 10 of 10 runs passed
+ex-table: 10 of 10 runs passed
+ex-timing: 10 of 10 runs passed
+ex-drain: 10 of 10 runs passed

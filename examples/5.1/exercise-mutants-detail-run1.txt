@@ -1,0 +1,204 @@
+g1 killed (ex-trail, exit 1) trail.mts:7 string: "A" => "AX"
+g2 killed (ex-trail, exit 1) trail.mts:7 string: "M" => "MX"
+g3 killed (ex-trail, exit 1) trail.mts:7 string: "G1" => "G1X"
+g4 killed (ex-trail, exit 1) trail.mts:7 string: "G2" => "G2X"
+g5 killed (ex-trail, exit 1) trail.mts:7 string: "H" => "HX"
+g6 killed (ex-trail, exit 1) trail.mts:7 string: "S1" => "S1X"
+g7 killed (ex-trail, exit 1) trail.mts:7 string: "Z" => "ZX"
+g8 survived (ex-trail, exit 0) trail.mts:10 string: "route" => "routeX"
+g9 survived (ex-trail, exit 0) trail.mts:10 string: "router" => "routerX"
+g10 killed (ex-trail, exit 1) trail.mts:12 statement deleted: trail.push(name); => 
+g11 survived (ex-trail, exit 0) trail.mts:13 condition: leave === undefined => false
+g12 killed (ex-trail, exit 1) trail.mts:13 condition: leave === undefined => true
+g13 killed (ex-trail, exit 1) trail.mts:13 equality: === => !==
+g14 killed (ex-trail, exit 1) trail.mts:17 statement deleted: app.use(mark("A")); => 
+g15 killed (ex-trail, exit 1) trail.mts:17 statements swapped: app.use(mark("A")); => app.use("/m", mark("M"));
+g16 killed (ex-trail, exit 1) trail.mts:17 string: "A" => "AX"
+g17 killed (ex-trail, exit 1) trail.mts:18 statement deleted: app.use("/m", mark("M")); => 
+g18 killed (ex-trail, exit 1) trail.mts:18 statements swapped: app.use("/m", mark("M")); => app.get("/m/x", mark("G1"), mark("G2", "route"), mark("G3"));
+g19 killed (ex-trail, exit 1) trail.mts:18 string: "/m" => "/mX"
+g20 killed (ex-trail, exit 1) trail.mts:18 string: "M" => "MX"
+g21 killed (ex-trail, exit 1) trail.mts:19 statement deleted: app.get("/m/x", mark("G1"), mark("G2", "route"), mark("G3")); => 
+g22 killed (ex-trail, exit 1) trail.mts:19 statements swapped: app.get("/m/x", mark("G1"), mark("G2", "route"), mark("G3")); => app.get("/m/x", mark("H"));
+g23 killed (ex-trail, exit 1) trail.mts:19 string: "/m/x" => "/m/xX"
+g24 killed (ex-trail, exit 1) trail.mts:19 string: "G1" => "G1X"
+g25 killed (ex-trail, exit 1) trail.mts:19 string: "G2" => "G2X"
+g26 killed (ex-trail, exit 1) trail.mts:19 string: "route" => "routeX"
+g27 survived (ex-trail, exit 0) trail.mts:19 string: "G3" => "G3X"
+g28 killed (ex-trail, exit 1) trail.mts:20 statement deleted: app.get("/m/x", mark("H")); => 
+g29 killed (ex-trail, exit 1) trail.mts:20 string: "/m/x" => "/m/xX"
+g30 killed (ex-trail, exit 1) trail.mts:20 string: "H" => "HX"
+g31 killed (ex-trail, exit 1) trail.mts:22 statement deleted: sub.use(mark("S1", "router")); => 
+g32 killed (ex-trail, exit 1) trail.mts:22 statements swapped: sub.use(mark("S1", "router")); => sub.get("/x", mark("S2"));
+g33 killed (ex-trail, exit 1) trail.mts:22 string: "S1" => "S1X"
+g34 killed (ex-trail, exit 1) trail.mts:22 string: "router" => "routerX"
+g35 survived (ex-trail, exit 0) trail.mts:23 statement deleted: sub.get("/x", mark("S2")); => 
+g36 survived (ex-trail, exit 0) trail.mts:23 statements swapped: sub.get("/x", mark("S2")); => app.use("/m", sub);
+g37 survived (ex-trail, exit 0) trail.mts:23 string: "/x" => "/xX"
+g38 survived (ex-trail, exit 0) trail.mts:23 string: "S2" => "S2X"
+g39 killed (ex-trail, exit 1) trail.mts:24 statement deleted: app.use("/m", sub); => 
+g40 killed (ex-trail, exit 1) trail.mts:24 string: "/m" => "/mX"
+g41 killed (ex-trail, exit 1) trail.mts:25 string: "Z" => "ZX"
+g42 hung (ex-trail, exit 124) trail.mts:26 statement deleted: res.end(); => 
+g43 killed (ex-trail, exit 1) trail.mts:28 return: return app => return
+g44 killed (ex-json, exit 1) require-json.mts:7 condition: req.is(["json", "+json"]) === false => false
+g45 killed (ex-json, exit 1) require-json.mts:7 condition: req.is(["json", "+json"]) === false => true
+g46 killed (ex-json, exit 1) require-json.mts:7 string: "json" => "jsonX"
+g47 killed (ex-json, exit 1) require-json.mts:7 string: "+json" => "+jsonX"
+g48 killed (ex-json, exit 1) require-json.mts:7 equality: === => !==
+g49 killed (ex-json, exit 1) require-json.mts:7 boolean: false => true
+g50 hung (ex-json, exit 124) require-json.mts:8 statement deleted: res.status(415).json({ error: "UNSUPPORTED_MEDIA_TYPE" }); => 
+g51 killed (ex-json, exit 1) require-json.mts:8 number: 415 => 414
+g52 killed (ex-json, exit 1) require-json.mts:8 number: 415 => 416
+g53 killed (ex-json, exit 1) require-json.mts:8 string: "UNSUPPORTED_MEDIA_TYPE" => "UNSUPPORTED_MEDIA_TYPEX"
+g54 hung (ex-json, exit 124) require-json.mts:11 statement deleted: next(); => 
+g55 skipped (does not parse) files-router.mts:7 relational: < => <=
+g56 skipped (does not parse) files-router.mts:7 relational: > => >=
+g57 killed (ex-port, exit 1) files-router.mts:9 string: "/files/*splat" => "/files/*splatX"
+g58 killed (ex-port, exit 1) files-router.mts:10 string: "splat" => "splatX"
+g59 killed (ex-port, exit 1) files-router.mts:10 string: "/" => "/X"
+g60 hung (ex-port, exit 124) files-router.mts:11 statement deleted: res.json({ path, text: await load(path) }); => 
+g61 killed (ex-port, exit 1) files-router.mts:11 await: await  => 
+g62 killed (ex-port, exit 1) files-router.mts:13 string: "/orders{/:ref}" => "/orders{/:ref}X"
+g63 hung (ex-port, exit 124) files-router.mts:14 statement deleted: res.json({ ref: req.params["ref"] ?? null }); => 
+g64 killed (ex-port, exit 1) files-router.mts:14 string: "ref" => "refX"
+g65 killed (ex-port, exit 1) files-router.mts:16 string: "/orders" => "/ordersX"
+g66 hung (ex-port, exit 124) files-router.mts:17 statement deleted: res.status(201).json({ created: true }); => 
+g67 killed (ex-port, exit 1) files-router.mts:17 number: 201 => 200
+g68 killed (ex-port, exit 1) files-router.mts:17 number: 201 => 202
+g69 killed (ex-port, exit 1) files-router.mts:17 boolean: true => false
+g70 killed (ex-port, exit 1) files-router.mts:19 return: return router => return
+g71 killed (ex-table, exit 1) route-table.mts:7 string: "" => "X"
+g72 killed (ex-table, exit 1) route-table.mts:8 condition: typeof router.listRoutes !== "function" => false
+g73 killed (ex-table, exit 1) route-table.mts:8 condition: typeof router.listRoutes !== "function" => true
+g74 killed (ex-table, exit 1) route-table.mts:8 equality: !== => ===
+g75 killed (ex-table, exit 1) route-table.mts:8 string: "function" => "functionX"
+g76 killed (ex-table, exit 1) route-table.mts:8 return: return ["no listRoutes"] => return
+g77 killed (ex-table, exit 1) route-table.mts:8 string: "no listRoutes" => "no listRoutesX"
+g78 killed (ex-table, exit 1) route-table.mts:11 condition: entry.router => false
+g79 killed (ex-table, exit 1) route-table.mts:11 condition: entry.router => true
+g80 killed (ex-table, exit 1) route-table.mts:11 return: return [`mount ${path}`, ...routeTable(entry.router, path)] => return
+g81 killed (ex-table, exit 1) route-table.mts:12 return: return [`${(entry.methods ?? []).join(",")} ${path}`] => return
+g82 killed (ex-timing, exit 1) timing.mts:10 string: "close" => "closeX"
+g83 killed (ex-timing, exit 1) timing.mts:12 string: "aborted" => "abortedX"
+g84 killed (ex-timing, exit 1) timing.mts:13 statement deleted: log(`${req.method} ${req.originalUrl} ${outcome} ${ms}ms`); => 
+g85 hung (ex-timing, exit 124) timing.mts:15 statement deleted: next(); => 
+g86 skipped (type position: no runtime effect) drain-test.mts:15 string: "../../../../acme-orders/server/src/http/probes.mts" => "../../../../acme-orders/server/src/http/probes.mtsX"
+g87 skipped (type position: no runtime effect) drain-test.mts:17 relational: < => <=
+g88 skipped (type position: no runtime effect) drain-test.mts:17 relational: > => >=
+g89 skipped (type position: no runtime effect) drain-test.mts:21 relational: < => <=
+g90 skipped (type position: no runtime effect) drain-test.mts:21 relational: > => >=
+g91 skipped (type position: no runtime effect) drain-test.mts:22 relational: < => <=
+g92 skipped (type position: no runtime effect) drain-test.mts:22 relational: > => >=
+g93 hung (ex-drain, exit 124) drain-test.mts:24 string: "/slow" => "/slowX"
+g94 hung (ex-drain, exit 124) drain-test.mts:25 statement deleted: started.resolve(); => 
+g95 survived (ex-drain, exit 0) drain-test.mts:25 statements swapped: started.resolve(); => setTimeout(() => res.json({ done: true }), 200);
+g96 hung (ex-drain, exit 124) drain-test.mts:26 statement deleted: setTimeout(() => res.json({ done: true }), 200); => 
+g97 killed (ex-drain, exit 1) drain-test.mts:26 boolean: true => false
+g98 survived (ex-drain, exit 0) drain-test.mts:26 number: 200 => 199
+g99 survived (ex-drain, exit 0) drain-test.mts:26 number: 200 => 201
+g100 killed (ex-drain, exit 1) drain-test.mts:28 string: "/later" => "/laterX"
+g101 hung (ex-drain, exit 124) drain-test.mts:29 statement deleted: res.json({ later: true }); => 
+g102 killed (ex-drain, exit 1) drain-test.mts:29 boolean: true => false
+g103 survived (ex-drain, exit 0) drain-test.mts:32 statement deleted: health.markReady(); => 
+g104 killed (ex-drain, exit 1) drain-test.mts:34 statement deleted: withProbes(server, health); => 
+g105 survived (ex-drain, exit 0) drain-test.mts:34 statements swapped: withProbes(server, health); => server.listen(0, "127.0.0.1");
+g106 killed (ex-drain, exit 13) drain-test.mts:35 statement deleted: server.listen(0, "127.0.0.1"); => 
+g107 killed (ex-drain, exit 13) drain-test.mts:35 statements swapped: server.listen(0, "127.0.0.1"); => await once(server, "listening");
+g108 survived (ex-drain, exit 0) drain-test.mts:35 number: 0 => 1
+g109 killed (ex-drain, exit 1) drain-test.mts:35 string: "127.0.0.1" => "127.0.0.1X"
+g110 killed (ex-drain, exit 1) drain-test.mts:36 statement deleted: await once(server, "listening"); => 
+g111 killed (ex-drain, exit 1) drain-test.mts:36 await: await  => 
+g112 hung (ex-drain, exit 124) drain-test.mts:36 string: "listening" => "listeningX"
+g113 hung (ex-drain, exit 124) drain-test.mts:37 string: "127.0.0.1" => "127.0.0.1X"
+g114 survived (ex-drain, exit 0) drain-test.mts:38 string: "" => "X"
+g115 skipped (does not parse) drain-test.mts:39 relational: < => <=
+g116 skipped (does not parse) drain-test.mts:39 relational: > => >=
+g117 hung (ex-drain, exit 124) drain-test.mts:40 string: "data" => "dataX"
+g118 killed (ex-drain, exit 1) drain-test.mts:41 statement deleted: text += chunk.toString(); => 
+g119 survived (ex-drain, exit 0) drain-test.mts:42 condition: text.split("HTTP/1.1 200").length === 3 && text.endsWith("}") => false
+g120 survived (ex-drain, exit 0) drain-test.mts:42 condition: text.split("HTTP/1.1 200").length === 3 && text.endsWith("}") => true
+g121 survived (ex-drain, exit 0) drain-test.mts:42 string: "HTTP/1.1 200" => "HTTP/1.1 200X"
+g122 survived (ex-drain, exit 0) drain-test.mts:42 equality: === => !==
+g123 survived (ex-drain, exit 0) drain-test.mts:42 number: 3 => 2
+g124 survived (ex-drain, exit 0) drain-test.mts:42 number: 3 => 4
+g125 survived (ex-drain, exit 0) drain-test.mts:42 logical: && => ||
+g126 survived (ex-drain, exit 0) drain-test.mts:42 string: "}" => "}X"
+g127 survived (ex-drain, exit 0) drain-test.mts:43 statement deleted: bothAnswers.resolve(); => 
+g128 survived (ex-drain, exit 0) drain-test.mts:46 statement deleted: socket.on("close", () => bothAnswers.resolve()); => 
+g129 survived (ex-drain, exit 0) drain-test.mts:46 statements swapped: socket.on("close", () => bothAnswers.resolve()); => socket.on("error", () => bothAnswers.resolve());
+g130 survived (ex-drain, exit 0) drain-test.mts:46 string: "close" => "closeX"
+g131 survived (ex-drain, exit 0) drain-test.mts:47 statement deleted: socket.on("error", () => bothAnswers.resolve()); => 
+g132 survived (ex-drain, exit 0) drain-test.mts:47 string: "error" => "errorX"
+g133 survived (ex-drain, exit 0) drain-test.mts:48 number: 5_000 => 4999
+g134 survived (ex-drain, exit 0) drain-test.mts:48 number: 5_000 => 5001
+g135 hung (ex-drain, exit 124) drain-test.mts:50 statement deleted: socket.write(get("/slow")); => 
+g136 hung (ex-drain, exit 124) drain-test.mts:50 statements swapped: socket.write(get("/slow")); => await started.promise;
+g137 hung (ex-drain, exit 124) drain-test.mts:50 string: "/slow" => "/slowX"
+g138 killed (ex-drain, exit 1) drain-test.mts:51 statement deleted: await started.promise; => 
+g139 killed (ex-drain, exit 13) drain-test.mts:51 statements swapped: await started.promise; => void drain(server, health).catch(() => undefined);
+g140 killed (ex-drain, exit 1) drain-test.mts:51 await: await  => 
+g141 killed (ex-drain, exit 1) drain-test.mts:52 statement deleted: void drain(server, health).catch(() => undefined); => 
+g142 survived (ex-drain, exit 0) drain-test.mts:52 statements swapped: void drain(server, health).catch(() => undefined); => socket.write(get("/later"));
+g143 killed (ex-drain, exit 1) drain-test.mts:53 statement deleted: socket.write(get("/later")); => 
+g144 killed (ex-drain, exit 1) drain-test.mts:53 statements swapped: socket.write(get("/later")); => await bothAnswers.promise;
+g145 killed (ex-drain, exit 1) drain-test.mts:53 string: "/later" => "/laterX"
+g146 killed (ex-drain, exit 1) drain-test.mts:54 statement deleted: await bothAnswers.promise; => 
+g147 killed (ex-drain, exit 1) drain-test.mts:54 await: await  => 
+g148 survived (ex-drain, exit 0) drain-test.mts:55 string: "" => "X"
+g149 survived (ex-drain, exit 0) drain-test.mts:55 string: "" => "X"
+g150 killed (ex-drain, exit 1) drain-test.mts:55 string: "HTTP/1.1 " => "HTTP/1.1 X"
+g151 killed (ex-drain, exit 1) drain-test.mts:55 number: 1 => 0
+g152 killed (ex-drain, exit 1) drain-test.mts:55 number: 1 => 2
+g153 killed (ex-drain, exit 1) drain-test.mts:56 string: "200" => "200X"
+g154 killed (ex-drain, exit 1) drain-test.mts:56 logical: && => ||
+g155 killed (ex-drain, exit 1) drain-test.mts:56 string: "{\"done\":true}" => "{\"done\":true}X"
+g156 killed (ex-drain, exit 1) drain-test.mts:56 logical: && => ||
+g157 killed (ex-drain, exit 1) drain-test.mts:57 string: "200" => "200X"
+g158 killed (ex-drain, exit 1) drain-test.mts:57 logical: && => ||
+g159 killed (ex-drain, exit 1) drain-test.mts:57 string: "{\"later\":true}" => "{\"later\":true}X"
+g160 killed (ex-drain, exit 1) drain-test.mts:57 logical: && => ||
+g161 survived (ex-drain, exit 0) drain-test.mts:60 statement deleted: clearTimeout(bound); => 
+g162 survived (ex-drain, exit 0) drain-test.mts:60 statements swapped: clearTimeout(bound); => socket.destroy();
+g163 survived (ex-drain, exit 0) drain-test.mts:61 statement deleted: socket.destroy(); => 
+g164 survived (ex-drain, exit 0) drain-test.mts:61 statements swapped: socket.destroy(); => server.closeAllConnections();
+g165 survived (ex-drain, exit 0) drain-test.mts:62 statement deleted: server.closeAllConnections(); => 
+g166 survived (ex-drain, exit 0) drain-test.mts:62 statements swapped: server.closeAllConnections(); => server.close();
+g167 survived (ex-drain, exit 0) drain-test.mts:63 statement deleted: server.close(); => 
+m1 killed (ex-trail, exit 1) trail.mts:14 next: else next(leave); => else next();
+m2 killed (ex-trail, exit 1) trail.mts:19 next: mark("G2", "route") => mark("G2")
+m3 killed (ex-trail, exit 1) trail.mts:22 next: mark("S1", "router") => mark("S1")
+m4 killed (ex-trail, exit 1) trail.mts:18 mount: app.use("/m", mark("M")); => app.use(mark("M"));
+m5 killed (ex-trail, exit 1) trail.mts:24 mount: app.use("/m", sub); => app.use(sub);
+m6 killed (ex-trail, exit 1) trail.mts:7 prediction: "H", "S1" => "S1", "H"
+m7 killed (ex-trail, exit 1) trail.mts:7 prediction: "G2", "H" => "G2", "G3", "H"
+m8 killed (ex-json, exit 1) require-json.mts:7 check: req.is(["json", "+json"]) === false => req.is(["json", "+json"]) !== "json"
+m9 killed (ex-json, exit 1) require-json.mts:7 check: req.is(["json", "+json"]) === false => req.is(["json", "+json"]) == null
+m10 killed (ex-json, exit 1) require-json.mts:7 types: req.is(["json", "+json"]) => req.is("json")
+m11 killed (ex-json, exit 1) require-json.mts:7 types: req.is(["json", "+json"]) => req.is("application/json")
+m12 killed (ex-json, exit 1) require-json.mts:8 status: res.status(415) => res.status(400)
+m13 killed (ex-json, exit 1) require-json.mts:9 return: return;   }   next(); => }   next();
+m14 killed (ex-port, exit 1) files-router.mts:9 wrapper: router.get("/files/*splat", async (req, res) => {     const path = (req.params["splat"] as unknown as string[]).join("/");     res.json({ path, text: await load(path) });   }); => router.get("/files/*splat", (req, res, next) => {     const path = (req.params["splat"] as unknown as string[]).join("/");     load(path).then((text) => res.json({ path, text })).catch(next);   });
+m15 killed (ex-port, exit 1) files-router.mts:10 splat: .join("/") => .join(",")
+m16 killed (ex-port, exit 1) files-router.mts:13 optional: "/orders{/:ref}" => "/orders/:ref"
+m17 killed (ex-port, exit 1) files-router.mts:14 optional: ?? null => ?? ""
+m18 killed (ex-port, exit 1) files-router.mts:17 status: res.status(201).json({ created: true }) => res.json({ created: true })
+m19 killed (ex-table, exit 1) route-table.mts:8 guard: return ["no listRoutes"]; => return [];
+m20 killed (ex-table, exit 1) route-table.mts:11 mount: [`mount ${path}`, ...routeTable(entry.router, path)] => routeTable(entry.router, path)
+m21 killed (ex-table, exit 1) route-table.mts:11 prefix: routeTable(entry.router, path)] => routeTable(entry.router)]
+m22 killed (ex-table, exit 1) route-table.mts:10 prefix: const path = prefix + String(entry.path); => const path = String(entry.path);
+m23 killed (ex-table, exit 1) route-table.mts:12 methods: (entry.methods ?? []).join(",") => (entry.methods ?? [])[0]
+m24 killed (ex-timing, exit 1) timing.mts:10 event: res.on("close", () => { => res.on("finish", () => {
+m25 killed (ex-timing, exit 1) timing.mts:15 twice: next();   }; => res.on("finish", () => log(`${req.method} ${req.originalUrl} 200 0ms`));     next();   };
+m26 killed (ex-timing, exit 1) timing.mts:12 outcome: res.writableFinished ? String(res.statusCode) : "aborted" => res.headersSent ? String(res.statusCode) : "aborted"
+m27 killed (ex-timing, exit 1) timing.mts:12 outcome: res.writableFinished ? => res.writableEnded ?
+m28 killed (ex-timing, exit 1) timing.mts:13 url: req.originalUrl => req.url
+m29 killed (ex-drain, exit 1) drain-test.mts:52 order: void drain(server, health).catch(() => undefined); => await drain(server, health).catch(() => undefined);
+m30 killed (ex-drain, exit 1) drain-test.mts:53 request: socket.write(get("/later")); => (deleted)
+m31 killed (ex-drain, exit 1) drain-test.mts:51 wait: await started.promise; => (deleted)
+m32 killed (ex-drain, exit 1) drain-test.mts:58 header: /^connection: close\r$/im.test(second) => true
+m33 killed (ex-drain, exit 1) drain-test.mts:58 header: /^connection: close\r$/im.test(second) => /^connection: keep-alive\r$/im.test(second)
+m34 survived (ex-drain, exit 0) drain-test.mts:56 body: first.endsWith("{\"done\":true}") => true
+m35 survived (ex-drain, exit 0) drain-test.mts:62 cleanup: server.closeAllConnections();     server.close(); => (deleted)
+m36 survived (ex-drain, exit 0) drain-test.mts:32 ready: health.markReady(); => (deleted)
+m37 killed (ex-drain, exit 1) drain-test.mts:34 probes: withProbes(server, health); => (deleted)

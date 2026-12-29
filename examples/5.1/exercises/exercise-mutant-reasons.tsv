@@ -1,0 +1,31 @@
+# file	line	class	from	to	reason
+trail.mts	*	string	"route"	*	Equivalent: the string is in a type annotation (a union of "route" and "router"); types are stripped before the code runs.
+trail.mts	*	string	"router"	*	Equivalent: the string is in a type annotation (a union of "route" and "router"); types are stripped before the code runs.
+trail.mts	*	condition	leave === undefined	false	Equivalent: next(undefined) is next(), so both branches do the same.
+trail.mts	*	string	"G3"	*	Equivalent: the layer G3 is never reached for GET /m/x, so its name is never read (that is the lesson of next("route")).
+trail.mts	*	string	"S2"	*	Equivalent: the layer S2 is never reached for GET /m/x, so its name is never read (that is the lesson of next("router")).
+trail.mts	*	string	"/x"	*	Equivalent: the route sub.get is never reached for GET /m/x (S1 leaves the router first), so its path is never read.
+trail.mts	*	statement deleted	sub.get("/x", mark("S2"));	*	Equivalent: the route sub.get is never reached for GET /m/x (S1 leaves the router first).
+trail.mts	*	statements swapped	sub.get("/x", mark("S2"));	*	Equivalent: a router mounted before or after a route is added to it is the same router, and that route is never reached.
+drain-test.mts	*	statements swapped	started.resolve();	*	Equivalent: both statements run in the same call of the handler.
+drain-test.mts	*	number	200	*	Gap by design: the delay only keeps /slow in flight; no check reads it (no duration asserts).
+drain-test.mts	*	statement deleted	health.markReady();	*	Equivalent: withProbes reads the state only for /livez, /readyz and to add connection: close while draining; the test sends none of the first two and markDraining works from either state.
+drain-test.mts	*	ready	health.markReady();	*	Equivalent: withProbes reads the state only for /livez, /readyz and to add connection: close while draining; the test sends none of the first two and markDraining works from either state.
+drain-test.mts	*	statements swapped	withProbes(server, health);	*	Equivalent: the wrapper is in place before any request arrives, whichever line comes first.
+drain-test.mts	*	number	0	1	Gap by design: the test never reads the port. An inference: this run is as root (uid 0), which may bind port 1; not tried as another user.
+drain-test.mts	*	string	""	"X"	Equivalent: the empty string is read only through startsWith and endsWith or dropped by slice(1); an "X" fails or is dropped the same way.
+drain-test.mts	*	condition	text.split("HTTP/1.1 200").length === 3 && text.endsWith("}")	true	Gap: it fits that the two answers reach the client in one data event, so resolving on the first event reads both; a drain that split them would show it.
+drain-test.mts	42	*	*	*	Equivalent for the verdict: this condition only ends the wait early; the close of the socket or the 5 s bound reaches the same verdict, and no duration is asserted.
+drain-test.mts	43	*	*	*	Equivalent for the verdict: resolving there only ends the wait early; the close of the socket or the 5 s bound reaches the same verdict, and no duration is asserted.
+drain-test.mts	*	*	socket.on("close", () => bothAnswers.resolve());	*	Equivalent for the verdict: without it the wait ends by the data handler or the 5 s bound; only the waiting time differs and no duration is asserted.
+drain-test.mts	*	string	"close"	"closeX"	Equivalent for the verdict: without it the wait ends by the data handler or the 5 s bound; only the waiting time differs and no duration is asserted.
+drain-test.mts	*	*	socket.on("error", () => bothAnswers.resolve());	*	Gap: none of the three drains makes the client socket emit an error in these runs, so the handler is never called; no run of its own shows it.
+drain-test.mts	*	string	"error"	"errorX"	Gap: none of the three drains makes the client socket emit an error in these runs, so the handler is never called; no run of its own shows it.
+drain-test.mts	*	number	5_000	*	Equivalent for the verdict: the bound only ends the wait of a drain that hangs; no duration is asserted.
+drain-test.mts	*	statements swapped	void drain(server, health).catch(() => undefined);	*	Equivalent: socket.write only queues the bytes and drain runs in the same tick, before the server reads them.
+drain-test.mts	*	*	clearTimeout(bound);	*	Cleanup only: a leaked timer, socket or server changes no verdict and the check ends with process.exit; a check that counted open handles would kill it.
+drain-test.mts	*	*	socket.destroy();	*	Cleanup only: a leaked timer, socket or server changes no verdict and the check ends with process.exit; a check that counted open handles would kill it.
+drain-test.mts	*	*	server.closeAllConnections();	*	Cleanup only: a leaked timer, socket or server changes no verdict and the check ends with process.exit; a check that counted open handles would kill it.
+drain-test.mts	*	*	server.close();	*	Cleanup only: a leaked timer, socket or server changes no verdict and the check ends with process.exit; a check that counted open handles would kill it.
+drain-test.mts	*	cleanup	server.closeAllConnections();     server.close();	(deleted)	Cleanup only: a leaked timer, socket or server changes no verdict and the check ends with process.exit; a check that counted open handles would kill it.
+drain-test.mts	*	body	first.endsWith("{\"done\":true}")	true	Equivalent: the first answer is a 200 only from /slow, whose body is fixed.
