@@ -6,6 +6,9 @@
 // in the file exactly once stops the listing. Usage:
 //   node lab-a-manual-mutants.mjs list <root>
 //   node lab-a-manual-mutants.mjs apply <root> <target> <id>   (prints ok)
+// Since Lab B (Section 5.2.12) the ROUTER and APP edits no longer find their text in the
+// live tree (lab-b-manual-mutants.mjs is the successor): the list reproduces only from a
+// `git archive` of the Lab A commit.
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";

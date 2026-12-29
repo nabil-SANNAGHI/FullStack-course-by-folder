@@ -18,6 +18,10 @@ Next.js 16 app (web-next/, Part 03).
 - `server/` holds the Node.js service built in Part 04: `npm test` and
   `npm run typecheck` cover it.
 - `api-express/` holds the order API as an Express 5 app (Chapter 5.1): `npm run dev:express` runs `api-express/bin/serve-express.mts`, the Section 4.11.12 entry point with the Express server (one process, probes and drain unchanged); `api-contract/` holds the suite that this app and the Part 04 server both pass. `npm test` and `npm run typecheck` cover both.
+  - `api-express/src/errors` and `api-express/src/validation` (Chapter 5.2): the error layer and the Zod `validate` middleware.
+  - `api-express/src/orders` is the order feature: `repository`, `service`, `controller`, `router` and `schemas`, one layer per file.
+  - `api-express/src/health` is `GET /health`, outside the API prefix.
+  - `api-express/src/create-app.mts` is the composition root, `createApp(deps)`; `app.mts` adapts the Part 04 options to it.
 
 `src/legacy/` holds plain JavaScript with a hand-written declaration file.
 

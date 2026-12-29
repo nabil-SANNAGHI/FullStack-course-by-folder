@@ -18,7 +18,9 @@ import { stripTypeScriptTypes } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-// Lab A's files; MUTATE_FILES (space separated) names another set.
+// Lab A's files, which Lab B (Section 5.2.12) split and moved: the default list no longer
+// matches the live tree. MUTATE_FILES (space separated) names another set; Lab B's
+// probe-lab-b-mutants.sh sets it.
 export const FILES = process.env.MUTATE_FILES?.split(" ") ?? [
   "api-express/src/errors/known-errors.mts",
   "api-express/src/errors/error-handler.mts",

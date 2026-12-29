@@ -5,6 +5,9 @@
 # ("no test makes the export stream fail"). The mutant is made in a scratch copy of
 # acme-orders and run against the Express contract suite, which now has a failing-export
 # scenario; the real tree is never edited. TMPDIR points into the scratch folder.
+# It reads the LIVE tree of the Lab A commit: since Lab B (Section 5.2.12) the export
+# handler is in orders/controller.mts, the sed finds nothing and the script no longer
+# reproduces its saved output (probe-lab-b-survivor.sh is its Lab B twin).
 # Usage (repository root): bash examples/5.2/probe-lab-a-survivor.sh
 cd "$(dirname "$0")/../.." || exit 1
 root=$PWD

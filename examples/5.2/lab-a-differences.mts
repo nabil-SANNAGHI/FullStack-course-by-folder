@@ -4,8 +4,10 @@
 // servers and prints the answers side by side.
 // Run from the repository root: node examples/5.2/lab-a-differences.mts
 // It reads the LIVE tree: its saved output is from the Lab A state of Chapter 5.2 (the
-// commit that adds this file). At a later commit (Lab B changes the layers and the
-// health router) some rows may differ.
+// commit that adds this file). Lab B (Section 5.2.12) moved the routes into feature
+// folders and `/health` into its own router: this script still runs there, and Lab B
+// saves a second output to compare (lab-b-differences-output.txt); it does not
+// reproduce the Lab A state any more, and the saved Lab A output stays as it was.
 import http from "node:http";
 import type { Server } from "node:http";
 import { openTempStore } from "../../acme-orders/api-contract/store-fixture.mts";

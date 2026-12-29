@@ -14,8 +14,9 @@
 # fixture that stops cleaning up leaks into it, not into /tmp. The real tree is never
 # edited: the end prints its hashes before and after.
 # It reads the LIVE tree: the saved table is from the Lab A state (the commit that adds
-# this file). At a later commit (Lab B adds layers) the candidates differ and the table
-# cannot be reproduced; run it from a `git archive` of the Lab A commit to reproduce it.
+# this file). Since Lab B (Section 5.2.12) the nine files are not the same files (the
+# router and app.mts were split), so it no longer reproduces the saved table; run it
+# from a `git archive` of the Lab A commit to reproduce it. The saved outputs stay.
 # Usage (repository root): bash examples/5.2/probe-lab-a-mutants.sh [detail-file]
 cd "$(dirname "$0")/../.." || exit 1
 root=$PWD

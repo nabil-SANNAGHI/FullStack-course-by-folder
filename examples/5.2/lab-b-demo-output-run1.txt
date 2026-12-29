@@ -1,0 +1,32 @@
+$ bash examples/5.2/lab-b-demo.sh
+## The process root: serve-express.mts, port 3707
+$ node acme-orders/api-express/bin/serve-express.mts --dir DIR --port 3707
+probes: /livez 200, /readyz 200
+POST PO-1: 201
+POST PO-2: 201
+POST PO-3: 201
+GET /orders?limit=2        200 refs: PO-1 PO-2  next: yes
+GET ...&cursor=<next>      200 refs: PO-3  next: no
+cursor: PO-3 at position 1 400 {"error":{"code":"INVALID_INPUT","message":"cursor doe
+$ kill -TERM PID
+exit code: 0
+## The app root: createApp twice in one process, ports 3708 and 3709
+$ node examples/5.2/lab-b-server.mts two   # PORT_A=3708 PORT_B=3709
+app A: prefix /v1, PO-1 PO-2 PO-3
+GET /v1/orders/PO-1        200 {"ref":"PO-1","tenantId":"t1","currency":"EUR","lines"
+GET /orders/PO-1           404 {"error":{"code":"NOT_FOUND"}}
+GET /V1/orders/PO-1        404 {"error":{"code":"NOT_FOUND"}}
+GET /health                200 {"status":"ok"}
+GET /v1/health             404 {"error":{"code":"NOT_FOUND"}}
+GET /v1/orders?limit=2     200 refs: PO-1 PO-2  next: yes
+cursor: PO-3 at position 1 400 {"error":{"code":"INVALID_INPUT","message":"cursor doe
+app B: no prefix, PO-9
+GET /orders/PO-9           200 {"ref":"PO-9","tenantId":"t1","currency":"EUR","lines"
+GET /orders/PO-1           404 {"error":{"code":"NOT_FOUND"}}
+server log:
+  log warn request rejected INVALID_INPUT 400
+ports after: 000 000 (000: nothing listens)
+## A bad prefix
+$ node examples/5.2/lab-b-server.mts bad
+RangeError: prefix must be "" or start with "/", got "v1"
+port 3707 after: 000

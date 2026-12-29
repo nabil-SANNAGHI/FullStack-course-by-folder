@@ -8,6 +8,9 @@
 # demo twice (ports 3704 to 3706). Every busy loop is a `timeout 600 node -e` child killed by its
 # pid; the script ends by listing what is left. The mutant run is a separate script
 # (probe-lab-a-mutants.sh). Run from the repository root.
+# It reads the LIVE tree and overwrites the saved Lab A outputs: since Lab B (Section
+# 5.2.12) orders-router.test.mts is another file and the differences script no longer
+# prints the Lab A state, so run it only from a `git archive` of the Lab A commit.
 cd "$(dirname "$0")/../.." || exit 1
 root=$PWD
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null

@@ -1,0 +1,81 @@
+$ bash examples/5.2/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 76 ℹ fail 0  processes left: 0, folders left: 0
+generated 196: skipped 30 (28 type position: no runtime effect, 2 does not parse)
+run 166: killed by the shared suite 121, killed only by a later stage 34 (unit or
+    other tests), hung 5, survived 6
+runs that left a process behind (killed by pid): 0
+by class (run: killed + hung / survived):
+  .all removed       4    3 / 1
+  adapter            3    2 / 1
+  allow              3    3 / 0
+  await              5    5 / 0
+  body               1    1 / 0
+  boolean            5    5 / 0
+  check inverted     1    1 / 0
+  check removed      1    1 / 0
+  check weakened     1    1 / 0
+  code               4    4 / 0
+  condition          12   12 / 0
+  cursor             2    2 / 0
+  default            1    1 / 0
+  delegate           4    4 / 0
+  equality           5    5 / 0
+  forward            4    4 / 0
+  header             4    4 / 0
+  layer order        4    3 / 1
+  layer removed      8    8 / 0
+  limit              3    2 / 1
+  log order          1    1 / 0
+  logical            3    3 / 0
+  message            1    1 / 0
+  more               2    2 / 0
+  negation           3    3 / 0
+  number             30   29 / 1
+  option             4    4 / 0
+  optional chain     3    3 / 0
+  page               1    1 / 0
+  position           2    2 / 0
+  prefix check       7    7 / 0
+  prefix             2    2 / 0
+  relational         3    3 / 0
+  route order        1    1 / 0
+  setting            4    3 / 1
+  statement deleted  18   18 / 0
+  status             6    6 / 0
+by file:
+  app.mts                  3    2 / 1
+  controller.mts           34   34 / 0
+  create-app.mts           39   37 / 2
+  not-allowed.mts          7    7 / 0
+  repository.mts           19   19 / 0
+  router.mts               26   25 / 1
+  service.mts              38   36 / 2
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 5; 137 would mean
+    the -k kill was needed
+survivors (6), grouped by reason (count, reason, then file:line, class, change):
+  2x equivalent: the check reads only the first entry of the page it asks for, so
+      asking for two entries changes nothing it uses
+    - service.mts:33 number: 1 => 2
+    - service.mts:33 limit: repository.list(cursor.createdAtMs - 1, 1) =>
+        repository.list(cursor.createdAtMs - 1, 2)
+  1x equivalent: POST /orders/export then falls to the :ref route, whose .all answers
+      the same 405 with the same Allow: GET
+    - router.mts:25 .all removed: .get(controller.export)    
+        .all(notAllowed("GET")); => .get(controller.export);
+  1x equivalent: notFound never calls next(err), so no request tells the two orders
+      apart
+    - create-app.mts:45 layer order: errorHandler after notFound => errorHandler
+        before notFound
+  1x equivalent: router 2.3.0 index.js line 414 mounts with strict: false and line 444
+      gives strict only to routes the router itself declares, and createApp declares none
+      (the routers carry their own option)
+    - create-app.mts:40 setting: app.enable("case sensitive routing"); =>
+        app.enable("case sensitive routing");...
+  1x equivalent unless exportLines reads `this`: the wrapper calls the same function
+      with the same arguments, and its type is a plain function
+    - app.mts:14 adapter: storeRepository(options.store, options.exportLines) =>
+        storeRepository(options.store, () => options.exportLines())
+temporary folders the scratch run left in its TMPDIR: 77
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

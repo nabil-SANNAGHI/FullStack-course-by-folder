@@ -1,0 +1,13 @@
+$ cd acme-orders && for i in $(seq 1 10); do node --test \
+    api-express/test/{repository,service,create-app,orders-router,\
+    contract}.test.mts server/test/contract.test.mts; done
+run 1: pass 63 fail 0
+run 2: pass 63 fail 0
+run 3: pass 63 fail 0
+run 4: pass 63 fail 0
+run 5: pass 63 fail 0
+run 6: pass 63 fail 0
+run 7: pass 63 fail 0
+run 8: pass 63 fail 0
+run 9: pass 63 fail 0
+run 10: pass 63 fail 0
