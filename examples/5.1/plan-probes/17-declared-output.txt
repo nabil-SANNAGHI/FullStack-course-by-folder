@@ -1,0 +1,8 @@
+PayloadTooLargeError: request entity too large
+  expected: 1000,
+  length: 1000,
+  limit: 10,
+  type: 'entity.too.large'
+}
+declared 1000 bytes, sends none: (no response) after >=300 ms
+GET /hang, requestTimeout 400 ms: (no response) after >=300 ms

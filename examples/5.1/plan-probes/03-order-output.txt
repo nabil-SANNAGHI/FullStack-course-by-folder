@@ -1,0 +1,11 @@
+/x -> 200 c
+  A:GET url=/x base= orig=/x
+  B1:GET url=/x base= orig=/x
+  B2 next('route')
+  C handler
+/m/y?q=1 -> 200 after router: /y?q=1
+  A:GET url=/m/y?q=1 base= orig=/m/y?q=1
+  R-use:GET url=/y?q=1 base=/m orig=/m/y?q=1
+/boom -> 500 err
+  A:GET url=/boom base= orig=/boom
+  ERR boom

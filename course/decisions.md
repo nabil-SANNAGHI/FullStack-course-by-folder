@@ -11322,3 +11322,66 @@ main; the branch is `claude/part-05`.
 - Binding forward references from Parts 01-04 are listed in plan section 3.3 (1.2.5, 1.12.4,
   1.7.3, 1.7.6, 4.7.3/4.7.4/4.7.16, 4.11.16, glossary `multi-tenancy`, the Part 01 plan's
   DTO validation note).
+
+## 2026-12-29: Chapter 5.1 plan (Express Internals; approved automatically by standing delegation)
+
+Plan: course/plans/chapter-5.1.md (Status: approved, automatic, 2026-12-29). Section list:
+5.1.01 why; 5.1.02 request listener and settings; 5.1.03 `req` and `res`; 5.1.04 the
+middleware contract; 5.1.05 routers and routes; 5.1.06 path syntax in Express 5; 5.1.07
+built-in middleware and body parsing; 5.1.08 lifecycle and async handlers; 5.1.09 Express
+4 versus 5; 5.1.10 reading the `router` package; 5.1.11 lab A; 5.1.12 lab B; 5.1.13
+clinic; 5.1.14 exercises (6); 5.1.15 interview (10) and quiz (9); 5.1.16 summary and key.
+Default mapping kept (one why, nine core, two labs, clinic, exercises, one questions
+file, one answers file). Scratch probes: examples/5.1/plan-probes/ (Node.js 26.14.0,
+express 5.3.0, express 4.22.3 for the comparison runs). The Part 05 decisions D1-D17
+apply; the planner's recommendation was taken on every open point:
+
+- D18 (generated sections): `build-section.mjs`, `build-key.mjs`, `check-blocks.mjs` and
+  `samples.mjs` continue for all of Part 05 (copied from `examples/4.11/` by the writer
+  of 5.1.01, who also changes "Chapters 4.7-4.11" to "4.7-5.x" in CLAUDE.md and
+  course/style-guide.md section 6). A chapter plan may drop them with a reason.
+- D19 (budget): 16 files, 5,920 planned prose words against the Part budget of 6,500, on
+  purpose: the 4.x chapters ended at 6,649 to 7,000 after a fix pass of 600 to 900 words;
+  the plan leaves 1,080 words under the 7,000 cap. Key hard stop: 1,450 words.
+- D20 (contract details): the lab router is `express.Router({ strict: true,
+  caseSensitive: true })` because the default router answers `GET /orders/` with 405 and
+  `/ORDERS/PO-1` with 200 (probe), unlike the Part 04 path switch; the lab app disables
+  `x-powered-by` and `etag` so the three implementations send the same headers; the suite
+  asserts `content-type` with `startsWith("application/json")` (Express adds a charset).
+- D21 (suite scope): the shared suite excludes oversize body, bad JSON, empty body, bad
+  `%` escape, a throwing handler, `HEAD` and `OPTIONS` until 5.2's error middleware
+  exists; Express answers those with its default HTML page (and `finalhandler` waits for
+  the request to finish: a declared length with no body gets no answer until a server
+  timeout), `HEAD` on a GET route is 200 where the path switch says 405. Lab A prints the
+  differences as 5.2's work list.
+- D22 (tests): target +49 (about 618) instead of the Part plan's +32 (about 601): the
+  suite runs against two implementations and the seam has its own test file.
+- D23: `api-express/bin/serve-express.mts` is a one-process entry through
+  `startApp(env, { signals: true, createServer: createExpressServer })`; `WORKERS` is not
+  read.
+- D24: names: `createExpressApp(options)` returns the Express app;
+  `createExpressServer(options)` returns the `http.Server` and is the seam's value.
+- D25: `express` 5.3.0 and `@types/express` 5.0.6 are added to the ROOT `package.json`
+  devDependencies by the writer of 5.1.02 (examples) and to `acme-orders/package.json` in
+  Lab A; Express 4.22.3 is installed only in a `mktemp -d` for 5.1.09's comparison.
+- D26 (files beyond the Part plan): `api-contract/store-fixture.mts` (one fixture for both
+  implementations) and `server/test/start-app-create-server.test.mts` (the closed
+  `start-app.test.mts` stays untouched). `server/src` changes in exactly one place
+  (D2).
+- D27 (teaching the router): `router.listRoutes()` (documented in `router` 2.3.0's
+  README) is the way to print a route table; `Layer` internals are read, flagged
+  "internal implementation detail" (the README's words) and never depended on; the
+  `express.router.request` `diagnostics_channel` tracing is named once, Section 9.7.
+- Facts that differed from the Part plan's expectations or are new: `req.query` is a
+  getter; `res.send(404)` is status 200 with body `404`; Express 5 `res.send(201, "x")`
+  and `res.json(obj, 201)` change meaning silently; with `NODE_ENV` unset the default
+  error page includes the stack; the request context survives `express.json()` and an
+  `await` but an unbound `res` `close` listener loses it after a client abort; the Part 04
+  probes and drain work on `http.createServer(options, app)` with no change.
+- Versions: no pin changes. The writer of 5.1.01 adds two rows to course/versions.md
+  (Express 5.3.0 resolved dependencies: `router` 2.3.0, `path-to-regexp` 8.4.2,
+  `body-parser` 2.4.0, `finalhandler` 2.1.1, `qs` 6.17.2; Express 4.22.3, comparison only).
+- Needs the author (none blocks the writing): (1) the +49 test target and the new files
+  of D22 and D26; (2) lockfiles are ignored by git, so `router` below 2.3.0 is possible on
+  an old checkout (the chapter guards with `typeof`); (3) the Express guide pages stay
+  unreadable (403): the chapter marks guide-only facts "recalled, verify".

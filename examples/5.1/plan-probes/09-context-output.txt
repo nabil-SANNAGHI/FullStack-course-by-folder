@@ -1,0 +1,4 @@
+/before-parser   200 {"ctx":"rid-before-parser"}
+/json            200 {"ctx":"rid-json"}
+/async           200 {"ctx":"rid-async"}
+[["after ctx middleware","rid-before-parser"],["after ctx middleware","rid-json"],["after express.json","rid-json"],["after ctx middleware","rid-async"]]

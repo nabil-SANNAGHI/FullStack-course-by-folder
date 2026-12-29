@@ -712,6 +712,22 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 05 — Express & NestJS (book/05-express-nestjs/)
 
 - 5.1 Express Internals: Middleware, Routing & the Request Lifecycle
+  - 5.1.1 Why this matters, objectives and prerequisites -> 5.1.01-why-this-matters.md
+  - 5.1.2 Express is a request listener: `express()`, `listen` and settings (core) -> 5.1.02-request-listener.md
+  - 5.1.3 `req` and `res`: what Express adds to the Node.js objects (core) -> 5.1.03-req-res.md
+  - 5.1.4 The middleware contract: `next`, order and mounting (core) -> 5.1.04-middleware-contract.md
+  - 5.1.5 Routers and routes: order, methods and parameters (core) -> 5.1.05-routers-routes.md
+  - 5.1.6 Path syntax in Express 5 (core) -> 5.1.06-path-syntax.md
+  - 5.1.7 Built-in middleware and body parsing (core) -> 5.1.07-body-parsing.md
+  - 5.1.8 The request lifecycle and async handlers (core) -> 5.1.08-lifecycle-async.md
+  - 5.1.9 Express 4 versus Express 5 (core) -> 5.1.09-express-4-vs-5.md
+  - 5.1.10 Reading the `router` package: the stack, `Layer` and `Route` (core) -> 5.1.10-router-internals.md
+  - 5.1.11 Guided lab A: the order API as an Express router (guided lab) -> 5.1.11-lab-router.md
+  - 5.1.12 Guided lab B: the middleware stack, the server and the seam (guided lab) -> 5.1.12-lab-stack-seam.md
+  - 5.1.13 Common mistakes and debugging clinic (debugging clinic) -> 5.1.13-common-mistakes.md
+  - 5.1.14 Exercises (exercises) -> 5.1.14-exercises.md
+  - 5.1.15 Interview questions and self-check quiz (interview) -> 5.1.15-interview-quiz.md
+  - 5.1.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.1.16-summary-answer-key.md
 - 5.2 Express Error Handling, Validation & Project Structure
 - 5.3 NestJS Architecture: Modules, Providers & Dependency Injection
 - 5.4 Controllers, DTOs & Validation with Standard Schema

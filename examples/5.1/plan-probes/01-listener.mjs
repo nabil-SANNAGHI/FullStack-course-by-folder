@@ -1,0 +1,20 @@
+// Probe 1: an Express app is a request listener; app.listen is createServer + listen.
+import express from "express";
+import http from "node:http";
+import { once } from "node:events";
+const app = express();
+console.log("typeof app:", typeof app, "length:", app.length);
+app.get("/", (req, res) => res.send("hi"));
+const server = http.createServer({ keepAliveTimeout: 1234 }, app);
+console.log("request listeners:", server.listenerCount("request"), "keepAlive:", server.keepAliveTimeout);
+server.listen(0, "127.0.0.1"); await once(server, "listening");
+const { port } = server.address();
+const r = await fetch(`http://127.0.0.1:${port}/`);
+console.log(r.status, await r.text(), [...r.headers].map(([k, v]) => `${k}=${v}`).join("; "));
+server.closeAllConnections(); server.close();
+const s2 = app.listen(0); await once(s2, "listening");
+console.log("app.listen returns http.Server:", s2 instanceof http.Server, "listeners:", s2.listenerCount("request"));
+s2.close();
+console.log("Object.keys(app).slice(0,6):", Object.keys(app).slice(0, 6).join(","));
+console.log("app.settings:", JSON.stringify(app.settings));
+console.log("app.router.stack.length before use:", app.router.stack.length);

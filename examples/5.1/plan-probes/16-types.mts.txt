@@ -1,0 +1,25 @@
+import express from "express";
+import type { NextFunction, Request, RequestHandler, Response } from "express";
+
+const app = express();
+const router = express.Router();
+
+router.get("/orders/:ref", (req, res) => {
+  const ref: string = req.params.ref; // typed from the path string
+  res.json({ ref });
+});
+router.get("/files/*splat", (req, res) => {
+  const parts: string[] = req.params.splat;
+  res.json(parts);
+});
+const named: RequestHandler = (req: Request, res: Response, next: NextFunction) => {
+  const q = req.query["limit"]; // string | ParsedQs | (string | ParsedQs)[] | undefined
+  const b: unknown = req.body; // any in @types; read it as unknown
+  void q; void b;
+  next();
+};
+app.use(named);
+app.use("/v1", router);
+// @ts-expect-error: a wrong param name is a type error
+router.get("/orders/:ref", (req, res) => { res.json(req.params.nope); });
+export { app };

@@ -1,0 +1,14 @@
+USE        /  [jsonParser]
+GET,_ALL   /v1/orders/export  [exportOrders > notAllowed]
+GET        /v1/orders/:ref  [getOrder]
+GET        /health  [health]
+mounted layer rawPath: /v1 | slash: false | matchers: 1 | name: router
+matches /v1/orders/x: {"params":{},"path":"/v1","keys":[],"pattern":"/v1"} | matches /nope: false
+orders.strict/caseSensitive: true true mergeParams: undefined
+express exports: Route, Router, application, json, raw, request, response, static, text, urlencoded
+--- router.listRoutes() (router 2.3.0, documented in its README):
+/v1  methods=-
+  /orders  methods=-
+    /export  methods=GET,*,HEAD
+    /:ref  methods=GET,HEAD
+/health  methods=GET,HEAD

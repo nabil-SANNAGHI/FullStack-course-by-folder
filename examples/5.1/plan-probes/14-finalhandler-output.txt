@@ -1,0 +1,12 @@
+(unset) env setting: development 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Error: secret detail<br> &nbsp; &nbsp;at file:///tmp/cla
+Error: secret detail
+    at file://<scratch>/ex/p/14-finalhandler.mjs:2:55
+    at Layer.handleRequest (<scratch>/ex/node_modules/router/lib/layer.js:169:33)
+    at next (<scratch>/ex/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (<scratch>/ex/node_modules/router/lib/route.js:123:3)
+    at handle (<scratch>/ex/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (<scratch>/ex/node_modules/router/lib/layer.js:169:33)
+    at <scratch>/ex/node_modules/router/index.js:309:15
+    at processParams (<scratch>/ex/node_modules/router/index.js:619:12)
+    at next (<scratch>/ex/node_modules/router/index.js:305:5)
+    at router.handle (<scratch>/ex/node_modules/router/index.js:187:3)

@@ -1,0 +1,12 @@
+no parser, json body               200 {"body":"undefined","type":"undefined"}
+json ok                            200 {"body":{"a":1},"type":"object"}
+json over limit (20 bytes)         413 {"name":"PayloadTooLargeError","type":"entity.too.large","status":413,"expose":true,"message":"request entity too large"}
+json wrong content-type            200 {"body":"undefined","type":"undefined"}
+json no content-type               200 {"body":"undefined","type":"undefined"}
+json bad syntax                    400 {"name":"SyntaxError","type":"entity.parse.failed","status":400,"expose":true,"message":"Unexpected end of JSON input"}
+json empty body, json type         200 {"body":{},"type":"object"}
+strict: top-level string           400 {"name":"SyntaxError","type":"entity.parse.failed","status":400,"expose":true,"message":"Unexpected token '\"', \"\"hi\"\" is not valid JSON"}
+lax: top-level string              200 {"body":"hi"}
+urlencoded                         200 {"body":{"a":["1","3"],"b[c]":"2"},"proto":false}
+text                               200 {"body":"plain"}
+raw                                200 {"isBuffer":true,"n":3}

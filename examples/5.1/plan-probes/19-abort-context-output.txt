@@ -1,0 +1,4 @@
+unbound close: normal
+bound close:   normal
+unbound close: LOST
+bound close:   aborted

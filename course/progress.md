@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 5.1 plan (Part 05 plan approved automatically, 2026-12-29)
+Next: Section 5.1.1 (Chapter 5.1 plan approved automatically, 2026-12-29)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-29 | Chapter 5.1 plan | course/plans/chapter-5.1.md (Status: approved, automatic), course/{outline,progress,decisions}.md, examples/5.1/plan-probes/ (19 scratch probes with saved outputs) | 16 files, 5,920 planned prose words (Part budget 6,500; 1,080 left for the fix pass); lab +49 tests (about 618); D18-D27; express 5.3.0 and 4.22.3 probed on Node 26.14.0; baseline 569 tests re-run. |
 | 2026-12-23 | Part 04 final review fixes | reviews/part-04.md (Resolution), course/{decisions,glossary,progress}.md, course/plans/part-04.md, course/style-guide.md, CLAUDE.md, acme-orders/README.md, GUIDE.md, examples/4.11/{nested-timeouts.mts,templates/,key-template.md,probe-orchestrator-output*.txt}, examples/{4.9,4.10}/templates/, book/04-nodejs (4.1.01-4.6.01 version boxes, 4.5.16, 4.9.01, 4.10.01, 4.11.01, 4.11.10, 4.11.16) | All 13 findings resolved (M-1 decided: the longest request must fit SHUTDOWN_TIMEOUT_MS - READINESS_GRACE_MS; m-6 and m-7 decided). Part 04 complete: 75,385 prose words, every chapter inside 5,500-7,000. Next: Part 05 planning |
 | 2026-12-23 | 4.11 review fixes | reviews/chapter-4.11.md (Resolution), book/04-nodejs/4.11.01 to .16 (generated), acme-orders/server/{src/http/probes.mts,src/app/start-app.mts,test/{probes,start-app,container-files}.test.mts}, examples/4.11/{templates/,key-template.md,samples.mjs,close-reuse.mts,once-twice.mts,clinic-stuck-handler.mts,cluster-stop.mts,nested-timeouts.mts,quiz/quiz.mts,exercises/ex-budget,probe-*.sh,mutants-report.mjs,*-mutant-reasons.tsv,*-output*.txt}, course/{glossary,decisions}.md | All 25 findings fixed (none declined; the author's delegation was applied to all seven decisions). Test counts: Lab A 27 tests (was 26), Lab B 23 (was 21); npm test 569, node --test server/test/ 263. Mutants, every candidate: Lab A 217 run (19 survive), Lab B 273 run (49 survive), exercises 181 run (26 survive); two identical runs each, no unexplained survivor. Chapter 4.11 is complete and Part 04 is written; chapter prose 6,912 words (cap 7,000), 4.11.16 1,508. Next: final Part 04 review. |
 | 2026-12-23 | 4.11.16 Summary, cheat sheet, further reading and answer key | book/04-nodejs/4.11.16-summary-answer-key.md (generated), examples/4.11/key-template.md (build-key.mjs and check-blocks.mjs unchanged), course/decisions.md, course/progress.md | Built from saved files only (quiz-output, exercises-output, solutions/, the saved outputs of 4.11.2-4.11.10, samples.mjs ranges); no new run, no Docker. Summary (one sentence per core section and the two labs; a Part 04 closing paragraph naming the through-line and the forward chapters 5.1, 5.10, 9.3, 9.7, 10.7, Part 06, Part 08), a 16-line cheat sheet, a checklist, further reading (nodejs.org process, http, cluster, cli, os: read as JSON; MDN 503 and Connection: status and title fetched, not quoted; child_process and net named, not read; Kubernetes and Docker pages named as recalled, no link), a not-verified list, quiz answers 1-9 (with a saved-lines evidence block), six solutions with their saved check slices, ten interview notes (96-108 words each by the word-count rule, each with follow-up, trade-off and failure mode). 1,511 prose words by `word-count.mjs --sections` (target 1,400, ceiling 1,512, hard stop 1,600); chapter total 5,817 (cap 7,000; 1,183 of room for the review). Glossary: all 21 planned 4.11 rows exist (22 rows with 4.11 as section, no duplicates), no row owned here. acme-orders unchanged: `npm test` 566 pass, `npm run typecheck` 0. Gates: check-book, check-refs (0 broken), check-blocks (0 problems), `--check` equal, typecheck:examples. Chapter 4.11 drafted. Next: review of Chapter 4.11 |
@@ -800,7 +801,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 
 | Chapter | Title | Status |
 | --- | --- | --- |
-| 5.1 | Express Internals: Middleware, Routing & the Request Lifecycle | not started |
+| 5.1 | Express Internals: Middleware, Routing & the Request Lifecycle | planned |
 | 5.2 | Express Error Handling, Validation & Project Structure | not started |
 | 5.3 | NestJS Architecture: Modules, Providers & Dependency Injection | not started |
 | 5.4 | Controllers, DTOs & Validation with Standard Schema | not started |

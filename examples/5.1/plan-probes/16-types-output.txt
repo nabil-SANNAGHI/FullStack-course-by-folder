@@ -1,0 +1,2 @@
+tsc exit 0 (strict, noUncheckedIndexedAccess, erasableSyntaxOnly, @types/express 5.0.6, @types/node 26.6.6, TypeScript 6.0.3)
+node ts/types.mts: runs under type stripping

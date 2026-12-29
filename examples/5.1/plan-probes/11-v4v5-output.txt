@@ -1,0 +1,17 @@
+express 5.3.0
+get('/files/*')                    THROWS: Missing parameter name at index 8: /files/*; visit https://git.new/pathToRegexpError for i
+get('/orders/:ref?')               THROWS: Unexpected ? at index 12: /orders/:ref?; visit https://git.new/pathToRegexpError for info
+get('/orders/:ref(\\d+)')          THROWS: Unexpected ( at index 12: /orders/:ref(\d+); visit https://git.new/pathToRegexpError for i
+app.del                            ok: undefined
+app.router                         ok: function
+app.param(fn)                      THROWS: argument name must be a string
+req.param exists                   ok: undefined
+query parser default               ok: simple
+urlencoded() extended default      ok: see below
+json, wrong content-type           200 {"body":"undefined"}
+json, no body, no type             200 {"body":"undefined"}
+urlencoded a[b]=1                  200 {"body":{"a[b]":"1","c":"2"}}
+query a[b]=1&c=2&c=3               200 {"a[b]":"1","c":["2","3"]}
+res.send(201,'x')                  200 201
+res.json(obj, 201)                 200 {"a":1}
+res.status('201')                  200 THROWS Invalid status code: "201". Status code must be an integer.

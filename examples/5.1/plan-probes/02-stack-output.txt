@@ -1,0 +1,12 @@
+app.router === app.router: true ctor: Function
+0 name=logger route=- methods=- keys=handle,name,rawPath,slash,matchers,route
+1 name=jsonParser route=- methods=- keys=handle,name,rawPath,slash,matchers,route
+2 name=router route=- methods=- keys=handle,name,rawPath,slash,matchers,route
+3 name=handle route=/health methods=["get"] keys=handle,name,rawPath,slash,matchers,route
+   route-layer name=health method=get
+--- inner router r.stack
+0 name=handle route=/orders/:ref methods=["get"] keys=handle,name,rawPath,slash,matchers,route
+   route-layer name=getOrder method=get
+1 name=handle route=/orders methods=["post","_all"] keys=handle,name,rawPath,slash,matchers,route
+   route-layer name=create method=post
+   route-layer name=nope method=undefined

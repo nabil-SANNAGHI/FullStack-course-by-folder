@@ -1,0 +1,11 @@
+livez              200 {"status":"ok"} | connection: keep-alive | x-request-id: null
+readyz             200 {"status":"ready"} | connection: keep-alive | x-request-id: null
+fast (Express)     200 {"ok":true} | connection: keep-alive | x-request-id: abc
+keepAliveTimeout: 777 headersTimeout: 5000
+readyz while draining: ECONNREFUSED
+in-flight slow: 200 {"done":true} connection: keep-alive
+drain result: {"forced":false,"openAtDeadline":0} waited >= 250ms: true
+bound finish: abc
+unbound close: abc
+bound finish: slow-1
+unbound close: slow-1

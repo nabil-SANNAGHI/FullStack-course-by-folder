@@ -1,0 +1,2 @@
+defaults               GET /orders/ -> 405 | GET /ORDERS/PO-1 -> 200 | GET /orders/export -> 200 | GET /orders/export/ -> 200 | GET /orders/a/b -> 404 | HEAD /orders/PO-1 -> 200 | POST /orders/export -> 405 | GET /orders/PO-1/ -> 200
+strict+caseSensitive   GET /orders/ -> 404 | GET /ORDERS/PO-1 -> 404 | GET /orders/export -> 200 | GET /orders/export/ -> 404 | GET /orders/a/b -> 404 | HEAD /orders/PO-1 -> 200 | POST /orders/export -> 405 | GET /orders/PO-1/ -> 404
