@@ -1,19 +1,19 @@
 # Pinned Versions
 
-Verified on 2026-11-17. Re-verify before writing any Part that depends on a version, and
+Verified on 2026-11-17 (NestJS, NestJS CLI and TypeScript rows re-checked 2026-12-29). Re-verify before writing any Part that depends on a version, and
 log changes in course/decisions.md. Each chapter's "::: version" box copies the relevant
 rows from this file.
 
 | Tool | Pinned | Status on 2026-11-17 | Source |
 | --- | --- | --- | --- |
 | Node.js | 26.14.0 | Released 2026-11-30 (verified 2026-12-01). Active LTS "Lithium" since 2026-10-28; maintenance from 2027-10-20; end of life 2029-04-30. Re-checked 2026-12-20 (Part 04 plan): v26.15.1 (2026-12-17) and v26.15.0 (2026-12-07) exist, V8 unchanged; pin kept at 26.14.0 (installed runtime and the 3.11 image) | https://nodejs.org/dist/index.json, https://github.com/nodejs/Release |
-| TypeScript | 6.0.3 | Latest 6.0 patch (2026-04-16). npm "latest" is 7.0.2; 7.1.0 is beta only | https://www.npmjs.com/package/typescript |
+| TypeScript | 6.0.3 | Latest 6.0 patch (2026-04-16). npm "latest" was 7.0.2 and is 7.1.2 on 2026-12-29 (7.1 stable, published 2026-12-17); pin kept: @nestjs/cli 12.1.0 depends on "typescript": "~6.0.2" and typescript-eslint 8.79.0 peers "<6.1.0" | https://www.npmjs.com/package/typescript |
 | @types/node | 26.6.6 | Latest 26.x was 26.6.12 on 2026-12-20 (npm, modified 2026-12-10); pin kept because it is installed and typecheck passes | https://www.npmjs.com/package/@types/node |
 | React / react-dom | 19.3.1 | 19.3 is the latest minor (19.3.0 released 2026-09-09) | https://react.dev/versions, https://www.npmjs.com/package/react |
 | Next.js | 16.4.6 | Latest 16.x. Cache Components is the new opt-in caching model (`cacheComponents: true`); `proxy.ts` is the new name of the matched-request interceptor (Node.js runtime); `reactCompiler` (stable, off by default) is at top level; `next.config.ts` requires `--experimental-next-config-strip-types`. Re-checked for Part 03 plan (2026-12-04): release notes https://nextjs.org/blog/next-16 verified (Cache Components, Proxy, `use cache`, `updateTag()`, `refresh()`, `revalidateTag(tag, 'max')`) | https://www.npmjs.com/package/next, https://nextjs.org/blog/next-16 |
-| NestJS (@nestjs/core) | 12.5.1 | Latest 12.x | https://www.npmjs.com/package/@nestjs/core |
-| NestJS CLI (@nestjs/cli) | 12.0.13 | Depends on "typescript": "~6.0.2" | https://www.npmjs.com/package/@nestjs/cli |
-| typescript-eslint | 8.73.0 | Peer dependency "typescript": ">=4.8.4 <6.1.0" | https://www.npmjs.com/package/typescript-eslint |
+| NestJS (@nestjs/core) | 12.8.0 | Latest 12.x. Was 12.5.1 (2026-11-17); re-verified 2026-12-29 (Part 05 plan): npm `latest` 12.8.0 published 2026-12-29, probed in a temporary folder (ESM-only, Express 5.3.0 under the adapter, Standard Schema pipe present). All `@nestjs/*` core packages at one version; see "Part 05 tooling" | https://www.npmjs.com/package/@nestjs/core |
+| NestJS CLI (@nestjs/cli) | 12.1.0 | Depends on "typescript": "~6.0.2" (re-verified 2026-12-29; was 12.0.13) | https://www.npmjs.com/package/@nestjs/cli |
+| typescript-eslint | 8.73.0 | Peer dependency "typescript": ">=4.8.4 <6.1.0" (latest is 8.79.0 on 2026-12-29 with the same peer range; Part 10 re-verifies) | https://www.npmjs.com/package/typescript-eslint |
 | Vitest (Part 10) | 5.1.0 | Latest; re-verify when Part 10 starts | https://www.npmjs.com/package/vitest |
 | PostgreSQL | 18 (18.7) | 18 is the newest GA major. 19 is at RC 2, not GA | https://www.postgresql.org/support/versioning/ |
 | Pandoc (build only) | 3.14 | Installed locally | pandoc --version |
@@ -56,7 +56,10 @@ API. typescript-eslint and the NestJS CLI need that API, which is why their curr
 releases are pinned to TypeScript 6.0. TypeScript 7.1 introduces a new API (announced
 as a beta on 2026-10-20), but 7.1 has no stable release yet and neither tool has
 declared support for it. Decision: stay on 6.0.3. Revisit when 7.1 is stable and
-typescript-eslint's peer range includes it.
+typescript-eslint's peer range includes it. Update 2026-12-29: 7.1.2 is now stable
+(published 2026-12-17, npm `latest`), but @nestjs/cli 12.1.0 still depends on
+"typescript": "~6.0.2" and typescript-eslint 8.79.0 still peers ">=4.8.4 <6.1.0", so the
+decision stands for Part 05.
 
 Sources: https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/,
 npm metadata for typescript-eslint and @nestjs/cli (above).
@@ -519,3 +522,29 @@ Taken from the chapter plan, not re-read by the 4.11.1 writer (the sections that
 them re-read before quoting): Kubernetes field names (kubernetes.io is blocked here,
 the YAML is parsed for syntax and not run), `HEALTHCHECK` options, `process.finalization`
 (Stability 1.2), Next.js 16.4.6's SIGTERM handler, Node.js 26.15.1 behaviour.
+
+## Part 05 tooling (checked 2026-12-29, npm registry; docs sites not reachable)
+
+`docs.nestjs.com` and `expressjs.com` answered 403 through the proxy on 2026-12-29;
+versions below come from `npm view`, from the packages' own manifests and typings read
+in a temporary folder, and (Express) from `raw.githubusercontent.com/expressjs/express`.
+A fact from a documentation page is "recalled, verify" in the chapters. Chapter plans
+re-run the facts they use. Packages are added to a `package.json` only at the chapter
+that first runs them (course/plans/part-05.md section 9).
+
+| Tool | Pinned | Notes | Source command |
+| --- | --- | --- | --- |
+| Express | 5.3.0 | `latest` (published 2026-10-09); `latest-4` is 4.22.3; engines node >=18; GitHub master package.json says 5.3.0. Runs under Node type stripping; with `@types/express` 5.0.6 it type-checks under the repository tsconfig (probe 2026-12-29) | `npm view express dist-tags`; raw.githubusercontent.com/expressjs/express/master/package.json |
+| @types/express | 5.0.6 | latest (modified 2026-10-04) | `npm view @types/express version` |
+| @nestjs/common, @nestjs/core, @nestjs/platform-express, @nestjs/testing, @nestjs/microservices | 12.8.0 | `"type": "module"` (ESM only), `engines.node >= 20`; `@nestjs/platform-express` depends on `express` 5.3.0; `@nestjs/common` has `StandardSchemaValidationPipe`; `@nestjs/core` depends on `@standard-schema/spec` 1.1.0; 12.8.0 published 2026-12-29 (12.7.6: 2026-12-22); dist-tags: legacy 11.2.16 | `npm view @nestjs/core@12.8.0 peerDependencies dependencies engines type` |
+| reflect-metadata, rxjs | 0.2.2, 7.8.2 | Nest peers `^0.1.12 \|\| ^0.2.0`, `^7.1.0` | `npm view reflect-metadata version` |
+| @nestjs/config | 12.1.2 | peers @nestjs/common ^11 or ^12, rxjs ^7.1.0 | `npm view @nestjs/config@12.1.2 peerDependencies` |
+| @nestjs/schedule, @nestjs/event-emitter | 12.0.5, 12.0.4 | peers @nestjs/core and common ^11 or ^12 | `npm view @nestjs/schedule@12.0.5 peerDependencies` |
+| @nestjs/bullmq, bullmq | 12.1.0, 6.9.7 | examples only (needs Redis); bullmq peers `ioredis >=5`, `redis >=5`, `pg >=8`, `bullmq-otel >=2` (the 5.8 plan checks which are optional and the minimum Redis) | `npm view bullmq@6.9.7 peerDependencies` |
+| @nestjs/terminus | 12.2.1 | peers @nestjs/core and common ^11 or ^12; ORM and axios peers | `npm view @nestjs/terminus@12.2.1 peerDependencies` |
+| @nestjs/platform-fastify, fastify | 12.8.0, 5.12.10 | 5.10 measurement only | `npm view @nestjs/platform-fastify version` |
+| class-validator, class-transformer | 0.15.1, 0.5.1 | `class-transformer` last published 2022-12-09 (maintenance fact for 5.4); both are optional peers of @nestjs/common | `npm view class-transformer time.modified` |
+| Named, not installed | see course/plans/part-05.md section 8 | @nestjs/swagger 12.2.0, @nestjs/passport 12.0.3, @nestjs/jwt 12.0.6, passport 0.7.0, passport-jwt 4.0.1, jsonwebtoken 9.0.3, @nestjs/throttler 6.8.0, @nestjs/cqrs 12.2.0, @nestjs/typeorm 12.0.4, typeorm 1.1.4, prisma 8.0.1 and @prisma/client 7.10.1 (numbers differ), drizzle-orm 0.45.4, nestjs-cls 7.1.0, nestjs-zod 5.6.0, nestjs-pino 5.3.2, helmet 9.0.0, cors 2.8.6, supertest 7.3.2, express-rate-limit 8.7.6 | `npm view <name> version` |
+| `node:sqlite` | Node 26.14.0 | `DatabaseSync` ran with no flag and no warning, SQLite 3.54.1 (`process.versions.sqlite`); stability read from the Node page in the 5.7 plan | `node -e` probe 2026-12-29 |
+| Redis server | 7.0.15 | local `/usr/bin/redis-server`; 5.8 and 5.9 examples only; Part 06 owns Redis | `redis-server --version` |
+| PostgreSQL | 16.15 client and server binaries present locally | not used in Part 05 (the pin is 18, Part 06) | `psql --version` |

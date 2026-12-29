@@ -1,6 +1,6 @@
 # Progress
 
-Next: Part 05 planning (Part 04 is complete)
+Next: Chapter 5.1 plan (Part 05 plan approved automatically, 2026-12-29)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -793,6 +793,10 @@ Part review: complete (2026-12-23), reviews/part-04.md (Resolution table: all 13
 | 4.11 | Graceful Shutdown, Health Checks & Running in Containers | complete |
 
 ### Part 05 — Express & NestJS
+
+Part plan: course/plans/part-05.md (Status: approved, automatic, 2026-12-29)
+Chapter plans: approved automatically (2026-12-29)
+Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000 prose words (ceiling 70,000); lab dirs `acme-orders/api-express/`, `api-nest/`, `api-contract/`; baseline `npm test` 569 (263 in server/).
 
 | Chapter | Title | Status |
 | --- | --- | --- |

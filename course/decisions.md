@@ -11230,3 +11230,95 @@ meaning-preserving fixes. Part 04 is complete.
   review's session, both with the same listing logic). 4.5.3 prints 20 as the saved run;
   the book was not changed (no word room); a re-run may print another number and that is
   not a regression.
+
+## 2026-12-29: Part 05 plan (Express & NestJS; approved automatically by standing delegation)
+
+Plan: course/plans/part-05.md (Status: approved, automatic, 2026-12-29). The author's
+standing instruction ("approve chapter plans automatically") applies; every open question
+was decided by the planner's recommendation and is logged here. Part 04 is merged to
+main; the branch is `claude/part-05`.
+
+- D1 (structure): two new directories inside the existing `acme-orders` package,
+  `api-express/` (5.1-5.2) and `api-nest/` (5.3-5.10), each with its own `tsconfig.json`
+  and no own `package.json`; a third, `api-contract/`, holds the shared behaviour suite
+  that the Part 04 server, the Express app and the Nest app all run. Dependencies go in
+  `acme-orders/package.json` at the chapter that first runs them (not `web-next`-style
+  separate packages: both apps share the runtime and test runner of `server/`).
+- D2 (seam in Part 04 code): Chapter 5.1 Lab B adds ONE optional field,
+  `createServer?: (options: OrderServerOptions) => Server | Promise<Server>`, to
+  `StartOptions` in `server/src/app/start-app.mts` (default `createOrderServer`), so
+  Express and Nest are hosted by the same `startApp` (config, logger, probes, drain,
+  shutdown, diagnostics) instead of a fourth copy of the wiring. Additive; the 263
+  server tests and every Part 04 entry point are unchanged. This is the only change to
+  `server/` in Part 05.
+- D3 (how NestJS runs): Nest 12 needs legacy (experimental) decorators and, for
+  type-based injection, `emitDecoratorMetadata`. Probed 2026-12-29: Node type stripping
+  rejects it; `tsx` (esbuild) starts with `experimentalDecorators` but emits no
+  `design:paramtypes`, so injected services are `undefined` (a 500); `tsc` emit with the
+  repository's strict options plus the two decorator flags works, with no parameter
+  properties (`erasableSyntaxOnly` stays on). Decision: `api-nest/` is built with `tsc`
+  into `api-nest/dist/` and its tests run on the output (`test:nest`), chained after the
+  existing `tsx` test command in `npm test`; the idiomatic type-based injection is kept.
+  Fallback (explicit `@Inject()` on every parameter with `tsx`) only by a recorded
+  decision in the 5.3 chapter plan. The 5.3 clinic shows the `tsx` failure.
+- D4 (validation): `StandardSchemaValidationPipe` with Zod (Nest 12 ships it; Zod 4.6.7 is
+  already the course's Standard Schema library) is the primary path; `class-validator` and
+  `class-transformer` run in `examples/5.4/` as the incumbent comparison, with the fact
+  that `class-transformer` was last published 2022-12-09.
+- D5 (auth): 5.5's guard reads the stub tokens of Section 3.8.8; Passport, JWT, sessions,
+  RBAC are named only (Part 08). Every example says "not a credential".
+- D6 (data): 5.7 stops at the repository port: three adapters (the Part 04 file store,
+  an in-memory fake, `node:sqlite` in `:memory:`) and one adapter suite; ORMs are
+  compared in prose and not installed (Chapter 6.9 owns them). `node:sqlite` is owned
+  by 5.7 as "the smallest SQL driver", with SQL itself forwarded to Chapter 6.2 (the
+  Part 04 plan had left `node:sqlite` to Part 06; the Part 06 plan may cross-reference).
+  No PostgreSQL runs in Part 05.
+- D7 (queues): the lab queue is a port with an in-memory adapter so `npm test` needs no
+  Redis; BullMQ (6.9.7) with `@nestjs/bullmq` (12.1.0) runs only in `examples/5.8/`
+  against a throwaway `redis-server` 7.0.15 on a free port, and is not a dependency of
+  `acme-orders`.
+- D8 (transports): 5.9's lab uses `Transport.TCP` (tests on port 0); the Redis transport
+  runs in `examples/5.9/` only; NATS, MQTT, RabbitMQ, Kafka, gRPC and WebSocket gateways
+  are named (7.6, 7.7, 7.9).
+- D9: Express 4 versus 5 is owned by 5.1 (built from `History.md` on GitHub raw and
+  runs); Nest 11 to 12 by 5.10.
+- D10 (sources): `docs.nestjs.com` and `expressjs.com` returned 403 through the proxy and
+  the Nest docs repo paths tried 404, so chapters take behaviour from runs, shipped
+  typings and READMEs, and Express's GitHub `History.md`; an unfetched doc fact is
+  "recalled, verify" with the page named.
+- D11 (versions, checked 2026-12-29): NestJS 12.5.1 -> 12.8.0 (published today, probed;
+  all `@nestjs/*` core packages at one version; the 5.3 plan may re-pin the set once to
+  a newer 12.x and then holds it); NestJS CLI 12.0.13 -> 12.1.0 (typescript `~6.0.2`);
+  Express 5.3.0 and `@types/express` 5.0.6 added; TypeScript pin 6.0.3 KEPT although npm
+  `latest` is now 7.1.2 (stable 2026-12-17), because `@nestjs/cli` still needs
+  `~6.0.2` and typescript-eslint 8.79.0 still peers `<6.1.0`; Node 26.14.0 pin kept
+  (26.15.1 current, 27.0.0-alpha only); `@types/node` 26.6.6, tsx 4.23.15 (latest
+  4.23.18) and Zod 4.6.7 kept. New rows: `@nestjs/config`, `schedule`, `event-emitter`,
+  `bullmq`, `terminus`, `platform-fastify`, `class-validator`, `class-transformer`,
+  Redis 7.0.15 and the named-only packages (course/versions.md "Part 05 tooling").
+  PostgreSQL 16.15 binaries exist locally but the pin is 18 and Part 05 runs none.
+- D12 (budget): 10 chapters, 6,400 average, total 64,000, ceiling 70,000 (hard 7,000 each;
+  Part 04 ended 7.1% over budget); 164 section files (94 core sections, 6 closing
+  sections per chapter plus the opening). 5.3 and 5.5 are the heaviest teaching
+  chapters; 5.4, 5.7 and 5.8 cut exercises and interview text before a lab file.
+- D13: accepted gaps: OpenAPI/Swagger, API versioning policy, GraphQL, WebSocket gateways,
+  gRPC, CQRS, rate limiting, CORS, helmet, authentication and authorization, ORMs and
+  Redis internals, the observability stack, Nest monorepo mode and standalone apps.
+- D14: the Fastify adapter is named in 5.3 and measured in 5.10 against the Express
+  adapter with `server/bin/load.mts` (shape assertions only).
+- D15 (TypeScript): the repository's strict erasable subset in `api-express/`; in
+  `api-nest/` the same plus `experimentalDecorators` and `emitDecoratorMetadata` (no
+  parameter properties, no enums, no namespaces). The style guide's erasable rule is
+  unchanged for everything else.
+- D16: chapter order unchanged (5.1-5.10, outline titles fixed). Term ownership in the plan
+  (section 3.1): DI, decorators, modules and providers 5.3; controllers, DTO class and
+  validation pipes 5.4; middleware (Nest), guards, interceptors, pipes, filters and RxJS 5.5
+  (Express middleware 5.1, Express errors 5.2); `ConfigModule`, request context and tenant
+  context 5.6; repository, unit of work, `node:sqlite` 5.7; jobs, cron, BullMQ 5.8;
+  transports and message patterns 5.9; Terminus, Nest logging, shutdown hooks, Fastify,
+  upgrades 5.10.
+- D17 (tests): `node:test` + `fetch` on port 0 plus `Test.createTestingModule` (owned by
+  5.3); `supertest` is named, not installed; no test needs Redis, a database or Docker.
+- Binding forward references from Parts 01-04 are listed in plan section 3.3 (1.2.5, 1.12.4,
+  1.7.3, 1.7.6, 4.7.3/4.7.4/4.7.16, 4.11.16, glossary `multi-tenancy`, the Part 01 plan's
+  DTO validation note).
