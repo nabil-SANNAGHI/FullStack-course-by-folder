@@ -1,0 +1,8 @@
+$ node examples/5.1/lifecycle.mts
+client: 200 {"ref":"PO-1"}
+middleware: headersSent false
+handler: headersSent false
+after res.json: headersSent true
+res finish: headersSent true
+res close
+req close

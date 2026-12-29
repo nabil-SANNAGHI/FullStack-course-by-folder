@@ -1,0 +1,5 @@
+$ node examples/5.1/headers-sent.mts
+/twice client: 200 {"n":1}
+  events: second res.json threw ERR_HTTP_HEADERS_SENT, res finish, res close
+/late client failed: other side closed
+  events: res close

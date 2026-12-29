@@ -1,0 +1,5 @@
+$ node examples/5.1/abort.mts
+client: AbortError
+res close
+req close
+handler resumed: destroyed true, ended false
