@@ -1,0 +1,7 @@
+$ node examples/5.2/broken-limit.mts
+/broken?limit=2          200 {"limit":2,"refs":["PO-1","PO-2"]}
+/broken?limit=1&limit=2  200 {"limit":null,"refs":[]}
+/broken?                 200 {"limit":null,"refs":[]}
+/fixed?limit=2           200 {"limit":2,"refs":["PO-1","PO-2"]}
+/fixed?limit=1&limit=2   400 {"error":{"code":"INVALID_QUERY"}}
+/fixed?                  200 {"limit":20,"refs":["PO-1","PO-2","PO-3","PO-4","PO-5"]}

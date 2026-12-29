@@ -1,0 +1,9 @@
+$ node examples/5.2/query-parser.mts
+simple (default)  {"query":{"a":["1","2"],"b[c]":"3","d[]":"4","e":"","f":""},"keys":5}
+extended          {"query":{"a":["1","2"],"b":{"c":"3"},"d":["4"],"e":"","f":""},"keys":5}
+a function        {"query":{"raw":"a=1&a=2&b[c]=3&d[]=4&e=&f"},"keys":1}
+false             {"query":{},"keys":0}
+simple (default)  30 x a[] -> key a[], an array
+simple (default)  1100 keys sent, kept: 1000
+extended          30 x a[] -> key a, an object
+extended          1100 keys sent, kept: 1000

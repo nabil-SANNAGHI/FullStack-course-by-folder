@@ -1,0 +1,15 @@
+$ node examples/5.2/query-coerce.mts
+input      z.coerce.number()             regex, transform, pipe
+(missing)  ok {"limit":20}               ok {"limit":20}
+5          ok {"limit":5}                ok {"limit":5}
+007        ok {"limit":7}                ok {"limit":7}
+empty      rejected too_small            rejected invalid_format
+abc        rejected invalid_type         rejected invalid_format
+0x10       ok {"limit":16}               rejected invalid_format
+1e2        ok {"limit":100}              rejected invalid_format
+' 7 '      ok {"limit":7}                rejected invalid_format
+10.5       rejected invalid_type         rejected invalid_format
+101        rejected too_big              rejected too_big
+1 and 2    rejected invalid_type         rejected invalid_type
+z.object        ok {"limit":"5"}
+z.strictObject  rejected unrecognized_keys
