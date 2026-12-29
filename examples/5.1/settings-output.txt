@@ -1,0 +1,11 @@
+$ node examples/5.1/settings.mts
+x-powered-by  true
+etag          "weak"
+query parser  "simple"
+trust proxy   false
+env           "development"
+defaults: x-powered-by Express, etag yes
+  {"query":{"a":["1","2"],"b[c]":"3"},"ip":"127.0.0.1"}
+enabled x-powered-by: false
+changed : x-powered-by (none), etag no
+  {"query":{"a":["1","2"],"b":{"c":"3"}},"ip":"9.9.9.9"}

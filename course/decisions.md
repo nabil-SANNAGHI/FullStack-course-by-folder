@@ -11393,3 +11393,9 @@ apply; the planner's recommendation was taken on every open point:
   `mutants-report.mjs` stay with the Lab A writer. The 5.1.1 version box lists `router`
   2.3.0 as resolved, not pinned (`examples/5.1/probe-versions.sh`, two equal runs).
   CLAUDE.md and style-guide section 6 now say "4.7-5.x" (D18). 149 prose words, target 150.
+- **D29** Root `package.json` gained `express` 5.3.0 and `@types/express` 5.0.6 in
+  devDependencies (D25) with `--save-exact --ignore-scripts`. The root `package-lock.json`
+  is tracked here despite the `.gitignore` line (the chapter plan assumed it ignored);
+  `npm install` updated it (75 packages added, and one removed with a rewritten
+  `happy-dom` dependency list; `happy-dom` still imports). 5.1.2 is 347 prose words
+  (target 360).
