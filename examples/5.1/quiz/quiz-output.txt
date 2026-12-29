@@ -1,0 +1,10 @@
+$ node examples/5.1/quiz/quiz.mts
+1 a /m/x | b /x | c /m/x
+2 /files/* no, /files/*rest yes, /ref/:id? no, /ref{/:id} yes
+3 {"splat":["a","b"]}
+4 200 201
+5 {"body":"undefined"}
+6 next route
+7 GET,POST,HEAD /a | GET,HEAD /b
+8 HEAD 200, body bytes 0
+9 500 a /e | m1 | e1 boom
