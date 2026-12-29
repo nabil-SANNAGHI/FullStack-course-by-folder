@@ -1,0 +1,112 @@
+g1 killed (contract.test.mts) request-context.mts:9 number: 1 => 0
+g2 killed (contract.test.mts) request-context.mts:9 number: 1 => 2
+g3 killed (contract.test.mts) request-context.mts:9 number: 64 => 63
+g4 killed (request-context.test.mts) request-context.mts:9 number: 64 => 65
+g5 killed (request-context.test.mts) request-context.mts:11 equality: !== => ===
+g6 killed (request-context.test.mts) request-context.mts:11 logical: && => ||
+g7 killed (request-context.test.mts) request-context.mts:15 string: "x-request-id" => "x-request-idX"
+g8 killed (request-context.test.mts) request-context.mts:16 string: "x-tenant-id" => "x-tenant-idX"
+g9 killed (request-context.test.mts) request-context.mts:16 string: "unknown" => "unknownX"
+g10 killed (request-context.test.mts) request-context.mts:17 statement deleted: res.set("x-request-id", requestId); => 
+g11 killed (request-context.test.mts) request-context.mts:17 string: "x-request-id" => "x-request-idX"
+g12 killed (access-log.test.mts) access-log.mts:10 string: "../../../server/src/context/request-context.mts" => "../../../server/src/context/request-context.mtsX"
+g13 hung (access-log.test.mts (timeout, exit 124)) access-log.mts:16 string: "close" => "closeX"
+g14 hung (access-log.test.mts (timeout, exit 124)) access-log.mts:17 optional chain: ?. => .
+g15 killed (access-log.test.mts) access-log.mts:18 string: "access" => "accessX"
+g16 hung (access-log.test.mts (timeout, exit 124)) access-log.mts:20 statement deleted: next(); => 
+g17 hung (contract.test.mts (timeout, exit 124)) not-found.mts:6 statement deleted: res.status(404).json({ error: { code: "NOT_FOUND" } }); => 
+g18 killed (contract.test.mts) not-found.mts:6 number: 404 => 403
+g19 killed (contract.test.mts) not-found.mts:6 number: 404 => 405
+g20 killed (contract.test.mts) not-found.mts:6 string: "NOT_FOUND" => "NOT_FOUNDX"
+g21 killed (express-server.test.mts) http-server.mts:13 number: 60_000 => 59999
+g22 killed (express-server.test.mts) http-server.mts:13 number: 60_000 => 60001
+g23 killed (express-server.test.mts) http-server.mts:14 number: 300_000 => 299999
+g24 killed (express-server.test.mts) http-server.mts:14 number: 300_000 => 300001
+g25 killed (express-server.test.mts) http-server.mts:15 number: 5_000 => 4999
+g26 killed (express-server.test.mts) http-server.mts:15 number: 5_000 => 5001
+g27 killed (express-server.test.mts) http-server.mts:16 number: 30_000 => 29999
+g28 killed (express-server.test.mts) http-server.mts:16 number: 30_000 => 30001
+g29 killed (contract.test.mts) app.mts:16 statement deleted: app.disable("x-powered-by"); => 
+g30 survived (serve-express.test.mts) app.mts:16 statements swapped: app.disable("x-powered-by"); => app.set("etag", false);
+g31 killed (contract.test.mts) app.mts:16 string: "x-powered-by" => "x-powered-byX"
+g32 killed (contract.test.mts) app.mts:17 statement deleted: app.set("etag", false); => 
+g33 survived (serve-express.test.mts) app.mts:17 statements swapped: app.set("etag", false); => app.use(requestContext());
+g34 killed (contract.test.mts) app.mts:17 string: "etag" => "etagX"
+g35 killed (contract.test.mts) app.mts:17 boolean: false => true
+g36 killed (contract.test.mts) app.mts:18 statement deleted: app.use(requestContext()); => 
+g37 killed (contract.test.mts) app.mts:18 statements swapped: app.use(requestContext()); => app.use(accessLog(options.logger ?? silentLogger));
+g38 hung (serve-express.test.mts (timeout, exit 124)) app.mts:19 statement deleted: app.use(accessLog(options.logger ?? silentLogger)); => 
+g39 hung (serve-express.test.mts (timeout, exit 124)) app.mts:19 statements swapped: app.use(accessLog(options.logger ?? silentLogger)); => app.use(ordersRouter(options));
+g40 killed (contract.test.mts) app.mts:20 statement deleted: app.use(ordersRouter(options)); => 
+g41 killed (contract.test.mts) app.mts:20 statements swapped: app.use(ordersRouter(options)); => app.use(notFound);
+g42 killed (contract.test.mts) app.mts:21 statement deleted: app.use(notFound); => 
+g43 hung (contract.test.mts (timeout, exit 124)) app.mts:22 return: return app => return
+g44 hung (serve-express.test.mts (timeout, exit 124)) serve-express.mts:15 string: "../../server/src/process-handlers.mts" => "../../server/src/process-handlers.mtsX"
+g45 hung (serve-express.test.mts (timeout, exit 124)) serve-express.mts:19 string: "string" => "stringX"
+g46 hung (serve-express.test.mts (timeout, exit 124)) serve-express.mts:19 string: "string" => "stringX"
+g47 skipped (does not parse) serve-express.mts:21 relational: < => <=
+g48 skipped (does not parse) serve-express.mts:21 relational: > => >=
+g49 killed (serve-express.test.mts) serve-express.mts:22 condition: values.dir !== undefined => false
+g50 hung (serve-express.test.mts (timeout, exit 124), LEFT 1 by pid) serve-express.mts:22 condition: values.dir !== undefined => true
+g51 hung (serve-express.test.mts (timeout, exit 124), LEFT 1 by pid) serve-express.mts:22 equality: !== => ===
+g52 killed (serve-express.test.mts) serve-express.mts:22 string: "DATA_DIR" => "DATA_DIRX"
+g53 hung (serve-express.test.mts (timeout, exit 124)) serve-express.mts:23 condition: values.port !== undefined => false
+g54 hung (serve-express.test.mts (timeout, exit 124), LEFT 1 by pid) serve-express.mts:23 condition: values.port !== undefined => true
+g55 hung (serve-express.test.mts (timeout, exit 124)) serve-express.mts:23 equality: !== => ===
+g56 hung (serve-express.test.mts (timeout, exit 124)) serve-express.mts:23 string: "PORT" => "PORTX"
+g57 killed (serve-express.test.mts) serve-express.mts:27 condition: !(error instanceof ConfigError) => false
+g58 killed (serve-express.test.mts) serve-express.mts:27 condition: !(error instanceof ConfigError) => true
+g59 killed (serve-express.test.mts) serve-express.mts:27 negation: ! => 
+g60 killed (serve-express.test.mts) serve-express.mts:28 statement deleted: writeSync(2, `${error.message}\n`); => 
+g61 killed (serve-express.test.mts) serve-express.mts:28 statements swapped: writeSync(2, `${error.message}\n`); => process.exit(EXIT_CONFIG);
+g62 killed (serve-express.test.mts) serve-express.mts:28 number: 2 => 1
+g63 killed (serve-express.test.mts) serve-express.mts:28 number: 2 => 3
+g64 killed (serve-express.test.mts) serve-express.mts:29 statement deleted: process.exit(EXIT_CONFIG); => 
+g65 killed (serve-express.test.mts) serve-express.mts:33 number: 1 => 0
+g66 killed (serve-express.test.mts) serve-express.mts:33 number: 1 => 2
+g67 killed (serve-express.test.mts) serve-express.mts:34 statement deleted: installProcessHandlers({ log: crashLog }); => 
+g68 survived (serve-express.test.mts) serve-express.mts:36 await: await  => 
+g69 killed (serve-express.test.mts) serve-express.mts:36 boolean: true => false
+m1 killed (request-context.test.mts) request-context.mts:19 context: withContext({ requestId, tenantId }, () => next()); => next();
+m2 killed (request-context.test.mts) request-context.mts:9 context: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{1,65}$/;
+m3 killed (contract.test.mts) request-context.mts:9 context: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{1,63}$/;
+m4 killed (contract.test.mts) request-context.mts:9 context: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{0,64}$/;
+m5 killed (request-context.test.mts) request-context.mts:9 context: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /[\w.-]{1,64}$/;
+m6 killed (request-context.test.mts) request-context.mts:9 context: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{1,64}/;
+m7 killed (request-context.test.mts) request-context.mts:9 context: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.]{1,64}$/;
+m8 killed (access-log.test.mts) access-log.mts:16 access log: res.on("close", bindContext(() => { => res.on("close", (() => {
+m9 hung (access-log.test.mts (timeout, exit 124)) access-log.mts:16 access log: res.on("close", bindContext(() => { => res.on("finish", bindContext(() => {
+m10 killed (access-log.test.mts) access-log.mts:15 access log: logger.child({ tenantId: requireContext().tenantId }) => logger
+m11 killed (access-log.test.mts) access-log.mts:17 access log: req.route?.path => req.path
+m12 hung (express-server.test.mts (timeout, exit 124)) http-server.mts:18 server: createExpressApp(options),   ); => );
+m13 killed (express-server.test.mts) http-server.mts:13 server: headersTimeout: options.headersTimeout ?? 60_000, => (deleted)
+m14 killed (express-server.test.mts) http-server.mts:14 server: requestTimeout: options.requestTimeout ?? 300_000, => (deleted)
+m15 killed (express-server.test.mts) http-server.mts:15 server: keepAliveTimeout: options.keepAliveTimeout ?? 5_000, => (deleted)
+m16 killed (express-server.test.mts) http-server.mts:16 server: connectionsCheckingInterval: options.checkIntervalMs ?? 3... => (deleted)
+m17 killed (express-server.test.mts) http-server.mts:13 server: headersTimeout: options.headersTimeout ?? 60_000 => headersTimeout: options.requestTimeout ?? 60_000
+m18 killed (express-server.test.mts) http-server.mts:15 server: keepAliveTimeout: options.keepAliveTimeout ?? 5_000 => keepAliveTimeout: options.checkIntervalMs ?? 5_000
+m19 killed (contract.test.mts) router.mts:25 strict: express.Router({ strict: true, caseSensitive: true }) => express.Router({ strict: false, caseSensitive: true })
+m20 killed (contract.test.mts) router.mts:25 strict: express.Router({ strict: true, caseSensitive: true }) => express.Router({ strict: true, caseSensitive: false })
+m21 killed (contract.test.mts) router.mts:25 strict: express.Router({ strict: true, caseSensitive: true }) => express.Router()
+m22 killed (start-app-create-server.test.mts) start-app.mts:97 createServer: await (options.createServer ?? createOrderServer)({ => await createOrderServer({
+m23 killed (start-app-create-server.test.mts) start-app.mts:97 createServer: await (options.createServer ?? createOrderServer)({ => (options.createServer ?? createOrderServer)({
+m24 killed (start-app-create-server.test.mts) start-app.mts:98 createServer: store,     exportLines: => exportLines:
+m25 killed (start-app-create-server.test.mts) start-app.mts:99 createServer: exportLines: () => createReadStream(path.join(app.DATA_DI... => logger: log,
+m26 killed (start-app-create-server.test.mts) start-app.mts:100 createServer: logger: log,     bodyLimit: => bodyLimit:
+m27 killed (start-app-create-server.test.mts) start-app.mts:101 createServer: bodyLimit: app.BODY_LIMIT_BYTES, => (deleted)
+m28 killed (start-app-create-server.test.mts) start-app.mts:102 createServer: headersTimeout: app.HEADERS_TIMEOUT_MS, => (deleted)
+m29 killed (start-app-create-server.test.mts) start-app.mts:103 createServer: requestTimeout: app.REQUEST_TIMEOUT_MS, => (deleted)
+m30 killed (start-app-create-server.test.mts) start-app.mts:104 createServer: keepAliveTimeout: app.KEEP_ALIVE_TIMEOUT_MS, => (deleted)
+m31 killed (start-app-create-server.test.mts) start-app.mts:105 createServer: checkIntervalMs: app.CHECK_INTERVAL_MS, => (deleted)
+m32 killed (start-app-create-server.test.mts) start-app.mts:102 createServer: headersTimeout: app.HEADERS_TIMEOUT_MS,... => headersTimeout: app.REQUEST_TIMEOUT_MS,...
+m33 killed (start-app-create-server.test.mts) start-app.mts:104 createServer: keepAliveTimeout: app.KEEP_ALIVE_TIMEOUT_MS,... => keepAliveTimeout: app.CHECK_INTERVAL_MS,...
+m34 killed (contract.test.mts) http-server.mts:31 request id: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{1,65}$/;
+m35 killed (contract.test.mts) http-server.mts:31 request id: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{1,63}$/;
+m36 killed (contract.test.mts) http-server.mts:31 request id: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{0,64}$/;
+m37 killed (contract.test.mts) http-server.mts:31 request id: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /[\w.-]{1,64}$/;
+m38 killed (contract.test.mts) http-server.mts:31 request id: const SAFE_ID = /^[\w.-]{1,64}$/; => const SAFE_ID = /^[\w.-]{1,64}/;
+m39 killed (contract.test.mts) http-server.mts:91 request id: safe(req.headers["x-request-id"]) ?? randomUUID() => safe(req.headers["x-request-id"]) ?? "fixed-id"
+m40 killed (contract.test.mts) http-server.mts:93 request id: res.setHeader("x-request-id", requestId); => (deleted)
+m41 killed (contract.test.mts) http-server.mts:80 not found: send(res, 404, { error: { code: "NOT_FOUND" } });... => send(res, 400, { error: { code: "NOT_FOUND" } });...
+m42 killed (contract.test.mts) http-server.mts:57 not found: if (pathname === "/health") { => if (pathname.toLowerCase() === "/health") {
+m43 killed (contract.test.mts) http-server.mts:69 not found: if (pathname.startsWith("/orders/")) { => if (pathname.toLowerCase().startsWith("/orders/")) {

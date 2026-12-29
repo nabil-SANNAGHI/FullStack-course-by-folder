@@ -3,7 +3,8 @@
 // instance on port 0 and closes it in t.after(), which also runs when a case is
 // cancelled. A body that is too big, bad JSON, an empty body, a bad %-escape, a
 // throwing handler, HEAD and OPTIONS are not here: the Express app answers them
-// differently until Chapter 5.2 (Section 5.1.11 lists the differences).
+// differently until Chapter 5.2 (Section 5.1.11 lists the differences). The last four
+// cases (an unknown path, strict paths, the request id) were added in Section 5.1.12.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
@@ -118,4 +119,44 @@ export function describeOrderApi(name: string, start: StartApi): void {
       assert.equal(await codeOf(res), "METHOD_NOT_ALLOWED");
     });
   }
+
+  test(`${name}: an unknown path is 404 NOT_FOUND`, limit, async (t) => {
+    const res = await fetch(`${await api(t)}/nowhere`);
+    assert.equal(res.status, 404);
+    assert.ok(res.headers.get("content-type")?.startsWith("application/json"));
+    assert.equal(await codeOf(res), "NOT_FOUND");
+  });
+
+  // "/orders/" is not "/orders", and "/ORDERS/PO-1" is not "/orders/PO-1".
+  test(`${name}: a trailing slash or another case is 404`, limit, async (t) => {
+    const url = await api(t);
+    await post(url, order("PO-1"));
+    for (const path of ["/orders/", "/ORDERS/PO-1", "/orders/export/", "/Health"]) {
+      const res = await fetch(`${url}${path}`);
+      assert.equal(res.status, 404, path);
+      assert.equal(await codeOf(res), "NOT_FOUND", path);
+    }
+  });
+
+  test(`${name}: a safe x-request-id is echoed`, limit, async (t) => {
+    const url = await api(t);
+    for (const id of ["req-1.a_B", "a", "x".repeat(64)]) {
+      const res = await fetch(`${url}/health`, { headers: { "x-request-id": id } });
+      assert.equal(res.headers.get("x-request-id"), id);
+    }
+  });
+
+  test(`${name}: an unsafe or missing x-request-id becomes a UUID`, limit, async (t) => {
+    const url = await api(t);
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    const seen = new Set<string>();
+    for (const sent of [undefined, "", "has space", "x".repeat(65), "a/b"]) {
+      const headers = sent === undefined ? undefined : { "x-request-id": sent };
+      const res = await fetch(`${url}/health`, { headers });
+      const id = res.headers.get("x-request-id") ?? "";
+      assert.match(id, uuid, `sent ${sent}`);
+      seen.add(id);
+    }
+    assert.equal(seen.size, 5); // a new id each time
+  });
 }

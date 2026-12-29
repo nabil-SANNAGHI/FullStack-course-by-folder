@@ -80,7 +80,13 @@ for (const name of readdirSync(dir).filter((f) => f.startsWith("5.1.")).sort()) 
     }
     const fileLines = readFileSync(path, "utf8").replace(/\n$/, "").split("\n");
     if (kind === "file") {
-      if (fileLines.join("\n") !== body.join("\n")) report(`${at}: differs from ${path}`);
+      // A later lab may change a file an earlier section printed: the earlier section
+      // then prints the copy in examples/5.1/chapter-state/ (a file's state at that lab).
+      const state = `examples/5.1/chapter-state/${path.split("/").pop()}.txt`;
+      const old = existsSync(state)
+        ? readFileSync(state, "utf8").replace(/\n$/, "") : undefined;
+      const same = fileLines.join("\n") === body.join("\n") || old === body.join("\n");
+      if (!same) report(`${at}: differs from ${path}`);
     } else {
       let position = 0;
       for (const line of body.slice(1)) {

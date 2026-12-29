@@ -1,0 +1,12 @@
+$ cd acme-orders && for i in $(seq 1 10); do node --test \
+    <the five new files and both contract files>; done
+run 1: pass 45 fail 0
+run 2: pass 45 fail 0
+run 3: pass 45 fail 0
+run 4: pass 45 fail 0
+run 5: pass 45 fail 0
+run 6: pass 45 fail 0
+run 7: pass 45 fail 0
+run 8: pass 45 fail 0
+run 9: pass 45 fail 0
+run 10: pass 45 fail 0

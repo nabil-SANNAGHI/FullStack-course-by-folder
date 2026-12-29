@@ -1,0 +1,39 @@
+$ bash examples/5.1/lab-b-demo.sh
+## The Express server, port 3702
+$ node api-express/bin/serve-express.mts   # PORT=3702
+probes: /livez 200, /readyz 200
+POST /orders: HTTP/1.1 201 Created, x-request-id: demo-1, location: /orders/PO-1
+GET /orders/PO-1: 200
+GET /orders/: {"error":{"code":"NOT_FOUND"}} 404
+HEAD /orders/PO-1: 200
+id when none is sent: x-request-id: <uuid>
+access lines:
+access POST 201 tenant=t1 route=/orders id=demo-1
+access GET 200 tenant=unknown route=/orders/:ref id=<uuid>
+access GET 404 tenant=unknown route=- id=<uuid>
+access HEAD 200 tenant=unknown route=/orders/:ref id=<uuid>
+access GET 200 tenant=unknown route=/health id=<uuid>
+## SIGTERM with a slow upload in flight (READINESS_GRACE_MS=300)
+$ curl --limit-rate 25 -X POST ... & kill -TERM PID
+during the grace step: /readyz 503
+upload answered 201
+exit code: 0
+after the exit: port 000 (000: nothing listens)
+log lines of the stop:
+{"msg":"shutdown started","steps":["not ready","drain","store"]}
+{"msg":"shutdown step","step":"not ready","ms":<ms>}
+{"msg":"order stored","ref":"PO-1","requestId":"slow-1"}
+access POST 201 tenant=unknown route=/orders id=slow-1
+{"msg":"drained","forced":false,"openAtDeadline":0}
+{"msg":"shutdown step","step":"drain","ms":<ms>}
+{"msg":"shutdown step","step":"store","ms":<ms>}
+## One process, flags, WORKERS ignored, port 3703
+$ WORKERS=2 node api-express/bin/serve-express.mts --dir DIR --port 3703
+listening on 3703 (the flag beat PORT=1): /readyz 200
+child processes of the server: 0
+worker lines in the log: 0
+exit code: 0
+## An invalid configuration
+$ PORT=not-a-port node api-express/bin/serve-express.mts; echo "exit code $?"
+invalid configuration: PORT
+exit code 2

@@ -17,6 +17,7 @@ Next.js 16 app (web-next/, Part 03).
 - `npm run bench` runs the price-list cache benchmark (src/perf/; not part of npm test).
 - `server/` holds the Node.js service built in Part 04: `npm test` and
   `npm run typecheck` cover it.
+- `api-express/` holds the order API as an Express 5 app (Chapter 5.1): `npm run dev:express` runs `api-express/bin/serve-express.mts`, the Section 4.11.12 entry point with the Express server (one process, probes and drain unchanged); `api-contract/` holds the suite that this app and the Part 04 server both pass. `npm test` and `npm run typecheck` cover both.
 
 `src/legacy/` holds plain JavaScript with a hand-written declaration file.
 

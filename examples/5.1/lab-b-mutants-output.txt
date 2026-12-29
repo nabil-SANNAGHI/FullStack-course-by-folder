@@ -1,0 +1,61 @@
+$ bash examples/5.1/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 51 ℹ fail 0  processes left: 0, folders left: 0
+generated 112: skipped 2 (2 does not parse)
+run 110: killed 89, hung 18, survived 3
+killed by (the first test file of the module's list that failed):
+  access-log.test.mts                  5
+  contract.test.mts                    31
+  express-server.test.mts              14
+  request-context.test.mts             13
+  serve-express.test.mts               14
+  start-app-create-server.test.mts     12
+runs that left a process behind (killed by pid): 3 (serve-express.mts:22 hung;
+    serve-express.mts:22 hung; serve-express.mts:23 hung)
+by class (run: killed + hung / survived):
+  access log         4    4 / 0
+  await              1    0 / 1
+  boolean            2    2 / 0
+  condition          6    6 / 0
+  context            7    7 / 0
+  createServer       12   12 / 0
+  equality           3    3 / 0
+  logical            1    1 / 0
+  negation           1    1 / 0
+  not found          3    3 / 0
+  number             18   18 / 0
+  optional chain     1    1 / 0
+  request id         7    7 / 0
+  return             1    1 / 0
+  server             7    7 / 0
+  statement deleted  12   12 / 0
+  statements swapped 6    4 / 2
+  strict             3    3 / 0
+  string             15   15 / 0
+by file:
+  access-log.mts           9    9 / 0
+  app.mts                  15   13 / 2
+  http-server.mts          25   25 / 0
+  not-found.mts            4    4 / 0
+  request-context.mts      18   18 / 0
+  router.mts               3    3 / 0
+  serve-express.mts        24   23 / 1
+  start-app.mts            12   12 / 0
+hung (still running at the 20 s limit, ended by timeout): exit 124 x 18; 137 would
+    mean the -k kill was needed
+survivors (3), grouped by reason (count, reason, then file:line, class, change):
+  1x equivalent: a setting is read when a response is sent, so two app.set or
+      app.disable calls may come in either order
+    - app.mts:16 statements swapped: app.disable("x-powered-by"); => app.set("etag",
+        false);
+  1x equivalent: a setting is read when a response is sent, so app.set and app.use may
+      come in either order
+    - app.mts:17 statements swapped: app.set("etag", false); =>
+        app.use(requestContext());
+  1x equivalent: without the await, .catch(refuse) still ends a ConfigError with exit
+      2, and a crash that refuse rethrows reaches the unhandledRejection handler, as the
+      awaited one does (lab-b-await-output.txt: same origin, same exit 1)
+    - serve-express.mts:36 await: await  => (deleted)
+temporary folders the scratch run left in its TMPDIR: 14
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0
