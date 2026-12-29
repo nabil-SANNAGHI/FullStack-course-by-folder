@@ -1,0 +1,9 @@
+$ node examples/5.2/unvalidated-routes.mts
+POST /v1/orders   400
+POST /v1/returns  201  NOT VALIDATED
+validate forgotten: true, routes that took garbage: 1
+
+POST /v1/orders   400
+POST /v1/returns  400
+validate forgotten: false, routes that took garbage: 0
+
