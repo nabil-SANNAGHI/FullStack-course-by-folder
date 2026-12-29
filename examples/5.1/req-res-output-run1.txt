@@ -1,0 +1,10 @@
+$ node examples/5.1/req-res.mts
+200
+isIncomingMessage  true
+ownPrototype       false
+sameQueryTwice     false
+query              {"a":["1","2"],"b[c]":"3"}
+header             ["v","v"]
+ip                 "127.0.0.1"
+protocol           "http"
+locals             ["acme-orders","r-1"]

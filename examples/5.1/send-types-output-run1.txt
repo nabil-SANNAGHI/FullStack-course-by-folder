@@ -1,0 +1,8 @@
+$ node examples/5.1/send-types.mts
+text      200 text/html; charset=utf-8 | etag | hello
+object    201 application/json; charset=utf-8 | etag | {"n":1}
+json      200 application/json; charset=utf-8 | etag | {"n":1}
+buffer    200 application/octet-stream | etag | x
+number    200 application/json; charset=utf-8 | etag | 404
+fraction  200 text/html; charset=utf-8 | etag | TypeError: Invalid status code: 99.5
+silent    no answer in 300 ms: TimeoutError

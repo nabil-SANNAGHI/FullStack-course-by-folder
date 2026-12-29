@@ -11399,3 +11399,5 @@ apply; the planner's recommendation was taken on every open point:
   `npm install` updated it (75 packages added, and one removed with a rewritten
   `happy-dom` dependency list; `happy-dom` still imports). 5.1.2 is 347 prose words
   (target 360).
+
+- **D30** 5.1.3 is 342 prose words (target 370). Run facts differ from F7 in one detail: the plan's `res.json` against `res.send({})` comparison is shown as equal JSON bodies (`res.status(201).send({ n: 1 })` and `res.json({ n: 1 })`). `res.locals` and `app.locals` are shown in the same run as `req` (`req-res.mts`), not a separate one.
