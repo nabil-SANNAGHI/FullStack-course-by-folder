@@ -88,3 +88,15 @@ test("drainServer lets a handler in flight finish", limit, async (t) => {
   while (text.join("") !== "first\nlast\n") await read();
   assert.deepEqual(await drained, { forced: false, openAtDeadline: 0 });
 });
+
+test("a configured bodyLimit reaches the router", limit, async (t) => {
+  const { url } = await start(t, { bodyLimit: 10 });
+  const post = (body: string) => fetch(`${url}/orders`, {
+    method: "POST", headers: { "content-type": "application/json" }, body,
+  });
+  const exact = await post('{"a":1234}'); // 10 bytes: parsed, then refused as an order
+  assert.equal(exact.status, 400);
+  const body = (await exact.json()) as { error: { code: string } };
+  assert.equal(body.error.code, "INVALID_ORDER");
+  assert.equal((await post('{"a":12345}')).status, 413); // 11 bytes: over the limit
+});

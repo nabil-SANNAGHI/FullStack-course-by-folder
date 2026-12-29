@@ -10,4 +10,5 @@ $ git diff --shortstat db8c469 -- acme-orders/package-lock.json
  1 file changed, 950 insertions(+), 4 deletions(-)
 $ # packages in the lockfile before and after, and those that lost "dev": true
 before 155, after 230
-lost dev: @types/react, csstype, debug, ms
+lost dev, now devOptional: @types/react, csstype
+lost dev, now production: debug, ms

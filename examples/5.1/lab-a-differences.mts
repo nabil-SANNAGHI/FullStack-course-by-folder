@@ -2,6 +2,8 @@
 // Section 5.1.11: what "alike" means. The eleven suite cases pass on both servers; this
 // file sends requests the suite leaves out (Decision D21) to both and prints the answers
 // side by side. Run from the repository root: node examples/5.1/lab-a-differences.mts
+// It reads the LIVE tree: its saved output is from the Lab A state (commit 5fd6602).
+// At a later commit (Lab B changed app.mts) it prints "same" where the output says DIFF.
 import http from "node:http";
 import type { Server } from "node:http";
 import { openTempStore } from "../../acme-orders/api-contract/store-fixture.mts";

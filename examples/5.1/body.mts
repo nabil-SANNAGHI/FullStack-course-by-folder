@@ -17,6 +17,10 @@ app.post("/lax", express.json({ strict: false }), show);
 app.post("/form", express.urlencoded(), show);
 app.post("/text", express.text(), show);
 app.post("/raw", express.raw(), show);
+// req.is: the matching type from the list, or false
+app.post("/is", (req: Request, res: Response) => {
+  res.type("text").send(String(req.is(["json", "+json"])));
+});
 
 const server = app.listen(0, "127.0.0.1");
 await once(server, "listening");
@@ -32,6 +36,9 @@ const cases: [string, string, string, string?][] = [
   ["/form", "urlencoded", "a=1&b[c]=2&a=3", "application/x-www-form-urlencoded"],
   ["/text", "text", "plain", "text/plain"],
   ["/raw", "raw", "abc", "application/octet-stream"],
+  ["/is", "req.is, json", '{"a":1}', json],
+  ["/is", "req.is, vnd+json", '{"a":1}', "application/vnd.api+json"],
+  ["/is", "req.is, text/plain", "plain", "text/plain"],
 ];
 try {
   for (const [path, label, body, type] of cases) {

@@ -8,6 +8,7 @@ $ cd acme-orders && node --test api-express/test/request-context.test.mts \
 ✔ the four options are on the server, with their defaults
 ✔ withProbes answers /livez and /readyz in front of Express
 ✔ drainServer lets a handler in flight finish
+✔ a configured bodyLimit reaches the router
 ✔ the context is visible in an async handler after an await
 ✔ the context survives express.json() on a two-packet body
 ✔ an unsafe tenant or id is replaced, a missing one defaulted
@@ -17,8 +18,8 @@ $ cd acme-orders && node --test api-express/test/request-context.test.mts \
 ✔ the factory gets the options the configuration gives
 ✔ its server is the one returned, with probes, and is drained
 ✔ an async factory is awaited, a rejecting one rejects
-ℹ tests 15
-ℹ pass 15
+ℹ tests 16
+ℹ pass 16
 ℹ fail 0
 $ cd acme-orders && node --test api-express/test/contract.test.mts \
     server/test/contract.test.mts   # the four new cases, one line each

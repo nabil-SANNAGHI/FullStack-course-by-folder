@@ -65,9 +65,9 @@ survivors (44), grouped by reason (count, reason, then file:line, class, change)
       duration asserts).
     - drain-test.mts:26 number: 200 => 199
     - drain-test.mts:26 number: 200 => 201
-  2x Equivalent: withProbes reads the state only for /livez, /readyz and to add
-      connection: close while draining; the test sends none of the first two and
-      markDraining works from either state.
+  2x Gap: withProbes reads the state only for /livez, /readyz and to add connection:
+      close while draining; the test sends none of the first two, which a test could send,
+      and markDraining works from either state.
     - drain-test.mts:32 statement deleted: health.markReady(); => (deleted)
     - drain-test.mts:32 ready: health.markReady(); => (deleted)
   1x Equivalent: the wrapper is in place before any request arrives, whichever line
@@ -112,8 +112,8 @@ survivors (44), grouped by reason (count, reason, then file:line, class, change)
     - drain-test.mts:47 statement deleted: socket.on("error", () =>
         bothAnswers.resolve()); => (deleted)
     - drain-test.mts:47 string: "error" => "errorX"
-  2x Equivalent for the verdict: the bound only ends the wait of a drain that hangs;
-      no duration is asserted.
+  2x Gap by design: the bound only ends the wait of a drain that hangs; no duration is
+      asserted.
     - drain-test.mts:48 number: 5_000 => 4999
     - drain-test.mts:48 number: 5_000 => 5001
   1x Equivalent: socket.write only queues the bytes and drain runs in the same tick,

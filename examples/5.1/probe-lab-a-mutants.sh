@@ -10,6 +10,9 @@
 # still alive in the scratch copy and kills them by pid. TMPDIR points into the scratch
 # folder, so a fixture that stops cleaning up leaks into it, not into /tmp. The real tree
 # is never edited: the end prints its hashes before and after.
+# It reads the LIVE tree: the saved table is from the Lab A state (commit 5fd6602). At a
+# later commit (Lab B added layers to app.mts) the candidate counts differ and the table
+# cannot be reproduced; run it from a `git archive 5fd6602` copy to reproduce it.
 # Usage (repository root): bash examples/5.1/probe-lab-a-mutants.sh [detail-file]
 cd "$(dirname "$0")/../.." || exit 1
 root=$PWD

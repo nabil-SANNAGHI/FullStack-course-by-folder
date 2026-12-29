@@ -116,7 +116,8 @@ test("a bad configuration exits 2, a crash at start exits 1", limit, async (t) =
   // A store folder below a file cannot be made: not a configuration error, a crash.
   const file = path.join(dir, "a-file");
   await writeFile(file, "x");
-  const crashed = run({ DATA_DIR: path.join(file, "orders"), PORT: "3702" });
+  const port = String(await freePort());
+  const crashed = run({ DATA_DIR: path.join(file, "orders"), PORT: port });
   assert.equal(crashed.status, 1);
   assert.ok(crashed.stdout.includes('"process failing"')); // logged, on stdout
   assert.ok(!crashed.stderr.includes("invalid configuration"));

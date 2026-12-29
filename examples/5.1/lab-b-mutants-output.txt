@@ -1,5 +1,5 @@
 $ bash examples/5.1/probe-lab-b-mutants.sh
-scratch baseline: ℹ pass 51 ℹ fail 0  processes left: 0, folders left: 0
+scratch baseline: ℹ pass 52 ℹ fail 0  processes left: 0, folders left: 0
 generated 112: skipped 2 (2 does not parse)
 run 110: killed 89, hung 18, survived 3
 killed by (the first test file of the module's list that failed):

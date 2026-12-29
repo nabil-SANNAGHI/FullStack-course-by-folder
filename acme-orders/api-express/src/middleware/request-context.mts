@@ -1,6 +1,6 @@
 // file: acme-orders/api-express/src/middleware/request-context.mts
 // The first layer: one request context per request (Section 4.7.10), around every
-// later layer and handler. The rule is the one in createOrderServer (Section 4.7.7),
+// later layer and handler. The rule is the one in createOrderServer (Section 4.7.11),
 // copied on purpose: the id is a log field, so only a short, plain one is accepted.
 import { randomUUID } from "node:crypto";
 import type { NextFunction, Request, RequestHandler, Response } from "express";

@@ -1,6 +1,6 @@
 // file: acme-orders/api-express/src/orders/router.mts
 // The order API as an Express router: the same routes and JSON as createOrderServer
-// (Section 4.7.7), over the same OrderStore. Handlers answer directly; no try/catch:
+// (Section 4.7.11), over the same OrderStore. Handlers answer directly; no try/catch:
 // Express 5 passes a rejected promise to next(err) (Section 5.1.8).
 import express from "express";
 import type { Request, RequestHandler, Response, Router } from "express";

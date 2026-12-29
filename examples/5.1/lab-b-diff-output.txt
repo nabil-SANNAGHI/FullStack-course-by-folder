@@ -1,4 +1,4 @@
-$ git diff --stat 5fd6602 -- acme-orders/server
+$ git diff --stat 5fd6602 -- acme-orders/server/src
  acme-orders/server/src/app/start-app.mts | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 $ git diff -U1 5fd6602 -- acme-orders/server/src/app/start-app.mts

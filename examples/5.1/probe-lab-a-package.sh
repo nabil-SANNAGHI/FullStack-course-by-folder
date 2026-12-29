@@ -3,7 +3,8 @@
 # WARNING: overwrites lab-a-package-output.txt and its -run1 twin in examples/5.1.
 # Lab A's changes to acme-orders/package.json (read from the file) and the size of the
 # lockfile change against the commit before the lab (db8c469, Section 5.1.10), then the
-# packages that lost their dev flag. Run from the repository root.
+# packages that lost their dev flag (`devOptional` or production). Run from the
+# repository root.
 cd "$(dirname "$0")/../.." || exit 1
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=examples/5.1
@@ -20,8 +21,11 @@ const fs = require("fs");
 const o = JSON.parse(fs.readFileSync(process.argv[1])).packages;
 const n = JSON.parse(fs.readFileSync("acme-orders/package-lock.json")).packages;
 console.log(`before ${Object.keys(o).length}, after ${Object.keys(n).length}`);
-console.log("lost dev:", Object.keys(o).filter((k) => o[k].dev && !n[k].dev)
-  .map((k) => k.replace("node_modules/", "")).join(", "));' "$out/.lock-old.json"
+const lost = Object.keys(o).filter((k) => o[k].dev && !n[k].dev);
+const names = (flag) => lost.filter((k) => !!n[k].devOptional === flag)
+  .map((k) => k.replace("node_modules/", "")).join(", ");
+console.log("lost dev, now devOptional:", names(true));
+console.log("lost dev, now production:", names(false));' "$out/.lock-old.json"
     rm -f "$out/.lock-old.json"
   } > $out/lab-a-package-output$r.txt 2>&1
 done

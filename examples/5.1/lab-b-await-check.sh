@@ -5,6 +5,7 @@
 # crashes (a store folder below a file). Prints the origin the crash handler logged and
 # the exit code of each. The edited copy lives in a temporary folder inside acme-orders
 # (so its imports resolve) that is removed on every exit. Run from the repository root.
+# It WRITES inside the tracked tree while it runs: never run it beside `npm test`.
 cd "$(dirname "$0")/../.." || exit 1
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 tmp=$(mktemp -d)

@@ -32,10 +32,10 @@ for r in "" "-run1"; do
   } > $out/lab-b-tests-output$r.txt
   timeout 90 bash $out/lab-b-demo.sh > $out/lab-b-demo-output$r.txt 2>&1
 done
-# The only change under server/ in Part 05, against Lab A's commit.
+# The only change under server/src/ in Part 05, against Lab A's commit.
 {
-  echo '$ git diff --stat 5fd6602 -- acme-orders/server'
-  git diff --stat 5fd6602 -- acme-orders/server
+  echo '$ git diff --stat 5fd6602 -- acme-orders/server/src'
+  git diff --stat 5fd6602 -- acme-orders/server/src
   echo '$ git diff -U1 5fd6602 -- acme-orders/server/src/app/start-app.mts'
   git diff -U1 5fd6602 -- acme-orders/server/src/app/start-app.mts | tail -n +5
 } > $out/lab-b-diff-output.txt

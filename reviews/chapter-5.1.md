@@ -503,3 +503,61 @@ the tracked tree (check 12). Say so in the scripts' headers.
    dated entries D42 and D43; do not rewrite D29.
 8. **Status.** With F-1 to F-4 and F-14 open, set Chapter 5.1 to "drafted" (not "complete")
    until the fix pass lands, as the write-chapter skill says.
+
+## Resolution (2026-12-29)
+
+All eight "Needs author decision" items were delegated to the fix pass and the reviewer's
+recommendation was taken on each; no finding was declined. 5.1.1 to 5.1.15 are generated
+by `examples/5.1/build-section.mjs` and 5.1.16 by `build-key.mjs`: every text fix is in
+`examples/5.1/templates/` or `key-template.md`; both builders report "equal" and
+`check-blocks.mjs` reports 0 problems (16 sections, 58 code blocks, 59 text blocks, 931
+text lines).
+
+Test counts: Lab B 24 tests (was 23), `npm test` **620** (was 619), `node --test
+server/test/` **281** (unchanged: the new test lives in `api-express/test/`); the new and
+contract files pass 46 of 46 ten times idle and ten times under eight busy loops.
+Mutants (one at a time in a scratch copy, two runs, identical verdicts, 0 processes left,
+git status and diff of `acme-orders` unchanged by the probe): Lab B 112 generated, 2
+skipped, 110 run: 89 killed, 18 hung, 3 survive (the same three equivalent survivors;
+only the scratch baseline moved, 51 to 52 tests); exercises 204 listed, 11 skipped, 193
+run: 132 killed, 17 hung, 44 survive, grouped by reason, with the four rows relabelled.
+The reviewer's own mutants B1 to B3 (`limit` +50, x5, -1), B4 (hard-coded 1 MiB) and B5
+(`createExpressServer` dropping `bodyLimit`) are **all killed** by the new test (scratch
+copy: 39 pass at baseline, 38 pass and 1 fail under B1, B2, B3, B5; B4 fails 2).
+Chapter prose 6,817 words (cap 7,000; was 5,916); 5.1.16 is 1,442 (hard stop 1,450).
+
+| Finding | Status | Where | What changed |
+| --- | --- | --- | --- |
+| F-1 | fixed | 5.1.6, 5.1.7, 5.1.8, 5.1.9, 5.1.10 (templates) | Five `::: version` boxes: `path-to-regexp` 8.4.2 resolved, not pinned (`router` asks `^8.0.0`); body-parser 2.4.0 default `limit` `'100kb'` and the advisory fixed in `^2.3.0` (Express 5.3.0 `History.md`, an invalid `limit` silently disabled the size check; cited by package and version, no CVE number); the async rejection reaches `next` from Express 5.0.0 (4.22.3 differs); `History.md` read 2026-12-29; `router` 2.3.0 for `listRoutes()` (the sentence moved into the box). |
+| F-2 | fixed | 5.1.3, 5.1.4 | 5.1.3: "the request stayed open until the client gave up; in Section 5.1.4's run no server timeout closed the socket". 5.1.4: the run shows 0 bytes and an open socket after 1500 ms with `requestTimeout` 400; the inference (documented for receiving the request, this one was complete) is labelled "inference, not run" and names `server.requestTimeout` on nodejs.org/api/http.html. 5.1.7 and 5.1.13 say "no answer in 1500 ms". |
+| F-3 | fixed | 5.1.11, `lab-a-differences.mts`, `probe-lab-a-mutants.sh`, `lab-b-await-check.sh` | Option (b): 5.1.11 says the differences and mutant outputs are from the Lab A state (commit 5fd6602) and that the scripts read the live tree; the three script headers say so (and that `lab-b-await-check.sh` writes inside the tracked tree). Saved outputs kept. |
+| F-4 | fixed | 5.1.2, 5.1.3, 5.1.4, 5.1.7, 5.1.8, 5.1.9, 5.1.10 | Step 1: one failure sentence each in 5.1.3, 5.1.4, 5.1.7, 5.1.8, 5.1.9 (the 5.1.7 one is the `no parser 200 undefined` line the run prints; the 5.1.8 one is the Express 4 hang). 5.1.10 got symptom (`layer.regexp` is `undefined`), diagnosis (typings describe Express 4), fix (`listRoutes()`) and a testing sentence. 5.1.2 says the `EADDRINUSE` case stays "not run" and is the symptom of importing the app. 5.1.7's mistake says the value is shown, the `TypeError` not run. |
+| F-5 | fixed | `router.mts:3`, `request-context.mts:3`, 5.1.11, 5.1.12 | "Section 4.7.11" in the two source comments and the 5.1.12 template; the book listings follow the files. |
+| F-6 | fixed | 5.1.3, 5.1.8 | `app.handle` is defined at first use ("the method the listener calls for each request"); 5.1.8 cites Section 5.1.3. |
+| F-7 | fixed | 5.1.2 | The three timeouts can be set on the returned server (typings, not run); only the check interval needs `createServer`. |
+| F-8 | fixed | 5.1.5, 5.1.10, `key-template.md` | Source-shown: 5.1.5 quotes the `route.js` excerpt (`method === 'head' && !this.methods.head`); 5.1.10 cites the "append automatic head" lines; the item is gone from "What we did not verify". |
+| F-9 | fixed | 5.1.8, 5.1.4 | The mistake says answering twice throws (as `headers-sent.mts` ran) and that `next()` after an answer lets a later layer answer again, "not run here"; 5.1.4 says the same with the pointer. |
+| F-10 | fixed | 5.1.7, 5.1.13 | "no answer in 1500 ms"; what ends the wait was not run. |
+| F-11 | fixed | 5.1.16 | Answer 3: an array of segments (Express 4 gave one string: recalled, verify at the migration guide); answer 7: `HEAD` added after the declared methods, in order. |
+| F-12 | fixed | `body.mts` (+ output twice), 5.1.7, 5.1.8, 5.1.3, 5.1.14 | `req.is` shown by three new runs (`json`, `application/vnd.api+json`, `false`; `null` for no body stated from the docs, not run); `writableEnded` and `writableFinished` explained in 5.1.8; `res.sendStatus` named in 5.1.3's "Not run"; exercises 2 and 5 name the call. |
+| F-13 | fixed | `exercise-mutant-reasons.tsv`, 5.1.14 | Option: accept. 5.1.14 says the plan asked for 90% and 77% was reached, `ex-drain` is the weak one (46 of 82) because it asserts no duration and no early exit. The two `markReady` rows are "Gap" (a test could send `/livez` and `/readyz`); the two `5_000` rows are "Gap by design", as the `200` rows. Probe re-run twice, identical. |
+| F-14 | fixed | `express-server.test.mts`, 5.1.11, 5.1.12, 5.1.16, `probe-lab-b.sh` outputs | The test "a configured bodyLimit reaches the router" (limit 10: 10 bytes give 400 `INVALID_ORDER`, 11 give 413) joins and pins the boundary, so no gap is disclosed; 5.1.11 says Lab A pins the 413 and the default's size is its survivor. 24, 620, 281 and 46 updated in one pass; Lab B mutants re-run twice. |
+| F-15 | fixed | 5.1.4, 5.1.6, 5.1.8, glossary | "Default final handler" defined in 5.1.6 before the first code comment that uses it; "error-handling middleware" defined at first use in 5.1.4 (four parameters, Chapter 5.2); "(Section 1.7.3)" in 5.1.8; two glossary rows. |
+| F-16 | fixed | 5.1.1 | A scenario (the Express 4 service whose `async` handler hangs), a five-clause objectives sentence, the extra prerequisites (4.6.8, 4.7.10, 1.6.4, 4.11.3, 4.11.6, 4.11.12) and `@types/node` 26.6.6 in the box. 215 words against the plan's 150 (plan change, D45). |
+| F-17 | fixed | 5.1.12 | "Sections 4.11.3 (`drainServer`), 4.11.6 (probes) and 4.11.12 (`startApp`)". |
+| F-18 | fixed | `course/decisions.md` | D44: the interview-note count includes the bold heading (whitespace split); no text change. |
+| F-19 | fixed | `course/decisions.md` | D29 correction appended (75 added, none removed, `happy-dom` entry unchanged); the 5.1.15 and 5.1.16 entries are D42 and D43; D45 is the fix pass. D29 itself is not rewritten. |
+| N-1 | fixed | 5.1.13 | The three `@@lines` blocks also match the saved `$` command line. |
+| N-2 | fixed | 5.1.11, 5.1.12, `probe-lab-b.sh` | Both say the commits are in this repository's history; the `--stat` command is limited to `server/src`, so it prints the one file the book describes. |
+| N-3 | fixed | `serve-express.test.mts` | `String(await freePort())` instead of the literal `"3702"`. |
+| N-4 | fixed | `probe-lab-a-package.sh`, `lab-a-package-output.txt` | The output says "lost dev, now devOptional: @types/react, csstype" and "now production: debug, ms"; run twice, identical. |
+| N-5 | fixed | templates 5.1.2, 5.1.3, 5.1.7 | The paragraphs with a prose line over 90 characters were re-wrapped (a script check over the built sections finds none). |
+| N-6 | fixed | the three script headers | See F-3. |
+
+Changes beyond the findings: `probe-exercise-mutants.sh` still prints bash's "Killed"
+notice for its proof line (a pid that differs per run); as before, the saved output
+files have that one line removed. The plan's rule that the key lists the obligations
+paid was not added (the key is 8 words from its hard stop); the paid list is in the
+review's check 9 and the plan's obligations table. Not edited: any file of Chapters 4.1
+to 4.11 (no factual regression found).
+
