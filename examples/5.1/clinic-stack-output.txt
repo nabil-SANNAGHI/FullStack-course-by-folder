@@ -1,0 +1,21 @@
+$ node examples/5.1/clinic-stack.mts
+broken
+  route GET,HEAD /orders/:ref
+  route GET,HEAD /orders/export
+  route GET,HEAD /hang
+  GET /orders/export
+    enter byRef
+    -> 200 {"handler":"byRef","ref":"export"}
+  GET /hang
+    enter forgot
+    -> TimeoutError after 300 ms
+fixed
+  route GET,HEAD /orders/export
+  route GET,HEAD /orders/:ref
+  route GET,HEAD /hang
+  GET /orders/export
+    enter exportAll
+    -> 200 {"handler":"exportAll"}
+  GET /hang
+    enter answers
+    -> 200 {"handler":"answers"}

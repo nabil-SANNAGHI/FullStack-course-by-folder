@@ -1,0 +1,18 @@
+$ DEBUG='router*,express*' node examples/5.1/clinic-debug.mts
+express:application set "x-powered-by" to true
+express:application set "etag" to 'weak'
+express:application set "etag fn" to [Function: generateETag]
+express:application set "env" to 'development'
+express:application set "query parser" to 'simple'
+express:application set "query parser fn" to [Function: parse]
+express:application set "subdomain offset" to 2
+express:application set "trust proxy" to false
+express:application set "trust proxy fn" to [Function: trustNone]
+express:application booting in development mode
+express:application set "view" to [Function: View]
+express:application set "jsonp callback name" to 'callback'
+router:route new '/orders/:ref'
+router:layer new '/orders/:ref'
+router:route get /orders/:ref
+router:layer new '/'
+router dispatching GET /orders/PO-1
