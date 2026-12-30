@@ -1,0 +1,38 @@
+// P13: Nest's default JSON body limit and useBodyParser("json", { limit }).
+import { Body, Controller, Module, Post } from "@nestjs/common";
+import type { Type } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+
+@Controller("b")
+class B {
+  @Post() b(@Body() body: { pad?: string }) { return { length: body.pad?.length ?? 0 }; }
+}
+@Module({ controllers: [B] })
+class AppModule {}
+
+const root: Type<unknown> = AppModule;
+const opts = { logger: false, abortOnError: false } as const;
+
+async function run(label: string, make: () => Promise<NestExpressApplication>): Promise<void> {
+  const app = await make();
+  await app.listen(0, "127.0.0.1");
+  const url = `http://127.0.0.1:${(app.getHttpServer().address() as { port: number }).port}`;
+  const out: string[] = [];
+  for (const size of [90_000, 120_000, 1_100_000]) {
+    const res = await fetch(`${url}/b`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ pad: "x".repeat(size) }),
+    });
+    out.push(`${size} -> ${res.status}`);
+  }
+  console.log(`${label}: ${out.join(" | ")}`);
+  await app.close();
+}
+
+await run("default           ", () => NestFactory.create<NestExpressApplication>(root, opts));
+await run("limit 1 MiB       ", async () => {
+  const app = await NestFactory.create<NestExpressApplication>(root, { ...opts, bodyParser: false });
+  app.useBodyParser("json", { limit: 1_048_576 });
+  return app;
+});

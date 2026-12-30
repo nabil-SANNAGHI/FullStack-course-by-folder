@@ -1,0 +1,53 @@
+// P5b: the error shape: default, errorHttpStatusCode, exceptionFactory, HttpException bodies.
+import { BadRequestException, Body, Controller, Get, HttpException, Module, NotFoundException,
+  Param, Post, StandardSchemaValidationPipe } from "@nestjs/common";
+import * as z from "zod";
+import { hit, show, start } from "./h.mts";
+
+const thing = z.object({ ref: z.string().min(1) });
+
+function coded(code: string) {
+  return new StandardSchemaValidationPipe({
+    exceptionFactory: (issues) => new BadRequestException(
+      { error: { code, message: issues.map((i) => i.message).join("; ") } }),
+  });
+}
+
+@Controller("d")
+class D {
+  @Post("default") a(@Body({ schema: thing, pipes: [StandardSchemaValidationPipe] }) b: unknown) { return b; }
+  @Post("422") b(@Body({ schema: thing, pipes: [new StandardSchemaValidationPipe({ errorHttpStatusCode: 422 })] }) b: unknown) { return b; }
+  @Post("coded") c(@Body({ schema: thing, pipes: [coded("INVALID_ORDER")] }) b: unknown) { return b; }
+  @Post("raw") d(@Body({ schema: thing, pipes: [new StandardSchemaValidationPipe({ transform: false })] }) b: unknown) {
+    return { b };
+  }
+  @Get("nf/:ref") nf(@Param("ref") ref: string) {
+    if (ref === "x") throw new NotFoundException();
+    if (ref === "y") throw new NotFoundException({ error: { code: "NOT_FOUND" } });
+    if (ref === "z") throw new HttpException({ error: { code: "TEAPOT" } }, 418);
+    if (ref === "s") throw new HttpException("plain message", 409);
+    if (ref === "boom") throw new Error("disk full");
+    return { ref };
+  }
+}
+
+@Module({ controllers: [D] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  const bad = '{"ref":""}';
+  show("default          ", await hit(`${url}/d/default`, "POST", bad));
+  show("missing field    ", await hit(`${url}/d/default`, "POST", "{}"));
+  show("body not object  ", await hit(`${url}/d/default`, "POST", '"x"'));
+  show("errorHttpStatus  ", await hit(`${url}/d/422`, "POST", bad));
+  show("exceptionFactory ", await hit(`${url}/d/coded`, "POST", bad));
+  show("transform false  ", await hit(`${url}/d/raw`, "POST", '{"ref":"a","extra":1}'));
+  show("NotFound()       ", await hit(`${url}/d/nf/x`));
+  show("NotFound(object) ", await hit(`${url}/d/nf/y`));
+  show("HttpException obj", await hit(`${url}/d/nf/z`));
+  show("HttpException str", await hit(`${url}/d/nf/s`));
+  show("plain Error      ", await hit(`${url}/d/nf/boom`));
+} finally {
+  await app.close();
+}

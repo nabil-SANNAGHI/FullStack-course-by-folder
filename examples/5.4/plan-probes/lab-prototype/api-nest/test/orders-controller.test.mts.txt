@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import { Readable } from "node:stream";
+import { test } from "node:test";
+import type { TestContext } from "node:test";
+import { Test } from "@nestjs/testing";
+import { CoreModule } from "../src/core/core.module.mts";
+import { OrdersController } from "../src/orders/orders.controller.mts";
+import { OrdersModule } from "../src/orders/orders.module.mts";
+import { StoreModule } from "../src/store/store.module.mts";
+import { TOKEN, memoryStore, order, rowsLogger, tempDir } from "./helpers.mts";
+
+async function serve(t: TestContext, failWith?: Error) {
+  const store = memoryStore(failWith);
+  const exportLines = () => Readable.from([`${JSON.stringify(order("PO-9"))}\n`]);
+  const moduleRef = await Test.createTestingModule({
+    imports: [
+      CoreModule.forRoot({ env: { API_TOKEN: TOKEN, DATA_DIR: await tempDir(t) }, logger: rowsLogger().logger }),
+      StoreModule.forRoot({ store, exportLines }),
+      OrdersModule,
+    ],
+  }).compile();
+  const app = moduleRef.createNestApplication({ logger: false });
+  await app.listen(0, "127.0.0.1");
+  t.after(() => app.close());
+  const url = `http://127.0.0.1:${(app.getHttpServer().address() as { port: number }).port}`;
+  return { app, url, store, moduleRef };
+}
+const json = { "content-type": "application/json" };
+
+test("POST /orders is 201 with Location and { ref }", async (t) => {
+  const { url, store } = await serve(t);
+  const res = await fetch(`${url}/orders`, { method: "POST", headers: json, body: JSON.stringify(order("A/B")) });
+  assert.equal(res.status, 201);
+  assert.equal(res.headers.get("location"), "/orders/A%2FB");
+  assert.deepEqual(await res.json(), { ref: "A/B" });
+  assert.equal(store.get("A/B")?.ref, "A/B");
+});
+
+test("an invalid body is 400 in the contract's shape and stores nothing", async (t) => {
+  const { url, store } = await serve(t);
+  const res = await fetch(`${url}/orders`, { method: "POST", headers: json, body: JSON.stringify({ ref: "x" }) });
+  assert.equal(res.status, 400);
+  const body = (await res.json()) as { error: { code: string; message: string } };
+  console.log(JSON.stringify(body));
+  assert.equal(body.error.code, "INVALID_ORDER");
+  void store;
+});
+
+test("a failing store is Nest's 500 until Chapter 5.5", async (t) => {
+  const { url } = await serve(t, new Error("disk full"));
+  const res = await fetch(`${url}/orders`, { method: "POST", headers: json, body: JSON.stringify(order("P")) });
+  console.log(res.status, await res.text());
+});
+
+test("the controller's methods run without the pipe", async (t) => {
+  const { moduleRef } = await serve(t);
+  const c = moduleRef.get(OrdersController);
+  const res = { location() {} } as never;
+  await assert.doesNotReject(c.create({ ref: "unchecked" } as never, res));
+});

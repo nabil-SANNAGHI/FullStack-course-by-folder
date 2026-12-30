@@ -1,0 +1,6 @@
+// DTO schemas of the order routes (Zod), reused from the Express app: they have no Express in them.
+import type * as z from "zod";
+import { listQuery, orderBody } from "../../../api-express/src/orders/schemas.mts";
+
+export { listQuery, orderBody };
+export type ListQueryDto = z.output<typeof listQuery>;

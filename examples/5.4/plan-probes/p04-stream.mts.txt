@@ -1,0 +1,69 @@
+// P4: StreamableFile: headers, a failure after the first line, a client that leaves.
+import { once } from "node:events";
+import { Readable } from "node:stream";
+import { Controller, Get, Module, StreamableFile } from "@nestjs/common";
+import { hit, show, start } from "./h.mts";
+
+let slowSource: Readable | undefined;
+
+async function* oneLineThenError(): AsyncGenerator<string> {
+  yield '{"ref":"PO-1"}\n';
+  throw new Error("disk read failed");
+}
+
+@Controller("s")
+class S {
+  @Get("ok") ok() {
+    return new StreamableFile(Readable.from(['{"a":1}\n', '{"a":2}\n']),
+      { type: "application/x-ndjson" });
+  }
+  @Get("default") dflt() { return new StreamableFile(Readable.from(["x\n"])); }
+  @Get("buffer") buf() {
+    return new StreamableFile(Buffer.from("hello"), { disposition: 'attachment; filename="a.txt"' });
+  }
+  @Get("raw") raw() { return Readable.from(["x\n"]); }
+  @Get("fails") fails() {
+    return new StreamableFile(Readable.from(oneLineThenError()),
+      { type: "application/x-ndjson" });
+  }
+  @Get("early") early() {
+    return new StreamableFile(Readable.from((async function* () { throw new Error("secret path"); })()));
+  }
+  @Get("slow") slow() {
+    // an endless source: only a client that leaves can stop it
+    slowSource = new Readable({ read() { setImmediate(() => this.push("line\n".repeat(1000))); } });
+    return new StreamableFile(slowSource, { type: "application/x-ndjson" });
+  }
+}
+
+@Module({ controllers: [S] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  show("ok       ", await hit(`${url}/s/ok`));
+  show("default  ", await hit(`${url}/s/default`));
+  show("buffer   ", await hit(`${url}/s/buffer`), ["content-type", "content-disposition", "content-length"]);
+  show("raw Readable", await hit(`${url}/s/raw`));
+  show("early err", await hit(`${url}/s/early`));
+  // fails after the first line
+  const res = await fetch(`${url}/s/fails`);
+  console.log("fails: status", res.status, "content-type", res.headers.get("content-type"));
+  const reader = res.body!.getReader();
+  console.log("fails: first", JSON.stringify(new TextDecoder().decode((await reader.read()).value)));
+  try {
+    for (;;) if ((await reader.read()).done) { console.log("fails: ended cleanly"); break; }
+  } catch (e) { console.log("fails: body error:", (e as Error).name); }
+  show("health after", await hit(`${url}/s/ok`));
+  // a client that leaves
+  const ctl = new AbortController();
+  const slow = await fetch(`${url}/s/slow`, { signal: ctl.signal });
+  const r = slow.body!.getReader();
+  await r.read();
+  console.log("slow: before abort destroyed =", slowSource?.destroyed);
+  ctl.abort();
+  await Promise.race([once(slowSource!, "close"), new Promise((r2) => setTimeout(r2, 3000))]);
+  console.log("slow: after abort destroyed =", slowSource?.destroyed);
+} finally {
+  await app.close();
+}

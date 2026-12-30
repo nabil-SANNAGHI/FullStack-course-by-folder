@@ -1,0 +1,24 @@
+$ node dist/p01-basics.mjs
+POST   /things         -> 201 content-type=application/json; charset=utf-8 body={"made":true}
+GET    /things/list    -> 200 content-type=application/json; charset=utf-8 body=[1,2]
+GET    /things/text    -> 200 content-type=text/html; charset=utf-8 body=plain text
+GET    /things/num     -> 200 content-type=text/html; charset=utf-8 body=42
+GET    /things/nothing -> 200 content-type=- body=
+GET    /things/null    -> 200 content-type=- body=
+GET    /things/late    -> 200 content-type=application/json; charset=utf-8 body={"late":true}
+PUT    /things/p       -> 200 content-type=application/json; charset=utf-8 body={"put":true}
+PATCH  /things/p       -> 200 content-type=application/json; charset=utf-8 body={"patch":true}
+DELETE /things/p       -> 200 content-type=application/json; charset=utf-8 body={"del":true}
+POST   /things/accepted -> 202 content-type=application/json; charset=utf-8 body={"queued":true}
+POST   /things/empty   -> 204 content-type=- body=
+GET    /things/hdr     -> 200 cache-control=no-store x-thing=1 body={}
+GET    /things/export  -> 200 content-type=application/json; charset=utf-8 body={"ref":"export"}
+POST   /things/list    -> 404 content-type=application/json; charset=utf-8 body={"message":"Cannot POST /things/list","error":"Not Found","statusCode":404}
+etag: W/"5-uHSpyyNvyIpjb61lakAeI7ZDANo" x-powered-by: Express
+exit 0
+$ node dist/p01b-paths.mjs
+splat a/b        -> 200 content-type=application/json; charset=utf-8 body={"splat":["a","b"]}
+opt with         -> 200 content-type=application/json; charset=utf-8 body={"id":"7"}
+opt without      -> 200 content-type=application/json; charset=utf-8 body={"id":null}
+legacy star      -> 200 content-type=application/json; charset=utf-8 body={"p":{"path":["x","y"]}}
+exit 0

@@ -1,0 +1,41 @@
+// P2: @Param, @Query, @Headers, @Body, @Req and the failures that come before a handler.
+import { Body, Controller, Get, Headers, Module, Param, Post, Query, Req } from "@nestjs/common";
+import type { Request } from "express";
+import { hit, show, start } from "./h.mts";
+
+@Controller("p")
+class P {
+  @Get("one/:ref") one(@Param("ref") ref: string) { return { ref, type: typeof ref }; }
+  @Get("all/:a/:b") all(@Param() params: unknown) { return { params }; }
+  @Get("q") q(@Query() query: unknown) { return { query }; }
+  @Get("ql") ql(@Query("limit") limit: unknown) { return { limit, type: typeof limit }; }
+  @Get("h") h(@Headers("x-request-id") id: string | undefined, @Headers() all: Record<string, string>) {
+    return { id, hasHost: "host" in all };
+  }
+  @Post("b") b(@Body() body: unknown) { return { body, type: typeof body }; }
+  @Get("r") r(@Req() req: Request) { return { method: req.method, url: req.originalUrl }; }
+}
+
+@Module({ controllers: [P] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  show("param %2F        ", await hit(`${url}/p/one/A%2FB`));
+  show("params all       ", await hit(`${url}/p/all/x/y`));
+  show("query            ", await hit(`${url}/p/q?limit=5&cursor=abc`));
+  show("query repeated   ", await hit(`${url}/p/q?limit=1&limit=2`));
+  show("query nested     ", await hit(`${url}/p/q?a[b]=1`));
+  show("query one        ", await hit(`${url}/p/ql?limit=5`));
+  show("query absent     ", await hit(`${url}/p/ql`));
+  show("header           ", await hit(`${url}/p/h`, "GET", undefined, { "x-request-id": "r-1" }));
+  show("body json        ", await hit(`${url}/p/b`, "POST", '{"a":1}'));
+  show("body empty       ", await hit(`${url}/p/b`, "POST", ""));
+  show("body bad json    ", await hit(`${url}/p/b`, "POST", "{"));
+  show("body array       ", await hit(`${url}/p/b`, "POST", "[1]"));
+  show("body text/plain  ", await hit(`${url}/p/b`, "POST", "hello", { "content-type": "text/plain" }));
+  show("req               ", await hit(`${url}/p/r?x=1`));
+  show("bad escape       ", await hit(`${url}/p/one/%E0%A4%A`));
+} finally {
+  await app.close();
+}

@@ -1,0 +1,57 @@
+// P5: the built-in StandardSchemaValidationPipe with Zod 4.6.7: three ways to bind it.
+import { Body, Controller, Get, Module, Param, Post, Query, UsePipes,
+  StandardSchemaValidationPipe } from "@nestjs/common";
+import * as z from "zod";
+import { hit, show, start } from "./h.mts";
+
+const newThing = z.object({ ref: z.string().min(1), qty: z.int().min(1) });
+const page = z.object({ limit: z.coerce.number().int().min(1).max(100).default(20) });
+type NewThing = z.output<typeof newThing>;
+
+@Controller("a")
+class NoPipe {
+  // a schema and no pipe anywhere: what happens?
+  @Post() create(@Body({ schema: newThing }) body: unknown) { return { body }; }
+}
+
+@Controller("b")
+class PerParam {
+  // the pipe bound on the one parameter
+  @Post() create(@Body({ schema: newThing, pipes: [StandardSchemaValidationPipe] }) body: NewThing) {
+    return { body };
+  }
+  @Get() list(@Query({ schema: page, pipes: [StandardSchemaValidationPipe] }) q: { limit: number }) {
+    return { q, type: typeof q.limit };
+  }
+  @Get(":id") one(@Param("id", { schema: z.string().regex(/^\d+$/), pipes: [StandardSchemaValidationPipe] }) id: string) {
+    return { id };
+  }
+}
+
+@UsePipes(new StandardSchemaValidationPipe())
+@Controller("c")
+class PerController {
+  @Post() create(@Body({ schema: newThing }) body: NewThing) { return { body }; }
+  @Post("free") free(@Body() body: unknown) { return { body, note: "no schema, not validated" }; }
+}
+
+@Module({ controllers: [NoPipe, PerParam, PerController] })
+class AppModule {}
+
+const good = '{"ref":"PO-1","qty":2,"extra":"x"}';
+const bad = '{"ref":"","qty":0}';
+const { app, url } = await start(AppModule);
+try {
+  show("a no pipe, bad body    ", await hit(`${url}/a`, "POST", bad));
+  show("b param pipe, good body", await hit(`${url}/b`, "POST", good));
+  show("b param pipe, bad body ", await hit(`${url}/b`, "POST", bad));
+  show("b query coerced        ", await hit(`${url}/b?limit=5`));
+  show("b query default        ", await hit(`${url}/b`));
+  show("b query bad            ", await hit(`${url}/b?limit=abc`));
+  show("b param bad            ", await hit(`${url}/b/abc`));
+  show("c controller pipe good ", await hit(`${url}/c`, "POST", good));
+  show("c controller pipe bad  ", await hit(`${url}/c`, "POST", bad));
+  show("c unschematised        ", await hit(`${url}/c/free`, "POST", bad));
+} finally {
+  await app.close();
+}

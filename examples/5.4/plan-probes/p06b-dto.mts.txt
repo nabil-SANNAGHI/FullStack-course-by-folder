@@ -1,0 +1,7 @@
+// The DTO class of P6b, in its own file so a controller can import it as a type.
+import { IsInt, IsString, Min } from "class-validator";
+
+export class ThingDto {
+  @IsString() name!: string;
+  @IsInt() @Min(1) qty!: number;
+}

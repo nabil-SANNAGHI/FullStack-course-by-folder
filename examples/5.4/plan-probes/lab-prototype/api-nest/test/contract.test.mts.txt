@@ -1,0 +1,23 @@
+import http from "node:http";
+import { describeOrderApi } from "../../api-contract/order-api.suite.mts";
+import { openTempStore } from "../../api-contract/store-fixture.mts";
+import { createNestHost } from "../src/nest-host.mts";
+import { TOKEN } from "./helpers.mts";
+
+describeOrderApi("Nest app", async (scenario) => {
+  const fixture = await openTempStore(scenario);
+  const host = createNestHost({ API_TOKEN: TOKEN, DATA_DIR: "/nonexistent-borrowed" });
+  const server = await host.createServer(fixture.options);
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const port = (server.address() as { port: number }).port;
+  return {
+    url: `http://127.0.0.1:${port}`,
+    async close() {
+      server.closeAllConnections();
+      await new Promise((r) => server.close(r));
+      await host.close();
+      await fixture.dispose();
+    },
+  };
+}, { list: true, pipeline: false });
+void http;

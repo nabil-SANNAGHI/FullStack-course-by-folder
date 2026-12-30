@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import "reflect-metadata";
+import { ROUTE_ARGS_METADATA } from "@nestjs/common/constants";
+import { OrdersController } from "../src/orders/orders.controller.mts";
+
+interface Arg { readonly pipes: readonly unknown[]; readonly schema?: unknown }
+
+test("every parameter that carries a schema also carries a pipe", () => {
+  const methods = Object.getOwnPropertyNames(OrdersController.prototype)
+    .filter((name) => name !== "constructor");
+  let checked = 0;
+  for (const name of methods) {
+    const args: Record<string, Arg> | undefined =
+      Reflect.getMetadata(ROUTE_ARGS_METADATA, OrdersController, name);
+    for (const arg of Object.values(args ?? {})) {
+      if (arg.schema === undefined) continue;
+      checked++;
+      assert.ok(arg.pipes.length > 0, `${name}: a schema and no pipe`);
+    }
+  }
+  assert.equal(checked, 2);
+});

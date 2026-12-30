@@ -1,0 +1,4 @@
+$ node dist/p12-router-settings.mjs
+settings after create : /things/a 200 | /Things/a 200 | /things/a/ 200
+settings before create: /things/a 200 | /Things/a 404 | /things/a/ 404
+exit 0

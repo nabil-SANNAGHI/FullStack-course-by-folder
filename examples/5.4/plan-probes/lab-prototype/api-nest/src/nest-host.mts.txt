@@ -1,0 +1,46 @@
+import { ExpressAdapter } from "@nestjs/platform-express";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import express from "express";
+import { NestFactory } from "@nestjs/core";
+import type { Server } from "node:http";
+import type { OrderServerOptions } from "../../server/src/http/http-server.mts";
+import { AppModule } from "./app.module.mts";
+import type { Env } from "./core/core.module.mts";
+
+export interface NestHost {
+  createServer(options: OrderServerOptions): Promise<Server>;
+  close(): Promise<void>;
+}
+
+export function createNestHost(env: Env): NestHost {
+  let app: NestExpressApplication | undefined;
+  return {
+    async createServer(options) {
+      const { logger, store, exportLines, bodyLimit = 1_048_576 } = options;
+      const root = AppModule.register({ env, logger, store, exportLines });
+      const expressApp = express();
+      expressApp.disable("x-powered-by");
+      expressApp.set("etag", false);
+      expressApp.enable("case sensitive routing");
+      expressApp.enable("strict routing");
+      const created = await NestFactory.create<NestExpressApplication>(
+        root, new ExpressAdapter(expressApp),
+        { logger: false, abortOnError: false, bodyParser: false },
+      );
+      created.useBodyParser("json", { limit: bodyLimit });
+      await created.init();
+      app = created;
+      const server: Server = created.getHttpAdapter().getHttpServer();
+      const { headersTimeout, requestTimeout, keepAliveTimeout } = options;
+      if (headersTimeout !== undefined) server.headersTimeout = headersTimeout;
+      if (requestTimeout !== undefined) server.requestTimeout = requestTimeout;
+      if (keepAliveTimeout !== undefined) server.keepAliveTimeout = keepAliveTimeout;
+      return server;
+    },
+    async close() {
+      const open = app;
+      app = undefined;
+      await open?.close();
+    },
+  };
+}

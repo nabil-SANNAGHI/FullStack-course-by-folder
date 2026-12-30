@@ -1,0 +1,26 @@
+// P4b: 12.8.0 also streams a handler's async generator or Readable with no StreamableFile.
+import { Readable } from "node:stream";
+import { Controller, Get, Module, StreamableFile } from "@nestjs/common";
+import { hit, show, start } from "./h.mts";
+
+@Controller("g")
+class G {
+  @Get("objects") async *objects() { yield { n: 1 }; yield { n: 2 }; }
+  @Get("strings") async *strings() { yield "a\n"; yield "b\n"; }
+  @Get("buffers") buffers() { return Readable.from([Buffer.from("x\n"), Buffer.from("y\n")]); }
+  @Get("file-buffers") fileBuffers() {
+    return new StreamableFile(Readable.from([Buffer.from("x\n")]), { type: "application/x-ndjson" });
+  }
+}
+
+@Module({ controllers: [G] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  for (const p of ["objects", "strings", "buffers", "file-buffers"]) {
+    show(p.padEnd(13), await hit(`${url}/g/${p}`));
+  }
+} finally {
+  await app.close();
+}

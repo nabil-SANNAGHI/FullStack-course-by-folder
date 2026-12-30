@@ -1,0 +1,56 @@
+// P7: the built-in Parse*Pipe set: what each accepts and the message it throws.
+import { Controller, DefaultValuePipe, Get, Module, ParseArrayPipe, ParseBoolPipe,
+  ParseDatePipe, ParseEnumPipe, ParseFloatPipe, ParseIntPipe, ParseUUIDPipe, Query,
+  Param } from "@nestjs/common";
+import { hit, show, start } from "./h.mts";
+
+const STATUS = { open: "open", paid: "paid" } as const;
+
+@Controller("v")
+class V {
+  @Get("int/:n") int(@Param("n", ParseIntPipe) n: number) { return { n, type: typeof n }; }
+  @Get("float/:n") float(@Param("n", ParseFloatPipe) n: number) { return { n }; }
+  @Get("bool/:b") bool(@Param("b", ParseBoolPipe) b: boolean) { return { b }; }
+  @Get("uuid/:u") uuid(@Param("u", new ParseUUIDPipe({ version: "4" })) u: string) { return { u }; }
+  @Get("enum/:s") en(@Param("s", new ParseEnumPipe(STATUS)) s: string) { return { s }; }
+  @Get("date/:d") date(@Param("d", ParseDatePipe) d: Date) { return { iso: d.toISOString() }; }
+  @Get("arr") arr(@Query("ids", new ParseArrayPipe({ items: Number, separator: "," })) ids: number[]) {
+    return { ids };
+  }
+  @Get("dflt") dflt(@Query("limit", new DefaultValuePipe(20), ParseIntPipe) limit: number) {
+    return { limit };
+  }
+  @Get("opt") opt(@Query("n", new ParseIntPipe({ optional: true })) n: number | undefined) {
+    return { n: n ?? null };
+  }
+  @Get("int422/:n") i422(@Param("n", new ParseIntPipe({ errorHttpStatusCode: 422 })) n: number) {
+    return { n };
+  }
+}
+
+@Module({ controllers: [V] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  for (const [label, path] of [
+    ["int 42        ", "int/42"], ["int -7        ", "int/-7"], ["int 0x10      ", "int/0x10"],
+    ["int 1e2       ", "int/1e2"], ["int 10abc      ", "int/10abc"], ["int 007       ", "int/007"],
+    ["int 9999999999999999999", "int/9999999999999999999"],
+    ["float 1.5     ", "float/1.5"], ["float abc     ", "float/abc"],
+    ["bool true     ", "bool/true"], ["bool 1        ", "bool/1"], ["bool yes      ", "bool/yes"],
+    ["uuid bad      ", "uuid/nope"], ["uuid ok       ", "uuid/3f2b8c1e-5d4a-4e0b-9c7a-1d2e3f4a5b6c"],
+    ["enum paid     ", "enum/paid"], ["enum nope     ", "enum/nope"],
+    ["date ok       ", "date/2026-12-30"], ["date bad      ", "date/nope"],
+    ["array         ", "arr?ids=1,2,3"], ["array bad     ", "arr?ids=1,x"],
+    ["default limit=0  ", "dflt?limit=0"], ["default limit=101 ", "dflt?limit=101"],
+    ["default repeated ", "dflt?limit=1&limit=2"], ["default 0x10 ", "dflt?limit=0x10"],
+    ["default       ", "dflt"], ["default given ", "dflt?limit=5"], ["default bad   ", "dflt?limit=five"],
+    ["optional none ", "opt"], ["optional 3    ", "opt?n=3"],
+    ["422           ", "int422/x"],
+  ] as const) {
+    show(label, await hit(`${url}/v/${path}`));
+  }
+} finally {
+  await app.close();
+}

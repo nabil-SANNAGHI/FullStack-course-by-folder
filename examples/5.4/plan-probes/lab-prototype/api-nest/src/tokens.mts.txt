@@ -1,0 +1,4 @@
+export const CONFIG = Symbol("CONFIG");
+export const LOGGER = Symbol("LOGGER");
+export const ORDER_STORE = Symbol("ORDER_STORE");
+export const EXPORT_LINES = Symbol("EXPORT_LINES");

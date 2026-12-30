@@ -1,0 +1,61 @@
+import { Body, Controller, Get, NotFoundException, Param, Post, Query, Res,
+  StandardSchemaValidationPipe, StreamableFile, BadRequestException } from "@nestjs/common";
+import type { SupplierOrder } from "acme-orders";
+import type { Response } from "express";
+import { listQuery, orderBody } from "./orders.dto.mts";
+import type { ListQueryDto } from "./orders.dto.mts";
+import { OrdersService } from "./orders.service.mts";
+import type { OrderPage } from "../../../api-express/src/orders/service.mts";
+
+// the contract's error body: { error: { code, message } }
+const coded = (code: string) =>
+  new StandardSchemaValidationPipe({
+    exceptionFactory: (issues) =>
+      new BadRequestException({
+        error: {
+          code,
+          message: issues
+            .map(({ path, message }) =>
+              path === undefined || path.length === 0 ? message
+                : `${path.map((p) => String(typeof p === "object" ? p.key : p)).join(".")}: ${message}`)
+            .join("; "),
+        },
+      }),
+  });
+
+@Controller("orders")
+export class OrdersController {
+  readonly orders: OrdersService;
+  constructor(orders: OrdersService) {
+    this.orders = orders;
+  }
+
+  @Post()
+  async create(
+    @Body({ schema: orderBody, pipes: [coded("INVALID_ORDER")] }) order: SupplierOrder,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<{ ref: string }> {
+    await this.orders.place(order);
+    res.location(`/orders/${encodeURIComponent(order.ref)}`);
+    return { ref: order.ref };
+  }
+
+  @Get()
+  list(
+    @Query({ schema: listQuery, pipes: [coded("INVALID_QUERY")] }) query: ListQueryDto,
+  ): Promise<OrderPage> {
+    return this.orders.list(query);
+  }
+
+  @Get("export")
+  export(): StreamableFile {
+    return new StreamableFile(this.orders.exportLines(), { type: "application/x-ndjson" });
+  }
+
+  @Get(":ref")
+  one(@Param("ref") ref: string): SupplierOrder {
+    const order = this.orders.find(ref);
+    if (order === undefined) throw new NotFoundException({ error: { code: "NOT_FOUND" } });
+    return order;
+  }
+}

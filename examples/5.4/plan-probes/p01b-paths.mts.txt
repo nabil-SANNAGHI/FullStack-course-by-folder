@@ -1,0 +1,23 @@
+// P1b: path syntax in a Nest route: Express 5's (5.1.6) and the legacy wildcard.
+import { Controller, Get, Module, Param } from "@nestjs/common";
+import { hit, show, start } from "./h.mts";
+
+@Controller("f")
+class F {
+  @Get("splat/*splat") splat(@Param("splat") splat: string[]) { return { splat }; }
+  @Get("opt{/:id}") opt(@Param("id") id?: string) { return { id: id ?? null }; }
+  @Get("star/*") star(@Param() p: unknown) { return { p }; }
+}
+
+@Module({ controllers: [F] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  show("splat a/b       ", await hit(`${url}/f/splat/a/b`));
+  show("opt with        ", await hit(`${url}/f/opt/7`));
+  show("opt without     ", await hit(`${url}/f/opt`));
+  show("legacy star     ", await hit(`${url}/f/star/x/y`));
+} finally {
+  await app.close();
+}

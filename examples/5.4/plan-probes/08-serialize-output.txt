@@ -1,0 +1,8 @@
+$ node dist/p08-serialize.mjs
+no serializer        -> 200 content-type=application/json; charset=utf-8 body={"id":"u1","name":"Ana","passwordHash":"x9f..."}
+standard schema      -> 200 content-type=application/json; charset=utf-8 body={"id":"u1","name":"Ana"}
+standard schema list -> 200 content-type=application/json; charset=utf-8 body=[{"id":"u1","name":"Ana"},{"id":"u2","name":"Ana"}]
+schema failure       -> 500 content-type=application/json; charset=utf-8 body={"statusCode":500,"message":"Internal server error"}
+class: instance      -> 200 content-type=application/json; charset=utf-8 body={"id":"u1","name":"Ana"}
+class: plain object  -> 200 content-type=application/json; charset=utf-8 body={"id":"u1","name":"Ana","passwordHash":"x9f..."}
+exit 0

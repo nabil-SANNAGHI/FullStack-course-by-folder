@@ -1,0 +1,26 @@
+// P6b: a DTO class imported with `import type` loses its metadata: nothing is validated.
+import { Body, Controller, Module, Post, ValidationPipe } from "@nestjs/common";
+import type { ThingDto as TypeOnly } from "./p06b-dto.mts";
+import { ThingDto } from "./p06b-dto.mts";
+import { hit, show, start } from "./h.mts";
+
+@Controller("t")
+class T {
+  @Post("value") a(@Body(new ValidationPipe()) b: ThingDto) { return { ok: true, b }; }
+  @Post("type") t(@Body(new ValidationPipe()) b: TypeOnly) { return { ok: true, b }; }
+}
+
+@Module({ controllers: [T] })
+class AppModule {}
+
+const names = (m: string) =>
+  (Reflect.getMetadata("design:paramtypes", T.prototype, m) as { name: string }[]).map((f) => f.name);
+console.log("paramtypes value:", names("a"), "type:", names("t"));
+
+const { app, url } = await start(AppModule);
+try {
+  show("value import ", await hit(`${url}/t/value`, "POST", '{"name":1,"qty":0}'));
+  show("type import  ", await hit(`${url}/t/type`, "POST", '{"name":1,"qty":0}'));
+} finally {
+  await app.close();
+}

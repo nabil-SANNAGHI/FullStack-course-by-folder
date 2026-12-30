@@ -1,6 +1,6 @@
 # Progress
 
-Next: Plan Chapter 5.4
+Next: Section 5.4.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-30 | Chapter 5.4 plan | course/plans/chapter-5.4.md, course/outline.md, course/decisions.md (D121-D136), examples/5.4/plan-probes/ | Plan approved automatically. 16 files, nine core sections, 6,200 planned words (key hard stop 1,450). Probes on Node 26.14.0, Nest 12.8.0, TS 6.0.3, class-validator 0.15.1, class-transformer 0.5.1 (run twice, identical). Nest 12.8.0 ships `StandardSchemaValidationPipe` (no custom pipe). Plan facts that differ: class-transformer 0.5.1 dates from 2021-11-22; a bare `Readable` is streamed, not `{}`; Express routing settings need `new ExpressAdapter(express())`; the shared suite runs 11 pass + 13 skipped (`pipeline: false`); a schema with no pipe validates nothing. Lab targets: +30 passing tests (`test:nest` 64 + 13 skipped), `npm test` 669 + 64. |
 | 2026-12-30 | 5.3 review fixes | reviews/chapter-5.3.md (Resolution), book/05-express-nestjs/5.3.01 to .09, .11 to .16 (generated) and 1.12.04, examples/5.3/{templates/,key-template.md,injectable-probe.mts,listen-probe.mts,cycle-cjs/,configs/tsconfig.cycle-cjs.json,probe-review-fixes.sh} + four saved outputs with -run1 twins, course/{decisions,glossary,progress}.md | All 17 findings fixed (0 blocker, 2 major, 11 minor, 4 nit), none declined; four author decisions taken at the reviewer's recommendation (D115-D118). `@Injectable()` no longer named the cause of `design:paramtypes` (any decorator does it; probe), `listen()` alone runs the start hooks (probe), `rootDir` emit, ESM-free cycle claim (CommonJS probe), Lab A commands labelled, dynamic-module cause cited from source, five references and two undefined terms fixed. Chapter prose 6,667 words (5.3.16 1,440). `npm test` 669 + 34, server 287, api-express 76. Chapter 5.3 complete. Next: Plan Chapter 5.4 |
 | 2026-12-30 | 5.3.16 Summary, cheat sheet, further reading and answer key | book/05-express-nestjs/5.3.16-summary-answer-key.md (generated), examples/5.3/{key-template.md,probe-reading.sh,probe-reading-output.txt,probe-reading-output-run1.txt} | Built by `examples/5.3/build-key.mjs` from saved files only (no example re-run): nine quiz answers over the saved `quiz-output.txt`, six solutions (`@@code` plus `@@slice` of `exercises-output.txt`), ten interview notes (100 to 105 words by the D44 count) with an evidence block, summary, 16-line cheat sheet, checklist, obligations paid, further reading (five pages fetched, status 200 twice; ten docs.nestjs.com pages named as recalled), one `::: version` box. 1,436 prose words (target 1,400, hard stop 1,450). Chapter 5.3 prose 6,458 (cap 7,000; above the 6,400 warning). Gates: check-book, check-refs (0 broken), typecheck:examples, builders `--check` (5.1, 5.2, 5.3, keys), check-blocks, acme-orders typecheck, `npm test` 669, `test:nest` 34; strict pgrep prints nothing. D113 to D114. Chapter 5.3 drafted. Next: Review Chapter 5.3 |
 | 2026-12-30 | 5.3.15 Interview questions and quiz | book/05-express-nestjs/5.3.15-interview-quiz.md (generated), examples/5.3/{templates/5.3.15-interview-quiz.md,quiz/{quiz.mts,quiz-output.txt,quiz-output-run1.txt,probe-quiz.sh},quiz-answers.md} | Ten interview questions and nine quiz items; one program `quiz.mts` (run through run-nest-example), two runs identical, Node v26.14.0. Key must answer: quiz 1-9 (5.3.3, 5.3.5, 5.3.6, 5.3.7, 5.3.8, 5.3.8, 5.3.8, 5.3.9, 5.3.9) and interview 1-10 (5.3.2/5.3.4, 5.3.3/5.3.5, 5.3.3, 5.3.5, 5.3.6, 5.3.7, 5.3.8, 5.3.8, 5.3.9, 5.3.10), listed in examples/5.3/quiz-answers.md. 263 prose words (target 270, ceiling 292). D112. Next: 5.3.16 |
@@ -857,7 +858,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 | 5.1 | Express Internals: Middleware, Routing & the Request Lifecycle | complete |
 | 5.2 | Express Error Handling, Validation & Project Structure | complete |
 | 5.3 | NestJS Architecture: Modules, Providers & Dependency Injection | complete |
-| 5.4 | Controllers, DTOs & Validation with Standard Schema | not started |
+| 5.4 | Controllers, DTOs & Validation with Standard Schema | planned |
 | 5.5 | The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters | not started |
 | 5.6 | Configuration, Request Context & Multi-Tenancy in NestJS | not started |
 | 5.7 | Data Access in NestJS | not started |

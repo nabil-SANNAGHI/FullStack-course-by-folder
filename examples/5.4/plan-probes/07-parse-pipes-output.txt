@@ -1,0 +1,32 @@
+$ node dist/p07-parse-pipes.mjs
+int 42         -> 200 content-type=application/json; charset=utf-8 body={"n":42,"type":"number"}
+int -7         -> 200 content-type=application/json; charset=utf-8 body={"n":-7,"type":"number"}
+int 0x10       -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+int 1e2        -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+int 10abc       -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+int 007        -> 200 content-type=application/json; charset=utf-8 body={"n":7,"type":"number"}
+int 9999999999999999999 -> 200 content-type=application/json; charset=utf-8 body={"n":10000000000000000000,"type":"number"}
+float 1.5      -> 200 content-type=application/json; charset=utf-8 body={"n":1.5}
+float abc      -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+bool true      -> 200 content-type=application/json; charset=utf-8 body={"b":true}
+bool 1         -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (boolean string is expected)","error":"Bad Request","statusCode":400}
+bool yes       -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (boolean string is expected)","error":"Bad Request","statusCode":400}
+uuid bad       -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (uuid v 4 is expected)","error":"Bad Request","statusCode":400}
+uuid ok        -> 200 content-type=application/json; charset=utf-8 body={"u":"3f2b8c1e-5d4a-4e0b-9c7a-1d2e3f4a5b6c"}
+enum paid      -> 200 content-type=application/json; charset=utf-8 body={"s":"paid"}
+enum nope      -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (enum string is expected)","error":"Bad Request","statusCode":400}
+date ok        -> 200 content-type=application/json; charset=utf-8 body={"iso":"2026-12-30T00:00:00.000Z"}
+date bad       -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (invalid date format)","error":"Bad Request","statusCode":400}
+array          -> 200 content-type=application/json; charset=utf-8 body={"ids":[1,2,3]}
+array bad      -> 400 content-type=application/json; charset=utf-8 body={"message":"[1] item must be a number","error":"Bad Request","statusCode":400}
+default limit=0   -> 200 content-type=application/json; charset=utf-8 body={"limit":0}
+default limit=101  -> 200 content-type=application/json; charset=utf-8 body={"limit":101}
+default repeated  -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+default 0x10  -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+default        -> 200 content-type=application/json; charset=utf-8 body={"limit":20}
+default given  -> 200 content-type=application/json; charset=utf-8 body={"limit":5}
+default bad    -> 400 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+optional none  -> 200 content-type=application/json; charset=utf-8 body={"n":null}
+optional 3     -> 200 content-type=application/json; charset=utf-8 body={"n":3}
+422            -> 422 content-type=application/json; charset=utf-8 body={"message":"Validation failed (numeric string is expected)","error":"Unprocessable Entity","statusCode":422}
+exit 0

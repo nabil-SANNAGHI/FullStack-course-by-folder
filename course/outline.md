@@ -763,6 +763,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.3.15 Interview questions and quiz (interview) -> 5.3.15-interview-quiz.md
   - 5.3.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.3.16-summary-answer-key.md
 - 5.4 Controllers, DTOs & Validation with Standard Schema
+  - 5.4.1 Why this matters, objectives and prerequisites -> 5.4.01-why-this-matters.md
+  - 5.4.2 Controllers and routes (core) -> 5.4.02-controllers-routes.md
+  - 5.4.3 Parameters and request objects (core) -> 5.4.03-parameters-request.md
+  - 5.4.4 Status codes, headers and return values (core) -> 5.4.04-status-headers-returns.md
+  - 5.4.5 Streaming a response (core) -> 5.4.05-streaming-response.md
+  - 5.4.6 DTOs and the three shapes (core) -> 5.4.06-dtos-three-shapes.md
+  - 5.4.7 Validation with Standard Schema (core) -> 5.4.07-validation-standard-schema.md
+  - 5.4.8 Validation with class-validator and the trade-off (core) -> 5.4.08-class-validator-trade-off.md
+  - 5.4.9 Built-in pipes and the error shape (core) -> 5.4.09-builtin-pipes-error-shape.md
+  - 5.4.10 Serialization on the way out (core) -> 5.4.10-serialization-out.md
+  - 5.4.11 Guided lab A: the orders controller and its DTOs (guided lab) -> 5.4.11-lab-orders-controller.md
+  - 5.4.12 Guided lab B: export, the contract suite and the comparison (guided lab) -> 5.4.12-lab-export-contract.md
+  - 5.4.13 Common mistakes and debugging clinic (debugging clinic) -> 5.4.13-common-mistakes.md
+  - 5.4.14 Exercises (exercises) -> 5.4.14-exercises.md
+  - 5.4.15 Interview questions and quiz (interview) -> 5.4.15-interview-quiz.md
+  - 5.4.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.4.16-summary-answer-key.md
 - 5.5 The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters
 - 5.6 Configuration, Request Context & Multi-Tenancy in NestJS
 - 5.7 Data Access in NestJS
