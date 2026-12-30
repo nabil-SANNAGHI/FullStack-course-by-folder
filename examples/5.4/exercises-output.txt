@@ -1,0 +1,107 @@
+$ bash examples/5.4/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/dist/5.4/exercises/ex-routes/check-routes.mjs
+FAIL the prediction matches what /swapped/export answers
+FAIL /fixed/export reaches `all`
+ok   /fixed/A-1 still reaches `one`
+FAIL: ex-routes: predict the body, then declare `export` before `:ref`
+exit 1
+$ node examples/dist/5.4/exercises/ex-accepted/check-accepted.mjs
+FAIL POST /jobs answers 202
+FAIL POST /jobs sets Location: /jobs/J-1
+ok   POST /jobs still sends the body {"id":"J-1"}
+FAIL the prediction matches what POST /forgot does
+FAIL: ex-accepted: @HttpCode, @Res({ passthrough: true }), then predict the hang
+exit 1
+$ node examples/dist/5.4/exercises/ex-patch/check-patch.mjs
+FAIL patchBody accepts {} and a partial body
+ok   PATCH {"qty":3} answers 200 with that body
+FAIL PATCH {"qty":0} answers 400 with the code INVALID_PATCH
+FAIL PATCH drops an unknown key
+FAIL the limits of orderBody hold in patchBody (ref, qty 1, note 80)
+FAIL the guard is true for Orders.patch
+ok   the guard is false for Unpiped.open (a schema and no pipe)
+FAIL the guard is true for a fully piped method (Other.create)
+ok   the guard is false when one schema parameter has no pipe (Mixed)
+ok   the guard is false for a method with no schema parameter
+FAIL: ex-patch: patchBody, the pipe on PATCH /orders/:ref, and hasPipes
+exit 1
+$ node examples/dist/5.4/exercises/ex-limit/check-limit.mjs
+FAIL the six predictions for ParseIntPipe + DefaultValuePipe
+FAIL the six predictions for the Zod limit
+ok   the schema route accepts 1 and 100 and refuses 0 and 101 (the range)
+FAIL the choice is the schema route
+FAIL the justification is written (at least 40 characters)
+FAIL: ex-limit: predict the twelve answers, then choose a route and say why
+exit 1
+$ node examples/dist/5.4/exercises/ex-export/check-export.mjs
+FAIL two rows answer 200, NDJSON, one line per row
+FAIL an endless source: the first line arrives, an abort destroys the source (The operation was aborted due to timeout)
+FAIL a source that fails after the first row: the body fails, not ends
+ok   the server still answers the next request
+FAIL: ex-export: stream with StreamableFile, destroy on abort, fail on a source error
+exit 1
+$ node examples/dist/5.4/exercises/ex-leak/check-leak.mjs
+ok   the given Leaky controller does leak (the check can see a leak)
+FAIL Mapped answers exactly {id, name}
+FAIL Serialized answers exactly {id, name}
+FAIL a good body: both signups answer the same 201 body
+FAIL a bad body (empty name): both signups answer 400
+FAIL names of 1 and 40 characters pass, 41 fails, in both signups
+FAIL the prediction of the extra-key run matches the three signups
+FAIL: ex-leak: map by hand, serialize by schema, add the class twin, predict the keys
+exit 1
+=== solutions
+$ node examples/dist/5.4/exercises/ex-routes/check-routes.mjs
+ok   the prediction matches what /swapped/export answers
+ok   /fixed/export reaches `all`
+ok   /fixed/A-1 still reaches `one`
+PASS: the literal route is declared before the parameter route
+exit 0
+$ node examples/dist/5.4/exercises/ex-accepted/check-accepted.mjs
+ok   POST /jobs answers 202
+ok   POST /jobs sets Location: /jobs/J-1
+ok   POST /jobs still sends the body {"id":"J-1"}
+ok   the prediction matches what POST /forgot does
+PASS: 202 and Location with passthrough; a missing passthrough never answers
+exit 0
+$ node examples/dist/5.4/exercises/ex-patch/check-patch.mjs
+ok   patchBody accepts {} and a partial body
+ok   PATCH {"qty":3} answers 200 with that body
+ok   PATCH {"qty":0} answers 400 with the code INVALID_PATCH
+ok   PATCH drops an unknown key
+ok   the limits of orderBody hold in patchBody (ref, qty 1, note 80)
+ok   the guard is true for Orders.patch
+ok   the guard is false for Unpiped.open (a schema and no pipe)
+ok   the guard is true for a fully piped method (Other.create)
+ok   the guard is false when one schema parameter has no pipe (Mixed)
+ok   the guard is false for a method with no schema parameter
+PASS: a partial schema, a coded pipe and a guard that sees a missing pipe
+exit 0
+$ node examples/dist/5.4/exercises/ex-limit/check-limit.mjs
+ok   the six predictions for ParseIntPipe + DefaultValuePipe
+ok   the six predictions for the Zod limit
+ok   the schema route accepts 1 and 100 and refuses 0 and 101 (the range)
+ok   the choice is the schema route
+ok   the justification is written (at least 40 characters)
+PASS: twelve predictions run; the schema route enforces the range
+exit 0
+$ node examples/dist/5.4/exercises/ex-export/check-export.mjs
+ok   two rows answer 200, NDJSON, one line per row
+ok   an endless source: the first line arrives, an abort destroys the source
+ok   a source that fails after the first row: the body fails, not ends
+ok   the server still answers the next request
+PASS: the export streams, stops with the client and fails closed
+exit 0
+$ node examples/dist/5.4/exercises/ex-leak/check-leak.mjs
+ok   the given Leaky controller does leak (the check can see a leak)
+ok   Mapped answers exactly {id, name}
+ok   Serialized answers exactly {id, name}
+ok   a good body: both signups answer the same 201 body
+ok   a bad body (empty name): both signups answer 400
+ok   names of 1 and 40 characters pass, 41 fails, in both signups
+ok   the prediction of the extra-key run matches the three signups
+PASS: no passwordHash two ways; the class twin answers alike; the extra key is predicted
+exit 0
+children left alive: 0

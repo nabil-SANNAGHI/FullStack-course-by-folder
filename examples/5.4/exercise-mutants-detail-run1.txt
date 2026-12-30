@@ -1,0 +1,103 @@
+g1 survived (ex-routes, exit 0) routes.mts:13 boolean: true => false
+g2 killed (ex-routes, exit 1) routes.mts:20 boolean: true => false
+g3 killed (ex-accepted, exit 1) accepted.mts:9 boolean: true => false
+g4 killed (ex-accepted, exit 1) accepted.mts:10 statement deleted: res.location("/jobs/J-1"); => 
+g5 killed (ex-patch, exit 1) patch.mts:9 number: 1 => 0
+g6 killed (ex-patch, exit 1) patch.mts:9 number: 1 => 2
+g7 killed (ex-patch, exit 1) patch.mts:10 number: 1 => 0
+g8 killed (ex-patch, exit 1) patch.mts:10 number: 1 => 2
+g9 killed (ex-patch, exit 1) patch.mts:11 number: 80 => 79
+g10 killed (ex-patch, exit 1) patch.mts:11 number: 80 => 81
+g11 skipped (does not parse) patch.mts:67 relational: < => <=
+g12 skipped (does not parse) patch.mts:67 relational: > => >=
+g13 killed (ex-patch, exit 1) patch.mts:68 equality: !== => ===
+g14 killed (ex-patch, exit 1) patch.mts:69 relational: > => >=
+g15 killed (ex-patch, exit 1) patch.mts:69 number: 0 => 1
+g16 killed (ex-patch, exit 1) patch.mts:69 logical: && => ||
+g17 killed (ex-patch, exit 1) patch.mts:69 relational: > => >=
+g18 killed (ex-patch, exit 1) patch.mts:69 number: 0 => 1
+g19 killed (ex-limit, exit 1) limit.mts:7 number: 1 => 0
+g20 killed (ex-limit, exit 1) limit.mts:7 number: 1 => 2
+g21 killed (ex-limit, exit 1) limit.mts:7 number: 100 => 101
+g22 killed (ex-limit, exit 1) limit.mts:7 number: 100 => 99
+g23 killed (ex-limit, exit 1) limit.mts:7 number: 20 => 19
+g24 killed (ex-limit, exit 1) limit.mts:7 number: 20 => 21
+g25 killed (ex-limit, exit 1) limit.mts:12 number: 20 => 19
+g26 killed (ex-limit, exit 1) limit.mts:12 number: 20 => 21
+g27 skipped (does not parse) limit.mts:24 relational: < => <=
+g28 skipped (does not parse) limit.mts:24 relational: > => >=
+g29 skipped (does not parse) export.mts:12 relational: < => <=
+g30 skipped (does not parse) export.mts:12 relational: > => >=
+g31 skipped (does not parse) export.mts:12 relational: < => <=
+g32 skipped (does not parse) export.mts:12 relational: > => >=
+g33 skipped (does not parse) export.mts:19 relational: < => <=
+g34 skipped (does not parse) export.mts:19 relational: > => >=
+g35 killed (ex-leak, exit 1) leak.mts:36 number: 1 => 0
+g36 killed (ex-leak, exit 1) leak.mts:36 number: 1 => 2
+g37 killed (ex-leak, exit 1) leak.mts:36 number: 40 => 39
+g38 killed (ex-leak, exit 1) leak.mts:36 number: 40 => 41
+g39 killed (ex-leak, exit 1) leak.mts:43 boolean: true => false
+g40 killed (ex-leak, exit 1) leak.mts:48 statement deleted: @IsString() @Length(1, 40) name!: string; => 
+g41 killed (ex-leak, exit 1) leak.mts:48 number: 1 => 0
+g42 killed (ex-leak, exit 1) leak.mts:48 number: 1 => 2
+g43 killed (ex-leak, exit 1) leak.mts:48 number: 40 => 39
+g44 killed (ex-leak, exit 1) leak.mts:48 number: 40 => 41
+g45 killed (ex-leak, exit 1) leak.mts:54 boolean: true => false
+g46 survived (ex-leak, exit 0) leak.mts:54 boolean: true => false
+g47 killed (ex-leak, exit 1) leak.mts:56 boolean: true => false
+g48 survived (ex-leak, exit 0) leak.mts:63 boolean: true => false
+g49 killed (ex-leak, exit 1) leak.mts:64 boolean: true => false
+g50 skipped (does not parse) leak.mts:68 relational: < => <=
+g51 skipped (does not parse) leak.mts:68 relational: > => >=
+m1 killed (ex-routes, exit 1) routes.mts:19 order: @Get("export") all(): { export: boolean } {     return { export: true };   }   @Get(":ref") one(@Param("ref") ref: string): { ref: string } {     return { ref };   } } => @Get(":ref") one(@Param("ref") ref: string): { ref: string } {     return { ref };   }   @Get("export") all(): { export: boolean } {     return { export: true };   } }
+m2 killed (ex-routes, exit 1) routes.mts:5 prediction: '{"ref":"export"}' => '{"export":true}'
+m3 killed (ex-routes, exit 1) routes.mts:17 prefix: @Controller("fixed") => @Controller("swapped")
+m4 killed (ex-routes, exit 1) routes.mts:19 route: @Get("export") all(): { export: boolean } {     return { export: true };   }   @Get(":ref") => @Get("exports") all(): { export: boolean } {     return { export: true };   }   @Get(":ref")
+m5 killed (ex-accepted, exit 1) accepted.mts:8 status: @HttpCode(HttpStatus.ACCEPTED) => @HttpCode(HttpStatus.OK)
+m6 killed (ex-accepted, exit 1) accepted.mts:8 status: @Post() @HttpCode(HttpStatus.ACCEPTED) => @Post()
+m7 killed (ex-accepted, exit 1) accepted.mts:10 header: res.location("/jobs/J-1"); => res.location("/jobs/J-2");
+m8 killed (ex-accepted, exit 1) accepted.mts:10 header: res.location("/jobs/J-1"); => (deleted)
+m9 killed (ex-accepted, exit 1) accepted.mts:9 passthrough: @Res({ passthrough: true }) => @Res()
+m10 killed (ex-accepted, exit 1) accepted.mts:11 body: return { id: "J-1" }; => return { id: "J-0" };
+m11 killed (ex-accepted, exit 1) accepted.mts:22 prediction: "times out"; => "answers";
+m12 killed (ex-patch, exit 1) patch.mts:20 partial: orderBody.partial() => orderBody
+m13 killed (ex-patch, exit 1) patch.mts:20 partial: orderBody.partial() => orderBody.pick({ qty: true })
+m14 killed (ex-patch, exit 1) patch.mts:27 pipe: pipes: [coded("INVALID_PATCH")] => pipes: [coded("INVALID_ORDER")]
+m15 killed (ex-patch, exit 1) patch.mts:27 pipe: { schema: patchBody, pipes: [coded("INVALID_PATCH")] } => { schema: patchBody }
+m16 killed (ex-patch, exit 1) patch.mts:27 schema: @Body({ schema: patchBody, => @Body({ schema: orderBody,
+m17 killed (ex-patch, exit 1) patch.mts:69 guard: withSchema.length > 0 && withSchema.every => withSchema.every
+m18 killed (ex-patch, exit 1) patch.mts:69 guard: withSchema.every((arg) => arg.pipes.length > 0) => withSchema.some((arg) => arg.pipes.length > 0)
+m19 killed (ex-patch, exit 1) patch.mts:68 guard: arg.schema !== undefined => arg.schema === undefined
+m20 killed (ex-patch, exit 1) patch.mts:69 guard: arg.pipes.length > 0) => true)
+m21 killed (ex-patch, exit 1) patch.mts:66 guard: method) as => "patch") as
+m22 killed (ex-limit, exit 1) limit.mts:27 prediction: "0": { pipe: "200:0", schema: "400" } => "0": { pipe: "400", schema: "400" }
+m23 killed (ex-limit, exit 1) limit.mts:28 prediction: "101": { pipe: "200:101", schema: "400" } => "101": { pipe: "200:101", schema: "200:101" }
+m24 killed (ex-limit, exit 1) limit.mts:30 prediction: "007": { pipe: "200:7", schema: "200:7" } => "007": { pipe: "200:7", schema: "400" }
+m25 killed (ex-limit, exit 1) limit.mts:25 prediction: "": { pipe: "200:20", schema: "200:20" } => "": { pipe: "400", schema: "200:20" }
+m26 killed (ex-limit, exit 1) limit.mts:33 choice: choice: "pipe" | "schema" = "schema" => choice: "pipe" | "schema" = "pipe"
+m27 killed (ex-limit, exit 1) limit.mts:12 default: new DefaultValuePipe(20), ParseIntPipe => ParseIntPipe
+m28 killed (ex-limit, exit 1) limit.mts:7 schema: .min(1).max(100).default(20) => .min(1).default(20)
+m29 killed (ex-limit, exit 1) limit.mts:7 schema: .min(1).max(100).default(20) => .max(100).default(20)
+m30 killed (ex-limit, exit 1) limit.mts:7 schema: .min(1).max(100).default(20) => .min(1).max(100)
+m31 killed (ex-limit, exit 1) limit.mts:16 pipe: pipes: [StandardSchemaValidationPipe] => pipes: []
+m32 killed (ex-export, exit 1) export.mts:20 stream: new StreamableFile(stream, { type: "application/x-ndjson" }) => new StreamableFile(Readable.from(rows.open()), { type: "application/x-ndjson" })
+m33 killed (ex-export, exit 1) export.mts:20 type: { type: "application/x-ndjson" } => { type: "application/json" }
+m34 killed (ex-export, exit 1) export.mts:20 type: new StreamableFile(stream, { type: "application/x-ndjson" }) => new StreamableFile(stream)
+m35 killed (ex-export, exit 1) export.mts:13 line: yield `${JSON.stringify(row)}\n`; => yield JSON.stringify(row);
+m36 killed (ex-export, exit 1) export.mts:19 wrapper: Readable.from(lines(rows.open() as AsyncIterable<Row>)) => Readable.from(rows.open() as AsyncIterable<Row>)
+m37 killed (ex-export, exit 1) export.mts:19 buffered: const stream = Readable.from(lines(rows.open() as AsyncIterable<Row>));     return new StreamableFile(stream, => const stream = Readable.from([...[]]);     return new StreamableFile(stream,
+m38 killed (ex-leak, exit 1) leak.mts:23 mapped: return { id: stored.id, name: stored.name }; => return stored as never;
+m39 killed (ex-leak, exit 1) leak.mts:23 mapped: name: stored.name } => name: stored.name, passwordHash: stored.passwordHash }
+m40 killed (ex-leak, exit 1) leak.mts:28 interceptor: @UseInterceptors(StandardSchemaSerializerInterceptor) => (deleted)
+m41 killed (ex-leak, exit 1) leak.mts:30 serialize: @SerializeOptions({ schema: publicUser }) => (deleted)
+m42 killed (ex-leak, exit 1) leak.mts:11 schema: z.object({ id: z.string(), name: z.string() }) => z.object({ id: z.string(), name: z.string(), passwordHash: z.string() })
+m43 killed (ex-leak, exit 1) leak.mts:41 pipe: pipes: [StandardSchemaValidationPipe] => pipes: []
+m44 killed (ex-leak, exit 1) leak.mts:36 signup: z.string().min(1).max(40) => z.string().min(1)
+m45 killed (ex-leak, exit 1) leak.mts:36 signup: z.string().min(1).max(40) => z.string().max(40)
+m46 killed (ex-leak, exit 1) leak.mts:36 signup: z.string().min(1).max(40) => z.string().min(1).max(41)
+m47 killed (ex-leak, exit 1) leak.mts:54 pipe: new ValidationPipe({ whitelist: true, transform: true }) => new ValidationPipe({ transform: true })
+m48 survived (ex-leak, exit 0) leak.mts:54 pipe: new ValidationPipe({ whitelist: true, transform: true }) => new ValidationPipe({ whitelist: true })
+m49 killed (ex-leak, exit 1) leak.mts:48 dto: @IsString() @Length(1, 40) name!: string; => @IsString() name!: string;
+m50 killed (ex-leak, exit 1) leak.mts:69 prediction: loose: ["name", "role"] => loose: ["name"]
+m51 killed (ex-leak, exit 1) leak.mts:69 prediction: whitelisted: ["name"] => whitelisted: ["name", "role"]
+m52 killed (ex-leak, exit 1) leak.mts:69 prediction: schema: ["name"] => schema: ["name", "role"]

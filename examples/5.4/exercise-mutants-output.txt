@@ -1,0 +1,29 @@
+$ bash examples/5.4/exercises/probe-exercise-mutants.sh
+node v26.14.0
+listed 103: skipped 12 (does not parse)
+run 91 (39 generated, 52 hand-written):
+  killed by a check 87, killed by the type check only 0,
+  hung 0, survived 4
+  ex-routes: 5 of 6 mutants killed
+  ex-accepted: 9 of 9 mutants killed
+  ex-patch: 22 of 22 mutants killed
+  ex-limit: 18 of 18 mutants killed
+  ex-export: 6 of 6 mutants killed
+  ex-leak: 27 of 30 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (4), grouped by reason (count, reason, then file:line, class, change):
+  1x Unreachable: Swapped.all is shadowed by `:ref`, the very bug the exercise shows,
+      so no request reaches it.
+    - routes.mts:13 boolean: true => false
+  3x Not observable: the handlers answer the keys only, and `transform` changes the
+      class of the body (Section 5.4.8), not its keys.
+    - leak.mts:54 boolean: true => false
+    - leak.mts:63 boolean: true => false
+    - leak.mts:54 pipe: new ValidationPipe({ whitelist: true, transform: true }) =>
+        new ValidationPipe({ whitelist: true })
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

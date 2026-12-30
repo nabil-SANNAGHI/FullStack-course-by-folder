@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-routes: 10 of 10 runs passed
+ex-accepted: 10 of 10 runs passed
+ex-patch: 10 of 10 runs passed
+ex-limit: 10 of 10 runs passed
+ex-export: 10 of 10 runs passed
+ex-leak: 10 of 10 runs passed
