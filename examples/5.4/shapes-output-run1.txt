@@ -1,0 +1,5 @@
+$ node examples/5.4/shapes.mts
+wire {"ref":"PO-1","currency":"EUR","lines":[{"sku":"A","qty":2}],"version":99}
+domain {"ref":"PO-1","currency":"EUR","lines":[{"sku":"A","qty":2}]}
+stored {"order_ref":"PO-1","ccy":"EUR","lines":"[{\"sku\":\"A\",\"qty\":2}]","version":1}
+mapped {"ref":"PO-1","currency":"EUR","lines":[{"sku":"A","qty":2}]}
