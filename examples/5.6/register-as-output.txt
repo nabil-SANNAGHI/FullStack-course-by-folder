@@ -1,0 +1,20 @@
+$ node scripts/run-nest-example.mjs examples/5.6/register-as.mts
+== A: typed injection by KEY
+http.KEY: CONFIGURATION(http)
+port: 3671 (number)
+misuse of get("http.port"): loose.toUpperCase is not a function
+== B: how often the factory runs
+factory calls after boot and two reads: 1
+== C: the object is shared and not frozen
+second sees port: 9999
+frozen: false
+frozen factory result: TypeError
+== D: a dotted tenant id
+get("tenants.t-acme.currency"): EUR
+get("tenants.acme.corp.currency"): undefined
+get("tenants")["acme.corp"]: GBP
+== E: forFeature in a module that is not global
+port: 3671
+== F: a namespace that no module loaded
+  Nest can't resolve dependencies of the First (?). Please make sure that the
+  argument "CONFIGURATION(http)" at index [0] is available in the Missing module.
