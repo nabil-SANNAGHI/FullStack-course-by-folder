@@ -1,0 +1,21 @@
+$ node scripts/run-nest-example.mjs examples/5.5/interceptors.mts
+GET /orders/list -> 200 {"data":{"total":3}}
+  recorded:
+  before Orders.list
+  map got {"total":3}
+  after Orders.list, timed true
+GET /orders/slow -> 503 {"error":{"code":"TIMEOUT"}}
+  handler finished after the answer: true
+GET /orders/flaky -> 200 ok after 3 calls
+  handler calls: 3
+GET /orders/total -> 200 {"total":0,"stale":true}
+  handler ran: false
+GET /orders/res -> 200 {"own":true}
+  recorded:
+  map got undefined
+GET /orders/pass -> 200 {"data":{"own":false}}
+  recorded:
+  map got {"own":false}
+GET /orders/page?n=x -> 400 {"message":"n","error":"Bad Request","statusCode":400}
+  recorded:
+  error path saw BadRequestException
