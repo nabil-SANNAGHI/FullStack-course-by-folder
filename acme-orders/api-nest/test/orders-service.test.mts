@@ -2,10 +2,12 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { createInterface } from "node:readline";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
 import { Injectable } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
+import { decodeCursor } from "../../server/src/codec/cursor.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
 import { CoreModule } from "../src/core/core.module.mts";
 import { OrdersModule } from "../src/orders/orders.module.mts";
@@ -19,8 +21,8 @@ interface Setup {
   readonly store?: OrderStore; // given: StoreModule borrows it; absent: it owns one
 }
 
-// A consumer, as a controller will be (Chapter 5.4): it can inject OrdersService only
-// if OrdersModule exports it.
+// A consumer outside OrdersModule (its own controller reaches the service from inside):
+// it can inject OrdersService only if OrdersModule exports it.
 @Injectable()
 class Consumer {
   readonly service: OrdersService;
@@ -45,19 +47,11 @@ async function build(t: TestContext, setup: Setup) {
   return { moduleRef, rows, service: moduleRef.get(Consumer).service };
 }
 
-test("a valid order is stored and found", async (t) => {
-  const { service } = await build(t, { dir: await tempDir(t) });
-  assert.deepEqual(await service.place(order("PO-1")), { ok: true, ref: "PO-1" });
-  assert.deepEqual(service.find("PO-1"), order("PO-1"));
-});
-
-test("an invalid order returns the core's message and stores nothing", async (t) => {
+test("a validated order is stored and found", async (t) => {
   const { moduleRef, service } = await build(t, { dir: await tempDir(t) });
-  const result = await service.place({ ref: "PO-2" });
-  assert.equal(result.ok, false);
-  assert.match(result.ok ? "" : result.message, /^supplier row is invalid: /);
-  assert.equal(moduleRef.get<OrderStore>(ORDER_STORE).size, 0);
-  assert.equal(service.find("PO-2"), undefined);
+  await service.place(order("PO-1"));
+  assert.deepEqual(service.find("PO-1"), order("PO-1"));
+  assert.equal(moduleRef.get<OrderStore>(ORDER_STORE).size, 1);
 });
 
 test("find of an unknown ref is undefined", async (t) => {
@@ -65,10 +59,9 @@ test("find of an unknown ref is undefined", async (t) => {
   assert.equal(service.find("nope"), undefined);
 });
 
-test("one order placed row per order, with the ref", async (t) => {
+test("one order placed row per placed order, with the ref", async (t) => {
   const { rows, service } = await build(t, { dir: await tempDir(t) });
   await service.place(order("PO-3"));
-  await service.place({ ref: "bad" });
   await service.place(order("PO-4"));
   assert.deepEqual(rows.map((r) => [r["msg"], r["ref"], r["app"]]), [
     ["order placed", "PO-3", "api-nest"],
@@ -89,4 +82,28 @@ test("a borrowed store never touches the disk", async (t) => {
   await service.place(order("PO-6"));
   assert.equal(service.find("PO-6")?.ref, "PO-6");
   assert.equal(existsSync(dir), false);
+});
+
+test("list pages the log by cursor and the last page has no next", async (t) => {
+  const { service } = await build(t, { dir: await tempDir(t) });
+  for (const ref of ["PO-7", "PO-8", "PO-9"]) await service.place(order(ref));
+  const first = await service.list({ limit: 2 });
+  assert.deepEqual(first.items.map((o) => o.ref), ["PO-7", "PO-8"]);
+  assert.ok(first.next !== undefined);
+  const cursor = decodeCursor(first.next);
+  const second = await service.list({ limit: 2, cursor });
+  assert.deepEqual(second.items.map((o) => o.ref), ["PO-9"]);
+  assert.equal(second.next, undefined);
+});
+
+test("exportLines streams the log, one JSON line per put", async (t) => {
+  const { service } = await build(t, { dir: await tempDir(t) });
+  await service.place(order("PO-10"));
+  await service.place(order("PO-11"));
+  const lines: string[] = [];
+  for await (const line of createInterface({ input: service.exportLines() })) {
+    lines.push(line);
+  }
+  assert.deepEqual(lines.map((l) => (JSON.parse(l) as { ref: string }).ref),
+    ["PO-10", "PO-11"]);
 });

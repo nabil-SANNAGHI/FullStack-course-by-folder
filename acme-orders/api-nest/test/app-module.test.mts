@@ -5,7 +5,6 @@ import type { TestContext } from "node:test";
 import "reflect-metadata";
 import { Test } from "@nestjs/testing";
 import { AppModule } from "../src/app.module.mts";
-import { OrderParser } from "../src/orders/order-parser.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
 import { ORDER_STORE } from "../src/tokens.mts";
 import { TOKEN, tempDir } from "./helpers.mts";
@@ -39,5 +38,5 @@ test("the store is not in the root module: strict get fails", async (t) => {
 
 test("the build kept the constructor metadata", () => {
   const types: unknown = Reflect.getMetadata("design:paramtypes", OrdersService);
-  assert.deepEqual(types, [Object, Object, OrderParser]);
+  assert.deepEqual(types, [Object, Object, Object]);
 });

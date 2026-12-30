@@ -1,0 +1,27 @@
+$ cd acme-orders && find api-nest -path api-nest/dist -prune -o -type f -print | sort
+api-nest/bin/serve-nest.mts
+api-nest/src/app.module.mts
+api-nest/src/core/core.module.mts
+api-nest/src/health/health.controller.mts
+api-nest/src/health/health.module.mts
+api-nest/src/nest-host.mts
+api-nest/src/orders/orders.controller.mts
+api-nest/src/orders/orders.dto.mts
+api-nest/src/orders/orders.module.mts
+api-nest/src/orders/orders.service.mts
+api-nest/src/startup/startup-log.service.mts
+api-nest/src/store/store.module.mts
+api-nest/src/tokens.mts
+api-nest/test/app-module.test.mts
+api-nest/test/binding.test.mts
+api-nest/test/core-module.test.mts
+api-nest/test/helpers.mts
+api-nest/test/lifecycle.test.mts
+api-nest/test/nest-host.test.mts
+api-nest/test/orders-controller.test.mts
+api-nest/test/orders-service.test.mts
+api-nest/test/scopes.test.mts
+api-nest/test/serve-nest.test.mts
+api-nest/test/store-module.test.mts
+api-nest/tsconfig.build.json
+api-nest/tsconfig.json

@@ -1,0 +1,36 @@
+$ sed -i "s/, pipes: \[coded(\"INVALID_ORDER\")\]//" \
+    api-nest/src/orders/orders.controller.mts
+INVALID_ORDER left in the file: 0
+$ npx tsc -p api-nest --noEmit; echo $?
+0
+$ npm run build:nest && node --test api-nest/dist/api-nest/test/binding.test.mjs
+build exit: 0
+✖ every parameter with a schema also has a pipe
+✔ the build kept the controller's constructor metadata
+✔ no fixed route is declared after a :param route
+ℹ tests 3
+ℹ pass 2
+ℹ fail 1
+✖ failing tests:
+✖ every parameter with a schema also has a pipe
+  + actual - expected
+  + [
+  +   'create 3:0'
+  + ]
+  - []
+$ node --test api-nest/dist/api-nest/test/orders-controller.test.mjs
+✔ POST stores the order: 201, Location and { ref }
+✔ a ref with a slash is encoded in Location and found again
+✖ an invalid body is 400 INVALID_ORDER and nothing is stored
+✖ a key the schema does not know is stripped
+✔ GET :ref answers the stored order
+✔ an unknown ref is 404 NOT_FOUND
+✔ list: the default limit is 20 and the cursor gives the rest
+✔ an invalid query is 400 INVALID_QUERY
+ℹ tests 8
+ℹ pass 6
+ℹ fail 2
+✖ failing tests:
+✖ an invalid body is 400 INVALID_ORDER and nothing is stored
+✖ a key the schema does not know is stripped
+the live controller is unchanged: yes

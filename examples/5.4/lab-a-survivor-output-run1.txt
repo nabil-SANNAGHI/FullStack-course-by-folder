@@ -1,0 +1,51 @@
+$ bash examples/5.4/probe-lab-a-survivors.sh
+unmutated:
+  bad fields: 400 limit; cursor
+  put rejects: 500 unhandled rejections 0
+  GET a lower-case ref: 200
+  POST valid: 201 content-length,content-type,etag,location,x-powered-by body:ref
+  POST again: 201 content-length,content-type,etag,location,x-powered-by body:ref
+  POST invalid: 400 content-length,content-type,etag,x-powered-by body:error
+  create metadata: path="/" method=1 __httpCode__=201
+  OrdersService __injectable__: true
+  OrdersController __injectable__: undefined
+  OrdersService keys: orders,logger plain true
+  OrdersController keys: orders plain true
+unmutated typecheck exit: 0
+== g1 orders.controller.mts:25 statement deleted: readonly orders: OrdersService; => (dele
+  typecheck exit 2: 4 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== g7 orders.controller.mts:37 await: await  => (deleted)
+  typecheck exit 0
+  original: put rejects: 500 unhandled rejections 0
+  mutant:   put rejects: 201 unhandled rejections 1
+== g14 orders.service.mts:24 statement deleted: readonly orders: OrderService; => (deleted
+  typecheck exit 2: 5 error(s): error TS2339: Property 'orders' does not exist o
+  original: OrdersService keys: orders,logger plain true
+  mutant:   OrdersService keys: logger,orders plain true
+== g15 orders.service.mts:25 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== m13 orders.controller.mts:20 factory: .join("; ") => .join(", ")
+  typecheck exit 0
+  original: bad fields: 400 limit; cursor
+  mutant:   bad fields: 400 limit, cursor
+== m14 orders.controller.mts:20 factory: issues.map((issue) => issue.message) => issues.sl
+  typecheck exit 0
+  original: bad fields: 400 limit; cursor
+  mutant:   bad fields: 400 limit
+== m15 orders.controller.mts:32 status: @HttpCode(HttpStatus.CREATED) => (deleted)
+  typecheck exit 2: 2 error(s): error TS6133: 'HttpCode' is declared but its val
+  original: create metadata: path="/" method=1 __httpCode__=201
+  mutant:   create metadata: path="/" method=1 __httpCode__=undefined
+== m17 orders.controller.mts:31 decorator order: @Post()   @HttpCode(HttpStatus.CREATED) =
+  typecheck exit 0
+  no observation differs
+== m36 orders.controller.mts:51 find forwarding: this.orders.find(ref) => this.orders.find
+  typecheck exit 0
+  original: GET a lower-case ref: 200
+  mutant:   GET a lower-case ref: 404
+== m38 orders.service.mts:22 decorator: @Injectable() => (deleted)
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: OrdersService __injectable__: true
+  mutant:   OrdersService __injectable__: undefined

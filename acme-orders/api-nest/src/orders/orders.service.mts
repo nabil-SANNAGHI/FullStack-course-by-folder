@@ -1,43 +1,53 @@
 // file: acme-orders/api-nest/src/orders/orders.service.mts
-// What the order feature does: no HTTP, no file. The store and the logger are
-// interfaces, so they are injected by token; OrderParser is a class, so it is injected
-// by type, and its place in the parameter list is what `design:paramtypes` records.
+// What the order feature does: no HTTP. The core service of api-express does the work
+// (find, list with its cursor, the export); this class injects its store and logger by
+// token and logs a placed order. It takes an order a pipe has already validated, so
+// OrderParser is gone. The log is read from DATA_DIR, as startApp reads it.
+import { createReadStream } from "node:fs";
+import path from "node:path";
 import { Inject, Injectable } from "@nestjs/common";
 import type { SupplierOrder } from "acme-orders";
-import type { OrderStore } from "../../../server/src/store/file-store.mts";
+import { storeRepository } from "../../../api-express/src/orders/repository.mts";
+import { createOrderService } from "../../../api-express/src/orders/service.mts";
+import type {
+  OrderPage, OrderService,
+} from "../../../api-express/src/orders/service.mts";
+import type { Config } from "../../../server/src/config.mts";
 import type { Logger } from "../../../server/src/log/logger.mts";
-import { LOGGER, ORDER_STORE } from "../tokens.mts";
-import { OrderParser } from "./order-parser.mts";
-
-export type PlaceResult =
-  | { readonly ok: true; readonly ref: string }
-  | { readonly ok: false; readonly message: string };
+import { LOG_NAME } from "../../../server/src/store/file-store.mts";
+import type { OrderStore } from "../../../server/src/store/file-store.mts";
+import { CONFIG, LOGGER, ORDER_STORE } from "../tokens.mts";
+import type { ListQueryDto } from "./orders.dto.mts";
 
 @Injectable()
 export class OrdersService {
-  readonly store: OrderStore;
+  readonly orders: OrderService;
   readonly logger: Logger;
-  readonly parser: OrderParser;
 
   constructor(
     @Inject(ORDER_STORE) store: OrderStore,
     @Inject(LOGGER) logger: Logger,
-    parser: OrderParser,
+    @Inject(CONFIG) config: Config,
   ) {
-    this.store = store;
+    const lines = () => createReadStream(path.join(config.DATA_DIR, LOG_NAME));
+    this.orders = createOrderService(storeRepository(store, lines));
     this.logger = logger;
-    this.parser = parser;
   }
 
-  async place(raw: unknown): Promise<PlaceResult> {
-    const parsed = this.parser.parse(raw);
-    if (!parsed.ok) return { ok: false, message: parsed.error.message };
-    await this.store.put(parsed.value);
-    this.logger.info("order placed", { ref: parsed.value.ref });
-    return { ok: true, ref: parsed.value.ref };
+  async place(order: SupplierOrder): Promise<void> {
+    await this.orders.place(order);
+    this.logger.info("order placed", { ref: order.ref });
   }
 
   find(ref: string): SupplierOrder | undefined {
-    return this.store.get(ref);
+    return this.orders.find(ref);
+  }
+
+  list(query: ListQueryDto): Promise<OrderPage> {
+    return this.orders.list(query);
+  }
+
+  exportLines(): ReturnType<OrderService["exportLines"]> {
+    return this.orders.exportLines();
   }
 }

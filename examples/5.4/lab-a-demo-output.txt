@@ -1,0 +1,28 @@
+$ bash examples/5.4/lab-a-demo.sh
+== normal (LOG_LEVEL=info)
+POST valid order       201 {"ref":"PO-1"}
+  Location: /orders/PO-2
+POST invalid order     400 {"error":{"code":"INVALID_ORDER","message":"supplier row is in
+GET /orders/PO-1       200 {"ref":"PO-1","tenantId":"t1","currency":"EUR","lines":[{"sku"
+GET /orders/PO-3       404 {"error":{"code":"NOT_FOUND"}}
+GET /orders?limit=1    200 refs PO-1, next cursor yes
+  with its cursor      200 refs PO-2, next cursor no
+GET /orders?limit=0    400 {"error":{"code":"INVALID_QUERY","message":"Too small: expecte
+  log {"level":"info","msg":"order placed","app":"api-nest","ref":"PO-1"}
+  log {"level":"info","msg":"order placed","app":"api-nest","ref":"PO-2"}
+  lines in the store's log: 2
+== quiet (LOG_LEVEL=warn)
+POST valid order       201 {"ref":"PO-1"}
+  Location: /orders/PO-2
+POST invalid order     400 {"error":{"code":"INVALID_ORDER","message":"supplier row is in
+GET /orders/PO-1       200 {"ref":"PO-1","tenantId":"t1","currency":"EUR","lines":[{"sku"
+GET /orders/PO-3       404 {"error":{"code":"NOT_FOUND"}}
+GET /orders?limit=1    200 refs PO-1, next cursor yes
+  with its cursor      200 refs PO-2, next cursor no
+GET /orders?limit=0    400 {"error":{"code":"INVALID_QUERY","message":"Too small: expecte
+  lines in the store's log: 2
+== bad token (too short)
+  ended
+  invalid configuration: API_TOKEN
+  data folder made: no
+ports after: 000 000 000 (000: nothing listens)

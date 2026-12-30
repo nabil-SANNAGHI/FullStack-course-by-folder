@@ -22,11 +22,11 @@ Next.js 16 app (web-next/, Part 03).
   - `api-express/src/orders` is the order feature: `repository`, `service`, `controller`, `router` and `schemas`, one layer per file.
   - `api-express/src/health` is `GET /health`, outside the API prefix.
   - `api-express/src/create-app.mts` is the composition root, `createApp(deps)`; `app.mts` adapts the Part 04 options to it.
-- `api-nest/` holds the order API as NestJS modules (Chapter 5.3): `npm run dev:nest` builds it and runs `api-nest/bin/serve-nest.mts`, the Section 4.11.12 entry point with Nest as the server (one route, `GET /health`). `npm run build:nest` compiles it with `tsc` into `api-nest/dist`; `npm run test:nest` builds and runs the compiled tests, `npm test` ends with it and `npm run typecheck` covers it.
+- `api-nest/` holds the order API as NestJS modules (Chapter 5.3): `npm run dev:nest` builds it and runs `api-nest/bin/serve-nest.mts`, the Section 4.11.12 entry point with Nest as the server (`GET /health` and, from Chapter 5.4, the order routes). `npm run build:nest` compiles it with `tsc` into `api-nest/dist`; `npm run test:nest` builds and runs the compiled tests, `npm test` ends with it and `npm run typecheck` covers it.
   - `api-nest/src/core` is `CoreModule.forRoot({ env, logger? })`: `CONFIG` and `LOGGER`, global, with the environment passed in.
   - `api-nest/src/store` is `StoreModule.forRoot()`, which owns the order store, or `forRoot({ store })`, which borrows one it never closes.
-  - `api-nest/src/orders` is the order feature (`OrderParser`, `OrdersService`); it imports nothing.
-  - `api-nest/src/health` is `HealthController`, the only route.
+  - `api-nest/src/orders` is the order feature; it imports nothing: `OrdersController` (`POST /orders`, `GET /orders` with a cursor, `GET /orders/:ref`; each validated parameter names a schema and a pipe), `OrdersService` (the core service of `api-express`) and `orders.dto.mts`, which re-exports `api-express`'s schemas (Chapter 5.4, Lab A).
+  - `api-nest/src/health` is `HealthController`, `GET /health`.
   - `api-nest/src/startup` is `StartupLog`, two lifecycle hooks.
   - `api-nest/src/nest-host.mts` is `createNestHost(env)`: the `createServer` that `startApp` takes, and a `close()` for its extra step.
   - `api-nest/src/app.module.mts` is `AppModule.register({ env, logger?, store? })`.
