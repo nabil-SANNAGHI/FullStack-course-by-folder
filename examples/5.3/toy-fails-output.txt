@@ -1,0 +1,3 @@
+$ node examples/5.3/broken/toy-fails.mts
+no provider for Billing -> Ledger -> Clock
+circular dependency: A -> B -> A

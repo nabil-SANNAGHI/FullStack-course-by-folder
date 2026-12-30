@@ -1,0 +1,3 @@
+$ node examples/5.3/by-hand.mts
+built: Clock Prices Ledger Billing Orders
+one ledger: true

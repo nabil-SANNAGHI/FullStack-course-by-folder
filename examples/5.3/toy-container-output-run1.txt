@@ -1,0 +1,5 @@
+$ node examples/5.3/toy-container.mts
+built before resolve: 0
+built: Prices Clock Ledger Billing Orders
+one ledger: true
+built after a second resolve: 5
