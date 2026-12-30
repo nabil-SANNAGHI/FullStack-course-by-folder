@@ -5,7 +5,8 @@
 // HEAD and OPTIONS are not here: the two servers still answer them differently
 // (Section 5.2.11 prints the differences). The cases that follow the two-server errors
 // (an unknown path, strict paths, the request id) were added in Section 5.1.12, and
-// the list cases run only where `features.list` says the server has the list.
+// the list cases run only where `features.list` says the server has the list, and the
+// cases that need the request pipeline run unless `features.pipeline` is false.
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import net from "node:net";
@@ -23,9 +24,12 @@ export type StartApi = (scenario?: Scenario) => Promise<RunningApi>;
 
 export interface ApiFeatures {
   readonly list?: boolean; // GET /orders pages through the orders (Section 5.2.11)
+  // false: the app has no request pipeline yet, so the cases that need one are
+  // skipped, each with its reason (Section 5.4.12). Absent: every case runs.
+  readonly pipeline?: boolean;
 }
 
-const limit = { timeout: 30_000 };
+const always = { timeout: 30_000 };
 
 const order = (ref: string) => ({
   ref,
@@ -49,13 +53,20 @@ export function describeOrderApi(
   start: StartApi,
   features: ApiFeatures = {},
 ): void {
+  // `limit` is the option of every case that needs the request pipeline of Chapter 5.5
+  // (the Allow header, the error shape, the request id, the failures of the path and
+  // the body): the same timeout, and a skip when the app has no pipeline.
+  const limit = features.pipeline === false
+    ? { ...always, skip: "needs the request pipeline (Chapter 5.5)" }
+    : always;
+
   async function api(t: TestContext, scenario?: Scenario): Promise<string> {
     const running = await start(scenario);
     t.after(() => running.close());
     return running.url;
   }
 
-  test(`${name}: GET /health is 200 {"status":"ok"}`, limit, async (t) => {
+  test(`${name}: GET /health is 200 {"status":"ok"}`, always, async (t) => {
     const res = await fetch(`${await api(t)}/health`);
     assert.equal(res.status, 200);
     assert.ok(res.headers.get("content-type")?.startsWith("application/json"));
@@ -64,14 +75,14 @@ export function describeOrderApi(
     assert.equal(res.headers.get("x-powered-by"), null);
   });
 
-  test(`${name}: POST /orders is 201 with Location and { ref }`, limit, async (t) => {
+  test(`${name}: POST /orders is 201 with Location and { ref }`, always, async (t) => {
     const res = await post(await api(t), order("PO-1"));
     assert.equal(res.status, 201);
     assert.equal(res.headers.get("location"), "/orders/PO-1");
     assert.deepEqual(await res.json(), { ref: "PO-1" });
   });
 
-  test(`${name}: POST then GET returns the stored order`, limit, async (t) => {
+  test(`${name}: POST then GET returns the stored order`, always, async (t) => {
     const url = await api(t);
     await post(url, order("PO-2"));
     const res = await fetch(`${url}/orders/PO-2`);
@@ -82,19 +93,19 @@ export function describeOrderApi(
     assert.equal(stored.currency, "EUR");
   });
 
-  test(`${name}: an invalid order is 400 INVALID_ORDER`, limit, async (t) => {
+  test(`${name}: an invalid order is 400 INVALID_ORDER`, always, async (t) => {
     const res = await post(await api(t), { ref: "PO-3" });
     assert.equal(res.status, 400);
     assert.equal(await codeOf(res), "INVALID_ORDER");
   });
 
-  test(`${name}: an unknown ref is 404 NOT_FOUND`, limit, async (t) => {
+  test(`${name}: an unknown ref is 404 NOT_FOUND`, always, async (t) => {
     const res = await fetch(`${await api(t)}/orders/PO-404`);
     assert.equal(res.status, 404);
     assert.equal(await codeOf(res), "NOT_FOUND");
   });
 
-  test(`${name}: a ref with %2F round-trips`, limit, async (t) => {
+  test(`${name}: a ref with %2F round-trips`, always, async (t) => {
     const url = await api(t);
     const created = await post(url, order("A/B"));
     assert.equal(created.headers.get("location"), "/orders/A%2FB");
@@ -103,7 +114,7 @@ export function describeOrderApi(
     assert.equal(((await res.json()) as { ref: string }).ref, "A/B");
   });
 
-  test(`${name}: GET /orders/export is NDJSON of every order`, limit, async (t) => {
+  test(`${name}: GET /orders/export is NDJSON of every order`, always, async (t) => {
     const url = await api(t);
     await post(url, order("PO-4"));
     await post(url, order("PO-5"));
@@ -179,7 +190,7 @@ export function describeOrderApi(
     assert.equal(res.headers.get("location"), null);
   });
 
-  test(`${name}: a failing export ends the body, the server lives`, limit, async (t) => {
+  test(`${name}: a failing export ends the body, the server lives`, always, async (t) => {
     const url = await api(t, "failing-export");
     const res = await fetch(`${url}/orders/export`);
     assert.equal(res.status, 200); // the status line left before the failure
@@ -204,7 +215,7 @@ export function describeOrderApi(
     };
     const refs = (p: Page): string[] => p.items.map((o) => o.ref);
 
-    test(`${name}: GET /orders pages in order, an update keeps its place`, limit,
+    test(`${name}: GET /orders pages in order, an update keeps its place`, always,
       async (t) => {
         const url = await api(t);
         for (const n of [1, 2, 3, 4, 5]) await post(url, order(`PO-${n}`));
@@ -219,7 +230,7 @@ export function describeOrderApi(
         assert.equal(three.next, undefined); // the last page has no cursor
       });
 
-    test(`${name}: a bad limit or cursor is 400 INVALID_QUERY`, limit, async (t) => {
+    test(`${name}: a bad limit or cursor is 400 INVALID_QUERY`, always, async (t) => {
       const url = await api(t);
       const bad = ["limit=0", "limit=abc", "limit=0x10", "limit=1e2", "limit=101",
         "limit=1&limit=2", "cursor=%%%", "cursor=AAAA"];
@@ -230,7 +241,7 @@ export function describeOrderApi(
       }
     });
 
-    test(`${name}: a page has at most 20 orders by default`, limit, async (t) => {
+    test(`${name}: a page has at most 20 orders by default`, always, async (t) => {
       const url = await api(t);
       for (let n = 1; n <= 21; n++) await post(url, order(`PO-${n}`));
       const first = await page(await fetch(`${url}/orders`));

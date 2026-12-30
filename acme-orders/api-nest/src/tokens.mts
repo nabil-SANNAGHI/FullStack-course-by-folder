@@ -4,3 +4,7 @@
 export const CONFIG = Symbol("CONFIG");
 export const LOGGER = Symbol("LOGGER");
 export const ORDER_STORE = Symbol("ORDER_STORE");
+// A function that returns the order log as a Readable: one NDJSON line per put. The
+// owning StoreModule reads the file of DATA_DIR; a borrowed store brings its own
+// (Section 5.4.12).
+export const EXPORT_LINES = Symbol("EXPORT_LINES");

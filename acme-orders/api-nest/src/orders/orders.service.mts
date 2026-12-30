@@ -2,9 +2,8 @@
 // What the order feature does: no HTTP. The core service of api-express does the work
 // (find, list with its cursor, the export); this class injects its store and logger by
 // token and logs a placed order. It takes an order a pipe has already validated, so
-// OrderParser is gone. The log is read from DATA_DIR, as startApp reads it.
-import { createReadStream } from "node:fs";
-import path from "node:path";
+// OrderParser is gone. The log comes from the EXPORT_LINES provider of StoreModule
+// (Section 5.4.12), which also serves a borrowed store.
 import { Inject, Injectable } from "@nestjs/common";
 import type { SupplierOrder } from "acme-orders";
 import { storeRepository } from "../../../api-express/src/orders/repository.mts";
@@ -12,11 +11,10 @@ import { createOrderService } from "../../../api-express/src/orders/service.mts"
 import type {
   OrderPage, OrderService,
 } from "../../../api-express/src/orders/service.mts";
-import type { Config } from "../../../server/src/config.mts";
 import type { Logger } from "../../../server/src/log/logger.mts";
-import { LOG_NAME } from "../../../server/src/store/file-store.mts";
 import type { OrderStore } from "../../../server/src/store/file-store.mts";
-import { CONFIG, LOGGER, ORDER_STORE } from "../tokens.mts";
+import type { ExportLines } from "../store/store.module.mts";
+import { EXPORT_LINES, LOGGER, ORDER_STORE } from "../tokens.mts";
 import type { ListQueryDto } from "./orders.dto.mts";
 
 @Injectable()
@@ -27,9 +25,8 @@ export class OrdersService {
   constructor(
     @Inject(ORDER_STORE) store: OrderStore,
     @Inject(LOGGER) logger: Logger,
-    @Inject(CONFIG) config: Config,
+    @Inject(EXPORT_LINES) lines: ExportLines,
   ) {
-    const lines = () => createReadStream(path.join(config.DATA_DIR, LOG_NAME));
     this.orders = createOrderService(storeRepository(store, lines));
     this.logger = logger;
   }

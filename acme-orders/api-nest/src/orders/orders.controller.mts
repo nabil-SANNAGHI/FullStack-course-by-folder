@@ -2,10 +2,11 @@
 // The edge of the order feature in Nest: routes, parameters and status codes, no
 // business rule. Each body or query parameter names its schema and its pipe: the
 // schema option alone validates nothing, and `coded` gives the contract's error shape,
-// `{ error: { code, message } }`, one pipe per place (Section 5.4.7).
+// `{ error: { code, message } }`, one pipe per place (Section 5.4.7). The export is a
+// StreamableFile (Section 5.4.5).
 import {
   BadRequestException, Body, Controller, Get, HttpCode, HttpStatus, NotFoundException,
-  Param, Post, Query, Res, StandardSchemaValidationPipe,
+  Param, Post, Query, Res, StandardSchemaValidationPipe, StreamableFile,
 } from "@nestjs/common";
 import type { SupplierOrder } from "acme-orders";
 import type { Response } from "express";
@@ -44,6 +45,14 @@ export class OrdersController {
     @Query({ schema: listQuery, pipes: [coded("INVALID_QUERY")] }) query: ListQueryDto,
   ): Promise<OrderPage> {
     return this.orders.list(query);
+  }
+
+  // Declared before ":ref": "export" would otherwise be read as a ref (Section 5.4.2).
+  @Get("export")
+  exportAll(): StreamableFile {
+    return new StreamableFile(this.orders.exportLines(), {
+      type: "application/x-ndjson",
+    });
   }
 
   @Get(":ref")

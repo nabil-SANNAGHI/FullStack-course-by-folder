@@ -1,0 +1,13 @@
+$ cd acme-orders && git diff --name-status a9aa099 -- . ":!api-nest/dist" | sort -k2
+M	acme-orders/README.md
+M	acme-orders/api-contract/order-api.suite.mts
+M	acme-orders/api-nest/src/app.module.mts
+M	acme-orders/api-nest/src/nest-host.mts
+M	acme-orders/api-nest/src/orders/orders.controller.mts
+M	acme-orders/api-nest/src/orders/orders.service.mts
+M	acme-orders/api-nest/src/store/store.module.mts
+M	acme-orders/api-nest/src/tokens.mts
+M	acme-orders/api-nest/test/app-module.test.mts
+A	acme-orders/api-nest/test/contract.test.mts
+A	acme-orders/api-nest/test/host-settings.test.mts
+A	acme-orders/api-nest/test/store-exports.test.mts

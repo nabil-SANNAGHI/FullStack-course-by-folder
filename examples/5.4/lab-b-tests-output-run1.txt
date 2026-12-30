@@ -1,0 +1,50 @@
+$ cd acme-orders && node --enable-source-maps --test \
+    api-nest/dist/api-nest/test/{store-exports,host-settings,contract}.test.mjs
+    # output folded with fold -s -w 88 to meet the 90-column rule
+✔ Nest app: GET /health is 200 {"status":"ok"}
+✔ Nest app: POST /orders is 201 with Location and { ref }
+✔ Nest app: POST then GET returns the stored order
+✔ Nest app: an invalid order is 400 INVALID_ORDER
+✔ Nest app: an unknown ref is 404 NOT_FOUND
+✔ Nest app: a ref with %2F round-trips
+✔ Nest app: GET /orders/export is NDJSON of every order
+﹣ Nest app: DELETE /orders is 405 with Allow GET, POST # needs the request pipeline 
+(Chapter 5.5)
+﹣ Nest app: POST /health is 405 with Allow GET # needs the request pipeline (Chapter 
+5.5)
+﹣ Nest app: POST /orders/PO-1 is 405 with Allow GET # needs the request pipeline 
+(Chapter 5.5)
+﹣ Nest app: POST /orders/export is 405 with Allow GET # needs the request pipeline 
+(Chapter 5.5)
+﹣ Nest app: a body that is not JSON is 400 BAD_JSON # needs the request pipeline 
+(Chapter 5.5)
+﹣ Nest app: a body over the limit is 413 BODY_TOO_LARGE # needs the request pipeline 
+(Chapter 5.5)
+﹣ Nest app: a declared length over the limit is answered at once # needs the request 
+pipeline (Chapter 5.5)
+﹣ Nest app: a bad %-escape in the path is 400 BAD_URL # needs the request pipeline 
+(Chapter 5.5)
+﹣ Nest app: a failing store is 500 INTERNAL with no message # needs the request 
+pipeline (Chapter 5.5)
+✔ Nest app: a failing export ends the body, the server lives
+✔ Nest app: GET /orders pages in order, an update keeps its place
+✔ Nest app: a bad limit or cursor is 400 INVALID_QUERY
+✔ Nest app: a page has at most 20 orders by default
+﹣ Nest app: an unknown path is 404 NOT_FOUND # needs the request pipeline (Chapter 
+5.5)
+﹣ Nest app: a trailing slash or another case is 404 # needs the request pipeline 
+(Chapter 5.5)
+﹣ Nest app: a safe x-request-id is echoed # needs the request pipeline (Chapter 5.5)
+﹣ Nest app: an unsafe or missing x-request-id becomes a UUID # needs the request 
+pipeline (Chapter 5.5)
+✔ the export streams the orders as NDJSON, ahead of :ref
+✔ the default body limit is 1 MiB: one byte more is 413
+✔ the path is case and slash sensitive; a ref's case is data
+✔ x-powered-by and etag are not sent, not even on a 500
+✔ bodyLimit from the options is applied, at its boundary
+✔ owning: EXPORT_LINES reads the log of DATA_DIR, one line per put
+✔ borrowed: the given function is the export, and no function fails late
+ℹ tests 31
+ℹ pass 18
+ℹ fail 0
+ℹ skipped 13

@@ -17,19 +17,19 @@ Next.js 16 app (web-next/, Part 03).
 - `npm run bench` runs the price-list cache benchmark (src/perf/; not part of npm test).
 - `server/` holds the Node.js service built in Part 04: `npm test` and
   `npm run typecheck` cover it.
-- `api-express/` holds the order API as an Express 5 app (Chapter 5.1): `npm run dev:express` runs `api-express/bin/serve-express.mts`, the Section 4.11.12 entry point with the Express server (one process, probes and drain unchanged); `api-contract/` holds the suite that this app and the Part 04 server both pass. `npm test` and `npm run typecheck` cover both.
+- `api-express/` holds the order API as an Express 5 app (Chapter 5.1): `npm run dev:express` runs `api-express/bin/serve-express.mts`, the Section 4.11.12 entry point with the Express server (one process, probes and drain unchanged); `api-contract/` holds the suite that this app and the Part 04 server both pass, and that `api-nest/test/contract.test.mts` runs with `pipeline: false` (11 cases pass, 13 are skipped until Chapter 5.5). `npm test` and `npm run typecheck` cover both.
   - `api-express/src/errors` and `api-express/src/validation` (Chapter 5.2): the error layer and the Zod `validate` middleware.
   - `api-express/src/orders` is the order feature: `repository`, `service`, `controller`, `router` and `schemas`, one layer per file.
   - `api-express/src/health` is `GET /health`, outside the API prefix.
   - `api-express/src/create-app.mts` is the composition root, `createApp(deps)`; `app.mts` adapts the Part 04 options to it.
 - `api-nest/` holds the order API as NestJS modules (Chapter 5.3): `npm run dev:nest` builds it and runs `api-nest/bin/serve-nest.mts`, the Section 4.11.12 entry point with Nest as the server (`GET /health` and, from Chapter 5.4, the order routes). `npm run build:nest` compiles it with `tsc` into `api-nest/dist`; `npm run test:nest` builds and runs the compiled tests, `npm test` ends with it and `npm run typecheck` covers it.
   - `api-nest/src/core` is `CoreModule.forRoot({ env, logger? })`: `CONFIG` and `LOGGER`, global, with the environment passed in.
-  - `api-nest/src/store` is `StoreModule.forRoot()`, which owns the order store, or `forRoot({ store })`, which borrows one it never closes.
-  - `api-nest/src/orders` is the order feature; it imports nothing: `OrdersController` (`POST /orders`, `GET /orders` with a cursor, `GET /orders/:ref`; each validated parameter names a schema and a pipe), `OrdersService` (the core service of `api-express`) and `orders.dto.mts`, which re-exports `api-express`'s schemas (Chapter 5.4, Lab A).
+  - `api-nest/src/store` is `StoreModule.forRoot()`, which owns the order store, or `forRoot({ store, exportLines })`, which borrows one it never closes. Both provide `EXPORT_LINES`, the function that reads the log back as a stream (Chapter 5.4, Lab B).
+  - `api-nest/src/orders` is the order feature; it imports nothing: `OrdersController` (`POST /orders`, `GET /orders` with a cursor, `GET /orders/export` as NDJSON, `GET /orders/:ref`; each validated parameter names a schema and a pipe), `OrdersService` (the core service of `api-express`) and `orders.dto.mts`, which re-exports `api-express`'s schemas (Chapter 5.4, Lab A).
   - `api-nest/src/health` is `HealthController`, `GET /health`.
   - `api-nest/src/startup` is `StartupLog`, two lifecycle hooks.
-  - `api-nest/src/nest-host.mts` is `createNestHost(env)`: the `createServer` that `startApp` takes, and a `close()` for its extra step.
-  - `api-nest/src/app.module.mts` is `AppModule.register({ env, logger?, store? })`.
+  - `api-nest/src/nest-host.mts` is `createNestHost(env)`: the `createServer` that `startApp` takes, and a `close()` for its extra step. It hands Nest an `express()` with `x-powered-by` and `etag` off and case- and slash-sensitive routing, and sets the JSON body limit from the options.
+  - `api-nest/src/app.module.mts` is `AppModule.register({ env, logger?, store?, exportLines? })`.
 
 `src/legacy/` holds plain JavaScript with a hand-written declaration file.
 

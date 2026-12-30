@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.4/express-settings.mts
+examples/5.4/body-parser.mts(44,23): error TS2300: Duplicate identifier 'type'.
+examples/5.4/body-parser.mts(49,13): error TS2300: Duplicate identifier 'type'.
+run-nest-example: tsc exited 2

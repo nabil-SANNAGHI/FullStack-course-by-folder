@@ -3,8 +3,12 @@
 // option of Section 5.1.12. startApp opens the store, so the app BORROWS it; startApp
 // binds the port, so the app is only initialised here (hooks run, nothing listens).
 // startApp never calls app.close(): the caller adds close() as an extra step.
+// The Express settings (Section 5.4.12) live on an `express()` that is built here and
+// handed to the adapter: a setting made after `create` would not reach the routes.
 import type { INestApplication } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import { ExpressAdapter } from "@nestjs/platform-express";
+import express from "express";
 import type { Server } from "node:http";
 import type { OrderServerOptions } from "../../server/src/http/http-server.mts";
 import { AppModule } from "./app.module.mts";
@@ -19,10 +23,16 @@ export function createNestHost(env: Env): NestHost {
   let app: INestApplication | undefined;
   return {
     async createServer(options) {
-      const { logger, store } = options;
-      const root = AppModule.register({ env, logger, store });
-      const quiet = { logger: false, abortOnError: false } as const;
-      const created = await NestFactory.create(root, quiet);
+      const { logger, store, exportLines, bodyLimit = 1_048_576 } = options;
+      const root = AppModule.register({ env, logger, store, exportLines });
+      const settings = express();
+      settings.disable("x-powered-by");
+      settings.set("etag", false);
+      settings.enable("case sensitive routing");
+      settings.enable("strict routing");
+      const quiet = { logger: false, abortOnError: false, bodyParser: false } as const;
+      const created = await NestFactory.create(root, new ExpressAdapter(settings), quiet);
+      created.useBodyParser("json", { limit: bodyLimit }); // before init(): the body
       await created.init();
       app = created;
       const server: Server = created.getHttpAdapter().getHttpServer();

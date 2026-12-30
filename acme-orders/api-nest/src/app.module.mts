@@ -11,22 +11,24 @@ import { HealthModule } from "./health/health.module.mts";
 import { OrdersModule } from "./orders/orders.module.mts";
 import { StartupLog } from "./startup/startup-log.service.mts";
 import { StoreModule } from "./store/store.module.mts";
+import type { ExportLines } from "./store/store.module.mts";
 
 export interface AppOptions {
   readonly env: Env;
   readonly logger?: Logger;
   readonly store?: OrderStore; // borrowed: the host closes it
+  readonly exportLines?: ExportLines; // how the host reads that store's log back
 }
 
 @Module({})
 export class AppModule {
   static register(options: AppOptions): DynamicModule {
-    const { env, logger, store } = options;
+    const { env, logger, store, exportLines } = options;
     return {
       module: AppModule,
       imports: [
         CoreModule.forRoot({ env, logger }),
-        StoreModule.forRoot({ store }),
+        StoreModule.forRoot({ store, exportLines }),
         OrdersModule,
         HealthModule,
       ],

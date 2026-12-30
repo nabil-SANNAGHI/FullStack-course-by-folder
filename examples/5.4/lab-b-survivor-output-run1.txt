@@ -1,0 +1,78 @@
+$ bash examples/5.4/probe-lab-b-survivors.sh
+unmutated:
+  form-encoded body: 400 Invalid input: expected object, received
+  bad fields: 400 limit; cursor
+  POST valid: 201 content-length,content-type,location body:ref
+  POST again: 201 content-length,content-type,location body:ref
+  POST invalid: 400 content-length,content-type body:error
+  export: 200 content-type,transfer-encoding 208 bytes, 2 lines
+  export of 300: 200 31692 bytes, 300 lines
+  GET a lower-case ref: 200
+  create metadata: path="/" method=1 __httpCode__=201
+  OrdersService __injectable__: true
+  OrdersController __injectable__: undefined
+unmutated typecheck exit: 0
+== g1 orders.controller.mts:26 statement deleted: readonly orders: OrdersService; => (dele
+  typecheck exit 2: 5 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== g14 orders.service.mts:22 statement deleted: readonly orders: OrderService; => (deleted
+  typecheck exit 2: 5 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== g15 orders.service.mts:23 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g27 store.module.mts:35 statement deleted: readonly store: OrderStore; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'store' does not exist on
+  no observation differs
+== g48 nest-host.mts:33 boolean: false => true
+  typecheck exit 0
+  original: form-encoded body: 400 Invalid input: expected object, received
+  mutant:   form-encoded body: 400 currency: Invalid input: expected string
+== m6 orders.controller.mts:21 factory: .join("; ") => .join(", ")
+  typecheck exit 0
+  original: bad fields: 400 limit; cursor
+  mutant:   bad fields: 400 limit, cursor
+== m7 orders.controller.mts:21 factory: issues.map((issue) => issue.message) => issues.sli
+  typecheck exit 0
+  original: bad fields: 400 limit; cursor
+  mutant:   bad fields: 400 limit
+== m9 orders.controller.mts:33 status: @HttpCode(HttpStatus.CREATED) => (deleted)
+  typecheck exit 2: 2 error(s): error TS6133: 'HttpCode' is declared but its val
+  original: create metadata: path="/" method=1 __httpCode__=201
+  mutant:   create metadata: path="/" method=1 __httpCode__=undefined
+== m10 orders.controller.mts:32 decorator order: @Post()   @HttpCode(HttpStatus.CREATED) =
+  typecheck exit 0
+  no observation differs
+== m12 orders.service.mts:20 decorator: @Injectable() => (deleted)
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: OrdersService __injectable__: true
+  mutant:   OrdersService __injectable__: undefined
+== m13 orders.service.mts:48 export: return this.orders.exportLines(); => return this.orde
+  typecheck exit 0
+  no observation differs
+== m32 nest-host.mts:33 body parser flag: bodyParser: false => bodyParser: true
+  typecheck exit 0
+  original: form-encoded body: 400 Invalid input: expected object, received
+  mutant:   form-encoded body: 400 currency: Invalid input: expected string
+== m33 nest-host.mts:33 body parser flag: , bodyParser: false } => }
+  typecheck exit 0
+  original: form-encoded body: 400 Invalid input: expected object, received
+  mutant:   form-encoded body: 400 currency: Invalid input: expected string
+== m44 order-api.suite.mts:60 gate reason: skip: "needs the request pipeline (Chapter 5.5)
+  a test or suite file: not tried against the application
+== m48 order-api.suite.mts:69 case ungated: GET /health is 200 {"status":"ok"}`, always =>
+  a test or suite file: not tried against the application
+== m49 order-api.suite.mts:193 case ungated: a failing export ends the body, the server li
+  a test or suite file: not tried against the application
+== m50 order-api.suite.mts:117 case ungated: GET /orders/export is NDJSON of every order`,
+  a test or suite file: not tried against the application
+== m52 contract.test.mts:24 argument: { list: true, pipeline: false } => { pipeline: false
+  a test or suite file: not tried against the application
+== m54 contract.test.mts:20 cleanup: await host.close(); => (deleted)
+  a test or suite file: not tried against the application
+== m55 contract.test.mts:21 cleanup: await fixture.dispose(); => (deleted)
+  a test or suite file: not tried against the application
+== m56 contract.test.mts:18 cleanup: server.closeAllConnections(); => (deleted)
+  a test or suite file: not tried against the application
+== m57 host-settings.test.mts:91 argument: { bodyLimit: size } => { bodyLimit: size + 1 }
+  a test or suite file: not tried against the application

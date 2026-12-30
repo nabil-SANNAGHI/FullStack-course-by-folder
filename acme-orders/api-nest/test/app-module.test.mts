@@ -38,5 +38,6 @@ test("the store is not in the root module: strict get fails", async (t) => {
 
 test("the build kept the constructor metadata", () => {
   const types: unknown = Reflect.getMetadata("design:paramtypes", OrdersService);
-  assert.deepEqual(types, [Object, Object, Object]);
+  // The store and the logger are interfaces (Object); the export reader is a function.
+  assert.deepEqual(types, [Object, Object, Function]);
 });
