@@ -1,0 +1,89 @@
+$ bash examples/5.5/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 97 ℹ fail 0  processes left: 0, folders left: 0
+generated 125: skipped 18 (4 type position: no runtime effect, 4 does not parse, 10 a
+    deleted assertion cannot fail a test)
+run 107: killed by the module's own test file 90, killed only by another test file 2,
+    hung 4, survived 11
+runs that left a process or a temporary folder behind: 7 (nest-host.mts:36 killed;
+    orders.controller.mts:32 hung; order-api.suite.mts:304 hung; order-api.suite.mts:315
+    hung; order-api.suite.mts:327 hung; app.module.mts:33 killed; app.module.mts:57
+    killed)
+by class (run: killed + hung / survived):
+  allow              4    4 / 0
+  auth case          5    5 / 0
+  await              17   17 / 0
+  boolean            5    5 / 0
+  condition          10   8 / 2
+  equality           4    4 / 0
+  fallback moved before 4    4 / 0
+  fallback removed   4    3 / 1
+  guard after interceptors 1    0 / 1
+  injection          1    1 / 0
+  interceptors swapped 1    1 / 0
+  interface          1    0 / 1
+  limit              3    2 / 1
+  method             2    1 / 1
+  middleware order   1    1 / 0
+  middleware removed 3    3 / 0
+  number             18   16 / 2
+  option dropped     1    1 / 0
+  optional chain     1    1 / 0
+  parser             1    1 / 0
+  path               3    3 / 0
+  provider removed   1    1 / 0
+  route scope        1    1 / 0
+  statement deleted  15   13 / 2
+by file:
+  app.module.mts           21   15 / 6
+  health.controller.mts    3    3 / 0
+  nest-host.mts            29   29 / 0
+  order-api.suite.mts      34   32 / 2
+  orders.controller.mts    18   16 / 2
+  pipeline.module.mts      2    1 / 1
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 4; 137 would mean
+    the -k kill was needed
+survivors (11), grouped by reason (count, reason, then file:line, class, change):
+  2x same behaviour on every input tried (own keys of an instance: the constructor
+      assigns what the declaration defines); `tsc -p api-nest` rejects it (TS2339), so the
+      typecheck gate kills it, the tests do not
+    - app.module.mts:31 statement deleted: readonly bodyLimit: number; => (deleted)
+    - orders.controller.mts:22 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+  2x needs an input no test sends: createNestHost always passes bodyLimit, so the 1
+      MiB default of AppModule.register is never read; without a bodyLimit, a body of
+      1,048,576 bytes is 201 and 1,048,577 is 413, and the mutant moves that edge by one
+      (survivor probe)
+    - app.module.mts:47 number: 1_048_576 => 1048575
+    - app.module.mts:47 number: 1_048_576 => 1048577
+  1x a case that is not registered is not a failed case: the Nest run reports 24 tests
+      instead of 29 and passes, and no test counts the cases (survivor probe)
+    - order-api.suite.mts:300 condition: features.auth => false
+  1x killed only by the Part 04 and Express suites (3 failures each), which this
+      script does not run: the Nest suite passes `auth: true` anyway (survivor probe)
+    - order-api.suite.mts:300 condition: features.auth => true
+  1x needs an input no test sends: a body on DELETE /orders; with RequestMethod.ALL a
+      body that is not JSON is 400 where the app answers 405 (survivor probe)
+    - app.module.mts:43 method: RequestMethod.POST => RequestMethod.ALL
+  1x needs an input no test sends: a chunked body with no content-length;
+      declaredLength refuses every sized body first, so `express.json`'s own limit is
+      reached only by a chunked one (413, or 201 with the mutant; survivor probe)
+    - app.module.mts:42 limit: express.json({ limit: this.bodyLimit }) =>
+        express.json({ limit: 1_048_576 })
+  1x type level only: Nest calls `configure` whatever the class declares; no
+      observation differs, and the typecheck gate flags only the now-unused `NestModule`
+      import (TS6196), not the missing `implements`
+    - app.module.mts:30 interface: export class AppModule implements NestModule { =>
+        export class AppModule {
+  1x same behaviour on every input tried (POST, PUT, PATCH, DELETE, OPTIONS on
+      /orders/export): the `:ref` fallback answers the same 405 with the same Allow `GET`;
+      the two differ only if one Allow string is edited (survivor probe)
+    - orders.controller.mts:58 fallback removed: @All("export")... => (deleted)
+  1x same behaviour on every input tried: Nest runs guards before interceptors
+      whatever the order of the providers list, so only the order inside one token counts
+      (the trace `guard then logging` is the same; survivor probe)
+    - pipeline.module.mts:20 guard after interceptors: { provide: APP_GUARD,
+        useExisting: BearerGuard }, => (deleted)
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

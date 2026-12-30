@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/5.5/probe-lab-a-hang.sh
+# NOTE (Section 5.5.12): after Lab B the live tree is Lab B's, so this script no longer
+# reproduces its saved output; those files are the record of the Lab A tree.
 # The Lab A mutants that make a request hang (Section 5.5.11), shown on a running process
 # instead of in a test: the exception filter without its `handleError` call, so that a
 # refused request is never answered, and `@Res({ passthrough: false })`, so that Nest no

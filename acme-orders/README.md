@@ -17,7 +17,7 @@ Next.js 16 app (web-next/, Part 03).
 - `npm run bench` runs the price-list cache benchmark (src/perf/; not part of npm test).
 - `server/` holds the Node.js service built in Part 04: `npm test` and
   `npm run typecheck` cover it.
-- `api-express/` holds the order API as an Express 5 app (Chapter 5.1): `npm run dev:express` runs `api-express/bin/serve-express.mts`, the Section 4.11.12 entry point with the Express server (one process, probes and drain unchanged); `api-contract/` holds the suite that this app and the Part 04 server both pass, and that `api-nest/test/contract.test.mts` runs with `pipeline: false` and the stub bearer headers (11 cases pass, 13 are skipped until Lab B). `npm test` and `npm run typecheck` cover both.
+- `api-express/` holds the order API as an Express 5 app (Chapter 5.1): `npm run dev:express` runs `api-express/bin/serve-express.mts`, the Section 4.11.12 entry point with the Express server (one process, probes and drain unchanged); `api-contract/` holds the suite that this app and the Part 04 server both pass, and that `api-nest/test/contract.test.mts` also runs, in full, with the stub bearer headers and `auth: true` (29 cases: the 24 of the contract and 5 auth cases; the `pipeline` flag is gone, Section 5.5.12). `npm test` and `npm run typecheck` cover both.
   - `api-express/src/errors` and `api-express/src/validation` (Chapter 5.2): the error layer and the Zod `validate` middleware.
   - `api-express/src/orders` is the order feature: `repository`, `service`, `controller`, `router` and `schemas`, one layer per file.
   - `api-express/src/health` is `GET /health`, outside the API prefix.
@@ -28,10 +28,10 @@ Next.js 16 app (web-next/, Part 03).
   - `api-nest/src/orders` is the order feature; it imports nothing: `OrdersController` (`POST /orders`, `GET /orders` with a cursor, `GET /orders/export` as NDJSON, `GET /orders/:ref`; each validated parameter names a schema; the global `ContractPipe` checks it), `OrdersService` (the core service of `api-express`) and `orders.dto.mts`, which re-exports `api-express`'s schemas (Chapter 5.4, Lab A).
   - `api-nest/src/health` is `HealthController`, `GET /health`.
   - `api-nest/src/auth` is the Lab A stub (Section 5.5.11): `BearerGuard` (`tok-ana` staff and `tok-bo` shopper are fixtures, not credentials), `@Public()`, `@Roles()` and `@Principal()`.
-  - `api-nest/src/pipeline` is `PipelineModule`: the global guard, `LoggingInterceptor`, `TimeoutInterceptor` (`HANDLER_TIMEOUT_MS`), `ContractPipe` and `AppExceptionFilter`, which calls `handleError` of the Part 04 server. `npm run test:nest`: 90 tests, 77 pass, 13 skipped until Lab B.
+  - `api-nest/src/pipeline` is `PipelineModule`: the global guard, `LoggingInterceptor`, `TimeoutInterceptor` (`HANDLER_TIMEOUT_MS`), `ContractPipe` and `AppExceptionFilter`, which calls `handleError` of the Part 04 server. `npm run test:nest` runs the suite in full: 97 tests, all pass, none skipped (Lab B, Section 5.5.12; `pipeline-order.test.mts` records the order of the six elements).
   - `api-nest/src/startup` is `StartupLog`, two lifecycle hooks.
-  - `api-nest/src/nest-host.mts` is `createNestHost(env)`: the `createServer` that `startApp` takes, and a `close()` for its extra step. It hands Nest an `express()` with `x-powered-by` and `etag` off and case- and slash-sensitive routing, and sets the JSON body limit from the options.
-  - `api-nest/src/app.module.mts` is `AppModule.register({ env, logger?, store?, exportLines? })`.
+  - `api-nest/src/nest-host.mts` is `createNestHost(env)`: the `createServer` that `startApp` takes, and a `close()` for its extra step. It hands Nest an `express()` with `x-powered-by` and `etag` off and case- and slash-sensitive routing, switches Nest's own body parser off and passes the body limit from the options to `AppModule` (the `BODY_LIMIT` token).
+  - `api-nest/src/app.module.mts` is `AppModule.register({ env, logger?, store?, exportLines?, bodyLimit? })`; as a `NestModule` it mounts the request-id middleware on every path and `declaredLength` plus `express.json` on `POST /orders` only (Section 5.5.12). The controllers end with `@All()` fallbacks that answer 405 with `Allow`.
 
 `src/legacy/` holds plain JavaScript with a hand-written declaration file.
 

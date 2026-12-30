@@ -5,6 +5,8 @@
 // startApp never calls app.close(): the caller adds close() as an extra step.
 // The Express settings (Section 5.4.12) live on an `express()` that is built here and
 // handed to the adapter: a setting made after `create` would not reach the routes.
+// Nest's own body parser is off: AppModule mounts the JSON parser on POST /orders only
+// (Section 5.5.12), so a wrong method is a 405 before any body is read.
 import type { INestApplication } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { ExpressAdapter } from "@nestjs/platform-express";
@@ -24,7 +26,7 @@ export function createNestHost(env: Env): NestHost {
   return {
     async createServer(options) {
       const { logger, store, exportLines, bodyLimit = 1_048_576 } = options;
-      const root = AppModule.register({ env, logger, store, exportLines });
+      const root = AppModule.register({ env, logger, store, exportLines, bodyLimit });
       const settings = express();
       settings.disable("x-powered-by");
       settings.set("etag", false);
@@ -32,7 +34,6 @@ export function createNestHost(env: Env): NestHost {
       settings.enable("strict routing");
       const quiet = { logger: false, abortOnError: false, bodyParser: false } as const;
       const created = await NestFactory.create(root, new ExpressAdapter(settings), quiet);
-      created.useBodyParser("json", { limit: bodyLimit }); // before init(): the body
       await created.init();
       app = created;
       const server: Server = created.getHttpAdapter().getHttpServer();

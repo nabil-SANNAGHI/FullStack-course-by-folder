@@ -1,8 +1,11 @@
 // file: acme-orders/api-nest/src/app.module.mts
 // The root module is dynamic: whoever hosts the app passes the environment, and may
 // pass its logger and an order store it owns (Section 5.3.7).
-import { Module } from "@nestjs/common";
-import type { DynamicModule } from "@nestjs/common";
+import { Inject, Module, RequestMethod } from "@nestjs/common";
+import type { DynamicModule, MiddlewareConsumer, NestModule } from "@nestjs/common";
+import express from "express";
+import { declaredLength } from "../../api-express/src/middleware/declared-length.mts";
+import { requestContext } from "../../api-express/src/middleware/request-context.mts";
 import type { Logger } from "../../server/src/log/logger.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
 import { CoreModule } from "./core/core.module.mts";
@@ -13,18 +16,35 @@ import { PipelineModule } from "./pipeline/pipeline.module.mts";
 import { StartupLog } from "./startup/startup-log.service.mts";
 import { StoreModule } from "./store/store.module.mts";
 import type { ExportLines } from "./store/store.module.mts";
+import { BODY_LIMIT } from "./tokens.mts";
 
 export interface AppOptions {
   readonly env: Env;
   readonly logger?: Logger;
   readonly store?: OrderStore; // borrowed: the host closes it
   readonly exportLines?: ExportLines; // how the host reads that store's log back
+  readonly bodyLimit?: number; // bytes; the default is 1 MiB
 }
 
 @Module({})
-export class AppModule {
+export class AppModule implements NestModule {
+  readonly bodyLimit: number;
+
+  constructor(@Inject(BODY_LIMIT) bodyLimit: number) {
+    this.bodyLimit = bodyLimit;
+  }
+
+  // Middleware runs before the guards (Section 5.5.2). The request id and context see
+  // every path, even an unknown one; the body is read for POST /orders and nothing else.
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(requestContext()).forRoutes("{*splat}");
+    consumer
+      .apply(declaredLength(this.bodyLimit), express.json({ limit: this.bodyLimit }))
+      .forRoutes({ path: "orders", method: RequestMethod.POST });
+  }
+
   static register(options: AppOptions): DynamicModule {
-    const { env, logger, store, exportLines } = options;
+    const { env, logger, store, exportLines, bodyLimit = 1_048_576 } = options;
     return {
       module: AppModule,
       imports: [
@@ -34,7 +54,7 @@ export class AppModule {
         HealthModule,
         PipelineModule,
       ],
-      providers: [StartupLog],
+      providers: [StartupLog, { provide: BODY_LIMIT, useValue: bodyLimit }],
     };
   }
 }

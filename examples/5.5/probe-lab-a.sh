@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/5.5/probe-lab-a.sh
+# NOTE (Section 5.5.12): after Lab B the live tree is Lab B's, so this script no longer
+# reproduces its saved output; those files are the record of the Lab A tree.
 # WARNING: this script overwrites the saved output files of Lab A (and their -run1 twins)
 # in examples/5.5; run it to re-save them, then read `git diff`.
 # Lab A (Section 5.5.11), copied from examples/5.4/probe-lab-a.sh: the new tests twice

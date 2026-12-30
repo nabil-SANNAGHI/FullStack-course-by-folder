@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/5.5/probe-lab-a-survivors.sh
+# NOTE (Section 5.5.12): after Lab B the live tree is Lab B's, so this script no longer
+# reproduces its saved output; those files are the record of the Lab A tree.
 # The survivors of probe-lab-a-mutants.sh (Section 5.5.11), each tried against inputs that
 # the 13 tests of the pipeline do not use (copied from examples/5.5/probe-lab-a-
 # survivors.sh). For every survivor listed in the detail file's .tsv (default:

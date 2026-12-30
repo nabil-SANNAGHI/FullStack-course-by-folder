@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # file: examples/5.5/lab-a-demo.sh
+# NOTE (Section 5.5.12): after Lab B the live tree is Lab B's, so this script no longer
+# reproduces its saved output; those files are the record of the Lab A tree.
 # Lab A's demo (Section 5.5.11): the compiled application, started as the real process
 # (api-nest/dist/api-nest/bin/serve-nest.mjs), in turn on three ports: 3745 (normal),
 # 3746 (LOG_LEVEL warn) and 3747 (an API_TOKEN that is too short: the process must end

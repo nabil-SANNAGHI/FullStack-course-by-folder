@@ -1,4 +1,6 @@
 // file: examples/5.5/lab-a-manual-mutants.mjs
+// NOTE (Section 5.5.12): after Lab B the live tree is Lab B's, so this no longer
+// reproduces the saved Lab A output; those files are the record of the Lab A tree.
 // The hand-written mutants of Lab A (Section 5.5.11), copied from
 // examples/5.4/lab-a-manual-mutants.mjs: the changes the generator of mutate.mjs does
 // not make, because they touch a binding, a decorator, a token table, an error class or

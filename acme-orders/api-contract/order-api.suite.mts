@@ -6,7 +6,7 @@
 // (Section 5.2.11 prints the differences). The cases that follow the two-server errors
 // (an unknown path, strict paths, the request id) were added in Section 5.1.12, and
 // the list cases run only where `features.list` says the server has the list, and the
-// cases that need the request pipeline run unless `features.pipeline` is false.
+// auth cases run only where `features.auth` says the routes are guarded (Section 5.5.12).
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import net from "node:net";
@@ -24,9 +24,8 @@ export type StartApi = (scenario?: Scenario) => Promise<RunningApi>;
 
 export interface ApiFeatures {
   readonly list?: boolean; // GET /orders pages through the orders (Section 5.2.11)
-  // false: the app has no request pipeline yet, so the cases that need one are
-  // skipped, each with its reason (Section 5.4.12). Absent: every case runs.
-  readonly pipeline?: boolean;
+  // true: the app guards its routes, so the five auth cases run too (Section 5.5.12).
+  readonly auth?: boolean;
   // Headers every request of the suite carries: the stub token of an app whose routes
   // are guarded (Section 5.5.11). Absent: none, as for the two servers.
   readonly headers?: Readonly<Record<string, string>>;
@@ -64,12 +63,6 @@ export function describeOrderApi(
     headers: { ...base, ...(init.headers as Record<string, string> | undefined) },
   });
   const post = postWith(fetch);
-  // `limit` is the option of every case that needs the request pipeline of Chapter 5.5
-  // (the Allow header, the error shape, the request id, the failures of the path and
-  // the body): the same timeout, and a skip when the app has no pipeline.
-  const limit = features.pipeline === false
-    ? { ...always, skip: "needs the request pipeline (Chapter 5.5)" }
-    : always;
 
   async function api(t: TestContext, scenario?: Scenario): Promise<string> {
     const running = await start(scenario);
@@ -144,7 +137,7 @@ export function describeOrderApi(
     ["POST", "/orders/export", "GET"],
   ];
   for (const [method, path, allow] of wrong) {
-    test(`${name}: ${method} ${path} is 405 with Allow ${allow}`, limit, async (t) => {
+    test(`${name}: ${method} ${path} is 405 with Allow ${allow}`, always, async (t) => {
       // A POST carries a body that is not JSON: a 405 never reads the body.
       const body = method === "POST" ? "{" : undefined;
       const headers = { "content-type": "application/json" };
@@ -155,7 +148,7 @@ export function describeOrderApi(
     });
   }
 
-  test(`${name}: a body that is not JSON is 400 BAD_JSON`, limit, async (t) => {
+  test(`${name}: a body that is not JSON is 400 BAD_JSON`, always, async (t) => {
     const headers = { "content-type": "application/json" };
     const url = `${await api(t)}/orders`;
     const res = await fetch(url, { method: "POST", headers, body: "{" });
@@ -165,7 +158,7 @@ export function describeOrderApi(
     });
   });
 
-  test(`${name}: a body over the limit is 413 BODY_TOO_LARGE`, limit, async (t) => {
+  test(`${name}: a body over the limit is 413 BODY_TOO_LARGE`, always, async (t) => {
     const res = await post(await api(t, "small-limit"), order("PO-1")); // 64-byte limit
     assert.equal(res.status, 413);
     assert.ok(res.headers.get("content-type")?.startsWith("application/json"));
@@ -177,7 +170,7 @@ export function describeOrderApi(
   // The header says 1000 bytes and no byte follows. A raw socket, since fetch would
   // not send a length it does not fill. The 5 s is a tolerance for a slow machine, not
   // a measurement: an answer at once passes, no answer at all fails.
-  test(`${name}: a declared length over the limit is answered at once`, limit,
+  test(`${name}: a declared length over the limit is answered at once`, always,
     async (t) => {
       const url = new URL(await api(t, "small-limit"));
       const socket = net.connect({ host: url.hostname, port: Number(url.port) });
@@ -189,13 +182,13 @@ export function describeOrderApi(
       assert.match(String(chunk), /^HTTP\/1\.1 413 /);
     });
 
-  test(`${name}: a bad %-escape in the path is 400 BAD_URL`, limit, async (t) => {
+  test(`${name}: a bad %-escape in the path is 400 BAD_URL`, always, async (t) => {
     const res = await fetch(`${await api(t)}/orders/%E0%A4%A`);
     assert.equal(res.status, 400);
     assert.equal(await codeOf(res), "BAD_URL");
   });
 
-  test(`${name}: a failing store is 500 INTERNAL with no message`, limit, async (t) => {
+  test(`${name}: a failing store is 500 INTERNAL with no message`, always, async (t) => {
     const res = await post(await api(t, "failing-put"), order("PO-1"));
     assert.equal(res.status, 500);
     assert.equal(await res.text(), '{"error":{"code":"INTERNAL"}}');
@@ -264,7 +257,7 @@ export function describeOrderApi(
     });
   }
 
-  test(`${name}: an unknown path is 404 NOT_FOUND`, limit, async (t) => {
+  test(`${name}: an unknown path is 404 NOT_FOUND`, always, async (t) => {
     const res = await fetch(`${await api(t)}/nowhere`);
     assert.equal(res.status, 404);
     assert.ok(res.headers.get("content-type")?.startsWith("application/json"));
@@ -272,7 +265,7 @@ export function describeOrderApi(
   });
 
   // "/orders/" is not "/orders", and "/ORDERS/PO-1" is not "/orders/PO-1".
-  test(`${name}: a trailing slash or another case is 404`, limit, async (t) => {
+  test(`${name}: a trailing slash or another case is 404`, always, async (t) => {
     const url = await api(t);
     await post(url, order("PO-1"));
     for (const path of ["/orders/", "/ORDERS/PO-1", "/orders/export/", "/Health"]) {
@@ -282,7 +275,7 @@ export function describeOrderApi(
     }
   });
 
-  test(`${name}: a safe x-request-id is echoed`, limit, async (t) => {
+  test(`${name}: a safe x-request-id is echoed`, always, async (t) => {
     const url = await api(t);
     for (const id of ["req-1.a_B", "a", "x".repeat(64)]) {
       const res = await fetch(`${url}/health`, { headers: { "x-request-id": id } });
@@ -290,7 +283,7 @@ export function describeOrderApi(
     }
   });
 
-  test(`${name}: an unsafe or missing x-request-id becomes a UUID`, limit, async (t) => {
+  test(`${name}: an unsafe or missing x-request-id becomes a UUID`, always, async (t) => {
     const url = await api(t);
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
     const seen = new Set<string>();
@@ -303,4 +296,48 @@ export function describeOrderApi(
     }
     assert.equal(seen.size, 5); // a new id each time
   });
+
+  if (features.auth) {
+    const raw = (url: string, init?: RequestInit) => globalThis.fetch(url, init);
+    test(`${name}: no token is 401 UNAUTHENTICATED, an unknown token too`, always,
+      async (t) => {
+        const url = await api(t);
+        for (const headers of [undefined, { authorization: "Bearer nope" }]) {
+          const res = await raw(`${url}/orders/PO-1`, { headers });
+          assert.equal(res.status, 401);
+          assert.equal(await codeOf(res), "UNAUTHENTICATED");
+        }
+      });
+    test(`${name}: /health is public`, always, async (t) => {
+      assert.equal((await raw(`${await api(t)}/health`)).status, 200);
+    });
+    test(`${name}: a shopper may not export, a staff member may`, always, async (t) => {
+      const url = await api(t);
+      const shopper = await raw(`${url}/orders/export`, {
+        headers: { authorization: "Bearer tok-bo" },
+      });
+      assert.equal(shopper.status, 403);
+      assert.equal(await codeOf(shopper), "FORBIDDEN");
+      const staff = await raw(`${url}/orders/export`, {
+        headers: { authorization: "Bearer tok-ana" },
+      });
+      assert.equal(staff.status, 200);
+    });
+    test(`${name}: a refused request stores nothing`, always, async (t) => {
+      const url = await api(t);
+      const refused = await raw(`${url}/orders`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(order("PO-9")),
+      });
+      assert.equal(refused.status, 401);
+      assert.equal((await fetch(`${url}/orders/PO-9`)).status, 404);
+    });
+    test(`${name}: an unknown path is 404 without a token (no route, no guard)`,
+      always, async (t) => {
+        const res = await raw(`${await api(t)}/nowhere`);
+        assert.equal(res.status, 404);
+        assert.equal(await codeOf(res), "NOT_FOUND");
+      });
+  }
 }

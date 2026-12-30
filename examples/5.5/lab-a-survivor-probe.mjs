@@ -1,4 +1,6 @@
 // file: examples/5.5/lab-a-survivor-probe.mjs
+// NOTE (Section 5.5.12): after Lab B the live tree is Lab B's, so this no longer
+// reproduces the saved Lab A output; those files are the record of the Lab A tree.
 // The inputs that probe-lab-a-survivors.sh runs against the compiled application of a
 // scratch copy (SCRATCH, the folder that holds api-nest/dist) and prints as `name: value`
 // lines: one line per observation, so a mutant that behaves like the original prints the

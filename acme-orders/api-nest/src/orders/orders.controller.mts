@@ -3,14 +3,16 @@
 // business rule. A parameter names its schema and nothing else: the global ContractPipe
 // validates it and picks the code (Section 5.5.8), the global guard authenticates, and
 // @Roles(["staff"]) narrows the export. The export is a StreamableFile (Section 5.4.5).
+// Each @All() after the real routes of a path answers every other method with 405.
 import {
-  Body, Controller, Get, HttpCode, HttpStatus, NotFoundException, Param, Post, Query,
-  Res, StreamableFile,
+  All, Body, Controller, Get, HttpCode, HttpStatus, NotFoundException, Param, Post,
+  Query, Res, StreamableFile,
 } from "@nestjs/common";
 import type { SupplierOrder } from "acme-orders";
 import type { Response } from "express";
 import type { OrderPage } from "../../../api-express/src/orders/service.mts";
 import { Roles } from "../auth/metadata.mts";
+import { MethodNotAllowed } from "../pipeline/method-not-allowed.mts";
 import { listQuery, orderBody } from "./orders.dto.mts";
 import type { ListQueryDto, OrderBodyDto } from "./orders.dto.mts";
 import { OrdersService } from "./orders.service.mts";
@@ -39,6 +41,11 @@ export class OrdersController {
     return this.orders.list(query);
   }
 
+  @All()
+  otherOnRoot(): never {
+    throw new MethodNotAllowed("GET, POST");
+  }
+
   // Declared before ":ref": "export" would otherwise be read as a ref (Section 5.4.2).
   @Get("export")
   @Roles(["staff"])
@@ -48,6 +55,11 @@ export class OrdersController {
     });
   }
 
+  @All("export")
+  otherOnExport(): never {
+    throw new MethodNotAllowed("GET");
+  }
+
   @Get(":ref")
   one(@Param("ref") ref: string): SupplierOrder {
     const order = this.orders.find(ref);
@@ -55,5 +67,10 @@ export class OrdersController {
       throw new NotFoundException({ error: { code: "NOT_FOUND" } });
     }
     return order;
+  }
+
+  @All(":ref")
+  otherOnRef(): never {
+    throw new MethodNotAllowed("GET");
   }
 }

@@ -1,0 +1,125 @@
+g1	survived	other tests	api-nest/src/app.module.mts	31	statement deleted	readonly bodyLimit: number;	
+g2	killed	own tests	api-nest/src/app.module.mts	34	statement deleted	this.bodyLimit = bodyLimit;	
+g3	killed	own tests	api-nest/src/app.module.mts	40	statement deleted	consumer.apply(requestContext()).forRoutes("{*splat}");	
+g4	survived	other tests	api-nest/src/app.module.mts	47	number	1_048_576	1048575
+g5	survived	other tests	api-nest/src/app.module.mts	47	number	1_048_576	1048577
+g6	skipped	type position: no runtime effect	api-nest/src/nest-host.mts	20	relational	<	<=
+g7	skipped	type position: no runtime effect	api-nest/src/nest-host.mts	20	relational	>	>=
+g8	skipped	type position: no runtime effect	api-nest/src/nest-host.mts	21	relational	<	<=
+g9	skipped	type position: no runtime effect	api-nest/src/nest-host.mts	21	relational	>	>=
+g10	killed	own tests	api-nest/src/nest-host.mts	28	number	1_048_576	1048575
+g11	killed	own tests	api-nest/src/nest-host.mts	28	number	1_048_576	1048577
+g12	killed	own tests	api-nest/src/nest-host.mts	31	statement deleted	settings.disable("x-powered-by");	
+g13	killed	own tests	api-nest/src/nest-host.mts	32	statement deleted	settings.set("etag", false);	
+g14	killed	own tests	api-nest/src/nest-host.mts	32	boolean	false	true
+g15	killed	own tests	api-nest/src/nest-host.mts	33	statement deleted	settings.enable("case sensitive routing");	
+g16	killed	own tests	api-nest/src/nest-host.mts	34	statement deleted	settings.enable("strict routing");	
+g17	killed	other tests	api-nest/src/nest-host.mts	35	boolean	false	true
+g18	killed	own tests	api-nest/src/nest-host.mts	35	boolean	false	true
+g19	killed	own tests	api-nest/src/nest-host.mts	35	boolean	false	true
+g20	killed	own tests, LEFT 34 temp folder(s)	api-nest/src/nest-host.mts	36	await	await 	
+g21	killed	own tests	api-nest/src/nest-host.mts	37	statement deleted	await created.init();	
+g22	killed	own tests	api-nest/src/nest-host.mts	37	await	await 	
+g23	killed	own tests	api-nest/src/nest-host.mts	38	statement deleted	app = created;	
+g24	killed	own tests	api-nest/src/nest-host.mts	41	condition	headersTimeout !== undefined	false
+g25	killed	own tests	api-nest/src/nest-host.mts	41	condition	headersTimeout !== undefined	true
+g26	killed	own tests	api-nest/src/nest-host.mts	41	equality	!==	===
+g27	killed	own tests	api-nest/src/nest-host.mts	42	condition	requestTimeout !== undefined	false
+g28	killed	own tests	api-nest/src/nest-host.mts	42	condition	requestTimeout !== undefined	true
+g29	killed	own tests	api-nest/src/nest-host.mts	42	equality	!==	===
+g30	killed	own tests	api-nest/src/nest-host.mts	43	condition	keepAliveTimeout !== undefined	false
+g31	killed	own tests	api-nest/src/nest-host.mts	43	condition	keepAliveTimeout !== undefined	true
+g32	killed	own tests	api-nest/src/nest-host.mts	43	equality	!==	===
+g33	killed	own tests	api-nest/src/nest-host.mts	48	statement deleted	app = undefined;	
+g34	killed	own tests	api-nest/src/nest-host.mts	49	statement deleted	await open?.close();	
+g35	killed	own tests	api-nest/src/nest-host.mts	49	await	await 	
+g36	killed	own tests	api-nest/src/nest-host.mts	49	optional chain	?.	.
+g37	survived	other tests	api-nest/src/orders/orders.controller.mts	22	statement deleted	readonly orders: OrdersService;	
+g38	killed	own tests	api-nest/src/orders/orders.controller.mts	25	statement deleted	this.orders = orders;	
+g39	hung	own tests (timeout, exit 124), LEFT 2 temp folder(s)	api-nest/src/orders/orders.controller.mts	32	boolean	true	false
+g40	skipped	does not parse	api-nest/src/orders/orders.controller.mts	33	relational	<	<=
+g41	skipped	does not parse	api-nest/src/orders/orders.controller.mts	33	relational	>	>=
+g42	killed	own tests	api-nest/src/orders/orders.controller.mts	34	statement deleted	await this.orders.place(order);	
+g43	killed	own tests	api-nest/src/orders/orders.controller.mts	34	await	await 	
+g44	killed	own tests	api-nest/src/orders/orders.controller.mts	35	statement deleted	res.location(`/orders/${encodeURIComponent(order.ref)}`);	
+g45	skipped	does not parse	api-nest/src/orders/orders.controller.mts	40	relational	<	<=
+g46	skipped	does not parse	api-nest/src/orders/orders.controller.mts	40	relational	>	>=
+g47	killed	own tests	api-nest/src/orders/orders.controller.mts	66	condition	order === undefined	false
+g48	killed	own tests	api-nest/src/orders/orders.controller.mts	66	condition	order === undefined	true
+g49	killed	own tests	api-nest/src/orders/orders.controller.mts	66	equality	===	!==
+g50	survived	other tests	api-contract/order-api.suite.mts	300	condition	features.auth	false
+g51	survived	other tests	api-contract/order-api.suite.mts	300	condition	features.auth	true
+g52	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	304	await	await 	
+g53	killed	own tests	api-contract/order-api.suite.mts	306	await	await 	
+g54	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	307	statement deleted	assert.equal(res.status, 401);	
+g55	killed	own tests	api-contract/order-api.suite.mts	307	number	401	400
+g56	killed	own tests	api-contract/order-api.suite.mts	307	number	401	402
+g57	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	308	statement deleted	assert.equal(await codeOf(res), "UNAUTHENTICATED");	
+g58	killed	own tests	api-contract/order-api.suite.mts	308	await	await 	
+g59	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	312	statement deleted	assert.equal((await raw(`${await api(t)}/health`)).status, 200);	
+g60	killed	own tests	api-contract/order-api.suite.mts	312	await	await 	
+g61	killed	own tests	api-contract/order-api.suite.mts	312	number	200	199
+g62	killed	own tests	api-contract/order-api.suite.mts	312	number	200	201
+g63	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	315	await	await 	
+g64	killed	own tests	api-contract/order-api.suite.mts	316	await	await 	
+g65	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	319	statement deleted	assert.equal(shopper.status, 403);	
+g66	killed	own tests	api-contract/order-api.suite.mts	319	number	403	402
+g67	killed	own tests	api-contract/order-api.suite.mts	319	number	403	404
+g68	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	320	statement deleted	assert.equal(await codeOf(shopper), "FORBIDDEN");	
+g69	killed	own tests	api-contract/order-api.suite.mts	320	await	await 	
+g70	killed	own tests	api-contract/order-api.suite.mts	321	await	await 	
+g71	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	324	statement deleted	assert.equal(staff.status, 200);	
+g72	killed	own tests	api-contract/order-api.suite.mts	324	number	200	199
+g73	killed	own tests	api-contract/order-api.suite.mts	324	number	200	201
+g74	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	327	await	await 	
+g75	killed	own tests	api-contract/order-api.suite.mts	328	await	await 	
+g76	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	333	statement deleted	assert.equal(refused.status, 401);	
+g77	killed	own tests	api-contract/order-api.suite.mts	333	number	401	400
+g78	killed	own tests	api-contract/order-api.suite.mts	333	number	401	402
+g79	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	334	statement deleted	assert.equal((await fetch(`${url}/orders/PO-9`)).status, 404);	
+g80	killed	own tests	api-contract/order-api.suite.mts	334	await	await 	
+g81	killed	own tests	api-contract/order-api.suite.mts	334	number	404	403
+g82	killed	own tests	api-contract/order-api.suite.mts	334	number	404	405
+g83	killed	own tests	api-contract/order-api.suite.mts	338	await	await 	
+g84	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	339	statement deleted	assert.equal(res.status, 404);	
+g85	killed	own tests	api-contract/order-api.suite.mts	339	number	404	403
+g86	killed	own tests	api-contract/order-api.suite.mts	339	number	404	405
+g87	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	340	statement deleted	assert.equal(await codeOf(res), "NOT_FOUND");	
+g88	killed	own tests	api-contract/order-api.suite.mts	340	await	await 	
+m1	killed	own tests	api-nest/src/app.module.mts	40	path	forRoutes("{*splat}")	forRoutes("orders")
+m2	killed	own tests	api-nest/src/app.module.mts	40	path	forRoutes("{*splat}")	forRoutes("health")
+m3	killed	own tests	api-nest/src/app.module.mts	40	middleware removed	consumer.apply(requestContext()).forRoutes("{*splat}");	(deleted)
+m4	killed	own tests	api-nest/src/app.module.mts	42	middleware removed	declaredLength(this.bodyLimit), express.json(	express.json(
+m5	killed	own tests	api-nest/src/app.module.mts	42	middleware removed	.apply(declaredLength(this.bodyLimit), express.json({ lim...	.apply(declaredLength(this.bodyLimit))
+m6	killed	own tests	api-nest/src/app.module.mts	42	middleware order	.apply(declaredLength(this.bodyLimit), express.json({ lim...	.apply(express.json({ limit: this.bodyLimit }), declaredL...
+m7	killed	own tests	api-nest/src/app.module.mts	43	method	RequestMethod.POST	RequestMethod.GET
+m8	survived	other tests	api-nest/src/app.module.mts	43	method	RequestMethod.POST	RequestMethod.ALL
+m9	killed	own tests	api-nest/src/app.module.mts	43	path	path: "orders", method	path: "orders/{*splat}", method
+m10	killed	own tests	api-nest/src/app.module.mts	43	route scope	.forRoutes({ path: "orders", method: RequestMethod.POST });	.forRoutes("{*splat}");
+m11	survived	other tests	api-nest/src/app.module.mts	42	limit	express.json({ limit: this.bodyLimit })	express.json({ limit: 1_048_576 })
+m12	killed	own tests	api-nest/src/app.module.mts	42	limit	declaredLength(this.bodyLimit)	declaredLength(1_048_576)
+m13	killed	own tests	api-nest/src/app.module.mts	57	limit	useValue: bodyLimit }	useValue: 1_048_576 }
+m14	killed	own tests, LEFT 34 temp folder(s)	api-nest/src/app.module.mts	33	injection	constructor(@Inject(BODY_LIMIT) bodyLimit: number)	constructor(bodyLimit: number)
+m15	survived	other tests	api-nest/src/app.module.mts	30	interface	export class AppModule implements NestModule {	export class AppModule {
+m16	killed	own tests, LEFT 34 temp folder(s)	api-nest/src/app.module.mts	57	provider removed	providers: [StartupLog, { provide: BODY_LIMIT, useValue: ...	providers: [StartupLog],
+m17	killed	own tests	api-nest/src/nest-host.mts	29	option dropped	exportLines, bodyLimit });	exportLines });
+m18	killed	own tests	api-nest/src/nest-host.mts	35	parser	bodyParser: false	bodyParser: true
+m19	killed	own tests	api-nest/src/orders/orders.controller.mts	44	fallback removed	@All()...	(deleted)
+m20	survived	other tests	api-nest/src/orders/orders.controller.mts	58	fallback removed	@All("export")...	(deleted)
+m21	killed	own tests	api-nest/src/orders/orders.controller.mts	71	fallback removed	@All(":ref")...	(deleted)
+m22	killed	own tests	api-nest/src/orders/orders.controller.mts	44	fallback moved before	@All()...	(deleted)
+m23	killed	own tests	api-nest/src/orders/orders.controller.mts	58	fallback moved before	@All("export")...	(deleted)
+m24	killed	own tests	api-nest/src/orders/orders.controller.mts	71	fallback moved before	@All(":ref")...	(deleted)
+m25	killed	own tests	api-nest/src/orders/orders.controller.mts	46	allow	MethodNotAllowed("GET, POST")	MethodNotAllowed("POST")
+m26	killed	own tests	api-nest/src/orders/orders.controller.mts	59	allow	otherOnExport(): never {...	otherOnExport(): never {...
+m27	killed	own tests	api-nest/src/orders/orders.controller.mts	73	allow	otherOnRef(): never {     throw new MethodNotAllowed("GET")	otherOnRef(): never {...
+m28	killed	own tests	api-nest/src/health/health.controller.mts	20	fallback removed	@All()...	(deleted)
+m29	killed	own tests	api-nest/src/health/health.controller.mts	20	fallback moved before	@All()...	(deleted)
+m30	killed	own tests	api-nest/src/health/health.controller.mts	23	allow	MethodNotAllowed("GET")	MethodNotAllowed("POST")
+m31	killed	other tests	api-nest/src/pipeline/pipeline.module.mts	21	interceptors swapped	{ provide: APP_INTERCEPTOR, useClass: LoggingInterceptor ...	{ provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor ...
+m32	survived	other tests	api-nest/src/pipeline/pipeline.module.mts	20	guard after interceptors	{ provide: APP_GUARD, useExisting: BearerGuard },	(deleted)
+m33	killed	own tests	api-contract/order-api.suite.mts	301	auth case	const raw = (url: string, init?: RequestInit) => globalTh...	const raw = (url: string, init?: RequestInit) => fetch(ur...
+m34	killed	own tests	api-contract/order-api.suite.mts	305	auth case	{ authorization: "Bearer nope" }]	{ authorization: "Bearer tok-ana" }]
+m35	killed	own tests	api-contract/order-api.suite.mts	317	auth case	headers: { authorization: "Bearer tok-bo" },	headers: { authorization: "Bearer tok-ana" },
+m36	killed	own tests	api-contract/order-api.suite.mts	320	auth case	assert.equal(await codeOf(shopper), "FORBIDDEN");	assert.equal(await codeOf(shopper), "UNAUTHENTICATED");
+m37	killed	own tests	api-contract/order-api.suite.mts	334	auth case	assert.equal((await fetch(`${url}/orders/PO-9`)).status, ...	assert.equal((await fetch(`${url}/orders/PO-9`)).status, ...

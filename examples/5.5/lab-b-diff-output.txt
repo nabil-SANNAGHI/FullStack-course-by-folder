@@ -1,0 +1,202 @@
+$ git diff -U0 4f306e4 -- <the seven files below>
+== acme-orders/api-contract/order-api.suite.mts
+@@ -9 +9 @@
+-// cases that need the request pipeline run unless `features.pipeline` is false.
++// auth cases run only where `features.auth` says the routes are guarded (Section 
+5.5.12).
+@@ -27,3 +27,2 @@ export interface ApiFeatures {
+-  // false: the app has no request pipeline yet, so the cases that need one are
+-  // skipped, each with its reason (Section 5.4.12). Absent: every case runs.
+-  readonly pipeline?: boolean;
++  // true: the app guards its routes, so the five auth cases run too (Section 5.5.12).
++  readonly auth?: boolean;
+@@ -67,6 +65,0 @@ export function describeOrderApi(
+-  // `limit` is the option of every case that needs the request pipeline of Chapter 5.5
+-  // (the Allow header, the error shape, the request id, the failures of the path and
+-  // the body): the same timeout, and a skip when the app has no pipeline.
+-  const limit = features.pipeline === false
+-    ? { ...always, skip: "needs the request pipeline (Chapter 5.5)" }
+-    : always;
+@@ -147 +140 @@ export function describeOrderApi(
+-    test(`${name}: ${method} ${path} is 405 with Allow ${allow}`, limit, async (t) => {
++    test(`${name}: ${method} ${path} is 405 with Allow ${allow}`, always, async (t) => 
+{
+@@ -158 +151 @@ export function describeOrderApi(
+-  test(`${name}: a body that is not JSON is 400 BAD_JSON`, limit, async (t) => {
++  test(`${name}: a body that is not JSON is 400 BAD_JSON`, always, async (t) => {
+@@ -168 +161 @@ export function describeOrderApi(
+-  test(`${name}: a body over the limit is 413 BODY_TOO_LARGE`, limit, async (t) => {
++  test(`${name}: a body over the limit is 413 BODY_TOO_LARGE`, always, async (t) => {
+@@ -180 +173 @@ export function describeOrderApi(
+-  test(`${name}: a declared length over the limit is answered at once`, limit,
++  test(`${name}: a declared length over the limit is answered at once`, always,
+@@ -192 +185 @@ export function describeOrderApi(
+-  test(`${name}: a bad %-escape in the path is 400 BAD_URL`, limit, async (t) => {
++  test(`${name}: a bad %-escape in the path is 400 BAD_URL`, always, async (t) => {
+@@ -198 +191 @@ export function describeOrderApi(
+-  test(`${name}: a failing store is 500 INTERNAL with no message`, limit, async (t) => 
+{
++  test(`${name}: a failing store is 500 INTERNAL with no message`, always, async (t) 
+=> {
+@@ -267 +260 @@ export function describeOrderApi(
+-  test(`${name}: an unknown path is 404 NOT_FOUND`, limit, async (t) => {
++  test(`${name}: an unknown path is 404 NOT_FOUND`, always, async (t) => {
+@@ -275 +268 @@ export function describeOrderApi(
+-  test(`${name}: a trailing slash or another case is 404`, limit, async (t) => {
++  test(`${name}: a trailing slash or another case is 404`, always, async (t) => {
+@@ -285 +278 @@ export function describeOrderApi(
+-  test(`${name}: a safe x-request-id is echoed`, limit, async (t) => {
++  test(`${name}: a safe x-request-id is echoed`, always, async (t) => {
+@@ -293 +286 @@ export function describeOrderApi(
+-  test(`${name}: an unsafe or missing x-request-id becomes a UUID`, limit, async (t) 
+=> {
++  test(`${name}: an unsafe or missing x-request-id becomes a UUID`, always, async (t) 
+=> {
+@@ -305,0 +299,44 @@ export function describeOrderApi(
++
++  if (features.auth) {
++    const raw = (url: string, init?: RequestInit) => globalThis.fetch(url, init);
++    test(`${name}: no token is 401 UNAUTHENTICATED, an unknown token too`, always,
++      async (t) => {
++        const url = await api(t);
++        for (const headers of [undefined, { authorization: "Bearer nope" }]) {
++          const res = await raw(`${url}/orders/PO-1`, { headers });
++          assert.equal(res.status, 401);
++          assert.equal(await codeOf(res), "UNAUTHENTICATED");
++        }
++      });
++    test(`${name}: /health is public`, always, async (t) => {
++      assert.equal((await raw(`${await api(t)}/health`)).status, 200);
++    });
++    test(`${name}: a shopper may not export, a staff member may`, always, async (t) => 
+{
++      const url = await api(t);
++      const shopper = await raw(`${url}/orders/export`, {
++        headers: { authorization: "Bearer tok-bo" },
++      });
++      assert.equal(shopper.status, 403);
++      assert.equal(await codeOf(shopper), "FORBIDDEN");
++      const staff = await raw(`${url}/orders/export`, {
++        headers: { authorization: "Bearer tok-ana" },
++      });
++      assert.equal(staff.status, 200);
++    });
++    test(`${name}: a refused request stores nothing`, always, async (t) => {
++      const url = await api(t);
++      const refused = await raw(`${url}/orders`, {
++        method: "POST",
++        headers: { "content-type": "application/json" },
++        body: JSON.stringify(order("PO-9")),
++      });
++      assert.equal(refused.status, 401);
++      assert.equal((await fetch(`${url}/orders/PO-9`)).status, 404);
++    });
++    test(`${name}: an unknown path is 404 without a token (no route, no guard)`,
++      always, async (t) => {
++        const res = await raw(`${await api(t)}/nowhere`);
++        assert.equal(res.status, 404);
++        assert.equal(await codeOf(res), "NOT_FOUND");
++      });
++  }
+== acme-orders/api-nest/src/app.module.mts
+@@ -4,2 +4,5 @@
+-import { Module } from "@nestjs/common";
+-import type { DynamicModule } from "@nestjs/common";
++import { Inject, Module, RequestMethod } from "@nestjs/common";
++import type { DynamicModule, MiddlewareConsumer, NestModule } from "@nestjs/common";
++import express from "express";
++import { declaredLength } from "../../api-express/src/middleware/declared-length.mts";
++import { requestContext } from "../../api-express/src/middleware/request-context.mts";
+@@ -15,0 +19 @@ import type { ExportLines } from "./store/store.module.mts";
++import { BODY_LIMIT } from "./tokens.mts";
+@@ -21,0 +26 @@ export interface AppOptions {
++  readonly bodyLimit?: number; // bytes; the default is 1 MiB
+@@ -25 +30,16 @@ export interface AppOptions {
+-export class AppModule {
++export class AppModule implements NestModule {
++  readonly bodyLimit: number;
++
++  constructor(@Inject(BODY_LIMIT) bodyLimit: number) {
++    this.bodyLimit = bodyLimit;
++  }
++
++  // Middleware runs before the guards (Section 5.5.2). The request id and context see
++  // every path, even an unknown one; the body is read for POST /orders and nothing 
+else.
++  configure(consumer: MiddlewareConsumer): void {
++    consumer.apply(requestContext()).forRoutes("{*splat}");
++    consumer
++      .apply(declaredLength(this.bodyLimit), express.json({ limit: this.bodyLimit }))
++      .forRoutes({ path: "orders", method: RequestMethod.POST });
++  }
++
+@@ -27 +47 @@ export class AppModule {
+-    const { env, logger, store, exportLines } = options;
++    const { env, logger, store, exportLines, bodyLimit = 1_048_576 } = options;
+@@ -37 +57 @@ export class AppModule {
+-      providers: [StartupLog],
++      providers: [StartupLog, { provide: BODY_LIMIT, useValue: bodyLimit }],
+== acme-orders/api-nest/src/health/health.controller.mts
+@@ -5 +5 @@
+-import { Controller, Get } from "@nestjs/common";
++import { All, Controller, Get } from "@nestjs/common";
+@@ -6,0 +7 @@ import { Public } from "../auth/metadata.mts";
++import { MethodNotAllowed } from "../pipeline/method-not-allowed.mts";
+@@ -18,0 +20,5 @@ export class HealthController {
++
++  @All()
++  other(): never {
++    throw new MethodNotAllowed("GET");
++  }
+== acme-orders/api-nest/src/nest-host.mts
+@@ -7,0 +8,2 @@
++// Nest's own body parser is off: AppModule mounts the JSON parser on POST /orders only
++// (Section 5.5.12), so a wrong method is a 405 before any body is read.
+@@ -27 +29 @@ export function createNestHost(env: Env): NestHost {
+-      const root = AppModule.register({ env, logger, store, exportLines });
++      const root = AppModule.register({ env, logger, store, exportLines, bodyLimit });
+@@ -35 +36,0 @@ export function createNestHost(env: Env): NestHost {
+-      created.useBodyParser("json", { limit: bodyLimit }); // before init(): the body
+== acme-orders/api-nest/src/orders/orders.controller.mts
+@@ -5,0 +6 @@
++// Each @All() after the real routes of a path answers every other method with 405.
+@@ -7,2 +8,2 @@ import {
+-  Body, Controller, Get, HttpCode, HttpStatus, NotFoundException, Param, Post, Query,
+-  Res, StreamableFile,
++  All, Body, Controller, Get, HttpCode, HttpStatus, NotFoundException, Param, Post,
++  Query, Res, StreamableFile,
+@@ -13,0 +15 @@ import { Roles } from "../auth/metadata.mts";
++import { MethodNotAllowed } from "../pipeline/method-not-allowed.mts";
+@@ -41,0 +44,5 @@ export class OrdersController {
++  @All()
++  otherOnRoot(): never {
++    throw new MethodNotAllowed("GET, POST");
++  }
++
+@@ -50,0 +58,5 @@ export class OrdersController {
++  @All("export")
++  otherOnExport(): never {
++    throw new MethodNotAllowed("GET");
++  }
++
+@@ -58,0 +71,5 @@ export class OrdersController {
++
++  @All(":ref")
++  otherOnRef(): never {
++    throw new MethodNotAllowed("GET");
++  }
+== acme-orders/api-nest/src/tokens.mts
+@@ -12,0 +13,2 @@ export const HANDLER_TIMEOUT_MS = Symbol("HANDLER_TIMEOUT_MS");
++// The largest request body in bytes, read by the body middleware (Section 5.5.12).
++export const BODY_LIMIT = Symbol("BODY_LIMIT");
+== acme-orders/api-nest/test/contract.test.mts
+@@ -9,3 +9,3 @@ import { bearer } from "./pipeline-helpers.mts";
+-// The same suite as the two servers run, against the Nest app: the cases that need
+-// the request pipeline of Chapter 5.5 are skipped, each with its reason. The routes
+-// are guarded now (Section 5.5.11), so every request carries the stub token.
++// The same suite as the two servers run, against the Nest app, in full: 24 contract
++// cases and the 5 auth cases. The routes are guarded (Section 5.5.11), so a request
++// carries the stub token unless a case sends its own.
+@@ -26 +26 @@ describeOrderApi("Nest app", async (scenario) => {
+-}, { list: true, pipeline: false, headers: bearer });
++}, { list: true, auth: true, headers: bearer });

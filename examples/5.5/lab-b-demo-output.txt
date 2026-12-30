@@ -1,0 +1,26 @@
+$ bash examples/5.5/lab-b-demo.sh
+== default limit (3745)
+GET /health, id demo-1      200 id=demo-1 {"status":"ok"}
+GET /health, id has space   200 id=uuid {"status":"ok"}
+GET /orders/PO-1, no token  401 id=uuid {"error":{"code":"UNAUTHENTICA
+POST not JSON, tok-ana      400 id=demo-4 {"error":{"code":"BAD_JSON","m
+POST /health, not JSON      405 id=uuid allow=GET {"error":{"code":"METHOD_NOT_A
+POST /orders/PO-1, not JSON 405 id=uuid allow=GET {"error":{"code":"METHOD_NOT_A
+DELETE /orders              405 id=uuid allow=GET, POST {"error":{"code":"METHOD_NOT_A
+PUT /orders/export          405 id=uuid allow=GET {"error":{"code":"METHOD_NOT_A
+GET /nowhere                404 id=uuid {"error":{"code":"NOT_FOUND","
+  log handled demo-1
+  log handled uuid
+  log request rejected uuid
+  log request rejected demo-4
+  log request rejected uuid
+  log request rejected uuid
+  log request rejected uuid
+  log request rejected uuid
+  log request rejected uuid
+== BODY_LIMIT_BYTES=200 (3746)
+POST valid order, tok-ana   201 id=uuid {"ref":"PO-1"}
+POST 201 bytes, tok-ana     413 id=uuid {"error":{"code":"BODY_TOO_LAR
+  log handled uuid
+  log request rejected uuid
+ports after: 000 000 000 (000: nothing listens)

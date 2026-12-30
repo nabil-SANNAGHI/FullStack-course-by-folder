@@ -10,3 +10,5 @@ export const ORDER_STORE = Symbol("ORDER_STORE");
 export const EXPORT_LINES = Symbol("EXPORT_LINES");
 // How long a handler may run before the timeout interceptor answers 503 (Section 5.5.7).
 export const HANDLER_TIMEOUT_MS = Symbol("HANDLER_TIMEOUT_MS");
+// The largest request body in bytes, read by the body middleware (Section 5.5.12).
+export const BODY_LIMIT = Symbol("BODY_LIMIT");

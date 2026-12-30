@@ -1,9 +1,12 @@
 // file: examples/5.5/mutate.mjs
-// A mutant generator for the Lab A files (Section 5.5.11), copied from
+// A mutant generator for the Lab A files (Section 5.5.11) and, through MUTATE_FILES and
+// MUTATE_MIN_LINE, the Lab B files (Section 5.5.12), copied from
 // examples/5.4/mutate.mjs (Section 5.4.11) with another file list: it lexes each file
 // and emits one mutant per place an operator class applies, in a fixed order, so the
 // same source gives the same list. It never runs a test: probe-lab-a-mutants.sh does.
-// It reads the LIVE tree (the files as committed in Section 5.5.11).
+// It reads the LIVE tree (the files as committed in Section 5.5.12: Lab B edited the two
+// controllers, so the Lab A run of probe-lab-a-mutants.sh no longer reproduces; its saved
+// output is the record of the Lab A tree).
 // The lexer and the operator classes are the ones of 5.1 and 5.2: the classes string,
 // return and statements swapped are left out by default (MUTATE_SKIP_CLASSES, a comma
 // list, changes that). `parses` strips the types with node:module, which throws on a
@@ -37,6 +40,15 @@ export const FILES = process.env.MUTATE_FILES?.split(" ") ?? [
   "api-nest/src/orders/orders.controller.mts",
   "api-nest/src/health/health.controller.mts",
 ];
+
+// MUTATE_MIN_LINE (JSON, file -> first line): candidates above that line are dropped, so
+// a big file (the shared suite) is mutated only where the lab added code.
+const MIN_LINE = JSON.parse(process.env.MUTATE_MIN_LINE ?? "{}");
+
+// MUTATE_SKIP_IN (JSON, file -> classes): candidates of these classes are listed as
+// skipped. Used for the shared suite: deleting an assertion from a test cannot make a
+// test fail, so the class says nothing about the code under test.
+const SKIP_IN = JSON.parse(process.env.MUTATE_SKIP_IN ?? "{}");
 
 const PUNCT = ["??=", "...", "===", "!==", "=>", ">=", "<=", "&&", "||", "??", "?.", "==",
   "!=", "++", "--"];
@@ -225,8 +237,10 @@ export function all(root) {
   let id = 0;
   return FILES.flatMap((file) =>
     candidates(file, readFileSync(join(root, file), "utf8"))
-      .filter((m) => !SKIP_CLASSES.has(m.cls))
-      .map((m) => ({ id: ++id, ...m })));
+      .filter((m) => !SKIP_CLASSES.has(m.cls) && m.line >= (MIN_LINE[file] ?? 0))
+      .map((m) => ({ id: ++id, ...m }))
+      .map((m) => SKIP_IN[file]?.includes(m.cls)
+        ? { ...m, skip: "a deleted assertion cannot fail a test" } : m));
 }
 
 // Syntax check: stripTypeScriptTypes parses the file and throws on a syntax error. The

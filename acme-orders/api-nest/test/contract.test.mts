@@ -6,9 +6,9 @@ import { createNestHost } from "../src/nest-host.mts";
 import { TOKEN } from "./helpers.mts";
 import { bearer } from "./pipeline-helpers.mts";
 
-// The same suite as the two servers run, against the Nest app: the cases that need
-// the request pipeline of Chapter 5.5 are skipped, each with its reason. The routes
-// are guarded now (Section 5.5.11), so every request carries the stub token.
+// The same suite as the two servers run, against the Nest app, in full: 24 contract
+// cases and the 5 auth cases. The routes are guarded (Section 5.5.11), so a request
+// carries the stub token unless a case sends its own.
 describeOrderApi("Nest app", async (scenario) => {
   const fixture = await openTempStore(scenario);
   const host = createNestHost({ API_TOKEN: TOKEN });
@@ -23,4 +23,4 @@ describeOrderApi("Nest app", async (scenario) => {
       await fixture.dispose();
     },
   };
-}, { list: true, pipeline: false, headers: bearer });
+}, { list: true, auth: true, headers: bearer });
