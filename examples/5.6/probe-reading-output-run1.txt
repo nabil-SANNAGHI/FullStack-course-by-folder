@@ -1,0 +1,7 @@
+000 https://docs.nestjs.com/techniques/configuration
+000 https://docs.nestjs.com/fundamentals/injection-scopes
+000 https://docs.nestjs.com/recipes/async-local-storage
+000 https://papooch.github.io/nestjs-cls/
+200 https://nodejs.org/api/async_context.html
+200 https://raw.githubusercontent.com/nestjs/config/master/README.md
+200 https://raw.githubusercontent.com/Papooch/nestjs-cls/main/README.md
