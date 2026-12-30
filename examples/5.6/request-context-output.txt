@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.6/request-context.mts
+A boot: Unrelated=1 Plain=1
+A 3 x /deep: Tenant=3 Repo=3 Deep=3
+A 3 x /plain: (none)
+B default scope: The APP_GUARD provider (useClass: TenantGuard) depends on a
+  request-scoped provider, so it would run with its dependencies
+  undefined. Mark the class with @Injectable({ scope: Scope.REQUEST }),
+  or set "scope: Scope.REQUEST" on the provider.
+B both enhancers scoped: 200 200, built Plain=2 Tenant=2 Interceptor=2
+C constructor sees who=-; guard sets who=t-acme; handler reads who=t-acme
