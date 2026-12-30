@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.3/quiz/quiz.mts
+1 Object
+2 useExisting true, useClass false
+3 Needs needs Hidden at index [0] -> ClosedApp module.
+4 2
+5 3
+6 2
+7 ReferenceError
+8 onModuleDestroy
+9 false
