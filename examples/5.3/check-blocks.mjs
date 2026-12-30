@@ -85,6 +85,8 @@ for (const name of readdirSync(dir).filter((f) => f.startsWith("5.3.")).sort()) 
     }
     const [, kind, path] = title;
     if (!existsSync(path)) {
+      // A file that a later lab deleted: the earlier section prints its saved state.
+      if (kind === "file" && states.has(body.join("\n"))) continue;
       report(`${at}: missing file ${path}`);
       continue;
     }

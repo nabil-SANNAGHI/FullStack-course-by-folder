@@ -6,17 +6,17 @@ import { test } from "node:test";
 import type { TestContext } from "node:test";
 import { Injectable } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
-import { loadConfig } from "../../server/src/config.mts";
-import { createLogger } from "../../server/src/log/logger.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
+import { CoreModule } from "../src/core/core.module.mts";
 import { OrdersModule } from "../src/orders/orders.module.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
-import { CONFIG, LOGGER, ORDER_STORE } from "../src/tokens.mts";
-import { TOKEN, memoryStore, order, tempDir } from "./helpers.mts";
+import { StoreModule } from "../src/store/store.module.mts";
+import { ORDER_STORE } from "../src/tokens.mts";
+import { TOKEN, memoryStore, order, rowsLogger, tempDir } from "./helpers.mts";
 
 interface Setup {
   readonly dir: string;
-  readonly store?: OrderStore;
+  readonly store?: OrderStore; // given: StoreModule borrows it; absent: it owns one
 }
 
 // A consumer, as a controller will be (Chapter 5.4): it can inject OrdersService only
@@ -29,23 +29,20 @@ class Consumer {
   }
 }
 
-// OrdersModule with CONFIG and LOGGER overridden: no test here reads process.env.
-async function build(t: TestContext, setup: Setup, rows: string[] = []) {
-  const config = loadConfig({ API_TOKEN: TOKEN, DATA_DIR: setup.dir });
-  let builder = Test.createTestingModule({
-    imports: [OrdersModule],
+// OrdersModule over the two global modules, with a logger whose rows are read.
+async function build(t: TestContext, setup: Setup) {
+  const env = { API_TOKEN: TOKEN, DATA_DIR: setup.dir };
+  const { logger, rows } = rowsLogger();
+  const moduleRef = await Test.createTestingModule({
+    imports: [
+      CoreModule.forRoot({ env, logger }),
+      StoreModule.forRoot({ store: setup.store }),
+      OrdersModule,
+    ],
     providers: [Consumer],
-  })
-    .overrideProvider(CONFIG)
-    .useValue(config)
-    .overrideProvider(LOGGER)
-    .useValue(createLogger({ sink: (line) => void rows.push(line) }));
-  if (setup.store !== undefined) {
-    builder = builder.overrideProvider(ORDER_STORE).useValue(setup.store);
-  }
-  const moduleRef = await builder.compile();
+  }).compile();
   t.after(() => moduleRef.close());
-  return { moduleRef, service: moduleRef.get(Consumer).service };
+  return { moduleRef, rows, service: moduleRef.get(Consumer).service };
 }
 
 test("a valid order is stored and found", async (t) => {
@@ -69,27 +66,24 @@ test("find of an unknown ref is undefined", async (t) => {
 });
 
 test("one order placed row per order, with the ref", async (t) => {
-  const rows: string[] = [];
-  const { service } = await build(t, { dir: await tempDir(t) }, rows);
+  const { rows, service } = await build(t, { dir: await tempDir(t) });
   await service.place(order("PO-3"));
   await service.place({ ref: "bad" });
   await service.place(order("PO-4"));
-  const placed = rows.map((r) => JSON.parse(r) as { msg: string; ref: string });
-  assert.deepEqual(placed.map((r) => [r.msg, r.ref]), [
-    ["order placed", "PO-3"],
-    ["order placed", "PO-4"],
+  assert.deepEqual(rows.map((r) => [r["msg"], r["ref"], r["app"]]), [
+    ["order placed", "PO-3", "api-nest"],
+    ["order placed", "PO-4", "api-nest"],
   ]);
 });
 
 test("a store that fails propagates its error and nothing is logged", async (t) => {
-  const rows: string[] = [];
   const store = memoryStore(new Error("disk full"));
-  const { service } = await build(t, { dir: await tempDir(t), store }, rows);
+  const { rows, service } = await build(t, { dir: await tempDir(t), store });
   await assert.rejects(service.place(order("PO-5")), /disk full/);
   assert.deepEqual(rows, []);
 });
 
-test("an overridden store never touches the disk", async (t) => {
+test("a borrowed store never touches the disk", async (t) => {
   const dir = path.join(await tempDir(t), "data");
   const { service } = await build(t, { dir, store: memoryStore() });
   await service.place(order("PO-6"));

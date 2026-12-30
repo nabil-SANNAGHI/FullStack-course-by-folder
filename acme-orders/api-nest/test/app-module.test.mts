@@ -8,11 +8,13 @@ import { AppModule } from "../src/app.module.mts";
 import { OrderParser } from "../src/orders/order-parser.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
 import { ORDER_STORE } from "../src/tokens.mts";
-import { TOKEN, setEnv, tempDir } from "./helpers.mts";
+import { TOKEN, tempDir } from "./helpers.mts";
 
 async function compileApp(t: TestContext) {
-  setEnv(t, { API_TOKEN: TOKEN, DATA_DIR: await tempDir(t) });
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+  const env = { API_TOKEN: TOKEN, DATA_DIR: await tempDir(t) };
+  const moduleRef = await Test.createTestingModule({
+    imports: [AppModule.register({ env })],
+  }).compile();
   t.after(() => moduleRef.close());
   return moduleRef;
 }

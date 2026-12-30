@@ -22,6 +22,7 @@
     "typecheck": "tsc && tsc -p web && tsc -p web-next && tsc -p server && tsc -p api-express && tsc -p api-nest",
     "dev:server": "node --env-file-if-exists=.env server/bin/serve.mts --dir .dev-orders",
     "dev:express": "node --env-file-if-exists=.env api-express/bin/serve-express.mts --dir .dev-orders",
+    "dev:nest": "npm run build:nest && node --env-file-if-exists=.env api-nest/dist/api-nest/bin/serve-nest.mjs --dir .dev-orders",
     "dev:web-next": "npm --prefix web-next run dev",
     "build:web-next": "npm --prefix web-next run build",
     "build:core": "vite build --config vite.core.config.mts",

@@ -1,0 +1,18 @@
+$ node examples/5.3/lab-b-differences.mts
+request            Part 04 server         Nest
+GET /health        200 keys:status        200 keys:status                    same
+HEAD /health       405 Allow GET          200                                DIFF
+OPTIONS /health    405 Allow GET          404 keys:message,error,statusCode  DIFF
+POST /health       405 Allow GET          404 keys:message,error,statusCode  DIFF
+GET /health/       404 NOT_FOUND          200 keys:status                    DIFF
+GET /HEALTH        404 NOT_FOUND          200 keys:status                    DIFF
+GET /nope          404 NOT_FOUND          404 keys:message,error,statusCode  DIFF
+POST /nope         404 NOT_FOUND          404 keys:message,error,statusCode  DIFF
+GET /orders        405 Allow POST         404 keys:message,error,statusCode  DIFF
+headers of GET /health:
+  x-powered-by  Part 04 absent
+                Nest    Express
+  etag          Part 04 absent
+                Nest    weak
+  content-type  Part 04 application/json
+                Nest    application/json; charset=utf-8

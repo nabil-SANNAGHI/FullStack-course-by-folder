@@ -1,0 +1,12 @@
+$ cd acme-orders && for i in $(seq 1 10); do node --enable-source-maps \
+    --test api-nest/dist/api-nest/test/*.test.mjs; done
+run 1: pass 34 fail 0
+run 2: pass 34 fail 0
+run 3: pass 34 fail 0
+run 4: pass 34 fail 0
+run 5: pass 34 fail 0
+run 6: pass 34 fail 0
+run 7: pass 34 fail 0
+run 8: pass 34 fail 0
+run 9: pass 34 fail 0
+run 10: pass 34 fail 0

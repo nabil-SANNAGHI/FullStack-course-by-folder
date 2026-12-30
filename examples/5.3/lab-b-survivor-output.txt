@@ -1,0 +1,66 @@
+$ bash examples/5.3/probe-lab-b-survivors.sh
+unmutated:
+  StartupLog keys: logger plain true
+  StoreCloser keys: store plain true
+  strict get CONFIG: Nest could not find Symbol(CONFIG) element
+  strict get LOGGER: Nest could not find Symbol(LOGGER) element
+  OrdersService keys: store,logger,parser plain true
+  ConfigError frame: config.mts
+  OrderParser __injectable__: true
+  OrdersService __injectable__: true
+  StartupLog __injectable__: true
+  StoreCloser __injectable__: true
+  bad token: exit 2, stderr "invalid configuration: API_TOKEN"
+  crash at start: exit 1, process failing from unhandledRejection
+  crash stderr empty: true
+  port in use: exit 1, process failing from unhandledRejection
+  clean start: /health 200, exit 0, signal null
+unmutated typecheck exit: 0
+== g7 store.module.mts:23 statement deleted: readonly store: OrderStore; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'store' does not exist on
+  no observation differs
+== g15 startup-log.service.mts:12 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g60 serve-nest.mts:37 await: await  => (deleted)
+  typecheck exit 0
+  no observation differs
+== m19 store.module.mts:21 decorator: @Injectable() class StoreCloser => class StoreCloser
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: StoreCloser __injectable__: true
+  mutant:   StoreCloser __injectable__: undefined
+== m37 startup-log.service.mts:10 decorator: @Injectable() => (deleted)
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: StartupLog __injectable__: true
+  mutant:   StartupLog __injectable__: undefined
+== m68 tokens.mts:4 token name (Lab A): Symbol("CONFIG") => Symbol("CONFIGX")
+  typecheck exit 0
+  original: strict get CONFIG: Nest could not find Symbol(CONFIG) element
+  mutant:   strict get CONFIG: Nest could not find Symbol(CONFIGX) element
+== m69 tokens.mts:5 token name (Lab A): Symbol("LOGGER") => Symbol("LOGGERX")
+  typecheck exit 0
+  original: strict get LOGGER: Nest could not find Symbol(LOGGER) element
+  mutant:   strict get LOGGER: Nest could not find Symbol(LOGGERX) element
+== m70 orders.service.mts:18 field deleted (Lab A): readonly store: OrderStore; => (delete
+  typecheck exit 2: 3 error(s): error TS2339: Property 'store' does not exist on
+  original: OrdersService keys: store,logger,parser plain true
+  mutant:   OrdersService keys: logger,parser,store plain true
+== m71 orders.service.mts:19 field deleted (Lab A): readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  original: OrdersService keys: store,logger,parser plain true
+  mutant:   OrdersService keys: store,parser,logger plain true
+== m72 orders.service.mts:20 field deleted (Lab A): readonly parser: OrderParser; => (dele
+  typecheck exit 2: 2 error(s): error TS2339: Property 'parser' does not exist o
+  no observation differs
+== m73 orders.service.mts:16 decorator (Lab A): @Injectable() => (deleted)
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: OrdersService __injectable__: true
+  mutant:   OrdersService __injectable__: undefined
+== m74 order-parser.mts:9 decorator (Lab A): @Injectable() => (deleted)
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: OrderParser __injectable__: true
+  mutant:   OrderParser __injectable__: undefined
+== m75 tsconfig.build.json:8 build (Lab A): "sourceMap": true, => (deleted)
+  typecheck exit 0
+  original: ConfigError frame: config.mts
+  mutant:   ConfigError frame: config.mjs

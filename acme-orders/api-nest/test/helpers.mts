@@ -1,12 +1,16 @@
 // file: acme-orders/api-nest/test/helpers.mts
-// Shared by the three test files: an order, a temporary folder, a fake store and the
-// environment a test sets for the providers that read process.env.
+// Shared by the test files: an order, a temporary folder, a fake store and a logger
+// whose rows a test can read.
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { TestContext } from "node:test";
 import type { SupplierOrder } from "acme-orders";
+import { createLogger } from "../../server/src/log/logger.mts";
+import type { Logger } from "../../server/src/log/logger.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
+
+export type Row = Record<string, unknown>;
 
 export const TOKEN = "a-test-token-of-20-chars-or-more";
 
@@ -26,16 +30,12 @@ export async function tempDir(t: TestContext): Promise<string> {
   return dir;
 }
 
-// Sets variables for one test and restores the old values when it ends.
-export function setEnv(t: TestContext, values: Record<string, string>): void {
-  for (const [name, value] of Object.entries(values)) {
-    const before = process.env[name];
-    process.env[name] = value;
-    t.after(() => {
-      if (before === undefined) delete process.env[name];
-      else process.env[name] = before;
-    });
-  }
+// A logger whose rows (parsed JSON) a test reads: nothing goes to the standard output.
+export function rowsLogger(): { readonly logger: Logger; readonly rows: Row[] } {
+  const rows: Row[] = [];
+  const sink = (line: string) => void rows.push(JSON.parse(line) as Row);
+  const logger = createLogger({ sink });
+  return { logger, rows };
 }
 
 // An in-memory store: no file, so a test that uses it cannot touch the disk.
