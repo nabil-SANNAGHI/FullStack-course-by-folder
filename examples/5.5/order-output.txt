@@ -1,0 +1,45 @@
+$ node scripts/run-nest-example.mjs examples/5.5/order.mts
+GET /t?q=1 -> 200 1
+  middleware
+  guard:APP_GUARD
+  guard:global
+  guard:controller
+  guard:method
+  interceptor:global:in
+  interceptor:controller:in
+  interceptor:method:in
+  pipe:global:query
+  pipe:controller:query
+  pipe:method:query
+  pipe:parameter:query
+  handler
+  interceptor:method:out
+  interceptor:controller:out
+  interceptor:global:out
+GET /t?q=boom -> 500 {"by":"filter:method"}
+  middleware
+  guard:APP_GUARD
+  guard:global
+  guard:controller
+  guard:method
+  interceptor:global:in
+  interceptor:controller:in
+  interceptor:method:in
+  pipe:global:query
+  pipe:controller:query
+  pipe:method:query
+  pipe:parameter:query
+  handler
+  interceptor:method:error
+  interceptor:controller:error
+  interceptor:global:error
+  filter:method
+GET /t?q=1 (x-deny) -> 403 {"by":"filter:method"}
+  middleware
+  guard:APP_GUARD
+  guard:global
+  guard:controller
+  filter:method
+GET /nowhere -> 404 {"by":"filter:global"}
+  middleware
+  filter:global
