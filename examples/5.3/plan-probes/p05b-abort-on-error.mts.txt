@@ -1,0 +1,19 @@
+// Probe 05b: with the default `abortOnError`, an error inside NestFactory.create or an
+// app.get() call is handled by Nest, not thrown to the caller's try/catch.
+import "reflect-metadata";
+import { Injectable, Module, Scope } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+@Injectable({ scope: Scope.TRANSIENT })
+class Transient {}
+@Module({ providers: [Transient] })
+class M {}
+
+const app = await NestFactory.create(M, { logger: ["error"] });
+try {
+  app.get(Transient);
+  console.log("get() returned");
+} catch {
+  console.log("caught in the caller's try/catch");
+}
+console.log("after the try/catch");

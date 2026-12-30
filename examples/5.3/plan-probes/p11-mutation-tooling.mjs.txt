@@ -1,0 +1,29 @@
+// Probe 11: can the Part 05 mutant generator (examples/5.2/mutate.mjs) parse Nest files?
+// It validates a mutant with module.stripTypeScriptTypes; a decorator is not stripped.
+import { stripTypeScriptTypes } from "node:module";
+import ts from "typescript";
+
+const decorated = `@Injectable()\nexport class A {\n  run(): number {\n    return 1;\n  }\n}\n`;
+const broken = decorated.replace("return 1;", "return 1 +;");
+
+function viaStrip(label, source) {
+  try {
+    stripTypeScriptTypes(source);
+    console.log(`stripTypeScriptTypes ${label}: parsed`);
+  } catch (error) {
+    console.log(`stripTypeScriptTypes ${label}: ${error.code ?? error.name}`);
+  }
+}
+function viaTranspile(label, source) {
+  const out = ts.transpileModule(source, {
+    reportDiagnostics: true,
+    fileName: "a.mts",
+    compilerOptions: { experimentalDecorators: true, emitDecoratorMetadata: true },
+  });
+  const codes = (out.diagnostics ?? []).map((d) => `TS${d.code}`).join(",");
+  console.log(`ts.transpileModule ${label}: ${codes === "" ? "parsed" : codes}`);
+}
+viaStrip("decorated, valid", decorated);
+viaStrip("decorated, syntax error", broken);
+viaTranspile("decorated, valid", decorated);
+viaTranspile("decorated, syntax error", broken);

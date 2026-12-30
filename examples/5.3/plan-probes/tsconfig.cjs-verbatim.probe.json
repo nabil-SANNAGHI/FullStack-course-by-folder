@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": false,
+    "rootDir": "src-cjs"
+  },
+  "include": ["src-cjs/**/*.cts"],
+  "exclude": []
+}

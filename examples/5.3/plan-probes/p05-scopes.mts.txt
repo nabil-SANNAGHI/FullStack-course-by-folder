@@ -1,0 +1,133 @@
+// Probe 05: instance counts for DEFAULT, REQUEST and TRANSIENT, bubbling, ContextIdFactory.
+import "reflect-metadata";
+import { Controller, Get, Injectable, Module, Scope } from "@nestjs/common";
+import { ContextIdFactory, ModuleRef, NestFactory } from "@nestjs/core";
+import type { AddressInfo } from "node:net";
+
+const made = { shared: 0, perRequest: 0, transient: 0, consumer: 0, controller: 0 };
+
+@Injectable()
+class Shared {
+  constructor() {
+    made.shared += 1;
+  }
+}
+@Injectable({ scope: Scope.REQUEST })
+class PerRequest {
+  constructor() {
+    made.perRequest += 1;
+  }
+}
+@Injectable({ scope: Scope.TRANSIENT })
+class Transient {
+  constructor() {
+    made.transient += 1;
+  }
+}
+@Injectable() // no scope option: DEFAULT, but it depends on a REQUEST provider
+class Consumer {
+  readonly perRequest: PerRequest;
+  constructor(perRequest: PerRequest) {
+    this.perRequest = perRequest;
+    made.consumer += 1;
+  }
+}
+@Injectable()
+class UsesTransientA {
+  readonly t: Transient;
+  constructor(t: Transient) {
+    this.t = t;
+  }
+}
+@Injectable()
+class UsesTransientB {
+  readonly t: Transient;
+  constructor(t: Transient) {
+    this.t = t;
+  }
+}
+
+@Controller("plain")
+class PlainController {
+  readonly shared: Shared;
+  constructor(shared: Shared) {
+    this.shared = shared;
+    made.controller += 1;
+  }
+  @Get()
+  get(): string {
+    return "plain";
+  }
+}
+@Controller("scoped")
+class ScopedController {
+  readonly consumer: Consumer;
+  constructor(consumer: Consumer) {
+    this.consumer = consumer;
+    made.controller += 1;
+  }
+  @Get()
+  get(): string {
+    return "scoped";
+  }
+}
+
+const reset = (): void => {
+  for (const key of Object.keys(made) as (keyof typeof made)[]) made[key] = 0;
+};
+const show = (label: string): void => console.log(label.padEnd(34), JSON.stringify(made));
+
+async function run(label: string, controller: new (...args: never[]) => unknown, path: string,
+  providers: (new (...args: never[]) => unknown)[]): Promise<void> {
+  reset();
+  @Module({ controllers: [controller], providers })
+  class M {}
+  const app = await NestFactory.create(M, { logger: false });
+  await app.listen(0, "127.0.0.1");
+  const { port } = app.getHttpServer().address() as AddressInfo;
+  show(`${label}: after boot`);
+  for (let i = 0; i < 3; i += 1) await (await fetch(`http://127.0.0.1:${port}/${path}`)).text();
+  show(`${label}: after 3 requests`);
+  await app.close();
+}
+await run("DEFAULT only", PlainController, "plain", [Shared]);
+await run("REQUEST bubbles to consumer", ScopedController, "scoped", [PerRequest, Consumer]);
+
+// TRANSIENT: every consumer gets its own instance, constructed at boot.
+reset();
+@Module({ providers: [Transient, UsesTransientA, UsesTransientB] })
+class TransientModule {}
+const t = await NestFactory.create(TransientModule, { logger: false, abortOnError: false });
+show("TRANSIENT: after boot (2 consumers)");
+console.log("consumers share the transient:", t.get(UsesTransientA).t === t.get(UsesTransientB).t);
+try {
+  t.get(Transient);
+} catch (error) {
+  console.log("get(Transient):", (error as Error).message.split("\n")[0]);
+}
+const a = await t.resolve(Transient);
+const b = await t.resolve(Transient);
+console.log("resolve(Transient) twice, same instance:", a === b);
+await t.close();
+
+// REQUEST scope outside HTTP: ContextIdFactory + ModuleRef.resolve.
+reset();
+@Module({ providers: [PerRequest] })
+class RequestModule {}
+const r = await NestFactory.create(RequestModule, { logger: false, abortOnError: false });
+show("REQUEST: after boot");
+try {
+  r.get(PerRequest);
+} catch (error) {
+  console.log("get(PerRequest):", (error as Error).message.split("\n")[0]);
+}
+const ref = r.get(ModuleRef);
+const id1 = ContextIdFactory.create();
+const id2 = ContextIdFactory.create();
+const x = await ref.resolve(PerRequest, id1);
+const y = await ref.resolve(PerRequest, id1);
+const z = await ref.resolve(PerRequest, id2);
+console.log("resolve with the same context id, same instance:", x === y);
+console.log("resolve with another context id, same instance:", x === z);
+show("REQUEST: after 3 resolves");
+await r.close();

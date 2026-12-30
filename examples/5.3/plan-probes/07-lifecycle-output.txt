@@ -1,0 +1,20 @@
+after create (no init):
+after init:
+  B.onModuleInit
+  A.onModuleInit
+  C.onModuleInit
+  B.onApplicationBootstrap
+  A.onApplicationBootstrap
+  C.onApplicationBootstrap
+after listen:
+after close:
+  A.onModuleDestroy
+  C.onModuleDestroy
+  B.onModuleDestroy
+  A.beforeApplicationShutdown(undefined)
+  C.beforeApplicationShutdown(undefined)
+  B.beforeApplicationShutdown(undefined)
+  A.onApplicationShutdown(undefined)
+  C.onApplicationShutdown(undefined)
+  B.onApplicationShutdown(undefined)
+exit 0

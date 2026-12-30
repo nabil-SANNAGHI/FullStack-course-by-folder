@@ -1,0 +1,26 @@
+import { Inject, Module } from "@nestjs/common";
+import type { OnModuleDestroy } from "@nestjs/common";
+import { openOrderStore } from "../../../server/src/store/file-store.mts";
+import type { OrderStore } from "../../../server/src/store/file-store.mts";
+import type { Config } from "../../../server/src/config.mts";
+import { CONFIG, ORDER_STORE } from "../tokens.mts";
+
+@Module({
+  providers: [
+    {
+      provide: ORDER_STORE,
+      inject: [CONFIG],
+      useFactory: (config: Config): Promise<OrderStore> => openOrderStore(config.DATA_DIR),
+    },
+  ],
+  exports: [ORDER_STORE],
+})
+export class StoreModule implements OnModuleDestroy {
+  private readonly store: OrderStore;
+  constructor(@Inject(ORDER_STORE) store: OrderStore) {
+    this.store = store;
+  }
+  async onModuleDestroy(): Promise<void> {
+    await this.store.close();
+  }
+}

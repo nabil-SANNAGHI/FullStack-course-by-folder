@@ -1,0 +1,49 @@
+$ (cd acme-orders && npm install --dry-run --save-exact @nestjs/common@12.8.0 ...)
+added 30 packages
+$ tsc -p api-nest   # typecheck (noEmit)
+exit 0
+$ tsc -p api-nest/tsconfig.build.json   # emit, with type checking
+exit 2
+error lines: 22
+distinct codes: error TS2877 
+files named: 9
+$ tsc -p api-nest/tsconfig.build.json --noCheck
+exit 0
+$ ls api-nest/dist
+api-express
+api-nest
+server
+src
+$ node --test "api-nest/dist/api-nest/**/*.test.mjs"
+✔ the service reads and writes through an overridden store
+✔ a missing provider fails at compile, before any test body
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+$ node  api-nest/dist/api-nest/bin/boom.mjs   # a throw, with and without maps
+<tmp>/acme/api-nest/dist/api-nest/bin/boom.mjs:2
+Error: boom
+    at explode (<tmp>/acme/api-nest/dist/api-nest/bin/boom.mjs:2:11)
+$ node --enable-source-maps api-nest/dist/api-nest/bin/boom.mjs   # a throw, with and without maps
+<tmp>/acme/api-nest/bin/boom.mts:2
+Error: boom
+    at explode (<tmp>/acme/api-nest/bin/boom.mts:2:9)
+$ node api-nest/dist/api-nest/bin/proto.mjs nest   # Nest hosted by startApp
+/health 200 {"status":"ok"}
+/livez 200 {"status":"ok"}
+/readyz 200 {"status":"ready"}
+/orders/PO-1 404 {"message":"Cannot GET /orders/PO-1","error":"Not Found","statusCode":404}
+/nope 404 {"message":"Cannot GET /nope","error":"Not Found","statusCode":404}
+exit called 0
+$ node api-nest/dist/api-nest/bin/seam.mjs plain
+timeouts 12345 23456 3456
+events after start: onModuleInit | onApplicationBootstrap
+GET /health 200 {"status":"ok"}
+exit called 0
+events after shutdown: onModuleInit | onApplicationBootstrap
+$ node api-nest/dist/api-nest/bin/seam.mjs close
+timeouts 12345 23456 3456
+events after start: onModuleInit | onApplicationBootstrap
+GET /health 200 {"status":"ok"}
+exit called 0
+events after shutdown: onModuleInit | onApplicationBootstrap | onModuleDestroy | beforeApplicationShutdown undefined | onApplicationShutdown undefined

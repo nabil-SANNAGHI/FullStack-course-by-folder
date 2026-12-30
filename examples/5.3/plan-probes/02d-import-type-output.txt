@@ -1,0 +1,5 @@
+import type  -> Function
+import value -> Clock
+UsesValue clock is a Clock: true
+UsesType: Nest can't resolve dependencies of the UsesType (?). Please make sure that the argument Function at index [0] is available in the Bad module.
+exit 0

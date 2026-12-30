@@ -746,6 +746,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.2.15 Interview questions and self-check quiz (interview) -> 5.2.15-interview-quiz.md
   - 5.2.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.2.16-summary-answer-key.md
 - 5.3 NestJS Architecture: Modules, Providers & Dependency Injection
+  - 5.3.1 Why this matters, objectives and prerequisites -> 5.3.01-why-this-matters.md
+  - 5.3.2 Dependency injection and the container, by hand (core) -> 5.3.02-di-container.md
+  - 5.3.3 Decorators, metadata and the build (core) -> 5.3.03-decorators-metadata-build.md
+  - 5.3.4 The Nest application: providers, `@Injectable()` and `NestFactory` (core) -> 5.3.04-nest-application.md
+  - 5.3.5 Custom providers and tokens (core) -> 5.3.05-custom-providers.md
+  - 5.3.6 Modules and encapsulation (core) -> 5.3.06-modules-encapsulation.md
+  - 5.3.7 Dynamic modules (core) -> 5.3.07-dynamic-modules.md
+  - 5.3.8 Scopes and circular dependencies (core) -> 5.3.08-scopes-cycles.md
+  - 5.3.9 Lifecycle hooks (core) -> 5.3.09-lifecycle-hooks.md
+  - 5.3.10 The testing module (core) -> 5.3.10-testing-module.md
+  - 5.3.11 Guided lab A: the first modules and providers (guided lab) -> 5.3.11-lab-first-module.md
+  - 5.3.12 Guided lab B: a dynamic module, hooks, scopes and Nest under `startApp` (guided lab) -> 5.3.12-lab-modules-host.md
+  - 5.3.13 Common mistakes and debugging clinic (debugging clinic) -> 5.3.13-common-mistakes.md
+  - 5.3.14 Exercises (exercises) -> 5.3.14-exercises.md
+  - 5.3.15 Interview questions and quiz (interview) -> 5.3.15-interview-quiz.md
+  - 5.3.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.3.16-summary-answer-key.md
 - 5.4 Controllers, DTOs & Validation with Standard Schema
 - 5.5 The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters
 - 5.6 Configuration, Request Context & Multi-Tenancy in NestJS

@@ -1,0 +1,10 @@
+useValue   RATE          : 7
+useClass   GREETER       : bonjour ana | FrenchGreeter
+useFactory ASYNC_CONN    : {"opened":true} factory calls: 1
+@Optional  AUDIT         : undefined
+useExisting ALIAS === EnglishGreeter instance: true
+useClass COPY === EnglishGreeter instance: false
+get(Report) twice same instance: true
+required, missing: Nest can't resolve dependencies of the NeedsAudit (?). Please make sure that the argument "AUDIT" at index [0] is available in the NoAudit module.
+throwing factory: factory failed
+exit 0

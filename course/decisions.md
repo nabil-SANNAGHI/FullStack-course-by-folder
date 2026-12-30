@@ -11587,3 +11587,60 @@ parser: extended` with `allowPrototypes` and `trust proxy`.
 - **D80** (D45(b) applied to Chapter 5.2, 2026-12-30) 5.2.11 says the Lab A survivor and mutant commands read the live tree: they reproduce only from `git archive 586876d` (the Lab A commit) and print other results after Lab B. The headers of `probe-lab-a.sh`, `probe-lab-a-survivor.sh` (at HEAD it prints an empty `the line in router.mts:` and `mutant: pass 24 / fail 0` against the saved `fail 1`) and `probe-lab-a-mutants.sh` name that commit; `lab-a-differences.mts` is the exception: at HEAD it prints the same table as the saved Lab A output (checked again, `diff` empty), and its header now says so (it said the opposite). Its one 98-character line was re-wrapped.
 - **D81** (correction of D69, 2026-12-30) D69's "a second `res.json` raised nothing" is wrong. In Express 5.3.0 a second `res.json({ b: 2 })` after `res.status(404).json({ a: 1 })` throws `ERR_HTTP_HEADERS_SENT` (as do `res.send("x")` and `res.set(...)`; `res.status(500)` does not), and 5.1.8's saved run is right. D69's test called `res.json(order)` with `order` undefined, and `res.json(undefined)` raises nothing. 5.2.3 now says "a handler that sends a header or a body anyway throws `ERR_HTTP_HEADERS_SENT`"; the key's cheat sheet says "body or header again", its checklist "never a second body" and note 4 "sends a body or header anyway throws" (word-neutral, 5.2.16 stays 1,410). The key's note 5 gained "under both settings" (the `status: 200` row is 500 with `NODE_ENV` unset and `production`), so it is 100 words by the D44 count, and four words were dropped from notes 4 and 10; the ten notes are 100 to 106. The reviewer's evidence is a probe of his own, not a saved run; the book states only what `headers-swallowed-output.txt` shows.
 - **D82** (2026-12-30) F-6: 5.2.8 says an access log label can be `baseUrl` plus `route.path` and that Lab B's `accessLog` (Section 5.1.12) logs `route.path` alone, so a `/v1` and a `/v2` mount would share a label; the lab file and its tests are unchanged. F-1: `::: version` boxes in 5.2.2 (Express 5.3.0 and `router` 2.3.0 pick the handler by `fn.length`; Express 4.22.3 forwards no rejected promise), 5.2.3 (`finalhandler` 2.1.1, `body-parser` 2.4.0 line numbers), 5.2.4 (Express 5 `simple` default, `qs` 6.17.2 `arrayLimit` 20 and `parameterLimit` 1,000 from its README, `allowPrototypes: true`), 5.2.8 (`router` 2.3.0 lines 414 and 444), 5.2.10 (`listRoutes()`). F-4: the `.transform`, `.pipe`, `.default`, `z.NEVER` and `ctx.issues.push` sentences use Zod 4.6.7's typings (`node_modules/zod/v4/classic/schemas.d.ts` and `core/core.d.ts`: "a special constant with type `never`") and the saved `query-coerce` run; glossary rows added, plus "stub (test sense)" (F-11). F-8: 5.2.4 has a "Not run" line for `qs` `depth`, `strictDepth` and `throwOnLimitExceeded`. F-13: "the app's `env` setting, which starts as `NODE_ENV`". F-14: the second "a framework resolves them for you (Chapter 5.3)" removed from 5.2.12 (5.2.7 says it once, 5.2.10 forwards by name). F-15: the Lab B `m63` row prints "adds `app.enable("strict routing");`" (a `show` pair in `lab-b-manual-mutants.mjs`; the saved `.tsv` and `.txt` verdict files edited in that one cell, both reports regenerated, no mutant re-run). N-1 (six prose lines re-wrapped), N-2 ("output lines folded"), N-3 (content type compared, not printed), N-4 (each exercise box names its starter file).
+
+## 2026-12-30: Chapter 5.3 plan (NestJS Architecture; approved automatically by standing delegation)
+
+Plan: course/plans/chapter-5.3.md (Status: approved, automatic, 2026-12-30). Probes:
+examples/5.3/plan-probes/ (Node.js 26.14.0, Nest 12.8.0, TypeScript 6.0.3, Express 5.3.0; the
+tree at the end of Chapter 5.2: `npm test` 669, `server` 287). Sections: 5.3.01 why; 02 the
+container by hand; 03 decorators, metadata and the build; 04 the Nest application; 05 custom
+providers; 06 modules and encapsulation; 07 dynamic modules; 08 scopes and cycles; 09 lifecycle
+hooks; 10 the testing module; 11 lab A; 12 lab B; 13 clinic; 14 exercises (6); 15 interview (10)
+and quiz (9); 16 summary and key. The Part 05 decisions D1-D17, the 5.1 decisions D18-D45 and
+the 5.2 decisions D46-D82 apply; the planner's recommendation was taken on every open point:
+
+- **D83** 16 files with nine core sections (the Part plan had ten core and 17 files: the CLI and
+  layout cluster is carried by 5.3.4), 6,600 planned prose words (the Part plan budget; about 650
+  left for the fix pass under the 7,000 cap; key 1,400 with a hard stop at 1,450; non-key
+  sections expected at 90 to 95% of target).
+- **D84** Order: toy container (no decorator), decorators and the build, the Nest application,
+  custom providers, modules, dynamic modules, scopes and cycles, hooks, testing module. Two
+  probe facts correct earlier text without editing closed sections: a decorator under Node type
+  stripping is `SyntaxError: Invalid or unexpected token` (the Part plan said
+  `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`, the code for a parameter property); 1.12.4's "use tsx or a
+  bundler" is corrected in 5.3.3 (tsx boots but emits no `design:paramtypes` without the flags
+  and then injects `undefined`); an interface import error is TS1484, not TS1272.
+- **D85** Build: `tsc -p api-nest/tsconfig.build.json --noCheck` (explicit `rootDir: ".."`
+  because TS 6 requires one; `rewriteRelativeImportExtensions`; `sourceMap`) because the
+  non-relative `#lib/*.mts` imports make a checked emit exit 2 (TS2877, 22 lines) while still
+  emitting; `typecheck` is the `noEmit` project; tests run from
+  `api-nest/dist/api-nest/**/*.test.mjs` with `--enable-source-maps`; `build:nest` cleans `dist`
+  first; no `.gitignore` change (`dist/` already ignores it).
+- **D86** Nest examples run through `scripts/run-nest-example.mjs` over
+  `examples/tsconfig.nest.build.json`; `examples/tsconfig.nest.json` is typechecked by a third
+  entry in `scripts/typecheck-examples.mjs`; `"5.3/**"` is excluded from `examples/tsconfig.json`;
+  Nest packages go into the root `package.json` devDependencies (added by the 5.3.3 writer);
+  one GUIDE.md paragraph and one CLAUDE.md file-map line (the author may veto).
+- **D87** Lab split: Lab A = tokens, `CONFIG` and `LOGGER` providers, static `CoreModule`, owning
+  `StoreModule`, `OrdersService`, tests through the testing module; Lab B = `CoreModule.forRoot`
+  (global, dynamic), `StoreModule.forRoot` (owning or borrowed), `HealthController`,
+  `StartupLog`, hook and scope tests, `createNestHost` under `startApp`, `serve-nest.mts`.
+- **D88** Test target +30 (Lab A 14, Lab B 16): `npm test` is two summaries, 669 plus
+  `test:nest` 30, about 699; `server` 287 and `api-express` 76 unchanged. Replaces the Part plan's
+  +24 (computed from the pre-5.1 baseline 569); every later target moves by the same difference.
+- **D89** Ownership: `StoreModule.forRoot({ store })` borrows the store `startApp` opened and
+  never closes it; the owning form opens it from `DATA_DIR` and closes it in `onModuleDestroy`.
+  `startApp` does not call `app.close()` (probe 12), so `serve-nest.mts` passes an `extraSteps`
+  entry; 5.10 owns the order against the coordinator.
+- **D90** Examples and tests create Nest apps with `{ logger: false, abortOnError: false }`:
+  with the default, errors from `create` and `app.get()` are logged and the process exits 1
+  instead of throwing (probes 02g, 05b). The clinic shows the default.
+- **D91** Mutation tooling: `examples/5.2/mutate.mjs` is copied with a new file list; its parse
+  check accepts decorated files (probe 11); a mutant that only breaks the build is "build error,
+  skipped".
+- **D92** The CLI scaffold is run once in `mktemp -d` and removed; its `@nestjs/observe` wiring
+  (a hosted service) is read and named, never installed; the scaffold's `AGENTS.md` and
+  `CLAUDE.md` are listed, not used.
+- **D93** Lifecycle tests assert phases, not order within a phase (not a documented contract);
+  Nest loads `reflect-metadata` itself (probe 01e), so lab entry points do not import it; no
+  re-pin of the Nest set (D11 unused: `latest` is still 12.8.0 on 2026-12-30).

@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { Test } from "@nestjs/testing";
+import type { SupplierOrder } from "acme-orders";
+import { silentLogger } from "../../server/src/log/logger.mts";
+import { CoreModule } from "../src/app.module.mts";
+import { OrdersModule } from "../src/orders/orders.module.mts";
+import { OrdersService } from "../src/orders/orders.service.mts";
+import { ORDER_STORE } from "../src/tokens.mts";
+
+function fakeStore() {
+  const rows = new Map<string, SupplierOrder>();
+  const calls = { closed: 0 };
+  return {
+    calls,
+    store: {
+      get: (ref: string) => rows.get(ref),
+      put: async (order: SupplierOrder) => void rows.set(order.ref, order),
+      close: async () => void (calls.closed += 1),
+    },
+  };
+}
+
+test("the service reads and writes through an overridden store", async () => {
+  const dir = path.join(mkdtempSync(path.join(tmpdir(), "nest-test-")), "never-opened");
+  const env = { DATA_DIR: dir, API_TOKEN: "x".repeat(24) };
+  const { store, calls } = fakeStore();
+  const moduleRef = await Test.createTestingModule({
+    imports: [CoreModule.forRoot(env, silentLogger), OrdersModule],
+  })
+    .overrideProvider(ORDER_STORE)
+    .useValue(store)
+    .compile();
+  const service = moduleRef.get(OrdersService);
+  assert.equal(service.find("PO-1"), undefined);
+  assert.equal(existsSync(dir), false, "the real store was never opened");
+  await moduleRef.close();
+  assert.equal(calls.closed, 1, "StoreModule closed the store on module destroy");
+});
+
+test("a missing provider fails at compile, before any test body", async () => {
+  await assert.rejects(
+    Test.createTestingModule({ providers: [OrdersService] }).compile(),
+    /Nest can't resolve dependencies of the OrdersService/,
+  );
+});

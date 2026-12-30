@@ -1,0 +1,12 @@
+// Probe 02b (compiled on its own, expected to FAIL): an interface imported without
+// `import type` in a decorated signature (isolatedModules + emitDecoratorMetadata).
+import { Injectable } from "@nestjs/common";
+import { Mailer } from "./p02c-mailer.mts";
+
+@Injectable()
+export class BadNotifier {
+  readonly mailer: Mailer;
+  constructor(mailer: Mailer) {
+    this.mailer = mailer;
+  }
+}

@@ -1,0 +1,39 @@
+// Probe 06c: the working ESM form: forwardRef to the class, interface-typed parameters.
+import "reflect-metadata";
+import { forwardRef, Inject, Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+interface InvoicesApi {
+  total(): number;
+}
+interface OrdersApi {
+  count(): number;
+}
+
+@Injectable()
+class Orders implements OrdersApi {
+  readonly invoices: InvoicesApi;
+  constructor(@Inject(forwardRef(() => Invoices)) invoices: InvoicesApi) {
+    this.invoices = invoices;
+  }
+  count(): number {
+    return 3;
+  }
+}
+@Injectable()
+class Invoices implements InvoicesApi {
+  readonly orders: OrdersApi;
+  constructor(@Inject(forwardRef(() => Orders)) orders: OrdersApi) {
+    this.orders = orders;
+  }
+  total(): number {
+    return this.orders.count() * 10;
+  }
+}
+@Module({ providers: [Orders, Invoices] })
+class M {}
+
+const app = await NestFactory.create(M, { logger: false, abortOnError: false });
+console.log("Invoices.total() via Orders:", app.get(Invoices).total());
+console.log("Orders sees Invoices:", app.get(Orders).invoices === app.get(Invoices));
+await app.close();

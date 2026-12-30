@@ -1,0 +1,117 @@
+$ npx @nestjs/cli@12.1.0 new demo-app --package-manager npm --skip-git --skip-install --strict
+CREATE demo-app/.gitattributes
+CREATE demo-app/.oxlintrc.json
+CREATE demo-app/.prettierrc
+CREATE demo-app/AGENTS.md
+CREATE demo-app/CLAUDE.md
+CREATE demo-app/README.md
+CREATE demo-app/nest-cli.json
+CREATE demo-app/tsconfig.build.json
+CREATE demo-app/tsconfig.json
+CREATE demo-app/vitest.config.e2e.ts
+CREATE demo-app/vitest.config.ts
+CREATE demo-app/package.json
+CREATE demo-app/src/app.controller.ts
+CREATE demo-app/src/app.module.ts
+CREATE demo-app/src/app.service.ts
+CREATE demo-app/src/main.ts
+CREATE demo-app/src/app.controller.spec.ts
+CREATE demo-app/test/app.e2e-spec.ts
+$ find . -type f | sort
+./.gitattributes
+./.oxlintrc.json
+./.prettierrc
+./AGENTS.md
+./CLAUDE.md
+./README.md
+./nest-cli.json
+./package.json
+./src/app.controller.spec.ts
+./src/app.controller.ts
+./src/app.module.ts
+./src/app.service.ts
+./src/main.ts
+./test/app.e2e-spec.ts
+./tsconfig.build.json
+./tsconfig.json
+./vitest.config.e2e.ts
+./vitest.config.ts
+$ cat src/app.module.ts
+import { Module } from '@nestjs/common';
+import { createObserveModule } from '@nestjs/observe';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+
+export const { ObserveModule, ObserveInstrument } = createObserveModule();
+
+@Module({
+  imports: [
+    // Distributed tracing, auto-correlated logs, request/job metrics, error
+    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
+    // then run `npx @nestjs/observe link` to write your key pair into .env.
+    ObserveModule.forRoot({
+      appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
+      appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
+      serviceId: 'demo-app',
+    }),
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+$ cat src/main.ts
+import { NestFactory } from '@nestjs/core';
+import { AppModule, ObserveInstrument } from './app.module.js';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule, {
+    instrument: ObserveInstrument,
+  });
+  await app.listen(process.env.PORT ?? 3000);
+}
+await bootstrap();
+$ cat src/app.controller.ts
+import { Controller, Get } from '@nestjs/common';
+import { AppService } from './app.service.js';
+
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) {}
+
+  @Get()
+  getHello(): string {
+    return this.appService.getHello();
+  }
+}
+$ cat nest-cli.json
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true
+  }
+}
+$ cat tsconfig.build.json
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "test", "dist", "**/*spec.ts"]
+}
+$ tsconfig.json: compilerOptions
+module "nodenext"
+target "ES2023"
+experimentalDecorators true
+emitDecoratorMetadata true
+isolatedModules true
+strict true
+rootDir "."
+outDir "./dist"
+types ["vitest/globals","node"]
+$ package.json: type, dependencies, scripts.build/start
+type module
+dependencies {"@nestjs/common":"^12.0.1","@nestjs/core":"^12.0.1","@nestjs/observe":"^0.3.0","@nestjs/platform-express":"^12.0.1","reflect-metadata":"^0.2.2","rxjs":"^7.8.1"}
+build nest build | start nest start | start:prod node dist/main

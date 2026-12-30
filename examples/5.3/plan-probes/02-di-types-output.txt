@@ -1,0 +1,30 @@
+design:paramtypes Billing       ["Clock"]
+design:paramtypes Notifier      ["Object"]
+design:paramtypes TokenNotifier ["Object"]
+self:paramtypes TokenNotifier   [{"index":0}]
+by class type: ok
+interface-typed parameter: Error: Nest can't resolve dependencies of the Notifier (?). Please make sure that the argument at index [0] is available in the current module.
+
+Potential solutions:
+- The dependency at index [0] appears to be undefined at runtime
+- This commonly occurs when using 'import type' instead of 'import' for injectable classes
+- Check your imports and change:
+  ❌ import type { SomeService } from './some.service';
+  ✅ import { SomeService } from './some.service';
+- Ensure the imported class is decorated with @Injectable() or is a valid provider
+- If using dynamic imports, ensure the class is available at runtime, not just for type checking
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+@Inject(MAILER): ok
+class not registered: Error: Nest can't resolve dependencies of the Billing (?). Please make sure that the argument Clock at index [0] is available in the MissingClock module.
+
+Potential solutions:
+- Is MissingClock a valid NestJS module?
+- If Clock is a provider, is it part of the current MissingClock?
+- If Clock is exported from a separate @Module, is that module imported within MissingClock?
+  @Module({
+    imports: [ /* the Module containing Clock */ ]
+  })
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+exit 0

@@ -1,0 +1,3 @@
+design:paramtypes Billing: null
+boots; Billing.clock is undefined
+exit 0

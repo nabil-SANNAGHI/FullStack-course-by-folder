@@ -1,0 +1,16 @@
+import { Controller, Get } from "@nestjs/common";
+import { GreetingService } from "./p01-greeting.service.mts";
+
+@Controller("hello")
+export class HelloController {
+  private readonly greeting: GreetingService;
+
+  constructor(greeting: GreetingService) {
+    this.greeting = greeting;
+  }
+
+  @Get()
+  hello(): string {
+    return this.greeting.greet("nest");
+  }
+}

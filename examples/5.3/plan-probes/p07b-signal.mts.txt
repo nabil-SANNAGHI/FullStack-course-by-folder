@@ -1,0 +1,31 @@
+// Probe 07b: enableShutdownHooks: a signal runs the shutdown hooks with the signal name;
+// each hook prints at once, because the process ends when the hooks have finished.
+import "reflect-metadata";
+import { Injectable, Module } from "@nestjs/common";
+import type {
+  BeforeApplicationShutdown, OnApplicationShutdown, OnModuleDestroy,
+} from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+@Injectable()
+class Tracer implements OnModuleDestroy, BeforeApplicationShutdown, OnApplicationShutdown {
+  onModuleDestroy(): void {
+    console.log("onModuleDestroy");
+  }
+  beforeApplicationShutdown(signal?: string): void {
+    console.log(`beforeApplicationShutdown(${String(signal)})`);
+  }
+  onApplicationShutdown(signal?: string): void {
+    console.log(`onApplicationShutdown(${String(signal)})`);
+  }
+}
+@Module({ providers: [Tracer] })
+class Root {}
+
+const app = await NestFactory.create(Root, { logger: false });
+app.enableShutdownHooks(["SIGTERM"]);
+await app.listen(0, "127.0.0.1");
+console.log("SIGTERM listeners before:", process.listenerCount("SIGTERM"));
+process.kill(process.pid, "SIGTERM");
+await new Promise((resolve) => setTimeout(resolve, 2000));
+console.log("still running after 2 s");

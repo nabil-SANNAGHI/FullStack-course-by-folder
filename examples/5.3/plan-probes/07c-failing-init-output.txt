@@ -1,0 +1,7 @@
+Good.onModuleInit
+Bad.onModuleInit (throws)
+init rejected: cannot open the resource
+-- close()
+Good.onModuleDestroy
+Bad.onModuleDestroy
+exit 0

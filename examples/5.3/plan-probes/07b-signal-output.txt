@@ -1,0 +1,5 @@
+SIGTERM listeners before: 1
+onModuleDestroy
+beforeApplicationShutdown(SIGTERM)
+onApplicationShutdown(SIGTERM)
+exit 143
