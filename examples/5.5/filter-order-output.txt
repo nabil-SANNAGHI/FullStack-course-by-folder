@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.5/filter-order.mts
+useGlobalFilters(All, AnyHttp), http: {"by":"AnyHttp"}
+useGlobalFilters(All, AnyHttp), plain: {"by":"All"}
+useGlobalFilters(AnyHttp, All), http: {"by":"All"}
+useGlobalFilters(AnyHttp, All), plain: {"by":"All"}
+APP_FILTER All, AnyHttp, http: {"by":"AnyHttp"}
+APP_FILTER AnyHttp, All, http: {"by":"All"}
+APP_FILTER All, useGlobalFilters(GlobalAll), plain: {"by":"GlobalAll"}
+method Missing + global All, missing: {"by":"Missing"}
+method Missing + global All, bad: {"by":"All"}

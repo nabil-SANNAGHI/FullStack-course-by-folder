@@ -1,0 +1,7 @@
+$ node scripts/run-nest-example.mjs examples/5.5/adapter.mts
+adapter, plain: 418 x-seen-by=adapter {"url":"/z/plain","isError":true}
+adapter, http: 418 x-seen-by=adapter {"url":"/z/http","isError":true}
+  delegating filter saw: secret detail
+base, plain: 500 x-seen-by=null {"statusCode":500,"message":"Internal server error"}
+  delegating filter saw: bad
+base, http: 400 x-seen-by=null {"message":"bad","error":"Bad Request","statusCode":400}
