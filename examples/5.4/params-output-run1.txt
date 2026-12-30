@@ -1,0 +1,14 @@
+$ node scripts/run-nest-example.mjs examples/5.4/params.mts
+GET /p/one/A%2FB -> 200 {"ref":"A/B","type":"string"}
+GET /p/all/x/y -> 200 {"params":{"a":"x","b":"y"}}
+GET /p/q?limit=5&cursor=abc -> 200 {"query":{"limit":"5","cursor":"abc"}}
+GET /p/q?limit=1&limit=2 -> 200 {"query":{"limit":["1","2"]}}
+GET /p/q?a[b]=1 -> 200 {"query":{"a[b]":"1"}}
+GET /p/limit?limit=5 -> 200 {"limit":"5","type":"string"}
+GET /p/limit -> 200 {"type":"undefined"}
+GET /p/h -> 200 {"id":"r-1"}
+POST /p/b "{\"a\":1}" -> 201 {"body":{"a":1},"type":"object"}
+POST /p/b "[1]" -> 201 {"body":[1],"type":"object"}
+POST /p/b "" -> 201 {"body":{},"type":"object"}
+POST /p/b "hello" -> 201 {"type":"undefined"}
+GET /p/r?x=1 -> 200 {"method":"GET","url":"/p/r?x=1"}
