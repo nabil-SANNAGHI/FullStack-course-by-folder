@@ -1,0 +1,119 @@
+$ bash examples/5.6/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/dist/5.6/exercises/ex-tenant-id/check-tenant-id.mjs
+FAIL a good id boots and arrives as a frozen { id }
+ok   the shortest (1), the longest (32), digits and dashes boot
+FAIL a dotted, path-like or upper-case id fails the boot
+FAIL an empty, too long, digit-first or missing id fails the boot
+ok   the message names the key and never the value
+FAIL: ex-tenant-id: a Zod schema on TENANT_ID that fails the boot
+exit 1
+$ node examples/dist/5.6/exercises/ex-schema/check-schema.mjs
+FAIL a good file boots and PORT arrives as a number
+FAIL the limits of PORT (1 and 65535) boot, 0 and 65536 do not
+FAIL a PORT with a fraction fails (an integer is required)
+FAIL a PORT that is not a number fails the boot and names PORT
+FAIL a 15-character token fails, a 16-character token boots
+FAIL a missing API_TOKEN fails and names only that key
+FAIL a missing key fails and the message holds no value
+ok   process.env is back as it was after every boot
+FAIL: ex-schema: replace validate by validationSchema: schema
+exit 1
+$ node examples/dist/5.6/exercises/ex-principal/check-principal.mjs
+FAIL a known token reaches the handler with its tenant
+FAIL the second tenant sees its own value, not the first
+FAIL 40 concurrent requests of two tenants never mix
+ok   a request with no token is refused by the guard (401)
+FAIL with no principal the provider throws (500), never a default
+FAIL: ex-principal: keep the request and read the principal inside tenantId()
+exit 1
+$ node examples/dist/5.6/exercises/ex-collide/check-collide.mjs
+ok   the correct wrapper is judged isolated
+FAIL no-prefix (one key space for everyone) is judged leaking
+FAIL no-separator (u-a against u-ab) is judged leaking
+FAIL keys-unfiltered (the listing of every tenant) is judged leaking
+FAIL keys-unstripped (the internal prefix shows) is judged faulty
+FAIL: ex-collide: write isolated(cache): two tenants, one key, u-a against u-ab
+exit 1
+$ node examples/dist/5.6/exercises/ex-body-limit/check-body-limit.mjs
+FAIL a public route (no tenant) gets the default
+FAIL a tenant without an override gets the default
+FAIL a tenant with an override gets its own value
+FAIL a tenant that is not in the registry throws, whatever its name
+FAIL accepts() uses the tenant's limit, and the limit itself fits
+FAIL a bodyLimit of 0, 1.5, 10 MiB + 1 or none fails, naming its path
+FAIL two bad values are both named, in the order of the schema
+ok   the bounds 1 and 10_485_760 boot
+ok   tenant ids: 1 to 32 characters of a-z, 0-9 and dashes, letter first
+ok   timeoutMs stays 1 to 60_000 and is named when out of range
+FAIL: ex-body-limit: add bodyLimit to the schema and resolve it per tenant
+exit 1
+$ node examples/dist/5.6/exercises/ex-break/check-break.mjs
+ok   the correct wrapper passes all four tests
+FAIL the broken wrapper makes at least one test fail
+FAIL exactly one test fails; the other three still pass
+ok   the broken wrapper still stores and reads (put, then get, one tenant)
+ok   with no tenant in the box the broken wrapper fails closed
+the test that dies: none
+FAIL: ex-break: change broken() so that exactly one of the four tests fails
+exit 1
+=== solutions
+$ node examples/dist/5.6/exercises/ex-tenant-id/check-tenant-id.mjs
+ok   a good id boots and arrives as a frozen { id }
+ok   the shortest (1), the longest (32), digits and dashes boot
+ok   a dotted, path-like or upper-case id fails the boot
+ok   an empty, too long, digit-first or missing id fails the boot
+ok   the message names the key and never the value
+PASS: a bad tenant id stops the boot, naming TENANT_ID only
+exit 0
+$ node examples/dist/5.6/exercises/ex-schema/check-schema.mjs
+ok   a good file boots and PORT arrives as a number
+ok   the limits of PORT (1 and 65535) boot, 0 and 65536 do not
+ok   a PORT with a fraction fails (an integer is required)
+ok   a PORT that is not a number fails the boot and names PORT
+ok   a 15-character token fails, a 16-character token boots
+ok   a missing API_TOKEN fails and names only that key
+ok   a missing key fails and the message holds no value
+ok   process.env is back as it was after every boot
+PASS: validationSchema alone validates, coerces PORT and names keys only
+exit 0
+$ node examples/dist/5.6/exercises/ex-principal/check-principal.mjs
+ok   a known token reaches the handler with its tenant
+ok   the second tenant sees its own value, not the first
+ok   40 concurrent requests of two tenants never mix
+ok   a request with no token is refused by the guard (401)
+ok   with no principal the provider throws (500), never a default
+PASS: the request-scoped provider reads the principal when asked, per request
+exit 0
+$ node examples/dist/5.6/exercises/ex-collide/check-collide.mjs
+ok   the correct wrapper is judged isolated
+ok   no-prefix (one key space for everyone) is judged leaking
+ok   no-separator (u-a against u-ab) is judged leaking
+ok   keys-unfiltered (the listing of every tenant) is judged leaking
+ok   keys-unstripped (the internal prefix shows) is judged faulty
+PASS: one test passes the correct wrapper and kills all four faults
+exit 0
+$ node examples/dist/5.6/exercises/ex-body-limit/check-body-limit.mjs
+ok   a public route (no tenant) gets the default
+ok   a tenant without an override gets the default
+ok   a tenant with an override gets its own value
+ok   a tenant that is not in the registry throws, whatever its name
+ok   accepts() uses the tenant's limit, and the limit itself fits
+ok   a bodyLimit of 0, 1.5, 10 MiB + 1 or none fails, naming its path
+ok   two bad values are both named, in the order of the schema
+ok   the bounds 1 and 10_485_760 boot
+ok   tenant ids: 1 to 32 characters of a-z, 0-9 and dashes, letter first
+ok   timeoutMs stays 1 to 60_000 and is named when out of range
+PASS: the body limit is validated at boot and resolved per tenant
+exit 0
+$ node examples/dist/5.6/exercises/ex-break/check-break.mjs
+ok   the correct wrapper passes all four tests
+ok   the broken wrapper makes at least one test fail
+ok   exactly one test fails; the other three still pass
+ok   the broken wrapper still stores and reads (put, then get, one tenant)
+ok   with no tenant in the box the broken wrapper fails closed
+the test that dies: collide
+PASS: the leak is found by one test only (collide)
+exit 0
+children left alive: 0

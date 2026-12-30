@@ -1,0 +1,98 @@
+$ bash examples/5.6/exercises/probe-exercise-mutants.sh
+node v26.14.0
+listed 233: skipped 33 (type position: no runtime effect; does not parse)
+run 200 (119 generated, 81 hand-written):
+  killed by a check 161, killed by the type check only 9,
+  hung 0, survived 30
+  ex-tenant-id: 26 of 33 mutants killed
+  ex-schema: 25 of 32 mutants killed
+  ex-principal: 26 of 27 mutants killed
+  ex-collide: 24 of 29 mutants killed
+  ex-body-limit: 43 of 47 mutants killed
+  ex-break: 26 of 32 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (30), grouped by reason (count, reason, then file:line, class, change):
+  2x Not covered by an input: the check runs where no .env file exists, so reading one
+      changes nothing.
+    - tenant-id.mts:27 boolean: true => false
+    - body-limit.mts:55 boolean: true => false
+  6x Not observable: no check looks at whether the context was closed (it holds no
+      server).
+    - tenant-id.mts:36 statement deleted: await app.close(); => (deleted)
+    - tenant-id.mts:36 await: await  => (deleted)
+    - schema.mts:37 statement deleted: await app.close(); => (deleted)
+    - schema.mts:37 await: await  => (deleted)
+    - body-limit.mts:73 statement deleted: await app.close(); => (deleted)
+    - body-limit.mts:73 await: await  => (deleted)
+  1x Equivalent on the checked state: every key is deleted, then Object.assign puts
+      the saved copy back, so the environment ends the same.
+    - schema.mts:41 condition: !(key in before) => true
+  2x Not covered by an input: no key that was already set is changed by the module
+      (real values win over the file, Section 5.6.4), so there is nothing to put back.
+    - schema.mts:43 statement deleted: Object.assign(process.env, before); =>
+        (deleted)
+    - schema.mts:43 given: Object.assign(process.env, before); => (deleted)
+  1x Not observable: the removal still runs, only unawaited, and no check looks at the
+      temporary directory.
+    - schema.mts:44 await: await  => (deleted)
+  1x Not observable: force only silences a missing path, and the directory exists.
+    - schema.mts:44 boolean: true => false
+  2x Not covered by an input: the listing part of the test catches every variant of
+      cache.mts that this read catches.
+    - collide.mts:9 condition: as("t-acme", () => cache.get("k")) !== "acme" =>
+        false
+    - collide.mts:9 test: if (as("t-acme", () => cache.get("k")) !== "acme") return
+        false; => (deleted)
+  3x Not covered by an input: the first read and the listing catch every variant of
+      cache.mts that this read catches (the check is symmetric, no variant fails only
+      here).
+    - collide.mts:10 condition: as("t-globex", () => cache.get("k")) !== "globex" =>
+        false
+    - collide.mts:10 boolean: false => true
+    - collide.mts:10 test: if (as("t-globex", () => cache.get("k")) !== "globex")
+        return false; => (deleted)
+  3x Not observable here: broken leaks only through list, so these tests pass with or
+      without that put; a leak through get or put would show the difference.
+    - break.mts:42 statement deleted: as("t-acme", () => r.put("PO-1", "acme")); =>
+        (deleted)
+    - break.mts:47 statement deleted: as("t-globex", () => r.put("PO-2", "globex"));
+        => (deleted)
+    - break.mts:52 statement deleted: as("t-globex", () => r.put("PO-4", "x")); =>
+        (deleted)
+  1x Not observable: one key and one rule give one issue per boot, so the
+      de-duplication has nothing to remove.
+    - tenant-id.mts:18 message: [...new Set(paths)] => paths
+  1x Not covered by an input: the schema has no transform, so for every id that
+      passes, parsed.data.TENANT_ID and raw.TENANT_ID are the same string.
+    - tenant-id.mts:20 result: id: parsed.data.TENANT_ID => id: raw["TENANT_ID"] ??
+        ""
+  1x Not observable: boot injects by namespace.KEY, which follows the name.
+    - tenant-id.mts:14 namespace: registerAs("tenant", () => { =>
+        registerAs("tenants", () => {
+  1x Not observable: the namespace reads raw, never process.env.
+    - tenant-id.mts:27 given: ignoreEnvFile: true, load: [namespace] =>
+        ignoreEnvFile: true, load: [namespace], skipProcessEnv: true
+  1x Not observable: the check reads the 500 status, not a message, and the app runs
+      with logger: false.
+    - principal.mts:22 message: "no principal on this request" => "no principal"
+  1x Not observable: no check writes to the registry it receives.
+    - body-limit.mts:30 result: return Object.freeze(parsed.data); => return
+        parsed.data;
+  1x Not covered by an input: no test lists a tenant whose id appears inside another's
+      key but not at its start, the only place includes and startsWith differ.
+    - break.mts:34 leak: filter((key) => key.startsWith(current())) => filter((key)
+        => key.includes(current()))
+  1x Not observable here: broken leaks only through list, so the read test passes with
+      or without its assertion; a leak through get would show the difference.
+    - break.mts:43 suite: return as("t-globex", () => r.get("PO-1")) === undefined;
+        => return true;
+  1x Not observable here: broken leaks only through list, so the overwrite test passes
+      with or without its assertion; a leak through put would show the difference.
+    - break.mts:48 suite: return as("t-acme", () => r.get("PO-2")) === "acme"; =>
+        return as("t-acme", () => r.get("PO-2")) !== undefined;
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137
