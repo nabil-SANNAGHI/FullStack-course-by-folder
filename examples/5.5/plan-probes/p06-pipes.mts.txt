@@ -1,0 +1,82 @@
+// P6: custom pipes: metadata, which parameters get a pipe, scope order, errors.
+import {
+  BadRequestException, Body, Controller, createParamDecorator, Get, Headers, Param, Post,
+  Query, Req, UsePipes, StandardSchemaValidationPipe,
+} from "@nestjs/common";
+import type { ArgumentMetadata, ExecutionContext, PipeTransform } from "@nestjs/common";
+import { APP_PIPE } from "@nestjs/core";
+import { Module } from "@nestjs/common";
+import { z } from "zod";
+import { hit, start } from "./h.mts";
+
+const seen: string[] = [];
+class Spy implements PipeTransform {
+  transform(value: unknown, m: ArgumentMetadata): unknown {
+    seen.push(`${m.type}${m.data === undefined ? "" : `(${m.data})`} metatype=${m.metatype?.name ?? "-"}`
+      + ` keys=${Object.keys(m).join(",")}`);
+    return value;
+  }
+}
+const Custom = createParamDecorator((_d: unknown, ctx: ExecutionContext) =>
+  ctx.switchToHttp().getRequest<{ method: string }>().method);
+
+const body = z.object({ ref: z.string().min(1) });
+
+@UsePipes(new Spy())
+@Controller("p")
+class C {
+  @Post("all")
+  all(@Body() b: unknown, @Query("q") q: string, @Param("id") id: string,
+    @Headers("x-h") h: string, @Req() r: unknown, @Custom() c: string): string {
+    void [b, q, id, h, r, c];
+    return "ok";
+  }
+  @Post("schema")
+  schema(@Body({ schema: body }) b: unknown): unknown { return b; }
+}
+
+@Module({ controllers: [C], providers: [{ provide: APP_PIPE, useValue: new StandardSchemaValidationPipe() }] })
+class M {}
+
+console.log("== which parameters a pipe sees, and what it is told");
+{
+  const { app, url } = await start(M);
+  try {
+    seen.length = 0;
+    const r = await hit(`${url}/p/all?q=1`, "POST", "{}", { "x-h": "v" });
+    console.log(`  POST /p/all -> ${r.status}`);
+    for (const s of seen) console.log(`    ${s}`);
+  } finally { await app.close(); }
+}
+
+console.log("== a global StandardSchemaValidationPipe (APP_PIPE) with the schema option only");
+{
+  const { app, url } = await start(M);
+  try {
+    for (const b of ['{"ref":"A","extra":1}', '{"ref":""}', "{}"]) {
+      const r = await hit(`${url}/p/schema`, "POST", b);
+      console.log(`  ${b}: ${r.status} ${r.text}`);
+    }
+  } finally { await app.close(); }
+}
+
+console.log("== a pipe that throws a plain Error, and one that throws HttpException");
+{
+  class Boom implements PipeTransform {
+    transform(v: unknown): unknown {
+      if (v === "plain") throw new Error("plain error in a pipe");
+      if (v === "http") throw new BadRequestException("http error in a pipe");
+      return v;
+    }
+  }
+  @Controller("q")
+  class Q { @Get() q(@Query("v", new Boom()) v: string): string { return v; } }
+  @Module({ controllers: [Q] }) class QM {}
+  const { app, url } = await start(QM);
+  try {
+    for (const v of ["plain", "http", "fine"]) {
+      const r = await hit(`${url}/q?v=${v}`);
+      console.log(`  v=${v}: ${r.status} ${r.text}`);
+    }
+  } finally { await app.close(); }
+}

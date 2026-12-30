@@ -1,0 +1,80 @@
+// P2: Nest middleware: forRoutes forms, exclude, 404s, DI, context, errors, body parser.
+import {
+  Controller, Get, Injectable, Module, Post, RequestMethod,
+} from "@nestjs/common";
+import type { MiddlewareConsumer, NestMiddleware, NestModule } from "@nestjs/common";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { hit, start } from "./h.mts";
+
+const log: string[] = [];
+const als = new AsyncLocalStorage<{ id: string }>();
+const mw = (name: string) => (_q: unknown, _r: unknown, next: () => void): void => {
+  log.push(name);
+  next();
+};
+
+@Injectable()
+class Greeter { hello(): string { return "hi"; } }
+
+@Injectable()
+class DiMw implements NestMiddleware {
+  readonly greeter: Greeter;
+  constructor(greeter: Greeter) { this.greeter = greeter; }
+  use(_q: unknown, res: { setHeader(k: string, v: string): void }, next: () => void): void {
+    res.setHeader("x-di", this.greeter.hello());
+    next();
+  }
+}
+
+@Controller()
+class C {
+  @Get("health") health(): string { return "ok"; }
+  @Get("orders/:ref") one(): string { return "one"; }
+  @Post("echo") echo(): string { return "echoed"; }
+}
+
+const variants: [string, (c: MiddlewareConsumer) => void][] = [
+  ["forRoutes('*')", (c) => void c.apply(mw("star")).forRoutes("*")],
+  ["forRoutes('{*splat}')", (c) => void c.apply(mw("splat")).forRoutes("{*splat}")],
+  ["forRoutes({path:'*splat',ALL})", (c) =>
+    void c.apply(mw("obj")).forRoutes({ path: "*splat", method: RequestMethod.ALL })],
+  ["forRoutes(C)", (c) => void c.apply(mw("ctrl")).forRoutes(C)],
+  ["forRoutes('orders/:ref')", (c) => void c.apply(mw("path")).forRoutes("orders/:ref")],
+  ["forRoutes({health,POST})", (c) =>
+    void c.apply(mw("post-only")).forRoutes({ path: "health", method: RequestMethod.POST })],
+  ["apply('{*splat}').exclude('health')", (c) =>
+    void c.apply(mw("excl")).exclude("health").forRoutes("{*splat}")],
+];
+
+for (const [label, configure] of variants) {
+  @Module({ controllers: [C], providers: [Greeter] })
+  class M implements NestModule {
+    configure(consumer: MiddlewareConsumer): void { configure(consumer); }
+  }
+  console.log(`== ${label}`);
+  const { app, url } = await start(M, undefined, { logger: ["warn", "error"] });
+  try {
+    for (const [method, path] of [["GET", "/health"], ["GET", "/orders/A"], ["GET", "/nowhere"],
+      ["POST", "/health"], ["DELETE", "/orders/A"]] as const) {
+      log.length = 0;
+      const r = await hit(`${url}${path}`, method);
+      console.log(`  ${method} ${path} -> ${r.status} middleware ran: ${log.length > 0}`);
+    }
+  } finally { await app.close(); }
+}
+
+console.log("== class middleware with an injected provider, and ALS");
+@Module({ controllers: [C], providers: [Greeter, DiMw] })
+class Di implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(DiMw, (_q: unknown, _r: unknown, next: () => void) =>
+      als.run({ id: "r1" }, next)).forRoutes("{*splat}");
+  }
+}
+{
+  const { app, url } = await start(Di);
+  try {
+    const r = await hit(`${url}/health`);
+    console.log(`  x-di header: ${r.headers.get("x-di")}`);
+  } finally { await app.close(); }
+}

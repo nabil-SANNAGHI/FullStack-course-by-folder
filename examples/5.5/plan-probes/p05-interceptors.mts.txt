@@ -1,0 +1,192 @@
+// P5: interceptors and the RxJS a Nest app needs: timeout, retry, short circuit, Observables.
+import {
+  BadRequestException, Catch, Controller, Get, Injectable, Module, Query,
+  ServiceUnavailableException, StreamableFile, UseInterceptors,
+} from "@nestjs/common";
+import type {
+  ArgumentsHost, CallHandler, CanActivate, ExceptionFilter, ExecutionContext,
+  NestInterceptor, PipeTransform,
+} from "@nestjs/common";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
+import { Readable } from "node:stream";
+import {
+  catchError, from, interval, lastValueFrom, map, Observable, of, retry, tap, throwError,
+  timeout, TimeoutError,
+} from "rxjs";
+import { hit, start } from "./h.mts";
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const events: string[] = [];
+let calls = 0;
+let finishedLate = false;
+
+@Catch()
+class Show implements ExceptionFilter {
+  catch(e: unknown, host: ArgumentsHost): void {
+    const name = e instanceof Error ? `${e.constructor.name}/${e.name}` : typeof e;
+    host.switchToHttp().getResponse<{ status(n: number): { json(b: unknown): void } }>()
+      .status(599).json({ filterSaw: name });
+  }
+}
+
+class Deadline implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler): Observable<unknown> {
+    return next.handle().pipe(timeout(60));
+  }
+}
+class DeadlineMapped implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler): Observable<unknown> {
+    return next.handle().pipe(timeout(60), catchError((e: unknown) =>
+      throwError(() => e instanceof TimeoutError
+        ? new ServiceUnavailableException({ error: { code: "TIMEOUT" } }) : e)));
+  }
+}
+class Again implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler): Observable<unknown> {
+    return next.handle().pipe(retry(2));
+  }
+}
+class Cache implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler): Observable<unknown> {
+    void next; // never calls next.handle(): the handler does not run
+    return of({ cached: true });
+  }
+}
+class Wrap implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler): Observable<unknown> {
+    return next.handle().pipe(map((data) => ({ data })));
+  }
+}
+class Seen implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler): Observable<unknown> {
+    events.push("seen:before");
+    return next.handle().pipe(tap({ error: () => events.push("seen:error"), next: () => events.push("seen:next") }));
+  }
+}
+class AsyncOne implements NestInterceptor {
+  async intercept(_c: ExecutionContext, next: CallHandler): Promise<Observable<unknown>> {
+    await sleep(5);
+    events.push("async-before");
+    return next.handle();
+  }
+}
+class Last implements NestInterceptor {
+  async intercept(_c: ExecutionContext, next: CallHandler): Promise<Observable<unknown>> {
+    const value = await lastValueFrom(next.handle());
+    return of({ viaLastValueFrom: value });
+  }
+}
+class Deny implements CanActivate { canActivate(): boolean { return false; } }
+class Log implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler): Observable<unknown> {
+    events.push("log:before");
+    return next.handle().pipe(tap(() => events.push("log:after")));
+  }
+}
+@Injectable()
+class IntPipe implements PipeTransform {
+  transform(v: string): number {
+    const n = Number(v);
+    if (!Number.isInteger(n)) throw new BadRequestException("not an int");
+    return n;
+  }
+}
+
+@Controller("i")
+class C {
+  @Get("slow") @UseInterceptors(Deadline) async slow(): Promise<string> {
+    await sleep(150);
+    finishedLate = true;
+    return "slow done";
+  }
+  @Get("slow-mapped") @UseInterceptors(DeadlineMapped) async slowMapped(): Promise<string> {
+    await sleep(150);
+    return "slow done";
+  }
+  @Get("retry") @UseInterceptors(Again) flaky(): string {
+    calls += 1;
+    if (calls < 3) throw new Error(`attempt ${calls} failed`);
+    return `ok after ${calls} calls`;
+  }
+  @Get("cache") @UseInterceptors(Cache) cache(): string { calls += 100; return "handler"; }
+  @Get("wrap") @UseInterceptors(Wrap) wrap(): string { return "x"; }
+  @Get("obs-many") many(): Observable<number> { return of(1, 2, 3); }
+  @Get("obs-array") arr(): Observable<number[]> { return from([[1, 2, 3]]); }
+  @Get("obs-error") err(): Observable<never> { return throwError(() => new Error("in observable")); }
+  @Get("obs-hang") hang(): Observable<number> {
+    return new Observable<number>((sub) => {
+      const t = setInterval(() => sub.next(1), 20);
+      return () => { clearInterval(t); events.push("observable torn down"); };
+    }).pipe(map((n) => n));
+  }
+  @Get("obs-interval") ticks(): Observable<number> {
+    return interval(20).pipe(tap({ unsubscribe: () => events.push("interval unsubscribed") }));
+  }
+  @Get("async") @UseInterceptors(AsyncOne) a(): string { events.push("handler"); return "a"; }
+  @Get("last") @UseInterceptors(Last) l(): string { return "inner"; }
+  @Get("pipe-error") @UseInterceptors(Seen) pe(@Query("n", IntPipe) n: number): number { return n; }
+  @Get("stream") @UseInterceptors(Seen) stream(): StreamableFile {
+    async function* lines(): AsyncGenerator<string> {
+      await sleep(30);
+      events.push("stream reads");
+      yield "a\n";
+    }
+    return new StreamableFile(Readable.from(lines()));
+  }
+}
+@Controller("g")
+class G { @Get() g(): string { return "g"; } }
+
+@Module({
+  controllers: [C, G],
+  providers: [{ provide: APP_FILTER, useClass: Show }],
+})
+class M {}
+
+const { app, url } = await start(M);
+try {
+  const call = async (label: string, path: string) => {
+    events.length = 0;
+    const r = await hit(`${url}${path}`);
+    console.log(`${label}: ${r.status} ${r.text}${events.length ? ` | ${events.join(", ")}` : ""}`);
+  };
+  await call("timeout, no catchError", "/i/slow");
+  await sleep(200);
+  console.log(`  handler finished after the answer: ${finishedLate}`);
+  await call("timeout mapped", "/i/slow-mapped");
+  await call("retry(2), handler fails twice", "/i/retry");
+  calls = 0;
+  await call("short circuit (handler calls += 100)", "/i/cache");
+  console.log(`  handler ran: ${calls === 100}`);
+  await call("map wraps", "/i/wrap");
+  await call("handler returns of(1,2,3)", "/i/obs-many");
+  await call("handler returns from([[1,2,3]])", "/i/obs-array");
+  await call("handler returns an erroring Observable", "/i/obs-error");
+  await call("async intercept", "/i/async");
+  await call("lastValueFrom in an interceptor", "/i/last");
+  await call("pipe throws BadRequest (interceptor sees it)", "/i/pipe-error?n=x");
+  await call("pipe ok", "/i/pipe-error?n=4");
+  await call("StreamableFile (tap against the first read)", "/i/stream");
+  // A client abort on an Observable that never completes.
+  events.length = 0;
+  const ac = new AbortController();
+  const p = fetch(`${url}/i/obs-hang`, { signal: ac.signal }).catch(() => undefined);
+  await sleep(80); ac.abort(); await p; await sleep(80);
+  console.log(`never-completing Observable, client aborted: ${events.join(", ") || "nothing"}`);
+} finally { await app.close(); }
+
+// A logging interceptor does not see a request a guard refused, or an unknown path.
+@Module({
+  controllers: [G],
+  providers: [{ provide: APP_INTERCEPTOR, useClass: Log }, { provide: APP_GUARD, useClass: Deny }],
+})
+class M2 {}
+{
+  const { app: a2, url: u2 } = await start(M2);
+  try {
+    events.length = 0;
+    const r1 = await hit(`${u2}/g`);
+    const r2 = await hit(`${u2}/nowhere`);
+    console.log(`guard refuses (${r1.status}) and unknown path (${r2.status}); interceptor events: ${events.length === 0 ? "none" : events.join(", ")}`);
+  } finally { await a2.close(); }
+}

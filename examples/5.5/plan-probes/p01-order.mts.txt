@@ -1,0 +1,120 @@
+// P1: the order of everything in the pipeline, at every binding level.
+import {
+  Catch, Controller, Get, HttpException, Injectable, Module, Query, UseFilters, UseGuards,
+  UseInterceptors, UsePipes,
+} from "@nestjs/common";
+import type {
+  ArgumentMetadata, ArgumentsHost, CallHandler, CanActivate, ExceptionFilter,
+  ExecutionContext, MiddlewareConsumer, NestInterceptor, NestMiddleware, NestModule,
+  PipeTransform, Type,
+} from "@nestjs/common";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
+import { tap } from "rxjs";
+import { hit, start } from "./h.mts";
+
+const log: string[] = [];
+const mark = (s: string): void => void log.push(s);
+const named = <T extends Type<unknown>>(c: T, name: string): T => {
+  Object.defineProperty(c, "name", { value: name });
+  return c;
+};
+
+const guard = (name: string) =>
+  named(class implements CanActivate {
+    canActivate(): boolean { mark(name); return true; }
+  }, name);
+const interceptor = (name: string) =>
+  named(class implements NestInterceptor {
+    intercept(_c: ExecutionContext, next: CallHandler) {
+      mark(`${name}:before`);
+      return next.handle().pipe(tap({
+        next: () => mark(`${name}:after`),
+        error: () => mark(`${name}:error`),
+      }));
+    }
+  }, name);
+const pipe = (name: string) =>
+  named(class implements PipeTransform {
+    transform(value: unknown, meta: ArgumentMetadata): unknown {
+      mark(`${name}:${meta.type}`);
+      return value;
+    }
+  }, name);
+const filter = (name: string) => {
+  class F implements ExceptionFilter {
+    catch(_e: unknown, host: ArgumentsHost): void {
+      mark(`${name}`);
+      host.switchToHttp().getResponse<{ status(n: number): { json(b: unknown): void } }>()
+        .status(500).json({ by: name });
+    }
+  }
+  Catch()(F);
+  return named(F, name);
+};
+
+const GController = guard("guard:controller");
+const GMethod = guard("guard:method");
+const IController = interceptor("interceptor:controller");
+const IMethod = interceptor("interceptor:method");
+const PController = pipe("pipe:controller");
+const PMethod = pipe("pipe:method");
+const PParam = pipe("pipe:param");
+const FController = filter("filter:controller");
+const FMethod = filter("filter:method");
+
+@UseGuards(GController)
+@UseInterceptors(IController)
+@UsePipes(PController)
+@UseFilters(FController)
+@Controller("t")
+class TController {
+  @Get()
+  @UseGuards(GMethod)
+  @UseInterceptors(IMethod)
+  @UsePipes(PMethod)
+  @UseFilters(FMethod)
+  one(@Query("q", new PParam()) q: string, @Query("fail") fail?: string): string {
+    mark("handler");
+    if (fail !== undefined) throw new HttpException("boom", 418);
+    return q;
+  }
+}
+
+@Injectable()
+class ClassMw implements NestMiddleware {
+  use(_req: unknown, _res: unknown, next: () => void): void { mark("middleware:consumer"); next(); }
+}
+
+@Module({
+  controllers: [TController],
+  providers: [
+    { provide: APP_GUARD, useClass: guard("guard:APP_GUARD") },
+    { provide: APP_INTERCEPTOR, useClass: interceptor("interceptor:APP_INTERCEPTOR") },
+    { provide: APP_PIPE, useClass: pipe("pipe:APP_PIPE") },
+    { provide: APP_FILTER, useClass: filter("filter:APP_FILTER") },
+    ClassMw,
+  ],
+})
+class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(ClassMw).forRoutes(TController);
+  }
+}
+
+const { app, url } = await start(AppModule, (a) => {
+  a.use((_q: unknown, _r: unknown, next: () => void) => { mark("middleware:app.use"); next(); });
+  a.useGlobalGuards(new (guard("guard:useGlobalGuards"))());
+  a.useGlobalInterceptors(new (interceptor("interceptor:useGlobalInterceptors"))());
+  a.useGlobalPipes(new (pipe("pipe:useGlobalPipes"))());
+  a.useGlobalFilters(new (filter("filter:useGlobalFilters"))());
+});
+try {
+  for (const q of ["q=1", "q=1&fail=1"]) {
+    log.length = 0;
+    const r = await hit(`${url}/t?${q}`);
+    console.log(`GET /t?${q} -> ${r.status} ${r.text}`);
+    for (const line of log) console.log(`  ${line}`);
+  }
+} finally {
+  await app.close();
+}

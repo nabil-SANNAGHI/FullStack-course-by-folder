@@ -1,0 +1,16 @@
+$ node dist/p06-pipes.mjs
+== which parameters a pipe sees, and what it is told
+  POST /p/all -> 201
+    custom metatype=String keys=metatype,type,data,schema
+    param(id) metatype=String keys=metatype,type,data,schema
+    query(q) metatype=String keys=metatype,type,data,schema
+    body metatype=Object keys=metatype,type,data,schema
+== a global StandardSchemaValidationPipe (APP_PIPE) with the schema option only
+  {"ref":"A","extra":1}: 201 {"ref":"A"}
+  {"ref":""}: 400 {"message":["ref: Too small: expected string to have >=1 characters"],"error":"Bad Request","statusCode":400}
+  {}: 400 {"message":["ref: Invalid input: expected string, received undefined"],"error":"Bad Request","statusCode":400}
+== a pipe that throws a plain Error, and one that throws HttpException
+  v=plain: 500 {"statusCode":500,"message":"Internal server error"}
+  v=http: 400 {"message":"http error in a pipe","error":"Bad Request","statusCode":400}
+  v=fine: 200 fine
+exit 0

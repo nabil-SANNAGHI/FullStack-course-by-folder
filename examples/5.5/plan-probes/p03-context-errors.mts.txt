@@ -1,0 +1,143 @@
+// P3: context through the pipeline, errors thrown in middleware, middleware order.
+import {
+  Body, Catch, Controller, Get, HttpException, Module, Post, Query,
+} from "@nestjs/common";
+import type {
+  ArgumentsHost, CallHandler, CanActivate, ExceptionFilter, ExecutionContext,
+  MiddlewareConsumer, NestInterceptor, NestModule, PipeTransform,
+} from "@nestjs/common";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { tap } from "rxjs";
+import { hit, start } from "./h.mts";
+
+const als = new AsyncLocalStorage<{ id: string }>();
+const seen: string[] = [];
+const id = (where: string): void => void seen.push(`${where}=${als.getStore()?.id ?? "none"}`);
+
+class G implements CanActivate { canActivate(): boolean { id("guard"); return true; } }
+class I implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler) {
+    id("interceptor-before");
+    return next.handle().pipe(tap(() => id("interceptor-after")));
+  }
+}
+class P implements PipeTransform { transform(v: unknown): unknown { id("pipe"); return v; } }
+@Catch()
+class F implements ExceptionFilter {
+  catch(e: unknown, host: ArgumentsHost): void {
+    id("filter");
+    const kind = e instanceof HttpException ? `HttpException ${e.getStatus()}`
+      : e instanceof Error ? `Error ${e.message}` : `${typeof e} ${String(e)}`;
+    host.switchToHttp().getResponse<{ status(n: number): { json(b: unknown): void } }>()
+      .status(599).json({ kind });
+  }
+}
+
+@Controller()
+class C {
+  @Get("ctx") async ctx(): Promise<string> {
+    await new Promise((r) => setTimeout(r, 5));
+    id("handler-after-await");
+    return "ok";
+  }
+  @Get("ctx2") ctx2(@Query("q") q: string): string { return q; }
+  @Get("ctxfail") ctxfail(): string { throw new HttpException("x", 418); }
+  @Post("body") body(@Body() b: unknown): unknown { return { type: typeof b }; }
+}
+
+const modes = ["sync-throw", "next-error", "next-http", "async-reject", "throw-string"] as const;
+type Mode = (typeof modes)[number];
+let mode: Mode = "sync-throw";
+const failing = (_q: unknown, _r: unknown, next: (e?: unknown) => void): unknown => {
+  if (mode === "sync-throw") throw new Error("mw sync");
+  if (mode === "next-error") return next(new Error("mw next"));
+  if (mode === "next-http") return next(new HttpException("mw http", 418));
+  if (mode === "throw-string") throw "a string";
+  return Promise.reject(new Error("mw async"));
+};
+
+function makeApp(withFilter: boolean) {
+  @Module({
+    controllers: [C],
+    providers: [
+      { provide: APP_GUARD, useClass: G },
+      { provide: APP_INTERCEPTOR, useClass: I },
+      { provide: APP_PIPE, useClass: P },
+      ...(withFilter ? [{ provide: APP_FILTER, useClass: F }] : []),
+    ],
+  })
+  class M implements NestModule {
+    configure(consumer: MiddlewareConsumer): void {
+      consumer.apply((_q: unknown, _r: unknown, next: () => void) => als.run({ id: "r1" }, next))
+        .forRoutes("{*splat}");
+      consumer.apply(failing).forRoutes("boom");
+    }
+  }
+  return M;
+}
+
+console.log("== context: ALS started by a middleware");
+{
+  const { app, url } = await start(makeApp(true));
+  try {
+    await hit(`${url}/ctx`);
+    console.log(`  ${seen.join(" ")}`);
+    seen.length = 0;
+    await hit(`${url}/ctx2?q=1`);
+    console.log(`  ${seen.join(" ")}`);
+    seen.length = 0;
+    await hit(`${url}/ctxfail`);
+    console.log(`  ${seen.join(" ")}`);
+  } finally { await app.close(); }
+}
+
+for (const withFilter of [true, false]) {
+  console.log(`== an error in a middleware, ${withFilter ? "with" : "without"} a global @Catch() filter`);
+  const { app, url } = await start(makeApp(withFilter));
+  try {
+    for (const m of modes) {
+      mode = m;
+      seen.length = 0;
+      const r = await hit(`${url}/boom`);
+      console.log(`  ${m}: ${r.status} ${r.text.slice(0, 80)} | guard ran: ${seen.some((s) => s.startsWith("guard"))} filter ran: ${seen.some((s) => s.startsWith("filter"))}`);
+    }
+  } finally { await app.close(); }
+}
+
+console.log("== order of the Express body parser and a middleware (bodyParser: false)");
+{
+  const order: string[] = [];
+  const peek = (name: string) => (req: { body?: unknown }, _r: unknown, next: () => void): void => {
+    order.push(`${name}:${req.body === undefined ? "no body yet" : "body parsed"}`);
+    next();
+  };
+  @Module({ controllers: [C] })
+  class M implements NestModule {
+    configure(consumer: MiddlewareConsumer): void {
+      consumer.apply(peek("consumer")).forRoutes("{*splat}");
+    }
+  }
+  const { app, url } = await start(M, (a) => {
+    a.use(peek("app.use before useBodyParser"));
+    (a as unknown as { useBodyParser(t: string, o: object): void }).useBodyParser("json", {});
+    a.use(peek("app.use after useBodyParser"));
+  }, { bodyParser: false });
+  try {
+    const r = await hit(`${url}/body`, "POST", '{"a":1}');
+    console.log(`  ${order.join(", ")} -> ${r.status} ${r.text}`);
+  } finally { await app.close(); }
+}
+
+console.log("== an error in an app.use middleware, global filter present");
+for (const m of modes) {
+  mode = m;
+  seen.length = 0;
+  @Module({ controllers: [C], providers: [{ provide: APP_FILTER, useClass: F }] })
+  class M {}
+  const { app, url } = await start(M, (a) => { a.use(failing); });
+  try {
+    const r = await hit(`${url}/ctx`);
+    console.log(`  ${m}: ${r.status} ${r.text.slice(0, 70)} filter ran: ${seen.some((x) => x.startsWith("filter"))}`);
+  } finally { await app.close(); }
+}

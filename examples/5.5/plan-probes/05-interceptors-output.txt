@@ -1,0 +1,20 @@
+$ node dist/p05-interceptors.mjs
+timeout, no catchError: 599 {"filterSaw":"TimeoutErrorImpl/TimeoutError"}
+  handler finished after the answer: true
+timeout mapped: 599 {"filterSaw":"ServiceUnavailableException/ServiceUnavailableException"}
+retry(2), handler fails twice: 200 ok after 3 calls
+short circuit (handler calls += 100): 200 {"cached":true}
+  handler ran: false
+map wraps: 200 {"data":"x"}
+handler returns of(1,2,3): 200 3
+handler returns from([[1,2,3]]): 200 [1,2,3]
+handler returns an erroring Observable: 599 {"filterSaw":"Error/Error"}
+async intercept: 200 a | async-before, handler
+lastValueFrom in an interceptor: 200 {"viaLastValueFrom":"inner"}
+pipe throws BadRequest (interceptor sees it): 599 {"filterSaw":"BadRequestException/BadRequestException"} | seen:before, seen:error
+pipe ok: 200 4 | seen:before, seen:next
+StreamableFile (tap against the first read): 200 a
+ | seen:before, seen:next, stream reads
+never-completing Observable, client aborted: observable torn down
+guard refuses (403) and unknown path (404); interceptor events: none
+exit 0

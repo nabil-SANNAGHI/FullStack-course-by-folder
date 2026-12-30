@@ -1,0 +1,17 @@
+$ node dist/p09-execution-context.mjs
+== an HTTP request
+  getType=http
+  getClass().name=E
+  getHandler().name=probe
+  getArgs().length=3
+  getArgByIndex(0) is the request: true
+  request.method=GET
+  response has setHeader: function
+  next is a function: function
+== the same guard code on a context Nest builds for other transports (built by hand here)
+  rpc: getType=rpc getClass().name=Handlers getHandler().name=handle getArgs().length=2
+  ws: getType=ws getClass().name=Handlers getHandler().name=handle getArgs().length=3
+  rpc.switchToRpc().getData()={"pattern":"quote"} getContext()={"ctx":"rpc-context"}
+  ws.switchToWs().getClient()={"client":"socket"} getData()={"data":1} getPattern()="pattern"
+  http-only guard on rpc: switchToHttp().getRequest()={"pattern":"quote"}
+exit 0

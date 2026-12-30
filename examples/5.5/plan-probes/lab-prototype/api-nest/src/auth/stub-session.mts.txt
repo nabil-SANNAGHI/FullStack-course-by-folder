@@ -1,0 +1,17 @@
+// file: acme-orders/api-nest/src/auth/stub-session.mts
+// The session stub of Section 3.8.8 on the server: two fixture tokens, never a
+// credential. A real session id is random and checked against a store (Chapter 8.6).
+export interface Principal {
+  readonly user: string;
+  readonly tenantId: string;
+  readonly roles: readonly string[];
+}
+
+const SESSIONS = new Map<string, Principal>([
+  ["tok-ana", { user: "ana", tenantId: "acme", roles: ["staff"] }],
+  ["tok-bo", { user: "bo", tenantId: "globex", roles: ["shopper"] }],
+]);
+
+export function principalFromToken(token: string | undefined): Principal | undefined {
+  return token === undefined ? undefined : SESSIONS.get(token);
+}

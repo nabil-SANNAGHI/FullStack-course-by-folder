@@ -1,0 +1,22 @@
+$ node dist/p11-multiple.mjs
+== imports [One, Two]
+  guard A (module One, first)
+  guard B (module One, second)
+  guard C (module Two)
+  A (module One) before
+  B (module One) before
+  C (module Two) before
+  C (module Two) after
+  B (module One) after
+  A (module One) after
+== imports [Two, One]
+  guard C (module Two)
+  guard A (module One, first)
+  guard B (module One, second)
+  C (module Two) before
+  A (module One) before
+  B (module One) before
+  B (module One) after
+  A (module One) after
+  C (module Two) after
+exit 0

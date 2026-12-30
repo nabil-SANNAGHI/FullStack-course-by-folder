@@ -1,0 +1,13 @@
+$ node dist/p08-binding-testing.mjs
+== APP_GUARD declared in a module with no controller, a controller elsewhere
+  GET /a (controller in ModuleA, a denying APP_GUARD in ModuleB) -> 403
+== useGlobalGuards: an instance, so dependencies are passed by hand
+  new WithReflector(app.get(Reflector)): 403 {"message":"Forbidden resource","error":"Forbidden","statusCode":403}
+  new NeedsClock(undefined) (no DI): 401 {"message":"clock is undefined","error":"Unauthorized","statusCode":401}
+== testing module: bindings made in a module survive, bindings made in main do not
+  APP_GUARD in the module: 403
+  useGlobalGuards in main only (main.ts not run by the test): 200
+  overrideGuard(WithReflector) on an APP_GUARD class: 403
+== overriding an APP_GUARD: useClass against useExisting
+  APP_GUARD useExisting + overrideProvider: 200
+exit 0

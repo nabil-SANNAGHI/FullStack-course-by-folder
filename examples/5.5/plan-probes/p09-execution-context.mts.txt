@@ -1,0 +1,54 @@
+// P9: ExecutionContext: the HTTP shape from a real request, the other two built by hand.
+import { Controller, Get, Injectable, Module } from "@nestjs/common";
+import type { CanActivate, ExecutionContext } from "@nestjs/common";
+import { APP_GUARD } from "@nestjs/core";
+import { ExecutionContextHost } from "@nestjs/core/helpers/execution-context-host.js";
+import { hit, start } from "./h.mts";
+
+const lines: string[] = [];
+
+@Injectable()
+class Inspect implements CanActivate {
+  canActivate(ctx: ExecutionContext): boolean {
+    const http = ctx.switchToHttp();
+    lines.push(`getType=${ctx.getType()}`);
+    lines.push(`getClass().name=${ctx.getClass().name}`);
+    lines.push(`getHandler().name=${ctx.getHandler().name}`);
+    lines.push(`getArgs().length=${ctx.getArgs().length}`);
+    lines.push(`getArgByIndex(0) is the request: ${ctx.getArgByIndex(0) === http.getRequest()}`);
+    lines.push(`request.method=${http.getRequest<{ method: string }>().method}`);
+    lines.push(`response has setHeader: ${typeof http.getResponse<{ setHeader: unknown }>().setHeader}`);
+    lines.push(`next is a function: ${typeof http.getNext()}`);
+    return true;
+  }
+}
+
+@Controller("e") class E { @Get("probe") probe(): string { return "ok"; } }
+@Module({ controllers: [E], providers: [{ provide: APP_GUARD, useClass: Inspect }] }) class M {}
+
+console.log("== an HTTP request");
+{
+  const { app, url } = await start(M);
+  try {
+    await hit(`${url}/e/probe`);
+    for (const l of lines) console.log(`  ${l}`);
+  } finally { await app.close(); }
+}
+
+console.log("== the same guard code on a context Nest builds for other transports (built by hand here)");
+class Handlers { handle(): void {} }
+const handler = Handlers.prototype.handle;
+const rpc = new ExecutionContextHost([{ pattern: "quote" }, { ctx: "rpc-context" }], Handlers, handler);
+rpc.setType("rpc");
+const ws = new ExecutionContextHost([{ client: "socket" }, { data: 1 }, "pattern"], Handlers, handler);
+ws.setType("ws");
+for (const [label, ctx] of [["rpc", rpc], ["ws", ws]] as const) {
+  console.log(`  ${label}: getType=${ctx.getType()} getClass().name=${ctx.getClass().name}`
+    + ` getHandler().name=${ctx.getHandler().name} getArgs().length=${ctx.getArgs().length}`);
+}
+console.log(`  rpc.switchToRpc().getData()=${JSON.stringify(rpc.switchToRpc().getData())}`
+  + ` getContext()=${JSON.stringify(rpc.switchToRpc().getContext())}`);
+console.log(`  ws.switchToWs().getClient()=${JSON.stringify(ws.switchToWs().getClient())}`
+  + ` getData()=${JSON.stringify(ws.switchToWs().getData())}`
+  + ` getPattern()=${JSON.stringify(ws.switchToWs().getPattern())}`);
+console.log(`  http-only guard on rpc: switchToHttp().getRequest()=${JSON.stringify(rpc.switchToHttp().getRequest())}`);

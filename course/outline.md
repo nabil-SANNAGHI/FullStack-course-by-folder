@@ -780,6 +780,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.4.15 Interview questions and quiz (interview) -> 5.4.15-interview-quiz.md
   - 5.4.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.4.16-summary-answer-key.md
 - 5.5 The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters
+  - 5.5.1 Why this matters, objectives and prerequisites -> 5.5.01-why-this-matters.md
+  - 5.5.2 The request pipeline: six elements and their order (core) -> 5.5.02-pipeline-order.md
+  - 5.5.3 Middleware in Nest (core) -> 5.5.03-middleware.md
+  - 5.5.4 Guards and the execution context (core) -> 5.5.04-guards-execution-context.md
+  - 5.5.5 Metadata, `Reflector` and custom decorators (core) -> 5.5.05-metadata-decorators.md
+  - 5.5.6 The minimum of Observable and RxJS (core) -> 5.5.06-observable-minimum.md
+  - 5.5.7 Interceptors (core) -> 5.5.07-interceptors.md
+  - 5.5.8 Custom pipes (core) -> 5.5.08-custom-pipes.md
+  - 5.5.9 Exception filters (core) -> 5.5.09-exception-filters.md
+  - 5.5.10 Global binding, injection and testing (core) -> 5.5.10-global-binding-testing.md
+  - 5.5.11 Guided lab A: guard, interceptors, pipe and filter (guided lab) -> 5.5.11-lab-guard-filter.md
+  - 5.5.12 Guided lab B: middleware, 405, order and the full suite (guided lab) -> 5.5.12-lab-middleware-suite.md
+  - 5.5.13 Common mistakes and debugging clinic (debugging clinic) -> 5.5.13-common-mistakes.md
+  - 5.5.14 Exercises (exercises) -> 5.5.14-exercises.md
+  - 5.5.15 Interview questions and quiz (interview) -> 5.5.15-interview-quiz.md
+  - 5.5.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.5.16-summary-answer-key.md
 - 5.6 Configuration, Request Context & Multi-Tenancy in NestJS
 - 5.7 Data Access in NestJS
 - 5.8 Background Jobs, Scheduling & Queues

@@ -1,0 +1,33 @@
+$ node dist/p04-guards.mjs
+== default-deny: APP_GUARD with @Public() and @Roles()
+  public, no token: 200 open
+  who, no token: 401 {"error":{"code":"UNAUTHENTICATED"}}
+  who, tok-ana: 200 {"id":"tok-ana","p":{"id":"tok-ana"}}
+  staff, tok-bo: 403 {"message":"Forbidden resource","error":"Forbidden","statusCode":403}
+  staff, tok-ana: 200 staff
+  other controller, no token: 401 {"error":{"code":"UNAUTHENTICATED"}}
+  unknown path, no token: 404 {"message":"Cannot GET /nowhere","error":"Not Found","statusCode":404}
+  bad JSON, no token: 400 {"message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)","error":"Bad Request","statusCode":400}
+  bad JSON, tok-ana: 400 {"message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)","error":"Bad Request","statusCode":400}
+== opt-in: @UseGuards on one controller only
+  /c, no token: 401 {"error":{"code":"UNAUTHENTICATED"}}
+  /d, no token: 200 d, nobody guarded me
+== false answer and a bare throw
+  /n/false: 403 {"message":"Forbidden resource","error":"Forbidden","statusCode":403}
+  /n/bare: 401 {"message":"Unauthorized","statusCode":401}
+== Reflector reads: get, getAllAndOverride, getAllAndMerge
+  /r/both -> 200
+    get(handler)=["method"]
+    get(class)=["class-a","class-b"]
+    getAllAndOverride=["method"]
+    getAllAndMerge=["method","class-a","class-b"]
+    getAllAndOverride(string key)=2
+    getAllAndMerge(string key, scalars)=[2,1]
+  /r/class-only -> 200
+    get(handler)=undefined
+    get(class)=["class-a","class-b"]
+    getAllAndOverride=["class-a","class-b"]
+    getAllAndMerge=["class-a","class-b"]
+    getAllAndOverride(string key)=1
+    getAllAndMerge(string key, scalars)=[1]
+exit 0
