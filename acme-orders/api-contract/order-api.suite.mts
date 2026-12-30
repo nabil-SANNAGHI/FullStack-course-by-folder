@@ -27,6 +27,9 @@ export interface ApiFeatures {
   // false: the app has no request pipeline yet, so the cases that need one are
   // skipped, each with its reason (Section 5.4.12). Absent: every case runs.
   readonly pipeline?: boolean;
+  // Headers every request of the suite carries: the stub token of an app whose routes
+  // are guarded (Section 5.5.11). Absent: none, as for the two servers.
+  readonly headers?: Readonly<Record<string, string>>;
 }
 
 const always = { timeout: 30_000 };
@@ -38,8 +41,10 @@ const order = (ref: string) => ({
   lines: [{ sku: "MUG", quantity: 1, unitPrice: "9.50" }],
 });
 
-const post = (url: string, body: unknown) =>
-  fetch(`${url}/orders`, {
+type Send = (url: string, init?: RequestInit) => Promise<Response>;
+
+const postWith = (send: Send) => (url: string, body: unknown) =>
+  send(`${url}/orders`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -53,6 +58,12 @@ export function describeOrderApi(
   start: StartApi,
   features: ApiFeatures = {},
 ): void {
+  const base = features.headers ?? {};
+  const fetch: Send = (url, init = {}) => globalThis.fetch(url, {
+    ...init,
+    headers: { ...base, ...(init.headers as Record<string, string> | undefined) },
+  });
+  const post = postWith(fetch);
   // `limit` is the option of every case that needs the request pipeline of Chapter 5.5
   // (the Allow header, the error shape, the request id, the failures of the path and
   // the body): the same timeout, and a skip when the app has no pipeline.
@@ -172,7 +183,8 @@ export function describeOrderApi(
       const socket = net.connect({ host: url.hostname, port: Number(url.port) });
       t.after(() => socket.destroy());
       socket.write("POST /orders HTTP/1.1\r\nhost: x\r\n"
-        + "content-type: application/json\r\ncontent-length: 1000\r\n\r\n");
+        + "content-type: application/json\r\ncontent-length: 1000\r\n"
+        + Object.entries(base).map(([k, v]) => `${k}: ${v}\r\n`).join("") + "\r\n");
       const [chunk] = await once(socket, "data", { signal: AbortSignal.timeout(5_000) });
       assert.match(String(chunk), /^HTTP\/1\.1 413 /);
     });

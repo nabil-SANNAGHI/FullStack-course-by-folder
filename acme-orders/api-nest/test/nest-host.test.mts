@@ -58,7 +58,7 @@ test("/health answers in Nest, the probes in front of it", limit, async (t) => {
   assert.equal((await fetch(`${url}/livez`)).status, 200);
   assert.equal((await fetch(`${url}/readyz`)).status, 200);
   const ready = rows.map((r) => r["msg"]).filter((m) => m !== "shutdown step");
-  assert.deepEqual(ready, ["api-nest ready", "listening"]);
+  assert.deepEqual(ready, ["api-nest ready", "listening", "handled"]);
 });
 
 test("the timeouts of the environment are on Nest's server", limit, async (t) => {

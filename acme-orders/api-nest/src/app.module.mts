@@ -9,6 +9,7 @@ import { CoreModule } from "./core/core.module.mts";
 import type { Env } from "./core/core.module.mts";
 import { HealthModule } from "./health/health.module.mts";
 import { OrdersModule } from "./orders/orders.module.mts";
+import { PipelineModule } from "./pipeline/pipeline.module.mts";
 import { StartupLog } from "./startup/startup-log.service.mts";
 import { StoreModule } from "./store/store.module.mts";
 import type { ExportLines } from "./store/store.module.mts";
@@ -31,6 +32,7 @@ export class AppModule {
         StoreModule.forRoot({ store, exportLines }),
         OrdersModule,
         HealthModule,
+        PipelineModule,
       ],
       providers: [StartupLog],
     };

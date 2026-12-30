@@ -1,0 +1,24 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 90
+ℹ pass 77
+ℹ fail 0
+ℹ skipped 13
+$ node --test api-nest/dist/api-nest/test/{bearer-guard,app-exception-filter,\
+    contract-pipe,interceptors}.test.mjs
+✔ an HttpException keeps its status; the code is its own or a default
+✔ a plain Error is 500 INTERNAL with no message; the log has it
+✔ what Nest wrapped is read from its cause
+✔ MethodNotAllowed is 405 and the filter sets Allow
+✔ a @Public() class opens its routes; any other route needs a token
+✔ no header, another scheme and an unknown token are one 401
+✔ a shopper on a staff route is 403; the method's roles win
+✔ the guard puts the session on the request; @Principal() reads it
+✔ the code follows the place of the value; messages are joined
+✔ a custom parameter and a parameter with no schema pass through
+✔ the logging row carries the handler's name and a duration
+✔ a handler past the deadline is answered 503 TIMEOUT
+✔ the limit: the handler still finishes after the 503
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+ℹ skipped 0

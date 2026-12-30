@@ -8,3 +8,5 @@ export const ORDER_STORE = Symbol("ORDER_STORE");
 // owning StoreModule reads the file of DATA_DIR; a borrowed store brings its own
 // (Section 5.4.12).
 export const EXPORT_LINES = Symbol("EXPORT_LINES");
+// How long a handler may run before the timeout interceptor answers 503 (Section 5.5.7).
+export const HANDLER_TIMEOUT_MS = Symbol("HANDLER_TIMEOUT_MS");

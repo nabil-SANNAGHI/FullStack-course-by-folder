@@ -1,7 +1,8 @@
 // file: acme-orders/api-nest/test/binding.test.mts
 // Guards on the controller's metadata, not on a request. A parameter with a `schema`
-// and no pipe validates nothing (Section 5.4.7), and a route declared after `:ref`
-// never answers (Section 5.4.2); both fail silently at run time, so a test reads them.
+// and no pipe validates nothing (Section 5.4.7) unless a global APP_PIPE is bound
+// (Section 5.5.10), and a route declared after `:ref` never answers (Section 5.4.2);
+// both fail silently at run time, so a test reads them.
 import "reflect-metadata";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -9,9 +10,11 @@ import { Body, Controller, Get, Post } from "@nestjs/common";
 import {
   METHOD_METADATA, PATH_METADATA, ROUTE_ARGS_METADATA,
 } from "@nestjs/common/constants";
+import { APP_PIPE } from "@nestjs/core";
 import { OrdersController } from "../src/orders/orders.controller.mts";
 import { orderBody } from "../src/orders/orders.dto.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
+import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
 
 type Controllers = new (...args: never[]) => object;
 interface Arg { readonly pipes: readonly unknown[]; readonly schema?: unknown }
@@ -68,8 +71,13 @@ class Shadowed {
   }
 }
 
-test("every parameter with a schema also has a pipe", () => {
-  assert.deepEqual(unbound(OrdersController), []);
+// A schema is enforced by a pipe on the parameter or by a global APP_PIPE.
+const hasGlobalPipe = (module: object): boolean =>
+  (Reflect.getMetadata("providers", module) as { provide?: unknown }[])
+    .some((provider) => provider.provide === APP_PIPE);
+
+test("every parameter with a schema is covered by a pipe", () => {
+  assert.ok(unbound(OrdersController).length === 0 || hasGlobalPipe(PipelineModule));
   assert.deepEqual(unbound(Unbound), ["create 3:0"]); // the guard sees a bad one
 });
 

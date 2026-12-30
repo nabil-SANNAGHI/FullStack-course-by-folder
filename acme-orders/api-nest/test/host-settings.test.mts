@@ -7,7 +7,8 @@ import type { Scenario } from "../../api-contract/order-api.suite.mts";
 import { listen } from "../../server/src/http/http-server.mts";
 import type { OrderServerOptions } from "../../server/src/http/http-server.mts";
 import { createNestHost } from "../src/nest-host.mts";
-import { TOKEN, order } from "./helpers.mts";
+import { TOKEN, order, rowsLogger } from "./helpers.mts";
+import { bearer, shopper } from "./pipeline-helpers.mts";
 
 const limit = { timeout: 30_000 };
 const json = { "content-type": "application/json" };
@@ -33,18 +34,20 @@ async function start(
 }
 
 const post = (url: string, body: string) =>
-  fetch(`${url}/orders`, { method: "POST", headers: json, body });
+  fetch(`${url}/orders`, { method: "POST", headers: { ...json, ...bearer }, body });
 
 test("the export streams the orders as NDJSON, ahead of :ref", limit, async (t) => {
   const url = await start(t);
   await post(url, JSON.stringify(order("PO-1")));
   await post(url, JSON.stringify(order("PO-2")));
-  const res = await fetch(`${url}/orders/export`);
+  const res = await fetch(`${url}/orders/export`, { headers: bearer });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("content-type"), "application/x-ndjson");
   const rows = (await res.text()).trim().split("\n");
   assert.deepEqual(rows.map((r) => (JSON.parse(r) as { ref: string }).ref),
     ["PO-1", "PO-2"]);
+  const refused = await fetch(`${url}/orders/export`, { headers: shopper });
+  assert.equal(refused.status, 403); // the export is for staff
 });
 
 test("the default body limit is 1 MiB: one byte more is 413", limit, async (t) => {
@@ -61,12 +64,13 @@ test("the path is case and slash sensitive; a ref's case is data", limit, async 
   const url = await start(t);
   for (const ref of ["PO-1", "po-1"]) await post(url, JSON.stringify(order(ref)));
   for (const ref of ["PO-1", "po-1"]) {
-    const res = await fetch(`${url}/orders/${ref}`);
+    const res = await fetch(`${url}/orders/${ref}`, { headers: bearer });
     assert.equal(res.status, 200, ref);
     assert.equal(((await res.json()) as { ref: string }).ref, ref); // not folded
   }
   for (const path of ["/orders/", "/ORDERS/PO-1", "/orders/export/"]) {
-    assert.equal((await fetch(`${url}${path}`)).status, 404, path);
+    const res = await fetch(`${url}${path}`, { headers: bearer });
+    assert.equal(res.status, 404, path);
   }
 });
 
@@ -74,12 +78,13 @@ test("x-powered-by and etag are not sent, not even on a 500", limit, async (t) =
   const url = await start(t);
   await post(url, JSON.stringify(order("PO-1")));
   for (const path of ["/health", "/orders/PO-1", "/orders"]) {
-    const res = await fetch(`${url}${path}`);
+    const res = await fetch(`${url}${path}`, { headers: bearer });
     assert.equal(res.status, 200, path);
     assert.equal(res.headers.get("x-powered-by"), null, path);
     assert.equal(res.headers.get("etag"), null, path);
   }
-  const failing = await start(t, "failing-put"); // the store's put rejects: status only
+  // The store's put rejects: status only. The filter logs the failure, into rows.
+  const failing = await start(t, "failing-put", { logger: rowsLogger().logger });
   const res = await post(failing, JSON.stringify(order("PO-2")));
   assert.equal(res.status, 500);
   assert.equal(res.headers.get("x-powered-by"), null);

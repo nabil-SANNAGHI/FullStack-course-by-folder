@@ -1,0 +1,20 @@
+$ sed -i "/APP_GUARD, useExisting/d" api-nest/src/pipeline/pipeline.module.mts
+APP_GUARD bindings left: 1
+$ npx tsc -p api-nest --noEmit; echo $?
+2
+$ npm run build:nest && node --test api-nest/dist/api-nest/test/bearer-guard.test.mjs
+build exit: 0
+✖ a @Public() class opens its routes; any other route needs a token
+✖ no header, another scheme and an unknown token are one 401
+✖ a shopper on a staff route is 403; the method's roles win
+✖ the guard puts the session on the request; @Principal() reads it
+ℹ tests 4
+ℹ pass 0
+ℹ fail 4
+ℹ skipped 0
+✖ failing tests:
+✖ a @Public() class opens its routes; any other route needs a token
+✖ no header, another scheme and an unknown token are one 401
+✖ a shopper on a staff route is 403; the method's roles win
+✖ the guard puts the session on the request; @Principal() reads it
+the live module is unchanged: yes

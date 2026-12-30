@@ -7,20 +7,24 @@ import { Test } from "@nestjs/testing";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
 import { CoreModule } from "../src/core/core.module.mts";
 import { OrdersModule } from "../src/orders/orders.module.mts";
+import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
 import { StoreModule } from "../src/store/store.module.mts";
 import { ORDER_STORE } from "../src/tokens.mts";
 import { TOKEN, order, rowsLogger, tempDir } from "./helpers.mts";
+import { bearer } from "./pipeline-helpers.mts";
 
 const limit = { timeout: 30_000 };
 
 // The orders feature behind real HTTP on port 0, over a real store in a temporary
 // folder (the list reads the store's log file). Closing the application closes the
-// store; the folder is removed by tempDir.
+// store; the folder is removed by tempDir. PipelineModule is in the list: without it
+// there is no global pipe, and a bad body would be stored and answered 201.
 async function start(t: TestContext) {
   const env = { API_TOKEN: TOKEN, DATA_DIR: await tempDir(t) };
   const { logger } = rowsLogger();
   const moduleRef = await Test.createTestingModule({
-    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(), OrdersModule],
+    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(), OrdersModule,
+      PipelineModule],
   }).compile();
   const app = moduleRef.createNestApplication({ logger: false });
   t.after(() => app.close());
@@ -33,8 +37,8 @@ async function start(t: TestContext) {
 // A request that never answers fails after 10 s instead of waiting for the test timeout.
 function call(url: string, body?: unknown): Promise<Response> {
   const signal = AbortSignal.timeout(10_000);
-  if (body === undefined) return fetch(url, { signal });
-  const headers = { "content-type": "application/json" };
+  if (body === undefined) return fetch(url, { headers: bearer, signal });
+  const headers = { "content-type": "application/json", ...bearer };
   return fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
 }
 
@@ -85,7 +89,8 @@ test("an unknown ref is 404 NOT_FOUND", limit, async (t) => {
   const { base } = await start(t);
   const res = await call(`${base}/orders/nope`);
   assert.equal(res.status, 404);
-  assert.deepEqual(await res.json(), { error: { code: "NOT_FOUND" } });
+  const expected = { error: { code: "NOT_FOUND", message: "Not Found" } };
+  assert.deepEqual(await res.json(), expected);
 });
 
 test("list: the default limit is 20 and the cursor gives the rest", limit, async (t) => {
