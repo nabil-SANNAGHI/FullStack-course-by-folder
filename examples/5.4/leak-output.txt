@@ -1,0 +1,3 @@
+$ node scripts/run-nest-example.mjs examples/5.4/leak.mts
+leak   -> 200 {"id":"u1","name":"Ana","passwordHash":"x9f-not-real"}
+mapped -> 200 {"id":"u1","name":"Ana"}
