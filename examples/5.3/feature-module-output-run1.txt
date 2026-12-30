@@ -1,0 +1,3 @@
+$ node scripts/run-nest-example.mjs examples/5.3/feature-module.mts
+200 total 84
+Prices built: 1

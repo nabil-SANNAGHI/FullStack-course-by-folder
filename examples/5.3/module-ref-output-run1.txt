@@ -1,0 +1,8 @@
+$ node scripts/run-nest-example.mjs examples/5.3/module-ref.mts
+moduleRef.get(Prices): Nest could not find Prices element
+  (this provider does not exist in the current context)
+moduleRef.get(Prices, strict false): 42
+app.get(Prices): 42
+app.get(Prices, strict true): Nest could not find Prices element
+  (this provider does not exist in the current context)
+select(PricesModule).get(strict true): 42
