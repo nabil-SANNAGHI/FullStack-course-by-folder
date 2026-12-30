@@ -1,0 +1,15 @@
+$ node scripts/run-nest-example.mjs examples/5.6/config-module.mts
+forRoot returns a promise: true
+global: booted, PORT 3700 (number)
+  get("PROT") -> undefined
+  get("PROT", "none") -> none
+  getOrThrow("PROT") -> Configuration key "PROT" does not exist
+not global: UnknownDependenciesException
+  Nest can't resolve dependencies of the Reader (?). Please make sure that the
+  argument ConfigService at index [0] is available in the Feature module.
+short token: ConfigError
+  invalid configuration: API_TOKEN
+  message holds "abc": false
+validate and validationSchema:
+  The "validate" and "validationSchema" options of "ConfigModule.forRoot()" cannot
+  be used together
