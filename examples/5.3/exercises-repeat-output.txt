@@ -1,0 +1,6 @@
+ex-tokens: 10 of 10 runs passed
+ex-notify: 10 of 10 runs passed
+ex-clock: 10 of 10 runs passed
+ex-scopes: 10 of 10 runs passed
+ex-hooks: 10 of 10 runs passed
+ex-cycle: 10 of 10 runs passed

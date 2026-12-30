@@ -1,0 +1,89 @@
+$ bash examples/5.3/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/dist/5.3/exercises/ex-tokens/check-tokens.mjs
+FAIL paramtypes predicted for the three classes
+FAIL the apps that fail to boot are predicted
+ok   FixedApp boots
+FAIL the Notifier gets the mailer by token (Cannot read properties of undefined (reading 'send'))
+FAIL: ex-tokens: predict design:paramtypes and the failing boot, then fix with a token
+exit 1
+$ node examples/dist/5.3/exercises/ex-notify/check-notify.mjs
+FAIL ReportModule boots (NotificationModule exports the service)
+FAIL the real service answers through ReportService (Nest can't resolve dependencies of the ReportService (?). Please make sure that the argument NotificationService at index [0] is available in the ReportModule module.)
+FAIL reportWithFake answers through the fake
+ok   the real service did not run in the test
+FAIL: ex-notify: export the service, then test ReportService with a fake
+exit 1
+$ node examples/dist/5.3/exercises/ex-clock/check-clock.mjs
+FAIL AppModule boots
+FAIL each feature reads its own fixed time
+FAIL two registrations are two ClockService instances
+FAIL without `fixed` the service reads the real time (Nest could not find ClockService element (this provider does not exist in the current context))
+FAIL forRootAsync waits for its factory (Nest could not find ClockService element (this provider does not exist in the current context))
+FAIL: ex-clock: ConfigurableModuleBuilder, forRoot, forRootAsync, two registrations
+exit 1
+$ node examples/dist/5.3/exercises/ex-scopes/check-scopes.mjs
+FAIL DEFAULT: one provider and one controller, five requests
+FAIL REQUEST: both are built per request (5 requests: 5 and 5)
+FAIL REQUEST again with 2 requests: 2 and 2 (a counted run, not a constant)
+FAIL TRANSIENT: one per consumer, built at boot (1 and 1)
+FAIL: ex-scopes: measure(scope, requests) counts the constructions
+exit 1
+$ node examples/dist/5.3/exercises/ex-hooks/check-hooks.mjs
+FAIL a failing onModuleInit: init rejects, both init hooks ran
+FAIL after the failure close() still runs both destroy hooks
+FAIL no failure: init resolves, the same hooks run
+FAIL: ex-hooks: observe(fail) reports the hooks of init() and close()
+exit 1
+$ node examples/dist/5.3/exercises/ex-cycle/check-cycle.mjs
+FAIL forward boots and answers 3, 30 and the summary
+FAIL extracted boots and answers the same
+FAIL extracted: the classes no longer ask each other
+FAIL the two variants are different classes
+FAIL: ex-cycle: break the cycle twice and keep the behaviour
+exit 1
+=== solutions
+$ node examples/dist/5.3/exercises/ex-tokens/check-tokens.mjs
+ok   paramtypes predicted for the three classes
+ok   the apps that fail to boot are predicted
+ok   FixedApp boots
+ok   the Notifier gets the mailer by token
+PASS: paramtypes read, the interface-typed consumer fails, a token fixes it
+exit 0
+$ node examples/dist/5.3/exercises/ex-notify/check-notify.mjs
+ok   ReportModule boots (NotificationModule exports the service)
+ok   the real service answers through ReportService
+ok   reportWithFake answers through the fake
+ok   the real service did not run in the test
+PASS: the module exports the service; the test replaces it with overrideProvider
+exit 0
+$ node examples/dist/5.3/exercises/ex-clock/check-clock.mjs
+ok   AppModule boots
+ok   each feature reads its own fixed time
+ok   two registrations are two ClockService instances
+ok   without `fixed` the service reads the real time
+ok   forRootAsync waits for its factory
+PASS: ClockModule has forRoot and forRootAsync; each registration has its own options
+exit 0
+$ node examples/dist/5.3/exercises/ex-scopes/check-scopes.mjs
+ok   DEFAULT: one provider and one controller, five requests
+ok   REQUEST: both are built per request (5 requests: 5 and 5)
+ok   REQUEST again with 2 requests: 2 and 2 (a counted run, not a constant)
+ok   TRANSIENT: one per consumer, built at boot (1 and 1)
+PASS: REQUEST bubbles up to the controller; TRANSIENT does not
+exit 0
+$ node examples/dist/5.3/exercises/ex-hooks/check-hooks.mjs
+ok   a failing onModuleInit: init rejects, both init hooks ran
+ok   after the failure close() still runs both destroy hooks
+ok   no failure: init resolves, the same hooks run
+PASS: init rejected, both init hooks ran, close ran both destroy hooks
+exit 0
+$ node examples/dist/5.3/exercises/ex-cycle/check-cycle.mjs
+ok   forward boots and answers 3, 30 and the summary
+ok   extracted boots and answers the same
+ok   extracted: the classes no longer ask each other
+ok   the two variants are different classes
+PASS: the cycle is broken with forwardRef and by a third provider, same behaviour
+exit 0
+children left alive: 0

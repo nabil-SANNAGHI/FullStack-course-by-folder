@@ -1,0 +1,11 @@
+# file	line	class	from	to	reason
+tokens.mts	*	decorator	@Injectable() export class Notifier	*	Equivalent: the @Inject parameter decorator already makes TypeScript emit the constructor metadata, so Notifier boots without @Injectable(); the check asks for the token, not the decorator.
+notify.mts	*	*	await moduleRef.close();	*	Cleanup only: a testing module left open leaks nothing the check reads, and the check ends with process.exit.
+notify.mts	*	await	await 	*	Cleanup only: a close that is not awaited still runs; the check ends with process.exit.
+clock.mts	*	async	forRootAsync({ useFactory: async () => ({ fixed: "2027-02-02" }) })	*	Gap by design: AuditModule is given; the check's own AsyncApp covers forRootAsync, and both registrations answer the same fixed time.
+scopes.mts	40	boolean	false	true	Equivalent: abortOnError matters only when the boot throws, and these apps boot.
+scopes.mts	*	await	await 	*	Equivalent for the counts: the request has reached the controller when fetch resolves, so the body is not needed.
+scopes.mts	*	*	await app.close();	*	Cleanup only: a server left open leaks a socket, and the check ends with process.exit.
+scopes.mts	*	host	app.listen(0, "127.0.0.1")	*	Gap by design: the loopback-only binding is a rule of the course, not asserted; the fetch reaches 127.0.0.1 either way.
+scopes.mts	*	read	*	*	Equivalent for the counts: the request has reached the controller when fetch resolves, so the body is not needed.
+hooks.mts	7	boolean	true	false	Equivalent: observe sets plan.fail on every call, so the initial value is never read.
