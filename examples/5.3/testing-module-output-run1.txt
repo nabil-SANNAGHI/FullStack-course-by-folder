@@ -1,0 +1,16 @@
+$ node scripts/run-nest-example.mjs examples/5.3/testing-module.mts \
+    | sed -E 's/ \([0-9.]+ms\)//; /duration_ms/d'
+after init, listening: false
+✔ service test: a fixed clock, no server, the real factory never runs
+✔ useClass and useFactory swap the same token
+✔ no override: the real factory runs
+after listen, listening: true
+GET /orders -> 200 2 at 1000
+✔ init builds the app without a port; listen(0) opens one
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
