@@ -1,0 +1,48 @@
+$ git diff --stat b0e9d73 -- acme-orders/api-nest/test
+ .../api-nest/test/app-exception-filter.test.mts    |   2 +-
+ acme-orders/api-nest/test/app-module.test.mts      |   5 +-
+ acme-orders/api-nest/test/config-module.test.mts   | 121 +++++++++++++++++
+ acme-orders/api-nest/test/contract.test.mts        |  21 ++-
+ .../api-nest/test/orders-controller.test.mts       |  10 +-
+ acme-orders/api-nest/test/orders-service.test.mts  |  99 ++++++++------
+ acme-orders/api-nest/test/pipeline-helpers.mts     |  10 +-
+ acme-orders/api-nest/test/tenant-guard.test.mts    | 122 +++++++++++++++++
+ acme-orders/api-nest/test/tenant-helpers.mts       |  62 +++++++++
+ .../api-nest/test/tenant-isolation.test.mts        | 149 +++++++++++++++++++++
+ acme-orders/api-nest/test/tenant-settings.test.mts |  65 +++++++++
+ 11 files changed, 617 insertions(+), 49 deletions(-)
+$ # the old test files against the new sources, in a scratch copy
+build exit: 0
+✖ a plain Error is 500 INTERNAL with no message; the log has it
+✖ the build kept the constructor metadata
+✖ Nest app: a failing export ends the body, the server lives
+✖ POST stores the order: 201, Location and { ref }
+✖ a key the schema does not know is stripped
+✖ GET :ref answers the stored order
+✖ list: the default limit is 20 and the cursor gives the rest
+✖ a validated order is stored and found
+✖ find of an unknown ref is undefined
+✖ one order placed row per placed order, with the ref
+✖ a store that fails propagates its error and nothing is logged
+✖ a borrowed store never touches the disk
+✖ list pages the log by cursor and the last page has no next
+✖ exportLines streams the log, one JSON line per put
+ℹ tests 100
+ℹ pass 86
+ℹ fail 14
+ℹ skipped 0
+✖ failing tests:
+✖ a plain Error is 500 INTERNAL with no message; the log has it
+✖ the build kept the constructor metadata
+✖ Nest app: a failing export ends the body, the server lives
+✖ POST stores the order: 201, Location and { ref }
+✖ a key the schema does not know is stripped
+✖ GET :ref answers the stored order
+✖ list: the default limit is 20 and the cursor gives the rest
+✖ a validated order is stored and found
+✖ find of an unknown ref is undefined
+✖ one order placed row per placed order, with the ref
+✖ a store that fails propagates its error and nothing is logged
+✖ a borrowed store never touches the disk
+✖ list pages the log by cursor and the last page has no next
+✖ exportLines streams the log, one JSON line per put

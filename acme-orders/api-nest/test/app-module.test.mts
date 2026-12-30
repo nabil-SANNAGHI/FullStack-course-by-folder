@@ -6,6 +6,7 @@ import "reflect-metadata";
 import { Test } from "@nestjs/testing";
 import { AppModule } from "../src/app.module.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
+import { TenantOrders } from "../src/tenant/tenant-orders.mts";
 import { ORDER_STORE } from "../src/tokens.mts";
 import { TOKEN, tempDir } from "./helpers.mts";
 
@@ -38,6 +39,6 @@ test("the store is not in the root module: strict get fails", async (t) => {
 
 test("the build kept the constructor metadata", () => {
   const types: unknown = Reflect.getMetadata("design:paramtypes", OrdersService);
-  // The store and the logger are interfaces (Object); the export reader is a function.
-  assert.deepEqual(types, [Object, Object, Function]);
+  // The logger is an interface (Object); the tenant's orders are a class.
+  assert.deepEqual(types, [Object, TenantOrders]);
 });

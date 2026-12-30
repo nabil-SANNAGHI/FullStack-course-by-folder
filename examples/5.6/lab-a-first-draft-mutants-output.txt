@@ -1,0 +1,176 @@
+$ bash examples/5.6/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 121 ℹ fail 0  processes left: 0, folders left: 0
+generated 219: skipped 34 (6 type position: no runtime effect, 28 does not parse)
+run 185: killed by the module's own test file 134, killed only by another test file 0,
+    hung 4, survived 47
+runs that left a process or a temporary folder behind: 9 (namespaces.mts:33 killed;
+    namespaces.mts:33 killed; namespaces.mts:47 killed; core.module.mts:30 killed;
+    core.module.mts:32 killed; core.module.mts:37 killed; core.module.mts:32 killed;
+    core.module.mts:33 killed; core.module.mts:33 killed)
+by class (run: killed + hung / survived):
+  alias              1    1 / 0
+  await              1    1 / 0
+  binding removed    2    2 / 0
+  boolean            6    5 / 1
+  box prefilled      1    1 / 0
+  box required       1    1 / 0
+  box shared         1    1 / 0
+  cap                1    0 / 1
+  code               4    3 / 1
+  condition          20   19 / 1
+  current instead of peek 2    2 / 0
+  deadline removed   1    1 / 0
+  default ignored    1    0 / 1
+  default tenant     1    1 / 0
+  default            2    2 / 0
+  digits only        1    0 / 1
+  eager reader       1    1 / 0
+  equality           10   10 / 0
+  error names        1    1 / 0
+  everyone known     1    1 / 0
+  exports removed    1    1 / 0
+  filter forced      1    1 / 0
+  frozen             2    0 / 2
+  global removed     1    1 / 0
+  guard binding      1    0 / 1
+  guards swapped     1    1 / 0
+  header is the tenant 1    1 / 0
+  header name        1    1 / 0
+  id regex           5    2 / 3
+  ignoreEnvFile      1    0 / 1
+  isGlobal           1    1 / 0
+  list over the shared log 1    1 / 0
+  load closure       1    1 / 0
+  load removed       1    1 / 0
+  logical            1    1 / 0
+  middleware never calls next 1    1 / 0
+  middleware         1    1 / 0
+  mismatch removed   1    1 / 0
+  module removed     2    2 / 0
+  mount narrowed     1    1 / 0
+  mount removed      1    1 / 0
+  negation           2    2 / 0
+  number             17   4 / 13
+  optional chain     2    1 / 1
+  other tenant       1    1 / 0
+  own keys only      1    0 / 1
+  peek               1    1 / 0
+  prefix kept on export 1    1 / 0
+  prefix kept on read 1    1 / 0
+  prefix removed     3    3 / 0
+  provider removed   2    2 / 0
+  public lookup      1    1 / 0
+  public skip removed 1    1 / 0
+  registry removed   1    1 / 0
+  registry source    1    1 / 0
+  relational         2    2 / 0
+  resolve after the claim 1    1 / 0
+  resolve removed    1    1 / 0
+  role               1    0 / 1
+  separator dropped  3    3 / 0
+  skipProcessEnv     1    1 / 0
+  statement deleted  42   26 / 16
+  status swapped     2    1 / 1
+  tenant constant    1    1 / 0
+  tenant label       1    1 / 0
+  tenant not logged  1    1 / 0
+  tenant value ignored 2    2 / 0
+  tenant             2    2 / 0
+  timeout source     2    1 / 1
+  token removed      1    1 / 0
+  write once         1    1 / 0
+by file:
+  app-exception.filter.mts 11   9 / 2
+  core.module.mts          11   9 / 2
+  namespaces.mts           34   14 / 20
+  orders.module.mts        2    2 / 0
+  orders.service.mts       7    5 / 2
+  pipeline.module.mts      8    6 / 2
+  stub-session.mts         4    3 / 1
+  tenant-context.mts       25   24 / 1
+  tenant-orders.mts        22   18 / 4
+  tenant-settings.mts      10   7 / 3
+  tenant.guard.mts         38   31 / 7
+  tenant.module.mts        5    5 / 0
+  timeout.interceptor.mts  8    5 / 3
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 4; 137 would mean
+    the -k kill was needed
+survivors (47), grouped by reason (count, reason, then file:line, class, change):
+  47x NO REASON GIVEN
+    - namespaces.mts:14 number: 9 => 10
+    - namespaces.mts:14 number: 9 => 8
+    - namespaces.mts:14 number: 0 => 1
+    - namespaces.mts:14 number: 31 => 30
+    - namespaces.mts:14 number: 31 => 32
+    - namespaces.mts:16 number: 1 => 0
+    - namespaces.mts:16 number: 1 => 2
+    - namespaces.mts:16 number: 60_000 => 59999
+    - namespaces.mts:16 number: 60_000 => 60001
+    - namespaces.mts:28 number: 1 => 0
+    - namespaces.mts:28 number: 1 => 2
+    - namespaces.mts:28 number: 60_000 => 59999
+    - namespaces.mts:28 number: 60_000 => 60001
+    - core.module.mts:32 boolean: true => false
+    - tenant-context.mts:52 statement deleted: readonly context: TenantContext; =>
+        (deleted)
+    - tenant-settings.mts:16 statement deleted: readonly known: TenantSettingsMap;
+        => (deleted)
+    - tenant-settings.mts:17 statement deleted: readonly context: TenantContext; =>
+        (deleted)
+    - tenant.guard.mts:15 statement deleted: readonly reflector: Reflector; =>
+        (deleted)
+    - tenant.guard.mts:16 statement deleted: readonly context: TenantContext; =>
+        (deleted)
+    - tenant.guard.mts:17 statement deleted: readonly settings: TenantSettings; =>
+        (deleted)
+    - tenant.guard.mts:31 optional chain: ?. => .
+    - tenant.guard.mts:32 condition: tenantId === undefined => false
+    - tenant-orders.mts:22 statement deleted: readonly store: OrderStore; =>
+        (deleted)
+    - tenant-orders.mts:23 statement deleted: readonly lines: ExportLines; =>
+        (deleted)
+    - tenant-orders.mts:24 statement deleted: readonly context: TenantContext; =>
+        (deleted)
+    - tenant-orders.mts:25 statement deleted: readonly listing: OrderRepository; =>
+        (deleted)
+    - orders.service.mts:20 statement deleted: readonly orders: OrderService; =>
+        (deleted)
+    - orders.service.mts:21 statement deleted: readonly logger: Logger; => (deleted)
+    - timeout.interceptor.mts:13 statement deleted: readonly ms: number; =>
+        (deleted)
+    - timeout.interceptor.mts:14 statement deleted: readonly settings:
+        TenantSettings; => (deleted)
+    - app-exception.filter.mts:19 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - app-exception.filter.mts:20 statement deleted: readonly tenant: TenantContext;
+        => (deleted)
+    - tenant.guard.mts:33 status swapped: throw new UnauthorizedException({ error: {
+        code: "UNAUTHE... => throw new ForbiddenException({ error: { code:
+        "UNAUTHENTI...
+    - tenant.guard.mts:33 code: "UNAUTHENTICATED" => "UNAUTHENTICATEDX"
+    - tenant-settings.mts:28 own keys only: Object.hasOwn(this.known, tenantId) =>
+        tenantId in this.known
+    - timeout.interceptor.mts:23 default ignored: this.settings.current().timeoutMs
+        ?? this.ms => this.settings.current().timeoutMs ?? 10_000
+    - stub-session.mts:15 role: ["tok-gus", { tenantId: "t-globex", role: "staff"
+        }], => ["tok-gus", { tenantId: "t-globex", role: "shopper" }],
+    - core.module.mts:32 ignoreEnvFile: ignoreEnvFile: true => ignoreEnvFile: false
+    - namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ =>
+        /^[a-z][a-z0-9:-]{0,31}$/
+    - namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ => /^[a-z0-9-]{0,31}$/
+    - namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ =>
+        /^[a-z][a-z0-9-]{0,32}$/
+    - namespaces.mts:43 frozen: return Object.freeze({ handlerTimeoutMs:
+        HANDLER_TIMEOUT_... => return { handlerTimeoutMs: HANDLER_TIMEOUT_MS };
+    - namespaces.mts:48 frozen: return Object.freeze(parse(tenantsSchema, raw)); =>
+        return parse(tenantsSchema, raw);
+    - namespaces.mts:16 cap: .max(60_000) => .max(120_000)
+    - namespaces.mts:25 digits only: z.string().regex(/^\d+$/) => z.string()
+    - pipeline.module.mts:30 guard binding: useExisting: TenantGuard => useClass:
+        TenantGuard
+    - pipeline.module.mts:27 timeout source: (nest: { readonly handlerTimeoutMs:
+        number }) => nest.han... => () => 10_000,
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

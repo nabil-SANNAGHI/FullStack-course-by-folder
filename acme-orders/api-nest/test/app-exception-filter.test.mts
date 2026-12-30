@@ -151,7 +151,7 @@ test("a plain Error is 500 INTERNAL with no message; the log has it", limit,
     assert.equal(await res.text(), '{"error":{"code":"INTERNAL"}}');
     const failed = rows.find((row) => row["msg"] === "request failed");
     assert.match(JSON.stringify(failed), /the disk \/var\/orders is full/);
-    assert.equal(failed?.["tenantId"], "unknown"); // no request context until Lab B
+    assert.equal(failed?.["tenantId"], "t-acme"); // resolved by the tenant guard
     const raw = await fetch(`${base}/fail/raw`, { headers: bearer });
     assert.equal(raw.status, 413); // a parser error that Nest did not wrap
   });

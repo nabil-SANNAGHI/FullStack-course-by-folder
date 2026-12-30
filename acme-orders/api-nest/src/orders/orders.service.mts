@@ -6,15 +6,13 @@
 // (Section 5.4.12), which also serves a borrowed store.
 import { Inject, Injectable } from "@nestjs/common";
 import type { SupplierOrder } from "acme-orders";
-import { storeRepository } from "../../../api-express/src/orders/repository.mts";
 import { createOrderService } from "../../../api-express/src/orders/service.mts";
 import type {
   OrderPage, OrderService,
 } from "../../../api-express/src/orders/service.mts";
 import type { Logger } from "../../../server/src/log/logger.mts";
-import type { OrderStore } from "../../../server/src/store/file-store.mts";
-import type { ExportLines } from "../store/store.module.mts";
-import { EXPORT_LINES, LOGGER, ORDER_STORE } from "../tokens.mts";
+import { TenantOrders } from "../tenant/tenant-orders.mts";
+import { LOGGER } from "../tokens.mts";
 import type { ListQueryDto } from "./orders.dto.mts";
 
 @Injectable()
@@ -22,12 +20,8 @@ export class OrdersService {
   readonly orders: OrderService;
   readonly logger: Logger;
 
-  constructor(
-    @Inject(ORDER_STORE) store: OrderStore,
-    @Inject(LOGGER) logger: Logger,
-    @Inject(EXPORT_LINES) lines: ExportLines,
-  ) {
-    this.orders = createOrderService(storeRepository(store, lines));
+  constructor(@Inject(LOGGER) logger: Logger, tenantOrders: TenantOrders) {
+    this.orders = createOrderService(tenantOrders);
     this.logger = logger;
   }
 

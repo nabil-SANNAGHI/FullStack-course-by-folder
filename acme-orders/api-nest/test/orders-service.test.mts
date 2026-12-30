@@ -13,6 +13,7 @@ import { CoreModule } from "../src/core/core.module.mts";
 import { OrdersModule } from "../src/orders/orders.module.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
 import { StoreModule } from "../src/store/store.module.mts";
+import { TenantContext } from "../src/tenant/tenant-context.mts";
 import { ORDER_STORE } from "../src/tokens.mts";
 import { TOKEN, memoryStore, order, rowsLogger, tempDir } from "./helpers.mts";
 
@@ -44,66 +45,86 @@ async function build(t: TestContext, setup: Setup) {
     providers: [Consumer],
   }).compile();
   t.after(() => moduleRef.close());
-  return { moduleRef, rows, service: moduleRef.get(Consumer).service };
+  // The service reads the tenant of the request: outside one it fails closed, so a test
+  // runs its body as a request of tenant t-acme.
+  const tenants = moduleRef.get(TenantContext);
+  const inTenant = <T,>(id: string, fn: () => T): T =>
+    tenants.run(() => { tenants.resolve(id); return fn(); });
+  return { moduleRef, rows, service: moduleRef.get(Consumer).service, inTenant };
 }
 
 test("a validated order is stored and found", async (t) => {
-  const { moduleRef, service } = await build(t, { dir: await tempDir(t) });
-  await service.place(order("PO-1"));
-  assert.deepEqual(service.find("PO-1"), order("PO-1"));
-  assert.equal(moduleRef.get<OrderStore>(ORDER_STORE).size, 1);
+  const { moduleRef, service, inTenant } = await build(t, { dir: await tempDir(t) });
+  await inTenant("t-acme", async () => {
+    await service.place(order("PO-1"));
+    assert.deepEqual(service.find("PO-1"), order("PO-1"));
+    const raw = moduleRef.get<OrderStore>(ORDER_STORE).get("t-acme:PO-1");
+    assert.equal(raw?.ref, "t-acme:PO-1");
+  });
 });
 
 test("find of an unknown ref is undefined", async (t) => {
-  const { service } = await build(t, { dir: await tempDir(t) });
-  assert.equal(service.find("nope"), undefined);
+  const { service, inTenant } = await build(t, { dir: await tempDir(t) });
+  await inTenant("t-acme", async () => {
+    assert.equal(service.find("nope"), undefined);
+  });
 });
 
 test("one order placed row per placed order, with the ref", async (t) => {
-  const { rows, service } = await build(t, { dir: await tempDir(t) });
-  await service.place(order("PO-3"));
-  await service.place(order("PO-4"));
-  assert.deepEqual(rows.map((r) => [r["msg"], r["ref"], r["app"]]), [
-    ["order placed", "PO-3", "api-nest"],
-    ["order placed", "PO-4", "api-nest"],
-  ]);
+  const { rows, service, inTenant } = await build(t, { dir: await tempDir(t) });
+  await inTenant("t-acme", async () => {
+    await service.place(order("PO-3"));
+    await service.place(order("PO-4"));
+    assert.deepEqual(rows.map((r) => [r["msg"], r["ref"], r["app"]]), [
+      ["order placed", "PO-3", "api-nest"],
+      ["order placed", "PO-4", "api-nest"],
+    ]);
+  });
 });
 
 test("a store that fails propagates its error and nothing is logged", async (t) => {
   const store = memoryStore(new Error("disk full"));
-  const { rows, service } = await build(t, { dir: await tempDir(t), store });
-  await assert.rejects(service.place(order("PO-5")), /disk full/);
-  assert.deepEqual(rows, []);
+  const { rows, service, inTenant } = await build(t, { dir: await tempDir(t), store });
+  await inTenant("t-acme", async () => {
+    await assert.rejects(service.place(order("PO-5")), /disk full/);
+    assert.deepEqual(rows, []);
+  });
 });
 
 test("a borrowed store never touches the disk", async (t) => {
   const dir = path.join(await tempDir(t), "data");
-  const { service } = await build(t, { dir, store: memoryStore() });
-  await service.place(order("PO-6"));
-  assert.equal(service.find("PO-6")?.ref, "PO-6");
-  assert.equal(existsSync(dir), false);
+  const { service, inTenant } = await build(t, { dir, store: memoryStore() });
+  await inTenant("t-acme", async () => {
+    await service.place(order("PO-6"));
+    assert.equal(service.find("PO-6")?.ref, "PO-6");
+    assert.equal(existsSync(dir), false);
+  });
 });
 
 test("list pages the log by cursor and the last page has no next", async (t) => {
-  const { service } = await build(t, { dir: await tempDir(t) });
-  for (const ref of ["PO-7", "PO-8", "PO-9"]) await service.place(order(ref));
-  const first = await service.list({ limit: 2 });
-  assert.deepEqual(first.items.map((o) => o.ref), ["PO-7", "PO-8"]);
-  assert.ok(first.next !== undefined);
-  const cursor = decodeCursor(first.next);
-  const second = await service.list({ limit: 2, cursor });
-  assert.deepEqual(second.items.map((o) => o.ref), ["PO-9"]);
-  assert.equal(second.next, undefined);
+  const { service, inTenant } = await build(t, { dir: await tempDir(t) });
+  await inTenant("t-acme", async () => {
+    for (const ref of ["PO-7", "PO-8", "PO-9"]) await service.place(order(ref));
+    const first = await service.list({ limit: 2 });
+    assert.deepEqual(first.items.map((o) => o.ref), ["PO-7", "PO-8"]);
+    assert.ok(first.next !== undefined);
+    const cursor = decodeCursor(first.next);
+    const second = await service.list({ limit: 2, cursor });
+    assert.deepEqual(second.items.map((o) => o.ref), ["PO-9"]);
+    assert.equal(second.next, undefined);
+  });
 });
 
 test("exportLines streams the log, one JSON line per put", async (t) => {
-  const { service } = await build(t, { dir: await tempDir(t) });
-  await service.place(order("PO-10"));
-  await service.place(order("PO-11"));
-  const lines: string[] = [];
-  for await (const line of createInterface({ input: service.exportLines() })) {
-    lines.push(line);
-  }
-  assert.deepEqual(lines.map((l) => (JSON.parse(l) as { ref: string }).ref),
-    ["PO-10", "PO-11"]);
+  const { service, inTenant } = await build(t, { dir: await tempDir(t) });
+  await inTenant("t-acme", async () => {
+    await service.place(order("PO-10"));
+    await service.place(order("PO-11"));
+    const lines: string[] = [];
+    for await (const line of createInterface({ input: service.exportLines() })) {
+      lines.push(line);
+    }
+    assert.deepEqual(lines.map((l) => (JSON.parse(l) as { ref: string }).ref),
+      ["PO-10", "PO-11"]);
+  });
 });

@@ -3,7 +3,7 @@
 // staff member, and an application built from the real PipelineModule plus the
 // controllers a test brings. The same module list as production, or a bad body would
 // answer 201 (no global pipe) and a refused request would be served (no global guard).
-import type { Type } from "@nestjs/common";
+import type { Provider, Type } from "@nestjs/common";
 import type { AddressInfo } from "node:net";
 import type { TestContext } from "node:test";
 import { Test } from "@nestjs/testing";
@@ -26,11 +26,17 @@ export async function startPipeline(
   t: TestContext,
   controllers: Type[],
   deadlineMs = 10_000,
+  env: Record<string, string> = {},
+  providers: Provider[] = [],
 ): Promise<Started> {
   const { logger, rows } = rowsLogger();
   const moduleRef = await Test.createTestingModule({
-    imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN }, logger }), PipelineModule],
+    imports: [
+      CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env }, logger }),
+      PipelineModule,
+    ],
     controllers,
+    providers,
   }).overrideProvider(HANDLER_TIMEOUT_MS).useValue(deadlineMs).compile();
   const app = moduleRef.createNestApplication({ logger: false });
   t.after(() => app.close());

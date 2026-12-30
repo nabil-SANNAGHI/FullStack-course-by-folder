@@ -1,0 +1,219 @@
+g1 skipped (type position: no runtime effect) namespaces.mts:10 relational: < => <=
+g2 skipped (type position: no runtime effect) namespaces.mts:10 relational: < => <=
+g3 skipped (type position: no runtime effect) namespaces.mts:10 relational: > => >=
+g4 skipped (type position: no runtime effect) namespaces.mts:10 relational: > => >=
+g5 killed (own tests) namespaces.mts:14 number: 9 => 10
+g6 killed (own tests) namespaces.mts:14 number: 9 => 8
+g7 killed (own tests) namespaces.mts:14 number: 0 => 1
+g8 killed (own tests) namespaces.mts:14 number: 31 => 30
+g9 killed (own tests) namespaces.mts:14 number: 31 => 32
+g10 killed (own tests) namespaces.mts:16 number: 1 => 0
+g11 killed (own tests) namespaces.mts:16 number: 1 => 2
+g12 killed (own tests) namespaces.mts:16 number: 60_000 => 59999
+g13 killed (own tests) namespaces.mts:16 number: 60_000 => 60001
+g14 skipped (type position: no runtime effect) namespaces.mts:20 relational: < => <=
+g15 skipped (type position: no runtime effect) namespaces.mts:20 relational: > => >=
+g16 killed (own tests) namespaces.mts:22 number: 25_000 => 24999
+g17 killed (own tests) namespaces.mts:22 number: 25_000 => 25001
+g18 killed (own tests) namespaces.mts:28 number: 1 => 0
+g19 killed (own tests) namespaces.mts:28 number: 1 => 2
+g20 killed (own tests) namespaces.mts:28 number: 60_000 => 59999
+g21 killed (own tests) namespaces.mts:28 number: 60_000 => 60001
+g22 killed (own tests) namespaces.mts:28 number: 10_000 => 10001
+g23 killed (own tests) namespaces.mts:28 number: 10_000 => 9999
+g24 skipped (does not parse) namespaces.mts:31 relational: < => <=
+g25 skipped (does not parse) namespaces.mts:31 relational: > => >=
+g26 skipped (does not parse) namespaces.mts:31 relational: < => <=
+g27 skipped (does not parse) namespaces.mts:31 relational: > => >=
+g28 killed (own tests) namespaces.mts:33 condition: !result.success => false
+g29 killed (own tests, LEFT 5 temp folder(s)) namespaces.mts:33 condition: !result.success => true
+g30 killed (own tests, LEFT 5 temp folder(s)) namespaces.mts:33 negation: ! => 
+g31 killed (own tests, LEFT 5 temp folder(s)) namespaces.mts:47 equality: === => !==
+g32 killed (own tests, LEFT 5 temp folder(s)) core.module.mts:30 boolean: true => false
+g33 killed (own tests, LEFT 5 temp folder(s)) core.module.mts:32 boolean: true => false
+g34 killed (own tests) core.module.mts:32 boolean: true => false
+g35 killed (own tests) core.module.mts:32 boolean: true => false
+g36 killed (own tests, LEFT 5 temp folder(s)) core.module.mts:37 equality: === => !==
+g37 killed (own tests) tenant-context.mts:12 statement deleted: super("no tenant was resolved for this request"); => 
+g38 killed (own tests) tenant-context.mts:13 statement deleted: this.name = "TenantNotResolvedError"; => 
+g39 killed (own tests) tenant-context.mts:23 statement deleted: readonly storage = new AsyncLocalStorage<Box>(); => 
+g40 skipped (does not parse) tenant-context.mts:23 relational: < => <=
+g41 skipped (does not parse) tenant-context.mts:23 relational: > => >=
+g42 skipped (does not parse) tenant-context.mts:25 relational: < => <=
+g43 skipped (does not parse) tenant-context.mts:25 relational: > => >=
+g44 killed (own tests) tenant-context.mts:32 condition: box === undefined => false
+g45 killed (own tests) tenant-context.mts:32 condition: box === undefined => true
+g46 killed (own tests) tenant-context.mts:32 equality: === => !==
+g47 killed (own tests) tenant-context.mts:33 condition: box.id !== undefined => false
+g48 killed (own tests) tenant-context.mts:33 condition: box.id !== undefined => true
+g49 killed (own tests) tenant-context.mts:33 equality: !== => ===
+g50 killed (own tests) tenant-context.mts:34 statement deleted: box.id = id; => 
+g51 killed (own tests) tenant-context.mts:39 optional chain: ?. => .
+g52 killed (own tests) tenant-context.mts:45 condition: id === undefined => false
+g53 killed (own tests) tenant-context.mts:45 condition: id === undefined => true
+g54 killed (own tests) tenant-context.mts:45 equality: === => !==
+g55 survived (other tests) tenant-context.mts:52 statement deleted: readonly context: TenantContext; => 
+g56 killed (own tests) tenant-context.mts:55 statement deleted: this.context = context; => 
+g57 hung (own tests (timeout, exit 124)) tenant-context.mts:59 statement deleted: this.context.run(next); => 
+g58 survived (other tests) tenant-settings.mts:16 statement deleted: readonly known: TenantSettingsMap; => 
+g59 survived (other tests) tenant-settings.mts:17 statement deleted: readonly context: TenantContext; => 
+g60 killed (own tests) tenant-settings.mts:23 statement deleted: this.known = config.tenants; => 
+g61 killed (own tests) tenant-settings.mts:24 statement deleted: this.context = context; => 
+g62 killed (own tests) tenant-settings.mts:34 equality: === => !==
+g63 survived (other tests) tenant.guard.mts:15 statement deleted: readonly reflector: Reflector; => 
+g64 survived (other tests) tenant.guard.mts:16 statement deleted: readonly context: TenantContext; => 
+g65 survived (other tests) tenant.guard.mts:17 statement deleted: readonly settings: TenantSettings; => 
+g66 killed (own tests) tenant.guard.mts:20 statement deleted: this.reflector = reflector; => 
+g67 killed (own tests) tenant.guard.mts:21 statement deleted: this.context = context; => 
+g68 killed (own tests) tenant.guard.mts:22 statement deleted: this.settings = settings; => 
+g69 killed (own tests) tenant.guard.mts:27 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => false
+g70 killed (own tests) tenant.guard.mts:27 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => true
+g71 killed (own tests) tenant.guard.mts:27 relational: < => <=
+g72 killed (own tests) tenant.guard.mts:27 relational: > => >=
+g73 killed (own tests) tenant.guard.mts:28 boolean: true => false
+g74 skipped (does not parse) tenant.guard.mts:30 relational: < => <=
+g75 skipped (does not parse) tenant.guard.mts:30 relational: > => >=
+g76 killed (own tests) tenant.guard.mts:31 optional chain: ?. => .
+g77 killed (own tests) tenant.guard.mts:32 condition: tenantId === undefined => false
+g78 killed (own tests) tenant.guard.mts:32 condition: tenantId === undefined => true
+g79 killed (own tests) tenant.guard.mts:32 equality: === => !==
+g80 killed (own tests) tenant.guard.mts:35 condition: !this.settings.has(tenantId) => false
+g81 killed (own tests) tenant.guard.mts:35 condition: !this.settings.has(tenantId) => true
+g82 killed (own tests) tenant.guard.mts:35 negation: ! => 
+g83 killed (own tests) tenant.guard.mts:38 statement deleted: this.context.resolve(tenantId); => 
+g84 killed (own tests) tenant.guard.mts:40 condition: claimed !== undefined && claimed !== tenantId => false
+g85 killed (own tests) tenant.guard.mts:40 condition: claimed !== undefined && claimed !== tenantId => true
+g86 killed (own tests) tenant.guard.mts:40 equality: !== => ===
+g87 killed (own tests) tenant.guard.mts:40 logical: && => ||
+g88 killed (own tests) tenant.guard.mts:40 equality: !== => ===
+g89 killed (own tests) tenant.guard.mts:43 boolean: true => false
+g90 survived (other tests) tenant-orders.mts:22 statement deleted: readonly store: OrderStore; => 
+g91 survived (other tests) tenant-orders.mts:23 statement deleted: readonly lines: ExportLines; => 
+g92 survived (other tests) tenant-orders.mts:24 statement deleted: readonly context: TenantContext; => 
+g93 survived (other tests) tenant-orders.mts:25 statement deleted: readonly listing: OrderRepository; => 
+g94 killed (own tests) tenant-orders.mts:32 statement deleted: this.store = store; => 
+g95 killed (own tests) tenant-orders.mts:33 statement deleted: this.lines = lines; => 
+g96 killed (own tests) tenant-orders.mts:34 statement deleted: this.context = context; => 
+g97 killed (own tests) tenant-orders.mts:41 equality: === => !==
+g98 skipped (does not parse) tenant-orders.mts:44 relational: < => <=
+g99 skipped (does not parse) tenant-orders.mts:44 relational: > => >=
+g100 skipped (does not parse) tenant-orders.mts:48 relational: < => <=
+g101 skipped (does not parse) tenant-orders.mts:48 relational: > => >=
+g102 killed (own tests) tenant-orders.mts:59 condition: row.ref.startsWith(prefix) => false
+g103 killed (own tests) tenant-orders.mts:59 condition: row.ref.startsWith(prefix) => true
+g104 killed (own tests) tenant-orders.mts:60 statement deleted: yield `${JSON.stringify({ ...row, ref: row.ref.slice(prefix.length) })}\n`; => 
+g105 killed (own tests) tenant.module.mts:16 statement deleted: consumer.apply(TenantBox).forRoutes("{*splat}"); => 
+g106 skipped (does not parse) stub-session.mts:12 relational: < => <=
+g107 skipped (does not parse) stub-session.mts:12 relational: > => >=
+g108 skipped (does not parse) stub-session.mts:12 relational: < => <=
+g109 skipped (does not parse) stub-session.mts:12 relational: > => >=
+g110 survived (other tests) orders.service.mts:20 statement deleted: readonly orders: OrderService; => 
+g111 survived (other tests) orders.service.mts:21 statement deleted: readonly logger: Logger; => 
+g112 killed (own tests) orders.service.mts:24 statement deleted: this.orders = createOrderService(tenantOrders); => 
+g113 killed (own tests) orders.service.mts:25 statement deleted: this.logger = logger; => 
+g114 skipped (does not parse) orders.service.mts:28 relational: < => <=
+g115 skipped (does not parse) orders.service.mts:28 relational: > => >=
+g116 killed (own tests) orders.service.mts:29 statement deleted: await this.orders.place(order); => 
+g117 killed (own tests) orders.service.mts:29 await: await  => 
+g118 killed (own tests) orders.service.mts:30 statement deleted: this.logger.info("order placed", { ref: order.ref }); => 
+g119 skipped (does not parse) orders.service.mts:37 relational: < => <=
+g120 skipped (does not parse) orders.service.mts:37 relational: > => >=
+g121 skipped (does not parse) orders.service.mts:41 relational: < => <=
+g122 skipped (does not parse) orders.service.mts:41 relational: > => >=
+g123 survived (other tests) timeout.interceptor.mts:13 statement deleted: readonly ms: number; => 
+g124 survived (other tests) timeout.interceptor.mts:14 statement deleted: readonly settings: TenantSettings; => 
+g125 killed (own tests) timeout.interceptor.mts:17 statement deleted: this.ms = ms; => 
+g126 killed (own tests) timeout.interceptor.mts:18 statement deleted: this.settings = settings; => 
+g127 skipped (does not parse) timeout.interceptor.mts:21 relational: < => <=
+g128 skipped (does not parse) timeout.interceptor.mts:21 relational: > => >=
+g129 survived (other tests) app-exception.filter.mts:19 statement deleted: readonly logger: Logger; => 
+g130 survived (other tests) app-exception.filter.mts:20 statement deleted: readonly tenant: TenantContext; => 
+g131 killed (own tests) app-exception.filter.mts:23 statement deleted: this.logger = logger; => 
+g132 killed (own tests) app-exception.filter.mts:24 statement deleted: this.tenant = tenant; => 
+g133 skipped (does not parse) app-exception.filter.mts:28 relational: < => <=
+g134 skipped (does not parse) app-exception.filter.mts:28 relational: > => >=
+g135 killed (own tests) app-exception.filter.mts:29 condition: exception instanceof MethodNotAllowed => false
+g136 killed (own tests) app-exception.filter.mts:29 condition: exception instanceof MethodNotAllowed => true
+g137 hung (own tests (timeout, exit 124)) app-exception.filter.mts:31 statement deleted: handleError(response, toKnownNestError(exception), this.logger.child({ tenantId })); => 
+m1 killed (own tests) tenant-orders.mts:40 prefix removed: this.store.get(`${this.context.current()}:${ref}`) => this.store.get(ref)
+m2 killed (own tests) tenant-orders.mts:45 prefix removed: ref: `${this.context.current()}:${order.ref}` => ref: order.ref
+m3 killed (own tests) tenant-orders.mts:53 prefix removed: const prefix = `${this.context.current()}:`; => const prefix = "";
+m4 killed (own tests) tenant-orders.mts:40 separator dropped: this.store.get(`${this.context.current()}:${ref}`) => this.store.get(`${this.context.current()}${ref}`)
+m5 killed (own tests) tenant-orders.mts:45 separator dropped: ref: `${this.context.current()}:${order.ref}` => ref: `${this.context.current()}${order.ref}`
+m6 killed (own tests) tenant-orders.mts:53 separator dropped: const prefix = `${this.context.current()}:`; => const prefix = this.context.current();
+m7 killed (own tests) tenant-orders.mts:59 filter forced: row.ref.startsWith(prefix) => true
+m8 killed (own tests) tenant-orders.mts:41 prefix kept on read: found === undefined ? undefined : { ...found, ref } => found
+m9 killed (own tests) tenant-orders.mts:60 prefix kept on export: ref: row.ref.slice(prefix.length) => ref: row.ref
+m10 killed (own tests) tenant-orders.mts:36 list over the shared log: storeRepository(store, () => this.exportLines()) => storeRepository(store, this.lines)
+m11 killed (own tests) tenant-orders.mts:54 eager reader: const open = this.lines;... => const reader = createInterface({ input: this.lines() });...
+m12 killed (own tests) tenant-context.mts:45 default tenant: if (id === undefined) throw new TenantNotResolvedError(); => if (id === undefined) return "t-acme";
+m13 killed (own tests) tenant-context.mts:33 write once: if (box.id !== undefined) throw new Error("the tenant is ... => (deleted)
+m14 killed (own tests) tenant-context.mts:32 box required: if (box === undefined) throw new Error("no tenant box: th... => (deleted)
+m15 killed (own tests) tenant-context.mts:26 box prefilled: { id: undefined }, fn => { id: "t-acme" }, fn
+m16 killed (own tests) tenant-context.mts:26 box shared: return this.storage.run({ id: undefined }, fn); => return this.storage.run(this.shared, fn);
+m17 killed (own tests) tenant-context.mts:59 middleware: this.context.run(next); => next();
+m18 hung (own tests (timeout, exit 124)) tenant-context.mts:59 middleware never calls next: this.context.run(next); => this.context.run(() => undefined);
+m19 killed (own tests) tenant-context.mts:39 peek: return this.storage.getStore()?.id; => return undefined;
+m20 killed (own tests) tenant.guard.mts:31 header is the tenant: const tenantId = request.principal?.tenantId; => const claim = request.headers["x-tenant-id"];...
+m21 killed (own tests) tenant.guard.mts:39 mismatch removed: const claimed = request.headers["x-tenant-id"];... => (deleted)
+m22 killed (own tests) tenant.guard.mts:35 registry removed: if (!this.settings.has(tenantId)) {... => (deleted)
+m23 killed (own tests) tenant.guard.mts:38 resolve removed: this.context.resolve(tenantId); => (deleted)
+m24 killed (own tests) tenant.guard.mts:38 resolve after the claim: this.context.resolve(tenantId);... => const claimed = request.headers["x-tenant-id"];...
+m25 killed (own tests) tenant.guard.mts:27 public lookup: this.reflector.getAllAndOverride<boolean | undefined>(IS_... => this.reflector.get<boolean | undefined>(IS_PUBLIC, contex...
+m26 killed (own tests) tenant.guard.mts:27 public skip removed: this.reflector.getAllAndOverride<boolean | undefined>(IS_... => false
+m27 killed (own tests) tenant.guard.mts:41 status swapped: throw new ForbiddenException({ error: { code: "TENANT_MIS... => throw new UnauthorizedException({ error: { code: "TENANT_...
+m28 killed (own tests) tenant.guard.mts:33 status swapped: throw new UnauthorizedException({ error: { code: "UNAUTHE... => throw new ForbiddenException({ error: { code: "UNAUTHENTI...
+m29 killed (own tests) tenant.guard.mts:41 code: "TENANT_MISMATCH" => "TENANT_MISMATCHX"
+m30 killed (own tests) tenant.guard.mts:36 code: "TENANT_DISABLED" => "TENANT_DISABLEDX"
+m31 killed (own tests) tenant.guard.mts:33 code: "UNAUTHENTICATED" => "UNAUTHENTICATEDX"
+m32 killed (own tests) tenant.guard.mts:39 header name: request.headers["x-tenant-id"] => request.headers["x-tenant"]
+m33 killed (own tests) tenant-settings.mts:28 own keys only: Object.hasOwn(this.known, tenantId) => tenantId in this.known
+m34 killed (own tests) tenant-settings.mts:28 everyone known: Object.hasOwn(this.known, tenantId) => true
+m35 killed (own tests) tenant-settings.mts:34 tenant value ignored: : (this.known[id] ?? {}) => : {}
+m36 killed (own tests) tenant-settings.mts:33 current instead of peek: const id = this.context.peek(); => const id = this.context.current();
+m37 killed (own tests) tenant-settings.mts:34 other tenant: this.known[id] ?? {} => this.known["t-acme"] ?? {}
+m38 killed (own tests) timeout.interceptor.mts:23 tenant value ignored: this.settings.current().timeoutMs ?? this.ms => this.ms
+m39 killed (own tests) timeout.interceptor.mts:23 default ignored: this.settings.current().timeoutMs ?? this.ms => this.settings.current().timeoutMs ?? 10_000
+m40 killed (own tests) timeout.interceptor.mts:27 code: code: "TIMEOUT" => code: "TIMEOUTX"
+m41 hung (own tests (timeout, exit 124)) timeout.interceptor.mts:25 deadline removed: timeout(ms), => (deleted)
+m42 killed (own tests) app-exception.filter.mts:30 tenant constant: this.tenant.peek() ?? "unresolved" => "unresolved"
+m43 killed (own tests) app-exception.filter.mts:30 tenant label: ?? "unresolved" => ?? "unknown"
+m44 killed (own tests) app-exception.filter.mts:31 tenant not logged: this.logger.child({ tenantId }) => this.logger
+m45 killed (own tests) app-exception.filter.mts:30 current instead of peek: this.tenant.peek() ?? "unresolved" => this.tenant.current()
+m46 killed (own tests) stub-session.mts:15 tenant: ["tok-gus", { tenantId: "t-globex" => ["tok-gus", { tenantId: "t-acme"
+m47 killed (own tests) stub-session.mts:15 tenant: ["tok-gus", { tenantId: "t-globex" => ["tok-gus", { tenantId: "t-unknown"
+m48 killed (own tests) stub-session.mts:15 role: ["tok-gus", { tenantId: "t-globex", role: "staff" }], => ["tok-gus", { tenantId: "t-globex", role: "shopper" }],
+m49 killed (own tests) stub-session.mts:15 token removed: ["tok-gus", { tenantId: "t-globex", role: "staff" }], => (deleted)
+m50 killed (own tests) core.module.mts:32 skipProcessEnv: skipProcessEnv: true => skipProcessEnv: false
+m51 killed (own tests) core.module.mts:32 ignoreEnvFile: ignoreEnvFile: true => ignoreEnvFile: false
+m52 killed (own tests, LEFT 5 temp folder(s)) core.module.mts:32 isGlobal: isGlobal: true, => isGlobal: false,
+m53 killed (own tests) core.module.mts:36 alias: useExisting: getConfigToken("core") => useExisting: getConfigToken("nest")
+m54 killed (own tests, LEFT 5 temp folder(s)) core.module.mts:33 load closure: load: [...namespaces(env)] => load: [...namespaces(process.env)]
+m55 killed (own tests, LEFT 5 temp folder(s)) core.module.mts:33 load removed: load: [...namespaces(env)], => (deleted)
+m56 killed (own tests) namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ => /^[a-z][a-z0-9.-]{0,31}$/
+m57 killed (own tests) namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ => /^[a-z][a-z0-9:-]{0,31}$/
+m58 killed (own tests) namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ => /^[a-z0-9-]{0,31}$/
+m59 killed (own tests) namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ => /^[a-z][a-z0-9-]{0,32}$/
+m60 killed (own tests) namespaces.mts:14 id regex: /^[a-z][a-z0-9-]{0,31}$/ => /^[a-z][a-z0-9-]{0,31}/
+m61 killed (own tests) namespaces.mts:43 frozen: return Object.freeze({ handlerTimeoutMs: HANDLER_TIMEOUT_... => return { handlerTimeoutMs: HANDLER_TIMEOUT_MS };
+m62 killed (own tests) namespaces.mts:48 frozen: return Object.freeze(parse(tenantsSchema, raw)); => return parse(tenantsSchema, raw);
+m63 killed (own tests) namespaces.mts:22 default: "t-globex": { timeoutMs: 25_000 } => "t-globex": { timeoutMs: 26_000 }
+m64 killed (own tests) namespaces.mts:28 default: .default(10_000) => .default(11_000)
+m65 killed (own tests) namespaces.mts:16 cap: .max(60_000) => .max(120_000)
+m66 killed (own tests) namespaces.mts:34 error names: i.path.map(String).join(".") => i.path.map(String).join("/")
+m67 killed (own tests) namespaces.mts:25 digits only: z.string().regex(/^\d+$/) => z.string()
+m68 killed (own tests) namespaces.mts:46 registry source: env["TENANTS_JSON"] => process.env["TENANTS_JSON"]
+m69 killed (own tests) pipeline.module.mts:30 binding removed: { provide: APP_GUARD, useExisting: TenantGuard }, => (deleted)
+m70 killed (own tests) pipeline.module.mts:29 binding removed: { provide: APP_GUARD, useExisting: BearerGuard }, => (deleted)
+m71 killed (own tests) pipeline.module.mts:29 guards swapped: { provide: APP_GUARD, useExisting: BearerGuard },... => { provide: APP_GUARD, useExisting: TenantGuard },...
+m72 survived (other tests) pipeline.module.mts:30 guard binding: useExisting: TenantGuard => useClass: TenantGuard
+m73 killed (other tests) pipeline.module.mts:27 timeout source: (nest: { readonly handlerTimeoutMs: number }) => nest.han... => () => 10_000,
+m74 killed (own tests) pipeline.module.mts:26 timeout source: inject: [getConfigToken("nest")], => inject: [getConfigToken("core")],
+m75 killed (own tests) pipeline.module.mts:23 provider removed: TenantGuard, => (deleted)
+m76 killed (own tests) pipeline.module.mts:20 module removed: imports: [TenantModule], => (deleted)
+m77 killed (own tests) tenant.module.mts:16 mount removed: consumer.apply(TenantBox).forRoutes("{*splat}"); => (deleted)
+m78 killed (own tests) tenant.module.mts:16 mount narrowed: forRoutes("{*splat}") => forRoutes("orders")
+m79 killed (own tests) tenant.module.mts:9 global removed: @Global() => (deleted)
+m80 killed (own tests) tenant.module.mts:12 exports removed: exports: [TenantContext, TenantSettings], => (deleted)
+m81 killed (own tests) orders.module.mts:14 provider removed: providers: [OrdersService, TenantOrders], => providers: [OrdersService],
+m82 killed (own tests) orders.module.mts:12 module removed: imports: [TenantModule], => (deleted)

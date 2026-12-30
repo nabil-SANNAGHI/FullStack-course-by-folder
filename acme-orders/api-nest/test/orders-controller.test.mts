@@ -48,7 +48,7 @@ test("POST stores the order: 201, Location and { ref }", limit, async (t) => {
   assert.equal(res.status, 201);
   assert.equal(res.headers.get("location"), "/orders/PO-1");
   assert.deepEqual(await res.json(), { ref: "PO-1" });
-  assert.deepEqual(store.get("PO-1"), order("PO-1"));
+  assert.deepEqual(store.get("t-acme:PO-1"), { ...order("PO-1"), ref: "t-acme:PO-1" });
 });
 
 test("a ref with a slash is encoded in Location and found again", limit, async (t) => {
@@ -74,12 +74,12 @@ test("a key the schema does not know is stripped", limit, async (t) => {
   const { base, store } = await start(t);
   const res = await call(`${base}/orders`, { ...order("PO-3"), note: "gift" });
   assert.equal(res.status, 201);
-  assert.deepEqual(store.get("PO-3"), order("PO-3"));
+  assert.deepEqual(store.get("t-acme:PO-3"), { ...order("PO-3"), ref: "t-acme:PO-3" });
 });
 
 test("GET :ref answers the stored order", limit, async (t) => {
   const { base, store } = await start(t);
-  await store.put(order("PO-4"));
+  await store.put({ ...order("PO-4"), ref: "t-acme:PO-4" });
   const res = await call(`${base}/orders/PO-4`);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), order("PO-4"));
@@ -95,7 +95,9 @@ test("an unknown ref is 404 NOT_FOUND", limit, async (t) => {
 
 test("list: the default limit is 20 and the cursor gives the rest", limit, async (t) => {
   const { base, store } = await start(t);
-  for (let i = 1; i <= 21; i++) await store.put(order(`PO-${i}`));
+  for (let i = 1; i <= 21; i++) {
+    await store.put({ ...order(`PO-${i}`), ref: `t-acme:PO-${i}` });
+  }
   const first = await call(`${base}/orders`);
   const page = (await first.json()) as { items: { ref: string }[]; next?: string };
   assert.equal(page.items.length, 20);

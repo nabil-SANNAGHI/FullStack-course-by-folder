@@ -6,7 +6,10 @@
 // Order inside a token is the order of this list: the first interceptor is outermost.
 import { Module } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
+import { getConfigToken } from "@nestjs/config";
 import { BearerGuard } from "../auth/bearer.guard.mts";
+import { TenantGuard } from "../tenant/tenant.guard.mts";
+import { TenantModule } from "../tenant/tenant.module.mts";
 import { HANDLER_TIMEOUT_MS } from "../tokens.mts";
 import { AppExceptionFilter } from "./app-exception.filter.mts";
 import { ContractPipe } from "./contract-pipe.mts";
@@ -14,10 +17,17 @@ import { LoggingInterceptor } from "./logging.interceptor.mts";
 import { TimeoutInterceptor } from "./timeout.interceptor.mts";
 
 @Module({
+  imports: [TenantModule],
   providers: [
     BearerGuard,
-    { provide: HANDLER_TIMEOUT_MS, useValue: 10_000 },
+    TenantGuard,
+    {
+      provide: HANDLER_TIMEOUT_MS,
+      inject: [getConfigToken("nest")],
+      useFactory: (nest: { readonly handlerTimeoutMs: number }) => nest.handlerTimeoutMs,
+    },
     { provide: APP_GUARD, useExisting: BearerGuard },
+    { provide: APP_GUARD, useExisting: TenantGuard },
     { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
     { provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor },
     { provide: APP_PIPE, useClass: ContractPipe },
