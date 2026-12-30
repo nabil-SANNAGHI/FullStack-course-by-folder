@@ -3,7 +3,7 @@ GET /orders/list -> 200 {"data":{"total":3}}
   recorded:
   before Orders.list
   map got {"total":3}
-  after Orders.list, timed true
+  after Orders.list
 GET /orders/slow -> 503 {"error":{"code":"TIMEOUT"}}
   handler finished after the answer: true
 GET /orders/flaky -> 200 ok after 3 calls

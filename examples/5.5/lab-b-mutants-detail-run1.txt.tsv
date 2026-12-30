@@ -47,45 +47,68 @@ g46	skipped	does not parse	api-nest/src/orders/orders.controller.mts	40	relation
 g47	killed	own tests	api-nest/src/orders/orders.controller.mts	66	condition	order === undefined	false
 g48	killed	own tests	api-nest/src/orders/orders.controller.mts	66	condition	order === undefined	true
 g49	killed	own tests	api-nest/src/orders/orders.controller.mts	66	equality	===	!==
-g50	survived	other tests	api-contract/order-api.suite.mts	300	condition	features.auth	false
-g51	survived	other tests	api-contract/order-api.suite.mts	300	condition	features.auth	true
-g52	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	304	await	await 	
-g53	killed	own tests	api-contract/order-api.suite.mts	306	await	await 	
-g54	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	307	statement deleted	assert.equal(res.status, 401);	
-g55	killed	own tests	api-contract/order-api.suite.mts	307	number	401	400
-g56	killed	own tests	api-contract/order-api.suite.mts	307	number	401	402
-g57	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	308	statement deleted	assert.equal(await codeOf(res), "UNAUTHENTICATED");	
-g58	killed	own tests	api-contract/order-api.suite.mts	308	await	await 	
-g59	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	312	statement deleted	assert.equal((await raw(`${await api(t)}/health`)).status, 200);	
-g60	killed	own tests	api-contract/order-api.suite.mts	312	await	await 	
-g61	killed	own tests	api-contract/order-api.suite.mts	312	number	200	199
-g62	killed	own tests	api-contract/order-api.suite.mts	312	number	200	201
-g63	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	315	await	await 	
-g64	killed	own tests	api-contract/order-api.suite.mts	316	await	await 	
-g65	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	319	statement deleted	assert.equal(shopper.status, 403);	
-g66	killed	own tests	api-contract/order-api.suite.mts	319	number	403	402
-g67	killed	own tests	api-contract/order-api.suite.mts	319	number	403	404
-g68	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	320	statement deleted	assert.equal(await codeOf(shopper), "FORBIDDEN");	
-g69	killed	own tests	api-contract/order-api.suite.mts	320	await	await 	
-g70	killed	own tests	api-contract/order-api.suite.mts	321	await	await 	
-g71	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	324	statement deleted	assert.equal(staff.status, 200);	
-g72	killed	own tests	api-contract/order-api.suite.mts	324	number	200	199
-g73	killed	own tests	api-contract/order-api.suite.mts	324	number	200	201
-g74	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	327	await	await 	
-g75	killed	own tests	api-contract/order-api.suite.mts	328	await	await 	
-g76	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	333	statement deleted	assert.equal(refused.status, 401);	
-g77	killed	own tests	api-contract/order-api.suite.mts	333	number	401	400
-g78	killed	own tests	api-contract/order-api.suite.mts	333	number	401	402
-g79	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	334	statement deleted	assert.equal((await fetch(`${url}/orders/PO-9`)).status, 404);	
-g80	killed	own tests	api-contract/order-api.suite.mts	334	await	await 	
-g81	killed	own tests	api-contract/order-api.suite.mts	334	number	404	403
-g82	killed	own tests	api-contract/order-api.suite.mts	334	number	404	405
-g83	killed	own tests	api-contract/order-api.suite.mts	338	await	await 	
-g84	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	339	statement deleted	assert.equal(res.status, 404);	
-g85	killed	own tests	api-contract/order-api.suite.mts	339	number	404	403
-g86	killed	own tests	api-contract/order-api.suite.mts	339	number	404	405
-g87	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	340	statement deleted	assert.equal(await codeOf(res), "NOT_FOUND");	
-g88	killed	own tests	api-contract/order-api.suite.mts	340	await	await 	
+g50	killed	own tests	api-nest/src/pipeline/known-error.mts	36	condition	status === 401	false
+g51	killed	own tests	api-nest/src/pipeline/known-error.mts	36	condition	status === 401	true
+g52	killed	own tests	api-nest/src/pipeline/known-error.mts	36	equality	===	!==
+g53	killed	own tests	api-nest/src/pipeline/known-error.mts	36	number	401	400
+g54	killed	own tests	api-nest/src/pipeline/known-error.mts	36	number	401	402
+g55	killed	own tests	api-nest/src/pipeline/known-error.mts	37	condition	status === 403	false
+g56	killed	own tests	api-nest/src/pipeline/known-error.mts	37	condition	status === 403	true
+g57	killed	own tests	api-nest/src/pipeline/known-error.mts	37	equality	===	!==
+g58	killed	own tests	api-nest/src/pipeline/known-error.mts	37	number	403	402
+g59	killed	own tests	api-nest/src/pipeline/known-error.mts	37	number	403	404
+g60	killed	own tests	api-nest/src/pipeline/known-error.mts	38	condition	status === 404	false
+g61	killed	own tests	api-nest/src/pipeline/known-error.mts	38	condition	status === 404	true
+g62	killed	own tests	api-nest/src/pipeline/known-error.mts	38	equality	===	!==
+g63	killed	own tests	api-nest/src/pipeline/known-error.mts	38	number	404	403
+g64	killed	own tests	api-nest/src/pipeline/known-error.mts	38	number	404	405
+g65	killed	own tests	api-nest/src/pipeline/known-error.mts	39	condition	status === 405	false
+g66	killed	own tests	api-nest/src/pipeline/known-error.mts	39	condition	status === 405	true
+g67	killed	own tests	api-nest/src/pipeline/known-error.mts	39	equality	===	!==
+g68	killed	own tests	api-nest/src/pipeline/known-error.mts	39	number	405	404
+g69	killed	own tests	api-nest/src/pipeline/known-error.mts	39	number	405	406
+g70	killed	own tests	api-nest/src/pipeline/known-error.mts	40	relational	>=	>
+g71	killed	own tests	api-nest/src/pipeline/known-error.mts	40	number	500	499
+g72	killed	own tests	api-nest/src/pipeline/known-error.mts	40	number	500	501
+g73	killed	own tests	api-contract/order-api.suite.mts	300	condition	features.auth	false
+g74	survived	other tests	api-contract/order-api.suite.mts	300	condition	features.auth	true
+g75	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	304	await	await 	
+g76	killed	own tests	api-contract/order-api.suite.mts	306	await	await 	
+g77	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	307	statement deleted	assert.equal(res.status, 401);	
+g78	killed	own tests	api-contract/order-api.suite.mts	307	number	401	400
+g79	killed	own tests	api-contract/order-api.suite.mts	307	number	401	402
+g80	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	308	statement deleted	assert.equal(await codeOf(res), "UNAUTHENTICATED");	
+g81	killed	own tests	api-contract/order-api.suite.mts	308	await	await 	
+g82	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	312	statement deleted	assert.equal((await raw(`${await api(t)}/health`)).status, 200);	
+g83	killed	own tests	api-contract/order-api.suite.mts	312	await	await 	
+g84	killed	own tests	api-contract/order-api.suite.mts	312	number	200	199
+g85	killed	own tests	api-contract/order-api.suite.mts	312	number	200	201
+g86	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	315	await	await 	
+g87	killed	own tests	api-contract/order-api.suite.mts	316	await	await 	
+g88	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	319	statement deleted	assert.equal(shopper.status, 403);	
+g89	killed	own tests	api-contract/order-api.suite.mts	319	number	403	402
+g90	killed	own tests	api-contract/order-api.suite.mts	319	number	403	404
+g91	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	320	statement deleted	assert.equal(await codeOf(shopper), "FORBIDDEN");	
+g92	killed	own tests	api-contract/order-api.suite.mts	320	await	await 	
+g93	killed	own tests	api-contract/order-api.suite.mts	321	await	await 	
+g94	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	324	statement deleted	assert.equal(staff.status, 200);	
+g95	killed	own tests	api-contract/order-api.suite.mts	324	number	200	199
+g96	killed	own tests	api-contract/order-api.suite.mts	324	number	200	201
+g97	hung	own tests (timeout, exit 124), LEFT 1 temp folder(s)	api-contract/order-api.suite.mts	327	await	await 	
+g98	killed	own tests	api-contract/order-api.suite.mts	328	await	await 	
+g99	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	333	statement deleted	assert.equal(refused.status, 401);	
+g100	killed	own tests	api-contract/order-api.suite.mts	333	number	401	400
+g101	killed	own tests	api-contract/order-api.suite.mts	333	number	401	402
+g102	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	334	statement deleted	assert.equal((await fetch(`${url}/orders/PO-9`)).status, 404);	
+g103	killed	own tests	api-contract/order-api.suite.mts	334	await	await 	
+g104	killed	own tests	api-contract/order-api.suite.mts	334	number	404	403
+g105	killed	own tests	api-contract/order-api.suite.mts	334	number	404	405
+g106	killed	own tests	api-contract/order-api.suite.mts	338	await	await 	
+g107	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	339	statement deleted	assert.equal(res.status, 404);	
+g108	killed	own tests	api-contract/order-api.suite.mts	339	number	404	403
+g109	killed	own tests	api-contract/order-api.suite.mts	339	number	404	405
+g110	skipped	a deleted assertion cannot fail a test	api-contract/order-api.suite.mts	340	statement deleted	assert.equal(await codeOf(res), "NOT_FOUND");	
+g111	killed	own tests	api-contract/order-api.suite.mts	340	await	await 	
 m1	killed	own tests	api-nest/src/app.module.mts	40	path	forRoutes("{*splat}")	forRoutes("orders")
 m2	killed	own tests	api-nest/src/app.module.mts	40	path	forRoutes("{*splat}")	forRoutes("health")
 m3	killed	own tests	api-nest/src/app.module.mts	40	middleware removed	consumer.apply(requestContext()).forRoutes("{*splat}");	(deleted)
@@ -118,8 +141,10 @@ m29	killed	own tests	api-nest/src/health/health.controller.mts	20	fallback moved
 m30	killed	own tests	api-nest/src/health/health.controller.mts	23	allow	MethodNotAllowed("GET")	MethodNotAllowed("POST")
 m31	killed	other tests	api-nest/src/pipeline/pipeline.module.mts	21	interceptors swapped	{ provide: APP_INTERCEPTOR, useClass: LoggingInterceptor ...	{ provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor ...
 m32	survived	other tests	api-nest/src/pipeline/pipeline.module.mts	20	guard after interceptors	{ provide: APP_GUARD, useExisting: BearerGuard },	(deleted)
-m33	killed	own tests	api-contract/order-api.suite.mts	301	auth case	const raw = (url: string, init?: RequestInit) => globalTh...	const raw = (url: string, init?: RequestInit) => fetch(ur...
-m34	killed	own tests	api-contract/order-api.suite.mts	305	auth case	{ authorization: "Bearer nope" }]	{ authorization: "Bearer tok-ana" }]
-m35	killed	own tests	api-contract/order-api.suite.mts	317	auth case	headers: { authorization: "Bearer tok-bo" },	headers: { authorization: "Bearer tok-ana" },
-m36	killed	own tests	api-contract/order-api.suite.mts	320	auth case	assert.equal(await codeOf(shopper), "FORBIDDEN");	assert.equal(await codeOf(shopper), "UNAUTHENTICATED");
-m37	killed	own tests	api-contract/order-api.suite.mts	334	auth case	assert.equal((await fetch(`${url}/orders/PO-9`)).status, ...	assert.equal((await fetch(`${url}/orders/PO-9`)).status, ...
+m33	killed	own tests	api-nest/src/pipeline/known-error.mts	31	default code	defaultCode(status), text)	"BAD_REQUEST", text)
+m34	killed	own tests	api-nest/src/pipeline/known-error.mts	40	default code	return status >= 500 ? "INTERNAL" : "BAD_REQUEST";	return "BAD_REQUEST";
+m35	killed	own tests	api-contract/order-api.suite.mts	301	auth case	const raw = (url: string, init?: RequestInit) => globalTh...	const raw = (url: string, init?: RequestInit) => fetch(ur...
+m36	killed	own tests	api-contract/order-api.suite.mts	305	auth case	{ authorization: "Bearer nope" }]	{ authorization: "Bearer tok-ana" }]
+m37	killed	own tests	api-contract/order-api.suite.mts	317	auth case	headers: { authorization: "Bearer tok-bo" },	headers: { authorization: "Bearer tok-ana" },
+m38	killed	own tests	api-contract/order-api.suite.mts	320	auth case	assert.equal(await codeOf(shopper), "FORBIDDEN");	assert.equal(await codeOf(shopper), "UNAUTHENTICATED");
+m39	killed	own tests	api-contract/order-api.suite.mts	334	auth case	assert.equal((await fetch(`${url}/orders/PO-9`)).status, ...	assert.equal((await fetch(`${url}/orders/PO-9`)).status, ...

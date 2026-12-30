@@ -5,7 +5,9 @@
 // process.execPath, on a free port, ended by its pid). A row that says DIFF is a case
 // that the shared suite skips for Nest (`pipeline: false`) until Chapter 5.5, or a route
 // only Nest has.
-// It reads the LIVE tree: run `npm run build:nest` in acme-orders first.
+// It reads the LIVE tree: run `npm run build:nest` in acme-orders first. It reproduces
+// only at the Lab A tree of Section 5.4.12 (commit a9aa099 plus 5.4.12): the saved
+// output is the record, and Section 5.5.12 prints the table again at the end of Lab B.
 // Run from the repository root: node examples/5.4/lab-b-differences.mts
 import { spawn } from "node:child_process";
 import { once } from "node:events";

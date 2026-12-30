@@ -1,9 +1,9 @@
 $ bash examples/5.5/probe-lab-b-mutants.sh
-scratch baseline: ℹ pass 97 ℹ fail 0  processes left: 0, folders left: 0
-generated 125: skipped 18 (4 type position: no runtime effect, 4 does not parse, 10 a
+scratch baseline: ℹ pass 100 ℹ fail 0  processes left: 0, folders left: 0
+generated 150: skipped 18 (4 type position: no runtime effect, 4 does not parse, 10 a
     deleted assertion cannot fail a test)
-run 107: killed by the module's own test file 90, killed only by another test file 2,
-    hung 4, survived 11
+run 132: killed by the module's own test file 116, killed only by another test file 2,
+    hung 4, survived 10
 runs that left a process or a temporary folder behind: 7 (nest-host.mts:36 killed;
     orders.controller.mts:32 hung; order-api.suite.mts:304 hung; order-api.suite.mts:315
     hung; order-api.suite.mts:327 hung; app.module.mts:33 killed; app.module.mts:57
@@ -13,8 +13,9 @@ by class (run: killed + hung / survived):
   auth case          5    5 / 0
   await              17   17 / 0
   boolean            5    5 / 0
-  condition          10   8 / 2
-  equality           4    4 / 0
+  condition          18   17 / 1
+  default code       2    2 / 0
+  equality           8    8 / 0
   fallback moved before 4    4 / 0
   fallback removed   4    3 / 1
   guard after interceptors 1    0 / 1
@@ -25,24 +26,26 @@ by class (run: killed + hung / survived):
   method             2    1 / 1
   middleware order   1    1 / 0
   middleware removed 3    3 / 0
-  number             18   16 / 2
+  number             28   26 / 2
   option dropped     1    1 / 0
   optional chain     1    1 / 0
   parser             1    1 / 0
   path               3    3 / 0
   provider removed   1    1 / 0
+  relational         1    1 / 0
   route scope        1    1 / 0
   statement deleted  15   13 / 2
 by file:
   app.module.mts           21   15 / 6
   health.controller.mts    3    3 / 0
+  known-error.mts          25   25 / 0
   nest-host.mts            29   29 / 0
-  order-api.suite.mts      34   32 / 2
+  order-api.suite.mts      34   33 / 1
   orders.controller.mts    18   16 / 2
   pipeline.module.mts      2    1 / 1
 hung (still running at the 60 s limit, ended by timeout): exit 124 x 4; 137 would mean
     the -k kill was needed
-survivors (11), grouped by reason (count, reason, then file:line, class, change):
+survivors (10), grouped by reason (count, reason, then file:line, class, change):
   2x same behaviour on every input tried (own keys of an instance: the constructor
       assigns what the declaration defines); `tsc -p api-nest` rejects it (TS2339), so the
       typecheck gate kills it, the tests do not
@@ -55,9 +58,6 @@ survivors (11), grouped by reason (count, reason, then file:line, class, change)
       (survivor probe)
     - app.module.mts:47 number: 1_048_576 => 1048575
     - app.module.mts:47 number: 1_048_576 => 1048577
-  1x a case that is not registered is not a failed case: the Nest run reports 24 tests
-      instead of 29 and passes, and no test counts the cases (survivor probe)
-    - order-api.suite.mts:300 condition: features.auth => false
   1x killed only by the Part 04 and Express suites (3 failures each), which this
       script does not run: the Nest suite passes `auth: true` anyway (survivor probe)
     - order-api.suite.mts:300 condition: features.auth => true

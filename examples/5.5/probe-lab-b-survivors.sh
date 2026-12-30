@@ -21,9 +21,12 @@ gen="node --disable-warning=ExperimentalWarning $root/examples/5.5/mutate.mjs"
 man="node --disable-warning=ExperimentalWarning $root/examples/5.5/lab-b-manual-mutants.mjs"
 export MUTATE_FILES="api-nest/src/app.module.mts api-nest/src/nest-host.mts \
 api-nest/src/orders/orders.controller.mts api-nest/src/health/health.controller.mts \
-api-contract/order-api.suite.mts"
+api-nest/src/pipeline/known-error.mts api-contract/order-api.suite.mts"
 first=$(grep -n 'if (features.auth)' "$real/api-contract/order-api.suite.mts" | cut -d: -f1)
-export MUTATE_MIN_LINE="{\"api-contract/order-api.suite.mts\": $first}"
+known=$(grep -n '^// The code of an exception that carries none' \
+  "$real/api-nest/src/pipeline/known-error.mts" | cut -d: -f1)
+export MUTATE_MIN_LINE="{\"api-contract/order-api.suite.mts\": $first, \
+\"api-nest/src/pipeline/known-error.mts\": $known}"
 export MUTATE_SKIP_IN='{"api-contract/order-api.suite.mts": ["statement deleted"]}'
 S=$(mktemp -d)
 trap 'rm -rf "$S"' EXIT

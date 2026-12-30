@@ -1,7 +1,7 @@
 // file: examples/5.5/lab-b-manual-mutants.mjs
 // The hand-written mutants of Lab B (Section 5.5.12), copied from lab-a-manual-mutants.mjs:
 // the changes the generator of mutate.mjs does not make, because they touch a route path,
-// a binding, a middleware list, a fallback's place or a header string. Each has a class
+// a binding, a middleware list, a fallback's place, a header string or a call site. Each has a class
 // and one or more exact text edits; an edit whose text is not in the file exactly once
 // stops the listing. Usage:
 //   node lab-b-manual-mutants.mjs list <root>
@@ -17,6 +17,7 @@ const HOST = `${S}nest-host.mts`;
 const ORDERS = `${S}orders/orders.controller.mts`;
 const HEALTH = `${S}health/health.controller.mts`;
 const MODULE = `${S}pipeline/pipeline.module.mts`;
+const KNOWN = `${S}pipeline/known-error.mts`;
 const SUITE = "api-contract/order-api.suite.mts";
 const m = (file, cls, ...edits) => ({ file, cls, edits });
 const ROOT_ALL = `  @All()
@@ -93,6 +94,10 @@ export const MUTANTS = [
   m(MODULE, "guard after interceptors",
     [`    { provide: APP_GUARD, useExisting: BearerGuard },\n`, ``],
     [`    { provide: APP_FILTER,`, `    { provide: APP_GUARD, useExisting: BearerGuard },\n    { provide: APP_FILTER,`]),
+  // the code of a bare exception: the call site and the 5xx branch
+  m(KNOWN, "default code", [`defaultCode(status), text)`, `"BAD_REQUEST", text)`]),
+  m(KNOWN, "default code",
+    [`return status >= 500 ? "INTERNAL" : "BAD_REQUEST";`, `return "BAD_REQUEST";`]),
   // the five auth cases of the shared suite
   m(SUITE, "auth case", [`const raw = (url: string, init?: RequestInit) => globalThis.fetch(url, init);`,
     `const raw = (url: string, init?: RequestInit) => fetch(url, init);`]),

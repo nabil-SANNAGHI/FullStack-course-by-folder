@@ -13,12 +13,31 @@
 // All sixteen sections are generated from templates; this script checks the result
 // independently of the builders. Run it after any edit to a section, an example or an
 // output file. Exit code 1 when a block differs.
+//   - in a closed chapter, a printed acme-orders file is the file as it was at the
+//     chapter's last commit (or a chapter-state copy), not a later live state;
 // Usage (repository root): node examples/5.2/check-blocks.mjs
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fill } from "./samples.mjs";
 
 const dir = "book/05-express-nestjs";
+// The last commit of this chapter, or null while the chapter is open. A closed section
+// must not print an acme-orders file that a later chapter changed: the printed lines
+// must be the file as it was at this commit, or a chapter-state copy (Chapter 5.5 F-1).
+const closedAt = "6b9712a";
+const oldCache = new Map();
+function atClose(path) {
+  if (!oldCache.has(path)) {
+    let text = null;
+    try {
+      text = execFileSync("git", ["show", `${closedAt}:${path}`],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).replace(/\n$/, "");
+    } catch { /* the file did not exist then */ }
+    oldCache.set(path, text);
+  }
+  return oldCache.get(path);
+}
 const skip = new Set(["node_modules", ".git", "dist", ".next"]);
 const saved = new Set();
 function collect(path) {
@@ -110,6 +129,16 @@ for (const name of readdirSync(dir).filter((f) => f.startsWith("5.2.")).sort()) 
         const found = fileLines.indexOf(line, position);
         if (found < 0) report(`${at}: excerpt line not in file order: ${line}`);
         else position = found + 1;
+      }
+    }
+    if (closedAt && path.startsWith("acme-orders/")) {
+      const old = atClose(path);
+      const stale = old === null ? body.length > 0
+        : kind === "file" ? old !== body.join("\n")
+          : body.slice(1).some((line) => line !== "// (lines left out)" &&
+            !old.split("\n").includes(line));
+      if (stale && !states.has(body.join("\n"))) {
+        report(`${at}: prints ${path} as it is now, not as it was at ${closedAt}`);
       }
     }
     const long = body.filter((line) => line.length > 90).length;

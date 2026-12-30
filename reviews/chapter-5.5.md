@@ -520,3 +520,106 @@ in section order, then the nits; after the template edits run `node examples/5.5
 `node examples/5.5/build-key.mjs`, `--check` on both, `check-blocks` of 5.1 to 5.5, `node
 scripts/check-book.mjs`, `node scripts/check-refs.mjs`, `cd site && npm test`; only F-2 and F-11
 and F-17 change code or a saved output (re-save twice and compare), the rest are template text.
+
+## Resolutions
+
+Fix pass 2026-12-30 on `claude/part-05` (Node.js 26.14.0). All 27 findings are fixed (3
+major, 15 minor, 9 nit), none declined. The author's standing delegation took the
+reviewer's recommended option on every "Needs author decision" item (D205 to D211).
+Every changed example was run twice and re-saved; generated sections were edited only in
+their templates.
+
+- **F-1** fixed. `examples/5.5/chapter-state/before-lab-b-nest-host.mts.txt` (Lab A's
+  file, `git show 4f306e4`); `examples/5.4/templates/5.4.12-lab-export-contract.md` prints
+  it and 5.4.12 is rebuilt (no prose change in 5.4.12). 5.5.12 Step 1 says once that the
+  host of Section 5.4.12 set `useBodyParser` globally and Lab B drops it. Guard (decision
+  taken): all five `check-blocks.mjs` (5.1 to 5.5) have `closedAt`, the last commit of the
+  chapter (`cea71b8`, `6b9712a`, `26849b0`, `c9231b8`; `null` for 5.5 while it is open):
+  a printed `acme-orders/` file in a closed chapter must equal the file at that commit (or
+  a chapter-state copy). Proof: with the old 5.4.12 text put back the 5.4 checker prints
+  "5.4.12-lab-export-contract.md:373: prints acme-orders/api-nest/src/nest-host.mts as it
+  is now, not as it was at c9231b8" (1 problem); with the fix 0 problems in all five.
+- **F-2** fixed (option (a) to (d)). `examples/5.5/lab-b-differences.mts` (Bearer token on
+  the Nest side), two saved runs (`lab-b-differences-output.txt`, `-run1`, equal);
+  5.5.12 Step 4 prints the 11-row table and says: three rows differ (`HEAD /health`,
+  `GET /orders`, `DELETE /orders`), and that 5.4.12 expected the first and third to close.
+  The header of `examples/5.4/lab-b-differences.mts` says it reproduces only at the Lab A
+  tree. `examples/tsconfig.nest.json` excludes the new file like its 5.3 and 5.4 twins.
+- **F-3** fixed, wording only (no guard code): 5.5.5, key note 5 ("allows every known
+  token; the global guard refuses only a stranger"), 5.5.4 ("a missing **login** refuses"),
+  key note 4 and the glossary row `fail closed`.
+- **F-4** fixed: the box of 5.5.2 says the typings' two options are off by default so
+  Section 5.4.2's rule holds, and cites `plan-probes/01-order-output.txt` for
+  `APP_INTERCEPTOR` and `APP_PIPE`; no erratum language.
+- **F-5** fixed with a run, not a hedge: `middleware.mts` ends with two lines that boot
+  `forRoutes("*")` and `forRoutes("{*splat}")` under a `ConsoleLogger` subclass that counts
+  `warn` (checked once: a direct `Logger.warn` counted 1): both `ran`, `0 warnings`. Saved
+  twice, equal.
+- **F-6** fixed (box of 5.5.4). **F-7** fixed ("a boolean, a promise or an Observable of
+  one (Section 5.5.6)"). **F-8** fixed (5.5.7 says a guard's refusal never reaches an
+  interceptor; key note 7 and quiz question 7 cite 5.5.2 and 5.5.7).
+- **F-9** fixed: `@Res()` (5.5.7) and `StreamableFile` (5.5.9) cite Section 5.4.5;
+  `handleError` and `toKnownError` of Section 5.2.2 (a cut of `mapError`); prerequisites of
+  5.5.1 gain 5.3.5 and 5.4.5.
+- **F-10** fixed (5.5.11 Step 4: Lab A's state, `test:nest` is 100 after Lab B, the
+  `git archive 4f306e4` command). **F-11** fixed, see the deviation below. **F-12** fixed:
+  rows `AppExceptionFilter` and `stub token (Bearer, Nest use)` added; `fail closed` and
+  `global filter` reworded; the two rows that really were out of order (`interceptor (Nest
+  sense)`, `public metadata`) moved. `role metadata` and `@SetMetadata(key, value)` were
+  already in order ("ro" and "se" follow "re"); nothing to move.
+- **F-13** fixed: key note 1 ("Within guards, interceptors and pipes"); the
+  `main.ts` row (it was an unguarded module) is removed from `binding.mts` (re-saved
+  twice), 5.5.10 says a testing module does not run `main.ts` and cites the clinic's 403
+  and 200, and key note 9 cites `clinic-output.txt`.
+- **F-14** fixed (5.5.2 and 5.5.7: "none was timed here", "`retry(2)` tripled the handler's
+  work"). **F-15** fixed (box of 5.5.7). **F-16** fixed (5.5.9 definition, 5.5.2 "the
+  global filter answered it").
+- **F-17** fixed: `contract.test.mts` counts the suite's starts (one app per case) and its
+  last test asserts 29. The mutant `features.auth => false` is now killed by the Nest
+  tests; the survivor row is removed from `lab-b-mutant-reasons.tsv`; 5.5.12 no longer says
+  "No test counts the registered cases".
+- **F-18** fixed (D183 option): one sentence of 16 words in the version box of 5.4.2 (361
+  of 367); no erratum.
+- **N-1** fixed (every prose line re-wrapped to 90 columns in the templates). **N-2**
+  fixed: `interceptors.mts` no longer prints the always-true `timed true`; the prose says a
+  duration would vary. **N-3**, **N-9**: no change, as the reviewer said. **N-4** fixed
+  (`PipelineModule` is 5.5.11). **N-5** fixed (the link on one line; `rxjs.dev/guide/overview`
+  named as recalled). **N-6** fixed for the two-line budget: `ex-public` says what its six
+  checks are (5.5.14 is 140 of 140); `ex-order` unchanged. **N-7** fixed with F-13.
+  **N-8** fixed (the key lists a global filter or interceptor in a testing module and
+  the `HEAD` and `OPTIONS` rows).
+
+**Deviation on F-11.** The finding says "the lab's `toKnownNestError`". Lab A's commit
+`4f306e4` is the state that 5.5.11 prints and that its saved outputs (90 tests, 133
+mutants) describe, and the reader is told to rebuild it with `git archive 4f306e4`.
+Changing the file in Lab A would have made those outputs unreproducible, so the class
+mapping is **Lab B's** change: `known-error.mts` has `defaultCode(status)` (401
+`UNAUTHENTICATED`, 403 `FORBIDDEN`, 404 `NOT_FOUND`, 405 `METHOD_NOT_ALLOWED`, 5xx
+`INTERNAL`, else `BAD_REQUEST`); `app-exception-filter.test.mts` gains two tests (a bare
+401 and 403; a bare 405, 499, 500 and 503); 5.5.11 prints Lab A's two files from
+`chapter-state/before-lab-b-known-error.mts.txt` and
+`before-lab-b-app-exception-filter.test.mts.txt`; 5.5.12 says it in one sentence and its
+`git diff -U0` block lists both files (nine, not seven). README: 100 tests.
+
+**Numbers after the fix pass.** `test:nest` 100 tests, 100 pass, 0 skipped (was 97; +2
+filter tests, +1 count test); `npm test` 669 then 100; `contract.test.mts` 30. Lab B again:
+tests twice, scratch twice, demo twice, ten idle and ten loaded runs (100 each), the
+"seven of the 13 fail against Lab A's sources" block (30 tests, 23 pass, 7 fail, the
+`known-error.mts` of Lab A restored in that scratch copy). Mutants, run one at a time,
+twice, verdicts equal: 150 generated (125 + 25 for `defaultCode` and two hand-written
+call-site mutants), 18 skipped, 132 run: 116 killed by own tests, 2 by another file, 4
+hung (exit 124), **10 survived** (was 11), each with its reason; the 499 and 500 cases
+were added to the test after a first run left three survivors at the 500 boundary.
+Survivor and hang probes twice, equal. Lab A's saved outputs are untouched.
+
+**Words.** Chapter prose 6,170 (cap 7,000; limit after the fix pass 6,950); key 1,430
+(hard stop 1,450). 5.5.11 is 425 of 432, 5.5.12 is 418 of 421, 5.5.14 140 of 140, 5.5.4 358,
+5.5.2 381; every section is under its ceiling.
+
+**Gates.** `check-book` (726 files), `check-refs` (4,483 references, 0 broken),
+`typecheck:examples`, `build-section --check` and `build-key --check` for 5.1 to 5.5, all
+five `check-blocks` (0 problems), `acme-orders` `npm run typecheck` (0) and `npm test`,
+`server/test` 287, `api-express/test` 76, the site's `npm test` 14. A failed first compile
+of `middleware.mts` left emitted `.mjs` files in `acme-orders`; they were removed (untracked,
+mine) before the final Lab B runs, and `examples/dist` is removed. No stray process, no
+`.heapsnapshot`.

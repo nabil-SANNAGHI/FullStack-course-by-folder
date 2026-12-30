@@ -14,7 +14,7 @@ unmutated:
   x-request-id on an unknown path: 404 r-1
   AppModule instance keys: bodyLimit
   OrdersController instance keys: orders
-  Nest suite: tests 29 pass 29 fail 0 
+  Nest suite: tests 30 pass 30 fail 0 
   Part 04 suite: tests 21 pass 21 fail 0 
   Express suite: tests 24 pass 24 fail 0 
 unmutated typecheck exit: 0
@@ -32,11 +32,7 @@ unmutated typecheck exit: 0
 == g37 orders.controller.mts:22 statement deleted: readonly orders: OrdersService; => (del
   typecheck exit 2: 5 error(s): error TS2339: Property 'orders' does not exist o
   no observation differs
-== g50 order-api.suite.mts:300 condition: features.auth => false
-  typecheck exit 0
-  original: Nest suite: tests 29 pass 29 fail 0 
-  mutant:   Nest suite: tests 24 pass 24 fail 0 
-== g51 order-api.suite.mts:300 condition: features.auth => true
+== g74 order-api.suite.mts:300 condition: features.auth => true
   typecheck exit 0
   original: Part 04 suite: tests 21 pass 21 fail 0 
   original: Express suite: tests 24 pass 24 fail 0 

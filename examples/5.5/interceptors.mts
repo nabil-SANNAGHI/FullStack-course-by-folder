@@ -20,10 +20,8 @@ const state = { handlerRuns: 0, finishedLate: false };
 class Logging implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     const name = `${context.getClass().name}.${context.getHandler().name}`;
-    const started = Date.now();
     trace(`before ${name}`);
-    return next.handle().pipe(tap(() =>
-      trace(`after ${name}, timed ${Date.now() - started >= 0}`)));
+    return next.handle().pipe(tap(() => trace(`after ${name}`)));
   }
 }
 @Injectable()

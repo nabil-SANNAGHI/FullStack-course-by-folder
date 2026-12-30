@@ -107,7 +107,6 @@ row("useGlobalGuards(new NeedsClock())", await status(
   await real(Plain, (app) => app.useGlobalGuards(new NeedsClock()))));
 row("useGlobalGuards(new NeedsClock(new Clock()))", await status(
   await real(Plain, (app) => app.useGlobalGuards(new NeedsClock(new Clock())))));
-row("guard set in main.ts (not run), testing module", await status(await tested(Plain)));
 row("APP_GUARD, testing module", await status(await tested(Bound)));
 row("overrideGuard(Deny) on APP_GUARD useClass", await status(
   (await Test.createTestingModule({ imports: [Bound] })

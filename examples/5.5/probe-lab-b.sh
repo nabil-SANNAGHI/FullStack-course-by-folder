@@ -52,22 +52,24 @@ diff $out/lab-b-tests-output.txt $out/lab-b-tests-output-run1.txt && echo "tests
 diff $out/lab-b-demo-output.txt $out/lab-b-demo-output-run1.txt && echo "demo identical"
 # What Lab B changed in files that already existed (-U0: only the changed lines).
 {
-  echo "\$ git diff -U0 $BASE -- <the seven files below>"
+  echo "\$ git diff -U0 $BASE -- <the nine files below>"
   git diff -U0 $BASE -- acme-orders/api-nest/src/app.module.mts \
     acme-orders/api-nest/src/nest-host.mts acme-orders/api-nest/src/tokens.mts \
     acme-orders/api-nest/src/health/health.controller.mts \
     acme-orders/api-nest/src/orders/orders.controller.mts \
+    acme-orders/api-nest/src/pipeline/known-error.mts \
     acme-orders/api-contract/order-api.suite.mts \
     acme-orders/api-nest/test/contract.test.mts \
+    acme-orders/api-nest/test/app-exception-filter.test.mts \
     | grep -v -e '^index ' -e '^--- ' -e '^+++ ' \
     | sed -E 's|^diff --git a/(\S+) .*|== \1|' | fold -s -w 88
 } > $out/lab-b-diff-output.txt
-# The shared suite against the sources of Lab A: the five files Lab B changed as they were
+# The shared suite against the sources of Lab A: the six files Lab B changed as they were
 # at BASE, with the new suite (no `skip`): what the missing middleware and fallbacks do.
 sc=$S/before
 scratch "$sc"
 for f in app.module.mts nest-host.mts tokens.mts health/health.controller.mts \
-  orders/orders.controller.mts; do
+  orders/orders.controller.mts pipeline/known-error.mts; do
   git show $BASE:acme-orders/api-nest/src/$f > "$sc/api-nest/src/$f"
 done
 {

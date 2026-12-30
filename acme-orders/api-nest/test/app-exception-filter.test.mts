@@ -2,8 +2,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  All, BadRequestException, Body, ConflictException, Controller, Get, HttpException,
-  Param, Post,
+  All, BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get,
+  HttpException, InternalServerErrorException, Param, Post, ServiceUnavailableException,
+  UnauthorizedException,
 } from "@nestjs/common";
 import { MethodNotAllowed } from "../src/pipeline/method-not-allowed.mts";
 import { bearer, startPipeline } from "./pipeline-helpers.mts";
@@ -20,6 +21,36 @@ class Fail {
   @Get("teapot")
   teapot(): never {
     throw new HttpException("short and stout", 418);
+  }
+
+  @Get("denied")
+  denied(): never {
+    throw new ForbiddenException();
+  }
+
+  @Get("unauthorised")
+  unauthorised(): never {
+    throw new UnauthorizedException();
+  }
+
+  @Get("down")
+  down(): never {
+    throw new ServiceUnavailableException();
+  }
+
+  @Get("bare405")
+  bare405(): never {
+    throw new HttpException("no", 405);
+  }
+
+  @Get("edge499")
+  edge499(): never {
+    throw new HttpException("no", 499);
+  }
+
+  @Get("broken500")
+  broken500(): never {
+    throw new InternalServerErrorException();
   }
 
   @Get("plain")
@@ -84,6 +115,32 @@ test("an HttpException keeps its status; the code is its own or a default", limi
     assert.equal(lost.status, 404);
     assert.deepEqual(await lost.json(),
       { error: { code: "NOT_FOUND", message: "Not Found" } });
+  });
+
+test("a bare 401 or 403 gets its own code, not BAD_REQUEST", limit, async (t) => {
+  const { base } = await startPipeline(t, [Fail]);
+  for (const [path, status, code] of [
+    ["unauthorised", 401, "UNAUTHENTICATED"], ["denied", 403, "FORBIDDEN"],
+  ] as const) {
+    const res = await fetch(`${base}/fail/${path}`, { headers: bearer });
+    assert.equal(res.status, status, path);
+    const body = (await res.json()) as { error: { code: string } };
+    assert.equal(body.error.code, code, path);
+  }
+});
+
+test("a bare 405 or 5xx gets the code of its class; 499 is still 4xx", limit,
+  async (t) => {
+    const { base } = await startPipeline(t, [Fail]);
+    for (const [path, status, code] of [
+      ["bare405", 405, "METHOD_NOT_ALLOWED"], ["edge499", 499, "BAD_REQUEST"],
+      ["broken500", 500, "INTERNAL"], ["down", 503, "INTERNAL"],
+    ] as const) {
+      const res = await fetch(`${base}/fail/${path}`, { headers: bearer });
+      assert.equal(res.status, status, path);
+      const body = (await res.json()) as { error: { code: string } };
+      assert.equal(body.error.code, code, path);
+    }
   });
 
 test("a plain Error is 500 INTERNAL with no message; the log has it", limit,

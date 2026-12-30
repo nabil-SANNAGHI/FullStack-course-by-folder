@@ -4,8 +4,8 @@ $ node --test api-nest/dist/api-nest/test/contract.test.mjs
 ✖ POST /health is 405 with Allow GET
 ✖ POST /orders/PO-1 is 405 with Allow GET
 ✖ POST /orders/export is 405 with Allow GET
-ℹ tests 29
-ℹ pass 26
+ℹ tests 30
+ℹ pass 27
 ℹ fail 3
 ℹ skipped 0
 ✖ failing tests:
@@ -19,8 +19,8 @@ line 21: { provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor },
 line 22: { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
 build exit: 0
 $ node --test <the six test files of Lab A>
-ℹ tests 24
-ℹ pass 24
+ℹ tests 26
+ℹ pass 26
 ℹ fail 0
 ℹ skipped 0
 $ node --test api-nest/dist/api-nest/test/pipeline-order.test.mjs

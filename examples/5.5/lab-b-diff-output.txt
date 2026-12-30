@@ -1,4 +1,4 @@
-$ git diff -U0 4f306e4 -- <the seven files below>
+$ git diff -U0 4f306e4 -- <the nine files below>
 == acme-orders/api-contract/order-api.suite.mts
 @@ -9 +9 @@
 -// cases that need the request pipeline run unless `features.pipeline` is false.
@@ -185,18 +185,117 @@ else.
 +  otherOnRef(): never {
 +    throw new MethodNotAllowed("GET");
 +  }
+== acme-orders/api-nest/src/pipeline/known-error.mts
+@@ -4 +4,2 @@
+-// is read from `cause`; a body `{ error: { code } }` keeps its code.
++// is read from `cause`; a body `{ error: { code } }` keeps its code; a bare exception
++// gets the code of its status class.
+@@ -30 +31,10 @@ export function toKnownNestError(exception: unknown): unknown {
+-  return new HttpError(status, status === 404 ? "NOT_FOUND" : "BAD_REQUEST", text);
++  return new HttpError(status, defaultCode(status), text);
++}
++
++// The code of an exception that carries none: 401, 403, 404, 405 and 5xx have their 
+own.
++function defaultCode(status: number): string {
++  if (status === 401) return "UNAUTHENTICATED";
++  if (status === 403) return "FORBIDDEN";
++  if (status === 404) return "NOT_FOUND";
++  if (status === 405) return "METHOD_NOT_ALLOWED";
++  return status >= 500 ? "INTERNAL" : "BAD_REQUEST";
 == acme-orders/api-nest/src/tokens.mts
 @@ -12,0 +13,2 @@ export const HANDLER_TIMEOUT_MS = Symbol("HANDLER_TIMEOUT_MS");
 +// The largest request body in bytes, read by the body middleware (Section 5.5.12).
 +export const BODY_LIMIT = Symbol("BODY_LIMIT");
+== acme-orders/api-nest/test/app-exception-filter.test.mts
+@@ -5,2 +5,3 @@ import {
+-  All, BadRequestException, Body, ConflictException, Controller, Get, HttpException,
+-  Param, Post,
++  All, BadRequestException, Body, ConflictException, Controller, ForbiddenException, 
+Get,
++  HttpException, InternalServerErrorException, Param, Post, 
+ServiceUnavailableException,
++  UnauthorizedException,
+@@ -24,0 +26,30 @@ class Fail {
++  @Get("denied")
++  denied(): never {
++    throw new ForbiddenException();
++  }
++
++  @Get("unauthorised")
++  unauthorised(): never {
++    throw new UnauthorizedException();
++  }
++
++  @Get("down")
++  down(): never {
++    throw new ServiceUnavailableException();
++  }
++
++  @Get("bare405")
++  bare405(): never {
++    throw new HttpException("no", 405);
++  }
++
++  @Get("edge499")
++  edge499(): never {
++    throw new HttpException("no", 499);
++  }
++
++  @Get("broken500")
++  broken500(): never {
++    throw new InternalServerErrorException();
++  }
++
+@@ -88,0 +120,26 @@ test("an HttpException keeps its status; the code is its own or a 
+default", limi
++test("a bare 401 or 403 gets its own code, not BAD_REQUEST", limit, async (t) => {
++  const { base } = await startPipeline(t, [Fail]);
++  for (const [path, status, code] of [
++    ["unauthorised", 401, "UNAUTHENTICATED"], ["denied", 403, "FORBIDDEN"],
++  ] as const) {
++    const res = await fetch(`${base}/fail/${path}`, { headers: bearer });
++    assert.equal(res.status, status, path);
++    const body = (await res.json()) as { error: { code: string } };
++    assert.equal(body.error.code, code, path);
++  }
++});
++
++test("a bare 405 or 5xx gets the code of its class; 499 is still 4xx", limit,
++  async (t) => {
++    const { base } = await startPipeline(t, [Fail]);
++    for (const [path, status, code] of [
++      ["bare405", 405, "METHOD_NOT_ALLOWED"], ["edge499", 499, "BAD_REQUEST"],
++      ["broken500", 500, "INTERNAL"], ["down", 503, "INTERNAL"],
++    ] as const) {
++      const res = await fetch(`${base}/fail/${path}`, { headers: bearer });
++      assert.equal(res.status, status, path);
++      const body = (await res.json()) as { error: { code: string } };
++      assert.equal(body.error.code, code, path);
++    }
++  });
++
 == acme-orders/api-nest/test/contract.test.mts
-@@ -9,3 +9,3 @@ import { bearer } from "./pipeline-helpers.mts";
+@@ -1,0 +2,2 @@
++import assert from "node:assert/strict";
++import { test } from "node:test";
+@@ -9,3 +11,5 @@ import { bearer } from "./pipeline-helpers.mts";
 -// The same suite as the two servers run, against the Nest app: the cases that need
 -// the request pipeline of Chapter 5.5 are skipped, each with its reason. The routes
 -// are guarded now (Section 5.5.11), so every request carries the stub token.
 +// The same suite as the two servers run, against the Nest app, in full: 24 contract
 +// cases and the 5 auth cases. The routes are guarded (Section 5.5.11), so a request
-+// carries the stub token unless a case sends its own.
-@@ -26 +26 @@ describeOrderApi("Nest app", async (scenario) => {
++// carries the stub token unless a case sends its own. Every case starts one app, so 
+the
++// last test counts the starts: a case that is skipped or no longer registered fails 
+it.
++let started = 0;
+@@ -12,0 +17 @@ describeOrderApi("Nest app", async (scenario) => {
++  started++;
+@@ -26 +31,5 @@ describeOrderApi("Nest app", async (scenario) => {
 -}, { list: true, pipeline: false, headers: bearer });
 +}, { list: true, auth: true, headers: bearer });
++
++test("Nest app: all 29 cases of the suite ran, none skipped", () => {
++  assert.equal(started, 29);
++});

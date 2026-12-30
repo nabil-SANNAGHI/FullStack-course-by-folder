@@ -3,8 +3,8 @@ $ cd acme-orders && npm test | grep -E "^ℹ (tests|pass|fail|skipped) "
 ℹ pass 669
 ℹ fail 0
 ℹ skipped 0
-ℹ tests 97
-ℹ pass 97
+ℹ tests 100
+ℹ pass 100
 ℹ fail 0
 ℹ skipped 0
 $ cd acme-orders && npm run typecheck; echo $?
@@ -24,8 +24,10 @@ $ git diff --stat 4f306e4 -- acme-orders
  .../api-nest/src/health/health.controller.mts      |   8 +-
  acme-orders/api-nest/src/nest-host.mts             |   5 +-
  .../api-nest/src/orders/orders.controller.mts      |  21 +++-
+ acme-orders/api-nest/src/pipeline/known-error.mts  |  14 ++-
  acme-orders/api-nest/src/tokens.mts                |   2 +
- acme-orders/api-nest/test/contract.test.mts        |   8 +-
+ .../api-nest/test/app-exception-filter.test.mts    |  61 +++++++++-
+ acme-orders/api-nest/test/contract.test.mts        |  17 ++-
  acme-orders/api-nest/test/pipeline-order.test.mts  | 128 +++++++++++++++++++++
  acme-orders/api-nest/test/request-id.test.mts      |  50 ++++++++
- 10 files changed, 299 insertions(+), 38 deletions(-)
+ 12 files changed, 379 insertions(+), 42 deletions(-)

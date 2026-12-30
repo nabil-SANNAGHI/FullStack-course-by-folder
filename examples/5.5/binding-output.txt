@@ -3,7 +3,6 @@ APP_GUARD in a module with no controller        403
 APP_GUARD useClass, Clock injected              200
 useGlobalGuards(new NeedsClock())               403
 useGlobalGuards(new NeedsClock(new Clock()))    200
-guard set in main.ts (not run), testing module  200
 APP_GUARD, testing module                       403
 overrideGuard(Deny) on APP_GUARD useClass       403
 APP_GUARD useExisting + overrideProvider        200
