@@ -1,0 +1,14 @@
+$ node scripts/run-nest-example.mjs examples/5.6/layers.mts
+no expandVariables: URL=http://${HOST}:${PORT} PLAIN=$HOST
+expandVariables: URL=http://localhost:3000 PLAIN=localhost KEEP=price-$5
+real PORT=9999: PORT=9999 URL=http://localhost:9999
+override: true: PORT=3000
+missing file: HOST=undefined
+validate: LEAK=set-by-validate
+  after close: set-by-validate
+fallback: ONLY_IN_PROCESS_ENV=yes
+skipProcessEnv: ONLY_IN_PROCESS_ENV=undefined own=1
+skip + validate: LEAK=set-by-validate
+  after close: set-by-validate
+skip + load closure: LEAK=set-by-validate
+  after close: undefined
