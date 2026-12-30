@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.4/paths.mts
+GET /f/splat/a/b -> 200 {"splat":["a","b"]}
+GET /f/opt/7 -> 200 {"id":"7"}
+GET /f/opt -> 200 {"id":null}

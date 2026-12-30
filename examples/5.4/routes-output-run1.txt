@@ -1,0 +1,6 @@
+$ node scripts/run-nest-example.mjs examples/5.4/routes.mts
+GET /swapped/export -> 200 {"ref":"export"}
+GET /fixed/export -> 200 {"export":true}
+GET /fixed/A-1 -> 200 {"ref":"A-1"}
+POST /fixed -> 201 {"made":true}
+DELETE /fixed/A-1 -> 404 Cannot DELETE /fixed/A-1
