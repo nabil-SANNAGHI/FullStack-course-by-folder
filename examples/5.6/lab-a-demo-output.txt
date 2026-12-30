@@ -32,4 +32,7 @@ GET /orders/PO-1, tok-gus 403 {"error":{"code":"TENANT_DISABLED","messag
 == HANDLER_TIMEOUT_MS=soon (3747)
   ended, exit code 2
   invalid configuration: HANDLER_TIMEOUT_MS
+== TENANTS_JSON is not JSON (3747)
+  ended, exit code 2
+  invalid configuration: TENANTS_JSON
 ports after: 000 000 000 (000: nothing listens)

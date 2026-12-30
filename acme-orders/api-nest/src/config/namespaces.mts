@@ -15,7 +15,7 @@ export const TENANT_ID = /^[a-z][a-z0-9-]{0,31}$/;
 
 const settings = z.object({ timeoutMs: z.number().int().min(1).max(60_000) });
 const tenantsSchema = z.object({
-  tenants: z.record(z.string().regex(TENANT_ID), settings.partial()),
+  tenants: z.record(z.string().regex(TENANT_ID), settings.partial().strict()),
 });
 export type TenantSettingsMap = z.output<typeof tenantsSchema>["tenants"];
 
@@ -36,6 +36,16 @@ function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {
   return result.data;
 }
 
+// Malformed JSON is a ConfigError too: it names the key and forwards nothing of the text.
+function readTenants(text: string | undefined): unknown {
+  if (text === undefined) return DEFAULT_TENANTS;
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new ConfigError(["TENANTS_JSON"]);
+  }
+}
+
 export function namespaces(env: Env) {
   const core = registerAs("core", (): Config => loadConfig(env));
   const nest = registerAs("nest", () => {
@@ -43,9 +53,7 @@ export function namespaces(env: Env) {
     return Object.freeze({ handlerTimeoutMs: HANDLER_TIMEOUT_MS });
   });
   const tenants = registerAs("tenants", () => {
-    const text = env["TENANTS_JSON"];
-    const raw: unknown = text === undefined ? DEFAULT_TENANTS : JSON.parse(text);
-    return Object.freeze(parse(tenantsSchema, raw));
+    return Object.freeze(parse(tenantsSchema, readTenants(env["TENANTS_JSON"])));
   });
   return [core, nest, tenants] as const;
 }

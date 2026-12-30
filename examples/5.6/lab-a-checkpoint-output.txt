@@ -20,7 +20,7 @@ $ cd acme-orders && node --test api-express/test/ | grep -E "^ℹ (tests|pass|fa
 $ git diff --stat b0e9d73 -- acme-orders
  acme-orders/README.md                              |   5 +-
  acme-orders/api-nest/src/auth/stub-session.mts     |   3 +-
- acme-orders/api-nest/src/config/namespaces.mts     |  51 +++++++
+ acme-orders/api-nest/src/config/namespaces.mts     |  59 ++++++++
  acme-orders/api-nest/src/core/core.module.mts      |  28 ++--
  acme-orders/api-nest/src/orders/orders.module.mts  |   5 +-
  acme-orders/api-nest/src/orders/orders.service.mts |  14 +-
@@ -34,7 +34,7 @@ $ git diff --stat b0e9d73 -- acme-orders
  acme-orders/api-nest/src/tenant/tenant.module.mts  |  18 +++
  .../api-nest/test/app-exception-filter.test.mts    |   2 +-
  acme-orders/api-nest/test/app-module.test.mts      |   5 +-
- acme-orders/api-nest/test/config-module.test.mts   | 121 +++++++++++++++++
+ acme-orders/api-nest/test/config-module.test.mts   | 125 +++++++++++++++++
  acme-orders/api-nest/test/contract.test.mts        |  21 ++-
  .../api-nest/test/orders-controller.test.mts       |  10 +-
  acme-orders/api-nest/test/orders-service.test.mts  |  99 ++++++++------
@@ -45,4 +45,4 @@ $ git diff --stat b0e9d73 -- acme-orders
  acme-orders/api-nest/test/tenant-settings.test.mts |  65 +++++++++
  acme-orders/package-lock.json                      |  71 ++++++++++
  acme-orders/package.json                           |   1 +
- 27 files changed, 1018 insertions(+), 80 deletions(-)
+ 27 files changed, 1030 insertions(+), 80 deletions(-)

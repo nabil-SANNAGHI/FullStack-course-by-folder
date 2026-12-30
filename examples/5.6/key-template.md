@@ -1,13 +1,14 @@
 @@generated@@
 ## 5.6.16 Summary, cheat sheet, further reading, answer key
 
-Configuration is read once, validated, and fails the start by naming a key, never a value
-(5.6.2). A namespace made by `registerAs` is typed; `get("a.b")` is not (5.6.3). The real
-environment beats a file, and `validate` leaks into `process.env`, so a test passes a
-`load` closure (5.6.4). A request context is delivered by request scope, which rebuilds
-the chain, or by `AsyncLocalStorage`, which does not (5.6.5 to 5.6.7). The tenant comes
-from the verified principal in a guard, and the header may only agree (5.6.8). A prefix
-needs its separator, and isolation tests need colliding ids (5.6.9, 5.6.10).
+Configuration is read once, validated, and fails the start by naming a key, never a
+value (5.6.2). A namespace made by `registerAs` is typed; `get("a.b")` is not (5.6.3).
+The real environment beats a file, and `validate` leaks into `process.env`, so a test
+passes a `load` closure (5.6.4). A request context is delivered by request scope, which
+rebuilds the chain, or by `AsyncLocalStorage`, which does not (5.6.5 to 5.6.7). The
+tenant comes from the principal a guard verified (a stub here), and the header may only
+agree (5.6.8). A prefix needs its separator, and isolation tests need colliding ids
+(5.6.9, 5.6.10).
 
 ```text
 Config     validate throws at boot, naming keys; get("PROT") undefined, getOrThrow throws
@@ -19,7 +20,7 @@ Order      a request-scoped constructor ran before the guard: read the tenant la
 Box        middleware makes it, guard fills once; an interceptor run missed the filter
 Tenant     principal decides; lying header 403 TENANT_MISMATCH, closed tenant DISABLED
 Provider   prefix "t-a:"; lazy list; the body's tenantId is data; no tenant fails closed
-Registry   dotted id, path or timeout over the cap refused at boot; Object.hasOwn
+Registry   dotted id, path, cap, bad JSON, unknown key refused at boot; Object.hasOwn
 Isolation  two tenants, one reference, both ways, plus t-a against t-ab
 Weak       oneTenant, vacuous and fixture passed leaking code
 Structure  self:paramtypes saw an injected raw token, not a file import
@@ -132,7 +133,7 @@ twice, identical; mutants: 200 run, 170 killed, 30 survived, 5.6.14):
 The throw stops `NestFactory.create` before any request is served. Follow-up, what may
 the message hold: keys, never values, so a log names the wrong setting and keeps the
 secret out. Trade-off: `validate` reuses `loadConfig`; `validationSchema` is less code
-but the library's message; both together are refused. Failure mode: the typo
+but the library's message. Failure mode: the typo
 `get("PROT")` returned `undefined` and a default hid it, so the bad value travels to a
 late failure; `getOrThrow` names the key. In `serve-nest.mts` the same error still ends
 the process with exit 2 (`config-refuse`).
@@ -162,26 +163,26 @@ many consumers read it.
 global guard: injecting `Tenant` into an `APP_GUARD` did not boot; marking guard and
 interceptor `Scope.REQUEST` booted but rebuilt `Plain` per request. Trade-off: a chain
 of 20 built 22 objects, ordered `request-1 < request-5 < request-20`, a ratio never
-claimed (5.6.6). Failure mode: the constructor ran before the guard and saw `who=-`, so
-a value the guard sets is not there yet; read it late, inside the handler, never in a
-constructor. Measure your own chain.
+claimed (5.6.6; 5.6.12 prints ratios of two runs). Failure mode: the
+constructor ran before the guard and saw `who=-`, so a value the guard sets is not there
+yet; read it late, never in a constructor.
 
 **5. `AsyncLocalStorage` or request scope?** The box built no objects while the chain of
-20 built 22, and a mistake shows at run time as an empty box, not at boot (5.6.5,
-5.6.6). Follow-up, who fills it: a middleware makes the empty box and the guard fills it
-once; a second `resolve` threw `already resolved as acme` (5.6.7). Trade-off: `als` beat
-`baseline` in both runs, which is noise, so choose by the table, not speed. Failure
-mode: a singleton field written per request was right fewer than 60 times of 60; the box
-was right 60 of 60. Cost stays flat.
+20 built 22; a global enhancer fails at boot, a constructor that reads too early fails
+at run time (5.6.5, 5.6.6). Follow-up, who fills it: a middleware makes the empty box
+and the guard fills it once; a second `resolve` threw `already resolved as acme`
+(5.6.7). Trade-off: `als` beat `baseline` in all four saved runs, which is noise, so
+choose by the table, not speed. Failure mode: a singleton field written per request was
+right fewer than 60 times of 60; the box was right 60 of 60.
 
 **6. Where is the tenant resolved?** In a guard, from the principal, because a
 middleware runs before the guards and a request-scoped provider builds before them, so
-neither can use it (5.6.8). Follow-up, why not the header: `tok-ana` with `t-globex` was
-served `orders of t-globex` by a middleware that believed it, and refused 403
-`TENANT_MISMATCH` by the guard. Trade-off: the header still helps logs. Failure mode: a
-default tenant, which would serve a stranger someone's data; the rule is fail closed.
-`tok-old` got 403 `TENANT_DISABLED`, and no token got 401 first. Part 08 replaces the
-stub principal; the guard does not change.
+neither can use it at build time (5.6.8). Follow-up, why not the header: `tok-ana` with
+`t-globex` was served `orders of t-globex` by a middleware that believed it, and refused
+403 `TENANT_MISMATCH` by the guard. Trade-off: the header is a claim the guard can
+check. Failure mode: a default tenant, which would serve a stranger someone's data; the
+rule is fail closed. `tok-old` got 403 `TENANT_DISABLED`, and no token got 401 first.
+Part 08 replaces the stub principal.
 
 **7. What must a tenant isolation test include?** Two tenants, the same reference, both
 directions, and the export (5.6.10). Follow-up, what it cannot prove: `no-separator`
@@ -196,7 +197,8 @@ is untested. Chapters 5.7 and 6.8 return.
 `t-globex:PO-1`, and each tenant listed only its own (5.6.9). Follow-up, the separator:
 prefix `t-a` listed `[t-a:PO-1 t-ab:PO-9]`, while `t-a:` listed one key
 (`clinic-output.txt`, 5.6.13). Trade-off: a prefix costs a wrapper and shares one
-failure domain; a directory or database isolates harder and costs more (Chapter 6.8).
+failure domain; a directory, schema or database isolates harder and costs more
+(Chapter 6.8).
 Failure mode: an order whose body said `t-globex` was stored for `t-acme`, since the
 body is data; an eager `list` returned `[]` when a reader came a turn late, after
 `createInterface` had started reading. Dots are barred in ids because the path lookup
@@ -214,10 +216,10 @@ module from a fixture and nothing leaks.
 **10. What does the box not cross?** An interceptor's `run` reached the handler
 (`handler=acme`) but the filter read `-`, and on `/nowhere` no guard ran, so the box was
 empty (5.6.7). Follow-up, an interceptor's run: the cause is not claimed, only the
-result; fill once in the guard, with the middleware making the box. Trade-off: a
-middleware sees every route, a guard knows the caller, an interceptor is too late for
-the filter. Failure mode: logs saying `unknown`, and a job in a queue, which carries the
-tenant itself, since no box crosses a process (Chapters 5.8 and 5.9). Cost stays flat.
+observed result; fill once in the guard, with the middleware making the box. Trade-off: a
+middleware sees every route, a guard knows the caller, an interceptor's `run` did not
+reach the filter. Failure mode: logs saying `unknown`, and a job in a queue, which
+carries the tenant itself, since no box crosses a process (Chapters 5.8 and 5.9).
 
 @@evidence@@
 examples/5.6/config-module-output.txt :: ^short token

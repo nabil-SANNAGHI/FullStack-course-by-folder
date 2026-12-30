@@ -141,13 +141,21 @@ export const MUTANTS = [
   m(NAMESPACES, "id regex", ["/^[a-z][a-z0-9-]{0,31}$/", "/^[a-z][a-z0-9-]{0,31}/"]),
   m(NAMESPACES, "frozen", ["return Object.freeze({ handlerTimeoutMs: HANDLER_TIMEOUT_MS });",
     "return { handlerTimeoutMs: HANDLER_TIMEOUT_MS };"]),
-  m(NAMESPACES, "frozen", ["return Object.freeze(parse(tenantsSchema, raw));",
-    "return parse(tenantsSchema, raw);"]),
+  m(NAMESPACES, "frozen", [
+    "return Object.freeze(parse(tenantsSchema, readTenants(env[\"TENANTS_JSON\"])));",
+    "return parse(tenantsSchema, readTenants(env[\"TENANTS_JSON\"]));"]),
   m(NAMESPACES, "default", ['"t-globex": { timeoutMs: 25_000 }', '"t-globex": { timeoutMs: 26_000 }']),
   m(NAMESPACES, "default", [".default(10_000)", ".default(11_000)"]),
   m(NAMESPACES, "cap", [".max(60_000)", ".max(120_000)"]),
   m(NAMESPACES, "error names", ['i.path.map(String).join(".")', 'i.path.map(String).join("/")']),
   m(NAMESPACES, "digits only", ["z.string().regex(/^\\d+$/)", "z.string()"]),
+  m(NAMESPACES, "malformed JSON handler removed", [
+    "  try {\n    return JSON.parse(text);\n  } catch {\n    throw new ConfigError([\"TENANTS_JSON\"]);\n  }",
+    "  return JSON.parse(text);"]),
+  m(NAMESPACES, "malformed JSON names the text", ["new ConfigError([\"TENANTS_JSON\"])",
+    "new ConfigError([`TENANTS_JSON: ${text}`])"]),
+  m(NAMESPACES, "unknown tenant key accepted", ["settings.partial().strict()",
+    "settings.partial()"]),
   m(NAMESPACES, "registry source", ['env["TENANTS_JSON"]', 'process.env["TENANTS_JSON"]']),
   // the wiring
   m(MODULE, "binding removed", ["    { provide: APP_GUARD, useExisting: TenantGuard },\n", ""]),

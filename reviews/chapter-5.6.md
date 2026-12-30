@@ -490,3 +490,74 @@ the nits; F-16 and the glossary rows with the section edits; after the template 
 `node scripts/check-refs.mjs`, `cd site && npm test`; only F-1, F-11, F-13 (and F-7 if two
 runs are saved) change code or a saved output (re-save twice and compare), the rest is
 template text. Budget: about +165 prose words, ending near 6,155 of 6,950.
+
+## Resolutions
+
+Fix pass 2026-12-30 on `claude/part-05` (Node.js 26.14.0). All 27 findings are fixed (1
+major, 16 minor, 10 nit), none declined. The author's standing delegation took the
+reviewer's recommended option on the four "Needs author decision" items (D257 to D260);
+the rest follow the proposed fixes (D261). Every changed example was run twice and
+re-saved; generated sections were edited only in `examples/5.6/templates/` and
+`examples/5.6/key-template.md`, then rebuilt.
+
+- **F-1** fixed (D257). `readTenants` in `namespaces.mts` maps the `SyntaxError` to
+  `ConfigError(["TENANTS_JSON"])`; the cases (`"not json s3cr3t"`, `""`) are in the
+  `bad` list of `config-module.test.mts` with a value fragment the message must not hold;
+  `test:nest` stays 125. Proof on the real process: the lab demo has a fourth stage,
+  `TENANTS_JSON=not json s3cr3t` on 3747: `ended, exit code 2`, `invalid configuration:
+  TENANTS_JSON`. Hand mutants added: handler removed, handler names the text,
+  `.strict()` removed (the last is F-11). Lab A's mutant probe, run twice on the fixed
+  tree (scratch copy without Lab B's files, baseline 123): 224 candidates (139
+  generated, 85 by hand), 34 skipped, 190 run, 168 killed by own tests, 1 by another
+  file, 4 hung, 17 survived; the survivors are the same 17 (sixteen `readonly` fields
+  that only `tsc` rejects, one `useClass`); the five new mutants all die, each by the
+  new `bad` cases; the two runs are byte-identical (output, detail and `.tsv`). Re-saved:
+  mutants, survivors (ids shifted by two), demo, and the two diff stats; the hang probe
+  re-ran equal. 5.6.11 prints the new file and says so in Step 1; the summary's cheat
+  sheet line `Registry` names bad JSON and the unknown key. No closed section prints a
+  changed live file (`check-blocks` 5.1 to 5.5 clean).
+- **F-2** fixed: table cell "at boot for a global enhancer, else at run time"; 5.6.6 and
+  key note 5 say the two cases apart.
+- **F-3** fixed: 5.6.7 says 4.7.10 saw the leak only with `--no-async-context-frame`.
+- **F-4** fixed: 5.6.8 and key note 6.
+- **F-5** fixed: "in its constructor; it can read it later, as Lab B does" (5.6.8), "at
+  build time" (note 6).
+- **F-6** fixed: `current` defined in 5.6.7 (5.6.9's citation now holds); **hermetic**
+  defined in 5.6.4; `property test` explained in 5.6.10 and the 4.2.15 citation made a
+  separate sentence about mutants. Glossary rows added for all three.
+- **F-7** fixed (D260): `scope-cost-output-run2.txt` and `-run3.txt` saved; all four
+  saved runs have `als` first and `baseline` winning 2 rounds; the sentence is "in all
+  four saved runs" and says the order can reverse (the review's unsaved repeats did).
+- **F-8** fixed: "the mean time per request in each round and the median of the five
+  rounds"; "the box of Section 5.6.7"; the glossary row follows.
+- **F-9** fixed (D259): ratios kept with the explaining sentence; key note 4.
+- **F-10** fixed: "no object per request" (5.6.5 table, 5.6.6), "Cost stays flat."
+  removed from 5.6.7 and key notes 5 and 10.
+- **F-11** fixed (D258): `.strict()` on the per-tenant settings, a `timeoutMS` case in
+  the `bad` list, a clause in 5.6.11; the mutant dies.
+- **F-12** fixed: 5.6.9 names "a schema per tenant (a database one, not Zod)"; key note
+  8 follows; the question stays.
+- **F-13** fixed: `ConfigModule.forRoot({ ignoreEnvFile: true })` in `config-module.mts`;
+  `probe-config-module.sh` twice, outputs unchanged.
+- **F-14** fixed: the path `examples/5.6/plan-probes/11-nestjs-cls-output.txt` and "a
+  temporary install, not a dependency of the book" in 5.6.5.
+- **F-15** fixed: one sentence in 5.6.7 (the example's filter answers 500 for everything
+  it catches; the lab's filter keeps the 404).
+- **F-16** fixed: the 22 glossary rows sorted into place, plus `current()`, `hermetic
+  configuration`, `property test` and `failure domain`.
+- **F-17** fixed: 5.6.2 (the typo and its diagnosis), 5.6.5 ("the common mistake"),
+  5.6.8, 5.6.9 and 5.6.10 (one performance sentence each).
+- **N-1** fixed: every prose line of the generated files is at most 90 columns (the
+  generator comment on line 1 and table rows excepted). **N-2** accepted as is.
+  **N-3** fixed (D256). **N-4** fixed in the summary. **N-5** fixed. **N-6** fixed.
+  **N-7** fixed. **N-8** fixed (defined in 5.6.9, glossary row). **N-9** fixed.
+  **N-10** fixed in 5.6.7 and key note 10.
+
+**Numbers after the fix pass.** `test:nest` 125 pass, 0 skipped (unchanged); `npm test`
+669 then 125; `server/test` 287; `api-express/test` 76; site `npm test` 14. Chapter prose
+6,344 (limit 6,950); key 1,440 (hard stop 1,450), interview notes 100 to 107 by the D44
+count; 5.6.11 is 428 of its plan ceiling 421 (the one section over), every other section
+is at or under its ceiling. **Gates:** `check-book` (742 files), `check-refs` (0 broken),
+`typecheck:examples` (three ok), acme-orders `npm run typecheck` (0), `build-section
+--check` and `build-key --check` 5.1 to 5.6 equal, `check-blocks` 5.1 to 5.6 (0 problems).
+`closedAt` of 5.6 stays `null` until the first commit of Chapter 5.7 (D262).

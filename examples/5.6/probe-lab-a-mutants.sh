@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # file: examples/5.6/probe-lab-a-mutants.sh
-# NOTE (Section 5.6.12): Lab B adds a test file and does not change these sources, but
-# its count of tests differs; the saved Lab A output is the record of the Lab A tree.
+# NOTE (Section 5.6.12; fix pass of Chapter 5.6): Lab B adds three files under
+# api-nest/test (scoped-fixture, scoped-variant.test, serve-variant) and no source; the
+# scratch copy leaves them out, so this script runs on the tree of Lab A (123 tests)
+# however far the live tree has moved. The review's re-run with Lab B's two tests in
+# the scratch copy (125 tests) printed the same 219 verdicts.
 # Lab A mutants (Section 5.6.11), copied from examples/5.6/probe-lab-a-mutants.sh: the
 # eleven source files of the tenant layer and the configuration (api-nest/src/config,
 # core, tenant, auth/stub-session, the orders service and module, and three files of
@@ -36,6 +39,8 @@ mkdir "$sc" "$S/tmp"
 cp -a "$real/package.json" "$real/tsconfig.json" "$real/src" "$real/server" \
   "$real/api-express" "$real/api-contract" "$real/api-nest" "$sc/"
 rm -rf "$sc/api-nest/dist"
+rm -f "$sc"/api-nest/test/scoped-fixture.mts "$sc"/api-nest/test/scoped-variant.test.mts \
+  "$sc"/api-nest/test/serve-variant.mts
 ln -s "$real/node_modules" "$sc/node_modules"
 export TMPDIR=$S/tmp
 list() { # one row per candidate: tool id file line cls skip from to

@@ -3,8 +3,9 @@
 # Lab A's demo (Section 5.6.11), adapted from examples/5.5/lab-a-demo.sh: the compiled
 # application, started as the real process (api-nest/dist/api-nest/bin/serve-nest.mjs),
 # in turn on three ports: 3745 (the default registry), 3746 (TENANTS_JSON lists only
-# t-acme) and 3747 (HANDLER_TIMEOUT_MS=soon: the process must end with exit code 2
-# before it listens, and name the variable, never the value). The requests show the
+# t-acme) and 3747, twice (first HANDLER_TIMEOUT_MS=soon, then a TENANTS_JSON that is
+# not JSON: each process must end with exit code 2 before it listens, and name the
+# variable, never the value). The requests show the
 # tenant layer: an order of t-acme is a 404 for t-globex, the list of t-globex is empty,
 # a lying x-tenant-id is 403 TENANT_MISMATCH, an unlisted tenant is 403 TENANT_DISABLED,
 # and the filter's rows carry the tenant (`tenantId`). The stub tokens are a fixture.
@@ -87,13 +88,19 @@ show "GET /orders/PO-1, tok-ana" -H "$ANA" $BASE/orders/PO-1
 show "GET /orders/PO-1, tok-gus" -H "$GUS" $BASE/orders/PO-1
 stop
 rows
-echo "== HANDLER_TIMEOUT_MS=soon (3747)"
-start 3747 "API_TOKEN=$TOKEN" HANDLER_TIMEOUT_MS=soon
-for _ in $(seq 1 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.05; done
-if kill -0 "$pid" 2>/dev/null; then echo "  still running"; else
-  { wait "$pid"; } 2>/dev/null; echo "  ended, exit code $?"; pid=""
-fi
-sed 's/^/  /' "$tmp/log"
+refused() { # label, then the environment of a server that must end before it listens
+  local label=$1; shift
+  echo "== $label (3747)"
+  start 3747 "API_TOKEN=$TOKEN" "$@"
+  for _ in $(seq 1 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.05; done
+  if kill -0 "$pid" 2>/dev/null; then echo "  still running"; else
+    { wait "$pid"; } 2>/dev/null; echo "  ended, exit code $?"; pid=""
+  fi
+  sed 's/^/  /' "$tmp/log"
+  stop
+}
+refused "HANDLER_TIMEOUT_MS=soon" HANDLER_TIMEOUT_MS=soon
+refused "TENANTS_JSON is not JSON" 'TENANTS_JSON=not json s3cr3t'
 stop
 echo "ports after: $(code http://127.0.0.1:3745/health)" \
   "$(code http://127.0.0.1:3746/health) $(code http://127.0.0.1:3747/health)" \

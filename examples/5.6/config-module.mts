@@ -86,7 +86,8 @@ async function boot(
 }
 
 try {
-  console.log(`forRoot returns a promise: ${ConfigModule.forRoot() instanceof Promise}`);
+  const dynamic = ConfigModule.forRoot({ ignoreEnvFile: true });
+  console.log(`forRoot returns a promise: ${dynamic instanceof Promise}`);
   await boot("global", good, true);
   await boot("not global", good, false);
   await boot("short token", { ...good, API_TOKEN: "abc" }, true, "abc");

@@ -1,12 +1,12 @@
 $ bash examples/5.6/probe-lab-a-mutants.sh
 scratch baseline: ℹ pass 123 ℹ fail 0  processes left: 0, folders left: 0
-generated 219: skipped 34 (6 type position: no runtime effect, 28 does not parse)
-run 185: killed by the module's own test file 163, killed only by another test file 1,
+generated 224: skipped 34 (6 type position: no runtime effect, 28 does not parse)
+run 190: killed by the module's own test file 168, killed only by another test file 1,
     hung 4, survived 17
-runs that left a process or a temporary folder behind: 9 (namespaces.mts:33 killed;
-    namespaces.mts:33 killed; namespaces.mts:47 killed; core.module.mts:30 killed;
-    core.module.mts:32 killed; core.module.mts:37 killed; core.module.mts:32 killed;
-    core.module.mts:33 killed; core.module.mts:33 killed)
+runs that left a process or a temporary folder behind: 10 (namespaces.mts:33 killed;
+    namespaces.mts:33 killed; namespaces.mts:41 killed; namespaces.mts:41 killed;
+    core.module.mts:30 killed; core.module.mts:32 killed; core.module.mts:37 killed;
+    core.module.mts:32 killed; core.module.mts:33 killed; core.module.mts:33 killed)
 by class (run: killed + hung / survived):
   alias              1    1 / 0
   await              1    1 / 0
@@ -17,7 +17,7 @@ by class (run: killed + hung / survived):
   box shared         1    1 / 0
   cap                1    1 / 0
   code               4    4 / 0
-  condition          20   20 / 0
+  condition          22   22 / 0
   current instead of peek 2    2 / 0
   deadline removed   1    1 / 0
   default ignored    1    1 / 0
@@ -43,6 +43,8 @@ by class (run: killed + hung / survived):
   load closure       1    1 / 0
   load removed       1    1 / 0
   logical            1    1 / 0
+  malformed JSON handler removed 1    1 / 0
+  malformed JSON names the text 1    1 / 0
   middleware never calls next 1    1 / 0
   middleware         1    1 / 0
   mismatch removed   1    1 / 0
@@ -78,11 +80,12 @@ by class (run: killed + hung / survived):
   tenant             2    2 / 0
   timeout source     2    2 / 0
   token removed      1    1 / 0
+  unknown tenant key accepted 1    1 / 0
   write once         1    1 / 0
 by file:
   app-exception.filter.mts 11   9 / 2
   core.module.mts          11   11 / 0
-  namespaces.mts           34   34 / 0
+  namespaces.mts           39   39 / 0
   orders.module.mts        2    2 / 0
   orders.service.mts       7    5 / 2
   pipeline.module.mts      8    7 / 1

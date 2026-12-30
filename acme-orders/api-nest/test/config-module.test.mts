@@ -49,16 +49,20 @@ test("ConfigService reads a namespace by path; defaults hold", limit, async () =
 });
 
 test("a bad value is a ConfigError at compile(); limits are exact", limit, async () => {
+  // [env, the name reported, a fragment of the value that must not be in the message]
   const bad = [
-    [{ HANDLER_TIMEOUT_MS: "soon" }, "HANDLER_TIMEOUT_MS"],
-    [registry("acme.corp"), "tenants.acme.corp"],
-    [registry("t-acme", 999_999), "tenants.t-acme.timeoutMs"],
+    [{ HANDLER_TIMEOUT_MS: "soon" }, "HANDLER_TIMEOUT_MS", "soon"],
+    [registry("acme.corp"), "tenants.acme.corp", "{"],
+    [registry("t-acme", 999_999), "tenants.t-acme.timeoutMs", "999999"],
+    [{ TENANTS_JSON: "not json s3cr3t" }, "TENANTS_JSON", "s3cr3t"],
+    [{ TENANTS_JSON: "" }, "TENANTS_JSON", "Unexpected"],
+    [{ TENANTS_JSON: '{"tenants":{"t-acme":{"timeoutMS":5}}}' }, "tenants.t-acme", "MS"],
   ] as const;
-  for (const [env, name] of bad) {
+  for (const [env, name, secret] of bad) {
     await assert.rejects(compile(env), (error: unknown) => {
       assert.ok(error instanceof ConfigError);
       assert.deepEqual(error.names, [name]);
-      assert.ok(!error.message.includes("soon") && !error.message.includes("999999"));
+      assert.ok(!error.message.includes(secret));
       return true;
     });
   }
