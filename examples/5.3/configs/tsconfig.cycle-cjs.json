@@ -1,0 +1,16 @@
+// file: examples/5.3/configs/tsconfig.cycle-cjs.json
+{
+  "extends": "../../../acme-orders/tsconfig.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "erasableSyntaxOnly": false,
+    "verbatimModuleSyntax": false,
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "types": ["node", "reflect-metadata"],
+    "rootDir": "../cycle-cjs",
+    "outDir": "../../dist/cycle-cjs"
+  },
+  "include": ["../cycle-cjs/cycle.cts"]
+}

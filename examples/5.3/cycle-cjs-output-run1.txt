@@ -1,0 +1,5 @@
+$ npx tsc -p examples/5.3/configs/tsconfig.cycle-cjs.json
+exit 0
+$ node examples/dist/cycle-cjs/cycle.cjs
+ReferenceError: Cannot access 'Invoices' before initialization
+exit 1

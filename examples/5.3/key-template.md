@@ -24,7 +24,7 @@ Dynamic    forRoot one config, register many; each call a module instance, built
 Scopes     DEFAULT 1; REQUEST 3 per 3 requests, bubbles up; TRANSIENT one per consumer
 Cycle      class-typed: ReferenceError at definition; token cycle: forwardRef; or a third
 Hooks      init(): onModuleInit, onApplicationBootstrap; close(): onModuleDestroy,
-           beforeApplicationShutdown, onApplicationShutdown; listen() runs none
+           beforeApplicationShutdown, onApplicationShutdown; listen(): none after init()
 Signal     enableShutdownHooks(["SIGTERM"]) runs the close hooks; no switch, none ran
 Testing    createTestingModule({ imports }).overrideProvider(T).useValue(x).compile()
 Errors     can't resolve dependencies of the X (?): no provider, no export, no token
@@ -49,10 +49,9 @@ Fetched on 2026-12-30 (status 200, `examples/5.3/probe-reading.sh`): Node.js
 [typescript](https://nodejs.org/api/typescript.html) and
 [test runner](https://nodejs.org/api/test.html), the TypeScript
 [tsconfig reference](https://www.typescriptlang.org/tsconfig/), and the READMEs of
-reflect-metadata
-[README](https://raw.githubusercontent.com/rbuckton/reflect-metadata/main/README.md)
-and the Nest
-[README](https://raw.githubusercontent.com/nestjs/nest/master/Readme.md). Shipped in
+[reflect-metadata](
+https://raw.githubusercontent.com/rbuckton/reflect-metadata/main/README.md)
+and [Nest](https://raw.githubusercontent.com/nestjs/nest/master/Readme.md). Shipped in
 the installed packages: the typings of `@nestjs/core` and `@nestjs/testing` 12.8.0.
 Not fetched (403 here), recalled, verify at docs.nestjs.com: `/first-steps`,
 `/providers`, `/fundamentals/custom-providers`, `/modules`,
@@ -173,7 +172,8 @@ string `"CACHE"`; the second won silently, no error, while symbols stayed apart
 `emitDecoratorMetadata` and an explicit `rootDir`, then `node` on the `.mjs`. Trade-off:
 a build before every run, against metadata that is correct. Failure mode: silent; an
 `@Inject` on every parameter makes `tsx` work. `erasableSyntaxOnly` stays on: `node`
-refuses a parameter property too. SWC and the Nest CLI build wait for Chapter 5.10.
+refuses a parameter property too. SWC is named in Chapter 5.10; `nest build` is not run
+here.
 
 **4. Name the four custom provider forms.** `useClass`, `useValue`, `useFactory`,
 `useExisting` (`custom-providers-output.txt`, 5.3.5; `useValue` a literal, `useFactory`
@@ -198,8 +198,8 @@ the application, `register` makes many configured copies; the names are a conven
 the contract is a `DynamicModule` (5.3.7, recalled, verify at docs.nestjs.com).
 `ConfigurableModuleBuilder` generated `forRoot` and `forRootAsync`, whose factory may
 await and inject (`configurable-module-output.txt`). Follow-up, why equal options give
-two instances: a registration owns its providers, so equal options are still two
-registrations: `built 2, same: false`, while one object imported twice built 1
+two instances: Nest keys a dynamic module by the returned object, so equal options
+gave `built 2, same: false`, while one object imported twice built 1
 (`dynamic-register-output.txt`). Trade-off: reuse of one module against hidden
 duplication of all its providers. Failure mode: importing the class, not the call,
 failed on `CONFIGURABLE_MODULE_OPTIONS[id]` (`dynamic-fails-output.txt`).
@@ -210,11 +210,11 @@ and the two consumers did not share it. Follow-up, bubbling: a REQUEST provider 
 everything that depends on it request-scoped; DEFAULT stayed `shared 1, controller 1`
 over three requests; three requests built `perRequest 3, consumer 3, controller 3`, and
 boot built none (`scopes-output.txt`). Trade-off: DEFAULT is cheapest but its state must
-be safe to share; REQUEST isolates and rebuilds the graph each request. Failure mode:
-`get()` of a REQUEST provider threw, "marked as a scoped provider"
-(`context-id-output.txt`).
+be safe to share; REQUEST isolates and rebuilds the request-scoped part of the graph
+each request. Failure mode: `get()` of a REQUEST provider threw, "marked as a scoped
+provider" (`context-id-output.txt`).
 
-**8. What is a circular dependency in ESM?** Two classes that ask each other; with
+**8. What is a circular dependency in Nest?** Two classes that ask each other; with
 class-typed parameters the file fails first: `ReferenceError: Cannot access 'Invoices'
 before initialization`, at definition, before Nest runs; `forwardRef` on class types did
 not help (`cycle-class-output.txt`, 5.3.8). Follow-up, the fixes: extract the shared
@@ -224,10 +224,10 @@ did a third provider that both depend on (`cycle-fixes-output.txt`). Trade-off:
 Failure mode: a token cycle ends in Nest's own error that names `forwardRef()`.
 
 **9. What runs on startup and shutdown?** `init()` ran `onModuleInit`, then
-`onApplicationBootstrap`, and the server was still not listening; `listen()` ran no
+`onApplicationBootstrap`, and the server not listening; `listen()` after `init()` ran no
 hook; `close()` ran `onModuleDestroy`, `beforeApplicationShutdown`,
 `onApplicationShutdown` (`lifecycle-output.txt`, 5.3.9); `onApplicationBootstrap` ran
-after a 20 ms `onModuleInit` finished. A shell reports that SIGTERM end as 143 (4.11.7).
+after a 20 ms `onModuleInit` finished. A shell reports that end as 143 (4.11.2).
 Follow-up, SIGTERM: with `enableShutdownHooks(["SIGTERM"])` the hooks ran and the child
 still ended by SIGTERM; without it `store closed` never printed
 (`shutdown-signal-output.txt`). Trade-off: work in a hook is awaited and in a

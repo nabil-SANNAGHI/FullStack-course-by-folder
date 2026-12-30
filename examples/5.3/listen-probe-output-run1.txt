@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.3/listen-probe.mts
+after create: none
+after listen: onModuleInit,onApplicationBootstrap
+listening: true
