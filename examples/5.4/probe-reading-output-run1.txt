@@ -1,0 +1,5 @@
+000 https://standardschema.dev/
+200 https://zod.dev/
+200 https://raw.githubusercontent.com/typestack/class-validator/develop/README.md
+200 https://raw.githubusercontent.com/typestack/class-transformer/develop/README.md
+200 https://raw.githubusercontent.com/nestjs/nest/master/Readme.md
