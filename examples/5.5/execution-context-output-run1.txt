@@ -1,0 +1,7 @@
+$ node scripts/run-nest-example.mjs examples/5.5/execution-context.mts
+getType: http
+getClass().name: Orders
+getHandler().name: exportAll
+getArgs().length: 3
+request.method: GET
+hand-built: getType rpc, switchToRpc().getData() {"quote":1}

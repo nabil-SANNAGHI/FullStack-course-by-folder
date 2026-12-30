@@ -1,0 +1,15 @@
+$ node scripts/run-nest-example.mjs examples/5.5/guards.mts
+global guard, @Public on health
+  GET /orders/health - -> 200 ok
+  GET /orders - -> 401 {"error":{"code":"UNAUTHENTICATED"}}
+  GET /reports - -> 401 {"error":{"code":"UNAUTHENTICATED"}}
+  GET /orders tok-bo -> 200 list
+  GET /orders/export tok-bo -> 403 {"message":"Forbidden resource","err...
+  GET /orders/export tok-ana -> 200 export
+  GET /orders tok-nope -> 401 {"error":{"code":"UNAUTHENTICATED"}}
+  GET /nowhere - -> 404 {"message":"Cannot GET /nowhere","er...
+  POST /orders - -> 400 {"message":"Expected property name o...
+@UseGuards on one controller only
+  GET /secure - -> 401 {"error":{"code":"UNAUTHENTICATED"}}
+  GET /falsy - -> 403 {"message":"Forbidden resource","err...
+  GET /forgotten - -> 200 served to anyone
