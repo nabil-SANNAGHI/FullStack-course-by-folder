@@ -1,0 +1,77 @@
+$ bash examples/5.6/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 125 ℹ fail 0  processes left: 0, folders left: 0
+generated 74: skipped 12 (12 does not parse)
+run 62: killed by the module's own test file 47, killed only by another test file 0,
+    hung 0, survived 15
+runs that left a process or a temporary folder behind: 0
+by class (run: killed + hung / survived):
+  boolean            2    2 / 0
+  chain broken       1    1 / 0
+  chain cut at both  1    1 / 0
+  chain cut at the guard 1    0 / 1
+  chain cut at the interceptor 1    0 / 1
+  counter not reset  1    1 / 0
+  counters reset to one 1    1 / 0
+  guard binding removed 1    1 / 0
+  guard bound as interceptor 1    1 / 0
+  guard scope ignored 1    1 / 0
+  interceptor binding removed 1    1 / 0
+  interceptor scope ignored 1    1 / 0
+  link answers a fixed id 1    1 / 0
+  number             21   15 / 6
+  optional chain     1    1 / 0
+  principal of the wrong request 1    1 / 0
+  principal read eagerly 1    1 / 0
+  relational         1    1 / 0
+  scoped path renamed 1    1 / 0
+  statement deleted  19   13 / 6
+  tenant never known 1    1 / 0
+  tenant scope removed 1    0 / 1
+  unrelated path renamed 1    1 / 0
+by file:
+  scoped-fixture.mts       62   47 / 15
+hung (still running at the 60 s limit, ended by timeout): ; 137 would mean the -k kill
+    was needed
+survivors (15), grouped by reason (count, reason, then file:line, class, change):
+  6x same behaviour in every test: `resetCounts()` runs first in each test and
+      overwrites the starting counters; only the counters as the module leaves them at
+      import differ (survivor probe)
+    - scoped-fixture.mts:15 number: 0 => 1
+    - scoped-fixture.mts:15 number: 0 => 1
+    - scoped-fixture.mts:15 number: 0 => 1
+    - scoped-fixture.mts:15 number: 0 => 1
+    - scoped-fixture.mts:15 number: 0 => 1
+    - scoped-fixture.mts:16 number: 0 => 1
+  5x same behaviour on every input tried (the constructor assigns what the declaration
+      defines); `tsc -p api-nest` rejects it (TS2339), so the typecheck gate kills it, the
+      tests do not
+    - scoped-fixture.mts:25 statement deleted: readonly request: GuardedRequest; =>
+        (deleted)
+    - scoped-fixture.mts:43 statement deleted: readonly below: Who; => (deleted)
+    - scoped-fixture.mts:63 statement deleted: readonly tenant: Who; => (deleted)
+    - scoped-fixture.mts:75 statement deleted: readonly tenant: Who; => (deleted)
+    - scoped-fixture.mts:92 statement deleted: readonly tenant: ScopedTenant; =>
+        (deleted)
+  1x no test reads the interceptor's field (it exists so that Nest must inject the
+      chain); `tsc -p api-nest` rejects it (TS2564), so the typecheck gate kills it; only
+      a hand-built instance shows `tenant` undefined (survivor probe)
+    - scoped-fixture.mts:78 statement deleted: this.tenant = tenant; => (deleted)
+  1x same behaviour on every input tried: a class that injects REQUEST is
+      request-scoped without the option, so two requests still build two tenants (survivor
+      probe)
+    - scoped-fixture.mts:23 tenant scope removed: @Injectable({ scope: Scope.REQUEST
+        })... => @Injectable() export class ScopedTenant
+  1x same behaviour on every input tried: the interceptor still injects the chain, and
+      one instance per request is shared, so two requests build the same four links
+      (survivor probe)
+    - scoped-fixture.mts:64 chain cut at the guard: constructor(@Inject(top) tenant:
+        Who) {... => constructor(@Inject(ScopedTenant) tenant: Who) {...
+  1x same behaviour on every input tried: the guard still injects the chain, and one
+      instance per request is shared, so two requests build the same four links (survivor
+      probe)
+    - scoped-fixture.mts:76 chain cut at the interceptor: constructor(@Inject(top)
+        tenant: Who) {... => constructor(@Inject(ScopedTenant) tenant: Who) {...
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

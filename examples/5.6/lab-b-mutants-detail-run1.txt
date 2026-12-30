@@ -1,0 +1,74 @@
+g1 survived (other tests) scoped-fixture.mts:15 number: 0 => 1
+g2 survived (other tests) scoped-fixture.mts:15 number: 0 => 1
+g3 survived (other tests) scoped-fixture.mts:15 number: 0 => 1
+g4 survived (other tests) scoped-fixture.mts:15 number: 0 => 1
+g5 survived (other tests) scoped-fixture.mts:15 number: 0 => 1
+g6 survived (other tests) scoped-fixture.mts:16 number: 0 => 1
+g7 skipped (does not parse) scoped-fixture.mts:17 relational: < => <=
+g8 skipped (does not parse) scoped-fixture.mts:17 relational: > => >=
+g9 survived (other tests) scoped-fixture.mts:25 statement deleted: readonly request: GuardedRequest; => 
+g10 killed (own tests) scoped-fixture.mts:27 statement deleted: built.tenant += 1; => 
+g11 killed (own tests) scoped-fixture.mts:27 number: 1 => 0
+g12 killed (own tests) scoped-fixture.mts:27 number: 1 => 2
+g13 killed (own tests) scoped-fixture.mts:31 optional chain: ?. => .
+g14 skipped (does not parse) scoped-fixture.mts:36 relational: < => <=
+g15 skipped (does not parse) scoped-fixture.mts:36 relational: > => >=
+g16 skipped (does not parse) scoped-fixture.mts:37 relational: < => <=
+g17 skipped (does not parse) scoped-fixture.mts:37 relational: > => >=
+g18 killed (own tests) scoped-fixture.mts:39 number: 0 => 1
+g19 killed (own tests) scoped-fixture.mts:39 relational: < => <=
+g20 survived (other tests) scoped-fixture.mts:43 statement deleted: readonly below: Who; => 
+g21 killed (own tests) scoped-fixture.mts:45 statement deleted: built.links += 1; => 
+g22 killed (own tests) scoped-fixture.mts:45 number: 1 => 0
+g23 killed (own tests) scoped-fixture.mts:45 number: 1 => 2
+g24 killed (own tests) scoped-fixture.mts:46 statement deleted: this.below = next; => 
+g25 killed (own tests) scoped-fixture.mts:52 statement deleted: top = Link; => 
+g26 killed (own tests) scoped-fixture.mts:53 statement deleted: providers.push(Link); => 
+g27 skipped (does not parse) scoped-fixture.mts:60 relational: < => <=
+g28 skipped (does not parse) scoped-fixture.mts:60 relational: > => >=
+g29 survived (other tests) scoped-fixture.mts:63 statement deleted: readonly tenant: Who; => 
+g30 killed (own tests) scoped-fixture.mts:65 statement deleted: built.guard += 1; => 
+g31 killed (own tests) scoped-fixture.mts:65 number: 1 => 0
+g32 killed (own tests) scoped-fixture.mts:65 number: 1 => 2
+g33 killed (own tests) scoped-fixture.mts:66 statement deleted: this.tenant = tenant; => 
+g34 killed (own tests) scoped-fixture.mts:69 statement deleted: seen.push(this.tenant.id); => 
+g35 killed (own tests) scoped-fixture.mts:70 boolean: true => false
+g36 survived (other tests) scoped-fixture.mts:75 statement deleted: readonly tenant: Who; => 
+g37 killed (own tests) scoped-fixture.mts:77 statement deleted: built.interceptor += 1; => 
+g38 killed (own tests) scoped-fixture.mts:77 number: 1 => 0
+g39 killed (own tests) scoped-fixture.mts:77 number: 1 => 2
+g40 survived (other tests) scoped-fixture.mts:78 statement deleted: this.tenant = tenant; => 
+g41 skipped (does not parse) scoped-fixture.mts:80 relational: < => <=
+g42 skipped (does not parse) scoped-fixture.mts:80 relational: > => >=
+g43 survived (other tests) scoped-fixture.mts:92 statement deleted: readonly tenant: ScopedTenant; => 
+g44 killed (own tests) scoped-fixture.mts:94 statement deleted: built.controller += 1; => 
+g45 killed (own tests) scoped-fixture.mts:94 number: 1 => 0
+g46 killed (own tests) scoped-fixture.mts:94 number: 1 => 2
+g47 killed (own tests) scoped-fixture.mts:95 statement deleted: this.tenant = tenant; => 
+g48 killed (own tests) scoped-fixture.mts:106 statement deleted: built.unrelated += 1; => 
+g49 killed (own tests) scoped-fixture.mts:106 number: 1 => 0
+g50 killed (own tests) scoped-fixture.mts:106 number: 1 => 2
+g51 killed (own tests) scoped-fixture.mts:112 boolean: true => false
+g52 skipped (does not parse) scoped-fixture.mts:117 relational: < => <=
+g53 skipped (does not parse) scoped-fixture.mts:117 relational: > => >=
+g54 killed (own tests) scoped-fixture.mts:117 number: 0 => 1
+g55 killed (own tests) scoped-fixture.mts:118 statement deleted: seen.length = 0; => 
+g56 killed (own tests) scoped-fixture.mts:118 number: 0 => 1
+m1 survived (other tests) scoped-fixture.mts:23 tenant scope removed: @Injectable({ scope: Scope.REQUEST })... => @Injectable() export class ScopedTenant
+m2 killed (own tests) scoped-fixture.mts:28 principal read eagerly: this.request = request; // not request.principal => this.request = { ...request } as GuardedRequest; // not r...
+m3 killed (own tests) scoped-fixture.mts:31 tenant never known: return this.request.principal?.tenantId; => return undefined;
+m4 killed (own tests) scoped-fixture.mts:31 principal of the wrong request: return this.request.principal?.tenantId; => return this.request.principal?.tenantId ?? "t-acme";
+m5 killed (own tests) scoped-fixture.mts:61 guard scope ignored: @Injectable({ scope })   class Guard => @Injectable()   class Guard
+m6 killed (own tests) scoped-fixture.mts:73 interceptor scope ignored: @Injectable({ scope })   class Interceptor => @Injectable()   class Interceptor
+m7 killed (own tests) scoped-fixture.mts:44 chain broken: constructor(@Inject(below) next: Who) => constructor(@Inject(ScopedTenant) next: Who)
+m8 survived (other tests) scoped-fixture.mts:64 chain cut at the guard: constructor(@Inject(top) tenant: Who) {... => constructor(@Inject(ScopedTenant) tenant: Who) {...
+m9 survived (other tests) scoped-fixture.mts:76 chain cut at the interceptor: constructor(@Inject(top) tenant: Who) {... => constructor(@Inject(ScopedTenant) tenant: Who) {...
+m10 killed (own tests) scoped-fixture.mts:64 chain cut at both: constructor(@Inject(top) tenant: Who) {... => constructor(@Inject(ScopedTenant) tenant: Who) {...
+m11 killed (own tests) scoped-fixture.mts:49 link answers a fixed id: return this.below.id; => return "t-acme";
+m12 killed (own tests) scoped-fixture.mts:85 guard binding removed: { provide: APP_GUARD, useClass: Guard }, => (deleted)
+m13 killed (own tests) scoped-fixture.mts:86 interceptor binding removed: { provide: APP_INTERCEPTOR, useClass: Interceptor }, => (deleted)
+m14 killed (own tests) scoped-fixture.mts:85 guard bound as interceptor: { provide: APP_GUARD, useClass: Guard } => { provide: APP_INTERCEPTOR, useClass: Guard }
+m15 killed (own tests) scoped-fixture.mts:90 scoped path renamed: @Controller("scoped") => @Controller("scopes")
+m16 killed (own tests) scoped-fixture.mts:103 unrelated path renamed: @Controller("unrelated") => @Controller("unrelates")
+m17 killed (own tests) scoped-fixture.mts:118 counter not reset: seen.length = 0; => (deleted)
+m18 killed (own tests) scoped-fixture.mts:117 counters reset to one: built[key] = 0; => built[key] = 1;

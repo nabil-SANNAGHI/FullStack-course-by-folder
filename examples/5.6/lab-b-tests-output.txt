@@ -1,0 +1,12 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 125
+ℹ pass 125
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/scoped-variant.test.mjs
+✔ Scope.REQUEST knows the tenant and rebuilds what is above it
+✔ the same enhancers with the default scope do not boot
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ skipped 0
