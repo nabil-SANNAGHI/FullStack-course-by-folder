@@ -1,0 +1,11 @@
+$ node scripts/run-nest-example.mjs examples/5.6/clinic.mts
+a. validate, then a fresh app     TENANT_MODE=strict
+a. load closure, then a fresh app TENANT_MODE=undefined
+b. scoped dependency in APP_GUARD refused: depends on a request-scoped provider
+b. guard reads the request        200 orders of t-acme
+c. header trusted (weak)          200 orders of t-globex
+c. principal decides (strong)     403 {"message":"MISMATCH",
+d. get("tenants.acme.corp...")    undefined
+d. get("tenants")[id]             5
+e. prefix t-a (no separator)      t-a lists [t-a:PO-1 t-ab:PO-9]
+e. prefix t-a:                    t-a lists [t-a:PO-1]
