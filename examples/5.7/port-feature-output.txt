@@ -1,0 +1,7 @@
+$ node scripts/run-nest-example.mjs examples/5.7/port-feature.mts
+memory PO-2: 19.00 EUR PO-9: not found
+memory page after 0 -> [ 'PO-1', 'PO-2' ] true
+memory page after 2 -> [ 'PO-3' ] false
+rows PO-2: 19.00 EUR PO-9: not found
+rows page after 0 -> [ 'PO-1', 'PO-2' ] true
+rows page after 2 -> [ 'PO-3' ] false
