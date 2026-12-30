@@ -3,12 +3,12 @@ known-errors.mts	*	logical	||	&&	observable but untested: the mutant lets `undef
 known-errors.mts	*	passthrough	*	*	equivalent: an HttpError has a numeric status and no `type`, so it reaches `return error` through the later checks anyway
 validate.mts	*	statement deleted	*	*	equivalent: the field declaration only types `where`; the constructor assigns it on its next line
 schemas.mts	*	condition	*	*	equivalent while decodeCursor throws only CursorError (every throw in cursor.mts is one); the rethrow is defensive
-schemas.mts	*	number	1	0	equivalent: an empty string then passes the regex, becomes 0 and fails min(1), the same 400
-schemas.mts	*	number	3	4	equivalent: a four-digit string then passes the regex and fails max(100), the same 400
-schemas.mts	*	regex	/^\d{1,3}$/	/^\d{1,4}$/	equivalent: a four-digit string then passes the regex and fails max(100), the same 400
-schemas.mts	*	regex	/^\d{1,3}$/	/^\d{0,3}$/	equivalent: an empty string then passes the regex, becomes 0 and fails min(1), the same 400
+schemas.mts	*	number	1	0	observable but untested: an empty `limit` then passes the regex and fails min(1): the status and code stay 400, the message becomes `Too small`; a test of `?limit=` that reads the message kills it
+schemas.mts	*	number	3	4	observable but untested: a four-digit `limit` then passes the regex and fails max(100): the status and code stay 400, the message becomes `Too big`; a test of `?limit=1000` that reads the message kills it
+schemas.mts	*	regex	/^\d{1,3}$/	/^\d{1,4}$/	observable but untested: a four-digit `limit` then passes the regex and fails max(100): the status and code stay 400, the message becomes `Too big`; a test of `?limit=1000` that reads the message kills it
+schemas.mts	*	regex	/^\d{1,3}$/	/^\d{0,3}$/	observable but untested: an empty `limit` then passes the regex and fails min(1): the status and code stay 400, the message becomes `Too small`; a test of `?limit=` that reads the message kills it
 router.mts	45	condition	*	*	observable but untested: needs an export holding a line that is not a valid order; the store refuses to open on such a log and validates every put, so no case has one
-router.mts	47	number	1	2	equivalent in the answers: every position moves by one, so pages and `next` behave alike; only the cursor's bytes change, and no test reads them
+router.mts	47	number	1	2	observable but untested: the cursors the server issues page alike, but a hand-built cursor such as `{ createdAtMs: 1, id: "PO-1" }` selects other orders (read from the code, not run); a cursor is an input, and no test sends one
 router.mts	60	number	*	*	the default bodyLimit, used when the options carry none: no test sends a body near 1 MiB (the same two survivors as Section 5.1.11)
 router.mts	55	cursor	*	*	observable but untested: a cursor whose id is not the ref at its position is accepted; Lab A has no such check (Lab B's service adds it)
 store-fixture.mts	45	statement deleted	*	*	a missed await on closing a file handle nothing reads again: the later rm still works, so nothing fails

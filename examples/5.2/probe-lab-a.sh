@@ -10,7 +10,9 @@
 # (probe-lab-a-mutants.sh). Run from the repository root.
 # It reads the LIVE tree and overwrites the saved Lab A outputs: since Lab B (Section
 # 5.2.12) orders-router.test.mts is another file and the differences script no longer
-# prints the Lab A state, so run it only from a `git archive` of the Lab A commit.
+# prints the Lab A state (the `npm test` count differs at HEAD, 669 against 656; the
+# differences table is equal), so run it only from a `git archive` of the Lab A commit,
+# 586876d.
 cd "$(dirname "$0")/../.." || exit 1
 root=$PWD
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null

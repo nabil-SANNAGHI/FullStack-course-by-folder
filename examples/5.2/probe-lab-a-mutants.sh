@@ -16,7 +16,8 @@
 # It reads the LIVE tree: the saved table is from the Lab A state (the commit that adds
 # this file). Since Lab B (Section 5.2.12) the nine files are not the same files (the
 # router and app.mts were split), so it no longer reproduces the saved table; run it
-# from a `git archive` of the Lab A commit to reproduce it. The saved outputs stay.
+# from a `git archive` of the Lab A commit (586876d) to reproduce it; at HEAD it does
+# not. The saved outputs stay.
 # Usage (repository root): bash examples/5.2/probe-lab-a-mutants.sh [detail-file]
 cd "$(dirname "$0")/../.." || exit 1
 root=$PWD

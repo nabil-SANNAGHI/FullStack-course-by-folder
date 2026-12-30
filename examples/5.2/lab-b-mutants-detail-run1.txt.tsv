@@ -177,7 +177,7 @@ m59	killed	unit tests	api-express/src/create-app.mts	32	prefix check	prefix !== 
 m60	killed	unit tests	api-express/src/create-app.mts	32	prefix check	prefix !== "/" && !PREFIX.test(prefix)	false
 m61	killed	unit tests	api-express/src/create-app.mts	33	prefix check	throw new RangeError(	throw new TypeError(
 m62	killed	unit tests	api-express/src/create-app.mts	40	setting	app.enable("case sensitive routing");	(deleted)
-m63	survived	unit tests	api-express/src/create-app.mts	40	setting	app.enable("case sensitive routing");	app.enable("case sensitive routing");...
+m63	survived	unit tests	api-express/src/create-app.mts	40	setting	app.enable("case sensitive routing");	adds app.enable("strict routing");
 m64	killed	suite	api-express/src/create-app.mts	36	setting	app.disable("x-powered-by");	(deleted)
 m65	killed	suite	api-express/src/create-app.mts	37	setting	app.set("etag", false);	(deleted)
 m66	killed	unit tests	api-express/src/create-app.mts	31	default	bodyLimit = 1_048_576	bodyLimit = 1_048_575

@@ -1,6 +1,7 @@
 // file: examples/5.2/prefix.mts
 // One router under "/v1", with the app's matching options off and on. The first request
-// is the contract; the others are near misses. Then two prefixes that mean "no prefix",
+// is the contract; the others are near misses (the last one changes the case of a
+// path inside the mount). Then two prefixes that mean "no prefix",
 // and the label an access log could use: `baseUrl` plus `route.path`.
 import { once } from "node:events";
 import type { AddressInfo } from "node:net";
@@ -32,7 +33,8 @@ async function ask(app: Express, paths: string[]): Promise<string[]> {
   return answers;
 }
 
-const paths = ["/v1/orders/A-1", "/orders/A-1", "/V1/orders/A-1", "/v1/orders/A-1/"];
+const paths = ["/v1/orders/A-1", "/orders/A-1", "/V1/orders/A-1", "/v1/orders/A-1/",
+  "/v1/ORDERS/A-1"];
 console.log(`columns: ${paths.join(" ")}`);
 for (const enabled of [[], ["case sensitive routing"], ["case sensitive routing",
   "strict routing"]]) {

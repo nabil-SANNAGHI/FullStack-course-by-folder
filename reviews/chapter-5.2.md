@@ -495,3 +495,45 @@ No process, file or temp directory of mine is left in the repository: `pgrep -f
 status --short` showed nothing but this file. Loose files I made under `/tmp/claude-0/` were
 removed; the scratchpad (a copy of `acme-orders` pieces, a copy of `examples/5.2`, a `git
 archive` of 586876d, and symlinks to `node_modules`) remains outside the repository.
+
+## Resolution
+
+Fix pass 2026-12-30 on `claude/part-05` (Node.js 26.14.0). All 20 findings fixed, none
+declined. The four "needs author decision" items were taken at the recommended option under
+the standing delegation (F-1 all five boxes, F-3 relabel, F-5 one sentence, F-6 prose). Every
+text fix was made in `examples/5.2/templates/` or `examples/5.2/key-template.md` and the
+sections rebuilt with `build-section.mjs` and `build-key.mjs`; closed 5.1 sections are
+byte-identical. Decisions D77 to D82 in `course/decisions.md` record the pass and correct D55,
+D67, D69, D71 and D72 (never rewritten). Chapter prose 5,976 words (cap 7,000); 5.2.16 stays
+at 1,410 (hard stop 1,450). 5.2.4 (370) and 5.2.8 (300) pass their plan ceilings (335, 281)
+because the review's own fixes land there (D77).
+
+| Finding | Status | Where | What changed |
+| --- | --- | --- | --- |
+| F-1 | fixed | templates 5.2.02, .03, .04, .08, .10 | Five `::: version` boxes: Express 5.3.0 / `router` 2.3.0 `fn.length` rule and Express 4.22.3 (5.2.2); `finalhandler` 2.1.1 and `body-parser` 2.4.0 line numbers (5.2.3); Express 5 `simple` default, `qs` 6.17.2 `arrayLimit` 20 and `parameterLimit` 1,000 (README), `allowPrototypes: true` (5.2.4); `router` 2.3.0 lines 414 and 444, a mount is never strict (5.2.8); `listRoutes()` (5.2.10). |
+| F-2 | fixed | `compose/create-app.mts`, `prefix.mts` (+ output twice), templates 5.2.07, .08, .12 | `app.enable("strict routing")` removed from the printed `createApp` and replaced by a two-line comment; 5.2.7 says the case setting makes the mount path case sensitive and nothing inside it; `prefix.mts` has a fifth path `/v1/ORDERS/A-1` (200 under all three settings, saved twice, identical); 5.2.8 carries the `router` 2.3.0 reason in its box; 5.2.12 now says "Like Section 5.2.7's example". Ten dependents re-run twice, outputs equal to the saved ones (`compose`, `real-vs-fake`, `no-socket`, `with-server`, `no-server`, `stub-lies`, `clinic`, `bad-prefix`, `two-versions`, `shared-store`). D78. |
+| F-3 | fixed | `lab-a-mutant-reasons.tsv`, `lab-a-mutants-output.txt` (+ run1), template 5.2.11, D71 correction | Five rows relabelled "observable but untested" (message differs for `?limit=` and `?limit=1000`: `Too small` / `Too big`; a hand-built cursor pages differently, read from the code); both reports regenerated from the saved `.tsv` verdicts with no mutant re-run; 5.2.11 says "four equivalents, nine untested inputs, two default sizes, five cleanup lines". No test added; no number in the key moves. The old split appeared only in 5.2.11's template and D71 (grep). D79. |
+| F-4 | fixed | templates 5.2.04, .05, glossary | Sentences after `query-coerce` (`.transform(Number)`, `.pipe(schema)`, `.default(20)`) and after `validate-basic` (`ctx.issues.push`, `z.NEVER`), checked against Zod 4.6.7's typings and the saved run; two glossary rows. |
+| F-5 | fixed | template 5.2.11, headers of `probe-lab-a.sh`, `probe-lab-a-survivor.sh`, `probe-lab-a-mutants.sh`, `lab-a-differences.mts` | 5.2.11 says the two scripts read the live tree and reproduce only from `git archive 586876d`; headers name the commit and what HEAD prints; `lab-a-differences.mts` now says it reproduces at HEAD (checked: `diff` empty). D80. |
+| F-6 | fixed | template 5.2.08 | Prose changed (the review's option): Lab B's `accessLog` (Section 5.1.12) logs `route.path` alone, so a `/v1` and a `/v2` mount would share a label. The lab file and its tests are unchanged. The review cited Section 5.1.11; the file is printed in 5.1.12 (checked with grep). |
+| F-7 | fixed | template 5.2.04 | "(JSON writes `NaN` as `null`)". |
+| F-8 | fixed | template 5.2.04 | "Not run: `qs` `depth`, `strictDepth` and `throwOnLimitExceeded` ...; the `arrayLimit` default of 20 is read there". |
+| F-9 | fixed | templates 5.2.03, `key-template.md`, D81 | "sends a header or a body anyway throws" (5.2.3); cheat sheet "body or header again", checklist "never a second body", note 4 "sends a body or header anyway throws", all word-neutral; D69 corrected by a dated entry. |
+| F-10 | fixed | `key-template.md` | Note 5 gains "under both settings" (true: `status: 200` is 500 with `NODE_ENV` unset and `production`); four words dropped from notes 4 and 10. By the D44 count the ten notes are 100, 100, 101, 100, 100, 103, 100, 104, 101, 102; 5.2.16 stays at 1,410. |
+| F-11 | fixed | template 5.2.09, glossary | "stub" defined at first use (records calls, little logic; a fake has working logic; test doubles are Chapter 10.2); glossary row. |
+| F-12 | fixed | template 5.2.01 | Prerequisites add 5.1.3, 5.1.5, 5.1.10, 1.2.5 and 4.11.12. |
+| F-13 | fixed | template 5.2.03 | "the app's `env` setting, which starts as `NODE_ENV`, is `production` (line 160)". |
+| F-14 | fixed | template 5.2.12 | "a framework resolves them for you (Chapter 5.3)" removed; 5.2.7 says it, 5.2.10 forwards by name. |
+| F-15 | fixed | `lab-b-manual-mutants.mjs`, `lab-b-mutants-detail.txt(.tsv)` and run1 twins, `lab-b-mutants-output*.txt` | m63 has a `show` pair, so the table prints "adds `app.enable("strict routing");`"; the saved verdict files changed in that one cell, both reports regenerated; no mutant re-run; `list` prints the same text. |
+| N-1 | fixed | templates 5.2.02, .04, .06, .10, .13 | The six prose lines re-wrapped; a script over the built sections finds none over 90 characters outside code. |
+| N-2 | fixed | template 5.2.05 | "fails `tsc` (output lines folded)". |
+| N-3 | fixed | template 5.2.06 | "status and body are printed, and the content type was compared too". |
+| N-4 | fixed | template 5.2.14 | Each exercise box names its starter file; the intro names the `check-*.mjs` beside it. 137 words (ceiling 140). |
+| N-5 | fixed | `lab-a-differences.mts` | The 98-character line re-wrapped (output unchanged). |
+
+Gates after the fixes: `check-book` 678 files, no problems; `check-refs` 4194 references, 0
+broken; `npm run typecheck:examples` both ok; acme-orders `npm run typecheck` exit 0; `npm
+test` 669 pass; `node --test server/test/` 287; `node --test api-express/test/` 76; both
+`build-section.mjs --check` (5.1, 5.2) 0 not equal and both `build-key.mjs --check` equal;
+both `check-blocks.mjs` 0 problems (5.2: 16 sections, 89 code blocks, 61 text blocks, 1065
+text lines); site `npm test` 14 pass.

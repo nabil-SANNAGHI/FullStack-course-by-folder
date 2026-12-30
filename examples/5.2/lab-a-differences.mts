@@ -6,8 +6,9 @@
 // It reads the LIVE tree: its saved output is from the Lab A state of Chapter 5.2 (the
 // commit that adds this file). Lab B (Section 5.2.12) moved the routes into feature
 // folders and `/health` into its own router: this script still runs there, and Lab B
-// saves a second output to compare (lab-b-differences-output.txt); it does not
-// reproduce the Lab A state any more, and the saved Lab A output stays as it was.
+// saves a second output to compare (lab-b-differences-output.txt). At the Lab B tree it
+// prints the same table as the saved Lab A output, so it reproduces at HEAD; the Lab A
+// commit is 586876d.
 import http from "node:http";
 import type { Server } from "node:http";
 import { openTempStore } from "../../acme-orders/api-contract/store-fixture.mts";
@@ -55,7 +56,8 @@ const probes: Probe[] = [
 ];
 
 // The status and what tells the body apart: the error code of a JSON body, "html" for a
-// page that is not JSON (none now), `Allow ...` for a 405; "id r1" when the request id came back.
+// page that is not JSON (none now), `Allow ...` for a 405; "id r1" when the request id
+// came back.
 async function cell(base: string, probe: Probe): Promise<string> {
   const { method, path, headers, body } = probe;
   const res = await fetch(`${base}${path}`, { method, headers, body });

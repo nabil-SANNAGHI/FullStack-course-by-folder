@@ -29,8 +29,9 @@ export function createApp(deps: AppDeps): Express {
     throw new RangeError(`prefix must start with "/", got "${prefix}"`);
   }
   const app = express();
+  // The mount path is matched with this setting; routers carry their own strict and
+  // caseSensitive options.
   app.enable("case sensitive routing");
-  app.enable("strict routing");
   const controller = createController(createService(repository));
   app.use(express.json({ limit: bodyLimit }));
   app.use(prefix, createOrdersRouter(controller));

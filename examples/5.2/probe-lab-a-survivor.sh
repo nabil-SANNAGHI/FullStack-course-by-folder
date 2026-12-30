@@ -7,7 +7,9 @@
 # scenario; the real tree is never edited. TMPDIR points into the scratch folder.
 # It reads the LIVE tree of the Lab A commit: since Lab B (Section 5.2.12) the export
 # handler is in orders/controller.mts, the sed finds nothing and the script no longer
-# reproduces its saved output (probe-lab-b-survivor.sh is its Lab B twin).
+# reproduces its saved output (probe-lab-b-survivor.sh is its Lab B twin). At HEAD it
+# prints an empty "the line in router.mts:" and "mutant: pass 24 / fail 0", not the saved
+# "fail 1"; it reproduces only from `git archive 586876d` (the Lab A commit).
 # Usage (repository root): bash examples/5.2/probe-lab-a-survivor.sh
 cd "$(dirname "$0")/../.." || exit 1
 root=$PWD
