@@ -120,6 +120,10 @@ re-runs into `examples/5.4/` and prints its own saved run.**
 | P12 | prototype (lab) | **The shared suite (24 cases, `{ list: true }`) against the Nest controller: 11 pass and 13 fail** (four 405 `Allow` cases, BAD_JSON, the 413 `BODY_TOO_LARGE` shape, the declared-length answer, BAD_URL, the failing store's 500 `INTERNAL`, the unknown-path 404 shape, the trailing-slash and case 404 shape, two request-id cases): all need the 5.5 filter, middleware or an Express feature. With a `pipeline: false` flag on `ApiFeatures`: **11 pass, 13 skipped, 0 fail**; `api-express` and `server` contract files unchanged at 45 passing together. `startApp` hosts it: `POST /orders` 201 with `Location: /orders/PO-1`, `GET /orders/export` 200 `application/x-ndjson`, `GET /orders?limit=1` 200, shutdown exit 0. |
 | P13 | baseline (re-run today) | `cd acme-orders && npm test` 669 pass then `test:nest` 34 pass, `npm run typecheck` exit 0, `node --test server/test/` 287, `node --test api-express/test/` 76. |
 
+**P10 erratum (D150, D161):** after `create`, `x-powered-by` is off either way; only the two
+routing settings need the handed `express()`; `etag` was not run after `create`. D126 and
+the two "P10: settings after `create` do nothing" lines below stay as written.
+
 Facts from shipped sources that no probe ran (the writer runs them or labels them): the
 `StandardSchemaValidationPipe` option `errorFormat` (typings only; **named, not run**),
 `ParseFilePipe` (named, not run), `@Sse()`, the `@Query()` object form with a class

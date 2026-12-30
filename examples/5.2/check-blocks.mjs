@@ -7,7 +7,9 @@
 //     acme-orders, course), except the `$ grep -E ...` and `$ sed -n ...` command
 //     lines that build-key.mjs generates; a template line with a {{range}} counts
 //     with the range filled in (samples.mjs);
-//   - no code line is longer than 90 characters.
+//   - no code line is longer than 90 characters;
+//   - a text block that starts with a run-nest-example command has no `: error TS` or
+//     `tsc exited` line (a compile error is not program output).
 // All sixteen sections are generated from templates; this script checks the result
 // independently of the builders. Run it after any edit to a section, an example or an
 // output file. Exit code 1 when a block differs.
@@ -66,6 +68,11 @@ for (const name of readdirSync(dir).filter((f) => f.startsWith("5.2.")).sort()) 
     // A text block that opens with `# file: <path>` (an ignore file) is checked as code.
     if (fence[1] === "text" && !/^# file: /.test(body[0] ?? "")) {
       textBlocks++;
+      // A printed run-nest-example run must not be a compile error (Chapter 5.4 B-1).
+      if (/^\$ node scripts\/run-nest-example\.mjs /.test(body[0] ?? "") &&
+          body.some((line) => line.includes(": error TS") || line.includes("tsc exited"))) {
+        report(`${at}: a run-nest-example block prints a compile error`);
+      }
       for (const [k, line] of body.entries()) {
         textLines++;
         if (line.trim() === "" || line.startsWith("$ grep -E") ||

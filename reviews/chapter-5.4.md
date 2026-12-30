@@ -467,3 +467,45 @@ No process, file or temp directory of mine is left in the repository: `pgrep` fo
 scratchpad (`r54`, `laba`, filtered probe copies, outputs of the runs) remains outside the
 repository; none of it binds a port. The mutant harnesses ran inside `mktemp -d` scratch folders
 that their own traps removed.
+
+## Resolution
+
+Fix pass 2026-12-30, branch `claude/part-05`. All 24 findings are fixed, none declined
+(one blocker, three major, thirteen minor, seven nit); the standing delegation took the
+reviewer's recommended option for every author decision (D161 to D165).
+
+- **B-1** fixed: `express-settings` and `dto-comparison` re-run twice with the same
+  command, saved with `-run1` twins (identical), 5.4.12 rebuilt (it now prints the real
+  outputs); Step 5 says the schema's messages carry the path, the class's do not, and only
+  the class route returned an instance. Guard added to `check-blocks.mjs` of 5.1 to 5.4
+  (a `run-nest-example` text block with `: error TS` or `tsc exited` fails); all four pass.
+- **F-1** fixed, option A: `examples/5.4/res-interceptor.mts` + `probe-res.sh`, two runs
+  identical (`before,after` on all three routes; `@Res()` 202 `{"own":true}`); 5.4.5 prints
+  it and says interceptors still run but cannot change the sent reply; 5.4.4 reworded.
+- **F-2** fixed in the key (note 8 and quiz answer 8 now say `whitelist` strips, `transform`
+  alone keeps). **F-3** fixed (a `StreamableFile` of strings; "plain-text 400"; key cut to stay
+  at 1,443). **F-5** fixed (note 9). **F-6** fixed (5.4.5 cites 5.1.11). **F-7** fixed (5.4.7,
+  in 5.4.14 and the key). **F-8** fixed (`GET /orders` excepted in 5.4.12).
+- **F-4** fixed: "became 5 here because of `@Type(() => Number)`"; glossary "only" dropped.
+- **F-9** fixed: one sentence at the start of 5.4.11 Step 1 with `git archive a9aa099`.
+- **F-10** fixed: the 13 glossary rows moved to their alphabetical places.
+- **F-11** fixed: `@nestjs/mapped-types` 12.0.2 row in `course/versions.md`.
+- **F-12** fixed: `course/plans/part-05.md` line 541 says 2021-11-22; the older decision
+  entries stay (append-only).
+- **F-13** fixed: P10 erratum paragraph in `course/plans/chapter-5.4.md`; D126 as written.
+- **F-14** fixed: `probe-reading.sh` tries `docs.nestjs.com/controllers` (saved `000`, run
+  twice); the key's "What we did not verify" lists Fastify, global pipes, `ParseFilePipe`,
+  `@Sse`, nested DTOs and the version boxes' "Not run" lists.
+- **F-15** fixed ("the lab host's `bodyLimit` option"). **F-16** fixed (5.4.7 trade-off).
+- **N-1** fixed: one Step 9 sentence each in 5.4.2, 5.4.4, 5.4.5 and 5.4.10. **N-2** fixed
+  (5.4.5, `setErrorHandler`, not run). **N-3** fixed (note 7 cites 5.4.7). **N-4** fixed (the
+  unsupported cache sentence replaced by the testing sentence). **N-5** fixed (`NaN`).
+  **N-6** fixed (a `@SerializeOptions` metadata test is possible, not run). **N-7** fixed
+  (stripped while `transform` is on).
+- Words: chapter prose 6,101 (cap 7,000); 5.4.5 367 of 367, 5.4.11 415 of 443, 5.4.12 381
+  of 421, key 1,443 of 1,450.
+- Gates: `check-book`, `check-refs` (0 broken), `typecheck:examples`, `build-section --check`
+  and `build-key --check` for 5.1 to 5.4, `check-blocks` 5.1 to 5.4 (0 problems), in
+  `acme-orders` `npm run typecheck` and `npm test` (669, then 77 registered: 64 pass, 13
+  skipped), `server/test` 287, `api-express/test` 76, the site's `npm test` 14. `server/src`
+  and `api-express/src` are untouched; no stray process, no `.heapsnapshot`.

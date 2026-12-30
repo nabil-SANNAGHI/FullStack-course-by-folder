@@ -39,7 +39,7 @@ Labs       A: test:nest 46; B: 64 passed, 13 skipped (npm test 669 runs first)
 
 ### Obligations paid
 
-A controller over a provider (5.4.2, 5.4.11), `controllers` in a module (5.4.2), the
+A controller over a provider (5.4.11), `controllers` in a module (5.4.2), the
 pipe that replaced `OrderParser` (5.4.11), and the shared suite against Nest (5.4.12).
 
 ### Further reading
@@ -64,7 +64,8 @@ and TypeScript 6.0.3. Re-verify before upgrading.
 
 ### What we did not verify
 
-Fastify; guards and global pipes (5.5); a body streamed in.
+Fastify; guards and global pipes (5.5); `ParseFilePipe`; `@Sse`; nested DTOs; other
+"Not run" lists.
 
 ### Quiz answers
 
@@ -86,7 +87,7 @@ The quiz output, saved twice, identical (`quiz.mts`, 5.4.15):
 
 **7.** The pipe checks the type, not the range: 101 passed (5.4.9).
 
-**8.** Without `transform` and `whitelist` an unknown key stays (5.4.8).
+**8.** Without `whitelist` an unknown key stays, `transform` or not (5.4.8).
 
 **9.** A plain object has no class metadata, so `@Exclude` never applied (5.4.10).
 
@@ -118,7 +119,7 @@ twice, identical; mutants: 91 run, 87 killed, 4 survived, 5.4.14):
 
 @@slice examples/5.4/exercises-output.txt accepted@@
 
-**3. `patch`** (5.4.9).
+**3. `patch`** (5.4.7).
 
 @@code ts examples/5.4/solutions/ex-patch/patch.mts@@
 
@@ -150,7 +151,7 @@ handler; Nest reads the decorators and registers the routes (5.4.2). The rules s
 provider (5.3.2). Follow-up, order: the first matching route wins, so `/swapped/export`
 answered `{"ref":"export"}` and `/fixed/export` answered `{"export":true}`
 (`routes-output.txt`). Trade-off: a controller per feature keeps few files, one per verb
-makes tiny classes; said, not measured. Failure mode: a shadowed route fails with a
+makes tiny classes. Failure mode: a shadowed route fails with a
 plain 200 and no error; `DELETE /fixed/A-1`, with no such route, answered 404 `Cannot
 DELETE /fixed/A-1`.
 
@@ -159,7 +160,7 @@ route declared first swallows a literal one: `GET /swapped/export` answered 200
 `{"ref":"export"}`; declared after it, `export` reached `all` and `A-1` still reached
 `one` (`routes-output.txt`, 5.4.2). Follow-up, wildcards and optional parts:
 `/f/splat/a/b` gave `["a","b"]`, and `/f/opt` gave `{"id":null}` (`paths-output.txt`).
-The fix is only the declaration order, nothing else there changed. Trade-off: order is
+Trade-off: order is
 explicit and costs nothing, but nothing warns, so a test per literal route is the guard.
 Failure mode: the wrong body with status 200, which the clinic reproduced as its second
 symptom (`clinic-output.txt`, 5.4.13).
@@ -184,13 +185,14 @@ body (`status-output.txt`). Trade-off: decorators first, passthrough next, the b
 a hang with no error, the clinic's third symptom (5.4.13).
 
 **5. How do you stream an export, and what if it fails halfway?** Return a
-`StreamableFile`; objects became NDJSON lines (`streaming-body-output.txt`, 5.4.5). A
-failure before the first chunk gave a normal 400; after it the status was already 200,
-the client read the first chunk, then the body failed, and the next request answered 200
-(`streamable-output.txt`). Follow-up, the abort: the source's `destroyed` went from
-`false` to `true` (`abort-output.txt`). Trade-off: an array needs every row in memory; a
-stream does not (said, not measured). Failure mode: a truncated body read as complete,
-so a client must check how the body ended.
+`StreamableFile` of strings (objects became NDJSON only as a bare generator,
+`streaming-body-output.txt`, 5.4.5). A failure before the first chunk gave a
+plain-text 400; after it the status was already 200, the client read the first chunk,
+then the body failed, and the next request answered 200 (`streamable-output.txt`).
+Follow-up, the abort: the source's `destroyed` went from `false` to `true`
+(`abort-output.txt`). Trade-off: an array needs every row in memory; a stream does
+not. Failure mode: a truncated body read as complete, so a client must check how the
+body ended.
 
 **6. What are the three shapes of an order, and why is one type a bug?** Wire, what the
 client sent; domain, what the rules use; stored, what the table holds. The run printed
@@ -207,14 +209,14 @@ body answered 400 `["ref: required","qty: must be 1 or more"]`, and the parsed v
 unknown keys dropped, replaced the input (`schema-pipe-output.txt`, 5.4.7). The silent
 break: the schema option with no pipe answered 201 with the bad body. Follow-up, the
 guard: a test that reads the binding metadata found `Bad.create parameter 0`
-(`bind-guard-output.txt`, 5.4.13). Trade-off: a pipe per parameter against a global pipe
+(`bind-guard-output.txt`, 5.4.7). Trade-off: a pipe per parameter against a global pipe
 (5.5) or middleware (5.2.5). Failure mode: `transform: false` kept the extra key as
 well.
 
 **8. Schema or class-validator?** A schema is a value that runs anywhere and gives its
 types by inference; class-validator reads decorators from a class and needs `transform`
 and `whitelist`: the default pipe kept `extra` in a plain object, `transform` made an
-instance, both dropped the key (`class-dto-output.txt`, 5.4.8). Follow-up,
+instance that kept it, `whitelist` dropped it (`class-dto-output.txt`, 5.4.8). Follow-up,
 `forbidNonWhitelisted` alone: a warning and 201. Trade-off: schemas reuse the Express
 ones and need no metadata; classes fit `PartialType`, where `qty` 0 answered 400
 (`mapped-output.txt`), at the cost of decorator metadata that `tsc` emits. Failure mode:
@@ -228,7 +230,7 @@ Follow-up, one error shape: `coded()` answered `INVALID_QUERY` with the message 
 must be 1 to 100` (`coded-pipe-output.txt`), where the pipe's own message is Nest's
 default. Trade-off: a Parse pipe for one typed value, a schema for a rule such as a
 range. Failure mode: reading "validated" as "in range"; `limit=1&limit=2` was 400 for
-the pipe, and the option `errorHttpStatusCode` made it 422.
+the pipe; the option `errorHttpStatusCode` gave 422 on its own route.
 
 **10. How do you stop a field leaking?** Never return the stored object itself: it
 answered 200 with `passwordHash`, the hand-mapped route `{"id":"u1","name":"Ana"}`
