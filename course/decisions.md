@@ -11644,3 +11644,5 @@ the 5.2 decisions D46-D82 apply; the planner's recommendation was taken on every
 - **D93** Lifecycle tests assert phases, not order within a phase (not a documented contract);
   Nest loads `reflect-metadata` itself (probe 01e), so lab entry points do not import it; no
   re-pin of the Nest set (D11 unused: `latest` is still 12.8.0 on 2026-12-30).
+
+- **D94** (2026-12-30, Section 5.3.1) The 5.3 builders are copies of the 5.2 ones with the 16 plan file names; `check-blocks.mjs` reads `examples/5.3` only for saved lines (plus chapter-state folders of 5.1 to 5.3 for earlier-lab copies), so a section that quotes a 5.2 output must add that root. The chapter version box is backed by `examples/5.3/probe-versions.sh`, which installs the Nest packages in a removed temp folder (the repository gets them in 5.3.3, D86). The scenario omits the plan's 'a test that swaps the store edits an import': Chapter 5.2's `createApp` already takes the repository as a parameter, so the claim would be false for the app the reader knows.
