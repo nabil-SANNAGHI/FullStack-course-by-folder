@@ -1,0 +1,5 @@
+200 https://nodejs.org/api/typescript.html
+200 https://nodejs.org/api/test.html
+200 https://www.typescriptlang.org/tsconfig/
+200 https://raw.githubusercontent.com/rbuckton/reflect-metadata/main/README.md
+200 https://raw.githubusercontent.com/nestjs/nest/master/Readme.md

@@ -1,6 +1,6 @@
 # Progress
 
-Next: Section 5.3.16 Summary, cheat sheet and key
+Next: Review Chapter 5.3
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-30 | 5.3.16 Summary, cheat sheet, further reading and answer key | book/05-express-nestjs/5.3.16-summary-answer-key.md (generated), examples/5.3/{key-template.md,probe-reading.sh,probe-reading-output.txt,probe-reading-output-run1.txt} | Built by `examples/5.3/build-key.mjs` from saved files only (no example re-run): nine quiz answers over the saved `quiz-output.txt`, six solutions (`@@code` plus `@@slice` of `exercises-output.txt`), ten interview notes (100 to 105 words by the D44 count) with an evidence block, summary, 16-line cheat sheet, checklist, obligations paid, further reading (five pages fetched, status 200 twice; ten docs.nestjs.com pages named as recalled), one `::: version` box. 1,436 prose words (target 1,400, hard stop 1,450). Chapter 5.3 prose 6,458 (cap 7,000; above the 6,400 warning). Gates: check-book, check-refs (0 broken), typecheck:examples, builders `--check` (5.1, 5.2, 5.3, keys), check-blocks, acme-orders typecheck, `npm test` 669, `test:nest` 34; strict pgrep prints nothing. D113 to D114. Chapter 5.3 drafted. Next: Review Chapter 5.3 |
 | 2026-12-30 | 5.3.15 Interview questions and quiz | book/05-express-nestjs/5.3.15-interview-quiz.md (generated), examples/5.3/{templates/5.3.15-interview-quiz.md,quiz/{quiz.mts,quiz-output.txt,quiz-output-run1.txt,probe-quiz.sh},quiz-answers.md} | Ten interview questions and nine quiz items; one program `quiz.mts` (run through run-nest-example), two runs identical, Node v26.14.0. Key must answer: quiz 1-9 (5.3.3, 5.3.5, 5.3.6, 5.3.7, 5.3.8, 5.3.8, 5.3.8, 5.3.9, 5.3.9) and interview 1-10 (5.3.2/5.3.4, 5.3.3/5.3.5, 5.3.3, 5.3.5, 5.3.6, 5.3.7, 5.3.8, 5.3.8, 5.3.9, 5.3.10), listed in examples/5.3/quiz-answers.md. 263 prose words (target 270, ceiling 292). D112. Next: 5.3.16 |
 | 2026-12-30 | 5.3.14 Exercises | book/05-express-nestjs/5.3.14-exercises.md (generated), examples/5.3/{templates/5.3.14-exercises.md,exercises/,solutions/,exercises-output.txt,exercises-output-run1.txt,exercises-repeat-output.txt,exercises-repeat-load-output.txt,exercise-mutants-output.txt,exercise-mutants-output-run1.txt,exercise-mutants-detail.txt,exercise-mutants-detail-run1.txt} | Node v26.14.0, Nest 12.8.0. Six exercises (tokens, notify, clock, scopes, hooks, cycle), each a starter plus a compiled check (`harness.mts`) and a solution in `examples/5.3/solutions/`; `run-all.sh` builds once, then every starter fails and every solution passes; two runs identical; `repeat.sh` 10 of 10 idle and under 4 CPU burners. Mutants (`probe-exercise-mutants.sh`, scratch copy, `tsc --noCheck`): 137 candidates, 14 skipped, 123 run: 97 killed by a check, 13 killed only by the type check, 1 hung (exit 124), 12 survived (111 of 123 = 90%, plan 85%), two identical runs, every survivor has a reason. D109 to D111. 140 prose words (target 140, ceiling 151). Gates: check-book, check-refs (forward refs only), typecheck:examples, builders `--check`, check-blocks, acme-orders typecheck, 669 tests then test:nest 34. Next: 5.3.15 |
 | 2026-12-30 | 5.3.13 Common mistakes and debugging clinic | book/05-express-nestjs/5.3.13-common-mistakes.md (generated), examples/5.3/{templates/5.3.13-common-mistakes.md,clinic.mts,clinic-clock.mts,clinic-output.txt,clinic-output-run1.txt,probe-clinic.sh}, examples/tsconfig.nest.json | 234 prose words (target 250, ceiling 270). One program `clinic.mts` runs five symptoms (a cannot-resolve in three causes plus the exported fix, b no `@Injectable()`, c class-typed cycle, d default `abortOnError` through a child process, e `get()` of a REQUEST provider) and `app.get(Clock, { strict: false })`; two runs identical (Node v26.14.0). Gates pass; acme-orders typecheck, 669 tests, test:nest 34. D108. |
@@ -854,7 +855,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 | --- | --- | --- |
 | 5.1 | Express Internals: Middleware, Routing & the Request Lifecycle | complete |
 | 5.2 | Express Error Handling, Validation & Project Structure | complete |
-| 5.3 | NestJS Architecture: Modules, Providers & Dependency Injection | in progress |
+| 5.3 | NestJS Architecture: Modules, Providers & Dependency Injection | drafted |
 | 5.4 | Controllers, DTOs & Validation with Standard Schema | not started |
 | 5.5 | The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters | not started |
 | 5.6 | Configuration, Request Context & Multi-Tenancy in NestJS | not started |
