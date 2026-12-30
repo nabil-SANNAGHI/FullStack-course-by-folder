@@ -1,0 +1,26 @@
+$ node scripts/run-nest-example.mjs examples/5.5/metadata.mts
+global guard reads Roles and Public
+  /shop/both tok-ana -> 200 both
+    get(handler)=["staff"]
+    get(class)=["shopper"]
+    override=["staff"]
+    merge=["staff","shopper"]
+  /shop/class-only tok-ana -> 403 {"message":"Forbidden resource","err...
+    get(handler)=undefined
+    get(class)=["shopper"]
+    override=["shopper"]
+    merge=["shopper"]
+  /orders/health - -> 200 ok
+  /orders/who tok-bo -> 200 caller bo
+  /orders/export tok-bo -> 403 {"message":"Forbidden resource","err...
+    get(handler)=["staff"]
+    get(class)=undefined
+    override=["staff"]
+    merge=["staff"]
+  /orders/export tok-ana -> 200 export
+    get(handler)=["staff"]
+    get(class)=undefined
+    override=["staff"]
+    merge=["staff"]
+@Staff with no guard registered
+  /bare - -> 200 served to anyone
