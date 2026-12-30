@@ -1,0 +1,7 @@
+$ node scripts/run-nest-example.mjs examples/5.4/streamable.mts
+ok -> 200 application/x-ndjson | - | len - | "{\"ref\":\"PO-1\"}\n{\"ref\":\"PO-2\"}\n"
+file -> 200 application/octet-stream | attachment; filename="a.txt" | len 5 | "hello"
+before -> 400 text/plain; charset=utf-8 | - | len 11 | "Bad Request"
+after -> 200 first chunk "{\"ref\":\"PO-1\"}\n"
+after -> body failed: TypeError
+next request -> 200
