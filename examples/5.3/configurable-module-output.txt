@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.3/configurable-module.mts
+statics: forRoot, forRootAsync
+forRoot keys: module, providers, global | global: true
+forRoot: sync
+forRootAsync: async
