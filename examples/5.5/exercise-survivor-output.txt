@@ -1,0 +1,3 @@
+$ node examples/5.5/exercises/survivor-probe.mjs
+inputs tried: 2293760
+inputs where the two expressions differ: 0

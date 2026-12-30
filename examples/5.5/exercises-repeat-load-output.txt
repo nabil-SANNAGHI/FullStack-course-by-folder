@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-public: 10 of 10 runs passed
+ex-order: 10 of 10 runs passed
+ex-envelope: 10 of 10 runs passed
+ex-refpipe: 10 of 10 runs passed
+ex-domain: 10 of 10 runs passed
+ex-deadline: 10 of 10 runs passed

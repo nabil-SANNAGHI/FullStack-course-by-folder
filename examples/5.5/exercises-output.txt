@@ -1,0 +1,95 @@
+$ bash examples/5.5/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/dist/5.5/exercises/ex-public/check-public.mjs
+FAIL an unmarked route without a token answers 401 UNAUTHENTICATED
+ok   a known Bearer token opens an unmarked route
+FAIL an unknown token, or one without `Bearer `, answers 401
+ok   @Public() on the class opens its routes without a token
+FAIL a method marked false overrides a public class
+FAIL @Public() on a method opens only that method
+FAIL: ex-public: fail closed with getAllAndOverride and a Bearer token
+exit 1
+$ node examples/dist/5.5/exercises/ex-order/check-order.mjs
+FAIL a request that passes: the order of all six
+FAIL a refusal by the controller guard: no interceptor, pipe or handler
+FAIL a pipe error: the interceptors see it, then the filter
+FAIL: ex-order: predict the order for a pass, a refusal and a pipe error
+exit 1
+$ node examples/dist/5.5/exercises/ex-envelope/check-envelope.mjs
+FAIL Envelope wraps the handler's value in { data }
+FAIL x-cache-only: 1 answers { stale: true }, unwrapped
+FAIL a stale answer never calls the handler
+FAIL another header value lets the request through
+FAIL: ex-envelope: map to { data }, and answer without calling handle()
+exit 1
+$ node examples/dist/5.5/exercises/ex-refpipe/check-refpipe.mjs
+ok   a good ref passes through
+FAIL the pipe trims and upper-cases (%20po-7 becomes PO-7)
+FAIL six digits pass, seven answer 400 INVALID_REF
+FAIL a wrong shape answers 400 INVALID_REF
+FAIL a value that is not a string throws a BadRequestException
+FAIL: ex-refpipe: a PipeTransform with a coded 400
+exit 1
+$ node examples/dist/5.5/exercises/ex-domain/check-domain.mjs
+FAIL OutOfStock answers 409 with the code only
+ok   the answer leaks neither the sku nor the message
+FAIL an HttpException keeps its own answer (404)
+ok   an unknown error is still a 500 and leaks nothing
+FAIL: ex-domain: @Catch(OutOfStock) answering 409 without the message
+exit 1
+$ node examples/dist/5.5/exercises/ex-deadline/check-deadline.mjs
+FAIL a slow handler answers 503 with the code TIMEOUT
+FAIL the handler had not finished at the 503, and finished late
+FAIL a 60 ms handler is cut too (503)
+ok   a fast handler answers 200 with its own body
+ok   another error passes through (404, not 503)
+FAIL: ex-deadline: timeout(30), TimeoutError to 503, then watch the late finish
+exit 1
+=== solutions
+$ node examples/dist/5.5/exercises/ex-public/check-public.mjs
+ok   an unmarked route without a token answers 401 UNAUTHENTICATED
+ok   a known Bearer token opens an unmarked route
+ok   an unknown token, or one without `Bearer `, answers 401
+ok   @Public() on the class opens its routes without a token
+ok   a method marked false overrides a public class
+ok   @Public() on a method opens only that method
+PASS: the guard fails closed; the method mark wins over the class mark
+exit 0
+$ node examples/dist/5.5/exercises/ex-order/check-order.mjs
+ok   a request that passes: the order of all six
+ok   a refusal by the controller guard: no interceptor, pipe or handler
+ok   a pipe error: the interceptors see it, then the filter
+PASS: three predictions equal three recordings of the real app
+exit 0
+$ node examples/dist/5.5/exercises/ex-envelope/check-envelope.mjs
+ok   Envelope wraps the handler's value in { data }
+ok   x-cache-only: 1 answers { stale: true }, unwrapped
+ok   a stale answer never calls the handler
+ok   another header value lets the request through
+PASS: the envelope wraps; the stale answer short-circuits before the handler
+exit 0
+$ node examples/dist/5.5/exercises/ex-refpipe/check-refpipe.mjs
+ok   a good ref passes through
+ok   the pipe trims and upper-cases (%20po-7 becomes PO-7)
+ok   six digits pass, seven answer 400 INVALID_REF
+ok   a wrong shape answers 400 INVALID_REF
+ok   a value that is not a string throws a BadRequestException
+PASS: the pipe normalises a ref and refuses the rest with INVALID_REF
+exit 0
+$ node examples/dist/5.5/exercises/ex-domain/check-domain.mjs
+ok   OutOfStock answers 409 with the code only
+ok   the answer leaks neither the sku nor the message
+ok   an HttpException keeps its own answer (404)
+ok   an unknown error is still a 500 and leaks nothing
+PASS: the filter maps one domain error to 409 and leaves the rest alone
+exit 0
+$ node examples/dist/5.5/exercises/ex-deadline/check-deadline.mjs
+ok   a slow handler answers 503 with the code TIMEOUT
+ok   the handler had not finished at the 503, and finished late
+ok   a 60 ms handler is cut too (503)
+ok   a fast handler answers 200 with its own body
+ok   another error passes through (404, not 503)
+PASS: 503 TIMEOUT at 30 ms; the handler finished late; other errors pass
+exit 0
+children left alive: 0
