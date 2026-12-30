@@ -1,0 +1,26 @@
+$ node scripts/run-nest-example.mjs examples/5.5/pipes.mts
+POST /spy/o-1?q=1 -> 201
+  ok
+  4 of 6 parameters piped:
+  custom keys=metatype,type,data,schema
+  param(id) keys=metatype,type,data,schema
+  query(q) keys=metatype,type,data,schema
+  body keys=metatype,type,data,schema
+GET /boom?v=plain -> 500
+  {"statusCode":500,"message":"Internal server error"}
+GET /boom?v=http -> 400
+  {"message":"bad v","error":"Bad Request","statusCode":400}
+GET /boom?v=fine -> 200
+  fine
+GET /boom/gone?v=1 -> 200
+  handler got undefined
+POST /orders -> 201
+  {"body":{"ref":"A"},"verb":"POST"}
+POST /orders -> 400
+  {"error":{"code":"INVALID_ORDER","message":"ref is required"}}
+GET /orders?limit=abc -> 400
+  {"error":{"code":"INVALID_QUERY","message":"limit is 1 or more"}}
+GET /orders/o-7 -> 200
+  o-7
+GET /orders/x -> 400
+  {"error":{"code":"INVALID_PARAM","message":"id looks like o-1"}}
