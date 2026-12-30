@@ -1,0 +1,10 @@
+$ node examples/5.2/quiz/quiz.mts
+1 four boom
+2 500
+3 404
+4 ["1","2"]
+5 16
+6 number
+7 without 200, with 404
+8 404
+9 loose 404,200; strict ERR_HTTP_HEADERS_SENT
