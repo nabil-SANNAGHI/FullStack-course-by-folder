@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.4/import-type.mts
+design:paramtypes, value import: ["ThingDto"]
+design:paramtypes, type import:  ["Function"]
+value import -> 400 ["name must be a string","qty must not be less than 1"]
+type import -> 201 {"b":{"name":1,"qty":0}}

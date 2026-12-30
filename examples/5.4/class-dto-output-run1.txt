@@ -1,0 +1,12 @@
+$ node scripts/run-nest-example.mjs examples/5.4/class-dto.mts
+WARN The "forbidNonWhitelisted" option has no effect without "whitelist: true"
+bad body            -> 400
+    ref must be longer than or equal to 1 characters
+    qty must not be less than 1
+default pipe        -> 201 {"instance":false,"keys":["ref","qty","extra"]}
+transform           -> 201 {"instance":true,"keys":["ref","qty","extra"]}
+transform+whitelist -> 201 {"instance":true,"keys":["ref","qty"]}
+forbid+whitelist    -> 400
+    property extra should not exist
+forbid only         -> 201 {"instance":false,"keys":["ref","qty","extra"]}
+query limit=5       -> 200 {"limit":5,"type":"number"}
