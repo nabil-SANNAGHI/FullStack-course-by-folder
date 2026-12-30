@@ -5,7 +5,7 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true
   },
-  "include": ["5.3/**/*.mts", "5.4/**/*.mts"],
+  "include": ["5.3/**/*.mts", "5.4/**/*.mts", "5.5/**/*.mts"],
   "exclude": ["*/broken/**", "*/configs/**", "5.3/lab-b-differences.mts",
     "5.4/lab-b-differences.mts"]
 }

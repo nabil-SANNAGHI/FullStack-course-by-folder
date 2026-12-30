@@ -2,7 +2,7 @@
 // file: scripts/typecheck-examples.mjs
 // Type-checks examples/ with three configs: tsconfig.json (Node .mts examples),
 // tsconfig.react.json (React examples in examples/2.*) and tsconfig.nest.json (Nest
-// examples with decorators, examples/5.3 and 5.4). A config with no matching
+// examples with decorators, examples/5.3 to 5.5). A config with no matching
 // files yet is skipped, so the command passes on a fresh checkout.
 import { spawnSync } from "node:child_process";
 import { globSync } from "node:fs";
@@ -10,7 +10,7 @@ import { globSync } from "node:fs";
 const configs = [
   { file: "examples/tsconfig.json", pattern: "examples/!(2.*)/**/*.mts" },
   { file: "examples/tsconfig.react.json", pattern: "examples/2.*/**/*.{mts,ts,tsx}" },
-  { file: "examples/tsconfig.nest.json", pattern: "examples/{5.3,5.4}/**/*.mts" },
+  { file: "examples/tsconfig.nest.json", pattern: "examples/{5.3,5.4,5.5}/**/*.mts" },
 ];
 
 let failed = false;
