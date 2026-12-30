@@ -1,0 +1,13 @@
+$ node dist/04-sqlite-mapping.mjs
+PRAGMA foreign_keys (default)        {"foreign_keys":1}
+seq of first put                     1
+seq of PO-2                          2
+seq after update of PO-1 (kept)      1
+same ref, other tenant               4
+mapped order                         {"ref":"PO-1","tenantId":"t1","currency":"GBP","lines":[{"sku":"S-1","quantity":2,"unitPrice":"9.99"}]}
+orphan line (foreign key off)        "Error: FOREIGN KEY constraint failed"
+deepEqual(row, plain)                "Expected values to be strictly deep-equal:"
+deepEqual({ ...row }, plain)         "passes"
+concatenated, hostile tenant         ["PO-1","PO-2","PO-1"]
+bound, hostile tenant                []
+exit 0

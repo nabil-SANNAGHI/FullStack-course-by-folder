@@ -1,0 +1,66 @@
+// file: acme-orders/api-nest/test/sqlite-adapter.test.mts
+// What only the SQL adapter has: the row mapping, the driver's errors kept inside, a
+// tenant id that is bound and never joined into the text, and a real rollback.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { DatabaseSync } from "node:sqlite";
+import { AppError } from "acme-orders";
+import { toLineRows, toOrder } from "../src/data/order-rows.mts";
+import { createSqliteAdapter } from "../src/data/sqlite-adapter.mts";
+import { order } from "./helpers.mts";
+
+function open(tenant: () => string) {
+  const db = new DatabaseSync(":memory:");
+  return { db, repository: createSqliteAdapter({ db, tenant }) };
+}
+const long = (n: number) => "R".repeat(n); // the table allows a ref of 1 to 64 characters
+
+test("rows map to the domain object and back, with plain values", () => {
+  const head = Object.assign(Object.create(null), {
+    seq: 7, ref: "PO-1", supplier_tenant: "t1", currency: "EUR",
+  }) as Record<string, unknown>;
+  const lineRow = Object.assign(Object.create(null), {
+    sku: "MUG", quantity: 2, unit_price: "9.50",
+  }) as Record<string, unknown>;
+  const mapped = toOrder(head, [lineRow]);
+  assert.deepEqual(mapped, { ref: "PO-1", tenantId: "t1", currency: "EUR",
+    lines: [{ sku: "MUG", quantity: 2, unitPrice: "9.50" }] });
+  assert.deepEqual(toLineRows(7, mapped), [[7, 1, "MUG", 2, "9.50"]]);
+});
+
+test("a broken storage rule is INVALID_INPUT with fixed text, the driver's error is its cause",
+  async () => {
+    const { repository } = open(() => "t-a");
+    const error = await repository.put(order(long(65))).catch((e: unknown) => e);
+    assert.ok(error instanceof AppError);
+    assert.deepEqual([error.code, error.message], ["INVALID_INPUT", "the order breaks a storage rule"]);
+    assert.match(String((error.cause as Error).message), /CHECK constraint failed/);
+    assert.doesNotMatch(error.message, /CHECK|orders|ref/);
+  });
+
+test("any other driver failure is SAVE_FAILED, and the cause keeps the driver's code", async () => {
+  const { db, repository } = open(() => "t-a");
+  db.close();
+  const error = await repository.put(order("PO-1")).catch((e: unknown) => e);
+  assert.ok(error instanceof AppError);
+  assert.equal(error.code, "SAVE_FAILED");
+  assert.equal((error.cause as { code?: string }).code, "ERR_INVALID_STATE");
+});
+
+test("a tenant id is bound, never joined into the SQL text", async () => {
+  let id = "t-a";
+  const { repository } = open(() => id);
+  await repository.put(order("PO-1"));
+  id = "x' OR '1'='1";
+  assert.equal(await repository.get("PO-1"), undefined);
+  assert.deepEqual((await repository.list(0, 10)).items, []);
+});
+
+test("a database rule that fails the second order rolls back the first", async () => {
+  const { db, repository } = open(() => "t-a");
+  // the Zod schema accepts both; only the CHECK on the ref length refuses the second
+  await assert.rejects(repository.putAll([order("A"), order(long(65))]),
+    { code: "INVALID_INPUT" });
+  assert.equal(await repository.get("A"), undefined);
+  assert.equal(db.isTransaction, false);
+});

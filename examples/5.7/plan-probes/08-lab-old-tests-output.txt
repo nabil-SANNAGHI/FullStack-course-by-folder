@@ -1,0 +1,82 @@
+typecheck api-nest: 3 lines of errors
+api-nest/test/app-module.test.mts(9,30): error TS2307: Cannot find module '../src/tenant/tenant-orders.mts' or its corresponding type declarations.
+api-nest/test/orders-service.test.mts(99,40): error TS2339: Property 'ref' does not exist on type 'Promise<{ ref: string; tenantId: string; currency: string; lines: readonly { sku: string; quantity: number; unitPrice: string; }[]; } | undefined>'.
+api-nest/test/tenant-isolation.test.mts(18,30): error TS2307: Cannot find module '../src/tenant/tenant-orders.mts' or its corresponding type declarations.
+all Nest tests:
+ℹ tests 115 ℹ pass 69 ℹ fail 46 ℹ skipped 0 
+✖ CONFIG is the core namespace: the same frozen object
+✖ ConfigService does not fall back on process.env
+✖ ConfigService reads a namespace by path; defaults hold
+✖ GET :ref answers the stored order
+✖ MethodNotAllowed is 405 and the filter sets Allow
+✖ POST stores the order: 201, Location and { ref }
+✖ Scope.REQUEST knows the tenant and rebuilds what is above it
+✖ a .env file in the working directory is never read
+✖ a @Public() class opens its routes; any other route needs a token
+✖ a bad value is a ConfigError at compile(); limits are exact
+✖ a bare 401 or 403 gets its own code, not BAD_REQUEST
+✖ a bare 405 or 5xx gets the code of its class; 499 is still 4xx
+✖ a borrowed store never touches the disk
+✖ a handler past the deadline is answered 503 TIMEOUT
+✖ a header that agrees is allowed; one that disagrees is 403 TENANT_MISMATCH
+✖ a key the schema does not know is stripped
+✖ a plain Error is 500 INTERNAL with no message; the log has it
+✖ a principal whose tenant is not in the registry is 403 TENANT_DISABLED
+✖ a public route has no tenant and takes the default deadline
+✖ a public route has no tenant: current() fails closed, 500 INTERNAL
+✖ a ref with a slash is encoded in Location and found again
+✖ a request meets the six elements in the order of Section 5.5.2
+✖ a shopper on a staff route is 403; the method's roles win
+✖ a store that fails propagates its error and nothing is logged
+✖ a tenant's own deadline beats the default; the others get it
+✖ a validated order is stored and found
+✖ an HttpException keeps its status; the code is its own or a default
+✖ an invalid body is 400 INVALID_ORDER and nothing is stored
+✖ an invalid query is 400 INVALID_QUERY
+✖ an unknown ref is 404 NOT_FOUND
+✖ api-nest/dist/api-nest/test/app-module.test.mjs
+✖ api-nest/dist/api-nest/test/tenant-isolation.test.mjs
+✖ exportLines streams the log, one JSON line per put
+✖ failing tests:
+✖ find of an unknown ref is undefined
+✖ list pages the log by cursor and the last page has no next
+✖ list: the default limit is 20 and the cursor gives the rest
+✖ no header, another scheme and an unknown token are one 401
+✖ one order placed row per placed order, with the ref
+✖ the filter logs the tenant of a refused request that got past the principal
+✖ the guard puts the session on the request; @Principal() reads it
+✖ the limit: the handler still finishes after the 503
+✖ the logging row carries the handler's name and a duration
+✖ the same enhancers with the default scope do not boot
+✖ the tenant is the principal's, read in the handler through the context
+✖ two apps, two configurations; process.env is unchanged
+✖ what Nest wrapped is read from its cause
+tests per file:
+  app-exception-filter 6
+  app-module 1
+  bearer-guard 4
+  binding 3
+  config-module 6
+  contract-pipe 2
+  contract 30
+  core-module 4
+  host-settings 5
+  interceptors 3
+  lifecycle 3
+  nest-host 7
+  orders-controller 8
+  orders-service 7
+  pipeline-order 1
+  request-id 1
+  scoped-variant 2
+  scopes 3
+  serve-nest 3
+  store-exports 2
+  store-module 4
+  tenant-guard 7
+  tenant-isolation 1
+  tenant-settings 2
+shared suite against the Part 04 server and the Express app (unchanged counts):
+ℹ tests 21 ℹ pass 21 ℹ fail 0 ℹ skipped 0 
+ℹ tests 24 ℹ pass 24 ℹ fail 0 ℹ skipped 0 
+leftover processes (must print nothing):

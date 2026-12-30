@@ -1,0 +1,12 @@
+ℹ tests 30 ℹ pass 29 ℹ fail 1 
+✖ Nest app: a failing store is 500 INTERNAL with no message
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/orders/PO-1'
+  - null
+  
+      at TestContext.<anonymous> (
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+leftover processes (must print nothing):

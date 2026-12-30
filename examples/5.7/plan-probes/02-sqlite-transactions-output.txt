@@ -1,0 +1,17 @@
+$ node dist/02-sqlite-transactions.mjs
+isTransaction after BEGIN                true
+after ROLLBACK                           [false,[]]
+after COMMIT                             [false,["a"]]
+COMMIT with no transaction               ERR_SQLITE_ERROR | cannot commit - no transaction is active
+nested BEGIN                             ERR_SQLITE_ERROR | cannot start a transaction within a transaction
+batch without transaction                ERR_SQLITE_ERROR | CHECK constraint failed: total >= 0
+  rows left                              ["x"]
+batch inside a transaction               ERR_SQLITE_ERROR | CHECK constraint failed: total >= 0
+  isTransaction after the error          true
+  rows left                              []
+B sees its own write                     ["a1","b1"]
+rows after A rolled back (B lost)        []
+B's own BEGIN while A is open            ERR_SQLITE_ERROR | cannot start a transaction within a transaction
+20 units: ok / failed                    [15,5]
+rows: all-or-nothing per unit            [30,15]
+exit 0

@@ -1,0 +1,105 @@
+// P2: transactions on one node:sqlite connection — BEGIN/COMMIT/ROLLBACK, a failing
+// batch with and without a transaction, and a transaction held across an await.
+import { DatabaseSync } from "node:sqlite";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(40)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const first = (e: unknown): string =>
+  e instanceof Error ? `${(e as { code?: string }).code} | ${e.message}` : String(e);
+
+function fresh(): DatabaseSync {
+  const db = new DatabaseSync(":memory:");
+  db.exec(`CREATE TABLE o (ref TEXT PRIMARY KEY, total INTEGER NOT NULL CHECK (total >= 0)) STRICT`);
+  return db;
+}
+const refs = (db: DatabaseSync): string[] =>
+  db.prepare("SELECT ref FROM o ORDER BY ref").all().map((r) => String(r["ref"]));
+
+// 1. begin, write, commit and rollback
+{
+  const db = fresh();
+  db.exec("BEGIN");
+  show("isTransaction after BEGIN", db.isTransaction);
+  db.prepare("INSERT INTO o VALUES (?, ?)").run("a", 1);
+  db.exec("ROLLBACK");
+  show("after ROLLBACK", [db.isTransaction, refs(db)]);
+  db.exec("BEGIN");
+  db.prepare("INSERT INTO o VALUES (?, ?)").run("a", 1);
+  db.exec("COMMIT");
+  show("after COMMIT", [db.isTransaction, refs(db)]);
+  try { db.exec("COMMIT"); } catch (e) { show("COMMIT with no transaction", first(e)); }
+  db.exec("BEGIN");
+  try { db.exec("BEGIN"); } catch (e) { show("nested BEGIN", first(e)); }
+  db.exec("ROLLBACK");
+}
+
+// 2. a batch whose second write fails: with and without a transaction
+{
+  const batch = (db: DatabaseSync): void => {
+    const put = db.prepare("INSERT INTO o VALUES (?, ?)");
+    put.run("x", 1);
+    put.run("y", -1); // CHECK fails
+  };
+  const plain = fresh();
+  try { batch(plain); } catch (e) { show("batch without transaction", first(e)); }
+  show("  rows left", refs(plain));
+  const wrapped = fresh();
+  wrapped.exec("BEGIN");
+  try { batch(wrapped); wrapped.exec("COMMIT"); } catch (e) {
+    show("batch inside a transaction", first(e));
+    show("  isTransaction after the error", wrapped.isTransaction);
+    wrapped.exec("ROLLBACK");
+  }
+  show("  rows left", refs(wrapped));
+}
+
+// 3. a transaction held across an await: another request writes inside it
+{
+  const db = fresh();
+  const put = db.prepare("INSERT INTO o VALUES (?, ?)");
+  async function requestA(): Promise<void> {
+    db.exec("BEGIN");
+    try {
+      put.run("a1", 1);
+      await sleep(20); // the handler awaits something
+      throw new Error("handler failed");
+    } catch {
+      db.exec("ROLLBACK");
+    }
+  }
+  async function requestB(): Promise<void> {
+    await sleep(5);
+    put.run("b1", 1); // autocommit was assumed; it runs inside A's transaction
+    show("B sees its own write", refs(db));
+  }
+  await Promise.all([requestA(), requestB()]);
+  show("rows after A rolled back (B lost)", refs(db));
+
+  // a second BEGIN from B while A is open
+  const db2 = fresh();
+  async function a(): Promise<void> { db2.exec("BEGIN"); await sleep(20); db2.exec("COMMIT"); }
+  async function b(): Promise<string> {
+    await sleep(5);
+    try { db2.exec("BEGIN"); return "ok"; } catch (e) { return first(e); }
+  }
+  const [, result] = await Promise.all([a(), b()]);
+  show("B's own BEGIN while A is open", result);
+}
+
+// 4. a synchronous unit (BEGIN .. COMMIT in one tick) cannot be interleaved
+{
+  const db = fresh();
+  const put = db.prepare("INSERT INTO o VALUES (?, ?)");
+  const commit = (rows: [string, number][]): void => {
+    db.exec("BEGIN");
+    try { for (const r of rows) put.run(...r); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; }
+  };
+  const jobs = Array.from({ length: 20 }, async (_, i) => {
+    await sleep(i % 3);
+    try { commit([[`ok-${i}`, 1], [`n-${i}`, i % 4 === 0 ? -1 : 1]]); return "ok"; } catch { return "failed"; }
+  });
+  const results = await Promise.all(jobs);
+  show("20 units: ok / failed", [results.filter((r) => r === "ok").length, results.filter((r) => r === "failed").length]);
+  show("rows: all-or-nothing per unit", [refs(db).length, refs(db).filter((r) => r.startsWith("ok-")).length]);
+}

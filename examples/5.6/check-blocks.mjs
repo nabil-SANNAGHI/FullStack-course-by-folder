@@ -25,7 +25,7 @@ const dir = "book/05-express-nestjs";
 // The last commit of this chapter, or null while the chapter is open. A closed section
 // must not print an acme-orders file that a later chapter changed: the printed lines
 // must be the file as it was at this commit, or a chapter-state copy (Chapter 5.5 F-1).
-const closedAt = null;
+const closedAt = "cbe29a5";
 const oldCache = new Map();
 function atClose(path) {
   if (!oldCache.has(path)) {

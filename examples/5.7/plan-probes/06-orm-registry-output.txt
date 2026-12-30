@@ -1,0 +1,64 @@
+== @nestjs/typeorm
+version = '12.0.4'
+time.modified = '2026-12-22T13:10:32.851Z'
+peerDependencies = {
+  rxjs: '^7.2.0',
+  typeorm: '^0.3.0 || ^1.0.0-dev',
+  '@nestjs/core': '^10.0.0 || ^11.0.0 || ^12.0.0',
+  '@nestjs/common': '^10.0.0 || ^11.0.0 || ^12.0.0',
+  'reflect-metadata': '^0.1.13 || ^0.2.0'
+}
+== typeorm
+version = '1.1.4'
+time.modified = '2026-12-30T02:13:57.975Z'
+== @nestjs/mongoose
+version = '12.0.3'
+time.modified = '2026-12-22T13:10:48.097Z'
+peerDependencies = {
+  rxjs: '^7.0.0',
+  mongoose: '^7.0.0 || ^8.0.0 || ^9.0.0',
+  '@nestjs/core': '^11.0.0 || ^12.0.0',
+  '@nestjs/common': '^11.0.0 || ^12.0.0'
+}
+== mongoose
+version = '9.14.2'
+time.modified = '2026-12-30T16:06:29.845Z'
+== prisma
+version = '8.0.1'
+time.modified = '2026-12-27T06:44:54.308Z'
+engines.node = '^22.18.0 || ^24.11.0 || >=26.0.0'
+== @prisma/client
+version = '7.10.1'
+time.modified = '2026-12-27T06:46:09.009Z'
+peerDependencies = { prisma: '*', typescript: '>=5.4.0' }
+== prisma dist-tags (latest, prev)
+"prev":"7.10.1"
+"latest":"8.0.1"
+== @prisma/client dist-tags (latest)
+"latest":"7.10.1"
+== @prisma/client@8.0.1 exists?
+E404
+== drizzle-orm
+version = '0.45.4'
+time.modified = '2026-12-12T03:20:01.768Z'
+== @nestjs/typeorm 12.0.4: static methods of TypeOrmModule
+static forRoot
+static forFeature
+static forRootAsync
+== @nestjs/typeorm 12.0.4: exported helpers
+export declare const InjectRepository
+export declare const InjectDataSource
+export declare function getRepositoryToken
+export declare function getDataSourceToken
+== @nestjs/mongoose 12.0.3: static methods of MongooseModule
+static forRoot
+static forRootAsync
+static forFeature
+static forFeatureAsync
+== @nestjs/mongoose 12.0.3: decorators
+export declare const InjectModel
+export declare const InjectConnection
+== drizzle-orm 0.45.4: export paths that name a SQLite driver
+./better-sqlite3 ./bun-sqlite ./durable-sqlite ./expo-sqlite ./libsql ./op-sqlite ./sqlite-proxy
+== drizzle-orm 0.45.4: a node-sqlite export?
+false

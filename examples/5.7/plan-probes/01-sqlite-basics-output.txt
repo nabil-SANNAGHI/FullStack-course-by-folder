@@ -1,0 +1,31 @@
+$ node dist/01-sqlite-basics.mjs
+exports                            ["Database","DatabaseSync","Session","Statement","StatementSync","backup","constants","default"]
+Database === DatabaseSync          true
+Statement === StatementSync        true
+process.versions.sqlite            3.54.1
+isOpen / isTransaction             [true,false]
+location()                         null
+run() result                       {"changes":1,"lastInsertRowid":1}
+run() lastInsertRowid typeof       number
+get() row                          {"seq":1,"name":"a","n":1}
+row prototype is null              true
+get() missing                      undefined
+all()                              [{"name":"a"},{"name":"b"}]
+named :who with { who }            {"name":"b"}
+named :who with { ':who' }         {"name":"b"}
+undefined bound                    undefined
+boolean bound                      {"changes":1,"lastInsertRowid":3}
+object bound                       TypeError | ERR_INVALID_ARG_TYPE | Provided value cannot be bound to SQLite parameter 2.
+too few parameters                 undefined
+unknown named parameter            Error | ERR_INVALID_STATE | Unknown named parameter 'nope'
+big integer, default               RangeError | ERR_OUT_OF_RANGE | Value is too large to be represented as a JavaScript number: 9007199254740993
+big integer, setReadBigInts        9007199254740993
+typeof INTEGER 1 in a row          number
+boolean round trip                 {"n":1}
+iterate()                          [{"name":"a"},{"name":"b"},{"name":"c"}]
+two :memory: are separate          Error | ERR_SQLITE_ERROR | no such table: t
+isOpen after close                 false
+prepare after close                Error | ERR_INVALID_STATE | database is not open
+close twice                        Error | ERR_INVALID_STATE | database is not open
+warnings emitted                   none
+exit 0

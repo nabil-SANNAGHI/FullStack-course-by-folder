@@ -1,0 +1,86 @@
+// file: acme-orders/api-nest/test/transactional.test.mts
+// @Transactional() and the interceptor, through HTTP: a unit around a handler, rolled back
+// when the handler fails, and kept outside the timeout so a late write is not stored.
+import "reflect-metadata";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { setTimeout } from "node:timers/promises";
+import { Controller, Inject, Post } from "@nestjs/common";
+import { Transactional } from "../src/data/transactional.mts";
+import type { OrderRepository } from "../src/data/order-repository.mts";
+import { ORDER_REPOSITORY } from "../src/tokens.mts";
+import { order } from "./helpers.mts";
+import { startData } from "./data-helpers.mts";
+import { bearer } from "./pipeline-helpers.mts";
+
+const limit = { timeout: 30_000 };
+const gate: { wait: Promise<void>; open: () => void } = (() => {
+  let open: () => void = () => undefined;
+  const wait = new Promise<void>((r) => { open = r; });
+  return { wait, open };
+})();
+const finished: { done: Promise<unknown>; end: (v: unknown) => void } = (() => {
+  let end: (v: unknown) => void = () => undefined;
+  const done = new Promise<unknown>((r) => { end = r; });
+  return { done, end };
+})();
+
+@Controller("units")
+class Units {
+  readonly repository: OrderRepository;
+  constructor(@Inject(ORDER_REPOSITORY) repository: OrderRepository) {
+    this.repository = repository;
+  }
+  @Post("ok") @Transactional()
+  async ok(): Promise<{ stored: boolean }> {
+    await this.repository.put(order("A"));
+    await this.repository.put(order("B"));
+    return { stored: (await this.repository.get("B")) !== undefined };
+  }
+  @Post("fail") @Transactional()
+  async fail(): Promise<never> {
+    await this.repository.put(order("F"));
+    throw new Error("the handler failed after its write");
+  }
+  @Post("slow") @Transactional()
+  async slow(): Promise<void> {
+    await this.repository.put(order("S"));
+    await gate.wait; // the client has its 503 by now
+    try { await this.repository.put(order("LATE")); } catch (error) { finished.end(error); }
+  }
+  @Post("plain")
+  async plain(): Promise<void> {
+    await this.repository.put(order("P"));
+    throw new Error("no unit: the write was already made");
+  }
+}
+
+const post = (base: string, path: string) => fetch(`${base}/units/${path}`, { method: "POST", headers: bearer });
+const ref = (m: { moduleRef: { get: <T>(t: symbol) => T } }) => m.moduleRef.get<OrderRepository>(ORDER_REPOSITORY);
+
+test("both writes of a handler are stored when it succeeds", limit, async (t) => {
+  const app = await startData(t, [Units]);
+  const res = await post(app.base, "ok");
+  assert.deepEqual([res.status, await res.json()], [201, { stored: true }]);
+});
+
+test("a handler that throws after a write leaves nothing, a plain one leaves its write", limit,
+  async (t) => {
+    const app = await startData(t, [Units]);
+    assert.equal((await post(app.base, "fail")).status, 500);
+    assert.equal((await post(app.base, "plain")).status, 500);
+    const seen = await fetch(`${app.base}/orders`, { headers: bearer });
+    assert.ok(ref(app) !== undefined);
+    assert.deepEqual(((await seen.json()) as { items: { ref: string }[] }).items.map((o) => o.ref), ["P"]);
+  });
+
+test("a handler that outlives its 503 cannot store its late write", limit, async (t) => {
+  const app = await startData(t, [Units], { deadlineMs: 50 });
+  assert.equal((await post(app.base, "slow")).status, 503);
+  gate.open();
+  // a wrong implementation would store the write and never reject: do not wait for ever
+  const outcome = await Promise.race([finished.done, setTimeout(2_000, "late write accepted")]);
+  assert.equal((outcome as Error).name, "UnitEndedError");
+  const seen = await fetch(`${app.base}/orders`, { headers: bearer });
+  assert.deepEqual(((await seen.json()) as { items: unknown[] }).items, []);
+});

@@ -814,6 +814,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.6.15 Interview questions and quiz (interview) -> 5.6.15-interview-quiz.md
   - 5.6.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.6.16-summary-answer-key.md
 - 5.7 Data Access in NestJS
+  - 5.7.1 Why this matters, objectives and prerequisites -> 5.7.01-why-this-matters.md
+  - 5.7.2 The repository and the port (core) -> 5.7.02-repository-port.md
+  - 5.7.3 Adapters, tokens and `DataModule.register` (core) -> 5.7.03-adapters-tokens.md
+  - 5.7.4 The file adapter (core) -> 5.7.04-file-adapter.md
+  - 5.7.5 A SQL adapter with `node:sqlite` (core) -> 5.7.05-sqlite-adapter.md
+  - 5.7.6 The in-memory fake and the adapter contract suite (core) -> 5.7.06-fake-contract-suite.md
+  - 5.7.7 Mapping rows to domain objects (core) -> 5.7.07-mapping-rows.md
+  - 5.7.8 The transaction boundary and the unit of work (core) -> 5.7.08-unit-of-work.md
+  - 5.7.9 Error mapping from a driver (core) -> 5.7.09-error-mapping.md
+  - 5.7.10 ORMs in Nest, compared (core) -> 5.7.10-orms-compared.md
+  - 5.7.11 Guided lab A: the port, three adapters and the contract suite (guided lab) -> 5.7.11-lab-port-adapters.md
+  - 5.7.12 Guided lab B: the unit of work, the interceptor and the mutants (guided lab) -> 5.7.12-lab-unit-mutants.md
+  - 5.7.13 Common mistakes and debugging clinic (debugging clinic) -> 5.7.13-common-mistakes.md
+  - 5.7.14 Exercises (exercises) -> 5.7.14-exercises.md
+  - 5.7.15 Interview questions and quiz (interview) -> 5.7.15-interview-quiz.md
+  - 5.7.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.7.16-summary-answer-key.md
 - 5.8 Background Jobs, Scheduling & Queues
 - 5.9 Microservices & Transports
 - 5.10 NestJS in Production: Observability, Performance & Upgrades
