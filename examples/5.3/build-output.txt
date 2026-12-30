@@ -1,0 +1,12 @@
+$ npx tsc -p examples/tsconfig.nest.build.json
+exit 0
+$ grep -n "paramtypes.*Greeting" examples/dist/5.3/hello-app.mjs
+38:    __metadata("design:paramtypes", [GreetingService])
+$ npx tsc -p examples/tsconfig.nest.build.json --noCheck
+exit 0
+$ npx tsc -p examples/5.3/configs/tsconfig.no-rootdir.json
+error TS5011: The common source directory of 'tsconfig.no-rootdir.json' is '..'.
+$ npx tsc -p examples/5.3/configs/tsconfig.standard.json
+error TS1241
+The runtime will invoke the decorator with 2 arguments, but the decorator expects 3.
+error TS1270

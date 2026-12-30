@@ -41,6 +41,8 @@ other resource and then pass senior-level interviews.
 - scripts/check-book.mjs: format checks; must pass before every commit.
 - scripts/word-count.mjs: prose and code words per chapter vs 5,500-7,000.
 - scripts/check-refs.mjs: every Section/Chapter/Figure reference resolves.
+- scripts/run-nest-example.mjs: compiles a Nest example (decorators) with tsc and runs it
+  (`node scripts/run-nest-example.mjs examples/5.3/<file>.mts`).
 - scripts/build-pdf.sh: builds build/book.pdf with Pandoc (BOOK_DIR for one Part).
 - scripts/build-pdf-html.mjs: same PDF without LaTeX (Pandoc HTML + headless Chrome).
 - GUIDE.md: reader's guide: setup, building the PDF, running examples and acme-orders.

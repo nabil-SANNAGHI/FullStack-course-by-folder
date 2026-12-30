@@ -1,0 +1,10 @@
+// file: examples/tsconfig.nest.json
+{
+  "extends": "../acme-orders/tsconfig.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": ["5.3/**/*.mts"],
+  "exclude": ["*/broken/**", "*/configs/**"]
+}

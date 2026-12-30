@@ -154,6 +154,19 @@ Type-check all examples (except `broken/`):
 npm run typecheck:examples
 ```
 
+### Running the Nest examples (Chapter 5.3 on)
+
+Node type stripping cannot run a decorated file (Section 5.3.3), so the NestJS examples
+in `examples/5.3/` run through one command that compiles them with `tsc` and runs the
+`.mjs` output (the compiled files go to `examples/dist/`, which git ignores):
+
+```bash
+node scripts/run-nest-example.mjs examples/5.3/hello-app.mts
+```
+
+`npm run typecheck:examples` checks them with `examples/tsconfig.nest.json`; files under
+`examples/5.3/broken/` and `examples/5.3/configs/` are left out on purpose.
+
 ### The Acme Orders project (`acme-orders/`)
 
 The app built across the chapter labs. Run its commands from inside `acme-orders/`:
