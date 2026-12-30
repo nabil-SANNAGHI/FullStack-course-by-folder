@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.3/custom-providers.mts
+useClass   : bonjour ana
+useValue   : HEY ANA
+useFactory : hi ana!!
+useExisting: hello ana
+useClass copy, built: 2 same: false
+useExisting alias, built: 1 same: true
+useValue, two apps, same object: true
+useClass, two apps, same object: false
