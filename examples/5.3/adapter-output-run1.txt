@@ -1,0 +1,8 @@
+$ node scripts/run-nest-example.mjs examples/5.3/adapter.mts
+adapter: express ExpressAdapter
+Express under the adapter: 5.3.0
+getInstance() has use: function
+listening after create: false
+listening after init: false
+listening after listen: true
+200 Express

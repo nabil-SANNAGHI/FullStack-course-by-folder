@@ -1,0 +1,6 @@
+$ node scripts/run-nest-example.mjs examples/5.3/boot-log.mts
+  LOG [NestFactory] Starting Nest application...
+  LOG [InstanceLoader] AppModule dependencies initialized
+  LOG [RoutesResolver] HelloController {/hello}:
+  LOG [RouterExplorer] Mapped {/hello, GET} route
+  LOG [NestApplication] Nest application successfully started
