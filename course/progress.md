@@ -1,6 +1,6 @@
 # Progress
 
-Next: Section 5.6.9
+Next: Section 5.6.10
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-30 | 5.6.9 A tenant-aware provider and per-tenant configuration | book/05-express-nestjs/5.6.09-tenant-provider-config.md (generated), examples/5.6/{tenant-provider-config.mts,probe-tenant-provider-config.sh,tenant-provider-config-output(-run1).txt,templates/5.6.09-tenant-provider-config.md} | Node v26.14.0, Nest 12.8.0, `@nestjs/config` 12.1.2. One example, run twice, identical: key prefix `<tenant>:<ref>` over a shared in-memory store, two tenants' `PO-1` kept apart, `list` only mine, a lying body `tenantId` stored under the guard's tenant, no tenant throws; per-tenant `timeoutMs` (10000, 25000, unknown and `constructor` refused); boot refuses a dotted id, a path id and 999999; eager `list` returned no lines and did not finish in 200 ms. D238. Glossary: 3 rows. 349 prose words (target 350, ceiling 378). Next: 5.6.10 |
 | 2026-12-30 | 5.6.8 Resolving the tenant: guard, middleware and the header that lies | book/05-express-nestjs/5.6.08-resolving-the-tenant.md (generated), examples/5.6/{resolving-the-tenant.mts,probe-resolving-the-tenant.sh,resolving-the-tenant-output(-run1).txt,templates/5.6.08-resolving-the-tenant.md} | Node v26.14.0, Nest 12.8.0. One example (port 0), run twice, identical: guard-resolved tenant per token, matching claim 200, lying claim 403 `TENANT_MISMATCH`, closed tenant 403 `TENANT_DISABLED`, no token 401, header-trusting middleware served `t-globex` to `tok-ana`. D237. Glossary: 3 rows. 371 prose words (target 380, ceiling 410). Next: 5.6.9 |
 | 2026-12-30 | 5.6.7 `AsyncLocalStorage` in Nest: the box and where to fill it | book/05-express-nestjs/5.6.07-als-in-nest.md (generated), examples/5.6/{als-in-nest.mts,probe-als-in-nest.sh,als-in-nest-output(-run1).txt,templates/5.6.07-als-in-nest.md} | Node v26.14.0, Nest 12.8.0. One example (port 0), run twice, identical: interceptor `als.run` reaches the handler, not the filter (`-`); middleware box + guard reaches both, unknown path reads `-`; second `resolve` throws; 60 concurrent requests, box 60 of 60, singleton field fewer than 60. D236. Glossary: 3 rows. 329 prose words (target 360, ceiling 389). Next: 5.6.8 |
 | 2026-12-30 | 5.6.6 What `Scope.REQUEST` costs, measured | book/05-express-nestjs/5.6.06-scope-cost-measured.md (generated), examples/5.6/{scope-cost.mts,probe-scope-cost.sh,scope-cost-output(-run1).txt,templates/5.6.06-scope-cost-measured.md}, course/{decisions,glossary,progress}.md | Node v26.14.0, Nest 12.8.0. One example (port 0), run twice: objects built per request 0, 0, 3, 7, 22 (baseline, als, chain 1, 5, 20), identical; median order `als < baseline < request-1 < request-5 < request-20` in both runs, only per-round win counts differ by one round. D235. Glossary: 1 row. 319 prose words (target 330, ceiling 356). Next: 5.6.7 |
