@@ -1,0 +1,11 @@
+$ node scripts/run-nest-example.mjs examples/5.5/clinic.mts
+a. one guarded controller           /shut    403 {"message":"Forbidden resou
+a. one guarded controller           /plain   200 plain
+b. forRoutes(Plain), {*splat}       /plain   200 controller=1 path=1
+b. forRoutes(Plain), {*splat}       /nowhere 404 controller=- path=1
+c. useGlobalGuards, real app        /plain   403 {"message":"Forbidden resou
+c. same module, testing app         /plain   200 plain
+d. filters [AnyHttp, All]           /boom    400 {"by":"All"}
+d. filters [All, AnyHttp]           /boom    400 {"by":"AnyHttp"}
+e. overrideGuard on useClass        /plain   403 {"message":"Forbidden resou
+e. useExisting + overrideProvider   /plain   200 plain
