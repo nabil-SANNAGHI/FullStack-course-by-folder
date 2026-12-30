@@ -1,0 +1,15 @@
+$ node scripts/run-nest-example.mjs examples/5.4/parse-pipes.mts
+int 42               200 {"n":42,"type":"number"}
+int 007              200 {"n":7,"type":"number"}
+int 0x10             400 Validation failed (numeric string is expected)
+int 19 digits        200 {"n":10000000000000000000,"type":"number"}
+float abc            400 Validation failed (numeric string is expected)
+bool 1               400 Validation failed (boolean string is expected)
+uuid nope            400 Validation failed (uuid v 4 is expected)
+enum nope            400 Validation failed (enum string is expected)
+date nope            400 Validation failed (invalid date format)
+date ok              200 {"day":"2026-12-30"}
+array 1,x            400 [1] item must be a number
+array 1,2            200 {"list":[1,2]}
+optional absent      200 {"n":null}
+errorHttpStatusCode  422 Validation failed (numeric string is expected)
