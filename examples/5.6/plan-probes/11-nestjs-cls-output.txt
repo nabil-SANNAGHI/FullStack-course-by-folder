@@ -1,0 +1,4 @@
+$ node dist/p11-nestjs-cls.mjs
+30 concurrent requests through ClsService: 30 saw their own tenant
+nestjs-cls 7.1.0: AsyncLocalStorage is used in cjs/lib/cls-service.globals.js
+exit 0

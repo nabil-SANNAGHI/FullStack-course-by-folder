@@ -1,0 +1,16 @@
+$ node dist/p08-tenant-resolution.mjs
+== guard-resolved tenant (BearerGuard, then TenantGuard, one APP_GUARD each)
+tok-ana                                                    -> 200 t-acme
+tok-gus                                                    -> 200 t-globex
+tok-ana + x-tenant-id t-acme                               -> 200 t-acme
+tok-ana + x-tenant-id t-globex (the header lies)           -> 403 {"error":"ForbiddenException","logTenant":"t-acme"}
+no token                                                   -> 401 {"error":"UnauthorizedException","logTenant":"unresolved"}
+public route, current() with no tenant                     -> 500 {"error":"TenantNotResolvedError","logTenant":"unresolved"}
+unknown path, no token (no guard runs)                     -> 404 {"error":"NotFoundException","logTenant":"unresolved"}
+== the header alone as the tenant (a middleware that trusts x-tenant-id)
+tok-ana (t-acme) + x-tenant-id t-globex -> 200 t-globex   <- the tenant of someone else
+== write once: a second resolve in the same request
+  the tenant is already resolved
+  still t-acme
+  outside a request: TenantNotResolvedError: no tenant was resolved for this request
+exit 0

@@ -1,0 +1,36 @@
+// Shared helper of the 5.6 plan probes: start a Nest app on port 0, hit it, print.
+import type { INestApplication, Type } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+export async function start(
+  root: Type<unknown>,
+  setup?: (app: INestApplication) => void,
+  options: { bodyParser?: boolean } = {},
+): Promise<{ app: INestApplication; url: string }> {
+  const app = await NestFactory.create(root, { logger: false, abortOnError: false, ...options });
+  setup?.(app);
+  await app.listen(0, "127.0.0.1");
+  const address = app.getHttpServer().address() as { port: number };
+  return { app, url: `http://127.0.0.1:${address.port}` };
+}
+
+export interface Seen {
+  status: number;
+  headers: Headers;
+  text: string;
+}
+
+export async function hit(
+  url: string,
+  method = "GET",
+  body?: string,
+  headers: Record<string, string> = {},
+): Promise<Seen> {
+  const h = body === undefined ? headers : { "content-type": "application/json", ...headers };
+  const res = await fetch(url, { method, body, headers: h, signal: AbortSignal.timeout(5000) });
+  return { status: res.status, headers: res.headers, text: await res.text() };
+}
+
+// The first line of an error message: Nest's multi-line text is cut here.
+export const first = (error: unknown): string =>
+  (error instanceof Error ? error.message : String(error)).split("\n")[0] ?? "";

@@ -1,0 +1,91 @@
+// P1: ConfigModule.forRoot basics: validate, ConfigService, isGlobal, process.env.
+import { Controller, Get, Injectable, Module } from "@nestjs/common";
+import { ConfigModule, ConfigService } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+import { first } from "./h.mts";
+
+interface Env { PORT: number; NAME: string }
+const parse = (raw: Record<string, unknown>): Env => ({
+  PORT: Number(raw["PORT"] ?? 3000),
+  NAME: String(raw["NAME"] ?? "dflt"),
+});
+
+@Injectable()
+class Reader {
+  readonly config: ConfigService<Env, true>;
+  constructor(config: ConfigService<Env, true>) { this.config = config; }
+  show(): string {
+    const port = this.config.get("PORT", { infer: true });
+    return `PORT=${String(port)} typeof=${typeof port}`;
+  }
+}
+@Controller("x") class X { @Get() x(): string { return "x"; } }
+
+process.env["PROBE_MARKER"] = "set-before";
+let seen: string[] = [];
+
+console.log("== A: validate sees the whole process.env, the result is served typed");
+{
+  @Module({
+    imports: [ConfigModule.forRoot({
+      ignoreEnvFile: true, isGlobal: true,
+      validate: (raw) => { seen = Object.keys(raw); return parse(raw); },
+    })],
+    providers: [Reader], controllers: [X],
+  })
+  class Root {}
+  const app = await NestFactory.create(Root, { logger: false });
+  await app.init();
+  const reader = app.get(Reader);
+  console.log(`  validate received PROBE_MARKER: ${seen.includes("PROBE_MARKER")}; ${seen.length > 5 ? "many keys" : "few keys"}`);
+  console.log(`  ${reader.show()}`);
+  console.log(`  get unknown -> ${String(reader.config.get("NOPE" as never))}`);
+  console.log(`  get with default -> ${String(reader.config.get("NOPE" as never, "fallback"))}`);
+  try { reader.config.getOrThrow("NOPE" as never); } catch (e) { console.log(`  getOrThrow unknown -> ${first(e)}`); }
+  console.log(`  process.env.PORT after validate: ${String(process.env["PORT"])} (typeof ${typeof process.env["PORT"]})`);
+  await app.close();
+}
+delete process.env["PORT"]; delete process.env["NAME"];
+
+console.log("== B: ConfigService without isGlobal, in a module that does not import ConfigModule");
+{
+  @Injectable() class Feature { readonly c: ConfigService; constructor(c: ConfigService) { this.c = c; } }
+  @Module({ providers: [Feature] }) class FeatureModule {}
+  @Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true }), FeatureModule] }) class Root {}
+  try { await NestFactory.create(Root, { logger: false, abortOnError: false }); console.log("  booted"); }
+  catch (e) { console.log(`  ${first(e)}`); }
+  @Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, isGlobal: true }), FeatureModule] }) class Root2 {}
+  const app = await NestFactory.create(Root2, { logger: false });
+  console.log(`  with isGlobal: true -> ${app.get(Feature).c instanceof ConfigService ? "injected" : "missing"}`);
+  await app.close();
+}
+
+console.log("== C: keeping the test environment out of process.env");
+{
+  const fake = { PORT: "4000", NAME: "from-test" };
+  let got: string[] = [];
+  @Module({
+    imports: [ConfigModule.forRoot({
+      ignoreEnvFile: true, ignoreEnvVars: true, isGlobal: true,
+      validate: (raw) => { got = Object.keys(raw); return parse(fake); },
+    })],
+    providers: [Reader],
+  })
+  class Root {}
+  const app = await NestFactory.create(Root, { logger: false });
+  console.log(`  ignoreEnvVars: validate received PROBE_MARKER: ${got.includes("PROBE_MARKER")}`);
+  console.log(`  ${app.get(Reader).show()}; process.env.PORT now ${String(process.env["PORT"])}`);
+  await app.close();
+}
+
+console.log("== D: does ConfigService fall back on process.env? (a variable that no namespace loaded)");
+for (const skip of [false, true]) {
+  process.env["ONLY_IN_PROCESS_ENV"] = "yes";
+  @Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, skipProcessEnv: skip, load: [() => ({ own: 1 })] })] })
+  class Root {}
+  const app = await NestFactory.create(Root, { logger: false });
+  const c = app.get(ConfigService);
+  console.log(`  skipProcessEnv: ${String(skip).padEnd(5)} -> get("ONLY_IN_PROCESS_ENV") = ${String(c.get("ONLY_IN_PROCESS_ENV"))}; get("own") = ${String(c.get("own"))}`);
+  await app.close();
+  delete process.env["ONLY_IN_PROCESS_ENV"];
+}

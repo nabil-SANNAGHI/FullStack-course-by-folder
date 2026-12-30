@@ -1,0 +1,76 @@
+// file: acme-orders/api-nest/test/tenant-guard.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { Controller, Get } from "@nestjs/common";
+import { Public } from "../src/auth/metadata.mts";
+import { TenantContext } from "../src/tenant/tenant-context.mts";
+import { acme, globex } from "./tenant-helpers.mts";
+import { startPipeline } from "./pipeline-helpers.mts";
+
+const limit = { timeout: 30_000 };
+
+@Controller("who")
+class Who {
+  readonly tenants: TenantContext;
+  constructor(tenants: TenantContext) { this.tenants = tenants; }
+  @Get() mine(): { tenant: string } { return { tenant: this.tenants.current() }; }
+  @Public() @Get("open") open(): { tenant: string } { return { tenant: this.tenants.current() }; }
+}
+
+test("the tenant is the principal's, read in the handler through the context", limit,
+  async (t) => {
+    const { base } = await startPipeline(t, [Who]);
+    assert.deepEqual(await (await fetch(`${base}/who`, { headers: acme })).json(),
+      { tenant: "t-acme" });
+    assert.deepEqual(await (await fetch(`${base}/who`, { headers: globex })).json(),
+      { tenant: "t-globex" });
+  });
+
+test("a header that agrees is allowed; one that disagrees is 403 TENANT_MISMATCH", limit,
+  async (t) => {
+    const { base } = await startPipeline(t, [Who]);
+    const same = await fetch(`${base}/who`, { headers: { ...acme, "x-tenant-id": "t-acme" } });
+    assert.equal(same.status, 200);
+    const lie = await fetch(`${base}/who`, { headers: { ...acme, "x-tenant-id": "t-globex" } });
+    assert.equal(lie.status, 403);
+    assert.deepEqual(await lie.json(), { error: { code: "TENANT_MISMATCH", message: "Forbidden" } });
+  });
+
+test("a principal whose tenant is not in the registry is 403 TENANT_DISABLED", limit,
+  async (t) => {
+    const only = JSON.stringify({ tenants: { "t-acme": {} } });
+    const { base } = await startPipeline(t, [Who], 10_000, { TENANTS_JSON: only });
+    assert.equal((await fetch(`${base}/who`, { headers: acme })).status, 200);
+    const res = await fetch(`${base}/who`, { headers: globex });
+    assert.equal(res.status, 403);
+    assert.deepEqual(await res.json(), { error: { code: "TENANT_DISABLED", message: "Forbidden" } });
+  });
+
+test("a public route has no tenant: current() fails closed, 500 INTERNAL", limit,
+  async (t) => {
+    const { base, rows } = await startPipeline(t, [Who]);
+    const res = await fetch(`${base}/who/open`);
+    assert.equal(res.status, 500);
+    assert.equal(await res.text(), '{"error":{"code":"INTERNAL"}}');
+    const failed = rows.find((row) => row["msg"] === "request failed");
+    assert.match(JSON.stringify(failed), /TenantNotResolvedError/);
+    assert.equal(failed?.["tenantId"], "unresolved");
+  });
+
+test("the filter logs the tenant of a refused request that got past the principal", limit,
+  async (t) => {
+    const { base, rows } = await startPipeline(t, [Who]);
+    await fetch(`${base}/who`, { headers: { ...acme, "x-tenant-id": "t-globex" } });
+    assert.equal(rows.find((row) => row["msg"] === "request rejected")?.["tenantId"], "t-acme");
+  });
+
+test("the tenant is resolved once per request, and only inside the box", () => {
+  const context = new TenantContext();
+  assert.throws(() => context.resolve("t-acme"), /did not run/);
+  context.run(() => {
+    context.resolve("t-acme");
+    assert.throws(() => context.resolve("t-globex"), /already resolved/);
+    assert.equal(context.current(), "t-acme");
+  });
+  assert.equal(context.peek(), undefined);
+});

@@ -1,0 +1,122 @@
+// P6: where a request-wide value can be set so the later steps see it. AsyncLocalStorage
+// set in a middleware, an interceptor (run, with and without an Observable wrapper) and
+// a guard (enterWith); a box set by a guard; a singleton field (the bug); concurrency.
+import { AsyncLocalStorage } from "node:async_hooks";
+import { Catch, Controller, Get, Injectable, Module } from "@nestjs/common";
+import type { ArgumentsHost, CallHandler, CanActivate, ExceptionFilter, ExecutionContext, MiddlewareConsumer, NestInterceptor, NestModule } from "@nestjs/common";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
+import { Observable } from "rxjs";
+import type { Request, Response } from "express";
+import { hit, start } from "./h.mts";
+
+const als = new AsyncLocalStorage<{ tenant: string | undefined }>();
+const seen: string[] = [];
+const note = (where: string): void => { seen.push(`${where}=${als.getStore()?.tenant ?? "-"}`); };
+const tenantOf = (req: Request): string => String(req.headers["x-tenant-id"] ?? "none");
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+@Controller("t")
+class T {
+  @Get() async get(): Promise<string> { note("handler-before-await"); await pause(1); note("handler-after-await"); return als.getStore()?.tenant ?? "-"; }
+  @Get("boom") boom(): never { throw new Error("boom"); }
+}
+@Catch() class F implements ExceptionFilter {
+  catch(_e: unknown, host: ArgumentsHost): void { note("filter"); host.switchToHttp().getResponse<Response>().status(500).json({ tenant: als.getStore()?.tenant ?? "-" }); }
+}
+
+async function run(label: string, mod: new () => unknown, headers: Record<string, string> = { "x-tenant-id": "acme" }, path = "/t") {
+  seen.length = 0;
+  const { app, url } = await start(mod as never);
+  try {
+    const r = await hit(`${url}${path}`, "GET", undefined, headers);
+    console.log(`${label}\n  answer ${r.status} ${r.text}\n  saw: ${seen.join(" ")}`);
+  } finally { await app.close(); }
+}
+
+// 1. middleware: the store is created for the whole request
+@Module({ controllers: [T], providers: [{ provide: APP_FILTER, useClass: F }] })
+class M1 implements NestModule {
+  configure(c: MiddlewareConsumer): void {
+    c.apply((req: Request, _res: Response, next: () => void) => als.run({ tenant: tenantOf(req) }, next)).forRoutes("{*splat}");
+  }
+}
+await run("1. als.run in a middleware (handler, then the filter on /t/boom)", M1);
+await run("1b. same, the failing route", M1, { "x-tenant-id": "acme" }, "/t/boom");
+
+// 2. interceptor: run around next.handle() without an Observable wrapper
+@Injectable() class I2 implements NestInterceptor {
+  intercept(ctx: ExecutionContext, next: CallHandler): Observable<unknown> {
+    const req = ctx.switchToHttp().getRequest<Request>();
+    return als.run({ tenant: tenantOf(req) }, () => next.handle());
+  }
+}
+@Module({ controllers: [T], providers: [{ provide: APP_INTERCEPTOR, useClass: I2 }] }) class M2 {}
+await run("2. als.run(store, () => next.handle()) in an interceptor", M2);
+
+// 3. interceptor: the run wraps the subscription
+@Injectable() class I3 implements NestInterceptor {
+  intercept(ctx: ExecutionContext, next: CallHandler): Observable<unknown> {
+    const req = ctx.switchToHttp().getRequest<Request>();
+    const store = { tenant: tenantOf(req) };
+    return new Observable((subscriber) => als.run(store, () => next.handle().subscribe(subscriber)));
+  }
+}
+@Module({ controllers: [T], providers: [{ provide: APP_INTERCEPTOR, useClass: I3 }, { provide: APP_FILTER, useClass: F }] }) class M3 {}
+await run("3. als.run around the subscription (handler)", M3);
+await run("3b. same, the failing route (the filter)", M3, { "x-tenant-id": "acme" }, "/t/boom");
+
+// 4. guard: enterWith
+@Injectable() class G4 implements CanActivate {
+  canActivate(ctx: ExecutionContext): boolean { als.enterWith({ tenant: tenantOf(ctx.switchToHttp().getRequest<Request>()) }); return true; }
+}
+@Module({ controllers: [T], providers: [{ provide: APP_GUARD, useClass: G4 }, { provide: APP_FILTER, useClass: F }] }) class M4 {}
+await run("4. enterWith in a guard (handler)", M4);
+await run("4b. same, the failing route (the filter)", M4, { "x-tenant-id": "acme" }, "/t/boom");
+
+// 5. box: the middleware makes an empty store, the guard fills it
+@Injectable() class G5 implements CanActivate {
+  canActivate(ctx: ExecutionContext): boolean {
+    const box = als.getStore(); if (box === undefined) return false;
+    box.tenant = tenantOf(ctx.switchToHttp().getRequest<Request>()); return true;
+  }
+}
+@Module({ controllers: [T], providers: [{ provide: APP_GUARD, useClass: G5 }, { provide: APP_FILTER, useClass: F }] })
+class M5 implements NestModule {
+  configure(c: MiddlewareConsumer): void { c.apply((_q: Request, _s: Response, next: () => void) => als.run({ tenant: undefined }, next)).forRoutes("{*splat}"); }
+}
+await run("5. empty box from a middleware, filled by the guard (handler)", M5);
+await run("5b. same, the failing route (the filter)", M5, { "x-tenant-id": "acme" }, "/t/boom");
+await run("5c. same, an unknown path (no guard runs, the filter)", M5, { "x-tenant-id": "acme" }, "/nowhere");
+
+// 6. concurrency: 60 requests, two tenants, random delays; singleton reads the store
+@Injectable() class Svc { who(): string | undefined { return als.getStore()?.tenant; } }
+@Injectable() class Bad { tenant = "unset"; } // a singleton field written per request
+@Controller("c")
+class C {
+  readonly s: Svc; readonly b: Bad;
+  constructor(s: Svc, b: Bad) { this.s = s; this.b = b; }
+  @Get("als") async als(): Promise<string> { await pause(Math.random() * 15); return `${this.s.who()}`; }
+  @Get("field") async field(): Promise<string> { await pause(Math.random() * 15); return this.b.tenant; }
+}
+@Injectable() class G6 implements CanActivate {
+  readonly b: Bad; constructor(b: Bad) { this.b = b; }
+  canActivate(ctx: ExecutionContext): boolean { this.b.tenant = tenantOf(ctx.switchToHttp().getRequest<Request>()); return true; }
+}
+@Module({ controllers: [C], providers: [Svc, Bad, { provide: APP_GUARD, useClass: G6 }] })
+class M6 implements NestModule {
+  configure(c: MiddlewareConsumer): void { c.apply((req: Request, _s: Response, next: () => void) => als.run({ tenant: tenantOf(req) }, next)).forRoutes("{*splat}"); }
+}
+{
+  const { app, url } = await start(M6);
+  try {
+    for (const route of ["als", "field"]) {
+      const jobs = Array.from({ length: 60 }, async (_, i) => {
+        const tenant = i % 2 === 0 ? "acme" : "globex";
+        const r = await hit(`${url}/c/${route}`, "GET", undefined, { "x-tenant-id": tenant });
+        return r.text === tenant;
+      });
+      const ok = (await Promise.all(jobs)).filter(Boolean).length;
+      console.log(`6. 60 concurrent requests, two tenants, route ${route}: ${ok === 60 ? "all 60" : "fewer than 60"} saw their own tenant`);
+    }
+  } finally { await app.close(); }
+}

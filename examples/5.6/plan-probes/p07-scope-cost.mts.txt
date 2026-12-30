@@ -1,0 +1,107 @@
+// P7: what Scope.REQUEST costs per request, and what the ALS variant costs. Numbers are
+// from one run on this machine: the book states a shape (an order and a ratio), never
+// a duration. Conditions: baseline (no context), ALS (middleware + singleton reader), and
+// request scope with a chain of 1, 5 and 20 providers above the request-scoped one.
+import { AsyncLocalStorage } from "node:async_hooks";
+import { Controller, Get, Inject, Injectable, Module, Scope } from "@nestjs/common";
+import type { DynamicModule, MiddlewareConsumer, NestModule, Provider, Type } from "@nestjs/common";
+import { REQUEST } from "@nestjs/core";
+import type { Request, Response } from "express";
+import { start } from "./h.mts";
+
+const als = new AsyncLocalStorage<{ tenant: string }>();
+const tenantOf = (req: Request): string => String(req.headers["x-tenant-id"] ?? "none");
+
+@Injectable() class AlsReader { who(): string { return als.getStore()?.tenant ?? "-"; } }
+@Injectable({ scope: Scope.REQUEST }) class Scoped {
+  readonly tenant: string;
+  constructor(@Inject(REQUEST) req: Request) { this.tenant = tenantOf(req); }
+}
+
+// a chain of `depth` classes above Scoped: L1 injects Scoped, L2 injects L1, ...
+function chain(depth: number): { top: Type<{ who(): string }>; all: Provider[] } {
+  let below: Type<{ who(): string }> | undefined;
+  const all: Provider[] = [Scoped];
+  for (let i = 1; i <= depth; i++) {
+    const dep = below;
+    @Injectable()
+    class Link {
+      readonly inner: { who(): string } | Scoped;
+      constructor(@Inject(dep ?? Scoped) inner: { who(): string } | Scoped) { this.inner = inner; }
+      who(): string { return "tenant" in this.inner ? this.inner.tenant : this.inner.who(); }
+    }
+    below = Link; all.push(Link);
+  }
+  return { top: below as Type<{ who(): string }>, all };
+}
+
+function build(kind: "baseline" | "als" | "request", depth = 1): Type<unknown> {
+  if (kind === "baseline") {
+    @Controller("w") class W { @Get() get(): string { return "x"; } }
+    @Module({ controllers: [W] }) class M {}
+    return M;
+  }
+  if (kind === "als") {
+    @Controller("w") class W { readonly r: AlsReader; constructor(r: AlsReader) { this.r = r; } @Get() get(): string { return this.r.who(); } }
+    @Module({ controllers: [W], providers: [AlsReader] })
+    class M implements NestModule {
+      configure(c: MiddlewareConsumer): void {
+        c.apply((req: Request, _s: Response, next: () => void) => als.run({ tenant: tenantOf(req) }, next)).forRoutes("{*splat}");
+      }
+    }
+    return M;
+  }
+  const { top, all } = chain(depth);
+  @Controller("w") class W { readonly s: { who(): string }; constructor(@Inject(top) s: { who(): string }) { this.s = s; } @Get() get(): string { return this.s.who(); } }
+  @Module({ controllers: [W], providers: all }) class M {}
+  return M;
+}
+
+const N = 1500, ROUNDS = 5;
+const conditions: [string, () => Type<unknown>][] = [
+  ["baseline", () => build("baseline")],
+  ["als", () => build("als")],
+  ["request-1", () => build("request", 1)],
+  ["request-5", () => build("request", 5)],
+  ["request-20", () => build("request", 20)],
+];
+const results = new Map<string, number[]>(conditions.map(([n]) => [n, []]));
+const heap = new Map<string, number>();
+for (let round = 0; round < ROUNDS; round++) {
+  const order = round % 2 === 0 ? conditions : [...conditions].reverse();
+  for (const [name, make] of order) {
+    const { app, url } = await start(make());
+    try {
+      for (let i = 0; i < 200; i++) await fetch(`${url}/w`, { headers: { "x-tenant-id": "t" } }).then((r) => r.text());
+      const started = performance.now();
+      for (let i = 0; i < N; i++) await fetch(`${url}/w`, { headers: { "x-tenant-id": "t" } }).then((r) => r.text());
+      results.get(name)?.push((performance.now() - started) / N);
+    } finally { await app.close(); }
+  }
+}
+const median = (xs: number[]): number => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] as number;
+const base = median(results.get("baseline") ?? []);
+console.log(`${N} sequential GET per condition, ${ROUNDS} rounds, order alternated; median ms per request`);
+for (const [name] of conditions) {
+  const m = median(results.get(name) ?? []);
+  console.log(`  ${name.padEnd(11)} ${m.toFixed(3)} ms  x${(m / base).toFixed(2)} of baseline  rounds: ${(results.get(name) ?? []).map((x) => x.toFixed(3)).join(" ")}`);
+}
+
+// The repository's own load script (Section 4.9.9) against the same servers, 16 at a time.
+const root = process.env["REPO_ROOT"];
+if (root !== undefined) {
+  const { execFile } = await import("node:child_process");
+  const { promisify } = await import("node:util");
+  const exec = promisify(execFile);
+  console.log("server/bin/load.mts, 4000 requests, concurrency 16 (one run each; p50 and p95 in ms)");
+  for (const [name, make] of conditions) {
+    const { app, url } = await start(make());
+    try {
+      await exec("node", [`${root}/acme-orders/server/bin/load.mts`, `${url}/w`, "--requests", "500", "--concurrency", "16"]);
+      const { stdout } = await exec("node", [`${root}/acme-orders/server/bin/load.mts`, `${url}/w`, "--requests", "4000", "--concurrency", "16"]);
+      const r = JSON.parse(stdout) as { throughput: number; p50: number; p95: number; failed: number };
+      console.log(`  ${name.padEnd(11)} failed ${r.failed} throughput ${Math.round(r.throughput)}/s p50 ${r.p50} p95 ${r.p95}`);
+    } finally { await app.close(); }
+  }
+}
+void heap; void (null as unknown as DynamicModule);

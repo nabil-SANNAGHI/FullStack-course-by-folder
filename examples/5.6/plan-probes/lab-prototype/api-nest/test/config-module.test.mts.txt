@@ -1,0 +1,72 @@
+// file: acme-orders/api-nest/test/config-module.test.mts
+// @nestjs/config in CoreModule (Section 5.6.2 to 5.6.4): the host's environment is the
+// only source, a bad value stops the boot and names the variable, and nothing leaks into
+// process.env between apps.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { ConfigService, getConfigToken } from "@nestjs/config";
+import { Test } from "@nestjs/testing";
+import { ConfigError } from "../../server/src/config.mts";
+import { CoreModule } from "../src/core/core.module.mts";
+import { CONFIG } from "../src/tokens.mts";
+import { TOKEN } from "./helpers.mts";
+
+const compile = (env: Record<string, string>) =>
+  Test.createTestingModule({ imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env } })] })
+    .compile();
+
+test("CONFIG is the core namespace: the same frozen object", async () => {
+  const moduleRef = await compile({ PORT: "4001" });
+  const config = moduleRef.get<{ PORT: number }>(CONFIG);
+  assert.equal(config.PORT, 4001);
+  assert.equal(moduleRef.get(getConfigToken("core")), config);
+  assert.ok(Object.isFrozen(config));
+  await moduleRef.close();
+});
+
+test("ConfigService reads a namespace by path, and the defaults hold", async () => {
+  const moduleRef = await compile({});
+  const service = moduleRef.get(ConfigService);
+  assert.equal(service.get("nest.handlerTimeoutMs"), 10_000);
+  assert.equal(service.get("core.PORT"), 3671);
+  assert.equal(service.get("tenants.tenants.t-globex.timeoutMs"), 25_000);
+  await moduleRef.close();
+});
+
+test("a bad value stops compile() with the Part 04 ConfigError and names the variable",
+  async () => {
+    for (const [env, name] of [
+      [{ HANDLER_TIMEOUT_MS: "soon" }, "HANDLER_TIMEOUT_MS"],
+      [{ TENANTS_JSON: '{"tenants":{"acme.corp":{}}}' }, "tenants.acme.corp"],
+      [{ TENANTS_JSON: '{"tenants":{"t-acme":{"timeoutMs":999999}}}' }, "tenants.t-acme.timeoutMs"],
+    ] as const) {
+      await assert.rejects(compile(env), (error: unknown) => {
+        assert.ok(error instanceof ConfigError);
+        assert.deepEqual(error.names, [name]);
+        assert.ok(!error.message.includes("soon") && !error.message.includes("999999"));
+        return true;
+      });
+    }
+  });
+
+test("two apps hold two configurations and process.env stays as it was", async () => {
+  const before = JSON.stringify(process.env);
+  const a = await compile({ HANDLER_TIMEOUT_MS: "111" });
+  const b = await compile({ HANDLER_TIMEOUT_MS: "222" });
+  assert.equal(a.get(ConfigService).get("nest.handlerTimeoutMs"), 111);
+  assert.equal(b.get(ConfigService).get("nest.handlerTimeoutMs"), 222);
+  assert.equal(JSON.stringify(process.env), before);
+  await a.close();
+  await b.close();
+});
+
+test("ConfigService does not fall back on process.env", async () => {
+  process.env["ONLY_IN_PROCESS_ENV"] = "yes";
+  const moduleRef = await compile({});
+  try {
+    assert.equal(moduleRef.get(ConfigService).get("ONLY_IN_PROCESS_ENV"), undefined);
+  } finally {
+    delete process.env["ONLY_IN_PROCESS_ENV"];
+    await moduleRef.close();
+  }
+});

@@ -797,6 +797,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.5.15 Interview questions and quiz (interview) -> 5.5.15-interview-quiz.md
   - 5.5.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.5.16-summary-answer-key.md
 - 5.6 Configuration, Request Context & Multi-Tenancy in NestJS
+  - 5.6.1 Why this matters, objectives and prerequisites -> 5.6.01-why-this-matters.md
+  - 5.6.2 `@nestjs/config`: `forRoot`, `ConfigService` and failing at start (core) -> 5.6.02-config-module.md
+  - 5.6.3 Configuration as a typed provider: `registerAs` (core) -> 5.6.03-register-as.md
+  - 5.6.4 Layers, `expandVariables` and the `process.env` hazard (core) -> 5.6.04-layers-process-env.md
+  - 5.6.5 Request context: the options and `Scope.REQUEST` (core) -> 5.6.05-request-context-options.md
+  - 5.6.6 What `Scope.REQUEST` costs, measured (core) -> 5.6.06-scope-cost-measured.md
+  - 5.6.7 `AsyncLocalStorage` in Nest: the box and where to fill it (core) -> 5.6.07-als-in-nest.md
+  - 5.6.8 Resolving the tenant: guard, middleware and the header that lies (core) -> 5.6.08-resolving-the-tenant.md
+  - 5.6.9 A tenant-aware provider and per-tenant configuration (core) -> 5.6.09-tenant-provider-config.md
+  - 5.6.10 Isolation tests and what they cannot prove (core) -> 5.6.10-isolation-tests.md
+  - 5.6.11 Guided lab A: `ConfigModule` and the tenant layer (guided lab) -> 5.6.11-lab-config-tenant.md
+  - 5.6.12 Guided lab B: the `Scope.REQUEST` variant, the measurement, the mutants (guided lab) -> 5.6.12-lab-scope-measure.md
+  - 5.6.13 Common mistakes and debugging clinic (debugging clinic) -> 5.6.13-common-mistakes.md
+  - 5.6.14 Exercises (exercises) -> 5.6.14-exercises.md
+  - 5.6.15 Interview questions and quiz (interview) -> 5.6.15-interview-quiz.md
+  - 5.6.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.6.16-summary-answer-key.md
 - 5.7 Data Access in NestJS
 - 5.8 Background Jobs, Scheduling & Queues
 - 5.9 Microservices & Transports

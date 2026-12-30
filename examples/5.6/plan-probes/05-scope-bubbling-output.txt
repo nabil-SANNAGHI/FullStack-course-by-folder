@@ -1,0 +1,17 @@
+$ node dist/p05-scope-bubbling.mjs
+== A: a request-scoped provider, a chain above it, an unrelated controller
+  after boot: Unrelated=1 Plain=1
+  after 3 GET /deep: Tenant=3 Repo=3 Service=3 Deep=3
+  after 3 GET /plain: (none)
+  GET /deep with x-tenant-id t-seen -> t-seen
+== B: a global guard and interceptor that inject the request-scoped provider
+  default scope: The APP_GUARD provider (useClass: G) depends on a request-scoped provider, so it would run with its dependencies undefined. Mark the class with @Injectable({ scope: Scope.REQUEST }), or set "scope: Scope.REQUEST" on the provider.
+  after boot: Unrelated=1
+  Scope.REQUEST on both: 2 requests (one denied) -> 200 403; built: Plain=2 Tenant=2 Interceptor=2 Guard=2
+== C: lifecycle hook of a provider that depends on a request-scoped one
+  after boot and one request: Tenant=1
+== D: when a request-scoped provider is built, against the guard
+  constructor sees who=-
+  guard sets who=t-acme
+  handler reads t-acme
+exit 0

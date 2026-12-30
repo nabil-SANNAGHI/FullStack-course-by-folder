@@ -1,0 +1,22 @@
+$ node dist/p02-config-validate.mjs
+validate that throws ConfigError: failed -> invalid configuration: PORT
+  message holds the bad value: false
+  error class: ConfigError
+validate that rejects: failed -> invalid configuration: API_TOKEN
+  message holds the bad value: false
+  error class: ConfigError
+validationSchema (Zod), bad values: failed -> Config validation error: PORT: Invalid input: expected string, received undefined
+  message holds the bad value: false
+  error class: Error
+validationSchema (Zod), values in process.env: failed -> Config validation error: PORT: Invalid string: must match pattern /^\d+$/
+  message holds the bad value: false
+  error class: Error
+load factory that throws: failed -> invalid configuration: DB_URL
+  message holds the bad value: false
+  error class: ConfigError
+validate and validationSchema together: failed -> The "validate" and "validationSchema" options of "ConfigModule.forRoot()" cannot be used together
+  message holds the bad value: false
+  error class: Error
+validated keys copied to process.env: LEAKED=yes N=7
+after app.close(): LEAKED=yes
+exit 0

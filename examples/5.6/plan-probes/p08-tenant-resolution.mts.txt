@@ -1,0 +1,145 @@
+// P8: resolving the tenant. A header alone (spoofable) against a guard that takes the
+// tenant from the verified principal; a box that a middleware makes and a guard fills
+// once; what a public route and an unknown path see.
+import { AsyncLocalStorage } from "node:async_hooks";
+import { Catch, Controller, ForbiddenException, Get, Injectable, Module, SetMetadata, UnauthorizedException } from "@nestjs/common";
+import type { ArgumentsHost, CanActivate, ExceptionFilter, ExecutionContext, MiddlewareConsumer, NestMiddleware, NestModule } from "@nestjs/common";
+import { APP_FILTER, APP_GUARD, Reflector } from "@nestjs/core";
+import type { NextFunction, Request, Response } from "express";
+import { hit, start } from "./h.mts";
+
+const TOKENS = new Map([
+  ["tok-ana", { tenantId: "t-acme", role: "staff" }],
+  ["tok-bo", { tenantId: "t-acme", role: "shopper" }],
+  ["tok-gus", { tenantId: "t-globex", role: "staff" }],
+]);
+type Principal = { tenantId: string; role: string };
+type Guarded = Request & { principal?: Principal };
+
+class TenantNotResolvedError extends Error {
+  constructor() { super("no tenant was resolved for this request"); this.name = "TenantNotResolvedError"; }
+}
+@Injectable()
+class TenantContext {
+  readonly storage = new AsyncLocalStorage<{ id: string | undefined }>();
+  run<T>(fn: () => T): T { return this.storage.run({ id: undefined }, fn); }
+  resolve(id: string): void {
+    const box = this.storage.getStore();
+    if (box === undefined) throw new Error("no tenant box: the middleware did not run");
+    if (box.id !== undefined) throw new Error("the tenant is already resolved");
+    box.id = id;
+  }
+  peek(): string | undefined { return this.storage.getStore()?.id; }
+  current(): string {
+    const id = this.peek();
+    if (id === undefined) throw new TenantNotResolvedError();
+    return id;
+  }
+}
+@Injectable()
+class TenantBox implements NestMiddleware {
+  readonly ctx: TenantContext; constructor(ctx: TenantContext) { this.ctx = ctx; }
+  use(_req: Request, _res: Response, next: NextFunction): void { this.ctx.run(next); }
+}
+const PUBLIC = "public";
+const Public = () => SetMetadata(PUBLIC, true);
+
+@Injectable()
+class Bearer implements CanActivate {
+  readonly r: Reflector; constructor(r: Reflector) { this.r = r; }
+  canActivate(c: ExecutionContext): boolean {
+    if (this.r.getAllAndOverride<boolean | undefined>(PUBLIC, [c.getHandler(), c.getClass()])) return true;
+    const req = c.switchToHttp().getRequest<Guarded>();
+    const p = TOKENS.get((req.headers.authorization ?? "").replace("Bearer ", ""));
+    if (p === undefined) throw new UnauthorizedException({ error: { code: "UNAUTHENTICATED" } });
+    req.principal = p;
+    return true;
+  }
+}
+@Injectable()
+class TenantGuard implements CanActivate {
+  readonly r: Reflector; readonly ctx: TenantContext;
+  constructor(r: Reflector, ctx: TenantContext) { this.r = r; this.ctx = ctx; }
+  canActivate(c: ExecutionContext): boolean {
+    if (this.r.getAllAndOverride<boolean | undefined>(PUBLIC, [c.getHandler(), c.getClass()])) return true;
+    const req = c.switchToHttp().getRequest<Guarded>();
+    const tenant = req.principal?.tenantId;
+    if (tenant === undefined) throw new UnauthorizedException({ error: { code: "UNAUTHENTICATED" } });
+    this.ctx.resolve(tenant);
+    const asked = req.headers["x-tenant-id"];
+    if (asked !== undefined && asked !== tenant) throw new ForbiddenException({ error: { code: "TENANT_MISMATCH" } });
+    return true;
+  }
+}
+@Catch() @Injectable()
+class Filter implements ExceptionFilter {
+  readonly ctx: TenantContext; constructor(ctx: TenantContext) { this.ctx = ctx; }
+  catch(e: unknown, host: ArgumentsHost): void {
+    const status = e instanceof ForbiddenException || e instanceof UnauthorizedException ? e.getStatus() : (e as { getStatus?: () => number }).getStatus?.() ?? 500;
+    const name = e instanceof Error ? e.name : "?";
+    host.switchToHttp().getResponse<Response>().status(status).json({ error: name, logTenant: this.ctx.peek() ?? "unresolved" });
+  }
+}
+@Injectable() class Orders {
+  readonly ctx: TenantContext; constructor(ctx: TenantContext) { this.ctx = ctx; }
+  mine(): string { return this.ctx.current(); }
+}
+@Controller("o") class O {
+  readonly o: Orders; constructor(o: Orders) { this.o = o; }
+  @Get() get(): string { return this.o.mine(); }
+  @Get("open") @Public() open(): string { return this.o.mine(); }
+}
+
+@Module({
+  controllers: [O],
+  providers: [TenantContext, Orders, Bearer, TenantGuard, Filter,
+    { provide: APP_GUARD, useExisting: Bearer }, { provide: APP_GUARD, useExisting: TenantGuard },
+    { provide: APP_FILTER, useExisting: Filter }],
+})
+class App implements NestModule {
+  configure(c: MiddlewareConsumer): void { c.apply(TenantBox).forRoutes("{*splat}"); }
+}
+
+const { app, url } = await start(App);
+const say = async (label: string, path: string, headers: Record<string, string>) => {
+  const r = await hit(`${url}${path}`, "GET", undefined, headers);
+  console.log(`${label.padEnd(58)} -> ${r.status} ${r.text}`);
+};
+try {
+  console.log("== guard-resolved tenant (BearerGuard, then TenantGuard, one APP_GUARD each)");
+  await say("tok-ana", "/o", { authorization: "Bearer tok-ana" });
+  await say("tok-gus", "/o", { authorization: "Bearer tok-gus" });
+  await say("tok-ana + x-tenant-id t-acme", "/o", { authorization: "Bearer tok-ana", "x-tenant-id": "t-acme" });
+  await say("tok-ana + x-tenant-id t-globex (the header lies)", "/o", { authorization: "Bearer tok-ana", "x-tenant-id": "t-globex" });
+  await say("no token", "/o", {});
+  await say("public route, current() with no tenant", "/o/open", {});
+  await say("unknown path, no token (no guard runs)", "/nowhere", {});
+} finally { await app.close(); }
+
+console.log("== the header alone as the tenant (a middleware that trusts x-tenant-id)");
+{
+  @Injectable()
+  class HeaderBox implements NestMiddleware {
+    readonly ctx: TenantContext; constructor(ctx: TenantContext) { this.ctx = ctx; }
+    use(req: Request, _res: Response, next: NextFunction): void {
+      this.ctx.run(() => { this.ctx.resolve(String(req.headers["x-tenant-id"] ?? "none")); next(); });
+    }
+  }
+  @Module({ controllers: [O], providers: [TenantContext, Orders, Bearer, { provide: APP_GUARD, useExisting: Bearer }] })
+  class Weak implements NestModule { configure(c: MiddlewareConsumer): void { c.apply(HeaderBox).forRoutes("{*splat}"); } }
+  const w = await start(Weak);
+  try {
+    const r = await hit(`${w.url}/o`, "GET", undefined, { authorization: "Bearer tok-ana", "x-tenant-id": "t-globex" });
+    console.log(`tok-ana (t-acme) + x-tenant-id t-globex -> ${r.status} ${r.text}   <- the tenant of someone else`);
+  } finally { await w.app.close(); }
+}
+console.log("== write once: a second resolve in the same request");
+{
+  const ctx = new TenantContext();
+  ctx.run(() => {
+    ctx.resolve("t-acme");
+    try { ctx.resolve("t-globex"); } catch (e) { console.log(`  ${(e as Error).message}`); }
+    console.log(`  still ${ctx.current()}`);
+  });
+  try { ctx.current(); } catch (e) { console.log(`  outside a request: ${(e as Error).name}: ${(e as Error).message}`); }
+}

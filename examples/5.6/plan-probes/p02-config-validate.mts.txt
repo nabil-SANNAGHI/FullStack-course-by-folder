@@ -1,0 +1,68 @@
+// P2: fail fast. What a bad value does at boot, what the message holds, and the leak
+// of a validated value into process.env.
+import { Module } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+import * as z from "zod";
+import { first } from "./h.mts";
+
+const schema = z.object({
+  PORT: z.string().regex(/^\d+$/).transform(Number),
+  API_TOKEN: z.string().min(20),
+});
+
+async function boot(label: string, options: Parameters<typeof ConfigModule.forRoot>[0]) {
+  @Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, ignoreEnvVars: true, ...options })] })
+  class Root {}
+  try {
+    const app = await NestFactory.create(Root, { logger: false, abortOnError: false });
+    console.log(`${label}: booted`);
+    await app.close();
+  } catch (e) {
+    const text = e instanceof Error ? e.message : String(e);
+    console.log(`${label}: failed -> ${first(e)}`);
+    console.log(`  message holds the bad value: ${text.includes("not-a-number") || text.includes("short")}`);
+    console.log(`  error class: ${e instanceof Error ? e.constructor.name : typeof e}`);
+  }
+}
+
+// A validate function with the Part 04 shape: it throws an error that names the variable.
+class ConfigError extends Error {
+  constructor(names: string[]) { super(`invalid configuration: ${names.join(", ")}`); this.name = "ConfigError"; }
+}
+await boot("validate that throws ConfigError", {
+  validate: () => { throw new ConfigError(["PORT"]); },
+});
+await boot("validate that rejects", { validate: async () => { throw new ConfigError(["API_TOKEN"]); } });
+
+// validationSchema (a Standard Schema): the library formats the failure.
+const bad = { PORT: "not-a-number", API_TOKEN: "short" };
+await boot("validationSchema (Zod), bad values", {
+  validationSchema: schema,
+  validate: undefined,
+  load: [() => ({})],
+});
+// the schema reads process.env, so set the values there for this one run
+Object.assign(process.env, bad);
+await boot("validationSchema (Zod), values in process.env", {
+  ignoreEnvVars: false, validationSchema: schema,
+});
+delete process.env["PORT"]; delete process.env["API_TOKEN"];
+
+// a registerAs/load factory that throws
+await boot("load factory that throws", { load: [() => { throw new ConfigError(["DB_URL"]); }] });
+
+// both validate and validationSchema
+await boot("validate and validationSchema together", { validate: (r) => r, validationSchema: schema });
+
+// validated output reaches process.env (string), also across two apps in one process
+{
+  @Module({ imports: [ConfigModule.forRoot({
+    ignoreEnvFile: true, ignoreEnvVars: true, validate: () => ({ LEAKED: "yes", N: 7 }),
+  })] })
+  class Root {}
+  const app = await NestFactory.create(Root, { logger: false });
+  console.log(`validated keys copied to process.env: LEAKED=${String(process.env["LEAKED"])} N=${String(process.env["N"])}`);
+  await app.close();
+  console.log(`after app.close(): LEAKED=${String(process.env["LEAKED"])}`);
+}
