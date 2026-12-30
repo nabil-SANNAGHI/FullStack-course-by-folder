@@ -1,0 +1,108 @@
+$ bash examples/5.3/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 14 ℹ fail 0  processes left: 0, folders left: 0
+generated 74: skipped 9 (6 does not parse, 2 type position: no runtime effect, 1 build
+    error (tsc exit 2))
+run 65: killed by the module's own test file 48, killed only by another test file 3,
+    hung 1, survived 13
+runs that left a process behind (killed by pid): 0
+by class (run: killed + hung / survived):
+  await              2    1 / 1
+  boolean            2    2 / 0
+  build              3    2 / 1
+  child              1    1 / 0
+  condition          2    2 / 0
+  decorator          2    0 / 2
+  default sink       1    0 / 1
+  delegate           1    1 / 0
+  directory          1    1 / 0
+  environment        1    1 / 0
+  error message      1    1 / 0
+  exports            4    4 / 0
+  field              2    2 / 0
+  find               1    1 / 0
+  hang               1    1 / 0
+  hook name          1    1 / 0
+  hook               1    1 / 0
+  imports            6    4 / 2
+  inject             2    2 / 0
+  level              1    1 / 0
+  logged ref         2    2 / 0
+  message            1    1 / 0
+  negation           1    1 / 0
+  order              1    1 / 0
+  parameter order    1    1 / 0
+  providers          3    3 / 0
+  statement deleted  11   7 / 4
+  token name         3    1 / 2
+  token shared       1    1 / 0
+  token              5    5 / 0
+by file:
+  app.module.mts           3    1 / 2
+  config.provider.mts      2    2 / 0
+  core.module.mts          4    4 / 0
+  logger.provider.mts      7    6 / 1
+  order-parser.mts         2    1 / 1
+  orders.module.mts        4    4 / 0
+  orders.service.mts       24   20 / 4
+  store.module.mts         12   10 / 2
+  tokens.mts               4    2 / 2
+  tsconfig.build.json      2    1 / 1
+  tsconfig.json            1    1 / 0
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 1; 137 would mean
+    the -k kill was needed
+survivors (13), grouped by reason (count, reason, then file:line, class, change):
+  1x same behaviour on every input tried (own keys and descriptors of the instance,
+      close, lookups: the constructor assigns what the declaration defines); `tsc -p
+      api-nest` rejects it (TS2339), so the typecheck gate kills it, the tests do not
+    - store.module.mts:25 statement deleted: readonly store: OrderStore; =>
+        (deleted)
+  1x observable by an untested input: a store whose close() takes a moment (the
+      original's close() returns after the store is closed, the mutant's before: true
+      against false); the typecheck does not see it
+    - store.module.mts:32 await: await  => (deleted)
+  1x observable by an untested input: the order of the instance's own keys (store,
+      logger, parser becomes logger, parser, store); the typecheck rejects it (TS2339)
+    - orders.service.mts:18 statement deleted: readonly store: OrderStore; =>
+        (deleted)
+  1x observable by an untested input: the order of the instance's own keys (store,
+      logger, parser becomes store, parser, logger); the typecheck rejects it (TS2339)
+    - orders.service.mts:19 statement deleted: readonly logger: Logger; => (deleted)
+  1x same behaviour on every input tried (the last field: own keys and descriptors are
+      equal); the typecheck rejects it (TS2339)
+    - orders.service.mts:20 statement deleted: readonly parser: OrderParser; =>
+        (deleted)
+  2x observable by an untested input: the description is in Nest's missing-provider
+      message (Symbol(CONFIG) against Symbol(CONFIGX)); the suite reads ORDER_STORE's
+      only; the typecheck does not see it
+    - tokens.mts:4 token name: Symbol("CONFIG") => Symbol("CONFIGX")
+    - tokens.mts:5 token name: Symbol("LOGGER") => Symbol("LOGGERX")
+  1x observable by an untested input: the default sink is the standard output, and no
+      test places an order through AppModule and reads it (one row against none); the
+      typecheck rejects it only because the mutant leaves an import unused
+    - logger.provider.mts:10 default sink: sink: Sink = stdoutSink() => sink: Sink =
+        () => {}
+  1x observable only through the `__injectable__` metadata (true against undefined):
+      Nest 12.8.0 built the class without it and all 14 tests pass; the typecheck rejects
+      it only because the mutant leaves an import unused
+    - order-parser.mts:9 decorator: @Injectable() => (deleted)
+  1x observable only through the `__injectable__` metadata (true against undefined):
+      the metadata guard test still passes (the `@Inject` decorators make tsc emit
+      `design:paramtypes` anyway); the typecheck rejects it only because the mutant leaves
+      an import unused
+    - orders.service.mts:16 decorator: @Injectable() => (deleted)
+  2x same behaviour on every input tried (lookups of CONFIG, ORDER_STORE and
+      OrdersService, close closes the store): OrdersModule already imports both modules,
+      so the graph is the same set; the typecheck rejects it only because the mutant
+      leaves an import unused
+    - app.module.mts:9 imports: imports: [CoreModule, StoreModule, OrdersModule] =>
+        imports: [StoreModule, OrdersModule]
+    - app.module.mts:9 imports: imports: [CoreModule, StoreModule, OrdersModule] =>
+        imports: [CoreModule, OrdersModule]
+  1x observable by an untested input: the file an error's first stack frame names
+      under --enable-source-maps (config.mts against config.mjs); the typecheck does not
+      see it
+    - tsconfig.build.json:8 build: "sourceMap": true, => (deleted)
+temporary folders the scratch run left in its TMPDIR: 1
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

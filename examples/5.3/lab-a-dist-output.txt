@@ -1,0 +1,18 @@
+$ cd acme-orders && npm run build:nest && ls api-nest/dist api-nest/dist/api-nest
+api-nest/dist:
+api-nest
+server
+src
+
+api-nest/dist/api-nest:
+src
+test
+$ cd acme-orders && ls api-nest/dist/api-nest/test
+app-module.test.mjs
+app-module.test.mjs.map
+helpers.mjs
+helpers.mjs.map
+orders-service.test.mjs
+orders-service.test.mjs.map
+providers.test.mjs
+providers.test.mjs.map

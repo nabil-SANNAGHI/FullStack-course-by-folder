@@ -1,0 +1,10 @@
+$ git diff --stat 39669a6 -- acme-orders/package.json acme-orders/package-lock.json
+ acme-orders/package-lock.json | 418 +++++++++++++++++++++++++++++++++++++++++-
+ acme-orders/package.json      |  12 +-
+ 2 files changed, 425 insertions(+), 5 deletions(-)
+$ git diff 39669a6 -- acme-orders/package-lock.json | grep -c '^+    "node_modules/'
+29
+$ git diff 39669a6 -- acme-orders/package-lock.json | grep '^-[^-]'
+-      "dev": true,
+-      "license": "0BSD",
+-      "optional": true

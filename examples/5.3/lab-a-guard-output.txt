@@ -1,0 +1,22 @@
+$ cd acme-orders && npx tsx --test api-nest/test/app-module.test.mts 2>&1 \
+    | grep -o 'ERROR: .*'
+ERROR: Parameter decorators only work when experimental decorators are enabled
+$ cd acme-orders && npx tsx --tsconfig api-nest/tsconfig.json --test \
+    api-nest/test/app-module.test.mts 2>&1 \
+    | grep -E "^(✔|✖)|^ℹ (tests|pass|fail) |^  [+-] "
+✔ AppModule compiles with a valid environment
+✔ get(OrdersService) twice is one instance
+✔ the store is not in the root module: strict get fails
+✖ the build kept the constructor metadata
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+✖ failing tests:
+✖ the build kept the constructor metadata
+  + actual - expected
+  + undefined
+  - [
+  -   [Function: Object],
+  -   [Function: Object],
+  -   [class OrderParser]
+  - ]

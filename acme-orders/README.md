@@ -22,6 +22,7 @@ Next.js 16 app (web-next/, Part 03).
   - `api-express/src/orders` is the order feature: `repository`, `service`, `controller`, `router` and `schemas`, one layer per file.
   - `api-express/src/health` is `GET /health`, outside the API prefix.
   - `api-express/src/create-app.mts` is the composition root, `createApp(deps)`; `app.mts` adapts the Part 04 options to it.
+- `api-nest/` holds the order API as NestJS modules (Chapter 5.3, Lab A): `src/core`, `src/store` and `src/orders` provide `CONFIG`, `LOGGER`, the order store and `OrdersService`, wired by `app.module.mts`, with no HTTP yet. `npm run build:nest` compiles it with `tsc` into `api-nest/dist`; `npm run test:nest` builds and runs the compiled tests, `npm test` ends with it and `npm run typecheck` covers it.
 
 `src/legacy/` holds plain JavaScript with a hand-written declaration file.
 

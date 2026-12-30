@@ -1,0 +1,9 @@
+$ cd acme-orders && npm pkg get scripts.build:nest scripts.test:nest \
+    | fold -s -w 84 | sed 's/ *$//'
+{
+  "scripts.build:nest": "node --eval
+\"fs.rmSync('api-nest/dist',{recursive:true,force:true})\" && tsc -p
+api-nest/tsconfig.build.json --noCheck",
+  "scripts.test:nest": "npm run build:nest && node --enable-source-maps --test
+\"api-nest/dist/api-nest/**/*.test.mjs\""
+}

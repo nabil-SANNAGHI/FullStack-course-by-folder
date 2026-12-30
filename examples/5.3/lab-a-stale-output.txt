@@ -1,0 +1,8 @@
+$ cd acme-orders && echo "throw new Error('stale')" \
+    > api-nest/dist/api-nest/test/stale.test.mjs \
+    && npm run test:nest | grep -E "^ℹ (tests|pass|fail) "; \
+    ls api-nest/dist/api-nest/test | grep -c stale
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+0
