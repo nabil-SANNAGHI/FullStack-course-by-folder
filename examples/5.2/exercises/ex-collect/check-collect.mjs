@@ -31,8 +31,8 @@ test("all three pass: next() once with no argument, every value replaced",
   all.req.body.qty === 3 && all.req.params.ref === "A-1");
 validateAll({ query: z.object({ limit: z.number().transform((n) => n * 2) }) })(
   all.req, {}, nextSpy().next);
-test("a second validateAll on the same request replaces query again, and it stays "
-  + "enumerable", all.req.query.limit === 10 && Object.keys(all.req).includes("query"));
+test("a second validateAll replaces query again; it stays enumerable",
+  all.req.query.limit === 10 && Object.keys(all.req).includes("query"));
 const bad = { params: { ref: "A" }, query: { limit: "x" }, body: { qty: "2" } };
 const every = run(bad);
 test("three places fail: one next(error), a RequestValidationError",

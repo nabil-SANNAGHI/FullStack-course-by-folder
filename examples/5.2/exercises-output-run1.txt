@@ -43,7 +43,7 @@ FAIL: ex-v2: a /v2 router with { data, next } mounted beside /v1 over one servic
 exit 1
 $ node examples/5.2/exercises/ex-collect/check-collect.mjs
 ok   all three pass: next() once with no argument, every value replaced
-ok   a second validateAll on the same request replaces query again, and it stays enumerable
+ok   a second validateAll replaces query again; it stays enumerable
 ok   three places fail: one next(error), a RequestValidationError
 ok   its where and code are the first failing place's
 FAIL its message holds every issue, params then query then body
@@ -107,7 +107,7 @@ PASS: v1 and v2 share one service; v2 answers { data, next }
 exit 0
 $ node examples/5.2/exercises/ex-collect/check-collect.mjs
 ok   all three pass: next() once with no argument, every value replaced
-ok   a second validateAll on the same request replaces query again, and it stays enumerable
+ok   a second validateAll replaces query again; it stays enumerable
 ok   three places fail: one next(error), a RequestValidationError
 ok   its where and code are the first failing place's
 ok   its message holds every issue, params then query then body
