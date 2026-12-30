@@ -1,0 +1,12 @@
+# file	line	class	from	to	reason
+versions.mts	*	number	1024	*	Gap by design: /v1 is the mount you are given and the check sends no POST, so its body limit is never read; the exercise is the list.
+midstream-test.mts	*	number	5000	*	Gap by design: the bound ends a fetch that hangs; none of the eight apps hangs, and no duration is asserted.
+midstream-test.mts	*	number	1000	*	Gap by design: the bound only ends the wait for a row that never comes (the app that logs nothing); the verdict is the same at 999 or 1001 ms.
+midstream-test.mts	*	relational	<	*	Equivalent for the verdict: the wait ends one tick later at the deadline, and the verdict does not read the time.
+midstream-test.mts	*	number	10	*	Gap by design: the poll interval only changes how soon the row is seen, not whether.
+midstream-test.mts	*	number	100	*	Gap by design: the pause for a late second row; the app that writes one does it after 40 ms, so 99 or 101 ms both see it.
+midstream-test.mts	*	statement deleted	await target.close();	*	Cleanup only: a server left open leaks a socket and a timer, and the check ends with process.exit; the probe's leftover count (0) is the proof, no verdict changes.
+midstream-test.mts	*	await	*	*	Cleanup only: a close that is not awaited still runs; the check ends with process.exit, so no verdict changes.
+midstream-test.mts	*	close	*	*	Cleanup only: a server left open leaks a socket and a timer, and the check ends with process.exit; the probe's leftover count (0) is the proof, no verdict changes.
+midstream-test.mts	*	second	*	*	Gap: the app that writes a second answer writes it as a new line, which the line count already refuses; none of the eight apps writes it on the first line.
+typed.mts	*	answer	*	*	Equivalent: after validate the lines are always an array, so `true` and `Array.isArray(...)` answer the same; an invalid order is refused before the handler.

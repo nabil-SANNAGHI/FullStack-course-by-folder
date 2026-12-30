@@ -1,0 +1,131 @@
+$ bash examples/5.2/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/5.2/exercises/ex-stack/check-stack.mjs
+ok   the stack as given: 500 as an HTML page, neither handler ran
+FAIL prediction is one of early, three, default
+FAIL prediction: the default handler answered GET /boom
+ok   fixed: GET /ok is still 200 {"ok":true}
+FAIL fixed: GET /boom is 500 JSON {"error":{"code":"INTERNAL"}}
+FAIL fixed: the message of the error is not in the answer
+FAIL: ex-stack: predict who answers GET /boom, then make it JSON INTERNAL
+exit 1
+$ node examples/5.2/exercises/ex-params/check-params.mjs
+FAIL the schema takes 1 to 64 characters
+ok   a known ref is 200 and the order
+ok   a ref of 64 characters still goes through
+FAIL a ref of 65 characters is 400 INVALID_PARAMS
+FAIL the handler never saw the long ref
+FAIL an unknown short ref is still 404 from the handler
+FAIL: ex-params: refParams (1 to 64 characters) in validate({ params })
+exit 1
+$ node examples/5.2/exercises/ex-typed/check-typed.mjs
+ok   the compiler reports no error in typed.mts (0 found)
+FAIL a @ts-expect-error line is in the file
+ok   typedApp: a valid order is 201 and the lines are an array
+FAIL typedApp: lines as text is 400 INVALID_ORDER
+ok   lieApp: the same body is 201 and the handler sees lines that are not an array
+ok   lieApp keeps the error layer: text that is not JSON is 400 BAD_JSON
+FAIL: ex-typed: validate's generics, a @ts-expect-error, the lie without validate
+exit 1
+$ node examples/5.2/exercises/ex-v2/check-v2.mjs
+ok   v1 keeps its shape: items and next
+FAIL v2: data and the same cursor, no items key
+FAIL both versions called the one service
+FAIL v2 second page: the last order and next null
+FAIL v2 default limit: all three, next null
+FAIL v2 limit=0 is 400 INVALID_QUERY
+FAIL v2 forged cursor is 400 INVALID_QUERY
+ok   v2 paths match like v1: upper case and a trailing slash are 404
+ok   v1 still serves one order
+ok   v3 is the JSON 404
+FAIL: ex-v2: a /v2 router with { data, next } mounted beside /v1 over one service
+exit 1
+$ node examples/5.2/exercises/ex-collect/check-collect.mjs
+ok   all three pass: next() once with no argument, every value replaced
+ok   a second validateAll on the same request replaces query again, and it stays enumerable
+ok   three places fail: one next(error), a RequestValidationError
+ok   its where and code are the first failing place's
+FAIL its message holds every issue, params then query then body
+FAIL query and body fail: where is query, code is the one given for query
+ok   only the body fails: where body, the code given for body
+FAIL a failure replaces nothing, not even a place that passed
+ok   a place with no schema is left alone
+FAIL: ex-collect: validateAll reports the issues of all three places, params first
+exit 1
+$ node examples/5.2/exercises/ex-midstream/check-midstream.mjs
+ok   a correct app: cut once, one row with code INTERNAL and the id: true
+ok   a correct app whose row is written 250 ms after the cut: true
+FAIL no row is written: false
+FAIL the failure is logged twice, the second row 40 ms later: false
+FAIL the row says code UNKNOWN: false
+FAIL the row has no request id (no context layer): false
+FAIL the body ends cleanly, truncated and looking complete: false
+FAIL a JSON error is written into the stream, then the cut: false
+FAIL: ex-midstream: provesMidstream(start), true only for the correct failure handling
+exit 1
+=== solutions
+$ node examples/5.2/exercises/ex-stack/check-stack.mjs
+ok   the stack as given: 500 as an HTML page, neither handler ran
+ok   prediction is one of early, three, default
+ok   prediction: the default handler answered GET /boom
+ok   fixed: GET /ok is still 200 {"ok":true}
+ok   fixed: GET /boom is 500 JSON {"error":{"code":"INTERNAL"}}
+ok   fixed: the message of the error is not in the answer
+PASS: GET /boom was answered by the default handler; one four-parameter handler last
+exit 0
+$ node examples/5.2/exercises/ex-params/check-params.mjs
+ok   the schema takes 1 to 64 characters
+ok   a known ref is 200 and the order
+ok   a ref of 64 characters still goes through
+ok   a ref of 65 characters is 400 INVALID_PARAMS
+ok   the handler never saw the long ref
+ok   an unknown short ref is still 404 from the handler
+PASS: a ref over 64 characters is 400 INVALID_PARAMS before the handler
+exit 0
+$ node examples/5.2/exercises/ex-typed/check-typed.mjs
+ok   the compiler reports no error in typed.mts (0 found)
+ok   a @ts-expect-error line is in the file
+ok   typedApp: a valid order is 201 and the lines are an array
+ok   typedApp: lines as text is 400 INVALID_ORDER
+ok   lieApp: the same body is 201 and the handler sees lines that are not an array
+ok   lieApp keeps the error layer: text that is not JSON is 400 BAD_JSON
+PASS: typedApp is checked by validate and by the compiler; lieApp shows the lie
+exit 0
+$ node examples/5.2/exercises/ex-v2/check-v2.mjs
+ok   v1 keeps its shape: items and next
+ok   v2: data and the same cursor, no items key
+ok   both versions called the one service
+ok   v2 second page: the last order and next null
+ok   v2 default limit: all three, next null
+ok   v2 limit=0 is 400 INVALID_QUERY
+ok   v2 forged cursor is 400 INVALID_QUERY
+ok   v2 paths match like v1: upper case and a trailing slash are 404
+ok   v1 still serves one order
+ok   v3 is the JSON 404
+PASS: v1 and v2 share one service; v2 answers { data, next }
+exit 0
+$ node examples/5.2/exercises/ex-collect/check-collect.mjs
+ok   all three pass: next() once with no argument, every value replaced
+ok   a second validateAll on the same request replaces query again, and it stays enumerable
+ok   three places fail: one next(error), a RequestValidationError
+ok   its where and code are the first failing place's
+ok   its message holds every issue, params then query then body
+ok   query and body fail: where is query, code is the one given for query
+ok   only the body fails: where body, the code given for body
+ok   a failure replaces nothing, not even a place that passed
+ok   a place with no schema is left alone
+PASS: every failing place is reported, in a fixed order; nothing half-applied
+exit 0
+$ node examples/5.2/exercises/ex-midstream/check-midstream.mjs
+ok   a correct app: cut once, one row with code INTERNAL and the id: true
+ok   a correct app whose row is written 250 ms after the cut: true
+ok   no row is written: false
+ok   the failure is logged twice, the second row 40 ms later: false
+ok   the row says code UNKNOWN: false
+ok   the row has no request id (no context layer): false
+ok   the body ends cleanly, truncated and looking complete: false
+ok   a JSON error is written into the stream, then the cut: false
+PASS: provesMidstream is true for the correct app and false for each broken one
+exit 0
+children left alive: 0

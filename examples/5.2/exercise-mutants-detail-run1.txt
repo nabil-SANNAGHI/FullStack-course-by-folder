@@ -1,0 +1,153 @@
+g1 killed (ex-stack, exit 1) stack.mts:15 statement deleted: addRoutes(app); => 
+g2 killed (ex-stack, exit 1) stack.mts:17 statement deleted: handleError(res, err, quiet); => 
+g3 killed (ex-params, exit 1) params.mts:11 number: 1 => 0
+g4 killed (ex-params, exit 1) params.mts:11 number: 1 => 2
+g5 killed (ex-params, exit 1) params.mts:11 number: 64 => 63
+g6 killed (ex-params, exit 1) params.mts:11 number: 64 => 65
+g7 skipped (does not parse) params.mts:16 relational: < => <=
+g8 skipped (does not parse) params.mts:16 relational: > => >=
+g9 killed (ex-params, exit 1) params.mts:18 condition: order === undefined => false
+g10 killed (ex-params, exit 1) params.mts:18 condition: order === undefined => true
+g11 killed (ex-params, exit 1) params.mts:18 equality: === => !==
+g12 killed (ex-params, exit 1) params.mts:18 number: 404 => 403
+g13 killed (ex-params, exit 1) params.mts:18 number: 404 => 405
+g14 killed (ex-params, exit 1) params.mts:19 statement deleted: res.status(200).json(order); => 
+g15 killed (ex-params, exit 1) params.mts:19 number: 200 => 199
+g16 killed (ex-params, exit 1) params.mts:19 number: 200 => 201
+g17 killed (ex-typed, exit 1) typed.mts:13 statement deleted: app.use(express.json()); => 
+g18 killed (ex-typed, exit 1) typed.mts:18 statement deleted: res.status(201).json({ ref: req.body.ref, lines: Array.isArray(req.body.lines) }); => 
+g19 killed (ex-typed, exit 1) typed.mts:18 number: 201 => 200
+g20 killed (ex-typed, exit 1) typed.mts:18 number: 201 => 202
+g21 killed (ex-typed, exit 1) typed.mts:20 statement deleted: app.use(errorHandler(silentLogger)); => 
+g22 skipped (type position: no runtime effect) typed.mts:24 relational: < => <=
+g23 skipped (type position: no runtime effect) typed.mts:24 relational: < => <=
+g24 skipped (type position: no runtime effect) typed.mts:24 relational: > => >=
+g25 skipped (type position: no runtime effect) typed.mts:24 relational: > => >=
+g26 killed (ex-typed, exit 1) typed.mts:28 statement deleted: app.use(express.json()); => 
+g27 killed (ex-typed, exit 1) typed.mts:30 statement deleted: res.status(201).json({ ref: req.body.ref, lines: Array.isArray(req.body.lines) }); => 
+g28 killed (ex-typed, exit 1) typed.mts:30 number: 201 => 200
+g29 killed (ex-typed, exit 1) typed.mts:30 number: 201 => 202
+g30 killed (ex-typed, exit 1) typed.mts:32 statement deleted: app.use(errorHandler(silentLogger)); => 
+g31 killed (ex-v2, exit 1) versions.mts:19 boolean: true => false
+g32 killed (ex-v2, exit 1) versions.mts:19 boolean: true => false
+g33 killed (ex-v2, exit 1) versions.mts:22 await: await  => 
+g34 killed (ex-v2, exit 1) versions.mts:23 statement deleted: res.status(200).json({ data: page.items, next: page.next ?? null }); => 
+g35 killed (ex-v2, exit 1) versions.mts:23 number: 200 => 199
+g36 killed (ex-v2, exit 1) versions.mts:23 number: 200 => 201
+g37 killed (ex-v2, exit 1) versions.mts:30 statement deleted: app.use("/v1", ordersRouter(createOrdersController(service), { bodyLimit: 1024 })); => 
+g38 survived (ex-v2, exit 0) versions.mts:30 number: 1024 => 1023
+g39 survived (ex-v2, exit 0) versions.mts:30 number: 1024 => 1025
+g40 killed (ex-v2, exit 1) versions.mts:31 statement deleted: app.use("/v2", v2Router(service)); => 
+g41 killed (ex-v2, exit 1) versions.mts:32 statement deleted: app.use(notFound); => 
+g42 killed (ex-v2, exit 1) versions.mts:33 statement deleted: app.use(errorHandler(logger)); => 
+g43 skipped (does not parse) collect-validate.mts:20 relational: < => <=
+g44 skipped (does not parse) collect-validate.mts:20 relational: < => <=
+g45 skipped (does not parse) collect-validate.mts:20 relational: > => >=
+g46 skipped (does not parse) collect-validate.mts:20 relational: > => >=
+g47 killed (ex-collect, exit 1) collect-validate.mts:27 condition: schema === undefined => false
+g48 killed (ex-collect, exit 1) collect-validate.mts:27 condition: schema === undefined => true
+g49 killed (ex-collect, exit 1) collect-validate.mts:27 equality: === => !==
+g50 killed (ex-collect, exit 1) collect-validate.mts:29 condition: result.success => false
+g51 killed (ex-collect, exit 1) collect-validate.mts:29 condition: result.success => true
+g52 killed (ex-collect, exit 1) collect-validate.mts:32 number: 0 => 1
+g53 killed (ex-collect, exit 1) collect-validate.mts:33 condition: first !== undefined => false
+g54 killed (ex-collect, exit 1) collect-validate.mts:33 condition: first !== undefined => true
+g55 killed (ex-collect, exit 1) collect-validate.mts:33 equality: !== => ===
+g56 killed (ex-collect, exit 1) collect-validate.mts:39 condition: where === "query" => false
+g57 killed (ex-collect, exit 1) collect-validate.mts:39 condition: where === "query" => true
+g58 killed (ex-collect, exit 1) collect-validate.mts:39 equality: === => !==
+g59 killed (ex-collect, exit 1) collect-validate.mts:42 boolean: true => false
+g60 killed (ex-collect, exit 1) collect-validate.mts:43 boolean: true => false
+g61 killed (ex-collect, exit 1) collect-validate.mts:46 statement deleted: req[where] = data as never; => 
+g62 killed (ex-collect, exit 1) collect-validate.mts:49 statement deleted: next(); => 
+g63 skipped (does not parse) midstream-test.mts:10 relational: < => <=
+g64 skipped (does not parse) midstream-test.mts:10 relational: > => >=
+g65 skipped (does not parse) midstream-test.mts:10 relational: < => <=
+g66 skipped (does not parse) midstream-test.mts:10 relational: > => >=
+g67 killed (ex-midstream, exit 1) midstream-test.mts:11 await: await  => 
+g68 killed (ex-midstream, exit 1) midstream-test.mts:13 await: await  => 
+g69 survived (ex-midstream, exit 0) midstream-test.mts:15 number: 5000 => 4999
+g70 survived (ex-midstream, exit 0) midstream-test.mts:15 number: 5000 => 5001
+g71 killed (ex-midstream, exit 1) midstream-test.mts:18 boolean: false => true
+g72 killed (ex-midstream, exit 1) midstream-test.mts:22 boolean: true => false
+g73 killed (ex-midstream, exit 1) midstream-test.mts:24 equality: === => !==
+g74 survived (ex-midstream, exit 0) midstream-test.mts:25 number: 1000 => 1001
+g75 survived (ex-midstream, exit 0) midstream-test.mts:25 number: 1000 => 999
+g76 killed (ex-midstream, exit 1) midstream-test.mts:26 equality: === => !==
+g77 killed (ex-midstream, exit 1) midstream-test.mts:26 number: 0 => 1
+g78 hung (ex-midstream, exit 124) midstream-test.mts:26 logical: && => ||
+g79 survived (ex-midstream, exit 0) midstream-test.mts:26 relational: < => <=
+g80 killed (ex-midstream, exit 1) midstream-test.mts:26 await: await  => 
+g81 survived (ex-midstream, exit 0) midstream-test.mts:26 number: 10 => 11
+g82 survived (ex-midstream, exit 0) midstream-test.mts:26 number: 10 => 9
+g83 killed (ex-midstream, exit 1) midstream-test.mts:27 await: await  => 
+g84 survived (ex-midstream, exit 0) midstream-test.mts:27 number: 100 => 101
+g85 survived (ex-midstream, exit 0) midstream-test.mts:27 number: 100 => 99
+g86 killed (ex-midstream, exit 1) midstream-test.mts:29 equality: === => !==
+g87 killed (ex-midstream, exit 1) midstream-test.mts:29 number: 200 => 199
+g88 killed (ex-midstream, exit 1) midstream-test.mts:29 number: 200 => 201
+g89 killed (ex-midstream, exit 1) midstream-test.mts:29 logical: && => ||
+g90 killed (ex-midstream, exit 1) midstream-test.mts:29 logical: && => ||
+g91 killed (ex-midstream, exit 1) midstream-test.mts:29 equality: === => !==
+g92 killed (ex-midstream, exit 1) midstream-test.mts:29 number: 2 => 1
+g93 killed (ex-midstream, exit 1) midstream-test.mts:29 number: 2 => 3
+g94 killed (ex-midstream, exit 1) midstream-test.mts:29 logical: && => ||
+g95 killed (ex-midstream, exit 1) midstream-test.mts:30 negation: ! => 
+g96 killed (ex-midstream, exit 1) midstream-test.mts:30 logical: && => ||
+g97 killed (ex-midstream, exit 1) midstream-test.mts:30 equality: === => !==
+g98 killed (ex-midstream, exit 1) midstream-test.mts:30 number: 1 => 0
+g99 killed (ex-midstream, exit 1) midstream-test.mts:30 number: 1 => 2
+g100 killed (ex-midstream, exit 1) midstream-test.mts:30 logical: && => ||
+g101 skipped (does not parse) midstream-test.mts:31 optional chain: ?. => .
+g102 killed (ex-midstream, exit 1) midstream-test.mts:31 equality: === => !==
+g103 killed (ex-midstream, exit 1) midstream-test.mts:31 logical: && => ||
+g104 killed (ex-midstream, exit 1) midstream-test.mts:31 equality: === => !==
+g105 killed (ex-midstream, exit 1) midstream-test.mts:31 logical: && => ||
+g106 killed (ex-midstream, exit 1) midstream-test.mts:32 equality: === => !==
+g107 survived (ex-midstream, exit 0) midstream-test.mts:34 statement deleted: await target.close(); => 
+g108 survived (ex-midstream, exit 0) midstream-test.mts:34 await: await  => 
+m1 killed (ex-stack, exit 1) stack.mts:16 arity: (err: unknown, _req: Request, res: Response, _next: NextFunction) => (err: unknown, _req: Request, res: Response)
+m2 killed (ex-stack, exit 1) stack.mts:15 order: addRoutes(app);   app.use( => app.use(
+m3 killed (ex-stack, exit 1) stack.mts:17 leak: handleError(res, err, quiet); => res.status(500).json({ error: { code: "INTERNAL", message: String(err) } });
+m4 killed (ex-stack, exit 1) stack.mts:11 prediction: = "default" => = "early"
+m5 killed (ex-stack, exit 1) stack.mts:11 prediction: = "default" => = "three"
+m6 killed (ex-params, exit 1) params.mts:11 bounds: .min(1) => (deleted)
+m7 killed (ex-params, exit 1) params.mts:11 bounds: .min(1) => .min(2)
+m8 killed (ex-params, exit 1) params.mts:15 place: validate({ params: refParams }) => validate({ query: refParams })
+m9 killed (ex-params, exit 1) params.mts:15 layer: validate({ params: refParams }),     (req => (req
+m10 killed (ex-params, exit 1) params.mts:18 status: res.status(404) => res.status(400)
+m11 killed (ex-typed, exit 1) typed.mts:14 code: validate({ body: orderBody }, { body: "INVALID_ORDER" }) => validate({ body: orderBody })
+m12 killed (ex-typed, exit 1) typed.mts:16 directive: // @ts-expect-error a SupplierOrder has no `nope` => (deleted)
+m13 killed (ex-typed, exit 1) typed.mts:14 layer: validate({ body: orderBody }, { body: "INVALID_ORDER" }),     (req, res) => (req, res)
+m14 killed (ex-typed, exit 1) typed.mts:24 claim: unknown, SupplierOrder>; => unknown, unknown>;
+m15 killed (ex-typed, exit 1) typed.mts:29 lie: app.post("/orders", (req: Claimed, res: Response) => app.post("/orders", validate({ body: orderBody }), (req: Claimed, res: Response)
+m16 survived (ex-typed, exit 0) typed.mts:17 answer: void req.body.nope;       res.status(201).json({ ref: req.body.ref, lines: Array.isArray(req.body.lines) }); => void req.body.nope;       res.status(201).json({ ref: req.body.ref, lines: true });
+m17 killed (ex-v2, exit 1) versions.mts:23 null: page.next ?? null => page.next
+m18 killed (ex-v2, exit 1) versions.mts:23 shape: data: page.items => items: page.items
+m19 killed (ex-v2, exit 1) versions.mts:20 layer: validate({ query: listQuery }), async => async
+m20 killed (ex-v2, exit 1) versions.mts:31 mount: app.use("/v2", v2Router(service)); => app.use("/v3", v2Router(service));
+m21 killed (ex-v2, exit 1) versions.mts:30 mount: app.use("/v1", ordersRouter => app.use("/v0", ordersRouter
+m22 killed (ex-v2, exit 1) versions.mts:19 options: { strict: true, caseSensitive: true } => { caseSensitive: true }
+m23 killed (ex-v2, exit 1) versions.mts:19 options: { strict: true, caseSensitive: true } => { strict: true }
+m24 killed (ex-v2, exit 1) versions.mts:19 options: { strict: true, caseSensitive: true } => {}
+m25 killed (ex-v2, exit 1) versions.mts:23 status: res.status(200).json({ data => res.status(201).json({ data
+m26 killed (ex-v2, exit 1) versions.mts:22 forward: service.list({ limit, cursor }) => service.list({ limit })
+m27 killed (ex-v2, exit 1) versions.mts:22 forward: service.list({ limit, cursor }) => service.list({ cursor, limit: 2 })
+m28 killed (ex-collect, exit 1) collect-validate.mts:11 order: const PLACES = ["params", "query", "body"] as const; => const PLACES = ["body", "query", "params"] as const;
+m29 killed (ex-collect, exit 1) collect-validate.mts:32 first: const first = failed[0]; => const first = failed.at(-1);
+m30 killed (ex-collect, exit 1) collect-validate.mts:35 issues: failed.flatMap((place) => place.issues) => first.issues
+m31 killed (ex-collect, exit 1) collect-validate.mts:34 codes: codes[first.where] ?? DEFAULT_CODES[first.where] => DEFAULT_CODES[first.where]
+m32 killed (ex-collect, exit 1) collect-validate.mts:29 replace: parsed.push([where, result.data]) => parsed.push([where, req[where]])
+m33 killed (ex-collect, exit 1) collect-validate.mts:29 partial: if (result.success) parsed.push([where, result.data]); => if (result.success) req[where] = result.data as never;
+m34 killed (ex-collect, exit 1) collect-validate.mts:40 assign: Object.defineProperty(req, "query", {           value: data,           configurable: true,           enumerable: true,         }); => req.query = data as never;
+m35 killed (ex-midstream, exit 1) midstream-test.mts:14 header: "x-request-id": "ex-6" => "x-request-id": "ex-7"
+m36 killed (ex-midstream, exit 1) midstream-test.mts:14 header: "x-request-id" => "x-request-ids"
+m37 killed (ex-midstream, exit 1) midstream-test.mts:32 id: row["requestId"] === "ex-6" => row["requestId"] === "ex-7"
+m38 killed (ex-midstream, exit 1) midstream-test.mts:24 msg: row["msg"] === "request failed" => row["msg"] === "request failedX"
+m39 killed (ex-midstream, exit 1) midstream-test.mts:31 level: row?.["level"] === "error" => row?.["level"] === "warn"
+m40 killed (ex-midstream, exit 1) midstream-test.mts:31 code: row["code"] === "INTERNAL" => row["code"] === "UNKNOWN"
+m41 survived (ex-midstream, exit 0) midstream-test.mts:30 second: !text.includes("error") && => (deleted)
+m42 killed (ex-midstream, exit 1) midstream-test.mts:13 path: /orders/export` => /orders/exports`
+m43 killed (ex-midstream, exit 1) midstream-test.mts:22 cut: cut = true; => cut = false;
+m44 killed (ex-midstream, exit 1) midstream-test.mts:27 wait: await sleep(100); // a second row, if the app writes one, is written by now => (deleted)
+m45 survived (ex-midstream, exit 0) midstream-test.mts:34 close: await target.close(); => (deleted)
