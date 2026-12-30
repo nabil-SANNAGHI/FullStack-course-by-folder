@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.7/token-mixup.mts
+adapter asks nothing: boots
+adapter asks ORDER_REPOSITORY:
+  TypeError: Cannot convert a Symbol value to a string

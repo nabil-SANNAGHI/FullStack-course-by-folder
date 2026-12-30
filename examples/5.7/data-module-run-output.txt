@@ -1,0 +1,11 @@
+$ node scripts/run-nest-example.mjs examples/5.7/data-module-run.mts
+memory 200 PO-1 EUR 105 bytes
+file   200 PO-1 EUR 105 bytes
+sqlite 200 PO-1 EUR 105 bytes
+sqlite open before close: true
+sqlite open after close:  false
+same body from all three: true
+Nest can't resolve dependencies of the Symbol(ORDER_ADAPTER) (?).
+  Please make sure that the argument Symbol(ORDER_STORE)
+  at index [0] is available in the DataModule module.
+double answers: undefined [ 'PO-9' ]
