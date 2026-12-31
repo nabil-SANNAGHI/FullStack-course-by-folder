@@ -1,0 +1,13 @@
+$ node scripts/run-nest-example.mjs examples/5.9/alive.mts
+status before connect()              []
+status after connect()               ["connected"]
+check, service up                    up
+check, ping held (deadline 20)       down: timeout
+status, ping held                    ["connected"]
+status after the service closed      ["connected","disconnected"]
+check, service closed                down: refused
+status after that check              ["connected","disconnected"]
+check, service restarted             up
+status after the restart             ["connected","disconnected","connected"]
+in flight, gracefulShutdown false    {"failed":"Connection closed"}
+in flight, gracefulShutdown true     {"reply":"finished"}
