@@ -1,0 +1,13 @@
+$ node examples/5.7/unit-of-work-run.mts
+1. third order invalid (empty ref)
+  inside the unit, stored: 0 read own write: PO-1
+  failed: Error
+  stored: 0 log: 0
+2. three valid orders
+  inside the unit, stored: 0 read own write: PO-1
+  stored: 3 log: [ 'orders placed: 3, stored 3' ]
+3. the handler fails after a put
+  failed: boom
+  stored: 3 log entries: 1
+4. a write after the unit ended
+  late write: UnitEndedError stored: 3

@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.7/unit-of-work-nest.mts
+batch with a bad second order: 400 stored: 0
+batch of three: 201 {"stored":3} stored: 3
+one order, the commit fails: 500 Location: /orders/PO-1

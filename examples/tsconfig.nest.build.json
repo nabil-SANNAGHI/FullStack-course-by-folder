@@ -11,5 +11,6 @@
   },
   "exclude": ["*/broken/**", "*/configs/**", "5.3/lab-b-differences.mts",
     "5.4/lab-b-differences.mts", "5.5/lab-b-differences.mts",
-    "5.7/file-adapter*.mts"]
+    "5.7/file-adapter*.mts", "5.7/contract-run.test.mts",
+    "5.7/contract-traps.mts"]
 }
