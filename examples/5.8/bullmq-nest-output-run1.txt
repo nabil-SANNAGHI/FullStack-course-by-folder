@@ -1,0 +1,6 @@
+$ node scripts/run-nest-example.mjs examples/5.8/bullmq-nest.mts
+job import started, tenant t-acme
+app.close() called
+job import finished
+app.close() resolved
+job id is a string: true
