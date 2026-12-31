@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.8/clinic-nest.mts
+e. cron "plain", two ticks          most runs at once: 2
+e. cron "guarded", two ticks        most runs at once: 1
+f. emit, default                    returned true, nothing else shown
+f. emitAsync, suppressErrors off    rejects: Error: receipt failed
