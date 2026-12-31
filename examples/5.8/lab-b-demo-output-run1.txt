@@ -1,0 +1,22 @@
+$ node examples/5.8/lab-b-demo.mjs
+== one instance (3745)
+  POST /imports                 202 queued, Location is /imports/<id>: true
+  same key, same body           202, same id: true, idempotent-replayed: true
+  same key, another body        409 IDEMPOTENCY_KEY_REUSED
+  no key                        400 INVALID_INPUT
+  GET /imports/<id>             200 succeeded, attempts 1, stored 3
+  another tenant                404 NOT_FOUND
+  same key, another tenant      202, same id: false
+  GET /imports/batch            404 NOT_FOUND
+  GET /imports                  405, allow: POST
+  GET /orders (acme)            PO-1 PO-2 PO-3
+  receipt rows, placed rows     0, 2 (count 3)
+== two instances, one key (3746, 3747)
+  both answer                   202 202, same id: false
+  imports run                   1 on one, 1 on the other
+== close while an import writes (3745, sqlite)
+  close while writing           finished: false
+  after close                   completed, result {"stored":1}
+  a new job after close         refused: the queue is closed
+exit: 0
+ports after: 000 000 000 (000: nothing listens)

@@ -1,0 +1,31 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 246
+ℹ pass 246
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/{imports,jobs-shutdown}.test.mjs
+✔ 202 with a Location; the job is queued, then running, then succeeded
+✔ each import stores its rows in its own tenant; no receipt job is made
+✔ the same key and body again: the same job, flagged as a replay, one run
+✔ the same key with another body is a 409 and queues nothing
+✔ twenty requests with one key make one job, while the first is inside add()
+✔ keys are per tenant, and a job of another tenant is a 404
+✔ a missing or malformed key is a 400 before anything is queued
+✔ a bad row fails the job with the row's message and stores none of the rows
+✔ a ref twice in one import fails the job and stores none, like the batch route
+✔ a retryable failure is retried and the job succeeds on its second try
+✔ a write that fails in the middle of the import stores none: one unit
+✔ the feed serves pages of 100 rows and the last page has no cursor
+✔ a 250-row import is read in pages and stores every row
+✔ bad bodies are 400, unknown ids and `batch` are 404, other methods are 405
+✔ a queue that refuses the job gives the key back: the retry is accepted
+✔ the status route shows import jobs only: a receipt job's id is a 404
+✔ the real root module reads the JSON body of POST /imports
+✔ app.close() waits for a running import: it succeeds against an open database
+✔ after the close a waiting job stays waiting and the queue refuses a new one
+✔ the app's close also closes the lock file's handle, once
+✔ the closer is harmless twice: with no lock file, and with a handle closed
+ℹ tests 21
+ℹ pass 21
+ℹ fail 0
+ℹ skipped 0

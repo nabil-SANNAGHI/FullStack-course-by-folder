@@ -1,0 +1,116 @@
+$ bash examples/5.8/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 246 ℹ fail 0  processes left: 0, folders left: 0
+generated 185: skipped 26 (22 does not parse, 4 type position: no runtime effect)
+run 159: killed by the module's own test file 123, killed only by another test file 0,
+    hung 23, survived 13
+runs that left a process or a temporary folder behind: 0
+by class (run: killed + hung / survived):
+  405 on the id removed 1    1 / 0
+  405 on the root removed 1    1 / 0
+  allow wrong        2    2 / 0
+  await              6    6 / 0
+  body schema dropped 1    1 / 0
+  boolean            4    4 / 0
+  claim after the await 1    1 / 0
+  claim kept on failure 1    1 / 0
+  claim key not length-prefixed 1    1 / 0
+  claim key without tenant 1    1 / 0
+  close hook moved   2    2 / 0
+  condition          22   22 / 0
+  conflict code      1    1 / 0
+  controller removed 1    1 / 0
+  duplicate check removed 1    1 / 0
+  equality           12   12 / 0
+  error dropped      1    1 / 0
+  error fallback     1    1 / 0
+  fingerprint of one row 1    1 / 0
+  handler name       1    1 / 0
+  header name        1    1 / 0
+  imports parser on GET 1    1 / 0
+  imports parser on the wrong path 1    1 / 0
+  imports parser removed 1    1 / 0
+  job id not passed  1    1 / 0
+  job name filter removed 1    1 / 0
+  job name           1    1 / 0
+  key alphabet       1    1 / 0
+  key anchors        1    1 / 0
+  key length         4    4 / 0
+  key not checked    1    1 / 0
+  label              4    4 / 0
+  limit              5    5 / 0
+  location dropped   1    1 / 0
+  location wrong     1    1 / 0
+  lock file not closed 1    1 / 0
+  logical            1    1 / 0
+  negation           1    1 / 0
+  number             25   22 / 3
+  optional chain     2    1 / 1
+  page size          2    2 / 0
+  processor removed  1    1 / 0
+  queue not closed   1    1 / 0
+  relational         5    5 / 0
+  replay header always 1    1 / 0
+  replay header dropped 1    1 / 0
+  replay not flagged 1    1 / 0
+  row shape dropped  1    1 / 0
+  rows not validated 1    1 / 0
+  rows placed one by one 1    1 / 0
+  service removed    1    1 / 0
+  statement deleted  20   12 / 8
+  status code        1    1 / 0
+  stored count       1    0 / 1
+  stored dropped     1    1 / 0
+  tenant box removed 1    1 / 0
+  tenant filter removed 1    1 / 0
+  tenant not in the job 1    1 / 0
+by file:
+  app.module.mts           3    3 / 0
+  import.processor.mts     27   22 / 5
+  imports.controller.mts   28   26 / 2
+  imports.dto.mts          22   22 / 0
+  imports.service.mts      49   47 / 2
+  jobs.module.mts          30   26 / 4
+hung (still running at the 25 s limit, ended by timeout): exit 124 x 23; 137 would
+    mean the -k kill was needed
+survivors (13), grouped by reason (count, reason, then file:line, class, change):
+  8x the same behaviour on every input tried (the constructor still assigns the
+      parameter property's value); `tsc -p api-nest` rejects it (TS2339), so the typecheck
+      gate kills it, the tests do not
+    - jobs.module.mts:37 statement deleted: readonly queue: JobQueue; => (deleted)
+    - jobs.module.mts:38 statement deleted: readonly lockDb: DatabaseSync |
+        undefined; => (deleted)
+    - imports.service.mts:26 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - imports.service.mts:27 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - imports.controller.mts:19 statement deleted: readonly imports: ImportsService;
+        => (deleted)
+    - import.processor.mts:35 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - import.processor.mts:36 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - import.processor.mts:37 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+  2x the default cap on a wait is read only by a job that fails six times: the probe's
+      8-try job waits `1600,1999,1999` or `1600,2001,2001` against `1600,2000,2000`; no
+      Lab B test runs a job that long (nor does Lab A's default-queue test, which stops
+      after the waits of 100 and 200 ms)
+    - jobs.module.mts:65 number: 2_000 => 1999
+    - jobs.module.mts:65 number: 2_000 => 2001
+  1x `tsc -p api-nest` rejects it (TS2532: the first issue may be undefined); the
+      fallback `"bad key"` it guards is never read, because a failed parse has at least
+      one issue (the probe prints 1 for five bad keys)
+    - imports.controller.mts:35 optional chain: ?. => .
+  1x the feed's `requests` field starts at 0 and the import never reads it (it reads
+      pages through `fetchPage`): the probe prints `0` against `1` before reading, and
+      nothing else changes
+    - import.processor.mts:23 number: 0 => 1
+  1x `parsed.length` and `job.data.rows.length` are the same number: the reader yields
+      one order per row or throws (the probe's three rows report `{"stored":3}` either
+      way), so no input tells them apart
+    - import.processor.mts:65 stored count: return { stored: parsed.length }; =>
+        return { stored: job.data.rows.length };
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

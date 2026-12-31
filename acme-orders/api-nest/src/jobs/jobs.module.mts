@@ -1,14 +1,18 @@
 // file: acme-orders/api-nest/src/jobs/jobs.module.mts
-// Everything that runs outside a request (Chapter 5.8): the queue, the lock, the receipt
-// processor, the nightly export and the event listener. The host chooses the lock; the
-// queue closes first when the app closes (Section 5.8.10). ScheduleModule.forRoot() is
-// imported here and nowhere else (Section 5.8.6).
+// Everything that runs outside a request (Chapter 5.8): the queue, the lock, the import
+// routes and their processor, the receipt processor, the nightly export and the event
+// listener. The host chooses the lock; the queue closes first when the app closes
+// (Section 5.8.10). ScheduleModule.forRoot() is imported here and nowhere else (Section
+// 5.8.6).
 import { DatabaseSync } from "node:sqlite";
 import { Inject, Injectable, Module } from "@nestjs/common";
 import type { DynamicModule, OnModuleDestroy } from "@nestjs/common";
 import { ScheduleModule } from "@nestjs/schedule";
 import { OrdersModule } from "../orders/orders.module.mts";
 import { EXPORT_DIR, JOB_LOCK, JOB_QUEUE } from "../tokens.mts";
+import { ImportProcessor } from "./import.processor.mts";
+import { ImportsController } from "./imports.controller.mts";
+import { ImportsService } from "./imports.service.mts";
 import { createMemoryLock, createSqliteLock } from "./job-lock.mts";
 import type { JobLock } from "./job-lock.mts";
 import type { JobQueue } from "./job-queue.mts";
@@ -29,7 +33,7 @@ const LOCK_DB = Symbol("LOCK_DB");
 // Closes in onModuleDestroy: Nest destroys a module before the modules it uses, so the
 // queue stops before the data module closes its database.
 @Injectable()
-class JobsCloser implements OnModuleDestroy {
+export class JobsCloser implements OnModuleDestroy {
   readonly queue: JobQueue;
   readonly lockDb: DatabaseSync | undefined;
 
@@ -53,6 +57,7 @@ export class JobsModule {
     return {
       module: JobsModule,
       imports: [ScheduleModule.forRoot(), OrdersModule],
+      controllers: [ImportsController],
       providers: [
         {
           provide: JOB_QUEUE,
@@ -75,6 +80,8 @@ export class JobsModule {
         },
         { provide: EXPORT_DIR, useValue: options.exportDir },
         JobsCloser,
+        ImportsService,
+        ImportProcessor,
         ReceiptProcessor,
         NightlyExport,
         OrderStoredListener,

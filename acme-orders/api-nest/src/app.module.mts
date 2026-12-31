@@ -42,7 +42,8 @@ export class AppModule implements NestModule {
   }
 
   // Middleware runs before the guards (Section 5.5.2). The request id and context see
-  // every path, even an unknown one; the body is read for POST /orders and the batch.
+  // every path, even an unknown one; the body is read for POST /orders, the batch and
+  // POST /imports.
   configure(consumer: MiddlewareConsumer): void {
     consumer.apply(requestContext()).forRoutes("{*splat}");
     consumer
@@ -50,6 +51,7 @@ export class AppModule implements NestModule {
       .forRoutes(
         { path: "orders", method: RequestMethod.POST },
         { path: "orders/batch", method: RequestMethod.POST },
+        { path: "imports", method: RequestMethod.POST },
       );
   }
 

@@ -1,0 +1,117 @@
+$ bash examples/5.8/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 243 ℹ fail 0  processes left: 0, folders left: 0
+generated 185: skipped 26 (22 does not parse, 4 type position: no runtime effect)
+run 159: killed by the module's own test file 92, killed only by another test file 0,
+    hung 43, survived 24
+runs that left a process or a temporary folder behind: 0
+by class (run: killed + hung / survived):
+  405 on the id removed 1    1 / 0
+  405 on the root removed 1    1 / 0
+  allow wrong        2    2 / 0
+  await              6    6 / 0
+  body schema dropped 1    1 / 0
+  boolean            4    4 / 0
+  claim after the await 1    1 / 0
+  claim kept on failure 1    1 / 0
+  claim key not length-prefixed 1    0 / 1
+  claim key without tenant 1    1 / 0
+  close hook moved   2    2 / 0
+  condition          22   21 / 1
+  conflict code      1    1 / 0
+  controller removed 1    1 / 0
+  duplicate check removed 1    1 / 0
+  equality           12   12 / 0
+  error dropped      1    1 / 0
+  error fallback     1    0 / 1
+  fingerprint of one row 1    0 / 1
+  handler name       1    1 / 0
+  header name        1    1 / 0
+  imports parser on GET 1    1 / 0
+  imports parser on the wrong path 1    1 / 0
+  imports parser removed 1    1 / 0
+  job id not passed  1    1 / 0
+  job name filter removed 1    1 / 0
+  job name           1    0 / 1
+  key alphabet       1    1 / 0
+  key anchors        1    1 / 0
+  key length         4    4 / 0
+  key not checked    1    1 / 0
+  label              4    4 / 0
+  limit              5    5 / 0
+  location dropped   1    1 / 0
+  location wrong     1    1 / 0
+  lock file not closed 1    1 / 0
+  logical            1    1 / 0
+  negation           1    1 / 0
+  number             25   18 / 7
+  optional chain     2    0 / 2
+  page size          2    2 / 0
+  processor removed  1    1 / 0
+  queue not closed   1    1 / 0
+  relational         5    5 / 0
+  replay header always 1    1 / 0
+  replay header dropped 1    1 / 0
+  replay not flagged 1    1 / 0
+  row shape dropped  1    1 / 0
+  rows not validated 1    1 / 0
+  rows placed one by one 1    1 / 0
+  service removed    1    1 / 0
+  statement deleted  20   12 / 8
+  status code        1    1 / 0
+  stored count       1    0 / 1
+  stored dropped     1    1 / 0
+  tenant box removed 1    1 / 0
+  tenant filter removed 1    1 / 0
+  tenant not in the job 1    0 / 1
+by file:
+  app.module.mts           3    3 / 0
+  import.processor.mts     27   22 / 5
+  imports.controller.mts   28   25 / 3
+  imports.dto.mts          22   21 / 1
+  imports.service.mts      49   42 / 7
+  jobs.module.mts          30   22 / 8
+hung (still running at the 25 s limit, ended by timeout): exit 124 x 43; 137 would
+    mean the -k kill was needed
+survivors (24), grouped by reason (count, reason, then file:line, class, change):
+  24x NO REASON GIVEN
+    - jobs.module.mts:37 statement deleted: readonly queue: JobQueue; => (deleted)
+    - jobs.module.mts:38 statement deleted: readonly lockDb: DatabaseSync |
+        undefined; => (deleted)
+    - jobs.module.mts:50 condition: this.lockDb?.isOpen === true => true
+    - jobs.module.mts:50 optional chain: ?. => .
+    - jobs.module.mts:65 number: 2_000 => 1999
+    - jobs.module.mts:65 number: 2_000 => 2001
+    - jobs.module.mts:73 number: 2_000 => 1999
+    - jobs.module.mts:73 number: 2_000 => 2001
+    - imports.service.mts:26 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - imports.service.mts:27 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - imports.controller.mts:19 statement deleted: readonly imports: ImportsService;
+        => (deleted)
+    - imports.controller.mts:35 number: 0 => 1
+    - imports.dto.mts:12 number: 9_ => 8
+    - imports.controller.mts:35 optional chain: ?. => .
+    - import.processor.mts:23 number: 0 => 1
+    - import.processor.mts:35 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - import.processor.mts:36 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - import.processor.mts:37 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+    - imports.service.mts:42 fingerprint of one row: JSON.stringify(body.rows) =>
+        JSON.stringify(body.rows[0])
+    - imports.service.mts:76 error fallback: job.failedReason ?? "failed" =>
+        job.failedReason ?? "x"
+    - imports.service.mts:14 job name: export const IMPORT_JOB = "import-orders"; =>
+        export const IMPORT_JOB = "imports";
+    - imports.service.mts:55 tenant not in the job: { tenant, rows: body.rows } => {
+        tenant: "t-acme", rows: body.rows }
+    - imports.service.mts:40 claim key not length-prefixed: const claimKey =
+        `${tenant.length}:${tenant}${key}`; => const claimKey = `${tenant}${key}`;
+    - import.processor.mts:65 stored count: return { stored: parsed.length }; =>
+        return { stored: job.data.rows.length };
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0
