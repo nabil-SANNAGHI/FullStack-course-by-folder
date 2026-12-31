@@ -1,0 +1,13 @@
+$ node examples/5.7/driver-errors-run.mts
+duplicate key        errcode 2067  -> INVALID_INPUT 400
+CHECK, 65-char ref   errcode 275   -> INVALID_INPUT 400
+NOT NULL             errcode 1299  -> INVALID_INPUT 400
+no such table        errcode 1     -> SAVE_FAILED 500
+database is locked   errcode 5     -> SAVE_FAILED 500
+POST /unmapped 400
+  {"error":"CHECK constraint failed: length(ref) BETWEEN 1 AND 64"}
+POST /mapped 400
+  {"error":{"code":"INVALID_INPUT","message":"the order breaks a storage rule"}}
+POST /mapped 500
+  {"error":{"code":"SAVE_FAILED"}}
+log: request failed, SAVE_FAILED, cause: database is not open
