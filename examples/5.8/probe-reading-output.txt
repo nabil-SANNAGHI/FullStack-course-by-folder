@@ -1,0 +1,8 @@
+$ bash examples/5.8/probe-reading.sh
+200 https://nodejs.org/api/async_context.html
+200 https://raw.githubusercontent.com/nestjs/schedule/master/README.md
+200 https://raw.githubusercontent.com/taskforcesh/bullmq/master/README.md
+200 https://raw.githubusercontent.com/kelektiv/node-cron/main/README.md
+000 https://docs.nestjs.com/techniques/task-scheduling
+000 https://docs.nestjs.com/techniques/events
+000 https://docs.bullmq.io/
