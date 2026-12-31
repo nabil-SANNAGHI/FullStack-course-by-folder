@@ -1,0 +1,13 @@
+// file: examples/5.7/exercises/tsconfig.build.json
+{
+  "extends": "../../../acme-orders/api-nest/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "sourceMap": true,
+    "rootDir": "../../..",
+    "outDir": "../../../acme-orders/.exdist"
+  },
+  "include": ["./**/*.mts", "../solutions/**/*.mts"]
+}
