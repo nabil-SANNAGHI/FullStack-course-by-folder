@@ -1,0 +1,8 @@
+1. handler called directly                       {"total":42}
+2. API module -> service module (override: n + 1000) {"total":1021}
+2. client status after the first call            ["connected"]
+2. sockets open on the service                   1
+2. sockets open on the service after api.close() 0
+3. fake client, n = 1                            {"total":7}
+3. fake client, n = -1                           {"code":"INVALID_INPUT"}
+exit code 0

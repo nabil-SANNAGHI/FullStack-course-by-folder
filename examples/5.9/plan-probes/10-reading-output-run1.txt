@@ -1,0 +1,15 @@
+000 https://docs.nestjs.com/microservices/basics
+000 https://docs.nestjs.com/microservices/redis
+000 https://docs.nestjs.com/microservices/custom-transport
+000 https://docs.nestjs.com/microservices/exception-filters
+000 https://docs.nestjs.com/faq/hybrid-application
+000 https://redis.io/docs/latest/develop/interact/pubsub/
+403 https://www.npmjs.com/package/@nestjs/microservices
+404 https://raw.githubusercontent.com/nestjs/nest/master/packages/microservices/README.md
+200 https://raw.githubusercontent.com/nestjs/nest/master/packages/microservices/server/server-tcp.ts
+200 https://nodejs.org/docs/v26.14.0/api/async_context.md
+200 https://nodejs.org/docs/v26.14.0/api/net.md
+--- Node async_context page, if it answered
+> Stability: 2 - Stable
+--- Node net page: Server.address() mention, if it answered
+### `server.address()`

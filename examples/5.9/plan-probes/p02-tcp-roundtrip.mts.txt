@@ -1,0 +1,71 @@
+// P2: a Nest microservice on Transport.TCP (port 0: the port is read back from the
+// server), a ClientProxy, a request/response round trip, what the JSON wire keeps and
+// loses, the framing on the socket, and a handler that returns an Observable.
+import "reflect-metadata";
+import * as net from "node:net";
+import { Controller, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, Ctx, MessagePattern, Payload, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions, TcpContext } from "@nestjs/microservices";
+import { firstValueFrom, from, lastValueFrom, toArray } from "rxjs";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(44)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const seen: unknown[] = [];
+
+@Controller()
+class Quotes {
+  @MessagePattern("quote")
+  quote(@Payload() data: { n: number }, @Ctx() ctx: TcpContext) {
+    seen.push({ pattern: ctx.getPattern(), data });
+    return { total: data.n * 2 };
+  }
+  @MessagePattern("types")
+  types(@Payload() data: Record<string, unknown>) {
+    seen.push({ received: data, kinds: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, typeof v])) });
+    return { at: new Date(0), map: new Map([["a", 1]]), set: new Set([1]), none: undefined, nan: Number.NaN };
+  }
+  @MessagePattern("bigint")
+  bigint() { return { big: 1n }; }
+  @MessagePattern("stream")
+  stream() { return from([1, 2, 3]); }
+  @MessagePattern({ cmd: "sum" })
+  sum(@Payload() data: number[]) { return data.reduce((a, b) => a + b, 0); }
+}
+@Module({ controllers: [Quotes] })
+class Svc {}
+
+const app = await NestFactory.createMicroservice<MicroserviceOptions>(Svc, {
+  transport: Transport.TCP,
+  options: { host: "127.0.0.1", port: 0 },
+  logger: false,
+});
+await app.listen();
+const port = (app.unwrap<net.Server>().address() as net.AddressInfo).port;
+const client = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port } });
+await client.connect();
+try {
+  show("send quote {n:21}", await firstValueFrom(client.send("quote", { n: 21 })));
+  show("handler saw", seen[0]);
+  show("object pattern {cmd:'sum'}", await firstValueFrom(client.send({ cmd: "sum" }, [1, 2, 3])));
+  show("stream: lastValueFrom", await lastValueFrom(client.send("stream", {})));
+  show("stream: toArray", await lastValueFrom(client.send("stream", {}).pipe(toArray())));
+  show("types back", await firstValueFrom(client.send("types", { at: new Date(0), map: new Map([["a", 1]]), none: undefined, big: 1 })));
+  show("types: what the server received", seen.at(-1));
+  try { await firstValueFrom(client.send("types", { big: 1n })); } catch (e) { show("a BigInt in the request", (e as Error).message); }
+  try { await firstValueFrom(client.send("bigint", {})); show("a BigInt in the reply", "replied"); }
+  catch (e) { show("a BigInt in the reply fails with", e as object); }
+  // the bytes on the socket: a length, "#", then JSON
+  const raw = await new Promise<string>((resolve) => {
+    const s = net.connect(port, "127.0.0.1", () => {
+      const body = JSON.stringify({ pattern: "quote", data: { n: 4 }, id: "r1" });
+      s.write(`${body.length}#${body}`);
+    });
+    s.once("data", (b) => { resolve(b.toString()); s.destroy(); });
+  });
+  show("raw request is", `<len>#{"pattern":"quote","data":{"n":4},"id":"r1"}`);
+  show("raw reply", raw);
+} finally {
+  client.close();
+  await app.close();
+}

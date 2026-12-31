@@ -1,0 +1,70 @@
+// A hybrid application (Section 5.9.7): one process serves the order API over HTTP and the
+// quote service over TCP, from one module graph. What the HTTP pipeline does to a message
+// is the point of this file.
+import "reflect-metadata";
+import assert from "node:assert/strict";
+import type { AddressInfo, Server } from "node:net";
+import { test } from "node:test";
+import type { TestContext } from "node:test";
+import { ClientProxyFactory, Transport } from "@nestjs/microservices";
+import type { ClientProxy } from "@nestjs/microservices";
+import { Test } from "@nestjs/testing";
+import { firstValueFrom } from "rxjs";
+import { AppModule } from "../src/app.module.mts";
+import { ServiceModule } from "../src/quote/quote.modules.mts";
+import { TOKEN, order, rowsLogger } from "./helpers.mts";
+import { acme } from "./tenant-helpers.mts";
+
+const lines = [{ sku: "MUG", quantity: 2, unitPriceMinor: 3_000 }];
+
+async function startHybrid(t: TestContext, inheritAppConfig: boolean) {
+  const { logger, rows } = rowsLogger();
+  const moduleRef = await Test.createTestingModule({
+    imports: [AppModule.register({ env: { API_TOKEN: TOKEN }, logger, adapter: "memory" }), ServiceModule],
+  }).compile();
+  const app = moduleRef.createNestApplication({ logger: false, bodyParser: false });
+  const micro = app.connectMicroservice(
+    { transport: Transport.TCP, options: { host: "127.0.0.1", port: 0 } }, { inheritAppConfig });
+  await app.startAllMicroservices();
+  await app.listen(0, "127.0.0.1");
+  t.after(() => app.close(), { timeout: 10_000 }); // a second close does nothing
+  const tcp = (micro.unwrap<Server>().address() as AddressInfo).port;
+  const http = (app.getHttpServer().address() as AddressInfo).port;
+  const client: ClientProxy = ClientProxyFactory.create({
+    transport: Transport.TCP, options: { host: "127.0.0.1", port: tcp },
+  });
+  t.after(() => client.close());
+  return { base: `http://127.0.0.1:${http}`, client, rows, app };
+}
+
+const message = { meta: { tenant: "t-acme", requestId: "r" }, payload: { lines } };
+const ask = (client: ClientProxy) => firstValueFrom(client.send("quote", message));
+
+test("one process: the order API over HTTP and the quote service over TCP", { timeout: 30_000 }, async (t) => {
+  const { base, client } = await startHybrid(t, false);
+  const res = await fetch(`${base}/orders`, { method: "POST", signal: AbortSignal.timeout(20_000),
+    headers: { "content-type": "application/json", ...acme }, body: JSON.stringify(order("PO-1")) });
+  assert.equal(res.status, 201);
+  assert.deepEqual((await ask(client)).applied, ["SAVE5"]);
+});
+
+test("by default the HTTP pipeline does not apply to messages", { timeout: 30_000 }, async (t) => {
+  const { client, rows } = await startHybrid(t, false);
+  await ask(client); // no bearer token in a message, and the handler still runs
+  assert.deepEqual(rows.filter((r) => r["msg"] === "request failed"), []);
+});
+
+test("inheritAppConfig: the HTTP guards run on messages and fail on them", { timeout: 30_000 }, async (t) => {
+  const { client, rows } = await startHybrid(t, true);
+  await assert.rejects(ask(client), (e: unknown) =>
+    (e as { message?: string }).message === "Internal server error");
+  const failed = rows.filter((r) => r["msg"] === "request failed");
+  assert.deepEqual(failed.map((r) => r["code"]), ["INTERNAL"]);
+});
+
+test("closing the app closes the TCP port too", { timeout: 30_000 }, async (t) => {
+  const { client, app } = await startHybrid(t, false);
+  await ask(client);
+  await app.close();
+  await assert.rejects(ask(client), /ECONNREFUSED|Connection closed/);
+});

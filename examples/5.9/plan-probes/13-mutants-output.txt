@@ -1,0 +1,63 @@
+e-tenant-check-dropped             killed
+e-empty-tenant-ok                  killed
+e-tenant-not-resolved              hung
+e-no-request-context               killed
+e-request-id-default               survived
+e-seal-fixed-tenant                killed
+e-seal-request-id-dropped          killed
+e-open-sync                        killed
+c-timeout-dropped                  killed (exit 1)
+c-deadline-ignored                 hung
+c-invalid-input-code               killed
+c-timeout-name                     killed
+c-refused-regex                    killed
+c-timeout-not-retryable            killed
+c-outage-not-retryable             killed
+c-bug-hidden-as-outage             killed
+c-pattern-name                     killed
+c-no-envelope                      killed
+h-safeparse-dropped                killed
+h-code-changed                     killed
+h-ping-name                        killed
+h-quote-pattern                    killed
+d-lines-max-101                    survived
+d-lines-min-0                      killed
+d-quantity-negative                survived
+s-policy-promo-off                 killed
+s-shipping-fee                     killed
+k-http-code-201                    killed
+k-no-405                           killed
+k-allow-header                     killed
+p-event-name                       hung
+p-emit-pattern                     hung
+p-catch-dropped                    killed (exit 1)
+p-seal-after-await                 survived
+p-not-awaited                      killed
+u-handler-event-name               hung
+u-row-tenant-fixed                 killed
+u-row-request-id                   killed
+u-ref-dropped                      killed
+l-until-no-wake                    hung
+v-port-fixed                       survived
+v-graceful-default                 survived
+m-quotes-body-parser               killed
+m-quotes-not-imported              hung
+m-audit-client-port                survived
+m-default-deadline                 killed
+
+mutants 46: killed 32, survived 7, hung 7, not run 0
+SURVIVED e-request-id-default api-nest/src/quote/envelope.mts
+SURVIVED d-lines-max-101 api-nest/src/quote/quote.dto.mts
+SURVIVED d-quantity-negative api-nest/src/quote/quote.dto.mts
+SURVIVED p-seal-after-await api-nest/src/audit/order-audit.publisher.mts
+SURVIVED v-port-fixed api-nest/src/quote/service.mts
+SURVIVED v-graceful-default api-nest/src/quote/service.mts
+SURVIVED m-audit-client-port api-nest/src/quote/quote.modules.mts
+HUNG e-tenant-not-resolved api-nest/src/quote/envelope.mts
+HUNG c-deadline-ignored api-nest/src/quote/quote-client.mts
+HUNG p-event-name api-nest/src/audit/order-audit.publisher.mts
+HUNG p-emit-pattern api-nest/src/audit/order-audit.publisher.mts
+HUNG u-handler-event-name api-nest/src/audit/audit.handler.mts
+HUNG l-until-no-wake api-nest/src/audit/audit-log.mts
+HUNG m-quotes-not-imported api-nest/src/app.module.mts
+leftover processes (must print nothing):

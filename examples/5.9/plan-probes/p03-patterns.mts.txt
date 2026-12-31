@@ -1,0 +1,80 @@
+// P3: @MessagePattern against @EventPattern. A request waits for a reply; an event does
+// not: emit() completes when the packet is written, before the handler has run. No clock:
+// a handler that opens a gate (a promise this program resolves) shows the order.
+import "reflect-metadata";
+import * as net from "node:net";
+import { Controller, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, EventPattern, MessagePattern, Payload, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions } from "@nestjs/microservices";
+import { firstValueFrom } from "rxjs";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(46)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const log: string[] = [];
+let ran!: () => void;
+const handlerRan = new Promise<void>((r) => { ran = r; });
+let release!: () => void;
+const hold = new Promise<void>((r) => { release = r; });
+
+@Controller()
+class Audit {
+  @EventPattern("order.created")
+  created(@Payload() data: { ref: string }) { log.push(`event A ${data.ref}`); return "ignored by the transport"; }
+  @EventPattern("order.created")
+  createdAgain(@Payload() data: { ref: string }) { log.push(`event B ${data.ref}`); }
+  @EventPattern("slow.event")
+  async slow() { await hold; log.push("slow event done"); ran(); }
+  @EventPattern("boom")
+  boom() { log.push("boom handler ran"); throw new Error("listener failed"); }
+  @MessagePattern("same")
+  sameMessage() { return "reply of the message handler"; }
+  @EventPattern("same")
+  sameEvent() { log.push("event handler of the same pattern"); }
+  @MessagePattern("barrier")
+  barrier() { return "barrier"; }
+}
+@Module({ controllers: [Audit] })
+class Svc {}
+
+const app = await NestFactory.createMicroservice<MicroserviceOptions>(Svc, {
+  transport: Transport.TCP, options: { host: "127.0.0.1", port: 0 }, logger: false,
+});
+await app.listen();
+const port = (app.unwrap<net.Server>().address() as net.AddressInfo).port;
+const client = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port } });
+await client.connect();
+try {
+  // 1. emit completes before a slow event handler is done
+  const result = await firstValueFrom(client.emit("slow.event", { ref: "o-1" }));
+  show("emit() resolved with", result === undefined ? "undefined" : result);
+  show("log when emit() resolved", log);
+  release();
+  await handlerRan;
+  show("log after the gate opened", log);
+  // A request after an event on the same connection is answered after the event's
+  // handler has started: the barrier replaces a wait for the clock.
+  const barrier = (): Promise<string> => firstValueFrom(client.send("barrier", {}));
+  // 2. two handlers of one event pattern both run
+  await firstValueFrom(client.emit("order.created", { ref: "o-2" }));
+  await barrier();
+  show("two handlers, one event", log.filter((l) => l.startsWith("event ")));
+  // 3. a throwing event handler: the emitter hears nothing
+  const emitted = await firstValueFrom(client.emit("boom", {}));
+  await barrier();
+  show("emit('boom') resolved with", emitted === undefined ? "undefined (no error)" : emitted);
+  show("the handler did run", log.at(-1) ?? "");
+  // 4. an event nobody handles
+  show("emit to a pattern with no handler", (await firstValueFrom(client.emit("nobody.listens", {}))) === undefined ? "resolved with undefined (no error)" : "other");
+  // 5. a request to an event-only pattern, and an event to a message-only pattern
+  try { show("send to an event pattern replied", await firstValueFrom(client.send("order.created", { ref: "o-3" }))); }
+  catch (e) { show("send to an event pattern fails with", e as string); }
+  show("log after that send", log.slice(-2));
+  show("same string, send gets", await firstValueFrom(client.send("same", {})));
+  await firstValueFrom(client.emit("same", {}));
+  await barrier();
+  show("same string, emit ran the event handler", log.includes("event handler of the same pattern"));
+} finally {
+  client.close();
+  await app.close();
+}

@@ -1,0 +1,75 @@
+// P7: is the other service healthy? The status streams of a client and a server, a
+// readiness check built from a ping message and a deadline, and what a client does when
+// the service restarts. Events are awaited (a status value arrives), never slept for.
+import "reflect-metadata";
+import * as net from "node:net";
+import { Controller, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, MessagePattern, Transport } from "@nestjs/microservices";
+import type { ClientProxy, MicroserviceOptions } from "@nestjs/microservices";
+import { filter, firstValueFrom, timeout } from "rxjs";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(46)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+
+let hold: Promise<void> = Promise.resolve();
+let openHold!: () => void;
+@Controller()
+class Svc7 {
+  @MessagePattern("ping") ping() { return hold.then(() => "pong"); }
+  @MessagePattern("quote") quote() { return { total: 1 }; }
+}
+@Module({ controllers: [Svc7] })
+class Mod {}
+
+const startServer = async (port: number) => {
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(Mod, {
+    transport: Transport.TCP, options: { host: "127.0.0.1", port }, logger: false,
+  });
+  const serverStatus: string[] = [];
+  app.status.subscribe((s) => serverStatus.push(s));
+  await app.listen();
+  return { app, serverStatus, port: (app.unwrap<net.Server>().address() as net.AddressInfo).port };
+};
+
+// the check a /readyz route would call: one ping, one deadline
+type Verdict = "up" | "down: timeout" | "down: refused" | "down: other";
+async function checkQuoteService(client: ClientProxy, deadlineMs: number): Promise<Verdict> {
+  try {
+    await firstValueFrom(client.send("ping", {}).pipe(timeout(deadlineMs)));
+    return "up";
+  } catch (e) {
+    if (e instanceof Error && e.name === "TimeoutError") return "down: timeout";
+    if (e instanceof Error && e.message.includes("ECONNREFUSED")) return "down: refused";
+    return "down: other";
+  }
+}
+
+const first = await startServer(0);
+const client = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port: first.port } });
+const clientStatus: string[] = [];
+client.status.subscribe((s) => clientStatus.push(s));
+try {
+  show("client status before connect()", clientStatus);
+  await client.connect();
+  show("client status after connect()", clientStatus);
+  show("server status after listen()", first.serverStatus);
+  show("check, service up", await checkQuoteService(client, 1000));
+  // a service that is up but stuck: the ping is held
+  hold = new Promise<void>((r) => { openHold = r; });
+  show("check, ping held (deadline 20 ms)", await checkQuoteService(client, 20));
+  openHold();
+  // the service goes away: the status stream says so before any request fails
+  const gone = firstValueFrom(client.status.pipe(filter((s) => s === "disconnected")));
+  await first.app.close();
+  await gone;
+  show("client status after the server closed", clientStatus);
+  show("check, service closed", await checkQuoteService(client, 1000));
+  // the service restarts on the same port: no reconnect loop, the next send reconnects
+  const second = await startServer(first.port);
+  show("check, service restarted", await checkQuoteService(client, 1000));
+  show("client status after the restart", clientStatus);
+  await second.app.close();
+} finally {
+  client.close();
+}

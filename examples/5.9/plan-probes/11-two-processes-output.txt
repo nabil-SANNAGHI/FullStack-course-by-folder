@@ -1,0 +1,6 @@
+parent store {acme}, parent counter 100: child saw {"store":null,"sameProcess":false,"counterInChild":1}
+is the child a different process                 true
+child exit signal                                SIGKILL
+client status stream                             ["connected","disconnected"]
+send after the child died                        {"name":"Error","message":"connect ECONNREFUSED"}
+exit code 0

@@ -1,0 +1,8 @@
+events handled (the first was published early)     ["A event seen"]
+channels and payloads a spy saw (emit)             ["order.created {\"pattern\":\"order.created\",\"data\":{\"ref\":\"lost\"}}","order.created {\"pattern\":\"order.created\",\"data\":{\"ref\":\"seen\"}}"]
+send quote to one service                          {"total":8,"by":"A"}
+channels and payloads a spy saw (send)             ["quote {\"pattern\":\"quote\",\"data\":{\"n\":4},\"id\":\"<id>\"}","quote.reply {\"response\":{\"total\":8,\"by\":\"A\"},\"isDisposed\":true,\"id\":\"<id>\"}"]
+send with two services: the caller gets            {"total":8}
+send with two services: handled by                 ["A quote","B quote"]
+send with no service, timeout(30)                  TimeoutError
+exit code 0

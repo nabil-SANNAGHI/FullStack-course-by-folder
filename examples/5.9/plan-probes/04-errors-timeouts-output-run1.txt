@@ -1,0 +1,18 @@
+RpcException('text')                           {"failed":{"status":"error","message":"quantity must be positive"}}
+RpcException({code, message})                  {"failed":{"code":"INVALID_INPUT","message":"sku is unknown"}}
+plain Error                                    {"failed":{"status":"error","message":"Internal server error"}}
+AppError + @UseFilters                         {"failed":{"status":"error","code":"NOT_FOUND","message":"no such order"}}
+guard: context.getType()                       rpc
+guard: switchToRpc().getData()                 {"allow":false}
+guard returns false                            {"failed":{"status":"error","message":"Forbidden resource"}}
+guard: context.getType()                       rpc
+guard: switchToRpc().getData()                 {"allow":true}
+guard returns true                             {"ok":{"reached":{"allow":true}}}
+timeout(20) on a held handler                  {"failed":{"name":"TimeoutError","message":"Timeout has occurred"}}
+handler finished after the caller gave up      true
+retry({count: 2}) on a failing charge          {"ok":{"charged":3}}
+charged (side effects done)                    3
+send to a service that is down                 {"name":"Error","message":"connect ECONNREFUSED"}
+close() with a request in flight, graceful=false {"failed":{"name":"Error","message":"Connection closed"}}
+close() with a request in flight, graceful=true {"ok":"reply of the held handler"}
+exit code 0

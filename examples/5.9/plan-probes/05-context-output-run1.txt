@@ -1,0 +1,6 @@
+A. caller store {acme, r-1}; handler sees          {"store":null}
+B. envelope with a tenant                          {"inside":{"tenant":"acme","requestId":"r-2"},"payload":{"n":1}}
+B. envelope without a tenant fails with            {"code":"NO_TENANT","message":"the envelope carries no tenant"}
+C. dispatch hook + pre-request hook                {"metadata":{"tenant":"bo","requestId":"r-3"},"store":{"tenant":"bo","requestId":"r-3"}}
+C. a caller with no store                          {"metadata":null,"store":null}
+exit code 0

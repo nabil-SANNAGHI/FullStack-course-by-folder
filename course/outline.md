@@ -848,6 +848,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.8.15 Interview questions and quiz (interview) -> 5.8.15-interview-quiz.md
   - 5.8.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.8.16-summary-answer-key.md
 - 5.9 Microservices & Transports
+  - 5.9.1 Why this matters, objectives and prerequisites -> 5.9.01-why-this-matters.md
+  - 5.9.2 From a function call to a message: the first service on TCP (core) -> 5.9.02-call-to-message.md
+  - 5.9.3 Message patterns and event patterns: `send` against `emit` (core) -> 5.9.03-message-and-event-patterns.md
+  - 5.9.4 The client: `ClientProxy`, `ClientsModule`, timeouts and retries (core) -> 5.9.04-client-timeouts-retries.md
+  - 5.9.5 Errors across the wire: `RpcException` and the caller (core) -> 5.9.05-errors-across-the-wire.md
+  - 5.9.6 Context across a process: the envelope (core) -> 5.9.06-context-across-processes.md
+  - 5.9.7 Is the other service alive? Status, a ping and a close (core) -> 5.9.07-is-it-alive.md
+  - 5.9.8 The hybrid application (core) -> 5.9.08-hybrid-application.md
+  - 5.9.9 Redis and the other transports (core) -> 5.9.09-redis-and-other-transports.md
+  - 5.9.10 Testing a microservice, and when not to split (core) -> 5.9.10-testing-and-when-not-to-split.md
+  - 5.9.11 Guided lab A: the quote service, the envelope and the audit consumer (guided lab) -> 5.9.11-lab-quote-service.md
+  - 5.9.12 Guided lab B: the hybrid app, the failure paths and the mutants (guided lab) -> 5.9.12-lab-hybrid-failures-mutants.md
+  - 5.9.13 Common mistakes and debugging clinic (debugging clinic) -> 5.9.13-common-mistakes.md
+  - 5.9.14 Exercises (exercises) -> 5.9.14-exercises.md
+  - 5.9.15 Interview questions and quiz (interview) -> 5.9.15-interview-quiz.md
+  - 5.9.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.9.16-summary-answer-key.md
 - 5.10 NestJS in Production: Observability, Performance & Upgrades
 
 ## Part 06 — Databases, Caching & Data Modeling (book/06-databases-caching/)

@@ -25,7 +25,7 @@ const dir = "book/05-express-nestjs";
 // The last commit of this chapter, or null while the chapter is open. A closed section
 // must not print an acme-orders file that a later chapter changed: the printed lines
 // must be the file as it was at this commit, or a chapter-state copy (Chapter 5.5 F-1).
-const closedAt = null;
+const closedAt = "b89c491";
 const oldCache = new Map();
 function atClose(path) {
   if (!oldCache.has(path)) {
@@ -61,7 +61,7 @@ const states = new Set();
 for (const chapter of ["examples/5.1/chapter-state", "examples/5.2/chapter-state",
   "examples/5.3/chapter-state", "examples/5.4/chapter-state",
   "examples/5.5/chapter-state", "examples/5.6/chapter-state",
-  "examples/5.7/chapter-state", "examples/5.8/chapter-state"]) {
+  "examples/5.7/chapter-state", "examples/5.8/chapter-state", "examples/5.9/chapter-state"]) {
   if (!existsSync(chapter)) continue;
   for (const name of readdirSync(chapter)) {
     states.add(readFileSync(join(chapter, name), "utf8").replace(/\n$/, ""));
