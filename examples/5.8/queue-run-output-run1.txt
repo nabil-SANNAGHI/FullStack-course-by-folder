@@ -1,0 +1,6 @@
+$ node examples/5.8/queue-run.mts
+most at once: 3, finished: 8
+try 1, try 2, try 3; completed, attempts 3
+failed bad-1: attempts 1, "row 7 is wrong"
+failed down-1: attempts 3, "down on try 3"
+drain on an idle queue: resolved
