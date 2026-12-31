@@ -1,0 +1,11 @@
+$ bash examples/5.7/probe-sqlite-names.sh
+node v26.14.0, sqlite 3.54.1, @types/node 26.6.6
+Database === DatabaseSync: true
+Statement === StatementSync: true
+warning lines on import: 0
+tsc: src/names.mts(1,10): error TS2305: Module '"node:sqlite"' has no exported member
+tsc: 'Database'.
+sqlite.md: > Stability: 1.2 - Release candidate.
+sqlite.md: `DatabaseSync` is a deprecated alias for `Database`, kept for backward
+deprecations.md: ### DEP0210: `sqlite.DatabaseSync`
+deprecations.md: ### DEP0211: `sqlite.StatementSync`
