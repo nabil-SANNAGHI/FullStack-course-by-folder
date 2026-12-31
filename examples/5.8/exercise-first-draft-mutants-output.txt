@@ -1,0 +1,61 @@
+$ bash examples/5.8/exercises/probe-exercise-mutants.sh
+node v26.14.0
+listed 258: skipped 41 (does not parse; type position: no runtime effect)
+run 217 (136 generated, 81 hand-written):
+  killed by a check 189, killed by the type check only 7,
+  hung 0, survived 21
+  ex-cap: 27 of 29 mutants killed
+  ex-priority: 21 of 27 mutants killed
+  ex-renew: 23 of 28 mutants killed
+  ex-tick: 33 of 39 mutants killed
+  ex-failed-page: 45 of 46 mutants killed
+  ex-replay: 47 of 48 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (21), grouped by reason (count, reason, then file:line, class, change):
+  21x NO REASON GIVEN
+    - capped-queue.mts:105 number: 0 => 1
+    - priority-queue.mts:97 condition: closed => false
+    - priority-queue.mts:103 number: 0 => 1
+    - priority-queue.mts:105 statement deleted: records.set(id, record); =>
+        (deleted)
+    - renewable-lock.mts:27 condition: held.get(name)?.holder === holder => true
+    - ticks.mts:50 number: 3_600_000 => 3599999
+    - ticks.mts:50 number: 3_600_000 => 3600001
+    - capped-queue.mts:25 error: this.name = "QueueFullError"; => (deleted)
+    - priority-queue.mts:107 order: const at = waiting.findIndex((other) =>
+        other.priority > priority);       if (at === -1) waiting.push(record);      
+        else waiting.splice(at, 0, record); => waiting.push(record);      
+        waiting.sort((a, b) => a.priority - b.priority);
+    - priority-queue.mts:107 order: const at = waiting.findIndex((other) =>
+        other.priority > priority);       if (at === -1) waiting.push(record);      
+        else waiting.splice(at, 0, record); => const at =
+        waiting.findLastIndex((other) => other.priority <= priority);      
+        waiting.splice(at + 1, 0, record);
+    - priority-queue.mts:101 priority: addOptions.priority ?? 0 =>
+        addOptions.priority || 0
+    - renewable-lock.mts:32 expiry: current.expiresAt = now() + extraMs; =>
+        current.expiresAt = Math.max(current.expiresAt, now() + extraMs);
+    - renewable-lock.mts:30 name: const current = held.get(name);           if
+        (current?.holder => const current = [...held.values()].find((x) => x.holder
+        === holder);           if (current?.holder
+    - renewable-lock.mts:27 release: if (held.get(name)?.holder === holder)
+        held.delete(name); => held.delete(name);
+    - renewable-lock.mts:27 release: if (held.get(name)?.holder === holder)
+        held.delete(name); => if (held.get(name)?.holder === holder)
+        held.get(name)!.expiresAt = 0;
+    - ticks.mts:39 wiring: guardTick(() => work.poll(), (error) => { => guardTick(()
+        => work.report(), (error) => {
+    - ticks.mts:46 wiring: return this.work.report(); => return this.work.poll();
+    - ticks.mts:44 option: { name: "report", timeZone: "UTC", waitForCompletion:
+        true } => { name: "report", waitForCompletion: true }
+    - ticks.mts:44 option: @Cron("0 2 * * *" => @Cron("0 3 * * *"
+    - failed-page.mts:22 order: const all = await queue.failed(); => const all =
+        [...(await queue.failed())].sort((a, b) => a.id < b.id ? -1 : 1);
+    - replay.mts:34 key: await imports.submit(key, body) => await
+        imports.submit(key.toUpperCase(), body)
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

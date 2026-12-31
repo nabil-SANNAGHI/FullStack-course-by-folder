@@ -37,6 +37,11 @@ export const FILES = process.env.MUTATE_FILES?.split(" ") ?? [
 // a big file (the shared suite) is mutated only where the lab added code.
 const MIN_LINE = JSON.parse(process.env.MUTATE_MIN_LINE ?? "{}");
 
+// MUTATE_MAX_LINE (JSON, file -> last line): candidates below that line are dropped (added
+// in Section 5.8.14, so a copy of the queue is mutated only in the method an exercise
+// edits). Unset, nothing is dropped, and Lab A's and Lab B's runs are unchanged.
+const MAX_LINE = JSON.parse(process.env.MUTATE_MAX_LINE ?? "{}");
+
 // MUTATE_SKIP_IN (JSON, file -> classes): candidates of these classes are listed as
 // skipped. Used for the shared suite: deleting an assertion from a test cannot make a
 // test fail, so the class says nothing about the code under test.
@@ -229,7 +234,8 @@ export function all(root) {
   let id = 0;
   return FILES.flatMap((file) =>
     candidates(file, readFileSync(join(root, file), "utf8"))
-      .filter((m) => !SKIP_CLASSES.has(m.cls) && m.line >= (MIN_LINE[file] ?? 0))
+      .filter((m) => !SKIP_CLASSES.has(m.cls) && m.line >= (MIN_LINE[file] ?? 0)
+        && m.line <= (MAX_LINE[file] ?? Infinity))
       .map((m) => ({ id: ++id, ...m }))
       .map((m) => SKIP_IN[file]?.includes(m.cls)
         ? { ...m, skip: "a deleted assertion cannot fail a test" } : m));

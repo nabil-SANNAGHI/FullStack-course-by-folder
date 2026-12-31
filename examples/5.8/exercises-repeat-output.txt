@@ -1,0 +1,6 @@
+ex-cap: 10 of 10 runs passed
+ex-priority: 10 of 10 runs passed
+ex-renew: 10 of 10 runs passed
+ex-tick: 10 of 10 runs passed
+ex-failed-page: 10 of 10 runs passed
+ex-replay: 10 of 10 runs passed

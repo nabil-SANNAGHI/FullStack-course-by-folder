@@ -16,5 +16,6 @@
     "5.7/clinic.mts", "5.7/exercises/**", "5.7/solutions/**",
     "5.8/queue-*.mts", "5.8/drain-check.mts",
     "5.8/tenant-cut.mts", "5.8/job-context.mts", "5.8/async-api.mts",
-    "5.8/close-run.mts", "5.8/clinic.mts"]
+    "5.8/close-run.mts", "5.8/clinic.mts",
+    "5.8/exercises/**", "5.8/solutions/**"]
 }

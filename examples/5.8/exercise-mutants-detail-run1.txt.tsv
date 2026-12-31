@@ -1,0 +1,256 @@
+g1	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	98	condition	closed	false
+g2	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	98	condition	closed	true
+g3	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	100	equality	===	!==
+g4	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	101	condition	existing !== undefined	false
+g5	killed	ex-cap, exit 13	examples/5.8/solutions/ex-cap/capped-queue.mts	101	condition	existing !== undefined	true
+g6	killed	ex-cap, exit 13	examples/5.8/solutions/ex-cap/capped-queue.mts	101	equality	!==	===
+g7	skipped	does not parse	examples/5.8/solutions/ex-cap/capped-queue.mts	101	relational	<	<=
+g8	skipped	does not parse	examples/5.8/solutions/ex-cap/capped-queue.mts	101	relational	>	>=
+g9	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	condition	cap !== undefined && waiting.length >= cap	false
+g10	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	condition	cap !== undefined && waiting.length >= cap	true
+g11	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	equality	!==	===
+g12	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	logical	&&	||
+g13	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	relational	>=	>
+g14	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	105	number	0	1
+g15	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	106	statement deleted	records.set(id, record);	
+g16	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	107	statement deleted	pending += 1;	
+g17	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	107	number	1	0
+g18	killed	ex-cap, exit 13	examples/5.8/solutions/ex-cap/capped-queue.mts	107	number	1	2
+g19	killed	ex-cap, exit 13	examples/5.8/solutions/ex-cap/capped-queue.mts	108	statement deleted	waiting.push(record);	
+g20	killed	ex-cap, exit 13	examples/5.8/solutions/ex-cap/capped-queue.mts	109	statement deleted	wakers.shift()?.();	
+g21	skipped	does not parse	examples/5.8/solutions/ex-cap/capped-queue.mts	109	optional chain	?.	.
+g22	skipped	does not parse	examples/5.8/solutions/ex-cap/capped-queue.mts	110	relational	<	<=
+g23	skipped	does not parse	examples/5.8/solutions/ex-cap/capped-queue.mts	110	relational	>	>=
+g24	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	100	condition	existing !== undefined	false
+g25	killed	ex-priority, exit 13	examples/5.8/solutions/ex-priority/priority-queue.mts	100	condition	existing !== undefined	true
+g26	killed	ex-priority, exit 13	examples/5.8/solutions/ex-priority/priority-queue.mts	100	equality	!==	===
+g27	skipped	does not parse	examples/5.8/solutions/ex-priority/priority-queue.mts	100	relational	<	<=
+g28	skipped	does not parse	examples/5.8/solutions/ex-priority/priority-queue.mts	100	relational	>	>=
+g29	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	101	number	0	1
+g30	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	103	number	0	1
+g31	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	105	statement deleted	records.set(id, record);	
+g32	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	106	statement deleted	pending += 1;	
+g33	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	106	number	1	0
+g34	killed	ex-priority, exit 13	examples/5.8/solutions/ex-priority/priority-queue.mts	106	number	1	2
+g35	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	107	relational	>	>=
+g36	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	108	condition	at === -1	false
+g37	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	108	condition	at === -1	true
+g38	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	108	equality	===	!==
+g39	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	108	number	1	0
+g40	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	108	number	1	2
+g41	killed	ex-priority, exit 13	examples/5.8/solutions/ex-priority/priority-queue.mts	109	number	0	1
+g42	killed	ex-priority, exit 13	examples/5.8/solutions/ex-priority/priority-queue.mts	110	statement deleted	wakers.shift()?.();	
+g43	skipped	does not parse	examples/5.8/solutions/ex-priority/priority-queue.mts	110	optional chain	?.	.
+g44	skipped	does not parse	examples/5.8/solutions/ex-priority/priority-queue.mts	111	relational	<	<=
+g45	skipped	does not parse	examples/5.8/solutions/ex-priority/priority-queue.mts	111	relational	>	>=
+g46	skipped	type position: no runtime effect	examples/5.8/solutions/ex-renew/renewable-lock.mts	10	relational	<	<=
+g47	skipped	type position: no runtime effect	examples/5.8/solutions/ex-renew/renewable-lock.mts	10	relational	>	>=
+g48	skipped	type position: no runtime effect	examples/5.8/solutions/ex-renew/renewable-lock.mts	14	relational	<	<=
+g49	skipped	type position: no runtime effect	examples/5.8/solutions/ex-renew/renewable-lock.mts	14	relational	>	>=
+g50	skipped	does not parse	examples/5.8/solutions/ex-renew/renewable-lock.mts	18	relational	<	<=
+g51	skipped	does not parse	examples/5.8/solutions/ex-renew/renewable-lock.mts	18	relational	>	>=
+g52	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	22	condition	current !== undefined && current.expiresAt > now()	false
+g53	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	22	condition	current !== undefined && current.expiresAt > now()	true
+g54	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	22	equality	!==	===
+g55	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	22	logical	&&	||
+g56	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	22	relational	>	>=
+g57	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	24	statement deleted	held.set(name, { holder, expiresAt: now() + ttlMs });	
+g58	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	27	condition	held.get(name)?.holder === holder	false
+g59	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	27	condition	held.get(name)?.holder === holder	true
+g60	typed	ex-renew, exit 0	examples/5.8/solutions/ex-renew/renewable-lock.mts	27	optional chain	?.	.
+g61	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	27	equality	===	!==
+g62	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	condition	current?.holder !== holder || current.expiresAt <= now()	false
+g63	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	condition	current?.holder !== holder || current.expiresAt <= now()	true
+g64	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	optional chain	?.	.
+g65	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	equality	!==	===
+g66	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	logical	||	&&
+g67	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	relational	<=	<
+g68	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	boolean	false	true
+g69	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	32	statement deleted	current.expiresAt = now() + extraMs;	
+g70	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	33	boolean	true	false
+g71	typed	ex-tick, exit 0	examples/5.8/solutions/ex-tick/ticks.mts	9	statement deleted	abstract report(): Promise<void>;	
+g72	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	9	relational	<	<=
+g73	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	9	relational	>	>=
+g74	typed	ex-tick, exit 0	examples/5.8/solutions/ex-tick/ticks.mts	10	statement deleted	abstract poll(): Promise<void>;	
+g75	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	10	relational	<	<=
+g76	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	10	relational	>	>=
+g77	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	14	relational	<	<=
+g78	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	14	relational	>	>=
+g79	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	16	relational	<	<=
+g80	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	16	relational	>	>=
+g81	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	17	boolean	false	true
+g82	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	19	condition	running	false
+g83	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	19	condition	running	true
+g84	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	20	statement deleted	running = true;	
+g85	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	20	boolean	true	false
+g86	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	22	statement deleted	await run();	
+g87	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	22	await	await 	
+g88	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	24	statement deleted	onError(error);	
+g89	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	26	statement deleted	running = false;	
+g90	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	26	boolean	false	true
+g91	typed	ex-tick, exit 0	examples/5.8/solutions/ex-tick/ticks.mts	33	statement deleted	readonly work: TickWork;	
+g92	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	34	statement deleted	readonly errors: unknown[] = [];	
+g93	typed	ex-tick, exit 0	examples/5.8/solutions/ex-tick/ticks.mts	35	statement deleted	readonly guardedPoll: () => Promise<void>;	
+g94	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	35	relational	<	<=
+g95	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	35	relational	>	>=
+g96	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	38	statement deleted	this.work = work;	
+g97	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	40	statement deleted	this.errors.push(error);	
+g98	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	44	boolean	true	false
+g99	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	45	relational	<	<=
+g100	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	45	relational	>	>=
+g101	survived	ex-tick, exit 0	examples/5.8/solutions/ex-tick/ticks.mts	50	number	3_600_000	3599999
+g102	survived	ex-tick, exit 0	examples/5.8/solutions/ex-tick/ticks.mts	50	number	3_600_000	3600001
+g103	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	51	relational	<	<=
+g104	skipped	does not parse	examples/5.8/solutions/ex-tick/ticks.mts	51	relational	>	>=
+g105	skipped	does not parse	examples/5.8/solutions/ex-failed-page/failed-page.mts	15	relational	<	<=
+g106	skipped	does not parse	examples/5.8/solutions/ex-failed-page/failed-page.mts	15	relational	>	>=
+g107	skipped	does not parse	examples/5.8/solutions/ex-failed-page/failed-page.mts	18	relational	<	<=
+g108	skipped	does not parse	examples/5.8/solutions/ex-failed-page/failed-page.mts	18	relational	>	>=
+g109	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	condition	!Number.isInteger(limit) || limit < 1 || limit > 100	false
+g110	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	condition	!Number.isInteger(limit) || limit < 1 || limit > 100	true
+g111	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	negation	!	
+g112	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	logical	||	&&
+g113	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	relational	<	<=
+g114	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	number	1	0
+g115	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	number	1	2
+g116	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	logical	||	&&
+g117	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	relational	>	>=
+g118	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	number	100	101
+g119	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	number	100	99
+g120	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	22	await	await 	
+g121	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	23	number	0	1
+g122	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	24	condition	after !== undefined	false
+g123	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	24	condition	after !== undefined	true
+g124	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	24	equality	!==	===
+g125	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	25	equality	===	!==
+g126	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	condition	at === -1	false
+g127	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	condition	at === -1	true
+g128	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	equality	===	!==
+g129	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	number	1	0
+g130	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	number	1	2
+g131	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	27	statement deleted	start = at + 1;	
+g132	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	27	number	1	0
+g133	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	27	number	1	2
+g134	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	30	number	1	0
+g135	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	30	number	1	2
+g136	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	31	equality	!==	===
+g137	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	31	logical	&&	||
+g138	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	31	relational	<	<=
+g139	skipped	does not parse	examples/5.8/solutions/ex-failed-page/failed-page.mts	33	statement deleted	: { items };	
+g140	skipped	type position: no runtime effect	examples/5.8/solutions/ex-replay/replay.mts	10	relational	<	<=
+g141	skipped	type position: no runtime effect	examples/5.8/solutions/ex-replay/replay.mts	10	relational	>	>=
+g142	skipped	type position: no runtime effect	examples/5.8/solutions/ex-replay/replay.mts	11	relational	<	<=
+g143	skipped	type position: no runtime effect	examples/5.8/solutions/ex-replay/replay.mts	11	relational	>	>=
+g144	skipped	does not parse	examples/5.8/solutions/ex-replay/replay.mts	33	relational	<	<=
+g145	skipped	does not parse	examples/5.8/solutions/ex-replay/replay.mts	33	relational	>	>=
+g146	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	34	await	await 	
+g147	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	35	statement deleted	res.location(`/imports/${id}`);	
+g148	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	36	condition	!replayed	false
+g149	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	36	condition	!replayed	true
+g150	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	36	negation	!	
+g151	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	37	statement deleted	res.status(202);	
+g152	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	37	number	202	201
+g153	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	37	number	202	203
+g154	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	40	statement deleted	res.set("idempotent-replayed", "true");	
+g155	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	41	await	await 	
+g156	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	42	condition	view?.status === "succeeded"	false
+g157	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	42	condition	view?.status === "succeeded"	true
+g158	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	42	optional chain	?.	.
+g159	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	42	equality	===	!==
+g160	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	43	statement deleted	res.status(200);	
+g161	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	43	number	200	199
+g162	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	43	number	200	201
+g163	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	45	equality	===	!==
+g164	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	47	condition	view?.status === "failed"	false
+g165	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	47	condition	view?.status === "failed"	true
+g166	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	47	optional chain	?.	.
+g167	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	47	equality	===	!==
+g168	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	48	statement deleted	res.status(200);	
+g169	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	48	number	200	199
+g170	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	48	number	200	201
+g171	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	50	equality	===	!==
+g172	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	52	statement deleted	res.status(202);	
+g173	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	52	number	202	201
+g174	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	52	number	202	203
+g175	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	53	optional chain	?.	.
+m1	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	counts	waiting.length >= cap	records.size >= cap
+m2	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	counts	waiting.length >= cap	pending >= cap
+m3	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	counts	waiting.length >= cap	waiting.length + 1 >= cap
+m4	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	error	throw new QueueFullError(cap);	throw new Error("the queue is full");
+m5	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	26	error	this.maxWaiting = maxWaiting;	this.maxWaiting = 0;
+m6	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	25	error	this.name = "QueueFullError";	(deleted)
+m7	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	100	order	const existing = given === undefined ? undefined : records.get(given);       if (existing !== undefined) return info(existing) as JobInfo<typeof data>;       const cap = options.maxWaiting;       if (cap !== undefined && waiting.length >= cap) throw new QueueFullError(cap);	const cap = options.maxWaiting;       if (cap !== undefined && waiting.length >= cap) throw new QueueFullError(cap);       const existing = given === undefined ? undefined : records.get(given);       if (existing !== undefined) return info(existing) as JobInfo<typeof data>;
+m8	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	103	order	if (cap !== undefined && waiting.length >= cap) throw new QueueFullError(cap);	(deleted)
+m9	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	102	order	const cap = options.maxWaiting;	const cap = options.maxWaiting;       const spent = given ?? `job-${(sequence += 1)}`;       void spent;
+m10	killed	ex-cap, exit 1	examples/5.8/solutions/ex-cap/capped-queue.mts	98	order	if (closed) throw new Error("the queue is closed");	(deleted)
+m11	typed	ex-cap, exit 0	examples/5.8/solutions/ex-cap/capped-queue.mts	103	equivalent form	if (cap !== undefined && waiting.length >= cap) throw	if (waiting.length >= (cap ?? Infinity)) throw
+m12	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	109	order	waiting.splice(at, 0, record);	waiting.splice(at + 1, 0, record);
+m13	survived	ex-priority, exit 0	examples/5.8/solutions/ex-priority/priority-queue.mts	107	order	const at = waiting.findIndex((other) => other.priority > priority);       if (at === -1) waiting.push(record);       else waiting.splice(at, 0, record);	waiting.push(record);       waiting.sort((a, b) => a.priority - b.priority);
+m14	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	107	order	const at = waiting.findIndex((other) => other.priority > priority);       if (at === -1) waiting.push(record);       else waiting.splice(at, 0, record);	waiting.unshift(record);       waiting.sort((a, b) => a.priority - b.priority);
+m15	survived	ex-priority, exit 0	examples/5.8/solutions/ex-priority/priority-queue.mts	107	order	const at = waiting.findIndex((other) => other.priority > priority);       if (at === -1) waiting.push(record);       else waiting.splice(at, 0, record);	const at = waiting.findLastIndex((other) => other.priority <= priority);       waiting.splice(at + 1, 0, record);
+m16	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	103	priority	id, name, data, state: "waiting", attempts: 0, priority,	id, name, data, state: "waiting", attempts: 0, priority: 0,
+m17	survived	ex-priority, exit 0	examples/5.8/solutions/ex-priority/priority-queue.mts	101	priority	addOptions.priority ?? 0	addOptions.priority || 0
+m18	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	107	priority	other.priority > priority	other.priority > Math.abs(priority)
+m19	killed	ex-priority, exit 1	examples/5.8/solutions/ex-priority/priority-queue.mts	107	priority	other.priority > priority	priority < other.priority + 1
+m20	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	holder	if (current?.holder !== holder || current.expiresAt <= now()) return false;	if (current === undefined || current.expiresAt <= now()) return false;
+m21	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	31	expiry	if (current?.holder !== holder || current.expiresAt <= now()) return false;	if (current?.holder !== holder) return false;
+m22	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	32	expiry	current.expiresAt = now() + extraMs;	current.expiresAt += extraMs;
+m23	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	32	expiry	current.expiresAt = now() + extraMs;	current.expiresAt = now() + 10;
+m24	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	32	expiry	current.expiresAt = now() + extraMs;	current.expiresAt = Math.max(current.expiresAt, now() + extraMs);
+m25	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	33	result	return true;         },       };	return false;         },       };
+m26	survived	ex-renew, exit 0	examples/5.8/solutions/ex-renew/renewable-lock.mts	30	name	const current = held.get(name);           if (current?.holder	const current = [...held.values()].find((x) => x.holder === holder);           if (current?.holder
+m27	killed	ex-renew, exit 1	examples/5.8/solutions/ex-renew/renewable-lock.mts	27	release	if (held.get(name)?.holder === holder) held.delete(name);	held.delete(name);
+m28	survived	ex-renew, exit 0	examples/5.8/solutions/ex-renew/renewable-lock.mts	27	release	if (held.get(name)?.holder === holder) held.delete(name);	if (held.get(name)?.holder === holder) held.get(name)!.expiresAt = 0;
+m29	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	19	guard	if (running) return;     running = true;	running = true;
+m30	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	19	guard	if (running) return;	if (running) return run();
+m31	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	25	guard	} finally {       running = false;     }	} finally {       running = running;     }
+m32	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	25	guard	} finally {       running = false;     }	}
+m33	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	24	guard	onError(error);	(deleted)
+m34	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	24	guard	onError(error);	onError(error);       throw error;
+m35	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	24	guard	onError(error);	onError(error);       onError(error);
+m36	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	21	guard	try {       await run();     } catch	try {       void run();     } catch
+m37	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	52	wiring	return this.guardedPoll();	return this.work.poll();
+m38	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	39	wiring	guardTick(() => work.poll(), (error) => {       this.errors.push(error);     });	guardTick(() => work.poll(), () => {});
+m39	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	39	wiring	guardTick(() => work.poll(), (error) => {	guardTick(() => work.report(), (error) => {
+m40	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	46	wiring	return this.work.report();	return this.work.poll();
+m41	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	50	name	@Interval("poll", 3_600_000)	@Interval("polls", 3_600_000)
+m42	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	44	name	{ name: "report", timeZone: "UTC", waitForCompletion: true }	{ name: "reports", timeZone: "UTC", waitForCompletion: true }
+m43	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	44	option	{ name: "report", timeZone: "UTC", waitForCompletion: true }	{ name: "report", timeZone: "UTC", waitForCompletion: false }
+m44	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	44	option	{ name: "report", timeZone: "UTC", waitForCompletion: true }	{ name: "report", timeZone: "UTC" }
+m45	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	44	option	{ name: "report", timeZone: "UTC", waitForCompletion: true }	{ name: "report", waitForCompletion: true }
+m46	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	44	option	@Cron("0 2 * * *"	@Cron("0 3 * * *"
+m47	killed	ex-tick, exit 1	examples/5.8/solutions/ex-tick/ticks.mts	50	decorator	@Interval("poll", 3_600_000)	(deleted)
+m48	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	27	cursor	start = at + 1;	start = at;
+m49	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	32	cursor	? { items, next: last.id }	? { items, next: items[0]?.id ?? last.id }
+m50	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	32	cursor	? { items, next: last.id }	? { items, next: String(start + limit) }
+m51	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	cursor	if (at === -1) throw new AppError("INVALID_INPUT", `no failed job ${after}`);	(deleted)
+m52	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	cursor	if (at === -1) throw new AppError("INVALID_INPUT", `no failed job ${after}`);     start = at + 1;	start = at + 1;     if (at === -1) start = 0;
+m53	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	limit	!Number.isInteger(limit) ||	(deleted)
+m54	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	limit	limit < 1 || limit > 100	limit < 1 || limit > 101
+m55	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	limit	limit < 1 || limit > 100	limit < 0 || limit > 100
+m56	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	19	limit	limit < 1 || limit > 100	limit < 1
+m57	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	20	error	throw new AppError("INVALID_INPUT", "limit is a whole number from 1 to 100");	throw new Error("limit is a whole number from 1 to 100");
+m58	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	26	error	throw new AppError("INVALID_INPUT", `no failed job ${after}`);	throw new AppError("SAVE_FAILED", `no failed job ${after}`);
+m59	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	22	order	const all = await queue.failed();	const all = [...(await queue.failed())].reverse();
+m60	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	22	order	const all = await queue.failed();	const all = [...(await queue.failed())].sort((a, b) => a.id < b.id ? -1 : 1);
+m61	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	31	more	start + limit < all.length	items.length === limit
+m62	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	31	more	start + limit < all.length	all.length > limit
+m63	killed	ex-failed-page, exit 1	examples/5.8/solutions/ex-failed-page/failed-page.mts	29	page	all.slice(start, start + limit)	all.slice(start, start + limit + 1)
+m64	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	36	status	if (!replayed) {     res.status(202);     return { id, status: "queued" };   }	if (!replayed) return { id, status: "queued" };
+m65	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	43	status	res.status(200);     const { stored } = view;	res.status(201);     const { stored } = view;
+m66	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	48	status	res.status(200);     const { error } = view;	res.status(202);     const { error } = view;
+m67	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	52	status	res.status(202);   return { id, status: view?.status ?? "queued" };	res.status(200);   return { id, status: view?.status ?? "queued" };
+m68	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	43	status	res.status(200);     const { stored } = view;	const { stored } = view;
+m69	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	44	body	const { stored } = view;     return { id, status: view.status, ...(stored === undefined ? {} : { stored }) };	return { id, status: view.status };
+m70	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	44	body	const { stored } = view;     return { id, status: view.status, ...(stored === undefined ? {} : { stored }) };	return { id, status: "queued", stored: view.stored ?? 0 };
+m71	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	45	body	...(stored === undefined ? {} : { stored })	...(stored ? { stored } : {})
+m72	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	49	body	const { error } = view;     return { id, status: view.status, ...(error === undefined ? {} : { error }) };	return { id, status: view.status };
+m73	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	53	body	view?.status ?? "queued" }	"queued" }
+m74	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	53	body	view?.status ?? "queued" }	view?.status ?? "running" }
+m75	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	40	header	res.set("idempotent-replayed", "true");	(deleted)
+m76	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	40	header	res.set("idempotent-replayed", "true");	res.set("idempotent-replayed", "false");
+m77	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	35	header	res.location(`/imports/${id}`);   if (!replayed) {	if (!replayed) {     res.location(`/imports/${id}`);
+m78	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	35	header	res.location(`/imports/${id}`);	res.location(`/imports/${id}/`);
+m79	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	41	read	const view = await imports.status(id);   if (view?.status	const view = await imports.status(id);   void (await imports.status(id));   if (view?.status
+m80	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	34	read	const { id, replayed } = await imports.submit(key, body);	const { id, replayed } = await imports.submit(key, body);   await imports.status(id);
+m81	killed	ex-replay, exit 1	examples/5.8/solutions/ex-replay/replay.mts	34	key	await imports.submit(key, body)	await imports.submit(key.toUpperCase(), body)
