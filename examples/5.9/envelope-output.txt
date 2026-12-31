@@ -1,0 +1,8 @@
+$ node scripts/run-nest-example.mjs examples/5.9/envelope.mts
+A. same process          {"sees":"nothing","sameProcess":true,"counter":101}
+A. child process         {"sees":"nothing","sameProcess":false,"counter":1}
+B. envelope, child       {"tenant":"acme","requestId":"r-1","n":1}
+B. seal, no tenant       "no tenant in this context: fail closed"
+B. open, no tenant       {"code":"NO_TENANT","message":"the message has no tenant"}
+C. hooks, box bo         {"packet":{"tenant":"bo","requestId":"r-2"},"sees":"bo"}
+C. hooks, no box         {"packet":null,"sees":null}
