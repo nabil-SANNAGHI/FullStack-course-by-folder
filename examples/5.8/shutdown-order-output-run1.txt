@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.8/shutdown-order.mts
+close in onModuleDestroy:
+  queue close() in onModuleDestroy
+  data closes the db
+  job used the db: ok
+close in beforeApplicationShutdown:
+  data closes the db
+  queue close() in beforeApplicationShutdown
+  job used the db: ERR_INVALID_STATE
