@@ -1,0 +1,22 @@
+$ bash examples/5.7/probe-orm-versions.sh
+@nestjs/typeorm 12.0.4
+@nestjs/typeorm peers
+  "rxjs":"^7.2.0",
+  "typeorm":"^0.3.0||^1.0.0-dev",
+  "@nestjs/core":"^10.0.0||^11.0.0||^12.0.0",
+  "@nestjs/common":"^10.0.0||^11.0.0||^12.0.0",
+  "reflect-metadata":"^0.1.13||^0.2.0"
+typeorm 1.1.4
+@nestjs/mongoose 12.0.3
+@nestjs/mongoose peers
+  "rxjs":"^7.0.0",
+  "mongoose":"^7.0.0||^8.0.0||^9.0.0",
+  "@nestjs/core":"^11.0.0||^12.0.0",
+  "@nestjs/common":"^11.0.0||^12.0.0"
+mongoose 9.14.2
+prisma 8.0.1
+@prisma/client 7.10.1
+prisma dist-tags "prev":"7.10.1" "latest":"8.0.1" 
+@prisma/client@8.0.1 E404
+drizzle-orm 0.45.4
+drizzle-orm node-sqlite export: false
