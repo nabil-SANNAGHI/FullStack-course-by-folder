@@ -1,0 +1,6 @@
+$ node scripts/run-nest-example.mjs examples/5.8/inline-import.mts
+request 1: the client waits, saved so far: PO-1
+request 1: the client gave up: AbortError
+request 1: the work went on, saved: PO-1,PO-2,PO-3
+request 2: the supplier's retry: 200 imported 6
+saved in all: PO-1,PO-2,PO-3,PO-1,PO-2,PO-3
