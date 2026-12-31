@@ -1,0 +1,31 @@
+$ node --test --test-reporter=spec examples/5.7/contract-run.test.mts
+✔ fake: an order is stored and read back equal
+✔ fake: an update replaces the order and keeps its place
+✔ fake: list pages by position and says when more remain
+✔ fake: a page that is exactly full says more: false
+✔ fake: the export has one line per order, the last line wins
+✔ fake: the same ref in two tenants is two orders
+✔ fake: a tenant id that starts with another's is another
+✔ fake: outside a tenant every call fails closed
+✔ fake: putAll stores all of its orders, or none
+✔ file: an order is stored and read back equal
+✔ file: an update replaces the order and keeps its place
+✔ file: list pages by position and says when more remain
+✔ file: a page that is exactly full says more: false
+✔ file: the export has one line per order, the last line wins
+✔ file: the same ref in two tenants is two orders
+✔ file: a tenant id that starts with another's is another
+✔ file: outside a tenant every call fails closed
+✔ file: putAll stores all of its orders, or none
+✔ sqlite: an order is stored and read back equal
+✔ sqlite: an update replaces the order and keeps its place
+✔ sqlite: list pages by position and says when more remain
+✔ sqlite: a page that is exactly full says more: false
+✔ sqlite: the export has one line per order, the last line wins
+✔ sqlite: the same ref in two tenants is two orders
+✔ sqlite: a tenant id that starts with another's is another
+✔ sqlite: outside a tenant every call fails closed
+✔ sqlite: putAll stores all of its orders, or none
+ℹ tests 27
+ℹ pass 27
+ℹ fail 0
