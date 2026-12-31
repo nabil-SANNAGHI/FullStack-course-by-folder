@@ -8,6 +8,7 @@ import type { AddressInfo } from "node:net";
 import type { TestContext } from "node:test";
 import { Test } from "@nestjs/testing";
 import { CoreModule } from "../src/core/core.module.mts";
+import { DataModule } from "../src/data/data.module.mts";
 import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
 import { HANDLER_TIMEOUT_MS } from "../src/tokens.mts";
 import { TOKEN, rowsLogger } from "./helpers.mts";
@@ -33,6 +34,7 @@ export async function startPipeline(
   const moduleRef = await Test.createTestingModule({
     imports: [
       CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env }, logger }),
+      DataModule.register({ adapter: "memory" }),
       PipelineModule,
     ],
     controllers,

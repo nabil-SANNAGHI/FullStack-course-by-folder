@@ -1,0 +1,37 @@
+$ git diff --stat 79304bd -- acme-orders/api-nest/test
+ acme-orders/api-nest/test/app-module.test.mts      |  31 +++-
+ acme-orders/api-nest/test/config-module.test.mts   |   4 +-
+ acme-orders/api-nest/test/data-module.test.mts     |  74 ++++++++++
+ .../test/order-repository.contract.test.mts        |  30 ++++
+ .../api-nest/test/order-repository.suite.mts       | 161 +++++++++++++++++++++
+ .../api-nest/test/orders-controller.test.mts       |   5 +-
+ acme-orders/api-nest/test/orders-service.test.mts  |  39 ++++-
+ acme-orders/api-nest/test/pipeline-helpers.mts     |   2 +
+ acme-orders/api-nest/test/pipeline-order.test.mts  |   5 +-
+ acme-orders/api-nest/test/sqlite-adapter.test.mts  | 112 ++++++++++++++
+ acme-orders/api-nest/test/tenant-helpers.mts       |  10 +-
+ .../api-nest/test/tenant-isolation.test.mts        |  68 +--------
+ 12 files changed, 464 insertions(+), 77 deletions(-)
+$ # the old test files against the new sources, in a scratch copy
+build exit: 0
+✖ api-nest/dist/api-nest/test/app-module.test.mjs
+✖ POST stores the order: 201, Location and { ref }
+✖ a ref with a slash is encoded in Location and found again
+✖ an invalid body is 400 INVALID_ORDER and nothing is stored
+✖ a key the schema does not know is stripped
+✖ GET :ref answers the stored order
+✖ an unknown ref is 404 NOT_FOUND
+✖ list: the default limit is 20 and the cursor gives the rest
+✖ an invalid query is 400 INVALID_QUERY
+✖ a validated order is stored and found
+✖ find of an unknown ref is undefined
+✖ one order placed row per placed order, with the ref
+✖ a store that fails propagates its error and nothing is logged
+✖ a borrowed store never touches the disk
+✖ list pages the log by cursor and the last page has no next
+✖ exportLines streams the log, one JSON line per put
+✖ api-nest/dist/api-nest/test/tenant-isolation.test.mjs
+ℹ tests 115
+ℹ pass 98
+ℹ fail 17
+ℹ skipped 0

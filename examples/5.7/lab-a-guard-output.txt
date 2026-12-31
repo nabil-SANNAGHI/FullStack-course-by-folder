@@ -1,0 +1,13 @@
+$ sed -i 's/${tenant()}:/${tenant()}/' api-nest/src/data/file-adapter.mts
+separators left: 0
+$ npx tsc -p api-nest --noEmit; echo $?
+0
+$ npm run build:nest && node --test \
+    api-nest/dist/api-nest/test/order-repository.contract.test.mjs
+build exit: 0
+✖ file: a tenant id that starts with another's is another tenant
+ℹ tests 27
+ℹ pass 26
+ℹ fail 1
+ℹ skipped 0
+the live adapter is unchanged: yes

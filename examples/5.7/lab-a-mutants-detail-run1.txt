@@ -1,0 +1,181 @@
+g1 skipped (does not parse) memory-adapter.mts:16 relational: < => <=
+g2 skipped (does not parse) memory-adapter.mts:16 relational: < => <=
+g3 skipped (does not parse) memory-adapter.mts:16 relational: > => >=
+g4 skipped (does not parse) memory-adapter.mts:16 relational: > => >=
+g5 skipped (does not parse) memory-adapter.mts:17 relational: < => <=
+g6 skipped (does not parse) memory-adapter.mts:17 relational: > => >=
+g7 killed (own tests) memory-adapter.mts:20 condition: orders === undefined => false
+g8 killed (own tests) memory-adapter.mts:20 condition: orders === undefined => true
+g9 killed (own tests) memory-adapter.mts:20 equality: === => !==
+g10 skipped (does not parse) memory-adapter.mts:23 relational: < => <=
+g11 skipped (does not parse) memory-adapter.mts:23 relational: > => >=
+g12 killed (own tests) memory-adapter.mts:28 condition: known === undefined => false
+g13 killed (own tests) memory-adapter.mts:28 condition: known === undefined => true
+g14 killed (own tests) memory-adapter.mts:28 equality: === => !==
+g15 killed (own tests) memory-adapter.mts:29 statement deleted: orders.set(order.ref, { position: orders.size + 1, order }); => 
+g16 killed (own tests) memory-adapter.mts:29 number: 1 => 0
+g17 survived (other tests) memory-adapter.mts:29 number: 1 => 2
+g18 killed (own tests) memory-adapter.mts:31 statement deleted: known.order = order; => 
+g19 killed (own tests) memory-adapter.mts:36 optional chain: ?. => .
+g20 killed (own tests) memory-adapter.mts:40 relational: > => >=
+g21 killed (own tests) memory-adapter.mts:41 number: 0 => 1
+g22 killed (own tests) memory-adapter.mts:43 relational: < => <=
+g23 killed (own tests) file-adapter.mts:28 condition: row.ref.startsWith(prefix) => false
+g24 killed (own tests) file-adapter.mts:28 condition: row.ref.startsWith(prefix) => true
+g25 killed (own tests) file-adapter.mts:29 statement deleted: yield line({ ...row, ref: row.ref.slice(prefix.length) }); => 
+g26 skipped (does not parse) file-adapter.mts:35 relational: < => <=
+g27 skipped (does not parse) file-adapter.mts:35 relational: > => >=
+g28 killed (own tests) file-adapter.mts:38 statement deleted: await store.put({ ...order, ref: prefix + order.ref }); => 
+g29 killed (own tests) file-adapter.mts:38 await: await  => 
+g30 killed (own tests) file-adapter.mts:44 equality: === => !==
+g31 killed (own tests) sqlite-adapter.mts:24 statement deleted: guarded(() => db.exec(SCHEMA)); => 
+g32 killed (own tests) sqlite-adapter.mts:42 statement deleted: db.exec("BEGIN"); => 
+g33 killed (own tests) sqlite-adapter.mts:47 statement deleted: dropLines.run(seq); => 
+g34 killed (own tests) sqlite-adapter.mts:53 statement deleted: db.exec("COMMIT"); => 
+g35 killed (own tests) sqlite-adapter.mts:55 condition: db.isTransaction => false
+g36 killed (own tests) sqlite-adapter.mts:55 condition: db.isTransaction => true
+g37 skipped (does not parse) sqlite-adapter.mts:59 relational: < => <=
+g38 skipped (does not parse) sqlite-adapter.mts:59 relational: > => >=
+g39 killed (own tests) sqlite-adapter.mts:62 statement deleted: guarded(() => write(id, orders)); => 
+g40 killed (own tests) sqlite-adapter.mts:70 equality: === => !==
+g41 killed (own tests) sqlite-adapter.mts:78 number: 1 => 0
+g42 survived (other tests) sqlite-adapter.mts:78 number: 1 => 2
+g43 killed (own tests) sqlite-adapter.mts:79 number: 0 => 1
+g44 killed (own tests) sqlite-adapter.mts:81 relational: > => >=
+g45 skipped (type position: no runtime effect) order-rows.mts:27 relational: < => <=
+g46 skipped (type position: no runtime effect) order-rows.mts:27 relational: > => >=
+g47 killed (own tests) order-rows.mts:35 number: 1 => 0
+g48 killed (own tests) order-rows.mts:35 number: 1 => 2
+g49 killed (own tests) order-rows.mts:42 condition: Number(l["line_no"]) !== i + 1 => false
+g50 killed (own tests) order-rows.mts:42 condition: Number(l["line_no"]) !== i + 1 => true
+g51 killed (own tests) order-rows.mts:42 equality: !== => ===
+g52 killed (own tests) order-rows.mts:42 number: 1 => 0
+g53 killed (own tests) order-rows.mts:42 number: 1 => 2
+g54 killed (own tests) sqlite-errors.mts:15 equality: === => !==
+g55 killed (own tests) sqlite-errors.mts:15 logical: && => ||
+g56 skipped (does not parse) sqlite-errors.mts:15 number: 0 => 1
+g57 killed (own tests) sqlite-errors.mts:15 equality: === => !==
+g58 killed (own tests) sqlite-errors.mts:15 number: 19 => 18
+g59 killed (own tests) sqlite-errors.mts:15 number: 19 => 20
+g60 killed (own tests) sqlite-errors.mts:18 condition: error instanceof AppError => false
+g61 killed (own tests) sqlite-errors.mts:18 condition: error instanceof AppError => true
+g62 killed (own tests) sqlite-errors.mts:19 condition: error instanceof Error && isConstraint(error) => false
+g63 killed (own tests) sqlite-errors.mts:19 condition: error instanceof Error && isConstraint(error) => true
+g64 killed (own tests) sqlite-errors.mts:19 logical: && => ||
+g65 skipped (does not parse) sqlite-errors.mts:27 relational: < => <=
+g66 skipped (does not parse) sqlite-errors.mts:27 relational: > => >=
+g67 killed (own tests) order-lines.mts:11 condition: !parsed.ok => false
+g68 killed (own tests) order-lines.mts:11 condition: !parsed.ok => true
+g69 killed (own tests) order-lines.mts:11 negation: ! => 
+g70 survived (other tests) data.module.mts:32 statement deleted: readonly db: DatabaseSync; => 
+g71 killed (own tests) data.module.mts:35 statement deleted: this.db = db; => 
+g72 killed (own tests) data.module.mts:39 condition: this.db.isOpen => false
+g73 survived (other tests) data.module.mts:39 condition: this.db.isOpen => true
+g74 killed (own tests) data.module.mts:83 boolean: true => false
+g75 survived (other tests) orders.service.mts:17 statement deleted: readonly logger: Logger; => 
+g76 survived (other tests) orders.service.mts:18 statement deleted: readonly repository: OrderRepository; => 
+g77 killed (own tests) orders.service.mts:24 statement deleted: this.logger = logger; => 
+g78 killed (own tests) orders.service.mts:25 statement deleted: this.repository = repository; => 
+g79 skipped (does not parse) orders.service.mts:28 relational: < => <=
+g80 skipped (does not parse) orders.service.mts:28 relational: > => >=
+g81 killed (own tests) orders.service.mts:29 statement deleted: await this.repository.put(order); => 
+g82 killed (own tests) orders.service.mts:29 await: await  => 
+g83 killed (own tests) orders.service.mts:30 statement deleted: this.logger.info("order placed", { ref: order.ref }); => 
+g84 skipped (does not parse) orders.service.mts:33 relational: < => <=
+g85 skipped (does not parse) orders.service.mts:33 relational: > => >=
+g86 skipped (does not parse) orders.service.mts:39 relational: < => <=
+g87 skipped (does not parse) orders.service.mts:39 relational: > => >=
+g88 killed (own tests) orders.service.mts:40 condition: cursor !== undefined => false
+g89 killed (own tests) orders.service.mts:40 condition: cursor !== undefined => true
+g90 killed (own tests) orders.service.mts:40 equality: !== => ===
+g91 killed (own tests) orders.service.mts:41 await: await  => 
+g92 killed (own tests) orders.service.mts:41 number: 1 => 0
+g93 killed (own tests) orders.service.mts:41 number: 1 => 2
+g94 killed (own tests) orders.service.mts:41 number: 1 => 0
+g95 survived (other tests) orders.service.mts:41 number: 1 => 2
+g96 killed (own tests) orders.service.mts:42 condition: cursor.createdAtMs < 1 || at.items[0]?.order.ref !== cursor.id => false
+g97 killed (own tests) orders.service.mts:42 condition: cursor.createdAtMs < 1 || at.items[0]?.order.ref !== cursor.id => true
+g98 killed (own tests) orders.service.mts:42 relational: < => <=
+g99 killed (own tests) orders.service.mts:42 number: 1 => 0
+g100 killed (own tests) orders.service.mts:42 number: 1 => 2
+g101 killed (own tests) orders.service.mts:42 logical: || => &&
+g102 killed (own tests) orders.service.mts:42 number: 0 => 1
+g103 killed (own tests) orders.service.mts:42 optional chain: ?. => .
+g104 killed (own tests) orders.service.mts:42 equality: !== => ===
+g105 killed (own tests) orders.service.mts:46 await: await  => 
+g106 killed (own tests) orders.service.mts:46 optional chain: ?. => .
+g107 killed (own tests) orders.service.mts:46 number: 0 => 1
+g108 killed (own tests) orders.service.mts:48 number: 1 => 0
+g109 killed (own tests) orders.service.mts:48 number: 1 => 2
+g110 killed (own tests) orders.service.mts:49 condition: last === undefined || !page.more => false
+g111 killed (own tests) orders.service.mts:49 condition: last === undefined || !page.more => true
+g112 killed (own tests) orders.service.mts:49 equality: === => !==
+g113 killed (own tests) orders.service.mts:49 logical: || => &&
+g114 killed (own tests) orders.service.mts:49 negation: ! => 
+g115 skipped (does not parse) orders.service.mts:54 relational: < => <=
+g116 skipped (does not parse) orders.service.mts:54 relational: > => >=
+m1 killed (own tests) memory-adapter.mts:18 tenant ignored: const id = options.tenant(); => const id = "";
+m2 killed (own tests) memory-adapter.mts:18 fail open: const id = options.tenant(); => const id = (() => { try { return options.tenant(); } catc...
+m3 killed (own tests) memory-adapter.mts:29 position base: position: orders.size + 1 => position: orders.size
+m4 killed (own tests) memory-adapter.mts:31 update moves: known.order = order; => orders.delete(order.ref);...
+m5 killed (own tests) memory-adapter.mts:25 validation removed: const all = validated(input); => const all = [...input];
+m6 killed (own tests) memory-adapter.mts:45 export of all tenants: Readable.from([...mine().values()].map((e) => line(e.orde... => Readable.from([...byTenant.values()].flatMap((o) => [...o...
+m7 killed (own tests) file-adapter.mts:23 separator dropped: const prefix = `${tenant()}:`; // read now: the stream is... => const prefix = tenant(); // read now: the stream is read ...
+m8 killed (own tests) file-adapter.mts:36 separator dropped: const prefix = `${tenant()}:`;... => const prefix = tenant();...
+m9 killed (own tests) file-adapter.mts:43 separator dropped: store.get(`${tenant()}:${ref}`) => store.get(`${tenant()}${ref}`)
+m10 killed (own tests) file-adapter.mts:43 prefix removed: store.get(`${tenant()}:${ref}`) => store.get(ref)
+m11 killed (own tests) file-adapter.mts:38 prefix removed: ref: prefix + order.ref => ref: order.ref
+m12 killed (own tests) file-adapter.mts:28 filter forced: row.ref.startsWith(prefix) => true
+m13 killed (own tests) file-adapter.mts:44 prefix kept on read: found === undefined ? undefined : { ...found, ref } => found
+m14 killed (own tests) file-adapter.mts:29 prefix kept on export: ref: row.ref.slice(prefix.length) => ref: row.ref
+m15 killed (own tests) file-adapter.mts:37 validation removed: for (const order of validated(input)) { => for (const order of input) {
+m16 killed (own tests) file-adapter.mts:37 validate all first dropped: for (const order of validated(input)) { => for (const order of input) {       validated([order]);
+m17 killed (own tests) file-adapter.mts:34 list over the shared log: storeRepository(store, exportLines) => storeRepository(store, lines)
+m18 killed (own tests) file-adapter.mts:26 eager reader: for await (const text of createInterface({ input: lines()... => for await (const text of reader) {
+m19 killed (own tests) sqlite-adapter.mts:32 tenant condition dropped: WHERE tenant = ? AND ref = ? => WHERE ref = ?
+m20 killed (own tests) sqlite-adapter.mts:34 tenant condition dropped: WHERE tenant = ? AND seq > ? => WHERE seq > ?
+m21 killed (own tests) sqlite-adapter.mts:87 tenant condition dropped: WHERE tenant = ? ORDER BY seq` => ORDER BY seq`
+m22 killed (own tests) sqlite-adapter.mts:34 order by removed: ORDER BY seq LIMIT ? => LIMIT ?
+m23 killed (own tests) sqlite-adapter.mts:26 upsert does nothing: ON CONFLICT (tenant, ref) DO UPDATE SET... => ON CONFLICT (tenant, ref) DO NOTHING     RETURNING seq
+m24 killed (own tests) sqlite-adapter.mts:78 limit plus one: after.all(id, afterPosition, limit + 1) => after.all(id, afterPosition, limit)
+m25 killed (own tests) sqlite-adapter.mts:55 rollback removed: if (db.isTransaction) db.exec("ROLLBACK"); // the engine ... => (deleted)
+m26 killed (own tests) sqlite-adapter.mts:55 rollback unconditional: if (db.isTransaction) db.exec("ROLLBACK"); => db.exec("ROLLBACK");
+m27 killed (own tests) sqlite-adapter.mts:78 tenant joined into the text: const rows = after.all(id, afterPosition, limit + 1); => const rows = db.prepare(`SELECT ${COLUMNS} FROM orders WH...
+m28 killed (own tests) sqlite-adapter.mts:62 error not translated: guarded(() => write(id, orders)); => write(id, orders);
+m29 killed (own tests) sqlite-adapter.mts:68 error not translated on read: return guarded(() => {         const head => return (() => {         const head
+m30 killed (own tests) sqlite-adapter.mts:92 export error not translated: throw toDataError(error); => throw error;
+m31 killed (own tests) sqlite-adapter.mts:24 schema error not translated: guarded(() => db.exec(SCHEMA)); => db.exec(SCHEMA);
+m32 killed (own tests) order-rows.mts:39 no sort: const sorted = [...lineRows]... => const sorted = [...lineRows];
+m33 killed (own tests) order-rows.mts:43 gap accepted: throw new MapperError(`order ${String(head["ref"])}: no l... => return;
+m34 killed (own tests) order-rows.mts:48 wrong column: tenantId: String(head["supplier_tenant"]), => tenantId: String(head["ref"]),
+m35 killed (own tests) order-rows.mts:53 price coerced: unitPrice: String(l["unit_price"]), => unitPrice: Number(l["unit_price"]) as unknown as string,
+m36 killed (own tests) order-rows.mts:52 quantity as text: quantity: Number(l["quantity"]), => quantity: String(l["quantity"]) as unknown as number,
+m37 killed (own tests) order-rows.mts:35 line numbers from zero: line_no: i + 1, sku: => line_no: i, sku:
+m38 killed (own tests) order-rows.mts:13 ref check removed: ref TEXT NOT NULL CHECK (length(ref) BETWEEN 1 AND 64), => ref TEXT NOT NULL,
+m39 killed (own tests) order-rows.mts:16 unique removed: UNIQUE (tenant, ref) => CHECK (1)
+m40 killed (own tests) order-rows.mts:31 head columns swapped: [o.ref, o.tenantId, o.currency] => [o.ref, o.currency, o.tenantId]
+m41 killed (own tests) sqlite-errors.mts:15 mask dropped: (e.errcode & 0xff) === 19 => e.errcode === 19
+m42 killed (own tests) sqlite-errors.mts:20 driver message shown: "the order breaks a storage rule",       { cause: error }) => error.message,       { cause: error })
+m43 killed (own tests) sqlite-errors.mts:20 cause dropped: "the order breaks a storage rule",       { cause: error }) => "the order breaks a storage rule")
+m44 killed (own tests) sqlite-errors.mts:23 cause dropped: new AppError("SAVE_FAILED", "", { cause: error }) => new AppError("SAVE_FAILED", "")
+m45 killed (own tests) sqlite-errors.mts:23 driver message shown: new AppError("SAVE_FAILED", "", { cause: error }) => new AppError("SAVE_FAILED", String(error), { cause: error })
+m46 killed (own tests) sqlite-errors.mts:23 code swapped: new AppError("SAVE_FAILED", "", { cause: error }) => new AppError("INVALID_INPUT", "", { cause: error })
+m47 killed (own tests) order-lines.mts:12 parsed value dropped: return parsed.value; => return order;
+m48 killed (own tests) order-lines.mts:11 message changed: "the order is not valid" => parsed.error.message
+m49 killed (own tests) order-lines.mts:16 export line without newline: `${JSON.stringify(order)}\n` => JSON.stringify(order)
+m50 killed (own tests) data.module.mts:88 binding removed: { provide: ORDER_REPOSITORY, useExisting: ORDER_ADAPTER }... => (deleted)
+m51 killed (own tests) data.module.mts:83 global removed: global: true, => (deleted)
+m52 killed (own tests) data.module.mts:90 exports removed: exports: [ORDER_REPOSITORY], => exports: [],
+m53 killed (own tests) data.module.mts:39 close removed: if (this.db.isOpen) this.db.close(); => (deleted)
+m54 killed (own tests) data.module.mts:65 filename ignored: new DatabaseSync(options.filename ?? ":memory:") => new DatabaseSync(":memory:")
+m55 killed (own tests) data.module.mts:47 branch swapped: case "memory": => case "sqlite":
+m56 killed (own tests) data.module.mts:84 tenant module removed: imports: [TenantModule], => (deleted)
+m57 killed (own tests) data.module.mts:43 tenant source: () => context.current() => () => "t-acme"
+m58 killed (own tests) orders.service.mts:42 cursor id not compared: at.items[0]?.order.ref !== cursor.id => false
+m59 killed (own tests) orders.service.mts:50 next after the page: createdAtMs: last.position, id: last.order.ref => createdAtMs: last.position + 1, id: last.order.ref
+m60 killed (own tests) orders.service.mts:29 log before the write: await this.repository.put(order);... => this.logger.info("order placed", { ref: order.ref });...
+m61 killed (own tests) orders.controller.mts:65 await removed: const order = await this.orders.find(ref); => const order = this.orders.find(ref);
+m62 killed (own tests) app.module.mts:58 store always imported: ...(adapter === "file" ? [StoreModule.forRoot({ store, ex... => StoreModule.forRoot({ store, exportLines }),
+m63 killed (own tests) app.module.mts:52 adapter default: const { adapter = "file", sqliteFile } = options; => const { adapter = "memory", sqliteFile } = options;
+m64 killed (own tests) app.module.mts:59 filename dropped: DataModule.register({ adapter, filename: sqliteFile }), => DataModule.register({ adapter }),
+m65 killed (own tests, LEFT 34 temp folder(s)) app.module.mts:59 data module removed: DataModule.register({ adapter, filename: sqliteFile }),... => (deleted)

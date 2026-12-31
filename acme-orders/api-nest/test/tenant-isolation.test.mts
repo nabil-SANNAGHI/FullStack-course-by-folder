@@ -1,23 +1,13 @@
 // file: acme-orders/api-nest/test/tenant-isolation.test.mts
 // One tenant never reads or changes another's orders: through the whole pipeline (the
-// guard resolves, the store prefixes), and directly on the tenant's orders. Every
-// assertion on a list asserts it is not empty, so a leak that returns nothing cannot
-// pass (Section 5.6.10).
-import "reflect-metadata";
+// guard resolves, the adapter keeps the tenants apart). The adapters' own isolation is
+// in the contract suite (Section 5.7.6). Every assertion on a list asserts it is not
+// empty, so a leak that returns nothing cannot pass (Section 5.6.10).
 import assert from "node:assert/strict";
 import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
 import { test } from "node:test";
-import type { TestContext } from "node:test";
-import { Test } from "@nestjs/testing";
-import { CoreModule } from "../src/core/core.module.mts";
-import { OrdersModule } from "../src/orders/orders.module.mts";
-import { OrdersService } from "../src/orders/orders.service.mts";
-import { StoreModule } from "../src/store/store.module.mts";
-import { TenantContext } from "../src/tenant/tenant-context.mts";
-import { TenantOrders } from "../src/tenant/tenant-orders.mts";
-import { EXPORT_LINES, ORDER_STORE } from "../src/tokens.mts";
-import { TOKEN, memoryStore, order } from "./helpers.mts";
+import { order } from "./helpers.mts";
 import { acme, globex, startTenanted } from "./tenant-helpers.mts";
 
 const limit = { timeout: 30_000 };
@@ -97,53 +87,3 @@ test("40 interleaved requests of two tenants each see only their own", limit,
     });
     assert.equal((await Promise.all(jobs)).filter(Boolean).length, 40);
   });
-
-// Direct: no HTTP, so the tenant is set by hand and a pair of ids where one starts with
-// the other ("t-a", "t-ab") is possible, which no stub token gives.
-async function direct(t: TestContext) {
-  const moduleRef = await Test.createTestingModule({
-    imports: [
-      CoreModule.forRoot({ env: { API_TOKEN: TOKEN } }),
-      StoreModule.forRoot({ store: memoryStore(), exportLines: () => Readable.from([]) }),
-      OrdersModule,
-    ],
-  }).compile();
-  t.after(() => moduleRef.close());
-  const tenants = moduleRef.get(TenantContext);
-  const orders = moduleRef.get(TenantOrders);
-  const as = <T,>(id: string, fn: () => T): T =>
-    tenants.run(() => {
-      tenants.resolve(id);
-      return fn();
-    });
-  return { as, orders };
-}
-
-test("a tenant id that starts with another's does not see its orders", limit,
-  async (t) => {
-    const { as, orders } = await direct(t);
-    await as("t-ab", () => orders.put(order("PO-5")));
-    assert.equal(as("t-a", () => orders.get("PO-5")), undefined);
-    assert.equal(as("t-a", () => orders.get("bPO-5")), undefined);
-    assert.equal(as("t-ab", () => orders.get("PO-5"))?.ref, "PO-5");
-  });
-
-test("outside a tenant, every read and write fails closed", limit, async (t) => {
-  const { orders } = await direct(t);
-  const closed = { name: "TenantNotResolvedError" };
-  assert.throws(() => orders.get("PO-1"), closed);
-  await assert.rejects(async () => orders.put(order("PO-1")), closed);
-  assert.throws(() => orders.exportLines(), closed);
-});
-
-test("only TenantOrders injects the raw store", limit, () => {
-  const raw = [ORDER_STORE, EXPORT_LINES];
-  const classes = [TenantOrders, OrdersService];
-  const injectors = classes.filter((cls) => {
-    const self = (Reflect.getMetadata("self:paramtypes", cls) ?? []) as {
-      param: unknown;
-    }[];
-    return self.some((p) => raw.includes(p.param as symbol));
-  }).map((cls) => cls.name);
-  assert.deepEqual(injectors, ["TenantOrders"]);
-});

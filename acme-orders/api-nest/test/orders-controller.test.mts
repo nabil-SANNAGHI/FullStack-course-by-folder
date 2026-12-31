@@ -6,6 +6,7 @@ import type { TestContext } from "node:test";
 import { Test } from "@nestjs/testing";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
 import { CoreModule } from "../src/core/core.module.mts";
+import { DataModule } from "../src/data/data.module.mts";
 import { OrdersModule } from "../src/orders/orders.module.mts";
 import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
 import { StoreModule } from "../src/store/store.module.mts";
@@ -23,8 +24,8 @@ async function start(t: TestContext) {
   const env = { API_TOKEN: TOKEN, DATA_DIR: await tempDir(t) };
   const { logger } = rowsLogger();
   const moduleRef = await Test.createTestingModule({
-    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(), OrdersModule,
-      PipelineModule],
+    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(),
+      DataModule.register({ adapter: "file" }), OrdersModule, PipelineModule],
   }).compile();
   const app = moduleRef.createNestApplication({ logger: false });
   t.after(() => app.close());

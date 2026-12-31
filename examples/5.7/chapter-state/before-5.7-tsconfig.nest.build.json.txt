@@ -1,0 +1,12 @@
+// file: examples/tsconfig.nest.build.json
+{
+  "extends": "./tsconfig.nest.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "sourceMap": true,
+    "rootDir": ".",
+    "outDir": "dist"
+  }
+}

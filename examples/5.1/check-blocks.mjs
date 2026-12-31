@@ -59,7 +59,8 @@ for (const root of ["examples/5.1", "acme-orders", "course"]) collect(root);
 // Every saved state of a file that a later lab changed (trailing newline removed).
 const states = new Set();
 for (const chapter of ["examples/5.1/chapter-state", "examples/5.2/chapter-state",
-  "examples/5.5/chapter-state", "examples/5.6/chapter-state"]) {
+  "examples/5.5/chapter-state", "examples/5.6/chapter-state",
+  "examples/5.7/chapter-state"]) {
   if (!existsSync(chapter)) continue;
   for (const name of readdirSync(chapter)) {
     states.add(readFileSync(join(chapter, name), "utf8").replace(/\n$/, ""));

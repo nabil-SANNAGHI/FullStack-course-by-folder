@@ -61,8 +61,8 @@ export class OrdersController {
   }
 
   @Get(":ref")
-  one(@Param("ref") ref: string): SupplierOrder {
-    const order = this.orders.find(ref);
+  async one(@Param("ref") ref: string): Promise<SupplierOrder> {
+    const order = await this.orders.find(ref);
     if (order === undefined) {
       throw new NotFoundException({ error: { code: "NOT_FOUND" } });
     }

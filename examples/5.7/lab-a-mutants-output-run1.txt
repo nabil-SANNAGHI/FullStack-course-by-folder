@@ -1,0 +1,118 @@
+$ bash examples/5.7/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 166 ℹ fail 0  processes left: 0, folders left: 0
+generated 181: skipped 25 (23 does not parse, 2 type position: no runtime effect)
+run 156: killed by the module's own test file 149, killed only by another test file 0,
+    hung 0, survived 7
+runs that left a process or a temporary folder behind: 1 (app.module.mts:59 killed)
+by class (run: killed + hung / survived):
+  adapter default    1    1 / 0
+  await removed      1    1 / 0
+  await              4    4 / 0
+  binding removed    1    1 / 0
+  boolean            1    1 / 0
+  branch swapped     1    1 / 0
+  cause dropped      2    2 / 0
+  close removed      1    1 / 0
+  code swapped       1    1 / 0
+  condition          24   23 / 1
+  cursor id not compared 1    1 / 0
+  data module removed 1    1 / 0
+  driver message shown 2    2 / 0
+  eager reader       1    1 / 0
+  equality           10   10 / 0
+  error not translated on read 1    1 / 0
+  error not translated 1    1 / 0
+  export error not translated 1    1 / 0
+  export line without newline 1    1 / 0
+  export of all tenants 1    1 / 0
+  exports removed    1    1 / 0
+  fail open          1    1 / 0
+  filename dropped   1    1 / 0
+  filename ignored   1    1 / 0
+  filter forced      1    1 / 0
+  gap accepted       1    1 / 0
+  global removed     1    1 / 0
+  head columns swapped 1    1 / 0
+  limit plus one     1    1 / 0
+  line numbers from zero 1    1 / 0
+  list over the shared log 1    1 / 0
+  log before the write 1    1 / 0
+  logical            4    4 / 0
+  mask dropped       1    1 / 0
+  message changed    1    1 / 0
+  negation           2    2 / 0
+  next after the page 1    1 / 0
+  no sort            1    1 / 0
+  number             22   19 / 3
+  optional chain     3    3 / 0
+  order by removed   1    1 / 0
+  parsed value dropped 1    1 / 0
+  position base      1    1 / 0
+  prefix kept on export 1    1 / 0
+  prefix kept on read 1    1 / 0
+  prefix removed     2    2 / 0
+  price coerced      1    1 / 0
+  quantity as text   1    1 / 0
+  ref check removed  1    1 / 0
+  relational         4    4 / 0
+  rollback removed   1    1 / 0
+  rollback unconditional 1    1 / 0
+  schema error not translated 1    1 / 0
+  separator dropped  3    3 / 0
+  statement deleted  17   14 / 3
+  store always imported 1    1 / 0
+  tenant condition dropped 3    3 / 0
+  tenant ignored     1    1 / 0
+  tenant joined into the text 1    1 / 0
+  tenant module removed 1    1 / 0
+  tenant source      1    1 / 0
+  unique removed     1    1 / 0
+  update moves       1    1 / 0
+  upsert does nothing 1    1 / 0
+  validate all first dropped 1    1 / 0
+  validation removed 2    2 / 0
+  wrong column       1    1 / 0
+by file:
+  app.module.mts           4    4 / 0
+  data.module.mts          13   11 / 2
+  file-adapter.mts         18   18 / 0
+  memory-adapter.mts       20   19 / 1
+  order-lines.mts          6    6 / 0
+  order-rows.mts           16   16 / 0
+  orders.controller.mts    1    1 / 0
+  orders.service.mts       37   34 / 3
+  sqlite-adapter.mts       25   24 / 1
+  sqlite-errors.mts        16   16 / 0
+hung (still running at the 60 s limit, ended by timeout): ; 137 would mean the -k kill
+    was needed
+survivors (7), grouped by reason (count, reason, then file:line, class, change):
+  1x the first position is 2, not 1: the probe prints `2,3,4` and every page, `more`
+      flag and cursor answer is the same, because the port promises increasing positions,
+      not their first value (Section 5.7.5), so no test can fail
+    - memory-adapter.mts:29 number: 1 => 2
+  1x the query reads one row more than it needs and `rows.slice(0, limit)` and
+      `rows.length > limit` give the same page: the probe's lists at limits 1 to 4 and its
+      cursor answers are identical
+    - sqlite-adapter.mts:78 number: 1 => 2
+  2x same behaviour on every input tried (the constructor assigns what the declaration
+      defines); `tsc -p api-nest` rejects it (TS2339), so the typecheck gate kills it, the
+      tests do not
+    - data.module.mts:32 statement deleted: readonly db: DatabaseSync; => (deleted)
+    - orders.service.mts:18 statement deleted: readonly repository: OrderRepository;
+        => (deleted)
+  1x a second `close()` on a closed handle throws inside Nest's destroy hook; Nest
+      reports it on the standard error and `close()` still resolves, so no test fails:
+      only the probe, which reads what reaches the standard error
+    - data.module.mts:39 condition: this.db.isOpen => true
+  1x the same two own keys, created in the other order (`repository,logger`: the probe
+      prints both), and nothing reads that order; `tsc -p api-nest` rejects it (TS2339),
+      so the typecheck gate kills it, the tests do not
+    - orders.service.mts:17 statement deleted: readonly logger: Logger; => (deleted)
+  1x the cursor check asks the port for two entries at the position instead of one and
+      reads only the first: the valid, wrong-id, position 0 and position 99 cursors of the
+      probe get the same answers
+    - orders.service.mts:41 number: 1 => 2
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

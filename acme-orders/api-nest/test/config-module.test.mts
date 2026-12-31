@@ -10,13 +10,15 @@ import { ConfigService, getConfigToken } from "@nestjs/config";
 import { Test } from "@nestjs/testing";
 import { ConfigError } from "../../server/src/config.mts";
 import { CoreModule } from "../src/core/core.module.mts";
+import { DataModule } from "../src/data/data.module.mts";
 import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
 import { CONFIG, HANDLER_TIMEOUT_MS } from "../src/tokens.mts";
 import { TOKEN, tempDir } from "./helpers.mts";
 
 const limit = { timeout: 30_000 };
 const compile = (env: Record<string, string>) => Test.createTestingModule({
-  imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env } }), PipelineModule],
+  imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env } }),
+    DataModule.register({ adapter: "memory" }), PipelineModule],
 }).compile();
 
 // A registry of one tenant, with its own deadline or without.

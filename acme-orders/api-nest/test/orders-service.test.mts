@@ -10,6 +10,7 @@ import { Test } from "@nestjs/testing";
 import { decodeCursor } from "../../server/src/codec/cursor.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
 import { CoreModule } from "../src/core/core.module.mts";
+import { DataModule } from "../src/data/data.module.mts";
 import { OrdersModule } from "../src/orders/orders.module.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
 import { StoreModule } from "../src/store/store.module.mts";
@@ -40,6 +41,7 @@ async function build(t: TestContext, setup: Setup) {
     imports: [
       CoreModule.forRoot({ env, logger }),
       StoreModule.forRoot({ store: setup.store }),
+      DataModule.register({ adapter: "file" }),
       OrdersModule,
     ],
     providers: [Consumer],
@@ -57,7 +59,7 @@ test("a validated order is stored and found", async (t) => {
   const { moduleRef, service, inTenant } = await build(t, { dir: await tempDir(t) });
   await inTenant("t-acme", async () => {
     await service.place(order("PO-1"));
-    assert.deepEqual(service.find("PO-1"), order("PO-1"));
+    assert.deepEqual(await service.find("PO-1"), order("PO-1"));
     const raw = moduleRef.get<OrderStore>(ORDER_STORE).get("t-acme:PO-1");
     assert.equal(raw?.ref, "t-acme:PO-1");
   });
@@ -66,7 +68,7 @@ test("a validated order is stored and found", async (t) => {
 test("find of an unknown ref is undefined", async (t) => {
   const { service, inTenant } = await build(t, { dir: await tempDir(t) });
   await inTenant("t-acme", async () => {
-    assert.equal(service.find("nope"), undefined);
+    assert.equal(await service.find("nope"), undefined);
   });
 });
 
@@ -96,7 +98,7 @@ test("a borrowed store never touches the disk", async (t) => {
   const { service, inTenant } = await build(t, { dir, store: memoryStore() });
   await inTenant("t-acme", async () => {
     await service.place(order("PO-6"));
-    assert.equal(service.find("PO-6")?.ref, "PO-6");
+    assert.equal((await service.find("PO-6"))?.ref, "PO-6");
     assert.equal(existsSync(dir), false);
   });
 });
@@ -128,3 +130,34 @@ test("exportLines streams the log, one JSON line per put", async (t) => {
       ["PO-10", "PO-11"]);
   });
 });
+
+test("a cursor whose id is not the ref at its position is refused", async (t) => {
+  const { service, inTenant } = await build(t, { dir: await tempDir(t) });
+  await inTenant("t-acme", async () => {
+    for (const ref of ["PO-12", "PO-13"]) await service.place(order(ref));
+    const first = await service.list({ limit: 1 });
+    assert.ok(first.next !== undefined);
+    const real = decodeCursor(first.next);
+    await assert.rejects(service.list({ limit: 1, cursor: { ...real, id: "PO-13" } }),
+      { code: "INVALID_INPUT" });
+  });
+});
+
+test("cursors: position 1 passes, position 0 and a missing one are refused",
+  async (t) => {
+    const { service, inTenant } = await build(t, { dir: await tempDir(t) });
+    await inTenant("t-acme", async () => {
+      for (const ref of ["PO-14", "PO-15"]) await service.place(order(ref));
+      const first = await service.list({ limit: 1 });
+      assert.ok(first.next !== undefined);
+      const real = decodeCursor(first.next);
+      assert.equal(real.createdAtMs, 1);
+      const second = await service.list({ limit: 1, cursor: real });
+      assert.deepEqual(second.items.map((o) => o.ref), ["PO-15"]);
+      const refused = { code: "INVALID_INPUT" };
+      await assert.rejects(
+        service.list({ limit: 1, cursor: { ...real, createdAtMs: 0 } }), refused);
+      await assert.rejects(
+        service.list({ limit: 1, cursor: { ...real, createdAtMs: 99 } }), refused);
+    });
+  });

@@ -1,0 +1,52 @@
+$ bash examples/5.7/probe-lab-a-survivors.sh
+unmutated:
+  memory positions: 1,2,3
+  memory list(0, 1): A more true
+  memory list(0, 2): A,B more true
+  memory list(0, 3): A,B,C more false
+  memory list(0, 4): A,B,C more false
+  memory cursor walk, limit 1: A> B> C.
+  memory cursor valid: B
+  memory cursor wrong id: INVALID_INPUT
+  memory cursor position 0: INVALID_INPUT
+  memory cursor position 99: INVALID_INPUT
+  memory OrdersService own keys: logger,repository
+  sqlite positions: 1,2,3
+  sqlite list(0, 1): A more true
+  sqlite list(0, 2): A,B more true
+  sqlite list(0, 3): A,B,C more false
+  sqlite list(0, 4): A,B,C more false
+  sqlite cursor walk, limit 1: A> B> C.
+  sqlite cursor valid: B
+  sqlite cursor wrong id: INVALID_INPUT
+  sqlite cursor position 0: INVALID_INPUT
+  sqlite cursor position 99: INVALID_INPUT
+  sqlite OrdersService own keys: logger,repository
+  close() resolved; the destroy hook's error reached stderr: false
+unmutated typecheck exit: 0
+== g17 memory-adapter.mts:29 number: 1 => 2
+  typecheck exit 0
+  original: memory positions: 1,2,3
+  mutant:   memory positions: 2,3,4
+== g42 sqlite-adapter.mts:78 number: 1 => 2
+  typecheck exit 0
+  no observation differs
+== g70 data.module.mts:32 statement deleted: readonly db: DatabaseSync; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'db' does not exist on ty
+  no observation differs
+== g73 data.module.mts:39 condition: this.db.isOpen => true
+  typecheck exit 0
+  original: close() resolved; the destroy hook's error reached stderr: false
+  mutant:   close() resolved; the destroy hook's error reached stderr: true
+== g75 orders.service.mts:17 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  original: memory OrdersService own keys: logger,repository
+  mutant:   memory OrdersService own keys: repository,logger
+  original: sqlite OrdersService own keys: logger,repository
+  mutant:   sqlite OrdersService own keys: repository,logger
+== g76 orders.service.mts:18 statement deleted: readonly repository: OrderRepository; => (
+  typecheck exit 2: 7 error(s): error TS2339: Property 'repository' does not exi
+  no observation differs
+== g95 orders.service.mts:41 number: 1 => 2
+  typecheck exit 0
+  no observation differs

@@ -10,6 +10,8 @@ import type { Logger } from "../../server/src/log/logger.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
 import { CoreModule } from "./core/core.module.mts";
 import type { Env } from "./core/core.module.mts";
+import { DataModule } from "./data/data.module.mts";
+import type { AdapterName } from "./data/data.module.mts";
 import { HealthModule } from "./health/health.module.mts";
 import { OrdersModule } from "./orders/orders.module.mts";
 import { PipelineModule } from "./pipeline/pipeline.module.mts";
@@ -24,6 +26,8 @@ export interface AppOptions {
   readonly store?: OrderStore; // borrowed: the host closes it
   readonly exportLines?: ExportLines; // how the host reads that store's log back
   readonly bodyLimit?: number; // bytes; the default is 1 MiB
+  readonly adapter?: AdapterName; // where orders live; "file" by default (Section 5.7.3)
+  readonly sqliteFile?: string; // adapter "sqlite": a path, or ":memory:"
 }
 
 @Module({})
@@ -45,11 +49,14 @@ export class AppModule implements NestModule {
 
   static register(options: AppOptions): DynamicModule {
     const { env, logger, store, exportLines, bodyLimit = 1_048_576 } = options;
+    const { adapter = "file", sqliteFile } = options;
     return {
       module: AppModule,
       imports: [
         CoreModule.forRoot({ env, logger }),
-        StoreModule.forRoot({ store, exportLines }),
+        // the order store exists only for the file adapter
+        ...(adapter === "file" ? [StoreModule.forRoot({ store, exportLines })] : []),
+        DataModule.register({ adapter, filename: sqliteFile }),
         OrdersModule,
         HealthModule,
         PipelineModule,

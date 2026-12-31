@@ -18,6 +18,7 @@ import { BearerGuard } from "../src/auth/bearer.guard.mts";
 import { orderBody } from "../src/orders/orders.dto.mts";
 import type { OrderBodyDto } from "../src/orders/orders.dto.mts";
 import { CoreModule } from "../src/core/core.module.mts";
+import { DataModule } from "../src/data/data.module.mts";
 import { AppExceptionFilter } from "../src/pipeline/app-exception.filter.mts";
 import { ContractPipe } from "../src/pipeline/contract-pipe.mts";
 import { LoggingInterceptor } from "../src/pipeline/logging.interceptor.mts";
@@ -93,8 +94,8 @@ test("a request meets the six elements in the order of Section 5.5.2", limit,
     });
     const { logger } = rowsLogger();
     const moduleRef = await Test.createTestingModule({
-      imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN }, logger }), PipelineModule,
-        RecordedModule],
+      imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN }, logger }),
+        DataModule.register({ adapter: "memory" }), PipelineModule, RecordedModule],
     }).compile();
     const app = moduleRef.createNestApplication({ logger: false });
     t.after(() => app.close());

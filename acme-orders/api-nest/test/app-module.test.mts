@@ -1,12 +1,13 @@
 // file: acme-orders/api-nest/test/app-module.test.mts
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
 import "reflect-metadata";
 import { Test } from "@nestjs/testing";
 import { AppModule } from "../src/app.module.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
-import { TenantOrders } from "../src/tenant/tenant-orders.mts";
 import { ORDER_STORE } from "../src/tokens.mts";
 import { TOKEN, tempDir } from "./helpers.mts";
 
@@ -39,6 +40,30 @@ test("the store is not in the root module: strict get fails", async (t) => {
 
 test("the build kept the constructor metadata", () => {
   const types: unknown = Reflect.getMetadata("design:paramtypes", OrdersService);
-  // The logger is an interface (Object); the tenant's orders are a class.
-  assert.deepEqual(types, [Object, TenantOrders]);
+  // The logger and the repository are interfaces, so both compile to Object.
+  assert.deepEqual(types, [Object, Object]);
+});
+
+// AppModule over an adapter other than the file store: no StoreModule, so no folder.
+async function compileWith(t: TestContext, dir: string, options: object) {
+  const env = { API_TOKEN: TOKEN, DATA_DIR: dir };
+  const moduleRef = await Test.createTestingModule({
+    imports: [AppModule.register({ env, ...options })],
+  }).compile();
+  t.after(() => moduleRef.close());
+  return moduleRef;
+}
+
+test("adapter memory opens no order store: no data folder", async (t) => {
+  const dir = path.join(await tempDir(t), "orders");
+  await compileWith(t, dir, { adapter: "memory" });
+  assert.equal(existsSync(dir), false);
+});
+
+test("adapter sqlite opens the file it is given, not another", async (t) => {
+  const root = await tempDir(t);
+  const file = path.join(root, "orders.sqlite");
+  const options = { adapter: "sqlite", sqliteFile: file };
+  await compileWith(t, path.join(root, "orders"), options);
+  assert.equal(existsSync(file), true);
 });
