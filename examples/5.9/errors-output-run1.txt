@@ -1,0 +1,16 @@
+$ node scripts/run-nest-example.mjs examples/5.9/errors.mts
+plain Error            failed {"status":"error","message":"Internal server error"}
+RpcException coded     failed {"code":"INVALID_INPUT","message":"sku is unknown"}
+filter getType()       rpc
+AppError + filter      failed {"status":"error","code":"NOT_FOUND","message":"no order"}
+guard getType()        rpc
+guard getData()        {"allow":false}
+guard returns false    failed {"status":"error","message":"Forbidden resource"}
+guard getType()        rpc
+guard getData()        {"allow":true}
+guard returns true     ok {"reached":{"allow":true}}
+filter getType()       rpc
+level 1, filter alone  {"status":"error","code":"NOT_FOUND","message":"no order"}
+wrapper, coded         {"name":"AppError","code":"INVALID_INPUT","retryable":false}
+wrapper, plain         {"bug":{"status":"error","message":"Internal server error"}}
+wrapper, down          {"name":"AppError","code":"SUPPLIER_UNAVAILABLE","retryable":true}
