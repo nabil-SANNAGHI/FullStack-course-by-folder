@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.9/client.mts
+no deadline, first to settle           barrier
+with a deadline                        TimeoutError
+handler finished afterwards            true
+the first call settled too             late reply
+retry twice on charge                  {"charged":3}
+side effects done                      3
+sockets, two clients                   2
+after api.close()                      1
