@@ -12,7 +12,7 @@ export const EXPORT_LINES = Symbol("EXPORT_LINES");
 export const HANDLER_TIMEOUT_MS = Symbol("HANDLER_TIMEOUT_MS");
 // The largest request body in bytes, read by the body middleware (Section 5.5.12).
 export const BODY_LIMIT = Symbol("BODY_LIMIT");
-// The order repository the feature uses (Section 5.7.2) and the adapter behind it. Lab B
-// (Section 5.7.12) puts a unit of work between the two; today the first is the second.
+// The order repository the feature uses (Section 5.7.2) and the adapter behind it: the
+// first is the unit of work (Section 5.7.8) over the second.
 export const ORDER_REPOSITORY = Symbol("ORDER_REPOSITORY");
 export const ORDER_ADAPTER = Symbol("ORDER_ADAPTER");

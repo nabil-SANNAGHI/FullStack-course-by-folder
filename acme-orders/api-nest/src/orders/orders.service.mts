@@ -2,6 +2,7 @@
 // What the order feature does: no HTTP, and no storage. It uses the OrderRepository port
 // (Section 5.7.2); which adapter answers is the host's choice. The port is asynchronous,
 // so `find` is too, and the cursor check of the shared service is restated over it.
+// `placeMany` runs in one unit of work (Section 5.7.8).
 import { Inject, Injectable } from "@nestjs/common";
 import { AppError } from "acme-orders";
 import type { SupplierOrder } from "acme-orders";
@@ -9,6 +10,7 @@ import type { OrderPage } from "../../../api-express/src/orders/service.mts";
 import { encodeCursor } from "../../../server/src/codec/cursor.mts";
 import type { Logger } from "../../../server/src/log/logger.mts";
 import type { OrderRepository } from "../data/order-repository.mts";
+import { TransactionManager } from "../data/transaction.mts";
 import { LOGGER, ORDER_REPOSITORY } from "../tokens.mts";
 import type { ListQueryDto } from "./orders.dto.mts";
 
@@ -16,18 +18,35 @@ import type { ListQueryDto } from "./orders.dto.mts";
 export class OrdersService {
   readonly logger: Logger;
   readonly repository: OrderRepository;
+  readonly transactions: TransactionManager;
 
   constructor(
     @Inject(LOGGER) logger: Logger,
     @Inject(ORDER_REPOSITORY) repository: OrderRepository,
+    transactions: TransactionManager,
   ) {
     this.logger = logger;
     this.repository = repository;
+    this.transactions = transactions;
   }
 
+  // The row is a side effect of the write: it waits for the commit when a unit is open
+  // (Section 5.7.8), and is written at once when none is.
   async place(order: SupplierOrder): Promise<void> {
     await this.repository.put(order);
-    this.logger.info("order placed", { ref: order.ref });
+    this.transactions.afterCommit(() => {
+      this.logger.info("order placed", { ref: order.ref });
+    });
+  }
+
+  // Several orders as one unit: all are stored, or none (a feed import, Chapter 5.8).
+  placeMany(orders: readonly SupplierOrder[]): Promise<void> {
+    return this.transactions.run(async () => {
+      for (const order of orders) await this.repository.put(order);
+      this.transactions.afterCommit(() => {
+        this.logger.info("orders placed", { count: orders.length });
+      });
+    });
   }
 
   find(ref: string): Promise<SupplierOrder | undefined> {

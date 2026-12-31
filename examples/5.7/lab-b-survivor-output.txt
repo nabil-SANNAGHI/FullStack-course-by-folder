@@ -1,0 +1,77 @@
+$ bash examples/5.7/probe-lab-b-survivors.sh
+unmutated:
+  memory cursor walk, limit 1: A> B> C.
+  memory cursor valid: B
+  memory cursor wrong id: INVALID_INPUT
+  memory cursor position 0: INVALID_INPUT
+  memory cursor position 99: INVALID_INPUT
+  sqlite cursor walk, limit 1: A> B> C.
+  sqlite cursor valid: B
+  sqlite cursor wrong id: INVALID_INPUT
+  sqlite cursor position 0: INVALID_INPUT
+  sqlite cursor position 99: INVALID_INPUT
+  close() resolved; the destroy hook's error reached stderr: false
+  UnitEndedError message: the unit of work has ended: this write was not stored
+  a run started inside an ended unit: committed
+    and the order it wrote is stored: true
+  placeMany: calls that reach the adapter: putAll 3
+  placeMany: rows: orders placed 3
+  batch of three: status and body: 201 {"stored":3}
+    stored: A,B,C
+    rows: 3
+  batch handler carries the transactional mark: true
+unmutated typecheck exit: 0
+== g9 transaction.mts:40 statement deleted: readonly adapter: OrderRepository; => (deleted
+  typecheck exit 2: 5 error(s): error TS2339: Property 'adapter' does not exist 
+  no observation differs
+== g10 transaction.mts:41 statement deleted: readonly current: CurrentUnit; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'current' does not exist 
+  no observation differs
+== g28 transaction.mts:75 statement deleted: readonly adapter: OrderRepository; => (delete
+  typecheck exit 2: 2 error(s): error TS2339: Property 'adapter' does not exist 
+  no observation differs
+== g29 transaction.mts:76 statement deleted: readonly current: CurrentUnit; => (deleted)
+  typecheck exit 2: 4 error(s): error TS2339: Property 'current' does not exist 
+  no observation differs
+== g55 transactional.mts:17 statement deleted: readonly manager: TransactionManager; => (d
+  typecheck exit 2: 2 error(s): error TS2339: Property 'manager' does not exist 
+  no observation differs
+== g56 transactional.mts:18 statement deleted: readonly reflector: Reflector; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'reflector' does not exis
+  no observation differs
+== g67 data.module.mts:33 statement deleted: readonly db: DatabaseSync; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'db' does not exist on ty
+  no observation differs
+== g70 data.module.mts:40 condition: this.db.isOpen => true
+  typecheck exit 0
+  original: close() resolved; the destroy hook's error reached stderr: false
+  mutant:   close() resolved; the destroy hook's error reached stderr: true
+== g72 orders.service.mts:19 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g73 orders.service.mts:20 statement deleted: readonly repository: OrderRepository; => (
+  typecheck exit 2: 8 error(s): error TS2339: Property 'repository' does not exi
+  no observation differs
+== g74 orders.service.mts:21 statement deleted: readonly transactions: TransactionManager;
+  typecheck exit 2: 4 error(s): error TS2339: Property 'transactions' does not e
+  no observation differs
+== g98 orders.service.mts:60 number: 1 => 2
+  typecheck exit 0
+  no observation differs
+== m8 transaction.mts:15 error message changed: the unit of work has ended: this write was
+  typecheck exit 0
+  original: UnitEndedError message: the unit of work has ended: this write was not stored
+  mutant:   UnitEndedError message: ended
+== m17 transaction.mts:10 manager commits through the unit repository: import { ORDER_ADAP
+  typecheck exit 0
+  original: a run started inside an ended unit: committed
+  original:   and the order it wrote is stored: true
+  mutant:   a run started inside an ended unit: UnitEndedError
+  mutant:     and the order it wrote is stored: false
+== m36 orders.controller.mts:43 batch route not transactional: @Post("batch")   @Transacti
+  typecheck exit 2: 1 error(s): error TS6133: 'Transactional' is declared but it
+  original: batch handler carries the transactional mark: true
+  mutant:   batch handler carries the transactional mark: undefined
+== m38 orders.controller.mts:43 batch status 200: @Post("batch")... => @Post("batch")   @T
+  typecheck exit 0
+  no observation differs

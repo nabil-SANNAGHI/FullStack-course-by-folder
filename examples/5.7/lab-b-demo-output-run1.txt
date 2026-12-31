@@ -1,0 +1,30 @@
+$ node examples/5.7/lab-b-demo.mjs
+== file (3745)
+  batch of PO-1 to PO-3      201 {"stored":3}                         rows 1
+  GET /orders, tok-ana       200 items [PO-1,PO-2,PO-3]               rows 1
+  GET /orders, tok-gus       200 items []                             rows 1
+  batch with a 65-char ref   201 {"stored":3}                         rows 2
+  GET /orders, tok-ana       200 items [PO-1,PO-2,PO-3,PO-4,PO-5,R...] rows 2
+  an empty batch             400 error INVALID_ORDER                  rows 2
+  GET /orders/batch          405 error METHOD_NOT_ALLOWED             rows 2
+  after a restart: GET PO-3  200 ref PO-3                             rows 0
+== memory (3746)
+  batch of PO-1 to PO-3      201 {"stored":3}                         rows 1
+  GET /orders, tok-ana       200 items [PO-1,PO-2,PO-3]               rows 1
+  GET /orders, tok-gus       200 items []                             rows 1
+  batch with a 65-char ref   201 {"stored":3}                         rows 2
+  GET /orders, tok-ana       200 items [PO-1,PO-2,PO-3,PO-4,PO-5,R...] rows 2
+  an empty batch             400 error INVALID_ORDER                  rows 2
+  GET /orders/batch          405 error METHOD_NOT_ALLOWED             rows 2
+  after a restart: GET PO-3  404 error NOT_FOUND                      rows 0
+== sqlite (3747)
+  batch of PO-1 to PO-3      201 {"stored":3}                         rows 1
+  GET /orders, tok-ana       200 items [PO-1,PO-2,PO-3]               rows 1
+  GET /orders, tok-gus       200 items []                             rows 1
+  batch with a 65-char ref   400 error INVALID_INPUT                  rows 1
+  GET /orders, tok-ana       200 items [PO-1,PO-2,PO-3]               rows 1
+  an empty batch             400 error INVALID_ORDER                  rows 1
+  GET /orders/batch          405 error METHOD_NOT_ALLOWED             rows 1
+  after a restart: GET PO-3  200 ref PO-3                             rows 0
+exit: 0
+ports after: 000 000 000 (000: nothing listens)

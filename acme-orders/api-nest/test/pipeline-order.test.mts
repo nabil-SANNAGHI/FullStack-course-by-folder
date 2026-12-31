@@ -1,8 +1,9 @@
 // file: acme-orders/api-nest/test/pipeline-order.test.mts
-// The order of Section 5.5.2, recorded on the real elements. Each spy pushes a name
-// and calls the original, so the production PipelineModule is what is under test:
-// swap two bindings in it and this test fails. The spies are installed before the
-// application is built, because Nest binds a filter's `catch` while it builds.
+// The order of Section 5.5.2 (and the unit's place in it, Section 5.7.12), recorded on
+// the real elements. Each spy pushes a name and calls the original, so the production
+// PipelineModule is what is under test: swap two bindings in it and this test fails.
+// The spies are installed before the application is built, because Nest binds a
+// filter's `catch` while it builds.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
@@ -19,6 +20,7 @@ import { orderBody } from "../src/orders/orders.dto.mts";
 import type { OrderBodyDto } from "../src/orders/orders.dto.mts";
 import { CoreModule } from "../src/core/core.module.mts";
 import { DataModule } from "../src/data/data.module.mts";
+import { TransactionInterceptor } from "../src/data/transactional.mts";
 import { AppExceptionFilter } from "../src/pipeline/app-exception.filter.mts";
 import { ContractPipe } from "../src/pipeline/contract-pipe.mts";
 import { LoggingInterceptor } from "../src/pipeline/logging.interceptor.mts";
@@ -50,7 +52,7 @@ class RecordedModule implements NestModule {
   }
 }
 
-type Intercepting = LoggingInterceptor | TimeoutInterceptor;
+type Intercepting = LoggingInterceptor | TransactionInterceptor | TimeoutInterceptor;
 
 // An interceptor's name goes in with its call and out with its answer or its error.
 function spy(t: TestContext, target: Intercepting, name: string): void {
@@ -70,6 +72,7 @@ test("a request meets the six elements in the order of Section 5.5.2", limit,
   async (t) => {
     trace.length = 0;
     spy(t, LoggingInterceptor.prototype, "logging");
+    spy(t, TransactionInterceptor.prototype, "transaction");
     spy(t, TimeoutInterceptor.prototype, "timeout");
     const guard = BearerGuard.prototype.canActivate;
     t.mock.method(BearerGuard.prototype, "canActivate", function (
@@ -113,17 +116,17 @@ test("a request meets the six elements in the order of Section 5.5.2", limit,
 
     assert.deepEqual(await meets(JSON.stringify(order("PO-1")), bearer), {
       status: 201,
-      trace: ["middleware", "guard", "logging in", "timeout in", "pipe", "handler",
-        "timeout out", "logging out"],
+      trace: ["middleware", "guard", "logging in", "transaction in", "timeout in",
+        "pipe", "handler", "timeout out", "transaction out", "logging out"],
     });
     // Refused by the guard: nothing after it runs but the filter.
     assert.deepEqual(await meets("{}", {}), {
       status: 401, trace: ["middleware", "guard", "filter"],
     });
-    // Refused by the pipe: the error travels back out through both interceptors.
+    // Refused by the pipe: the error travels back out through the three interceptors.
     assert.deepEqual(await meets("{}", bearer), {
       status: 400,
-      trace: ["middleware", "guard", "logging in", "timeout in", "pipe", "timeout error",
-        "logging error", "filter"],
+      trace: ["middleware", "guard", "logging in", "transaction in", "timeout in", "pipe",
+        "timeout error", "transaction error", "logging error", "filter"],
     });
   });

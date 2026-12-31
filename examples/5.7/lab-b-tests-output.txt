@@ -1,0 +1,29 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 187
+ℹ pass 187
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/{transaction,transactional,\
+    orders-batch}.test.mjs
+✔ file: a batch stores every order and says how many
+✔ memory: a batch stores every order and says how many
+✔ sqlite: a batch stores every order and says how many
+✔ sqlite: a table rule that fails the third order stores none and logs nothing
+✔ a body the schema refuses is a 400 before any write; the bounds are 1 and 100
+✔ through AppModule the batch body is parsed, and the memory adapter opens no folder
+✔ another method on /orders/batch is 405 with Allow
+✔ inside a unit a write waits: the adapter sees it at the end, the unit at once
+✔ a unit that fails stores nothing, and the error reaches the caller
+✔ a nested run joins the outer unit: one commit of every write
+✔ a write outside a unit goes straight through
+✔ a handler that outlives its unit has its late write refused, not stored
+✔ two units open at once do not see each other's uncommitted writes
+✔ a write that arrives while the commit runs is refused, not lost
+✔ a side effect inside a unit runs after the commit, and never after a failure
+✔ both writes of a handler are stored when it succeeds
+✔ a handler that throws after a write leaves nothing, a plain one leaves its write
+✔ a handler that outlives its 503 cannot store its late write
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0
+ℹ skipped 0

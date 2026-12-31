@@ -1,0 +1,16 @@
+$ git diff --stat 16fc600 -- acme-orders/api-nest/test
+ acme-orders/api-nest/test/app-module.test.mts     |   6 +-
+ acme-orders/api-nest/test/data-helpers.mts        |  42 ++++++
+ acme-orders/api-nest/test/orders-batch.test.mts   |  96 ++++++++++++
+ acme-orders/api-nest/test/orders-service.test.mts |  46 ++++++
+ acme-orders/api-nest/test/pipeline-order.test.mts |  23 +--
+ acme-orders/api-nest/test/transaction.test.mts    | 171 ++++++++++++++++++++++
+ acme-orders/api-nest/test/transactional.test.mts  | 118 +++++++++++++++
+ 7 files changed, 490 insertions(+), 12 deletions(-)
+$ # the old test files against the new sources, in a scratch copy
+build exit: 0
+✖ the build kept the constructor metadata
+ℹ tests 166
+ℹ pass 165
+ℹ fail 1
+ℹ skipped 0

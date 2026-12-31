@@ -16,6 +16,7 @@ import { createFileAdapter } from "./file-adapter.mts";
 import { createMemoryAdapter } from "./memory-adapter.mts";
 import type { OrderRepository, TenantSource } from "./order-repository.mts";
 import { createSqliteAdapter } from "./sqlite-adapter.mts";
+import { CurrentUnit, TransactionManager, UnitRepository } from "./transaction.mts";
 
 export type AdapterName = "file" | "memory" | "sqlite";
 
@@ -84,10 +85,17 @@ export class DataModule {
       imports: [TenantModule],
       providers: [
         ...adapterProviders(options),
-        // Lab B (Section 5.7.12) puts a unit of work between the two tokens.
-        { provide: ORDER_REPOSITORY, useExisting: ORDER_ADAPTER },
+        CurrentUnit,
+        TransactionManager,
+        // the feature gets the unit of work, which stores through the raw adapter
+        {
+          provide: ORDER_REPOSITORY,
+          inject: [ORDER_ADAPTER, CurrentUnit],
+          useFactory: (adapter: OrderRepository, current: CurrentUnit) =>
+            new UnitRepository(adapter, current),
+        },
       ],
-      exports: [ORDER_REPOSITORY],
+      exports: [ORDER_REPOSITORY, TransactionManager],
     };
   }
 }

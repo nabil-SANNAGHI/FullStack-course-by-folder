@@ -1,0 +1,38 @@
+$ cd acme-orders && npm test | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 669
+ℹ pass 669
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 187
+ℹ pass 187
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && npm run typecheck; echo $?
+0
+$ cd acme-orders && node --test server/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+$ cd acme-orders && node --test api-express/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 76
+ℹ pass 76
+ℹ fail 0
+$ git diff --stat 16fc600 -- acme-orders
+ acme-orders/README.md                              |   8 +-
+ acme-orders/api-nest/src/app.module.mts            |   7 +-
+ acme-orders/api-nest/src/data/data.module.mts      |  14 +-
+ acme-orders/api-nest/src/data/transaction.mts      | 107 +++++++++++++
+ acme-orders/api-nest/src/data/transactional.mts    |  31 ++++
+ .../api-nest/src/orders/orders.controller.mts      |  23 ++-
+ acme-orders/api-nest/src/orders/orders.dto.mts     |   6 +-
+ acme-orders/api-nest/src/orders/orders.service.mts |  21 ++-
+ .../api-nest/src/pipeline/pipeline.module.mts      |   4 +
+ acme-orders/api-nest/src/tokens.mts                |   4 +-
+ acme-orders/api-nest/test/app-module.test.mts      |   6 +-
+ acme-orders/api-nest/test/data-helpers.mts         |  42 +++++
+ acme-orders/api-nest/test/orders-batch.test.mts    |  96 ++++++++++++
+ acme-orders/api-nest/test/orders-service.test.mts  |  46 ++++++
+ acme-orders/api-nest/test/pipeline-order.test.mts  |  23 +--
+ acme-orders/api-nest/test/transaction.test.mts     | 171 +++++++++++++++++++++
+ acme-orders/api-nest/test/transactional.test.mts   | 118 ++++++++++++++
+ 17 files changed, 700 insertions(+), 27 deletions(-)

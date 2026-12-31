@@ -1,0 +1,12 @@
+$ bash examples/5.7/probe-lab-b-hang.sh
+mutant: {"id":27,"file":"api-nest/src/pipeline/pipeline.module.mts","line":36,"cls":"timeo
+apply: ok
+first draft's test, timeout removed: exit 124, pass 2 fail 0 cancelled 1 processes left: 0
+shipped test, timeout removed      : exit 1, pass 2 fail 1 cancelled 0 processes left: 0
+transaction.test, timeout removed: exit 0, pass 8 fail 0 cancelled 0 processes left: 0
+orders-batch.test, timeout removed: exit 0, pass 7 fail 0 cancelled 0 processes left: 0
+orders-service.test, timeout removed: exit 0, pass 12 fail 0 cancelled 0 processes left: 0
+pipeline-order.test, timeout removed: exit 1, pass 0 fail 1 cancelled 0 processes left: 0
+interceptors.test, timeout removed: exit 124, pass 1 fail 0 cancelled 1 processes left: 0
+shipped test, unmutated            : exit 0, pass 3 fail 0 cancelled 0 processes left: 0
+live test file unchanged: yes

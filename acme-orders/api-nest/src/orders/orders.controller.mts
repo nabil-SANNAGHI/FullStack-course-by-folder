@@ -4,6 +4,7 @@
 // validates it and picks the code (Section 5.5.8), the global guard authenticates, and
 // @Roles(["staff"]) narrows the export. The export is a StreamableFile (Section 5.4.5).
 // Each @All() after the real routes of a path answers every other method with 405.
+// POST /orders/batch exists in this app only; the Express app has no such route.
 import {
   All, Body, Controller, Get, HttpCode, HttpStatus, NotFoundException, Param, Post,
   Query, Res, StreamableFile,
@@ -12,9 +13,10 @@ import type { SupplierOrder } from "acme-orders";
 import type { Response } from "express";
 import type { OrderPage } from "../../../api-express/src/orders/service.mts";
 import { Roles } from "../auth/metadata.mts";
+import { Transactional } from "../data/transactional.mts";
 import { MethodNotAllowed } from "../pipeline/method-not-allowed.mts";
-import { listQuery, orderBody } from "./orders.dto.mts";
-import type { ListQueryDto, OrderBodyDto } from "./orders.dto.mts";
+import { batchBody, listQuery, orderBody } from "./orders.dto.mts";
+import type { BatchBodyDto, ListQueryDto, OrderBodyDto } from "./orders.dto.mts";
 import { OrdersService } from "./orders.service.mts";
 
 @Controller("orders")
@@ -34,6 +36,23 @@ export class OrdersController {
     await this.orders.place(order);
     res.location(`/orders/${encodeURIComponent(order.ref)}`);
     return { ref: order.ref };
+  }
+
+  // One unit: every order is stored, or none. The interceptor opens the unit around
+  // this handler (Section 5.7.12); a body of zero or over 100 orders is a 400.
+  @Post("batch")
+  @Transactional()
+  @HttpCode(HttpStatus.CREATED)
+  async createBatch(
+    @Body({ schema: batchBody }) body: BatchBodyDto,
+  ): Promise<{ stored: number }> {
+    await this.orders.placeMany(body.orders);
+    return { stored: body.orders.length };
+  }
+
+  @All("batch")
+  otherOnBatch(): never {
+    throw new MethodNotAllowed("POST");
   }
 
   @Get()

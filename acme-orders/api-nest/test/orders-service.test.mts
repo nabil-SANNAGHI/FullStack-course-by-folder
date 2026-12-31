@@ -11,6 +11,9 @@ import { decodeCursor } from "../../server/src/codec/cursor.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
 import { CoreModule } from "../src/core/core.module.mts";
 import { DataModule } from "../src/data/data.module.mts";
+import { createMemoryAdapter } from "../src/data/memory-adapter.mts";
+import type { OrderRepository } from "../src/data/order-repository.mts";
+import { CurrentUnit, TransactionManager } from "../src/data/transaction.mts";
 import { OrdersModule } from "../src/orders/orders.module.mts";
 import { OrdersService } from "../src/orders/orders.service.mts";
 import { StoreModule } from "../src/store/store.module.mts";
@@ -91,6 +94,49 @@ test("a store that fails propagates its error and nothing is logged", async (t) 
     await assert.rejects(service.place(order("PO-5")), /disk full/);
     assert.deepEqual(rows, []);
   });
+});
+
+test("place inside a unit that fails logs nothing: the row waits for the commit",
+  async (t) => {
+    const { moduleRef, rows, service, inTenant } =
+      await build(t, { dir: await tempDir(t) });
+    const manager = moduleRef.get(TransactionManager);
+    await inTenant("t-acme", async () => {
+      await assert.rejects(manager.run(async () => {
+        await service.place(order("PO-14"));
+        throw new Error("boom");
+      }), /boom/);
+      assert.deepEqual(rows, []);
+      assert.equal(await service.find("PO-14"), undefined);
+    });
+  });
+
+test("placeMany stores every order or none, and logs one row after the commit",
+  async (t) => {
+    const { rows, service, inTenant } = await build(t, { dir: await tempDir(t) });
+    await inTenant("t-acme", async () => {
+      const bad = order(""); // every adapter refuses an empty ref (Section 5.7.6)
+      await assert.rejects(
+        service.placeMany([order("PO-15"), order("PO-16"), bad]),
+        { code: "INVALID_INPUT" });
+      assert.equal(await service.find("PO-15"), undefined);
+      assert.deepEqual(rows, []);
+      await service.placeMany([order("PO-15"), order("PO-16")]);
+      assert.equal((await service.find("PO-16"))?.ref, "PO-16");
+      assert.deepEqual(rows.map((r) => [r["msg"], r["count"]]), [["orders placed", 2]]);
+    });
+  });
+
+test("placeMany passes on an error of the repository, and logs nothing", async () => {
+  const { logger, rows } = rowsLogger();
+  const failing: OrderRepository = {
+    ...createMemoryAdapter({ tenant: () => "t-acme" }),
+    put: async () => { throw new Error("disk full"); },
+  };
+  const manager = new TransactionManager(failing, new CurrentUnit());
+  const service = new OrdersService(logger, failing, manager);
+  await assert.rejects(service.placeMany([order("PO-18")]), /disk full/);
+  assert.deepEqual(rows, []);
 });
 
 test("a borrowed store never touches the disk", async (t) => {
