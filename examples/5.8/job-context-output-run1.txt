@@ -1,0 +1,8 @@
+$ node examples/5.8/job-context.mts
+forgetful, job for acme on pump: sees acme
+forgetful, job for acme on loops: no tenant in this context: fail closed
+forgetful, job for globex on pump: sees acme
+forgetful, job for globex on loops: no tenant in this context: fail closed
+careful, job for globex on pump: sees globex
+careful, job for globex on loops: sees globex
+failed no-tenant: failed, attempts 1, "job no-tenant carries no tenant"

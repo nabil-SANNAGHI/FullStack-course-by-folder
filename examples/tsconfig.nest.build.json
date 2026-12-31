@@ -14,5 +14,6 @@
     "5.7/file-adapter*.mts", "5.7/contract-run.test.mts",
     "5.7/contract-traps.mts", "5.7/driver-errors*.mts",
     "5.7/clinic.mts", "5.7/exercises/**", "5.7/solutions/**",
-    "5.8/queue-*.mts", "5.8/drain-check.mts"]
+    "5.8/queue-*.mts", "5.8/drain-check.mts",
+    "5.8/tenant-cut.mts", "5.8/job-context.mts"]
 }
