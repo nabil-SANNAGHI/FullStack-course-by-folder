@@ -501,3 +501,103 @@ marked "(an inference, not run)" in the text is marked correctly; none was found
 
 ## Resolutions
 
+Fix pass 2026-12-31 on `claude/part-05` (Node.js 26.15.1, `source /opt/nvm/nvm.sh && nvm use
+26`). All 26 findings are fixed (4 major, 15 minor, 7 nit), none declined; the four author
+decisions were taken at the reviewer's recommendation (D362 to D369). Generated sections
+were edited only in `examples/5.8/templates/` and `examples/5.8/key-template.md`, then
+rebuilt (`--check` equal). Code changed in `acme-orders/api-nest/test` only
+(`tenant-settings.test.mts`, `jobs-helpers.mts`, `jobs-module.test.mts`,
+`imports.test.mts`, `jobs-shutdown.test.mts`; `src` is untouched), in `scripts/` and
+`examples/tsconfig.nest.build.json`, and in six examples (`bullmq-nest.mts`, `events.mts`,
+`clinic-nest.mts`, `quiz.mts`, `queue-cut.mts` with the broken variant, `job-lock.mts`: a
+header or a printed line only). Re-run and re-saved: `probe-lab-a.sh` (in a scratch clone at
+f3f4ae4 with the fixed tests: tests, demo and repeats came out equal, the two stat
+outputs changed), `probe-lab-b.sh` (scratch clone, equal except the stat), both mutant
+scripts twice (identical output, detail and `.tsv`), both survivor probes twice
+(identical), both hang proofs, `probe-bullmq.sh`, `probe-clinic.sh`, `probe-quiz.sh`, and
+the other example probes (equal). `test:nest` stays **246** (Lab A 223); `npm test` 669
+then 246, none skipped; Lab A mutants **31 of 246 survived** (was 29), Lab B 13 of 159
+(hung 23 to 21); chapter prose **6,423** (cap after the fix pass 6,950), key 1,320.
+
+- **F-1** fixed (D362): `5.8/quiz.mts` is in the `exclude`; `typecheck-examples.mjs` now
+  also runs `tsc -p examples/tsconfig.nest.build.json --noEmit`, so a missing entry fails
+  `npm run typecheck:examples` (shown by removing the entry). `run-nest-example.mjs`
+  ran on examples of 5.3 to 5.8.
+- **F-2** fixed (D363, D364; decision D-1): the flake is gone (`tenant-settings.test.mts`
+  awaits the `503` first and has abort signals; 5.6.11's printed copy is covered by a
+  chapter-state file). Lab A's mutants re-run twice: 31 survivors (16 `tsc`, 9 shutdown,
+  6 export and defaults), identical runs. 5.8.11 Step 6, the key's cheat sheet and the
+  decision log say 31; the old sentence about "30 survivors, three of them different" is
+  gone, and so is the "failed once" rule.
+- **F-3** fixed (D363, D364; decision D-2): `opens` is in `jobs-helpers.mts`, both
+  gate-holding tests of `jobs-module.test.mts` use it, the close hook has a 10 s
+  timeout; the hang proof `probe-lab-a-hang.sh` is new and printed in 5.8.11 (25 end by
+  themselves, 41 fail a test or reach its 30 s timeout first, 8 are loops that only the
+  limit ends: all named in D364). The three infinite hangs of the review are now fast
+  kills (`2 => 1`, `2 => 3`), except `passthrough: false` (one unsent response, cut at
+  the 90 s limit while a third 30 s timeout runs; Lab B's proof, D365).
+- **F-4** fixed (D366): intuition in 5.8.4 to 5.8.10, step 6 in 5.8.2, 5.8.3, 5.8.5,
+  5.8.9 and 5.8.10; 5.8.4 to 5.8.10 are within their ceilings. Step 4 stays one example
+  in 5.8.5, 5.8.7 and 5.8.9 (reasoned in D366).
+- **F-5** fixed: `AppError` is Section 1.7.2 in 5.8.3 and 5.8.4 (the glossary row had no
+  section reference).
+- **F-6** fixed (D368; decision D-3): 5.8.5 names `@Interval`, `@Timeout` and a throwing
+  tick as not run, points to `ex-tick` and to the plan-time probe, names
+  `cron/dist/job.js` `fireOnTick`, marks the repeat claim and "every instance" as
+  inferences, and points the zone sentence at the lab test and `ex-tick`. The optional
+  saved `interval-overlap.mts` run was not added (no clock in the chapter).
+- **F-7** fixed (D368): `bullmq-nest.mts` records the close's end in a `then`, checks it
+  stays pending for 20 loop turns while the job is held, then prints `release()`; re-saved
+  by `probe-bullmq.sh` (two runs identical); 5.8.9's sentence says "stayed pending ... and
+  resolved only after it finished".
+- **F-8** fixed (D367): "gate" is defined in 5.8.2, "tick" and `waitForCompletion` in
+  5.8.5, 5.8.1 says "task"; glossary rows `gate` and `tick`.
+- **F-9** fixed (D367): outbox is Chapter 7.10 (5.8.7, glossary, key), fencing token
+  Chapter 6.7 (5.8.6, glossary, key).
+- **F-10** fixed: 5.8.3 prints the five changed places of the broken `drain()` with their
+  enclosing lines (`let running` and `pending`, `notifyIdle`, the start of `run`, its
+  `finally`, `drain`) and says so; the header of the file is as `queue-cut.mts`'s.
+- **F-11** fixed (D368): case f says the logger is off and gives the right fix (read the
+  log, `emitAsync` in a test, catch in the listener); case e names its cause; the example's
+  row says "the logger is off, so no line" (re-saved twice, identical); the trailing blank
+  line is gone (N-5).
+- **F-12** fixed: 5.8.10, the key's note 9 and the glossary row say that `close()` fails a
+  job waiting out a backoff (Lab A's test).
+- **F-13** fixed: 5.8.3 (records kept for the process; BullMQ's `removeOnComplete` and
+  `removeOnFail`, recalled) and 5.8.8 (claims never expire).
+- **F-14** fixed: 5.8.11 explains `#lib/retry.mts` (an `"imports"` entry the compiled file
+  keeps; the relative path makes a second copy under `dist/src`), 5.8.3 points to it, 5.8.12
+  says why the relative import in `import.processor.mts` is safe.
+- **F-15** fixed: 5.8.6 says the parent plays the clock and that the run shows what two
+  ticked instances do; "a database server's own `now()`" replaces "use the database's
+  clock"; 5.8.5 and the key's note 4 follow.
+- **F-16** fixed: each shared-file use names the file (5.8.8, 5.8.9, 5.8.13, the quiz
+  header); `queue-cut.mts` says it is Lab A's queue with a new header and import paths;
+  5.8.3 says the examples need the repository's `acme-orders/src`.
+- **F-17** fixed: quiz item 4 asks for the stored `data` and prints `1` (the key says
+  so, `quiz-output.txt` re-saved twice, identical); 5.8.1 loses the unclear sentence.
+- **F-18** fixed: 5.8.7 says Lab A's listener reads the tenant first and puts it in the
+  job, which has no box.
+- **F-19** fixed: no chapter change; the audit is read and decided in a separate commit
+  after "Chapter 5.8 complete" (see the commit and D370).
+- **N-1** fixed: the prose lines over 90 columns are reflowed in the templates (and the
+  paragraphs this pass added are wrapped; the builder reports none over 90).
+- **N-2** fixed: "the five lines after the restart".
+- **N-3** fixed: the 5.8.5 box has no date (the key's reading note keeps its date).
+- **N-4** fixed: `events.mts` imports from `@nestjs/event-emitter` once; re-saved,
+  unchanged output.
+- **N-5** fixed (with F-11).
+- **N-6** fixed: "`<tenant>:<ref>` key style"; `wildcard` is read from the typings and
+  loses "recalled".
+- **N-7** fixed: the `ex-cap` statement names `QueueFullError` and `maxWaiting`, the
+  `ex-replay` statement names the stored count and the unchanged `202`.
+
+Also changed, not a finding: `job-lock.mts`'s header no longer cites a decision number;
+`probe-lab-b.sh` had the wrong `# file:` line; both mutant scripts lose the "failed
+once" rule; `probe-lab-b.sh` states what its stat lists.
+
+Gates, run last, in this order on Node 26.15.1: check-book (774 files, no problems),
+check-refs (4,764 references, 0 broken, 173 forward), check-blocks 5.1 to 5.8 (0 problems
+each), `build-section.mjs --check` and `build-key.mjs --check` (equal),
+`npm run typecheck:examples` (four checks ok), `cd acme-orders && npm run typecheck`
+(exit 0), `npm test` (669 then 246, none failed or skipped), `cd site && npm test` (14).

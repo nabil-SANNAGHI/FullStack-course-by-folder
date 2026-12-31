@@ -26,6 +26,9 @@ $ git diff --stat f3f4ae4 -- acme-orders
  acme-orders/api-nest/src/jobs/imports.service.mts  |  79 +++++
  acme-orders/api-nest/src/jobs/jobs.module.mts      |  17 +-
  acme-orders/api-nest/test/imports-service.test.mts |  42 +++
- acme-orders/api-nest/test/imports.test.mts         | 337 +++++++++++++++++++++
- acme-orders/api-nest/test/jobs-shutdown.test.mts   | 102 +++++++
- 10 files changed, 730 insertions(+), 9 deletions(-)
+ acme-orders/api-nest/test/imports.test.mts         | 332 +++++++++++++++++++++
+ acme-orders/api-nest/test/jobs-helpers.mts         |  15 +-
+ acme-orders/api-nest/test/jobs-module.test.mts     |   8 +-
+ acme-orders/api-nest/test/jobs-shutdown.test.mts   |  95 ++++++
+ acme-orders/api-nest/test/tenant-settings.test.mts |  25 +-
+ 13 files changed, 744 insertions(+), 31 deletions(-)

@@ -1,7 +1,8 @@
 // file: acme-orders/api-nest/test/jobs-helpers.mts
-// Shared by the tests of Chapter 5.8: a gate to hold a job, a yield that lets every
-// pending promise settle, a wait for a logged event (no clock in either), and the real
-// pipeline, DataModule, OrdersModule and JobsModule over an adapter of the test's choice.
+// Shared by the tests of Chapter 5.8: a gate to hold a job, a hook that opens gates when
+// a test ends, a yield that lets every pending promise settle, a wait for a logged event
+// (no clock in either), and the real pipeline, DataModule, OrdersModule and JobsModule
+// over an adapter of the test's choice.
 import type { AddressInfo } from "node:net";
 import type { TestContext } from "node:test";
 import { setImmediate as flush } from "node:timers/promises";
@@ -32,6 +33,12 @@ export function gate(): Gate {
   const opened = new Promise<void>((resolve) => { open = resolve; });
   return { opened, open };
 }
+
+// Opens the gates when the test ends, before the app closes (hooks run in the order they
+// are registered, so call this before `startJobs`): a failed assertion must not leave a
+// job held, as close() waits for it.
+export const opens = (t: TestContext, ...gates: Gate[]): void =>
+  t.after(() => { for (const g of gates) g.open(); });
 
 // Resolves when `check` holds, tested again every time the logger writes a row: the
 // wait is for an event, never for a clock time and never a poll.
@@ -85,7 +92,7 @@ export async function startJobs(t: TestContext, options: Options = {}): Promise<
     ],
   }).compile();
   const app = moduleRef.createNestApplication({ logger: false, bodyParser: true });
-  t.after(() => app.close());
+  t.after(() => app.close(), { timeout: 10_000 }); // a hung close fails, it does not hang
   await app.listen(0, "127.0.0.1");
   const { port } = app.getHttpServer().address() as AddressInfo;
   const base = `http://127.0.0.1:${port}`;

@@ -1,7 +1,8 @@
 // file: examples/5.8/quiz.mts
 // The 5.8.15 quiz: one program, one line of output for each of the nine items. It uses
-// the queue and the lock of Chapter 5.8; no port, no file, no clock (a counter is the
-// clock of the lock). Usage (repository root): node examples/5.8/quiz.mts
+// queue-cut.mts (Section 5.8.3) and job-lock.mts (Section 5.8.6); no port, no file, no
+// clock (a counter is the clock of the lock). Usage (repository root):
+//   node examples/5.8/quiz.mts
 import { setImmediate as tick } from "node:timers/promises";
 import { AppError } from "../../acme-orders/src/index.mts";
 import { createMemoryLock } from "./job-lock.mts";
@@ -41,10 +42,10 @@ await queue.add("bad", {}, { jobId: "b" });
 await queue.drain();
 say(2, String(down));
 say(3, String(bad));
-const first = await queue.add("work", 1, { jobId: "same" });
-const again = await queue.add("work", 2, { jobId: "same" });
+await queue.add("work", 1, { jobId: "same" });
+await queue.add("work", 2, { jobId: "same" });
 await queue.drain();
-say(4, String(first.id === again.id && (await queue.get("same"))?.data === 1));
+say(4, String((await queue.get("same"))?.data));
 say(5, (await queue.get("d"))?.state ?? "?");
 
 // 6 and 7: close() with one busy loop.

@@ -51,8 +51,8 @@ for (const name of ["plain", "guarded"]) {
   row(`e. cron "${name}", two ticks`, `most runs at once: ${peak}`);
 }
 const bus = app.get(EventEmitter2);
-row("f. emit, default", `returned ${bus.emit("order.quiet", {})}, nothing else shown`);
+row("f. emit, default",
+  `returned ${bus.emit("order.quiet", {})}; the logger is off, so no line`);
 row("f. emitAsync, suppressErrors off",
   `rejects: ${await bus.emitAsync("order.loud", {}).catch(String)}`);
 await app.close();
-

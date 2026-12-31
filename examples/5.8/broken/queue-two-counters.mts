@@ -1,10 +1,10 @@
 // file: examples/5.8/broken/queue-two-counters.mts
 // BROKEN: drain() reads two counters (the first draft). Else queue-cut.mts (5.8.3);
-// what follows is that file's header, unchanged: a cut copy of what
-// Lab A (Section 5.8.11) puts in acme-orders: `concurrency` long-lived worker loops take
-// jobs from a list, and every try goes through the core's retry with capped exponential
-// backoff and jitter (Section 1.7.6). The loops start when the queue is built, so a job
-// runs in no request's context (Section 5.8.4). Jobs live in this process only.
+// what follows is that file's header, unchanged. `concurrency` long-lived worker loops
+// take jobs from a list, and every try goes through the core's retry with capped
+// exponential backoff and jitter (Section 1.7.6). The loops start when the queue is
+// built, so a job runs in no request's context (Section 5.8.4). Jobs live in this
+// process only.
 import { AppError } from "../../../acme-orders/src/index.mts";
 import { retry } from "../../../acme-orders/src/lib/retry.mts";
 import type {

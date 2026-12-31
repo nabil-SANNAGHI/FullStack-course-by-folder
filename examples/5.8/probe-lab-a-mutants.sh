@@ -161,7 +161,6 @@ echo '$ bash examples/5.8/probe-lab-a-mutants.sh'
 build
 ALL=$(cd "$sc" && ls $D/*.test.mjs | tr '\n' ' ')
 LIMIT=120; tests $ALL; LIMIT=25
-[ "${failed:-0}" -gt 0 ] && { LIMIT=120; tests $ALL; LIMIT=25; } # a flaky test, see below
 echo "scratch baseline: $(grep -E '^ℹ (pass|fail) ' $S/out.txt | tr '\n' ' ')" \
   "processes left: $(leftover), folders left: $(folders)"
 : > $S/verdicts.tsv
@@ -183,13 +182,6 @@ while IFS=$'\x1f' read -r tool id file line cls skip from to; do
         tests $mine; verdict=$(dead); how="own tests"
         if [ "$verdict" = survived ]; then
           LIMIT=120; tests $(others "$mine"); LIMIT=25; verdict=$(dead); how="other tests"
-          if [ "$verdict" = killed ]; then
-            # a test of Section 5.6.11 (tenant-settings: a 20 ms deadline against a 100 ms
-            # wait) fails now and then on a loaded machine: a kill counts only when a
-            # second run of the same files fails too
-            LIMIT=120; tests $(others "$mine"); LIMIT=25; verdict=$(dead)
-            [ "$verdict" = survived ] && how="other tests (failed once, passed again)"
-          fi
         fi
         if [ "$verdict" = hung ]; then
           how="$how (timeout, exit $code)"

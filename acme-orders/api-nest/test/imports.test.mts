@@ -5,7 +5,6 @@
 import "reflect-metadata";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TestContext } from "node:test";
 import { NestFactory } from "@nestjs/core";
 import { AppError } from "acme-orders";
 import { AppModule } from "../src/app.module.mts";
@@ -13,8 +12,8 @@ import type { OrderRepository } from "../src/data/order-repository.mts";
 import { feedOf } from "../src/jobs/import.processor.mts";
 import { JOB_QUEUE, ORDER_ADAPTER } from "../src/tokens.mts";
 import { TOKEN, order, rowsLogger } from "./helpers.mts";
-import { FAST, gate, startJobs } from "./jobs-helpers.mts";
-import type { Gate, JobsApp } from "./jobs-helpers.mts";
+import { FAST, gate, opens, startJobs } from "./jobs-helpers.mts";
+import type { JobsApp } from "./jobs-helpers.mts";
 import { acme, globex } from "./tenant-helpers.mts";
 
 const limit = { timeout: 30_000 };
@@ -30,10 +29,6 @@ const status = (base: string, id: string, headers: object = acme) =>
   fetch(`${base}/imports/${id}`, { headers });
 const idOf = async (res: Response) => ((await res.json()) as { id: string }).id;
 const viewOf = async (res: Response) => (await res.json()) as Record<string, unknown>;
-// Opens the gates when the test ends, before the app closes (hooks run in the order they
-// are registered): a failed assertion must not leave a job held, as close() waits for it.
-const opens = (t: TestContext, ...gates: Gate[]): void =>
-  t.after(() => { for (const g of gates) g.open(); });
 const placed = (app: JobsApp) => app.rows.filter((r) => r["msg"] === "orders placed");
 
 test("202 with a Location; the job is queued, then running, then succeeded", limit,

@@ -1,13 +1,14 @@
 $ git diff --stat f5a7c5b -- acme-orders/api-nest/test
- acme-orders/api-nest/test/app-module.test.mts     |   5 +-
- acme-orders/api-nest/test/job-lock.test.mts       | 102 ++++++++++
- acme-orders/api-nest/test/jobs-helpers.mts        |  94 +++++++++
- acme-orders/api-nest/test/jobs-module.test.mts    |  89 +++++++++
- acme-orders/api-nest/test/memory-queue.test.mts   | 223 ++++++++++++++++++++++
- acme-orders/api-nest/test/nightly-export.test.mts | 128 +++++++++++++
- acme-orders/api-nest/test/order-stored.test.mts   | 108 +++++++++++
- acme-orders/api-nest/test/orders-service.test.mts |   3 +-
- 8 files changed, 749 insertions(+), 3 deletions(-)
+ acme-orders/api-nest/test/app-module.test.mts      |   5 +-
+ acme-orders/api-nest/test/job-lock.test.mts        | 102 ++++++++++
+ acme-orders/api-nest/test/jobs-helpers.mts         | 101 ++++++++++
+ acme-orders/api-nest/test/jobs-module.test.mts     |  91 +++++++++
+ acme-orders/api-nest/test/memory-queue.test.mts    | 223 +++++++++++++++++++++
+ acme-orders/api-nest/test/nightly-export.test.mts  | 128 ++++++++++++
+ acme-orders/api-nest/test/order-stored.test.mts    | 108 ++++++++++
+ acme-orders/api-nest/test/orders-service.test.mts  |   3 +-
+ acme-orders/api-nest/test/tenant-settings.test.mts |  25 +--
+ 9 files changed, 768 insertions(+), 18 deletions(-)
 $ # the old test files against the new sources, in a scratch copy
 build exit: 0
 ✖ the build kept the constructor metadata

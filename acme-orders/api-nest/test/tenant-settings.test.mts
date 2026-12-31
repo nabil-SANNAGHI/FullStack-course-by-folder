@@ -31,35 +31,30 @@ class Work {
 }
 
 // The default deadline (20 ms) is shorter than globex's own (30 s): a cut means the
-// tenant's setting was ignored. Each test starts its requests, waits 100 ms, opens the
-// gate and reads the answers: the 20 ms timer was set first, so it has fired by then,
-// and a handler that finishes before a longer deadline would answer 200, not 503.
+// tenant's setting was ignored. No test waits for a time: each starts its requests, reads
+// the short one's 503 first (the server's own timer answers it, however long that takes),
+// and only then opens the gate; the long request must still be answered 200. A fetch has
+// an abort signal, so a regression fails in seconds, not after the test's 30 s limit.
 const tenants = JSON.stringify({
   tenants: { "t-acme": {}, "t-globex": { timeoutMs: 30_000 } },
 });
-const settle = async () => {
-  await new Promise((resolve) => setTimeout(resolve, 100));
-  gate.resolve();
-};
+const patient = () => ({ signal: AbortSignal.timeout(5_000) });
 
 test("a tenant's own deadline beats the default; the others get it", limit, async (t) => {
   gate = Promise.withResolvers<void>();
   t.after(() => gate.resolve());
   const { base } = await startPipeline(t, [Work], 20, { TENANTS_JSON: tenants });
-  const own = fetch(`${base}/work`, { headers: globex });
-  const other = fetch(`${base}/work`, { headers: acme });
-  await settle();
-  assert.equal((await own).status, 200);
-  const cut = await other;
+  const own = fetch(`${base}/work`, { headers: globex, ...patient() });
+  const cut = await fetch(`${base}/work`, { headers: acme, ...patient() });
   assert.equal(cut.status, 503);
   assert.equal(await cut.text(), '{"error":{"code":"TIMEOUT"}}');
+  gate.resolve();
+  assert.equal((await own).status, 200);
 });
 
 test("a public route has no tenant and takes the default deadline", limit, async (t) => {
   gate = Promise.withResolvers<void>();
   t.after(() => gate.resolve());
   const { base } = await startPipeline(t, [OpenWork], 20, { TENANTS_JSON: tenants });
-  const open = fetch(`${base}/open`);
-  await settle();
-  assert.equal((await open).status, 503);
+  assert.equal((await fetch(`${base}/open`, patient())).status, 503);
 });

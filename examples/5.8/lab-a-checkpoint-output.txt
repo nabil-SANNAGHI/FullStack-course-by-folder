@@ -33,12 +33,13 @@ $ git diff --stat f5a7c5b -- acme-orders
  acme-orders/api-nest/src/tokens.mts                |   5 +
  acme-orders/api-nest/test/app-module.test.mts      |   5 +-
  acme-orders/api-nest/test/job-lock.test.mts        | 102 ++++++++++
- acme-orders/api-nest/test/jobs-helpers.mts         |  94 +++++++++
- acme-orders/api-nest/test/jobs-module.test.mts     |  89 ++++++++
+ acme-orders/api-nest/test/jobs-helpers.mts         | 101 ++++++++++
+ acme-orders/api-nest/test/jobs-module.test.mts     |  91 +++++++++
  acme-orders/api-nest/test/memory-queue.test.mts    | 223 +++++++++++++++++++++
  acme-orders/api-nest/test/nightly-export.test.mts  | 128 ++++++++++++
  acme-orders/api-nest/test/order-stored.test.mts    | 108 ++++++++++
  acme-orders/api-nest/test/orders-service.test.mts  |   3 +-
+ acme-orders/api-nest/test/tenant-settings.test.mts |  25 +--
  acme-orders/package-lock.json                      |  72 +++++++
  acme-orders/package.json                           |   2 +
- 23 files changed, 1374 insertions(+), 11 deletions(-)
+ 24 files changed, 1393 insertions(+), 26 deletions(-)

@@ -1,8 +1,8 @@
 // file: examples/5.8/job-lock.mts
-// The JobLock port and two adapters (Section 5.8.6; the lab prototype's file, with
-// `acquire` as D322 names it). A lock that elects one runner among the instances of
-// the app is a lease: a name, a holder and an expiry. `acquire` never waits: it answers
-// with the lease or `undefined`, because a run that finds the lock taken should skip.
+// The JobLock port and two adapters (Section 5.8.6). A lock that elects one runner among
+// the instances of the app is a lease: a name, a holder and an expiry. `acquire` never
+// waits: it answers with the lease or `undefined`, because a run that finds the lock
+// taken should skip.
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 

@@ -22,6 +22,9 @@ unmutated typecheck exit: 0
 == g125 receipt.processor.mts:25 statement deleted: readonly logger: Logger; => (deleted)
   typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
   no observation differs
+== g140 order-stored.listener.mts:19 statement deleted: readonly queue: JobQueue; => (dele
+  typecheck exit 2: 2 error(s): error TS2339: Property 'queue' does not exist on
+  no observation differs
 == g141 order-stored.listener.mts:20 statement deleted: readonly tenants: TenantContext; =
   typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
   no observation differs

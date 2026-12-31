@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# file: examples/5.8/probe-lab-a.sh
+# file: examples/5.8/probe-lab-b.sh
 # WARNING: this script overwrites the saved output files of Lab B (and their -run1 twins)
 # in examples/5.8; run it to re-save them, then read `git diff`.
 # Lab B (Section 5.8.12), adapted from probe-lab-a.sh: the Nest suite twice (durations
@@ -16,6 +16,8 @@ cd "$(dirname "$0")/../.." || exit 1
 root=$PWD
 source /opt/nvm/nvm.sh >/dev/null && nvm use 26 >/dev/null
 out=$root/examples/5.8
+# BASE is the last commit of Lab A. Run on the final tree, the stat lists the three Lab A
+# tests that the Chapter 5.8 review fixed, besides Lab B's own files.
 BASE=f3f4ae4
 S=$(mktemp -d)
 trap 'rm -rf "$S"' EXIT

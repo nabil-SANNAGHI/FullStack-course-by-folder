@@ -1,8 +1,8 @@
 $ bash examples/5.8/probe-lab-a-mutants.sh
 scratch baseline: ℹ pass 223 ℹ fail 0  processes left: 0, folders left: 0
 generated 299: skipped 53 (47 does not parse, 6 type position: no runtime effect)
-run 246: killed by the module's own test file 130, killed only by another test file 8,
-    hung 78, survived 30
+run 246: killed by the module's own test file 130, killed only by another test file
+    11, hung 74, survived 31
 runs that left a process or a temporary folder behind: 23 (tenant-job.mts:19 hung;
     nightly-export.mts:39 hung; nightly-export.mts:40 hung; nightly-export.mts:41 hung;
     nightly-export.mts:42 hung; nightly-export.mts:43 hung; nightly-export.mts:50 hung;
@@ -73,7 +73,7 @@ by class (run: killed + hung / survived):
   result dropped     1    1 / 0
   schedule removed   1    1 / 0
   snapshot dropped   1    1 / 0
-  statement deleted  61   45 / 16
+  statement deleted  61   44 / 17
   temporary file kept 1    0 / 1
   tenant box removed 2    2 / 0
   tenant not resolved 1    1 / 0
@@ -86,15 +86,15 @@ by file:
   jobs.module.mts          32   15 / 17
   memory-queue.mts         82   82 / 0
   nightly-export.mts       59   51 / 8
-  order-stored.listener.mts 12   11 / 1
+  order-stored.listener.mts 12   10 / 2
   orders.module.mts        1    1 / 0
   orders.service.mts       4    4 / 0
   receipt.processor.mts    19   15 / 4
   tenant-job.mts           11   11 / 0
-hung (still running at the 25 s limit, ended by timeout): exit 1 x 1, exit 124 x 77;
+hung (still running at the 25 s limit, ended by timeout): exit 1 x 1, exit 124 x 73;
     137 would mean the -k kill was needed
-survivors (30), grouped by reason (count, reason, then file:line, class, change):
-  13x the same behaviour on every input tried (the constructor still assigns the
+survivors (31), grouped by reason (count, reason, then file:line, class, change):
+  14x the same behaviour on every input tried (the constructor still assigns the
       parameter property's value); `tsc -p api-nest` rejects it (TS2339), so the typecheck
       gate kills it, the tests do not
     - receipt.processor.mts:22 statement deleted: readonly queue: JobQueue; =>
@@ -104,6 +104,8 @@ survivors (30), grouped by reason (count, reason, then file:line, class, change)
     - receipt.processor.mts:24 statement deleted: readonly orders: OrdersService; =>
         (deleted)
     - receipt.processor.mts:25 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - order-stored.listener.mts:19 statement deleted: readonly queue: JobQueue; =>
         (deleted)
     - order-stored.listener.mts:20 statement deleted: readonly tenants:
         TenantContext; => (deleted)

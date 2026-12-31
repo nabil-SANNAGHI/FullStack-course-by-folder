@@ -3,8 +3,7 @@ import "reflect-metadata";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { Injectable, Module } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
-import { EventEmitter2, EventEmitterModule } from "@nestjs/event-emitter";
-import { OnEvent } from "@nestjs/event-emitter";
+import { EventEmitter2, EventEmitterModule, OnEvent } from "@nestjs/event-emitter";
 
 const tenant = new AsyncLocalStorage<string>();
 const seen: string[] = [];

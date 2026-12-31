@@ -2,7 +2,7 @@ $ node examples/5.8/quiz.mts
 1 2
 2 3
 3 1
-4 true
+4 1
 5 failed
 6 waiting
 7 the queue is closed

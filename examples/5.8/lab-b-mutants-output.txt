@@ -1,8 +1,8 @@
 $ bash examples/5.8/probe-lab-b-mutants.sh
 scratch baseline: ℹ pass 246 ℹ fail 0  processes left: 0, folders left: 0
 generated 185: skipped 26 (22 does not parse, 4 type position: no runtime effect)
-run 159: killed by the module's own test file 123, killed only by another test file 0,
-    hung 23, survived 13
+run 159: killed by the module's own test file 125, killed only by another test file 0,
+    hung 21, survived 13
 runs that left a process or a temporary folder behind: 0
 by class (run: killed + hung / survived):
   405 on the id removed 1    1 / 0
@@ -70,7 +70,7 @@ by file:
   imports.dto.mts          22   22 / 0
   imports.service.mts      49   47 / 2
   jobs.module.mts          30   26 / 4
-hung (still running at the 25 s limit, ended by timeout): exit 124 x 23; 137 would
+hung (still running at the 25 s limit, ended by timeout): exit 124 x 21; 137 would
     mean the -k kill was needed
 survivors (13), grouped by reason (count, reason, then file:line, class, change):
   8x the same behaviour on every input tried (the constructor still assigns the

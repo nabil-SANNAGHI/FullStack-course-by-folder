@@ -25,6 +25,9 @@ unmutated typecheck exit: 0
 == g140 order-stored.listener.mts:19 statement deleted: readonly queue: JobQueue; => (dele
   typecheck exit 2: 2 error(s): error TS2339: Property 'queue' does not exist on
   no observation differs
+== g141 order-stored.listener.mts:20 statement deleted: readonly tenants: TenantContext; =
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
 == g154 nightly-export.mts:24 statement deleted: readonly lock: JobLock; => (deleted)
   typecheck exit 2: 2 error(s): error TS2339: Property 'lock' does not exist on 
   no observation differs
@@ -85,6 +88,10 @@ unmutated typecheck exit: 0
   typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
   original: Nest logged: none
   mutant:   Nest logged: TypeError: Cannot read properties of undefined (reading 'close')
+== g220 jobs.module.mts:46 optional chain: ?. => .
+  typecheck exit 2: 2 error(s): error TS2532: Object is possibly 'undefined'.
+  original: Nest logged: none
+  mutant:   Nest logged: TypeError: Cannot read properties of undefined (reading 'isOpen')
 == g221 jobs.module.mts:46 equality: === => !==
   typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
   original: close: handles closed, busy timeout ms: 1 2000

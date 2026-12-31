@@ -7,23 +7,16 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import type { TestContext } from "node:test";
 import { JOB_QUEUE, ORDER_ADAPTER } from "../src/tokens.mts";
 import type { OrderRepository } from "../src/data/order-repository.mts";
 import { JobsCloser } from "../src/jobs/jobs.module.mts";
 import { createMemoryQueue } from "../src/jobs/memory-queue.mts";
 import { order, tempDir } from "./helpers.mts";
-import { FAST, flush, gate, startJobs } from "./jobs-helpers.mts";
-import type { Gate } from "./jobs-helpers.mts";
+import { FAST, flush, gate, opens, startJobs } from "./jobs-helpers.mts";
 import { acme } from "./tenant-helpers.mts";
 
 const limit = { timeout: 30_000 };
 const one = { queue: { ...FAST, concurrency: 1, attempts: 1 } };
-
-// Opens the gates when the test ends, before the app closes (hooks run in the order they
-// are registered): a failed assertion must not leave a job held, as close() waits for it.
-const opens = (t: TestContext, ...gates: Gate[]): void =>
-  t.after(() => { for (const g of gates) g.open(); });
 
 test("app.close() waits for a running import: it succeeds against an open database",
   limit, async (t) => {

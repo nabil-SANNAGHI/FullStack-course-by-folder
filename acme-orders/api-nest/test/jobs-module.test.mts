@@ -9,7 +9,7 @@ import { AppModule } from "../src/app.module.mts";
 import { AppError } from "acme-orders";
 import { EXPORT_DIR, JOB_LOCK, JOB_QUEUE } from "../src/tokens.mts";
 import { TOKEN, tempDir } from "./helpers.mts";
-import { FAST, flush, gate, startJobs } from "./jobs-helpers.mts";
+import { FAST, flush, gate, opens, startJobs } from "./jobs-helpers.mts";
 
 const limit = { timeout: 30_000 };
 
@@ -35,9 +35,10 @@ test("without the jobs option the app has no queue and no lock; with it, both", 
 
 test("the queue options of the host are the queue's: one loop runs one job at a time",
   limit, async (t) => {
+    const hold = gate();
+    opens(t, hold);
     const one = { queue: { ...FAST, concurrency: 1 } };
     const { queue } = await startJobs(t, { jobs: one });
-    const hold = gate();
     let started = 0;
     queue.process("hold", async () => { started += 1; await hold.opened; });
     await queue.add("hold", 1);
@@ -50,8 +51,9 @@ test("the queue options of the host are the queue's: one loop runs one job at a 
   });
 
 test("the default queue runs two jobs at a time", limit, async (t) => {
-  const { queue } = await startJobs(t, { jobs: {} });
   const hold = gate();
+  opens(t, hold);
+  const { queue } = await startJobs(t, { jobs: {} });
   let started = 0;
   queue.process("hold", async () => { started += 1; await hold.opened; });
   for (let n = 0; n < 3; n += 1) await queue.add("hold", n);

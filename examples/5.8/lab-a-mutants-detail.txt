@@ -25,7 +25,7 @@ g12 hung (own tests (timeout, exit 124)) memory-queue.mts:43 number: 0 => 1
 g120 killed (own tests) tenant-job.mts:32 logical: || => &&
 g121 killed (own tests) tenant-job.mts:32 equality: === => !==
 g122 survived (other tests) receipt.processor.mts:22 statement deleted: readonly queue: JobQueue; => 
-g123 survived (other tests (failed once, passed again)) receipt.processor.mts:23 statement deleted: readonly tenants: TenantContext; => 
+g123 survived (other tests) receipt.processor.mts:23 statement deleted: readonly tenants: TenantContext; => 
 g124 survived (other tests) receipt.processor.mts:24 statement deleted: readonly orders: OrdersService; => 
 g125 survived (other tests) receipt.processor.mts:25 statement deleted: readonly logger: Logger; => 
 g126 killed (own tests) receipt.processor.mts:33 statement deleted: this.queue = queue; => 
@@ -45,7 +45,7 @@ g138 killed (own tests) receipt.processor.mts:47 equality: === => !==
 g139 killed (own tests) receipt.processor.mts:48 statement deleted: this.logger.info("receipt sent", { ref, tenant, lines: order.lines.length }); => 
 g14 skipped (does not parse) memory-queue.mts:46 relational: > => >=
 g140 survived (other tests) order-stored.listener.mts:19 statement deleted: readonly queue: JobQueue; => 
-g141 killed (other tests) order-stored.listener.mts:20 statement deleted: readonly tenants: TenantContext; => 
+g141 survived (other tests) order-stored.listener.mts:20 statement deleted: readonly tenants: TenantContext; => 
 g142 killed (own tests) order-stored.listener.mts:23 statement deleted: this.queue = queue; => 
 g143 killed (own tests) order-stored.listener.mts:24 statement deleted: this.tenants = tenants; => 
 g144 skipped (does not parse) order-stored.listener.mts:28 relational: < => <=
@@ -59,7 +59,7 @@ g150 killed (own tests) nightly-export.mts:20 number: 30 => 29
 g151 killed (own tests) nightly-export.mts:20 number: 30 => 31
 g152 killed (own tests) nightly-export.mts:20 number: 60_000 => 59999
 g153 killed (own tests) nightly-export.mts:20 number: 60_000 => 60001
-g154 survived (other tests (failed once, passed again)) nightly-export.mts:24 statement deleted: readonly lock: JobLock; => 
+g154 survived (other tests) nightly-export.mts:24 statement deleted: readonly lock: JobLock; => 
 g155 survived (other tests) nightly-export.mts:25 statement deleted: readonly orders: OrdersService; => 
 g156 survived (other tests) nightly-export.mts:26 statement deleted: readonly tenants: TenantContext; => 
 g157 survived (other tests) nightly-export.mts:27 statement deleted: readonly settings: TenantSettings; => 
@@ -123,21 +123,21 @@ g208 skipped (type position: no runtime effect) jobs.module.mts:22 relational: <
 g209 skipped (type position: no runtime effect) jobs.module.mts:22 relational: > => >=
 g21 hung (own tests (heap cap, exit 1)) memory-queue.mts:51 await: await  => 
 g210 survived (other tests) jobs.module.mts:33 statement deleted: readonly queue: JobQueue; => 
-g211 survived (other tests (failed once, passed again)) jobs.module.mts:34 statement deleted: readonly lockDb: DatabaseSync | undefined; => 
+g211 survived (other tests) jobs.module.mts:34 statement deleted: readonly lockDb: DatabaseSync | undefined; => 
 g212 survived (other tests) jobs.module.mts:40 statement deleted: this.queue = queue; => 
 g213 survived (other tests) jobs.module.mts:41 statement deleted: this.lockDb = lockDb; => 
 g214 skipped (does not parse) jobs.module.mts:44 relational: < => <=
 g215 skipped (does not parse) jobs.module.mts:44 relational: > => >=
 g216 survived (other tests) jobs.module.mts:45 statement deleted: await this.queue.close(); => 
-g217 survived (other tests (failed once, passed again)) jobs.module.mts:45 await: await  => 
+g217 survived (other tests) jobs.module.mts:45 await: await  => 
 g218 survived (other tests) jobs.module.mts:46 condition: this.lockDb?.isOpen === true => false
 g219 survived (other tests) jobs.module.mts:46 condition: this.lockDb?.isOpen === true => true
 g22 skipped (does not parse) memory-queue.mts:51 relational: < => <=
-g220 killed (other tests) jobs.module.mts:46 optional chain: ?. => .
+g220 survived (other tests) jobs.module.mts:46 optional chain: ?. => .
 g221 survived (other tests) jobs.module.mts:46 equality: === => !==
 g222 survived (other tests) jobs.module.mts:46 boolean: true => false
-g223 hung (other tests (timeout, exit 124)) jobs.module.mts:60 number: 2 => 1
-g224 hung (other tests (timeout, exit 124)) jobs.module.mts:60 number: 2 => 3
+g223 killed (other tests) jobs.module.mts:60 number: 2 => 1
+g224 killed (other tests) jobs.module.mts:60 number: 2 => 3
 g225 killed (other tests) jobs.module.mts:60 number: 3 => 2
 g226 killed (other tests) jobs.module.mts:60 number: 3 => 4
 g227 killed (other tests) jobs.module.mts:60 number: 100 => 101
@@ -280,8 +280,8 @@ m5 killed (own tests) memory-queue.mts:68 option dropped: maxDelayMs: options.ma
 m50 survived (other tests) jobs.module.mts:46 lock file not closed: if (this.lockDb?.isOpen === true) this.lockDb.close(); => (deleted)
 m51 killed (own tests) jobs.module.mts:55 schedule removed: imports: [ScheduleModule.forRoot(), OrdersModule], => imports: [OrdersModule],
 m52 killed (own tests) jobs.module.mts:74 lock always memory: db === undefined ? createMemoryLock() : createSqliteLock(... => createMemoryLock(),
-m53 hung (other tests (timeout, exit 124)) jobs.module.mts:60 queue default: concurrency: 2, attempts: 3, baseDelayMs: 100, maxDelayMs... => concurrency: 1, attempts: 3, baseDelayMs: 100, maxDelayMs...
-m54 hung (other tests (timeout, exit 124)) jobs.module.mts:61 options ignored: ...options.queue, => (deleted)
+m53 killed (other tests) jobs.module.mts:60 queue default: concurrency: 2, attempts: 3, baseDelayMs: 100, maxDelayMs... => concurrency: 1, attempts: 3, baseDelayMs: 100, maxDelayMs...
+m54 killed (other tests) jobs.module.mts:61 options ignored: ...options.queue, => (deleted)
 m55 killed (own tests) jobs.module.mts:76 export dir ignored: { provide: EXPORT_DIR, useValue: options.exportDir } => { provide: EXPORT_DIR, useValue: undefined }
 m56 killed (own tests) jobs.module.mts:80 listener removed: OrderStoredListener, => (deleted)
 m57 killed (own tests) jobs.module.mts:78 receipt processor removed: ReceiptProcessor, => (deleted)

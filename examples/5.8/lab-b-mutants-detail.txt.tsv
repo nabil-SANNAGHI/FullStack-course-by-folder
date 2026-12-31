@@ -14,8 +14,8 @@ g11	skipped	type position: no runtime effect	api-nest/src/jobs/imports.dto.mts	1
 g110	killed	own tests	api-nest/src/jobs/jobs.module.mts	50	optional chain	?.	.
 g111	killed	own tests	api-nest/src/jobs/jobs.module.mts	50	equality	===	!==
 g112	killed	own tests	api-nest/src/jobs/jobs.module.mts	50	boolean	true	false
-g113	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	65	number	2	1
-g114	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	65	number	2	3
+g113	killed	own tests	api-nest/src/jobs/jobs.module.mts	65	number	2	1
+g114	killed	own tests	api-nest/src/jobs/jobs.module.mts	65	number	2	3
 g115	killed	own tests	api-nest/src/jobs/jobs.module.mts	65	number	3	2
 g116	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	65	number	3	4
 g117	killed	own tests	api-nest/src/jobs/jobs.module.mts	65	number	100	101
