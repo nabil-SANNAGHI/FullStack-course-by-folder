@@ -13,6 +13,8 @@ import type { Env } from "./core/core.module.mts";
 import { DataModule } from "./data/data.module.mts";
 import type { AdapterName } from "./data/data.module.mts";
 import { HealthModule } from "./health/health.module.mts";
+import { JobsModule } from "./jobs/jobs.module.mts";
+import type { JobsOptions } from "./jobs/jobs.module.mts";
 import { OrdersModule } from "./orders/orders.module.mts";
 import { PipelineModule } from "./pipeline/pipeline.module.mts";
 import { StartupLog } from "./startup/startup-log.service.mts";
@@ -28,6 +30,7 @@ export interface AppOptions {
   readonly bodyLimit?: number; // bytes; the default is 1 MiB
   readonly adapter?: AdapterName; // where orders live; "file" by default (Section 5.7.3)
   readonly sqliteFile?: string; // adapter "sqlite": a path, or ":memory:"
+  readonly jobs?: JobsOptions; // given: a queue, a lock and a schedule (Chapter 5.8)
 }
 
 @Module({})
@@ -52,7 +55,7 @@ export class AppModule implements NestModule {
 
   static register(options: AppOptions): DynamicModule {
     const { env, logger, store, exportLines, bodyLimit = 1_048_576 } = options;
-    const { adapter = "file", sqliteFile } = options;
+    const { adapter = "file", sqliteFile, jobs } = options;
     return {
       module: AppModule,
       imports: [
@@ -61,6 +64,8 @@ export class AppModule implements NestModule {
         ...(adapter === "file" ? [StoreModule.forRoot({ store, exportLines })] : []),
         DataModule.register({ adapter, filename: sqliteFile }),
         OrdersModule,
+        // without the option there is no queue and no schedule: the 5.7 app, unchanged
+        ...(jobs === undefined ? [] : [JobsModule.register(jobs)]),
         HealthModule,
         PipelineModule,
       ],

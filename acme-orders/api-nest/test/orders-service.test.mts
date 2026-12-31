@@ -6,6 +6,7 @@ import { createInterface } from "node:readline";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
 import { Injectable } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
 import { Test } from "@nestjs/testing";
 import { decodeCursor } from "../../server/src/codec/cursor.mts";
 import type { OrderStore } from "../../server/src/store/file-store.mts";
@@ -134,7 +135,7 @@ test("placeMany passes on an error of the repository, and logs nothing", async (
     put: async () => { throw new Error("disk full"); },
   };
   const manager = new TransactionManager(failing, new CurrentUnit());
-  const service = new OrdersService(logger, failing, manager);
+  const service = new OrdersService(logger, failing, manager, new EventEmitter2());
   await assert.rejects(service.placeMany([order("PO-18")]), /disk full/);
   assert.deepEqual(rows, []);
 });

@@ -1,0 +1,176 @@
+$ bash examples/5.8/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 218 ℹ fail 0  processes left: 0, folders left: 0
+generated 299: skipped 53 (47 does not parse, 6 type position: no runtime effect)
+run 246: killed by the module's own test file 117, killed only by another test file 6,
+    hung 67, survived 56
+runs that left a process or a temporary folder behind: 21 (tenant-job.mts:19 hung;
+    nightly-export.mts:39 hung; nightly-export.mts:40 hung; nightly-export.mts:41 hung;
+    nightly-export.mts:42 hung; nightly-export.mts:43 hung; nightly-export.mts:50 hung;
+    nightly-export.mts:50 hung; nightly-export.mts:58 hung; nightly-export.mts:60 hung;
+    nightly-export.mts:77 hung; nightly-export.mts:86 hung; nightly-export.mts:89 hung;
+    nightly-export.mts:89 hung; job-lock.mts:23 hung; job-lock.mts:23 hung;
+    job-lock.mts:23 hung; tenant-job.mts:18 hung; tenant-job.mts:19 hung;
+    nightly-export.mts:58 hung; orders.module.mts:11 killed)
+by class (run: killed + hung / survived):
+  SQL always takes   1    1 / 0
+  SQL expiry boundary 1    1 / 0
+  SQL holder fixed   1    1 / 0
+  SQL name dropped   1    1 / 0
+  SQL release by anyone 1    1 / 0
+  SQL ttl dropped    1    1 / 0
+  await              18   14 / 4
+  boolean            4    3 / 1
+  box not opened     1    1 / 0
+  close check moved  1    1 / 0
+  condition          34   30 / 4
+  cron changed       1    1 / 0
+  dedupe off         1    1 / 0
+  default tenant     1    1 / 0
+  directory not made 1    0 / 1
+  emit outside afterCommit 1    1 / 0
+  emit removed       1    1 / 0
+  emitter module removed 1    1 / 0
+  empty id accepted  1    0 / 1
+  equality           20   19 / 1
+  error swallowed    1    1 / 0
+  event name         2    2 / 0
+  expiry boundary    1    1 / 0
+  export dir ignored 1    1 / 0
+  file name          1    1 / 0
+  first reason       1    1 / 0
+  first tenant only  1    1 / 0
+  fixed tenant       1    1 / 0
+  gone order accepted 1    0 / 1
+  handler name       1    1 / 0
+  holder fixed       1    1 / 0
+  id sequence        1    1 / 0
+  idle not released on close 1    0 / 1
+  job name           1    1 / 0
+  jobs always on     1    1 / 0
+  jobs never on      1    1 / 0
+  jobs options dropped 1    0 / 1
+  listener removed   1    1 / 0
+  lock always memory 1    1 / 0
+  lock file not closed 1    0 / 1
+  lock name          1    0 / 1
+  logical            2    2 / 0
+  loop count         2    2 / 0
+  name changed       1    0 / 1
+  no handler passes  1    1 / 0
+  number             33   17 / 16
+  option dropped     5    5 / 0
+  optional chain     3    0 / 3
+  options ignored    1    1 / 0
+  payload            1    1 / 0
+  queue default      1    0 / 1
+  queue not closed   1    0 / 1
+  reason dropped     1    1 / 0
+  receipt processor removed 1    1 / 0
+  ref dropped        1    1 / 0
+  relational         6    6 / 0
+  release by anyone  1    1 / 0
+  result dropped     1    1 / 0
+  schedule removed   1    1 / 0
+  snapshot dropped   1    1 / 0
+  statement deleted  61   45 / 16
+  temporary file kept 1    0 / 1
+  tenant box removed 2    2 / 0
+  tenant not resolved 1    1 / 0
+  ttl dropped        1    1 / 0
+  ttl short          1    1 / 0
+  zone dropped       1    1 / 0
+by file:
+  app.module.mts           3    2 / 1
+  job-lock.mts             23   22 / 1
+  jobs.module.mts          32   8 / 24
+  memory-queue.mts         82   78 / 4
+  nightly-export.mts       59   42 / 17
+  order-stored.listener.mts 12   10 / 2
+  orders.module.mts        1    1 / 0
+  orders.service.mts       4    4 / 0
+  receipt.processor.mts    19   14 / 5
+  tenant-job.mts           11   9 / 2
+hung (still running at the 25 s limit, ended by timeout): exit 1 x 1, exit 124 x 66;
+    137 would mean the -k kill was needed
+survivors (56), grouped by reason (count, reason, then file:line, class, change):
+  56x NO REASON GIVEN
+    - tenant-job.mts:31 optional chain: ?. => .
+    - receipt.processor.mts:22 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - receipt.processor.mts:24 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+    - receipt.processor.mts:25 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - receipt.processor.mts:47 condition: order === undefined => false
+    - order-stored.listener.mts:19 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - order-stored.listener.mts:20 statement deleted: readonly tenants:
+        TenantContext; => (deleted)
+    - nightly-export.mts:20 number: 30 => 29
+    - nightly-export.mts:20 number: 30 => 31
+    - nightly-export.mts:20 number: 60_000 => 59999
+    - nightly-export.mts:20 number: 60_000 => 60001
+    - nightly-export.mts:24 statement deleted: readonly lock: JobLock; => (deleted)
+    - nightly-export.mts:26 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - nightly-export.mts:27 statement deleted: readonly settings: TenantSettings; =>
+        (deleted)
+    - nightly-export.mts:28 statement deleted: readonly logger: Logger; => (deleted)
+    - nightly-export.mts:29 statement deleted: readonly dir: string | undefined; =>
+        (deleted)
+    - nightly-export.mts:66 await: await  => (deleted)
+    - nightly-export.mts:86 statement deleted: await mkdir(this.dir, { recursive:
+        true }); => (deleted)
+    - nightly-export.mts:86 await: await  => (deleted)
+    - nightly-export.mts:90 await: await  => (deleted)
+    - jobs.module.mts:33 statement deleted: readonly queue: JobQueue; => (deleted)
+    - jobs.module.mts:34 statement deleted: readonly lockDb: DatabaseSync |
+        undefined; => (deleted)
+    - jobs.module.mts:40 statement deleted: this.queue = queue; => (deleted)
+    - jobs.module.mts:41 statement deleted: this.lockDb = lockDb; => (deleted)
+    - jobs.module.mts:45 statement deleted: await this.queue.close(); => (deleted)
+    - jobs.module.mts:45 await: await  => (deleted)
+    - jobs.module.mts:46 condition: this.lockDb?.isOpen === true => false
+    - jobs.module.mts:46 condition: this.lockDb?.isOpen === true => true
+    - jobs.module.mts:46 optional chain: ?. => .
+    - jobs.module.mts:46 equality: === => !==
+    - jobs.module.mts:46 boolean: true => false
+    - jobs.module.mts:60 number: 2 => 1
+    - jobs.module.mts:60 number: 2 => 3
+    - jobs.module.mts:60 number: 3 => 2
+    - jobs.module.mts:60 number: 3 => 4
+    - jobs.module.mts:60 number: 100 => 101
+    - jobs.module.mts:60 number: 100 => 99
+    - jobs.module.mts:60 number: 2_000 => 1999
+    - jobs.module.mts:60 number: 2_000 => 2001
+    - jobs.module.mts:68 number: 2_000 => 1999
+    - jobs.module.mts:68 number: 2_000 => 2001
+    - memory-queue.mts:112 condition: closed => false
+    - memory-queue.mts:39 number: 0 => 1
+    - memory-queue.mts:121 number: 0 => 1
+    - job-lock.mts:28 optional chain: ?. => .
+    - memory-queue.mts:121 idle not released on close: for (const resolve of
+        idle.splice(0)) resolve(); // waiti... => (deleted)
+    - tenant-job.mts:32 empty id accepted: typeof tenant !== "string" || tenant ===
+        "" => typeof tenant !== "string"
+    - receipt.processor.mts:47 gone order accepted: if (order === undefined) throw
+        new AppError("INVALID_INPU... => (deleted)
+    - nightly-export.mts:20 name changed: name: "nightly-export" => name: "nightly"
+    - nightly-export.mts:49 lock name: this.lock.acquire(NIGHTLY.name,
+        NIGHTLY.ttlMs) => this.lock.acquire("other", NIGHTLY.ttlMs)
+    - nightly-export.mts:88 temporary file kept: const partial = `${target}.tmp`; =>
+        const partial = target;
+    - nightly-export.mts:86 directory not made: await mkdir(this.dir, { recursive:
+        true }); => (deleted)
+    - jobs.module.mts:45 queue not closed: await this.queue.close(); => (deleted)
+    - jobs.module.mts:46 lock file not closed: if (this.lockDb?.isOpen === true)
+        this.lockDb.close(); => (deleted)
+    - jobs.module.mts:60 queue default: concurrency: 2, attempts: 3, baseDelayMs:
+        100, maxDelayMs... => concurrency: 1, attempts: 3, baseDelayMs: 100,
+        maxDelayMs...
+    - app.module.mts:68 jobs options dropped: JobsModule.register(jobs)] =>
+        JobsModule.register()]
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

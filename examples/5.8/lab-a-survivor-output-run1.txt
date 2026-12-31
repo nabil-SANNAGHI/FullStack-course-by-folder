@@ -1,0 +1,133 @@
+$ bash examples/5.8/probe-lab-a-survivors.sh
+unmutated:
+  default queue waits: 100,200,400,800,1600,2000,2000
+  8 tries: state and tries: failed 8
+  close: handles closed, busy timeout ms: 1 2000
+  close: queue then: refuses: the queue is closed
+  close with a job running: close ended first: false
+  slow mkdir: ended ok; files t-acme.ndjson t-globex.ndjson
+  held rename: ended first: false; now: t-acme.ndjson.tmp
+  held stream: during: t-acme.ndjson.tmp; after: t-acme.ndjson t-globex.ndjson
+  Nest logged: none
+unmutated typecheck exit: 0
+== g122 receipt.processor.mts:22 statement deleted: readonly queue: JobQueue; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'queue' does not exist on
+  no observation differs
+== g123 receipt.processor.mts:23 statement deleted: readonly tenants: TenantContext; => (d
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g124 receipt.processor.mts:24 statement deleted: readonly orders: OrdersService; => (de
+  typecheck exit 2: 2 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== g125 receipt.processor.mts:25 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g141 order-stored.listener.mts:20 statement deleted: readonly tenants: TenantContext; =
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g154 nightly-export.mts:24 statement deleted: readonly lock: JobLock; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'lock' does not exist on 
+  no observation differs
+== g155 nightly-export.mts:25 statement deleted: readonly orders: OrdersService; => (delet
+  typecheck exit 2: 2 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== g156 nightly-export.mts:26 statement deleted: readonly tenants: TenantContext; => (dele
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g157 nightly-export.mts:27 statement deleted: readonly settings: TenantSettings; => (de
+  typecheck exit 2: 2 error(s): error TS2339: Property 'settings' does not exist
+  no observation differs
+== g158 nightly-export.mts:28 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 4 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g159 nightly-export.mts:29 statement deleted: readonly dir: string | undefined; => (del
+  typecheck exit 2: 4 error(s): error TS2339: Property 'dir' does not exist on t
+  no observation differs
+== g207 nightly-export.mts:90 await: await  => (deleted)
+  typecheck exit 0
+  original: held rename: ended first: false; now: t-acme.ndjson.tmp
+  mutant:   held rename: ended first: true; now: t-acme.ndjson.tmp t-globex.ndjson.tmp
+== g210 jobs.module.mts:33 statement deleted: readonly queue: JobQueue; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'queue' does not exist on
+  no observation differs
+== g211 jobs.module.mts:34 statement deleted: readonly lockDb: DatabaseSync | undefined; =
+  typecheck exit 2: 3 error(s): error TS2339: Property 'lockDb' does not exist o
+  no observation differs
+== g212 jobs.module.mts:40 statement deleted: this.queue = queue; => (deleted)
+  typecheck exit 2: 1 error(s): error TS2564: Property 'queue' has no initialize
+  original: close: handles closed, busy timeout ms: 1 2000
+  original: close: queue then: refuses: the queue is closed
+  original: close with a job running: close ended first: false
+  mutant:   close: handles closed, busy timeout ms: 0 
+  mutant:   close: queue then: accepts a job
+  mutant:   close with a job running: close ended first: true
+  original: Nest logged: none
+  mutant:   Nest logged: TypeError: Cannot read properties of undefined (reading 'close')
+== g213 jobs.module.mts:41 statement deleted: this.lockDb = lockDb; => (deleted)
+  typecheck exit 0
+  original: close: handles closed, busy timeout ms: 1 2000
+  mutant:   close: handles closed, busy timeout ms: 0 
+== g216 jobs.module.mts:45 statement deleted: await this.queue.close(); => (deleted)
+  typecheck exit 0
+  original: close: queue then: refuses: the queue is closed
+  original: close with a job running: close ended first: false
+  mutant:   close: queue then: accepts a job
+  mutant:   close with a job running: close ended first: true
+== g217 jobs.module.mts:45 await: await  => (deleted)
+  typecheck exit 0
+  original: close with a job running: close ended first: false
+  mutant:   close with a job running: close ended first: true
+== g218 jobs.module.mts:46 condition: this.lockDb?.isOpen === true => false
+  typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
+  original: close: handles closed, busy timeout ms: 1 2000
+  mutant:   close: handles closed, busy timeout ms: 0 
+== g219 jobs.module.mts:46 condition: this.lockDb?.isOpen === true => true
+  typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
+  original: Nest logged: none
+  mutant:   Nest logged: TypeError: Cannot read properties of undefined (reading 'close')
+== g220 jobs.module.mts:46 optional chain: ?. => .
+  typecheck exit 2: 2 error(s): error TS2532: Object is possibly 'undefined'.
+  original: Nest logged: none
+  mutant:   Nest logged: TypeError: Cannot read properties of undefined (reading 'isOpen')
+== g221 jobs.module.mts:46 equality: === => !==
+  typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
+  original: close: handles closed, busy timeout ms: 1 2000
+  mutant:   close: handles closed, busy timeout ms: 0 
+  original: Nest logged: none
+  mutant:   Nest logged: TypeError: Cannot read properties of undefined (reading 'close')
+== g222 jobs.module.mts:46 boolean: true => false
+  typecheck exit 0
+  original: close: handles closed, busy timeout ms: 1 2000
+  mutant:   close: handles closed, busy timeout ms: 0 
+== g229 jobs.module.mts:60 number: 2_000 => 1999
+  typecheck exit 0
+  original: default queue waits: 100,200,400,800,1600,2000,2000
+  mutant:   default queue waits: 100,200,400,800,1600,1999,1999
+== g230 jobs.module.mts:60 number: 2_000 => 2001
+  typecheck exit 0
+  original: default queue waits: 100,200,400,800,1600,2000,2000
+  mutant:   default queue waits: 100,200,400,800,1600,2001,2001
+== g232 jobs.module.mts:68 number: 2_000 => 1999
+  typecheck exit 0
+  original: close: handles closed, busy timeout ms: 1 2000
+  mutant:   close: handles closed, busy timeout ms: 1 1999
+== g233 jobs.module.mts:68 number: 2_000 => 2001
+  typecheck exit 0
+  original: close: handles closed, busy timeout ms: 1 2000
+  mutant:   close: handles closed, busy timeout ms: 1 2001
+== m45 nightly-export.mts:88 temporary file kept: const partial = `${target}.tmp`; => cons
+  typecheck exit 0
+  original: held rename: ended first: false; now: t-acme.ndjson.tmp
+  original: held stream: during: t-acme.ndjson.tmp; after: t-acme.ndjson t-globex.ndjson
+  mutant:   held rename: ended first: false; now: t-acme.ndjson
+  mutant:   held stream: during: t-acme.ndjson; after: t-acme.ndjson t-globex.ndjson
+== m49 jobs.module.mts:45 queue not closed: await this.queue.close(); => (deleted)
+  typecheck exit 0
+  original: close: queue then: refuses: the queue is closed
+  original: close with a job running: close ended first: false
+  mutant:   close: queue then: accepts a job
+  mutant:   close with a job running: close ended first: true
+== m50 jobs.module.mts:46 lock file not closed: if (this.lockDb?.isOpen === true) this.loc
+  typecheck exit 0
+  original: close: handles closed, busy timeout ms: 1 2000
+  mutant:   close: handles closed, busy timeout ms: 0 

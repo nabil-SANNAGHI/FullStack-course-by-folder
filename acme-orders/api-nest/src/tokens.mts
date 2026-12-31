@@ -16,3 +16,8 @@ export const BODY_LIMIT = Symbol("BODY_LIMIT");
 // first is the unit of work (Section 5.7.8) over the second.
 export const ORDER_REPOSITORY = Symbol("ORDER_REPOSITORY");
 export const ORDER_ADAPTER = Symbol("ORDER_ADAPTER");
+// The job queue and the lock that elects one runner (Sections 5.8.2 and 5.8.6), and the
+// folder the nightly export writes to.
+export const JOB_QUEUE = Symbol("JOB_QUEUE");
+export const JOB_LOCK = Symbol("JOB_LOCK");
+export const EXPORT_DIR = Symbol("EXPORT_DIR");
