@@ -1,0 +1,14 @@
+no lock: seconds in which the job ran                true
+no lock: most runs alive at once                     2
+no lock: some second had two runners                 true
+lease: seconds in which the job ran                  true
+lease: most runs alive at once                       1
+lease: the other instance logged a skip              true
+lease 200 ms, work 1200 ms: most runs alive at once  2
+A takes the lease (ttl 300 ms)                       true
+A again, its own live lease (not re-entrant)         false
+B right after (A has not released)                   false
+B releases a lease it does not hold: A still holds   false
+B after the lease expired (A 'crashed')              true
+A comes back after its expiry and B still holds      false
+exit code 0

@@ -1,0 +1,54 @@
+// file: acme-orders/api-nest/test/jobs-helpers.mts
+// The real pipeline, DataModule, OrdersModule and JobsModule over an adapter of the
+// test's choice: for the tests of the import routes, the listener and the nightly export.
+import type { AddressInfo } from "node:net";
+import type { TestContext } from "node:test";
+import { Test } from "@nestjs/testing";
+import type { TestingModule } from "@nestjs/testing";
+import { CoreModule } from "../src/core/core.module.mts";
+import { DataModule } from "../src/data/data.module.mts";
+import type { AdapterName } from "../src/data/data.module.mts";
+import { JobsModule } from "../src/jobs/jobs.module.mts";
+import type { JobsOptions } from "../src/jobs/jobs.module.mts";
+import type { JobQueue } from "../src/jobs/job-queue.mts";
+import { OrdersModule } from "../src/orders/orders.module.mts";
+import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
+import { JOB_QUEUE } from "../src/tokens.mts";
+import { TOKEN, rowsLogger } from "./helpers.mts";
+import type { Row } from "./helpers.mts";
+
+export interface JobsApp {
+  readonly base: string;
+  readonly rows: Row[];
+  readonly queue: JobQueue;
+  readonly moduleRef: TestingModule;
+}
+
+interface Options {
+  readonly adapter?: AdapterName;
+  readonly sqliteFile?: string;
+  readonly jobs?: JobsOptions;
+  readonly listen?: boolean;
+}
+
+// Fast retries: a test never waits a second.
+export const FAST = { concurrency: 2, attempts: 3, baseDelayMs: 5, maxDelayMs: 20 } as const;
+
+export async function startJobs(t: TestContext, options: Options = {}): Promise<JobsApp> {
+  const { adapter = "memory", sqliteFile, jobs = { queue: FAST } } = options;
+  const { logger, rows } = rowsLogger();
+  const moduleRef = await Test.createTestingModule({
+    imports: [
+      CoreModule.forRoot({ env: { API_TOKEN: TOKEN }, logger }),
+      DataModule.register({ adapter, filename: sqliteFile }),
+      OrdersModule,
+      JobsModule.register(jobs),
+      PipelineModule,
+    ],
+  }).compile();
+  const app = moduleRef.createNestApplication({ logger: false, bodyParser: true });
+  t.after(() => app.close());
+  await app.listen(0, "127.0.0.1");
+  const { port } = app.getHttpServer().address() as AddressInfo;
+  return { base: `http://127.0.0.1:${port}`, rows, queue: moduleRef.get(JOB_QUEUE), moduleRef };
+}

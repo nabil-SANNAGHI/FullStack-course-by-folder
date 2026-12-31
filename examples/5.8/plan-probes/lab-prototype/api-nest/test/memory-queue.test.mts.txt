@@ -1,0 +1,161 @@
+// file: acme-orders/api-nest/test/memory-queue.test.mts
+// The in-memory JobQueue adapter on its own: concurrency, retries, the failed list,
+// drain, close, and the context a job runs in. No Nest, no HTTP.
+import assert from "node:assert/strict";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
+import { AppError } from "acme-orders";
+import { createMemoryQueue } from "../src/jobs/memory-queue.mts";
+
+const options = { concurrency: 2, attempts: 3, baseDelayMs: 10, maxDelayMs: 40,
+  random: () => 1 } as const;
+const retryable = () => new AppError("SUPPLIER_UNAVAILABLE", "down", { retryable: true });
+
+test("a job runs once and keeps its result", async () => {
+  const queue = createMemoryQueue(options);
+  queue.process("sum", async (job) => (job.data as { a: number; b: number }).a + 1);
+  const added = await queue.add("sum", { a: 1, b: 2 });
+  assert.equal(added.state, "waiting");
+  await queue.drain();
+  const done = await queue.get(added.id);
+  assert.deepEqual([done?.state, done?.result, done?.attempts], ["completed", 2, 1]);
+  await queue.close();
+});
+
+test("no more than `concurrency` jobs run at the same time", async () => {
+  const queue = createMemoryQueue(options);
+  let now = 0;
+  let most = 0;
+  queue.process("slow", async () => {
+    now += 1;
+    most = Math.max(most, now);
+    await sleep(15);
+    now -= 1;
+  });
+  for (let i = 0; i < 6; i++) await queue.add("slow", i);
+  await queue.drain();
+  assert.equal(most, 2);
+  await queue.close();
+});
+
+test("a retryable error is tried again after the backoff, then the job completes",
+  async () => {
+    const queue = createMemoryQueue(options);
+    const starts: number[] = [];
+    queue.process("flaky", async () => {
+      starts.push(Date.now());
+      if (starts.length < 3) throw retryable();
+      return "ok";
+    });
+    const { id } = await queue.add("flaky", {});
+    await queue.drain();
+    const done = await queue.get(id);
+    assert.deepEqual([done?.state, done?.attempts, done?.result], ["completed", 3, "ok"]);
+    // random() = 1 makes the waits exactly 10 ms and 20 ms (backoffDelay, Section 1.7.6)
+    assert.ok((starts[1] as number) - (starts[0] as number) >= 9);
+    assert.ok((starts[2] as number) - (starts[1] as number) >= 19);
+    await queue.close();
+  });
+
+test("an error that is not retryable fails the job at once, with its reason", async () => {
+  const queue = createMemoryQueue(options);
+  let calls = 0;
+  queue.process("bad", async () => {
+    calls += 1;
+    throw new AppError("INVALID_INPUT", "row 7 is wrong");
+  });
+  const { id } = await queue.add("bad", {});
+  await queue.drain();
+  assert.equal(calls, 1);
+  const failed = await queue.failed();
+  assert.deepEqual(failed.map((j) => [j.id, j.state, j.attempts, j.failedReason]),
+    [[id, "failed", 1, "row 7 is wrong"]]);
+  await queue.close();
+});
+
+test("when every try fails the job is failed with the last reason", async () => {
+  const queue = createMemoryQueue(options);
+  let tries = 0;
+  queue.process("down", async () => {
+    tries += 1;
+    throw new AppError("SUPPLIER_UNAVAILABLE", `down on try ${tries}`, { retryable: true });
+  });
+  const { id } = await queue.add("down", {});
+  await queue.drain();
+  const failed = await queue.get(id);
+  assert.deepEqual([failed?.state, failed?.attempts, failed?.failedReason],
+    ["failed", 3, "down on try 3"]);
+  await queue.close();
+});
+
+test("a job with no handler fails and does not stop the queue", async () => {
+  const queue = createMemoryQueue(options);
+  queue.process("known", async () => "fine");
+  const lost = await queue.add("unknown", {});
+  const kept = await queue.add("known", {});
+  await queue.drain();
+  assert.equal((await queue.get(lost.id))?.state, "failed");
+  assert.equal((await queue.get(kept.id))?.state, "completed");
+  await queue.close();
+});
+
+test("drain resolves at once when nothing is queued, and after the last job", async () => {
+  const queue = createMemoryQueue(options);
+  await queue.drain();
+  let finished = 0;
+  queue.process("job", async () => { await sleep(10); finished += 1; });
+  for (let i = 0; i < 5; i++) await queue.add("job", i);
+  await queue.drain();
+  assert.equal(finished, 5);
+  await queue.close();
+});
+
+test("the same job id is added once: the second add returns the first job", async () => {
+  const queue = createMemoryQueue(options);
+  let runs = 0;
+  queue.process("once", async () => { runs += 1; });
+  const first = await queue.add("once", { n: 1 }, { jobId: "k-1" });
+  const second = await queue.add("once", { n: 2 }, { jobId: "k-1" });
+  await queue.drain();
+  assert.deepEqual([second.id, second.data, runs], [first.id, { n: 1 }, 1]);
+  await queue.close();
+});
+
+test("close lets the running job finish, leaves the waiting ones, refuses new ones",
+  async () => {
+    const queue = createMemoryQueue({ ...options, concurrency: 1 });
+    let release: () => void = () => undefined;
+    queue.process("hold", () => new Promise<void>((resolve) => { release = resolve; }));
+    const running = await queue.add("hold", {});
+    const waiting = await queue.add("hold", {});
+    await sleep(5);
+    const closing = queue.close();
+    release();
+    await closing;
+    assert.equal((await queue.get(running.id))?.state, "completed");
+    assert.equal((await queue.get(waiting.id))?.state, "waiting");
+    await assert.rejects(queue.add("hold", {}), /closed/);
+  });
+
+test("a job runs in no caller's context: the producer's store is not visible", async () => {
+  const queue = createMemoryQueue(options);
+  const store = new AsyncLocalStorage<string>();
+  queue.process("who", async () => store.getStore());
+  const added = await store.run("t-acme", () => queue.add("who", {}));
+  await queue.drain();
+  assert.equal((await queue.get(added.id))?.result, undefined);
+  await queue.close();
+});
+
+test("close ends the wait between two tries: the job fails with the closing reason", async () => {
+  const queue = createMemoryQueue({ ...options, baseDelayMs: 60_000, maxDelayMs: 60_000 });
+  queue.process("down", async () => { throw retryable(); });
+  const { id } = await queue.add("down", {});
+  await sleep(10); // the first try failed and the queue is now waiting a minute
+  const started = Date.now();
+  await queue.close();
+  assert.ok(Date.now() - started < 1_000);
+  const job = await queue.get(id);
+  assert.deepEqual([job?.state, job?.failedReason], ["failed", "the queue is closing"]);
+});

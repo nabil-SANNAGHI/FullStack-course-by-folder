@@ -1,0 +1,17 @@
+cron job names                                 ["every-second","nightly","no-wait","throws","waits"]
+nightly source expression                      0 2 * * *
+nightly next run is in the future              true
+nightly next run at 02:00 UTC                  02:00
+interval names                                 ["overlap"]
+timeout names                                  ["once"]
+running before fireOnTick                      true
+fireOnTick ran the handler once                1
+every-second ticks in 3.3 s (>= 2)             true
+@Timeout fired once                            1
+interval runs overlapped (max concurrent > 1)  true
+cron without waitForCompletion, max concurrent 2
+cron with waitForCompletion, max concurrent    1
+throwing handler ran more than once, process alive true
+ticks after app.close()                        0
+ticks were counted up to close                 true
+exit code 0

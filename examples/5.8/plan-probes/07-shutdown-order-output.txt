@@ -1,0 +1,11 @@
+jobs imports data: queue drains in onModuleDestroy ["queue (drain)","data (db.close)","queue before (nothing)","queue onApp (nothing)"]
+  the job's own result                             ["job used the db: ok"]
+jobs imports data: queue drains in beforeApplicationShutdown ["queue (nothing)","data (db.close)","queue before (drain)","queue onApp (nothing)"]
+  the job's own result                             ["job used the db: ERR_INVALID_STATE"]
+jobs imports data: queue drains in onApplicationShutdown ["queue (nothing)","data (db.close)","queue before (nothing)","queue onApp (drain)"]
+  the job's own result                             ["job used the db: ERR_INVALID_STATE"]
+siblings, data first: queue drains in onModuleDestroy ["queue (drain)","data (db.close)","queue before (nothing)","queue onApp (nothing)"]
+  the job's own result                             ["job used the db: ok"]
+siblings, jobs first: queue drains in onModuleDestroy ["queue (drain)","data (db.close)","queue before (nothing)","queue onApp (nothing)"]
+  the job's own result                             ["job used the db: ok"]
+exit code 0

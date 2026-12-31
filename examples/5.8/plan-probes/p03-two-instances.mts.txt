@@ -1,0 +1,134 @@
+// P3: two instances of the same app (two operating-system processes) both carry the same
+// @Cron. Without a lock every tick runs twice; with a lease row in a shared node:sqlite
+// file one instance runs it; a crashed holder's lease expires; a lease shorter than the
+// run lets a second runner in. The parent starts the children; a child is `child <mode>`.
+import "reflect-metadata";
+import { Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { Cron, CronExpression, ScheduleModule } from "@nestjs/schedule";
+import { spawn } from "node:child_process";
+import { appendFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { setTimeout as sleep } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+
+const SQL_TRY = `INSERT INTO job_locks (name, holder, expires_at) VALUES (:name, :holder, :expires)
+  ON CONFLICT (name) DO UPDATE SET holder = excluded.holder, expires_at = excluded.expires_at
+  WHERE job_locks.expires_at <= :now
+  RETURNING holder`;
+
+function openLocks(file: string): DatabaseSync {
+  const db = new DatabaseSync(file, { timeout: 2000 });
+  db.exec(`CREATE TABLE IF NOT EXISTS job_locks (
+    name TEXT PRIMARY KEY, holder TEXT NOT NULL, expires_at INTEGER NOT NULL) STRICT`);
+  return db;
+}
+function tryAcquire(db: DatabaseSync, name: string, holder: string, ttlMs: number): boolean {
+  const now = Date.now();
+  const row = db.prepare(SQL_TRY).get({ name, holder, expires: now + ttlMs, now });
+  return row !== undefined && row["holder"] === holder;
+}
+function release(db: DatabaseSync, name: string, holder: string): void {
+  db.prepare("DELETE FROM job_locks WHERE name = ? AND holder = ?").run(name, holder);
+}
+
+const [, , role, mode, lockFile, logFile, ttlText, workText] = process.argv;
+
+if (role === "child") {
+  const ttl = Number(ttlText);
+  const work = Number(workText);
+  const holder = `pid-${process.pid}`;
+  const db = openLocks(lockFile as string);
+  @Injectable()
+  class Nightly {
+    @Cron(CronExpression.EVERY_SECOND, { name: "nightly" })
+    async run(): Promise<void> {
+      const second = Math.floor(Date.now() / 1000);
+      if (mode === "lease" && !tryAcquire(db, "nightly", holder, ttl)) {
+        appendFileSync(logFile as string, `${second} skipped ${holder}\n`);
+        return;
+      }
+      appendFileSync(logFile as string, `${second} ran ${holder} ${Date.now()}\n`);
+      await sleep(work);
+      appendFileSync(logFile as string, `${second} done ${holder} ${Date.now()}\n`);
+      if (mode === "lease") release(db, "nightly", holder);
+    }
+  }
+  @Module({ imports: [ScheduleModule.forRoot()], providers: [Nightly] })
+  class ChildModule {}
+  const app = await NestFactory.createApplicationContext(ChildModule, { logger: false });
+  process.on("SIGTERM", () => void app.close().then(() => process.exit(0)));
+  console.log("ready");
+  await new Promise(() => {});
+}
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(52)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+
+async function twoInstances(modeName: string, ttl: number, work: number, ms: number, kill?: boolean) {
+  const dir = mkdtempSync(path.join(tmpdir(), "p03-"));
+  const lock = path.join(dir, "locks.sqlite");
+  const log = path.join(dir, "runs.log");
+  appendFileSync(log, "");
+  const kids = [0, 1].map(() => spawn(process.execPath,
+    [fileURLToPath(import.meta.url), "child", modeName, lock, log, String(ttl), String(work)],
+    { stdio: ["ignore", "pipe", "ignore"] }));
+  await Promise.all(kids.map((k) => new Promise((r) => k.stdout.once("data", r))));
+  await sleep(ms);
+  if (kill) { kids[0]?.kill("SIGKILL"); await sleep(ms); }
+  for (const k of kids) k.kill("SIGTERM");
+  await Promise.all(kids.map((k) => new Promise((r) => k.once("exit", r))));
+  const lines = readFileSync(log, "utf8").trim().split("\n").filter(Boolean)
+    .map((l) => l.split(" ") as [string, string, string, string?]);
+  rmSync(dir, { recursive: true, force: true });
+  return lines;
+}
+const ranPerSecond = (lines: [string, string, string, string?][]) => {
+  const per = new Map<string, number>();
+  for (const [sec, what] of lines) if (what === "ran") per.set(sec, (per.get(sec) ?? 0) + 1);
+  return [...per.values()];
+};
+
+// the most runs alive at the same moment, from the logged start and end times
+const concurrent = (lines: [string, string, string, string?][]): number => {
+  const events = lines.filter(([, what]) => what !== "skipped")
+    .map(([, what, , at]) => [Number(at), what === "ran" ? 1 : -1] as const)
+    .sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+  let now = 0; let max = 0;
+  for (const [, step] of events) { now += step; max = Math.max(max, now); }
+  return max;
+};
+
+const none = await twoInstances("none", 0, 100, 3500);
+const nonePer = ranPerSecond(none);
+show("no lock: seconds in which the job ran", nonePer.length >= 2);
+show("no lock: most runs alive at once", concurrent(none));
+show("no lock: some second had two runners", nonePer.some((n) => n === 2));
+
+const leased = await twoInstances("lease", 5000, 100, 3500);
+const leasedPer = ranPerSecond(leased);
+show("lease: seconds in which the job ran", leasedPer.length >= 2);
+show("lease: most runs alive at once", concurrent(leased));
+show("lease: the other instance logged a skip", leased.some(([, what]) => what === "skipped"));
+
+// a run longer than the lease: the lease expires and the second instance starts too
+const short = await twoInstances("lease", 200, 1200, 3500);
+show("lease 200 ms, work 1200 ms: most runs alive at once", concurrent(short));
+// a holder that dies never releases: its row stays until the lease expires
+{
+  const dir = mkdtempSync(path.join(tmpdir(), "p03-"));
+  const file = path.join(dir, "locks.sqlite");
+  const a = openLocks(file);
+  const b = openLocks(file);
+  show("A takes the lease (ttl 300 ms)", tryAcquire(a, "nightly", "A", 300));
+  show("A again, its own live lease (not re-entrant)", tryAcquire(a, "nightly", "A", 300));
+  show("B right after (A has not released)", tryAcquire(b, "nightly", "B", 300));
+  show("B releases a lease it does not hold: A still holds", (release(b, "nightly", "B"), tryAcquire(b, "nightly", "B", 300)));
+  await sleep(350);
+  show("B after the lease expired (A 'crashed')", tryAcquire(b, "nightly", "B", 300));
+  show("A comes back after its expiry and B still holds", tryAcquire(a, "nightly", "A", 300));
+  a.close(); b.close();
+  rmSync(dir, { recursive: true, force: true });
+}

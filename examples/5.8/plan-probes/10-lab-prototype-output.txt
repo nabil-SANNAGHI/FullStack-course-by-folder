@@ -1,0 +1,16 @@
+typecheck api-nest: 0 lines of errors
+all Nest tests:
+ℹ tests 230 ℹ pass 230 ℹ fail 0 ℹ skipped 0 
+tests per file (new and changed files):
+  memory-queue 11
+  job-lock 6
+  nightly-export 5
+  order-stored 4
+  imports 13
+  jobs-shutdown 2
+  app-module 6
+  orders-service 12
+shared suite against the Part 04 server and the Express app (unchanged counts):
+ℹ tests 21 ℹ pass 21 ℹ fail 0 ℹ skipped 0 
+ℹ tests 24 ℹ pass 24 ℹ fail 0 ℹ skipped 0 
+leftover processes (must print nothing):

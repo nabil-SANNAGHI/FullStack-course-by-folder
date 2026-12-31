@@ -831,6 +831,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.7.15 Interview questions and quiz (interview) -> 5.7.15-interview-quiz.md
   - 5.7.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.7.16-summary-answer-key.md
 - 5.8 Background Jobs, Scheduling & Queues
+  - 5.8.1 Why this matters, objectives and prerequisites -> 5.8.01-why-this-matters.md
+  - 5.8.2 Background jobs and the `JobQueue` port (core) -> 5.8.02-job-queue-port.md
+  - 5.8.3 The in-memory queue: workers, retries, failed jobs, `drain()` (core) -> 5.8.03-memory-queue.md
+  - 5.8.4 What a job inherits: the tenant travels in the job (core) -> 5.8.04-job-context-tenant.md
+  - 5.8.5 Scheduled tasks with `@nestjs/schedule` (core) -> 5.8.05-scheduled-tasks.md
+  - 5.8.6 Many instances: a lease so one runs the tick (core) -> 5.8.06-many-instances-lock.md
+  - 5.8.7 In-process events with `@OnEvent` (core) -> 5.8.07-in-process-events.md
+  - 5.8.8 The asynchronous API: `202`, the job resource, idempotency by key (core) -> 5.8.08-async-api-imports.md
+  - 5.8.9 BullMQ on Redis, examples only (core) -> 5.8.09-bullmq-redis.md
+  - 5.8.10 Shutting a queue down (core) -> 5.8.10-shutting-down-queue.md
+  - 5.8.11 Guided lab A: the queue, the tenant, the nightly export, the event (guided lab) -> 5.8.11-lab-queue-schedule-events.md
+  - 5.8.12 Guided lab B: the imports API, idempotency, shutdown and the mutants (guided lab) -> 5.8.12-lab-imports-mutants.md
+  - 5.8.13 Common mistakes and debugging clinic (debugging clinic) -> 5.8.13-common-mistakes.md
+  - 5.8.14 Exercises (exercises) -> 5.8.14-exercises.md
+  - 5.8.15 Interview questions and quiz (interview) -> 5.8.15-interview-quiz.md
+  - 5.8.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.8.16-summary-answer-key.md
 - 5.9 Microservices & Transports
 - 5.10 NestJS in Production: Observability, Performance & Upgrades
 

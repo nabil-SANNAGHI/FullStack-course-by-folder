@@ -1,0 +1,187 @@
+// file: acme-orders/api-nest/test/imports.test.mts
+// POST /imports answers 202 with a job id; GET /imports/:id says how the job is going;
+// the Idempotency-Key makes a retried POST one job.
+import "reflect-metadata";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
+import { AppError } from "acme-orders";
+import { ORDER_ADAPTER } from "../src/tokens.mts";
+import type { OrderRepository } from "../src/data/order-repository.mts";
+import { order } from "./helpers.mts";
+import { startJobs } from "./jobs-helpers.mts";
+import { acme, globex } from "./tenant-helpers.mts";
+
+const limit = { timeout: 30_000 };
+const json = { "content-type": "application/json" };
+const KEY = "import-key-0001";
+const rowsOf = (...refs: string[]) => refs.map((ref) => order(ref));
+const submit = (base: string, body: unknown, headers: object, key: string | null = KEY) =>
+  fetch(`${base}/imports`, { method: "POST", body: JSON.stringify(body),
+    headers: { ...json, ...headers, ...(key === null ? {} : { "idempotency-key": key }) } });
+const status = async (base: string, id: string, headers: object = acme) =>
+  fetch(`${base}/imports/${id}`, { headers });
+
+test("202 with a job id and a Location, then the job is queued or already done", limit,
+  async (t) => {
+    const { base } = await startJobs(t);
+    const res = await submit(base, { rows: rowsOf("I-1", "I-2") }, acme);
+    const body = (await res.json()) as { id: string; status: string };
+    assert.deepEqual([res.status, body.status, res.headers.get("location")],
+      [202, "queued", `/imports/${body.id}`]);
+    const seen = (await (await status(base, body.id)).json()) as { status: string };
+    assert.ok(["queued", "running", "succeeded"].includes(seen.status));
+  });
+
+test("the job stores every row in the caller's tenant and reports how many", limit,
+  async (t) => {
+    const { base, queue } = await startJobs(t);
+    const { id } = (await (await submit(base, { rows: rowsOf("I-1", "I-2") }, acme))
+      .json()) as { id: string };
+    await queue.drain();
+    assert.deepEqual(await (await status(base, id)).json(),
+      { id, status: "succeeded", attempts: 1, stored: 2 });
+    const list = await fetch(`${base}/orders`, { headers: acme });
+    const refs = ((await list.json()) as { items: { ref: string }[] }).items.map((o) => o.ref);
+    assert.deepEqual(refs, ["I-1", "I-2"]);
+    const other = await fetch(`${base}/orders`, { headers: globex });
+    assert.deepEqual(((await other.json()) as { items: unknown[] }).items, []);
+  });
+
+test("the same key and body again: the same job, flagged as a replay, one run", limit,
+  async (t) => {
+    const { base, queue, rows } = await startJobs(t);
+    const first = await submit(base, { rows: rowsOf("I-1") }, acme);
+    const again = await submit(base, { rows: rowsOf("I-1") }, acme);
+    const [a, b] = [(await first.json()) as { id: string }, (await again.json()) as { id: string }];
+    assert.deepEqual([again.status, b.id, again.headers.get("idempotent-replayed"),
+      first.headers.get("idempotent-replayed")], [202, a.id, "true", null]);
+    await queue.drain();
+    assert.equal(rows.filter((r) => r["msg"] === "orders placed").length, 1);
+  });
+
+test("the same key with another body is a 409 and queues nothing", limit, async (t) => {
+  const { base, queue } = await startJobs(t);
+  await submit(base, { rows: rowsOf("I-1") }, acme);
+  const clash = await submit(base, { rows: rowsOf("I-2") }, acme);
+  assert.deepEqual([clash.status, await clash.json()],
+    [409, { error: { code: "IDEMPOTENCY_KEY_REUSED",
+      message: "this Idempotency-Key was used with a different body" } }]);
+  await queue.drain();
+  const list = await fetch(`${base}/orders`, { headers: acme });
+  assert.equal(((await list.json()) as { items: unknown[] }).items.length, 1);
+});
+
+test("twenty requests at once with one key make one job, even on a slow queue", limit,
+  async (t) => {
+    const { base, queue, rows } = await startJobs(t);
+    const add = queue.add.bind(queue);
+    // a real queue is a network call: the claim must not wait for it
+    queue.add = (async (...args: Parameters<typeof add>) => {
+      await sleep(25);
+      return add(...args);
+    }) as typeof queue.add;
+    const responses = await Promise.all(Array.from({ length: 20 },
+      () => submit(base, { rows: rowsOf("I-1") }, acme)));
+    const ids = new Set(await Promise.all(responses.map(async (r) =>
+      ((await r.json()) as { id: string }).id)));
+    assert.equal(ids.size, 1);
+    await queue.drain();
+    assert.equal(rows.filter((r) => r["msg"] === "orders placed").length, 1);
+  });
+
+test("keys are per tenant, and a job of another tenant is a 404", limit, async (t) => {
+  const { base } = await startJobs(t);
+  const mine = (await (await submit(base, { rows: rowsOf("I-1") }, acme)).json()) as { id: string };
+  const theirs = await submit(base, { rows: rowsOf("I-1") }, globex);
+  const other = (await theirs.json()) as { id: string };
+  assert.notEqual(other.id, mine.id); // the same key text, another tenant: another claim
+  assert.equal((await status(base, mine.id, globex)).status, 404);
+  assert.equal((await status(base, mine.id)).status, 200);
+});
+
+test("a missing or malformed key is a 400 before anything is queued", limit, async (t) => {
+  const { base } = await startJobs(t);
+  for (const key of [null, "short", "has spaces in it", "x".repeat(65)]) {
+    const res = await submit(base, { rows: rowsOf("I-1") }, acme, key);
+    assert.deepEqual([res.status, ((await res.json()) as { error: { code: string } }).error.code],
+      [400, "INVALID_INPUT"]);
+  }
+});
+
+test("a bad row fails the job with the row's message and stores none of the rows",
+  limit, async (t) => {
+    const { base, queue } = await startJobs(t);
+    const rows = [order("I-1"), { ...order("I-2"), currency: "euro" }, order("I-3")];
+    const accepted = await submit(base, { rows }, acme);
+    assert.equal(accepted.status, 202); // accepted is not succeeded
+    const { id } = (await accepted.json()) as { id: string };
+    await queue.drain();
+    const view = (await (await status(base, id)).json()) as { status: string; attempts: number; error: string };
+    assert.deepEqual([view.status, view.attempts], ["failed", 1]);
+    assert.match(view.error, /currency|supplier/i);
+    const list = await fetch(`${base}/orders`, { headers: acme });
+    assert.deepEqual(((await list.json()) as { items: unknown[] }).items, []);
+  });
+
+test("a retryable failure is retried and the job succeeds on its second try", limit,
+  async (t) => {
+    const { base, queue, moduleRef } = await startJobs(t);
+    const adapter = moduleRef.get<OrderRepository>(ORDER_ADAPTER);
+    const putAll = adapter.putAll.bind(adapter);
+    let calls = 0;
+    adapter.putAll = async (orders) => {
+      calls += 1;
+      if (calls === 1) throw new AppError("SAVE_FAILED", "busy", { retryable: true });
+      return putAll(orders);
+    };
+    const { id } = (await (await submit(base, { rows: rowsOf("I-1") }, acme)).json()) as { id: string };
+    await queue.drain();
+    assert.deepEqual(await (await status(base, id)).json(),
+      { id, status: "succeeded", attempts: 2, stored: 1 });
+  });
+
+test("bad bodies and unknown ids: 400, 404; other methods: 405", limit, async (t) => {
+  const { base } = await startJobs(t);
+  assert.equal((await submit(base, { rows: [] }, acme)).status, 400);
+  assert.equal((await submit(base, { rows: Array.from({ length: 1001 }, () => ({})) },
+    acme)).status, 400);
+  assert.equal((await submit(base, { nothing: true }, acme)).status, 400);
+  assert.equal((await status(base, "no-such-job")).status, 404);
+  const wrong = await fetch(`${base}/imports`, { headers: acme });
+  assert.deepEqual([wrong.status, wrong.headers.get("allow")], [405, "POST"]);
+});
+
+test("a queue that refuses the job gives the key back: the retry is accepted", limit,
+  async (t) => {
+    const { base, queue } = await startJobs(t);
+    const add = queue.add.bind(queue);
+    let refuse = true;
+    queue.add = (async (...args: Parameters<typeof add>) => {
+      if (refuse) { refuse = false; throw new Error("queue down"); }
+      return add(...args);
+    }) as typeof queue.add;
+    const first = await submit(base, { rows: rowsOf("I-1") }, acme);
+    assert.equal(first.status, 500);
+    const retry = await submit(base, { rows: rowsOf("I-1") }, acme);
+    assert.deepEqual([retry.status, retry.headers.get("idempotent-replayed")], [202, null]);
+  });
+
+test("the status route shows import jobs only: a receipt job's id is a 404", limit,
+  async (t) => {
+    const { base, queue } = await startJobs(t);
+    await fetch(`${base}/orders`, { method: "POST", headers: { ...json, ...acme },
+      body: JSON.stringify(order("PO-1")) });
+    await queue.drain();
+    // the receipt job of the order above is the queue's first job, "job-1"
+    assert.equal((await status(base, "job-1")).status, 404);
+  });
+
+test("a 250-row import is read in pages and stores every row", limit, async (t) => {
+  const { base, queue } = await startJobs(t);
+  const many = Array.from({ length: 250 }, (_, i) => order(`M-${i}`));
+  const { id } = (await (await submit(base, { rows: many }, acme)).json()) as { id: string };
+  await queue.drain();
+  assert.deepEqual(await (await status(base, id)).json(),
+    { id, status: "succeeded", attempts: 1, stored: 250 });
+});

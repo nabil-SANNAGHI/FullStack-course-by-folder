@@ -1,0 +1,21 @@
+000 https://docs.nestjs.com/techniques/task-scheduling
+000 https://docs.nestjs.com/techniques/events
+000 https://docs.nestjs.com/techniques/queues
+000 https://docs.nestjs.com/fundamentals/lifecycle-events
+000 https://docs.bullmq.io
+000 https://docs.bullmq.io/guide/retrying-failing-jobs
+000 https://redis.io/docs
+403 https://www.npmjs.com/package/bullmq
+403 https://github.com/nestjs/schedule
+200 https://raw.githubusercontent.com/nestjs/schedule/master/README.md
+200 https://raw.githubusercontent.com/taskforcesh/bullmq/master/README.md
+200 https://raw.githubusercontent.com/kelektiv/node-cron/main/README.md
+200 https://nodejs.org/docs/v26.14.0/api/async_context.md
+200 https://nodejs.org/docs/v26.14.0/api/sqlite.md
+000 https://crontab.guru
+--- node-cron README, if it answered
+- use an additional slot for seconds (leaving it off will default to 0 and match the Unix behavior)
+	console.log('You will see this message every second');
+		console.log('You will see this message every second');
+--- Node async_context page, if it answered
+> Stability: 2 - Stable

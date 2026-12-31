@@ -1,0 +1,91 @@
+// P4: @nestjs/event-emitter 12.0.4 (eventemitter2 6.4.9) on Nest 12.8.0: listeners are
+// called in order and synchronously inside emit; what a throwing or rejecting listener
+// does to the emitter; whether AsyncLocalStorage reaches a listener; emit before init.
+import "reflect-metadata";
+import { Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { EventEmitter2, EventEmitterModule, OnEvent } from "@nestjs/event-emitter";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { spawnSync } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(52)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const tenant = new AsyncLocalStorage<string>();
+const log: string[] = [];
+let unhandled = 0;
+if (process.argv[2] !== "crash") process.on("unhandledRejection", () => { unhandled += 1; });
+
+@Injectable()
+class Listeners {
+  @OnEvent("order.stored")
+  first(p: { ref: string }): void { log.push(`first ${p.ref} tenant=${tenant.getStore()}`); }
+
+  @OnEvent("order.stored")
+  async second(p: { ref: string }): Promise<void> {
+    log.push(`second start ${p.ref}`);
+    await sleep(20);
+    log.push(`second end tenant=${tenant.getStore()}`);
+  }
+
+  @OnEvent("order.thrown")
+  sync(): void { throw new Error("sync listener failed"); }
+
+  @OnEvent("order.rejected")
+  async rejected(): Promise<void> { await sleep(1); throw new Error("async listener failed"); }
+
+  @OnEvent("order.loud", { suppressErrors: false })
+  loud(): void { throw new Error("loud listener failed"); }
+
+  @OnEvent("order.*")
+  wildcard(_p: unknown): void { log.push("wildcard saw an order.* event"); }
+}
+
+@Module({ imports: [EventEmitterModule.forRoot()], providers: [Listeners] })
+class AppModule {}
+
+const app = await NestFactory.createApplicationContext(AppModule, { logger: false, abortOnError: false });
+const bus = app.get(EventEmitter2);
+
+if (process.argv[2] === "crash") {
+  // a listener that opted out of suppression, called with emit and not awaited
+  const bus = app.get(EventEmitter2);
+  bus.emit("order.loud", {});
+  await sleep(50);
+  console.log("still alive");
+  await app.close();
+  process.exit(0);
+}
+
+const result = tenant.run("t-acme", () => bus.emit("order.stored", { ref: "PO-1" }));
+show("emit returns (had listeners)", result);
+show("log right after emit returned", log);
+await sleep(60);
+show("log after the async listener finished", log);
+
+let threw: string = "no";
+try { bus.emit("order.thrown", {}); } catch (e) { threw = String(e); }
+show("emit of a throwing listener (default)", threw);
+show("unhandledRejection events so far", unhandled);
+threw = "no";
+try { bus.emit("order.loud", {}); } catch (e) { threw = String(e); }
+show("emit with suppressErrors: false throws", threw);
+await sleep(20);
+show("...but the rejection is unhandled (events)", unhandled);
+let awaited = "no";
+try { await bus.emitAsync("order.loud", {}); } catch (e) { awaited = String(e); }
+show("emitAsync with suppressErrors: false rejects", awaited);
+bus.emit("order.rejected", {});
+await sleep(40);
+show("async listener rejection, default: events", unhandled);
+
+const values = await bus.emitAsync("order.stored", { ref: "PO-2" });
+show("emitAsync resolves with one value per listener", values.length);
+show("emit of a name nobody listens to returns", bus.emit("order.nobody", {}));
+
+await app.close();
+const crash = spawnSync(process.execPath, [fileURLToPath(import.meta.url), "crash"], { encoding: "utf8" });
+show("no handler: emit + suppressErrors:false exit code", crash.status ?? -1);
+show("no handler: stderr names the listener error", crash.stderr.includes("loud listener failed"));
+show("emit after app.close()", (() => { try { return String(bus.emit("order.stored", { ref: "PO-3" })); } catch (e) { return String(e); } })());

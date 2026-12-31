@@ -1,0 +1,96 @@
+// file: acme-orders/api-nest/test/nightly-export.test.mts
+// The nightly export: its schedule, one run per night across instances, and the lock
+// coming back after a run or a failure.
+import "reflect-metadata";
+import assert from "node:assert/strict";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import type { TestContext } from "node:test";
+import { SchedulerRegistry } from "@nestjs/schedule";
+import { NIGHTLY, NightlyExport } from "../src/jobs/nightly-export.mts";
+import { OrdersService } from "../src/orders/orders.service.mts";
+import { TenantContext } from "../src/tenant/tenant-context.mts";
+import { JOB_LOCK } from "../src/tokens.mts";
+import { order } from "./helpers.mts";
+import { FAST, startJobs } from "./jobs-helpers.mts";
+import type { JobsApp } from "./jobs-helpers.mts";
+
+const limit = { timeout: 30_000 };
+
+async function folder(t: TestContext): Promise<string> {
+  const dir = await mkdtemp(path.join(tmpdir(), "api-nest-export-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+// Orders for two tenants, placed the way the worker would: in the tenant's own box.
+async function seed(app: JobsApp): Promise<void> {
+  const tenants = app.moduleRef.get(TenantContext);
+  const orders = app.moduleRef.get(OrdersService);
+  const as = (id: string, refs: string[]) => tenants.run(async () => {
+    tenants.resolve(id);
+    for (const ref of refs) await orders.place(order(ref));
+  });
+  await as("t-acme", ["A-1", "A-2", "A-3"]);
+  await as("t-globex", ["G-1"]);
+}
+
+test("the schedule is 02:00 UTC every day, registered under the job's name", limit,
+  async (t) => {
+    const app = await startJobs(t);
+    const job = app.moduleRef.get(SchedulerRegistry).getCronJob(NIGHTLY.name);
+    assert.equal(job.cronTime.source, "0 2 * * *");
+    assert.equal(job.nextDate().toUTC().toFormat("HH:mm"), "02:00");
+  });
+
+test("a run writes one file per known tenant and counts its lines", limit, async (t) => {
+  const dir = await folder(t);
+  const app = await startJobs(t, { jobs: { queue: FAST, exportDir: dir } });
+  await seed(app);
+  const counts = await app.moduleRef.get(NightlyExport).run();
+  assert.deepEqual(counts, { "t-acme": 3, "t-globex": 1 });
+  assert.deepEqual((await readdir(dir)).sort(), ["t-acme.ndjson", "t-globex.ndjson"]);
+  const text = await readFile(path.join(dir, "t-globex.ndjson"), "utf8");
+  assert.equal(JSON.parse(text.trim()).ref, "G-1");
+});
+
+test("two instances on one lock file: one exports, the other skips and says so", limit,
+  async (t) => {
+    const dir = await folder(t);
+    const lockFile = path.join(dir, "locks.sqlite");
+    const jobs = { queue: FAST, lockFile };
+    const one = await startJobs(t, { jobs });
+    const two = await startJobs(t, { jobs });
+    await seed(one);
+    const results = await Promise.all([one.moduleRef.get(NightlyExport).run(),
+      two.moduleRef.get(NightlyExport).run()]);
+    assert.equal(results.filter((r) => r !== undefined).length, 1);
+    const skipped = [...one.rows, ...two.rows].filter((r) => r["msg"] === "nightly export skipped");
+    assert.equal(skipped.length, 1);
+    assert.equal(skipped[0]?.["reason"], "lock held elsewhere");
+  });
+
+test("the same instance does not start a second run while one is going", limit,
+  async (t) => {
+    const app = await startJobs(t);
+    await seed(app);
+    const run = app.moduleRef.get(NightlyExport);
+    const [first, second] = await Promise.all([run.run(), run.run()]);
+    assert.deepEqual([first !== undefined, second !== undefined], [true, false]);
+  });
+
+test("the lock is released after a run and after a failure", limit, async (t) => {
+  const app = await startJobs(t);
+  const run = app.moduleRef.get(NightlyExport);
+  await run.run();
+  const orders = app.moduleRef.get(OrdersService);
+  const original = orders.exportLines.bind(orders);
+  orders.exportLines = () => { throw new Error("disk gone"); };
+  await assert.rejects(run.run(), /disk gone/);
+  orders.exportLines = original;
+  // had the failed run kept the lease, this would be skipped until the lease expired
+  assert.notEqual(await run.run(), undefined);
+  assert.ok(await app.moduleRef.get(JOB_LOCK).tryAcquire(NIGHTLY.name, 1_000) !== undefined);
+});

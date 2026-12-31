@@ -1,0 +1,6 @@
+events                                                 ["process import tenant=t-acme","completed import"]
+returnvalue                                            {"stored":3}
+queue name has no prefix problem                       true
+app.close() waited for the running job                 [true,true]
+hooks seen                                             ["onApplicationShutdown"]
+exit code 0

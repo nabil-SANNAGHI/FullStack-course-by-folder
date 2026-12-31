@@ -1,0 +1,73 @@
+redis-server v=7.0.15
+== versions that resolved in the scratch install (pinned, exact)
+@nestjs/core 12.8.0
+@nestjs/schedule 12.0.5
+@nestjs/event-emitter 12.0.4
+@nestjs/bullmq 12.1.0
+bullmq 6.9.11
+ioredis 6.2.0
+cron 4.4.0
+cron-parser 5.11.0
+luxon 3.7.2
+eventemitter2 6.4.9
+== npm view: node engine of each pinned version
+@nestjs/schedule@12.0.5 engines.node=>=20.19.0
+@nestjs/event-emitter@12.0.4 engines.node=>=20.19.0
+@nestjs/bullmq@12.1.0 engines.node=
+bullmq@6.9.11 engines.node=>=14.18.0
+ioredis@6.2.0 engines.node=>=20.0.0
+cron@4.4.0 engines.node=>=18.x
+== bullmq@6.9.11 published (UTC date)
+  "6.9.11": "2026-12-30T23:35:09.828Z"
+== latest on the registry now
+@nestjs/schedule 12.0.5
+@nestjs/event-emitter 12.0.4
+@nestjs/bullmq 12.1.0
+bullmq 6.9.11
+ioredis 6.2.0
+cron 5.0.1
+== peerDependencies and exact dependencies
+-- @nestjs/schedule@12.0.5
+{"peerDependencies":{"@nestjs/core":"^11.0.0||^12.0.0","@nestjs/common":"^11.0.0||^12.0.0"},"dependencies":{"cron":"4.4.0"}}
+-- @nestjs/event-emitter@12.0.4
+{"peerDependencies":{"@nestjs/core":"^11.0.0||^12.0.0","@nestjs/common":"^11.0.0||^12.0.0"},"dependencies":{"eventemitter2":"6.4.9"}}
+-- @nestjs/bullmq@12.1.0
+{"peerDependencies":{"bullmq":"^3.0.0||^4.0.0||^5.0.0||^6.0.0","@nestjs/core":"^10.0.0||^11.0.0||^12.0.0","@nestjs/common":"^10.0.0||^11.0.0||^12.0.0"},"dependencies":{"tslib":"2.9.1","@nestjs/bull-shared":"^12.1.0"}}
+-- bullmq@6.9.11 peerDependencies + meta (all optional?)
+{"pg":{"optional":true},"redis":{"optional":true},"ioredis":{"optional":true},"bullmq-otel":{"optional":true}}
+== module type (ESM only?)
+@nestjs/schedule type=module main=./dist/index.js
+@nestjs/event-emitter type=module main=./dist/index.js
+@nestjs/bullmq type=module main=dist/index.js
+bullmq type=commonjs main=./dist/cjs/index.js
+== @nestjs/schedule typings: exports and option names
+export * from './enums/index.js' export * from './decorators/index.js' export * from './interfaces/schedule-module-options.interface.js' export * from './schedule.module.js' export * from './schedule.explorer.js' export * from './scheduler.registry.js' 
+ name?: string;
+ timeZone?: unknown;
+ utcOffset?: unknown;
+ unrefTimeout?: boolean;
+ waitForCompletion?: boolean;
+ disabled?: boolean;
+ threshold?: number;
+ initialDelay?: number;
+ timeZone?: string;
+ utcOffset?: never;
+ timeZone?: never;
+ utcOffset?: number;
+-- CronExpression names containing EVERY_DAY_AT
+EVERY_DAY_AT_1AM =
+EVERY_DAY_AT_2AM =
+EVERY_DAY_AT_3AM =
+EVERY_DAY_AT_4AM =
+== Nest 12.8.0 typings: @Headers takes a property name only
+export declare const Headers: (property?: string) => ParameterDecorator;
+== @nestjs/event-emitter typings: OnEvent options
+ prependListener?: boolean;
+ suppressErrors?: boolean;
+ priority?: number;
+constants.d.ts constants.js constants.js.map decorators event-emitter-readiness.watcher.d.ts event-emitter-readiness.watcher.js event-emitter-readiness.watcher.js.map event-emitter.module.d.ts event-emitter.module.js event-emitter.module.js.map event-subscribers.loader.d.ts event-subscribers.loader.js event-subscribers.loader.js.map eventemitter2.d.ts eventemitter2.js eventemitter2.js.map events-metadata.accessor.d.ts events-metadata.accessor.js events-metadata.accessor.js.map index.d.ts index.js index.js.map interfaces utils 
+== bullmq: names read from its typings
+job-scheduler.d.ts job.d.ts queue-events.d.ts queue.d.ts worker.d.ts 
+== bullmq: minimum Redis version checked at start
+minimumVersion = '5.0.0'
+recommendedMinimumVersion = '6.2.0'

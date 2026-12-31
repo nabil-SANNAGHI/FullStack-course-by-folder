@@ -1,0 +1,20 @@
+// file: acme-orders/api-nest/src/jobs/tenant-job.mts
+// A job runs outside any request, so the tenant box of Section 5.6.7 is empty there:
+// AsyncLocalStorage does not cross a queue. The job's data carries the tenant id, and the
+// worker opens a box and fills it before it touches a repository.
+import { TenantContext } from "../tenant/tenant-context.mts";
+
+export interface TenantJob {
+  readonly tenant: string;
+}
+
+export function runAsTenant<T>(
+  context: TenantContext,
+  tenant: string,
+  work: () => Promise<T>,
+): Promise<T> {
+  return context.run(() => {
+    context.resolve(tenant);
+    return work();
+  });
+}

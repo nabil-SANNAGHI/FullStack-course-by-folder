@@ -1,0 +1,69 @@
+// P7: the order of Nest's shutdown hooks across modules, and what it means for a queue
+// whose job is still using a database when app.close() runs. DataModule (a global module
+// like the lab's) closes a node:sqlite handle in onModuleDestroy; JobsModule's queue
+// closes in one of three hooks while a job is in flight.
+import "reflect-metadata";
+import { Global, Inject, Injectable, Module } from "@nestjs/common";
+import type { BeforeApplicationShutdown, OnApplicationShutdown, OnModuleDestroy } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { DatabaseSync } from "node:sqlite";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(50)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const DB = Symbol("DB");
+
+async function run(hook: "onModuleDestroy" | "beforeApplicationShutdown" | "onApplicationShutdown", layout: "jobs imports data" | "siblings, data first" | "siblings, jobs first" = "jobs imports data") {
+  const order: string[] = [];
+  const outcome: string[] = [];
+
+  @Injectable()
+  class DbCloser implements OnModuleDestroy {
+    readonly db: DatabaseSync;
+    constructor(@Inject(DB) db: DatabaseSync) { this.db = db; }
+    onModuleDestroy(): void { order.push("data onModuleDestroy (db.close)"); this.db.close(); }
+  }
+  @Global()
+  @Module({
+    providers: [{ provide: DB, useFactory: () => new DatabaseSync(":memory:") }, DbCloser],
+    exports: [DB],
+  })
+  class DataModule {}
+
+  @Injectable()
+  class Queue implements OnModuleDestroy, BeforeApplicationShutdown, OnApplicationShutdown {
+    readonly db: DatabaseSync;
+    inflight: Promise<void> | undefined;
+    constructor(@Inject(DB) db: DatabaseSync) { this.db = db; }
+    start(): void {
+      this.inflight = (async () => {
+        await sleep(50);
+        try { this.db.exec("SELECT 1"); outcome.push("job used the db: ok"); }
+        catch (e) { outcome.push(`job used the db: ${(e as { code?: string }).code}`); }
+      })();
+    }
+    async drain(name: string): Promise<void> { order.push(`queue ${name} (drain)`); await this.inflight; }
+    onModuleDestroy(): Promise<void> | void { if (hook === "onModuleDestroy") return this.drain("onModuleDestroy"); order.push("queue onModuleDestroy (nothing)"); }
+    beforeApplicationShutdown(): Promise<void> | void { if (hook === "beforeApplicationShutdown") return this.drain("beforeApplicationShutdown"); order.push("queue beforeApplicationShutdown (nothing)"); }
+    onApplicationShutdown(): Promise<void> | void { if (hook === "onApplicationShutdown") return this.drain("onApplicationShutdown"); order.push("queue onApplicationShutdown (nothing)"); }
+  }
+  @Module({ imports: layout === "jobs imports data" ? [DataModule] : [], providers: [Queue] })
+  class JobsModule {}
+  @Module({
+    imports: layout === "jobs imports data" ? [JobsModule]
+      : layout === "siblings, data first" ? [DataModule, JobsModule] : [JobsModule, DataModule],
+  })
+  class AppModule {}
+
+  const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
+  app.get(Queue, { strict: false }).start();
+  await app.close();
+  show(`${layout}: queue drains in ${hook}`, order.map((x) => x.replace(" onModuleDestroy", "").replace("queue beforeApplicationShutdown", "queue before").replace("queue onApplicationShutdown", "queue onApp")));
+  show("  the job's own result", outcome);
+}
+
+await run("onModuleDestroy");
+await run("beforeApplicationShutdown");
+await run("onApplicationShutdown");
+await run("onModuleDestroy", "siblings, data first");
+await run("onModuleDestroy", "siblings, jobs first");
