@@ -50,7 +50,9 @@ export function createFileAdapter(store: KeyValueStore): OrderRepository {
       return row === undefined ? undefined : (JSON.parse(row) as SupplierOrder);
     },
     put,
-    putAll: async (orders) => void orders.forEach((o) => void put(o)),
+    putAll: async (orders) => {
+      for (const o of orders) await put(o);
+    },
     list: async (after, limit) => page(all(), after, limit),
     exportLines: () => Readable.from(all().map((e) => `${JSON.stringify(e.order)}\n`)),
   };

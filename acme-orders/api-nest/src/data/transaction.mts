@@ -35,7 +35,8 @@ export class CurrentUnit {
 }
 
 // What the feature injects: inside a unit a write is kept, outside one it goes straight
-// to the adapter. A read inside a unit sees the unit's own writes first.
+// to the adapter. `get` inside a unit sees the unit's own writes first; `list` and the
+// export read committed data, as another request does.
 export class UnitRepository implements OrderRepository {
   readonly adapter: OrderRepository;
   readonly current: CurrentUnit;

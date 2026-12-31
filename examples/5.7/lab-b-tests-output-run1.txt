@@ -1,6 +1,6 @@
 $ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
-ℹ tests 187
-ℹ pass 187
+ℹ tests 189
+ℹ pass 189
 ℹ fail 0
 ℹ skipped 0
 $ node --test api-nest/dist/api-nest/test/{transaction,transactional,\
@@ -12,6 +12,8 @@ $ node --test api-nest/dist/api-nest/test/{transaction,transactional,\
 ✔ a body the schema refuses is a 400 before any write; the bounds are 1 and 100
 ✔ through AppModule the batch body is parsed, and the memory adapter opens no folder
 ✔ another method on /orders/batch is 405 with Allow
+✔ a ref twice in one batch is a 400 and stores nothing
+✔ a ref named batch or export is shadowed by the fixed routes (Section 5.4.2)
 ✔ inside a unit a write waits: the adapter sees it at the end, the unit at once
 ✔ a unit that fails stores nothing, and the error reaches the caller
 ✔ a nested run joins the outer unit: one commit of every write
@@ -23,7 +25,7 @@ $ node --test api-nest/dist/api-nest/test/{transaction,transactional,\
 ✔ both writes of a handler are stored when it succeeds
 ✔ a handler that throws after a write leaves nothing, a plain one leaves its write
 ✔ a handler that outlives its 503 cannot store its late write
-ℹ tests 18
-ℹ pass 18
+ℹ tests 20
+ℹ pass 20
 ℹ fail 0
 ℹ skipped 0

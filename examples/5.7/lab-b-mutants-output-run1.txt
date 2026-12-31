@@ -1,10 +1,11 @@
 $ bash examples/5.7/probe-lab-b-mutants.sh
-scratch baseline: ℹ pass 187 ℹ fail 0  processes left: 0, folders left: 0
-generated 174: skipped 30 (30 does not parse)
-run 144: killed by the module's own test file 127, killed only by another test file 0,
+scratch baseline: ℹ pass 189 ℹ fail 0  processes left: 0, folders left: 0
+generated 176: skipped 30 (30 does not parse)
+run 146: killed by the module's own test file 129, killed only by another test file 0,
     hung 1, survived 16
 runs that left a process or a temporary folder behind: 0
 by class (run: killed + hung / survived):
+  a repeated ref allowed 1    1 / 0
   afterCommit before the commit 1    1 / 0
   afterCommit dropped 1    1 / 0
   afterCommit in reverse 1    1 / 0
@@ -60,6 +61,7 @@ by class (run: killed + hung / survived):
   placeMany without a unit 1    1 / 0
   read ignores the unit 1    1 / 0
   relational         3    3 / 0
+  repeated refs not compared 1    1 / 0
   statement deleted  28   18 / 10
   timeout removed    1    1 / 0
   transaction after the timeout 1    1 / 0
@@ -74,7 +76,7 @@ by file:
   app.module.mts           2    2 / 0
   data.module.mts          12   10 / 2
   orders.controller.mts    5    3 / 2
-  orders.dto.mts           6    6 / 0
+  orders.dto.mts           8    8 / 0
   orders.service.mts       46   42 / 4
   pipeline.module.mts      4    4 / 0
   transaction.mts          52   46 / 6
@@ -85,13 +87,13 @@ survivors (16), grouped by reason (count, reason, then file:line, class, change)
   10x the same behaviour on every input tried (the constructor assigns what the
       declaration defines: the probe prints no differing line); `tsc -p api-nest` rejects
       it (TS2339), so the typecheck gate kills it, the tests do not
-    - transaction.mts:40 statement deleted: readonly adapter: OrderRepository; =>
+    - transaction.mts:41 statement deleted: readonly adapter: OrderRepository; =>
         (deleted)
-    - transaction.mts:41 statement deleted: readonly current: CurrentUnit; =>
+    - transaction.mts:42 statement deleted: readonly current: CurrentUnit; =>
         (deleted)
-    - transaction.mts:75 statement deleted: readonly adapter: OrderRepository; =>
+    - transaction.mts:76 statement deleted: readonly adapter: OrderRepository; =>
         (deleted)
-    - transaction.mts:76 statement deleted: readonly current: CurrentUnit; =>
+    - transaction.mts:77 statement deleted: readonly current: CurrentUnit; =>
         (deleted)
     - transactional.mts:17 statement deleted: readonly manager: TransactionManager;
         => (deleted)
@@ -127,11 +129,11 @@ survivors (16), grouped by reason (count, reason, then file:line, class, change)
       and rows of the probe's batch do not change; only the mark differs (`true` against
       `undefined`), and `tsc` rejects the mutant because the `Transactional` import is
       then unused (TS6133)
-    - orders.controller.mts:43 batch route not transactional: @Post("batch")  
+    - orders.controller.mts:45 batch route not transactional: @Post("batch")  
         @Transactional() => @Post("batch")
   1x the probe shows 201 and the same body, stored orders and rows with `@HttpCode`
       removed: the decorator states the status of a POST that the route answers anyway
-    - orders.controller.mts:43 batch status 200: @Post("batch")... => @Post("batch")
+    - orders.controller.mts:45 batch status 200: @Post("batch")... => @Post("batch")
         @Transactional()
 temporary folders the scratch run left in its TMPDIR: 0
 lab files in the repository unchanged: yes

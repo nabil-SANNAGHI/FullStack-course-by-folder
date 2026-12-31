@@ -491,3 +491,74 @@ quote inside a sentence with no comma).
 4. Gates: `check-book`, `check-refs`, `typecheck:examples`, `npm run typecheck` and `npm
    test` in `acme-orders`, `build-section --check`, `build-key --check`, `check-blocks`,
    `site npm test`, `word-count --sections` (at or below 6,950; key at or below 1,450).
+
+## Resolutions
+
+Fix pass 2026-12-31 on `claude/part-05` (Node.js 26.14.0). All 24 findings are fixed (3
+major, 14 minor, 7 nit), none declined. The author's standing delegation took the
+reviewer's recommended option on the five "Needs author decision" items (D311 to D315);
+the rest follow the proposed fixes (D316). Generated sections were edited only in
+`examples/5.7/templates/` and `examples/5.7/key-template.md`, then rebuilt (`--check`
+equal). Code changed in `acme-orders/api-nest` only (`src/orders/orders.dto.mts`, comments
+in `orders.controller.mts` and `data/transaction.mts`, `test/orders-batch.test.mts`) and in
+two examples (`three-adapters.mts`, `unit-of-work.mts` comment); `server/src` and
+`api-express/src` are untouched. Re-run and re-saved: `probe-lab-b.sh` (tests, demo, diff,
+before, guard, repeats idle and loaded, checkpoint), `probe-lab-b-mutants.sh` twice
+(identical output, detail and `.tsv`), `probe-lab-b-survivors.sh` twice (identical),
+`probe-data-module.sh` and `probe-unit-of-work.sh` (outputs unchanged),
+`exercises/run-all.sh` (equal to its saved file). `test:nest` 187 to **189**; `npm test`
+669 then 189, none skipped; Lab B mutants 176 candidates (119 generated, 57 by hand), 30
+skipped, 146 run, 129 killed, 1 hung, 16 survived; chapter prose 6,465 (cap 7,000), key
+1,443 (hard stop 1,450).
+
+- **F-1** fixed: 5.7.2 prints `examples/5.7/order-cut.mts` as its first block with a
+  sentence on the cut `SupplierOrder`, the stub `tenantOf` and the two-unit factory
+  (hence `19.00 EUR`).
+- **F-2** fixed (D311): documented and tested. 5.7.12 Step 4 says `batch` and `export`
+  refs are shadowed; a new test posts both, lists both, and pins the 405 on `GET
+  /orders/batch` and the NDJSON export on `GET /orders/export`; controller comment,
+  glossary and README follow. The shared schema is unchanged.
+- **F-3** fixed (D312): `batchBody` refuses a repeated ref with a 400 `INVALID_ORDER`;
+  test added (`test:nest` 189); two mutants added and killed; 5.7.12 Step 2 says why.
+- **F-4** fixed: the 5.7.9 version box says `errcode` and `errstr` are not on the v26.14.0
+  page and the numbers are SQLite's table, recalled (sqlite.org/rescode.html).
+- **F-5** fixed (D313): 5.7.12 Step 2 and the controller comment say that `placeMany`
+  opens a unit itself and the mark is the HTTP-edge form of the same thing.
+- **F-6** fixed: 5.7.8 says `get` sees the unit's own writes and `list` and the export
+  see committed data; the comments in `unit-of-work.mts` and `transaction.mts` and the
+  `current unit` row follow.
+- **F-7** fixed: 5.7.9 says `exportLines` is not wrapped there and Lab A (5.7.11) maps it.
+- **F-8** fixed: ORM and query builder defined in 5.7.10 (Chapter 6.9 owns them); the
+  Prisma box states only what the probe printed (latest, `prev` tag, E404, peer ranges
+  not read); two glossary rows.
+- **F-9** fixed: DAO defined in key note 1 (net words paid by trims); 5.7.15's question
+  points at it; glossary row.
+- **F-10** fixed: 5.7.11 Step 3 says how Lab A's suite differs from 5.7.6's cases (still
+  nine per adapter); key note 9 says "the lab's contract suite"; glossary row.
+- **F-11** fixed: write set (5.7.8), upsert and foreign key (5.7.5) defined; glossary rows
+  for write set, upsert, foreign key, active record, DAO, ORM, query builder; the
+  `DataModule.register` row names Section 5.7.3.
+- **F-12** fixed: 5.7.8 cites run 4 for the write after the unit ended and Lab B's test
+  for the 503.
+- **F-13** fixed (D314): the Lab A goal says "one rule excepted" and a paragraph after
+  its demo explains the 65-character ref; no `.max(64)`.
+- **F-14** fixed (D315): one sentence each in 5.7.8 (outbox, Chapter 5.8) and 5.7.6
+  (Chapters 5.8 and 6.8); 5.7.16 "Obligations paid" names O3 and O4; no pointers to 5.9,
+  5.10 or 7.x.
+- **F-15** fixed: 5.7.4 gets a what-if and a mistake (the store opened before the first
+  read, Section 5.6.9's run); 5.7.9 a what-if and a testing sentence; 5.7.3 a security
+  sentence.
+- **F-16** fixed: sqlite.org/wal.html (5.7.4) and docs.nestjs.com
+  `/fundamentals/dynamic-modules` (5.7.3), each "recalled, verify".
+- **F-17** fixed: 5.7.14 says the block shows the summary lines of the 155 saved and that
+  the script's argument `solutions` runs the second half (`SOLUTION=1` is the checks').
+- **N-1** fixed: prose lines at most 90 columns in the generated files (table rows and
+  generator comments excepted), "Four boots follow." now sits before its output.
+  **N-2** fixed (cross-references kept whole by the reflow). **N-3** fixed
+  (`three-adapters.mts`, outputs unchanged). **N-4** fixed (the date dropped from the
+  5.7.10 box). **N-5** fixed ("In this comparison an ORM ..."). **N-6** fixed. **N-7**
+  fixed (three places).
+
+Deviations: the plan's section ceilings of 5.7.4, 5.7.8, 5.7.9, 5.7.12 and 5.7.14 are
+raised (D316); the exercise mutant probe was not re-run (no exercise or solution file
+changed and `run-all.sh` re-ran equal).

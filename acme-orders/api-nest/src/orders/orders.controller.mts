@@ -39,7 +39,9 @@ export class OrdersController {
   }
 
   // One unit: every order is stored, or none. The interceptor opens the unit around
-  // this handler (Section 5.7.12); a body of zero or over 100 orders is a 400.
+  // this handler, and placeMany would open one itself, so the mark is the HTTP-edge form
+  // of the same thing (Section 5.7.12). A body of zero or over 100 orders, or with a ref
+  // twice, is a 400. A ref named "batch" is shadowed by this route (Section 5.4.2).
   @Post("batch")
   @Transactional()
   @HttpCode(HttpStatus.CREATED)

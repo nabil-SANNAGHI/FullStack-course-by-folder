@@ -94,3 +94,33 @@ test("another method on /orders/batch is 405 with Allow", limit, async (t) => {
   const res = await fetch(`${base}/orders/batch`, { headers: acme });
   assert.deepEqual([res.status, res.headers.get("allow")], [405, "POST"]);
 });
+
+test("a ref twice in one batch is a 400 and stores nothing", limit, async (t) => {
+  const { base, rows } = await startTenanted(t, {}, "memory");
+  const res = await postBatch(base, [order("D-1"), order("D-2"), order("D-1")]);
+  assert.deepEqual([res.status, ((await res.json()) as ErrorBody).error.code],
+    [400, "INVALID_ORDER"]);
+  assert.deepEqual(await listed(base), []);
+  assert.deepEqual(placed(rows), []);
+  assert.equal((await postBatch(base, [order("D-1"), order("D-2")])).status, 201);
+});
+
+test("a ref named batch or export is shadowed by the fixed routes (Section 5.4.2)",
+  limit, async (t) => {
+    const { base } = await startTenanted(t, {}, "memory");
+    for (const ref of ["batch", "export"]) {
+      const res = await fetch(`${base}/orders`, {
+        method: "POST", headers: json, body: JSON.stringify(order(ref)),
+      });
+      // the order is stored and listed; its Location header leads to a fixed route
+      assert.deepEqual([res.status, res.headers.get("location")],
+        [201, `/orders/${ref}`]);
+    }
+    assert.deepEqual(await listed(base), ["batch", "export"]);
+    const batch = await fetch(`${base}/orders/batch`, { headers: acme });
+    assert.deepEqual([batch.status, batch.headers.get("allow")], [405, "POST"]);
+    // GET /orders/export is the staff export (NDJSON), not the order named export
+    const exported = await fetch(`${base}/orders/export`, { headers: acme });
+    assert.deepEqual([exported.status, exported.headers.get("content-type")],
+      [200, "application/x-ndjson"]);
+  });

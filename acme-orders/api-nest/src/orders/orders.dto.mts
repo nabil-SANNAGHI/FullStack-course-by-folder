@@ -6,8 +6,11 @@
 import * as z from "zod";
 import { listQuery, orderBody } from "../../../api-express/src/orders/schemas.mts";
 
-// Nest only: up to 100 orders stored together or not at all (Section 5.7.12).
-export const batchBody = z.object({ orders: z.array(orderBody).min(1).max(100) });
+// Nest only: up to 100 orders stored together or not at all (Section 5.7.12). A ref
+// twice in one batch is a 400: a unit keeps one write per ref, so "stored: 2" would lie.
+export const batchBody = z.object({ orders: z.array(orderBody).min(1).max(100) })
+  .refine((b) => new Set(b.orders.map((o) => o.ref)).size === b.orders.length,
+    { message: "a ref appears twice in the batch", path: ["orders"] });
 
 export { listQuery, orderBody };
 export type OrderBodyDto = z.output<typeof orderBody>;

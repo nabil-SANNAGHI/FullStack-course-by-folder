@@ -28,7 +28,8 @@ export class CurrentUnit {
 }
 
 // What the feature injects: inside a unit a write waits, outside one it goes straight
-// to the adapter. A read inside a unit sees the unit's own writes first.
+// to the adapter. `get` inside a unit sees the unit's own writes first; `list` and the
+// export read committed data, as another request does.
 export function createUnitRepository(
   adapter: OrderRepository, current: CurrentUnit): OrderRepository {
   const putAll = async (orders: readonly SupplierOrder[]): Promise<void> => {

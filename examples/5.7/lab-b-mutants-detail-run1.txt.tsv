@@ -6,51 +6,51 @@ g5	killed	own tests	api-nest/src/data/transaction.mts	24	boolean	true	false
 g6	killed	own tests	api-nest/src/data/transaction.mts	29	statement deleted	readonly storage = new AsyncLocalStorage<Unit>();	
 g7	skipped	does not parse	api-nest/src/data/transaction.mts	29	relational	<	<=
 g8	skipped	does not parse	api-nest/src/data/transaction.mts	29	relational	>	>=
-g9	survived	other tests	api-nest/src/data/transaction.mts	40	statement deleted	readonly adapter: OrderRepository;	
-g10	survived	other tests	api-nest/src/data/transaction.mts	41	statement deleted	readonly current: CurrentUnit;	
-g11	killed	own tests	api-nest/src/data/transaction.mts	44	statement deleted	this.adapter = adapter;	
-g12	killed	own tests	api-nest/src/data/transaction.mts	45	statement deleted	this.current = current;	
-g13	skipped	does not parse	api-nest/src/data/transaction.mts	48	relational	<	<=
-g14	skipped	does not parse	api-nest/src/data/transaction.mts	48	relational	>	>=
-g15	killed	own tests	api-nest/src/data/transaction.mts	49	optional chain	?.	.
-g16	skipped	does not parse	api-nest/src/data/transaction.mts	52	relational	<	<=
-g17	skipped	does not parse	api-nest/src/data/transaction.mts	52	relational	>	>=
-g18	skipped	does not parse	api-nest/src/data/transaction.mts	56	relational	<	<=
-g19	skipped	does not parse	api-nest/src/data/transaction.mts	56	relational	>	>=
-g20	killed	own tests	api-nest/src/data/transaction.mts	58	condition	unit === undefined	false
-g21	killed	own tests	api-nest/src/data/transaction.mts	58	condition	unit === undefined	true
-g22	killed	own tests	api-nest/src/data/transaction.mts	58	equality	===	!==
-g23	killed	own tests	api-nest/src/data/transaction.mts	60	condition	!unit.open	false
-g24	killed	own tests	api-nest/src/data/transaction.mts	60	condition	!unit.open	true
-g25	killed	own tests	api-nest/src/data/transaction.mts	60	negation	!	
-g26	skipped	does not parse	api-nest/src/data/transaction.mts	64	relational	<	<=
-g27	skipped	does not parse	api-nest/src/data/transaction.mts	64	relational	>	>=
-g28	survived	other tests	api-nest/src/data/transaction.mts	75	statement deleted	readonly adapter: OrderRepository;	
-g29	survived	other tests	api-nest/src/data/transaction.mts	76	statement deleted	readonly current: CurrentUnit;	
-g30	killed	own tests	api-nest/src/data/transaction.mts	79	statement deleted	this.adapter = adapter;	
-g31	killed	own tests	api-nest/src/data/transaction.mts	80	statement deleted	this.current = current;	
-g32	killed	own tests	api-nest/src/data/transaction.mts	89	condition	unit?.open === true	false
-g33	killed	own tests	api-nest/src/data/transaction.mts	89	condition	unit?.open === true	true
-g34	killed	own tests	api-nest/src/data/transaction.mts	89	optional chain	?.	.
-g35	killed	own tests	api-nest/src/data/transaction.mts	89	equality	===	!==
-g36	killed	own tests	api-nest/src/data/transaction.mts	89	boolean	true	false
-g37	skipped	does not parse	api-nest/src/data/transaction.mts	94	relational	<	<=
-g38	skipped	does not parse	api-nest/src/data/transaction.mts	94	relational	>	>=
-g39	skipped	does not parse	api-nest/src/data/transaction.mts	94	relational	<	<=
-g40	skipped	does not parse	api-nest/src/data/transaction.mts	94	relational	>	>=
-g41	skipped	does not parse	api-nest/src/data/transaction.mts	94	relational	<	<=
-g42	skipped	does not parse	api-nest/src/data/transaction.mts	94	relational	>	>=
-g43	killed	own tests	api-nest/src/data/transaction.mts	95	condition	this.current.get()?.open === true	false
-g44	killed	own tests	api-nest/src/data/transaction.mts	95	condition	this.current.get()?.open === true	true
-g45	killed	own tests	api-nest/src/data/transaction.mts	95	optional chain	?.	.
-g46	killed	own tests	api-nest/src/data/transaction.mts	95	equality	===	!==
-g47	killed	own tests	api-nest/src/data/transaction.mts	95	boolean	true	false
-g48	killed	own tests	api-nest/src/data/transaction.mts	98	await	await 	
-g49	killed	own tests	api-nest/src/data/transaction.mts	99	statement deleted	unit.open = false;	
-g50	killed	own tests	api-nest/src/data/transaction.mts	99	boolean	false	true
-g51	killed	own tests	api-nest/src/data/transaction.mts	100	statement deleted	await this.adapter.putAll([...unit.writes.values()]);	
-g52	killed	own tests	api-nest/src/data/transaction.mts	100	await	await 	
-g53	killed	own tests	api-nest/src/data/transaction.mts	104	boolean	false	true
+g9	survived	other tests	api-nest/src/data/transaction.mts	41	statement deleted	readonly adapter: OrderRepository;	
+g10	survived	other tests	api-nest/src/data/transaction.mts	42	statement deleted	readonly current: CurrentUnit;	
+g11	killed	own tests	api-nest/src/data/transaction.mts	45	statement deleted	this.adapter = adapter;	
+g12	killed	own tests	api-nest/src/data/transaction.mts	46	statement deleted	this.current = current;	
+g13	skipped	does not parse	api-nest/src/data/transaction.mts	49	relational	<	<=
+g14	skipped	does not parse	api-nest/src/data/transaction.mts	49	relational	>	>=
+g15	killed	own tests	api-nest/src/data/transaction.mts	50	optional chain	?.	.
+g16	skipped	does not parse	api-nest/src/data/transaction.mts	53	relational	<	<=
+g17	skipped	does not parse	api-nest/src/data/transaction.mts	53	relational	>	>=
+g18	skipped	does not parse	api-nest/src/data/transaction.mts	57	relational	<	<=
+g19	skipped	does not parse	api-nest/src/data/transaction.mts	57	relational	>	>=
+g20	killed	own tests	api-nest/src/data/transaction.mts	59	condition	unit === undefined	false
+g21	killed	own tests	api-nest/src/data/transaction.mts	59	condition	unit === undefined	true
+g22	killed	own tests	api-nest/src/data/transaction.mts	59	equality	===	!==
+g23	killed	own tests	api-nest/src/data/transaction.mts	61	condition	!unit.open	false
+g24	killed	own tests	api-nest/src/data/transaction.mts	61	condition	!unit.open	true
+g25	killed	own tests	api-nest/src/data/transaction.mts	61	negation	!	
+g26	skipped	does not parse	api-nest/src/data/transaction.mts	65	relational	<	<=
+g27	skipped	does not parse	api-nest/src/data/transaction.mts	65	relational	>	>=
+g28	survived	other tests	api-nest/src/data/transaction.mts	76	statement deleted	readonly adapter: OrderRepository;	
+g29	survived	other tests	api-nest/src/data/transaction.mts	77	statement deleted	readonly current: CurrentUnit;	
+g30	killed	own tests	api-nest/src/data/transaction.mts	80	statement deleted	this.adapter = adapter;	
+g31	killed	own tests	api-nest/src/data/transaction.mts	81	statement deleted	this.current = current;	
+g32	killed	own tests	api-nest/src/data/transaction.mts	90	condition	unit?.open === true	false
+g33	killed	own tests	api-nest/src/data/transaction.mts	90	condition	unit?.open === true	true
+g34	killed	own tests	api-nest/src/data/transaction.mts	90	optional chain	?.	.
+g35	killed	own tests	api-nest/src/data/transaction.mts	90	equality	===	!==
+g36	killed	own tests	api-nest/src/data/transaction.mts	90	boolean	true	false
+g37	skipped	does not parse	api-nest/src/data/transaction.mts	95	relational	<	<=
+g38	skipped	does not parse	api-nest/src/data/transaction.mts	95	relational	>	>=
+g39	skipped	does not parse	api-nest/src/data/transaction.mts	95	relational	<	<=
+g40	skipped	does not parse	api-nest/src/data/transaction.mts	95	relational	>	>=
+g41	skipped	does not parse	api-nest/src/data/transaction.mts	95	relational	<	<=
+g42	skipped	does not parse	api-nest/src/data/transaction.mts	95	relational	>	>=
+g43	killed	own tests	api-nest/src/data/transaction.mts	96	condition	this.current.get()?.open === true	false
+g44	killed	own tests	api-nest/src/data/transaction.mts	96	condition	this.current.get()?.open === true	true
+g45	killed	own tests	api-nest/src/data/transaction.mts	96	optional chain	?.	.
+g46	killed	own tests	api-nest/src/data/transaction.mts	96	equality	===	!==
+g47	killed	own tests	api-nest/src/data/transaction.mts	96	boolean	true	false
+g48	killed	own tests	api-nest/src/data/transaction.mts	99	await	await 	
+g49	killed	own tests	api-nest/src/data/transaction.mts	100	statement deleted	unit.open = false;	
+g50	killed	own tests	api-nest/src/data/transaction.mts	100	boolean	false	true
+g51	killed	own tests	api-nest/src/data/transaction.mts	101	statement deleted	await this.adapter.putAll([...unit.writes.values()]);	
+g52	killed	own tests	api-nest/src/data/transaction.mts	101	await	await 	
+g53	killed	own tests	api-nest/src/data/transaction.mts	105	boolean	false	true
 g54	killed	own tests	api-nest/src/data/transactional.mts	13	boolean	true	false
 g55	survived	other tests	api-nest/src/data/transactional.mts	17	statement deleted	readonly manager: TransactionManager;	
 g56	survived	other tests	api-nest/src/data/transactional.mts	18	statement deleted	readonly reflector: Reflector;	
@@ -117,22 +117,22 @@ g116	killed	own tests	api-nest/src/orders/orders.service.mts	68	logical	||	&&
 g117	killed	own tests	api-nest/src/orders/orders.service.mts	68	negation	!	
 g118	skipped	does not parse	api-nest/src/orders/orders.service.mts	73	relational	<	<=
 g119	skipped	does not parse	api-nest/src/orders/orders.service.mts	73	relational	>	>=
-m1	killed	own tests	api-nest/src/data/transaction.mts	98	commit before the work	const result = await this.current.storage.run(unit, work)...	await this.adapter.putAll([...unit.writes.values()]);...
-m2	killed	own tests	api-nest/src/data/transaction.mts	99	unit stays open after the work	unit.open = false;...	await this.adapter.putAll([...unit.writes.values()]);
-m3	killed	own tests	api-nest/src/data/transaction.mts	104	unit not ended in finally	unit.open = false; // a failure, or a handler that outliv...	(deleted)
-m4	killed	own tests	api-nest/src/data/transaction.mts	95	nested run opens a second unit	if (this.current.get()?.open === true) return work();	(deleted)
-m5	killed	own tests	api-nest/src/data/transaction.mts	60	ended-unit error removed	if (!unit.open) throw new UnitEndedError();	(deleted)
-m6	killed	own tests	api-nest/src/data/transaction.mts	60	ended unit still buffers	if (!unit.open) throw new UnitEndedError();	if (!unit.open) return;
+m1	killed	own tests	api-nest/src/data/transaction.mts	99	commit before the work	const result = await this.current.storage.run(unit, work)...	await this.adapter.putAll([...unit.writes.values()]);...
+m2	killed	own tests	api-nest/src/data/transaction.mts	100	unit stays open after the work	unit.open = false;...	await this.adapter.putAll([...unit.writes.values()]);
+m3	killed	own tests	api-nest/src/data/transaction.mts	105	unit not ended in finally	unit.open = false; // a failure, or a handler that outliv...	(deleted)
+m4	killed	own tests	api-nest/src/data/transaction.mts	96	nested run opens a second unit	if (this.current.get()?.open === true) return work();	(deleted)
+m5	killed	own tests	api-nest/src/data/transaction.mts	61	ended-unit error removed	if (!unit.open) throw new UnitEndedError();	(deleted)
+m6	killed	own tests	api-nest/src/data/transaction.mts	61	ended unit still buffers	if (!unit.open) throw new UnitEndedError();	if (!unit.open) return;
 m7	killed	own tests	api-nest/src/data/transaction.mts	16	error class renamed	this.name = "UnitEndedError";	this.name = "Error";
 m8	survived	other tests	api-nest/src/data/transaction.mts	15	error message changed	the unit of work has ended: this write was not stored	ended
-m9	killed	own tests	api-nest/src/data/transaction.mts	89	afterCommit runs at once	if (unit?.open === true) unit.afterCommit.push(callback);...	callback();
-m10	killed	own tests	api-nest/src/data/transaction.mts	101	afterCommit before the commit	for (const callback of unit.afterCommit) callback(); // o...	(deleted)
-m11	killed	own tests	api-nest/src/data/transaction.mts	101	afterCommit in reverse	for (const callback of unit.afterCommit) callback();	for (const callback of [...unit.afterCommit].reverse()) c...
-m12	killed	own tests	api-nest/src/data/transaction.mts	89	afterCommit dropped	unit.afterCommit.push(callback)	void callback
-m13	killed	own tests	api-nest/src/data/transaction.mts	61	writes keyed by tenant	unit.writes.set(order.ref, order)	unit.writes.set(order.tenantId, order)
-m14	killed	own tests	api-nest/src/data/transaction.mts	49	read ignores the unit	return this.current.get()?.writes.get(ref) ?? this.adapte...	return this.adapter.get(ref);
-m15	killed	own tests	api-nest/src/data/transaction.mts	58	write outside a unit dropped	if (unit === undefined) return this.adapter.putAll(orders);	if (unit === undefined) return;
-m16	killed	own tests	api-nest/src/data/transaction.mts	65	list offset by one	return this.adapter.list(afterPosition, limit); // commit...	return this.adapter.list(afterPosition + 1, limit);
+m9	killed	own tests	api-nest/src/data/transaction.mts	90	afterCommit runs at once	if (unit?.open === true) unit.afterCommit.push(callback);...	callback();
+m10	killed	own tests	api-nest/src/data/transaction.mts	102	afterCommit before the commit	for (const callback of unit.afterCommit) callback(); // o...	(deleted)
+m11	killed	own tests	api-nest/src/data/transaction.mts	102	afterCommit in reverse	for (const callback of unit.afterCommit) callback();	for (const callback of [...unit.afterCommit].reverse()) c...
+m12	killed	own tests	api-nest/src/data/transaction.mts	90	afterCommit dropped	unit.afterCommit.push(callback)	void callback
+m13	killed	own tests	api-nest/src/data/transaction.mts	62	writes keyed by tenant	unit.writes.set(order.ref, order)	unit.writes.set(order.tenantId, order)
+m14	killed	own tests	api-nest/src/data/transaction.mts	50	read ignores the unit	return this.current.get()?.writes.get(ref) ?? this.adapte...	return this.adapter.get(ref);
+m15	killed	own tests	api-nest/src/data/transaction.mts	59	write outside a unit dropped	if (unit === undefined) return this.adapter.putAll(orders);	if (unit === undefined) return;
+m16	killed	own tests	api-nest/src/data/transaction.mts	66	list offset by one	return this.adapter.list(afterPosition, limit); // commit...	return this.adapter.list(afterPosition + 1, limit);
 m17	survived	other tests	api-nest/src/data/transaction.mts	10	manager commits through the unit repository	import { ORDER_ADAPTER } from "../tokens.mts";	import { ORDER_REPOSITORY } from "../tokens.mts";
 m18	killed	own tests	api-nest/src/data/transactional.mts	28	never transactional	if (marked !== true) return next.handle();	(deleted)
 m19	killed	own tests	api-nest/src/data/transactional.mts	28	always transactional	if (marked !== true) return next.handle();	(deleted)
@@ -152,23 +152,25 @@ m32	killed	own tests	api-nest/src/orders/orders.service.mts	45	placeMany puts in
 m33	killed	own tests	api-nest/src/orders/orders.service.mts	45	placeMany stores the first order only	for (const order of orders) await this.repository.put(ord...	for (const order of orders.slice(0, 1)) await this.reposi...
 m34	killed	own tests	api-nest/src/orders/orders.service.mts	61	cursor check removed	if (cursor.createdAtMs < 1 || at.items[0]?.order.ref !== ...	(deleted)
 m35	killed	own tests	api-nest/src/orders/orders.service.mts	36	log before the write	await this.repository.put(order);     this.transactions	this.transactions
-m36	survived	other tests	api-nest/src/orders/orders.controller.mts	43	batch route not transactional	@Post("batch")   @Transactional()	@Post("batch")
-m37	killed	own tests	api-nest/src/orders/orders.controller.mts	50	batch answers the request count	return { stored: body.orders.length };	return { stored: 1 };
-m38	survived	other tests	api-nest/src/orders/orders.controller.mts	43	batch status 200	@Post("batch")...	@Post("batch")   @Transactional()
-m39	killed	own tests	api-nest/src/orders/orders.controller.mts	55	batch 405 allows the wrong method	throw new MethodNotAllowed("POST");	throw new MethodNotAllowed("GET");
-m40	killed	own tests	api-nest/src/orders/orders.controller.mts	53	batch 405 removed	@All("batch")...	(deleted)
-m41	killed	own tests	api-nest/src/orders/orders.dto.mts	10	minimum zero	.min(1).max(100)	.min(0).max(100)
-m42	killed	own tests	api-nest/src/orders/orders.dto.mts	10	minimum two	.min(1).max(100)	.min(2).max(100)
-m43	killed	own tests	api-nest/src/orders/orders.dto.mts	10	maximum 101	.min(1).max(100)	.min(1).max(101)
-m44	killed	own tests	api-nest/src/orders/orders.dto.mts	10	maximum 99	.min(1).max(100)	.min(1).max(99)
-m45	killed	own tests	api-nest/src/orders/orders.dto.mts	10	no maximum	.min(1).max(100)	.min(1)
-m46	killed	own tests	api-nest/src/orders/orders.dto.mts	10	orders not checked by the schema	z.array(orderBody)	z.array(z.unknown())
-m47	killed	own tests	api-nest/src/data/data.module.mts	95	feature gets the raw adapter	new UnitRepository(adapter, current)	adapter
-m48	killed	own tests	api-nest/src/data/data.module.mts	98	manager not exported	exports: [ORDER_REPOSITORY, TransactionManager],	exports: [ORDER_REPOSITORY],
-m49	killed	own tests	api-nest/src/data/data.module.mts	88	current unit not provided	CurrentUnit,         TransactionManager,	TransactionManager,
-m50	killed	own tests	api-nest/src/data/data.module.mts	95	unit repository takes another unit	new UnitRepository(adapter, current)	new UnitRepository(adapter, new CurrentUnit())
-m51	killed	own tests	api-nest/src/data/data.module.mts	40	close removed	if (this.db.isOpen) this.db.close();	(deleted)
-m52	killed	own tests	api-nest/src/data/data.module.mts	66	filename ignored	new DatabaseSync(options.filename ?? ":memory:")	new DatabaseSync(":memory:")
-m53	killed	own tests	api-nest/src/data/data.module.mts	48	branch swapped	case "memory":	case "sqlite":
-m54	killed	own tests	api-nest/src/app.module.mts	49	batch body not parsed	{ path: "orders/batch", method: RequestMethod.POST },...	(deleted)
-m55	killed	own tests	api-nest/src/app.module.mts	49	batch body parsed for every method	{ path: "orders/batch", method: RequestMethod.POST }	{ path: "orders/batch", method: RequestMethod.ALL }
+m36	survived	other tests	api-nest/src/orders/orders.controller.mts	45	batch route not transactional	@Post("batch")   @Transactional()	@Post("batch")
+m37	killed	own tests	api-nest/src/orders/orders.controller.mts	52	batch answers the request count	return { stored: body.orders.length };	return { stored: 1 };
+m38	survived	other tests	api-nest/src/orders/orders.controller.mts	45	batch status 200	@Post("batch")...	@Post("batch")   @Transactional()
+m39	killed	own tests	api-nest/src/orders/orders.controller.mts	57	batch 405 allows the wrong method	throw new MethodNotAllowed("POST");	throw new MethodNotAllowed("GET");
+m40	killed	own tests	api-nest/src/orders/orders.controller.mts	55	batch 405 removed	@All("batch")...	(deleted)
+m41	killed	own tests	api-nest/src/orders/orders.dto.mts	11	minimum zero	.min(1).max(100)	.min(0).max(100)
+m42	killed	own tests	api-nest/src/orders/orders.dto.mts	11	minimum two	.min(1).max(100)	.min(2).max(100)
+m43	killed	own tests	api-nest/src/orders/orders.dto.mts	11	maximum 101	.min(1).max(100)	.min(1).max(101)
+m44	killed	own tests	api-nest/src/orders/orders.dto.mts	11	maximum 99	.min(1).max(100)	.min(1).max(99)
+m45	killed	own tests	api-nest/src/orders/orders.dto.mts	11	no maximum	.min(1).max(100)	.min(1)
+m46	killed	own tests	api-nest/src/orders/orders.dto.mts	11	orders not checked by the schema	z.array(orderBody)	z.array(z.unknown())
+m47	killed	own tests	api-nest/src/orders/orders.dto.mts	11	a repeated ref allowed	.refine((b) => new Set(b.orders.map((o) => o.ref)).size =...	;
+m48	killed	own tests	api-nest/src/orders/orders.dto.mts	12	repeated refs not compared	new Set(b.orders.map((o) => o.ref)).size === b.orders.length	true
+m49	killed	own tests	api-nest/src/data/data.module.mts	95	feature gets the raw adapter	new UnitRepository(adapter, current)	adapter
+m50	killed	own tests	api-nest/src/data/data.module.mts	98	manager not exported	exports: [ORDER_REPOSITORY, TransactionManager],	exports: [ORDER_REPOSITORY],
+m51	killed	own tests	api-nest/src/data/data.module.mts	88	current unit not provided	CurrentUnit,         TransactionManager,	TransactionManager,
+m52	killed	own tests	api-nest/src/data/data.module.mts	95	unit repository takes another unit	new UnitRepository(adapter, current)	new UnitRepository(adapter, new CurrentUnit())
+m53	killed	own tests	api-nest/src/data/data.module.mts	40	close removed	if (this.db.isOpen) this.db.close();	(deleted)
+m54	killed	own tests	api-nest/src/data/data.module.mts	66	filename ignored	new DatabaseSync(options.filename ?? ":memory:")	new DatabaseSync(":memory:")
+m55	killed	own tests	api-nest/src/data/data.module.mts	48	branch swapped	case "memory":	case "sqlite":
+m56	killed	own tests	api-nest/src/app.module.mts	49	batch body not parsed	{ path: "orders/batch", method: RequestMethod.POST },...	(deleted)
+m57	killed	own tests	api-nest/src/app.module.mts	49	batch body parsed for every method	{ path: "orders/batch", method: RequestMethod.POST }	{ path: "orders/batch", method: RequestMethod.ALL }

@@ -19,7 +19,7 @@ Held       BEGIN across an await lost B's write; one synchronous unit kept it
 Errors     errcode 2067, 275, 1299 are INVALID_INPUT 400; 1 and 5 SAVE_FAILED 500
 Fake       restart: memory 404, file and sqlite 200; the contract still passed
 ORMs       named, not run; drizzle-orm 0.45.4 has no node-sqlite export
-Labs       test:nest A 166, B 187; mutants A 7 of 156 and B 16 of 144 survived
+Labs       test:nest A 166, B 189; mutants A 7 of 156 and B 16 of 146 survived
 Exercises  six starters fail, six solutions pass; 26 of 189 mutants survived
 ```
 
@@ -31,7 +31,9 @@ Exercises  six starters fail, six solutions pass; 26 of 189 mutants survived
 ### Obligations paid
 
 The `TenantOrders` store becomes a port with three adapters (5.7.2 to 5.7.6, 5.7.11),
-and the batch route is one unit (5.7.8, 5.7.12).
+and the batch route is one unit (5.7.8, 5.7.12). The prefix of 5.6.11 is now a partition
+inside the file adapter (5.7.4), and the shared-cache leak is run (5.7.6); a log line or
+a queue message is left to Chapters 5.8 and 6.8.
 
 ### Further reading
 
@@ -119,14 +121,15 @@ twice, identical; mutants: 189 run, 163 killed, 26 survived, 5.7.14):
 
 ### Interview notes
 
-**1. Repository, DAO or active record?** In an interview I say what each owns. The port
-belongs to the feature, so the same code ran over a fake and over rows and printed the
-same lines, `PO-2: 19.00 EUR` and `PO-9: not found` (5.7.2). Follow-up, who owns it: the
-feature, not the store, so the store can change without the feature noticing. The mapper
-is the data-mapper part (5.7.7). Trade-off: an ORM's repository is owned by the ORM, and
-the feature then speaks its types. Failure mode: a synchronous interface returned a
-`Promise`, and `tsc` said `TS2739` (`clinic-output.txt`, 5.7.13), so a port is async
-from the start, even for the fake that never waits.
+**1. Repository, DAO or active record?** A DAO is one object per table whose methods
+mirror its queries; a repository speaks the domain's words and may sit over several
+tables, as `put(order)` does over `orders` and `order_lines`. The port belongs to the
+feature, so the same code ran over a fake and over rows and printed the same lines,
+`PO-2: 19.00 EUR` and `PO-9: not found` (5.7.2). Follow-up, who owns it: the feature, so
+the store can change without it noticing. The mapper is the data-mapper part (5.7.7).
+Trade-off: an ORM's repository is owned by the ORM, and the feature then speaks its
+types. Failure mode: a synchronous interface returned a `Promise`, and `tsc` said
+`TS2739` (`clinic-output.txt`, 5.7.13).
 
 **2. Port and adapter?** In one sentence: one interface, many implementations. One port,
 three adapters; `DataModule.register` answered the same 105 bytes from memory, file and
@@ -143,8 +146,7 @@ questions as the others, with no new test to write. Follow-up, a loop over nothi
 weak check passed on an adapter that lists nothing, `0 checked`, and the strong check
 returned `false`. Trade-off: per-adapter tests say more about one adapter, and cost a
 copy each. Failure mode: the SQL adapter's positions were `1 2 4`, still increasing,
-which is all the port asks (5.7.2); a contract cannot say more than its cases, and a gap
-in the cases is a gap in the proof.
+which is all the port asks (5.7.2); a gap in the cases is a gap in the proof.
 
 **4. Unit of work or database transaction?** A unit holds its writes in memory and
 stores them at the end: inside it `stored: 0` while `read own write: PO-1` (5.7.8).
@@ -189,13 +191,13 @@ into the SQL returned 3 rows where the bound value returned 0 (5.7.5), and a cac
 by `ref` served `EUR`, t-a's order, to `t-b` (quiz 5); the tenant belongs where the
 query is made.
 
-**9. Fake or mock?** A fake keeps state and passes the contract; a mock only records
-calls (5.7.6). Follow-up, what the contract proves: only its cases; `ex-latency` wrapped
-a fake and 13 checks passed, nine of them the contract. Trade-off: a fake is code to
+**9. Fake or mock?** A fake keeps state and passes the contract; a mock only records calls
+(5.7.6). Follow-up, what the contract proves: only its cases; `ex-latency` wrapped a fake
+and 13 checks passed, nine of them the lab's contract suite. Trade-off: a fake is code to
 maintain and must itself pass the suite, or it only agrees with itself. Failure mode:
 after a restart the memory adapter answered 404 where file and sqlite answered 200
-(`lab-a-demo-output.txt`, 5.7.11), so a fake hides durability, which only the file and
-SQL adapters show, and a test on it cannot show a lost write after a restart.
+(`lab-a-demo-output.txt`, 5.7.11), so a fake hides durability, which only the file and SQL
+adapters show.
 
 **10. What does a transaction held across awaits do?** It let B's write join A's open
 transaction: B read `["a1","b1"]`, and after A rolled back the rows were `[]` (5.7.8,
@@ -203,7 +205,7 @@ transaction: B read `["a1","b1"]`, and after A rolled back the rows were `[]` (5
 Trade-off: the writes wait in memory until the commit, and the unit is one step. Failure
 mode, the header: a header set before a failed commit said `/orders/PO-1` on a 500; set
 in `afterCommit` it stayed `null` (`clinic-output.txt`), so send what a client reads,
-and any event, after the commit, never before it; the fix is one synchronous unit.
+and any event, after the commit, never before it.
 
 @@evidence@@
 examples/5.7/port-feature-output.txt :: ^memory PO-2

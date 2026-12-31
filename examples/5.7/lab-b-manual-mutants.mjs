@@ -137,6 +137,11 @@ export const MUTANTS = [
   m(DTO, "maximum 99", [".min(1).max(100)", ".min(1).max(99)"]),
   m(DTO, "no maximum", [".min(1).max(100)", ".min(1)"]),
   m(DTO, "orders not checked by the schema", ["z.array(orderBody)", "z.array(z.unknown())"]),
+  m(DTO, "a repeated ref allowed",
+    ["\n  .refine((b) => new Set(b.orders.map((o) => o.ref)).size === b.orders.length,\n" +
+      '    { message: "a ref appears twice in the batch", path: ["orders"] });', ";"]),
+  m(DTO, "repeated refs not compared",
+    ["new Set(b.orders.map((o) => o.ref)).size === b.orders.length", "true"]),
   // the module and the root module
   m(DATA, "feature gets the raw adapter", ["new UnitRepository(adapter, current)", "adapter"]),
   m(DATA, "manager not exported", ["exports: [ORDER_REPOSITORY, TransactionManager],",

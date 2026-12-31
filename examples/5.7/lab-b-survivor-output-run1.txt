@@ -21,16 +21,16 @@ unmutated:
     rows: 3
   batch handler carries the transactional mark: true
 unmutated typecheck exit: 0
-== g9 transaction.mts:40 statement deleted: readonly adapter: OrderRepository; => (deleted
+== g9 transaction.mts:41 statement deleted: readonly adapter: OrderRepository; => (deleted
   typecheck exit 2: 5 error(s): error TS2339: Property 'adapter' does not exist 
   no observation differs
-== g10 transaction.mts:41 statement deleted: readonly current: CurrentUnit; => (deleted)
+== g10 transaction.mts:42 statement deleted: readonly current: CurrentUnit; => (deleted)
   typecheck exit 2: 3 error(s): error TS2339: Property 'current' does not exist 
   no observation differs
-== g28 transaction.mts:75 statement deleted: readonly adapter: OrderRepository; => (delete
+== g28 transaction.mts:76 statement deleted: readonly adapter: OrderRepository; => (delete
   typecheck exit 2: 2 error(s): error TS2339: Property 'adapter' does not exist 
   no observation differs
-== g29 transaction.mts:76 statement deleted: readonly current: CurrentUnit; => (deleted)
+== g29 transaction.mts:77 statement deleted: readonly current: CurrentUnit; => (deleted)
   typecheck exit 2: 4 error(s): error TS2339: Property 'current' does not exist 
   no observation differs
 == g55 transactional.mts:17 statement deleted: readonly manager: TransactionManager; => (d
@@ -68,10 +68,10 @@ unmutated typecheck exit: 0
   original:   and the order it wrote is stored: true
   mutant:   a run started inside an ended unit: UnitEndedError
   mutant:     and the order it wrote is stored: false
-== m36 orders.controller.mts:43 batch route not transactional: @Post("batch")   @Transacti
+== m36 orders.controller.mts:45 batch route not transactional: @Post("batch")   @Transacti
   typecheck exit 2: 1 error(s): error TS6133: 'Transactional' is declared but it
   original: batch handler carries the transactional mark: true
   mutant:   batch handler carries the transactional mark: undefined
-== m38 orders.controller.mts:43 batch status 200: @Post("batch")... => @Post("batch")   @T
+== m38 orders.controller.mts:45 batch status 200: @Post("batch")... => @Post("batch")   @T
   typecheck exit 0
   no observation differs
