@@ -1,0 +1,10 @@
+$ node examples/5.10/quiz.mts
+1 ["failed","Ctx"]
+2 {"apiKey":"[REDACTED]"}
+3 HealthIndicator false, HealthIndicatorService true
+4 0, 1, 0
+5 status code
+6 .cpuprofile
+7 0 errors reported, emitted export const n = "x";
+8 0 and 1
+9 fastify 15, hono 0
