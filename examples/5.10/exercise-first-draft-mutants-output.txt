@@ -1,0 +1,66 @@
+$ bash examples/5.10/exercises/probe-exercise-mutants.sh
+node v26.15.1
+listed 247: skipped 15 (type position: no runtime effect; does not parse)
+run 232 (120 generated, 112 hand-written):
+  killed by a check 203, killed by the type check only 2,
+  hung 0, survived 27
+  ex-split: 27 of 32 mutants killed
+  ex-ready: 27 of 27 mutants killed
+  ex-hooks: 22 of 22 mutants killed
+  ex-neutral: 15 of 15 mutants killed
+  ex-profile: 37 of 50 mutants killed
+  ex-peer: 77 of 86 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (27), grouped by reason (count, reason, then file:line, class, change):
+  27x NO REASON GIVEN
+    - profile.mts:24 number: 0 => 1
+    - profile.mts:26 relational: < => <=
+    - profile.mts:26 number: 1 => 2
+    - profile.mts:26 number: 1 => 0
+    - profile.mts:26 number: 1 => 2
+    - peers.mts:7 relational: < => <=
+    - peers.mts:7 number: 3 => 4
+    - peers.mts:8 number: 0 => 1
+    - peers.mts:8 number: 0 => 1
+    - peers.mts:19 condition: operator === ">=" => false
+    - split.mts:10 stack: const STACK = /\n\s+at /; => const STACK = /\n\s*at /;
+    - split.mts:10 stack: const STACK = /\n\s+at /; => const STACK = /\s+at /;
+    - split.mts:10 stack: const STACK = /\n\s+at /; => const STACK = /\n\s+at/;
+    - split.mts:14 values: params.filter((p) => typeof p !== "string") =>
+        params.filter((p) => p !== undefined && typeof p !== "string")
+    - split.mts:14 values: const values = params.filter((p) => typeof p !==
+        "string"); => const values = params.filter((p) => typeof p !== "string");  
+        params = [];
+    - profile.mts:13 regexp: /node_modules\/((?:@[^/]+\/)?[^/]+)\// =>
+        /node_modules\/((?:@[^/]+\/)?[^/]+)/
+    - profile.mts:13 regexp: /node_modules\/((?:@[^/]+\/)?[^/]+)\// =>
+        /node_modules\/((?:@[^/]+\/)?[^/]+)\//g
+    - profile.mts:14 order: if (match !== null) return match[1] as string;   if
+        (url.startsWith("node:")) return "node internals"; => if
+        (url.startsWith("node:")) return "node internals";   if (match !== null)
+        return match[1] as string;
+    - profile.mts:14 order: if (match !== null) return match[1] as string;   if
+        (url.startsWith("node:")) return "node internals";   return url === "" ?
+        "(native, gc, idle)" : "this program"; => if (url.startsWith("node:")) return
+        "node internals";   if (url === "") return "(native, gc, idle)";   return
+        match !== null ? (match[1] as string) : "this program";
+    - profile.mts:15 bucket: url.startsWith("node:") => url.includes("node:")
+    - profile.mts:15 bucket: url.startsWith("node:") => url.startsWith("node")
+    - profile.mts:16 bucket: url === "" ? "(native, gc, idle)" : "this program" =>
+        url.length < 2 ? "(native, gc, idle)" : "this program"
+    - profile.mts:26 sort: b[1] - a[1] || (a[0] < b[0] ? -1 : 1) => b[1] - a[1] ||
+        a[0].localeCompare(b[0])
+    - peers.mts:15 syntax: /^(\^|~|>=|<)?(\d+\.\d+\.\d+)$/ =>
+        /^(\^|~|>=|<)?(\d+\.\d+\.\d+)/
+    - peers.mts:15 syntax: /^(\^|~|>=|<)?(\d+\.\d+\.\d+)$/ =>
+        /(\^|~|>=|<)?(\d+\.\d+\.\d+)$/
+    - peers.mts:15 syntax: /^(\^|~|>=|<)?(\d+\.\d+\.\d+)$/ =>
+        /^(\^|~|>=|<|>)?(\d+\.\d+\.\d+)$/
+    - peers.mts:42 blockers: .map(([name]) => name); => .map(([name]) => name)    
+        .sort();
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

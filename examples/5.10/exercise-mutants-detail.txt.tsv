@@ -1,0 +1,247 @@
+g1	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	13	equality	===	!==
+g2	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	14	equality	!==	===
+g3	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	15	condition	strings.length >= 2	false
+g4	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	15	condition	strings.length >= 2	true
+g5	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	15	relational	>=	>
+g6	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	15	number	2	1
+g7	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	15	number	2	3
+g8	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	16	number	1	0
+g9	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	16	number	1	2
+g10	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	16	number	2	1
+g11	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	16	number	2	3
+g12	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	18	number	0	1
+g13	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	19	condition	only !== undefined && STACK.test(only)	false
+g14	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	19	condition	only !== undefined && STACK.test(only)	true
+g15	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	19	equality	!==	===
+g16	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	19	logical	&&	||
+g17	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	8	relational	<	<=
+g18	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	8	relational	>	>=
+g19	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	9	relational	<	<=
+g20	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	9	relational	>	>=
+g21	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	11	number	200	199
+g22	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	11	number	200	201
+g23	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	11	number	503	502
+g24	skipped	type position: no runtime effect	examples/5.10/solutions/ex-ready/readiness.mts	11	number	503	504
+g25	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	condition	reasons.length === 0	false
+g26	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	condition	reasons.length === 0	true
+g27	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	equality	===	!==
+g28	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	number	0	1
+g29	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	26	statement deleted	(detail["status"] === "up" ? info : error)[key] = detail;	
+g30	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	26	equality	===	!==
+g31	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	29	relational	>	>=
+g32	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	29	number	0	1
+g33	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	31	number	503	502
+g34	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	31	number	503	504
+g35	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	31	number	200	199
+g36	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	31	number	200	201
+g37	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	7	equality	===	!==
+g38	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	number	1	0
+g39	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	number	1	2
+g40	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	number	0	1
+g41	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	number	1	0
+g42	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	number	1	2
+g43	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	number	0	1
+g44	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	23	relational	>	>=
+g45	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	23	number	1	0
+g46	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	23	number	1	2
+g47	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	14	statement deleted	adapter.setHeader(response, "x-by", "neutral");	
+g48	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	statement deleted	adapter.reply(response, { error: { code: `HTTP_${status}` } }, status);	
+g49	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	14	condition	match !== null	false
+g50	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	14	condition	match !== null	true
+g51	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	14	equality	!==	===
+g52	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	14	number	1	0
+g53	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	14	number	1	2
+g54	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	15	condition	url.startsWith("node:")	false
+g55	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	15	condition	url.startsWith("node:")	true
+g56	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	16	equality	===	!==
+g57	skipped	does not parse	examples/5.10/solutions/ex-profile/profile.mts	21	relational	<	<=
+g58	skipped	does not parse	examples/5.10/solutions/ex-profile/profile.mts	21	relational	>	>=
+g59	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	24	statement deleted	total.set(name, (total.get(name) ?? 0) + (profile.timeDeltas[i] ?? 0));	
+g60	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	24	number	0	1
+g61	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	24	number	0	1
+g62	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	0
+g63	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	2
+g64	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	0
+g65	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	2
+g66	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	logical	||	&&
+g67	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	number	0	1
+g68	survived	ex-profile, exit 0	examples/5.10/solutions/ex-profile/profile.mts	26	relational	<	<=
+g69	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	number	0	1
+g70	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	0
+g71	survived	ex-profile, exit 0	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	2
+g72	survived	ex-profile, exit 0	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	0
+g73	survived	ex-profile, exit 0	examples/5.10/solutions/ex-profile/profile.mts	26	number	1	2
+g74	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	30	negation	!	
+g75	skipped	does not parse	examples/5.10/solutions/ex-profile/profile.mts	30	optional chain	?.	.
+g76	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	30	number	0	1
+g77	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	7	number	0	1
+g78	survived	ex-peer, exit 0	examples/5.10/solutions/ex-peer/peers.mts	7	relational	<	<=
+g79	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	7	number	3	2
+g80	survived	ex-peer, exit 0	examples/5.10/solutions/ex-peer/peers.mts	7	number	3	4
+g81	survived	ex-peer, exit 0	examples/5.10/solutions/ex-peer/peers.mts	8	number	0	1
+g82	survived	ex-peer, exit 0	examples/5.10/solutions/ex-peer/peers.mts	8	number	0	1
+g83	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	9	condition	difference !== 0	false
+g84	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	9	condition	difference !== 0	true
+g85	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	9	equality	!==	===
+g86	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	9	number	0	1
+g87	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	11	number	0	1
+g88	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	15	relational	>=	>
+g89	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	15	relational	<	<=
+g90	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	16	condition	match === null	false
+g91	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	16	condition	match === null	true
+g92	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	16	equality	===	!==
+g93	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	17	number	1	0
+g94	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	17	number	1	2
+g95	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	18	number	2	1
+g96	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	18	number	2	3
+g97	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	19	condition	operator === ">="	false
+g98	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	19	condition	operator === ">="	true
+g99	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	19	equality	===	!==
+g100	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	19	relational	>=	>
+g101	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	19	number	0	1
+g102	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	20	condition	operator === "<"	false
+g103	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	20	condition	operator === "<"	true
+g104	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	20	equality	===	!==
+g105	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	20	relational	<	<=
+g106	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	20	number	0	1
+g107	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	21	condition	operator === ""	false
+g108	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	21	condition	operator === ""	true
+g109	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	21	equality	===	!==
+g110	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	21	equality	===	!==
+g111	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	21	number	0	1
+g112	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	22	equality	===	!==
+g113	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	23	number	0	1
+g114	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	23	number	1	0
+g115	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	23	number	1	2
+g116	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	23	number	1	0
+g117	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	23	number	1	2
+g118	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	23	number	0	1
+g119	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	24	number	0	1
+g120	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	24	number	1	0
+g121	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	24	number	1	2
+g122	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	24	number	0	1
+g123	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	24	number	0	1
+g124	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	relational	>=	>
+g125	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	number	0	1
+g126	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	logical	&&	||
+g127	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	relational	<	<=
+g128	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	number	0	1
+g129	skipped	does not parse	examples/5.10/solutions/ex-peer/peers.mts	35	relational	<	<=
+g130	skipped	does not parse	examples/5.10/solutions/ex-peer/peers.mts	35	relational	>	>=
+g131	skipped	does not parse	examples/5.10/solutions/ex-peer/peers.mts	35	relational	<	<=
+g132	skipped	does not parse	examples/5.10/solutions/ex-peer/peers.mts	35	relational	>	>=
+g133	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	40	equality	!==	===
+g134	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	40	logical	&&	||
+g135	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	40	negation	!	
+m1	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	16	context	strings.at(-1), stack: strings.at(-2)	strings.at(0), stack: strings.at(-1)
+m2	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	16	context	strings.at(-1), stack: strings.at(-2)	strings.at(-1), stack: strings.at(0)
+m3	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	22	context	return { context: only, stack: undefined, values };	return { context: only, stack: only, values };
+m4	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	10	stack	const STACK = /\n\s+at /;	const STACK = /\n\s*at /;
+m5	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	10	stack	const STACK = /\n\s+at /;	const STACK = /\s+at /;
+m6	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	10	stack	const STACK = /\n\s+at /;	const STACK = /\n\s+at/;
+m7	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	19	stack	only !== undefined && STACK.test(only)	only !== undefined && only.includes("at ")
+m8	typed	ex-split, exit 0	examples/5.10/solutions/ex-split/split.mts	19	stack	only !== undefined && STACK.test(only)	only !== undefined && only.startsWith("Error")
+m9	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	14	values	params.filter((p) => typeof p !== "string")	params.filter((p) => typeof p === "object")
+m10	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	14	values	params.filter((p) => typeof p !== "string")	params.filter((p) => typeof p === "object" && p !== null)
+m11	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	14	values	params.filter((p) => typeof p !== "string")	params.filter((p) => p !== undefined && typeof p !== "string")
+m12	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	16	values	return { context: strings.at(-1), stack: strings.at(-2), values };	return { context: strings.at(-1), stack: strings.at(-2), values: values.reverse() };
+m13	survived	ex-split, exit 0	examples/5.10/solutions/ex-split/split.mts	14	values	const values = params.filter((p) => typeof p !== "string");	const values = params.filter((p) => typeof p !== "string");   params = [];
+m14	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	15	count	strings.length >= 2	strings.length >= 3
+m15	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	15	count	strings.length >= 2	strings.length > 2
+m16	killed	ex-split, exit 1	examples/5.10/solutions/ex-split/split.mts	13	mutate	const strings = params.filter((p): p is string => typeof p === "string");	const strings = (params as unknown[]).filter((p): p is string => typeof p === "string");   (params as unknown[]).length = 0;
+m17	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	18	copy	reasons: [...reasons], status	reasons, status
+m18	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	state	{ [key]: { state, status: "up" } }	{ [key]: { status: "up" } }
+m19	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	18	state	{ [key]: { state, reasons: [...reasons], status: "down" } }	{ [key]: { reasons: [...reasons], status: "down" } }
+m20	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	key	{ [key]: { state, status: "up" } }	{ readiness: { state, status: "up" } }
+m21	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	18	key	{ [key]: { state, reasons: [...reasons], status: "down" } }	{ readiness: { state, reasons: [...reasons], status: "down" } }
+m22	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	up	reasons.length === 0	state === "ready"
+m23	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	17	up	reasons.length === 0	reasons.length < 2
+m24	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	26	split	detail["status"] === "up" ? info : error	detail["status"] === "down" ? error : info
+m25	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	26	split	detail["status"] === "up" ? info : error	detail["status"] === "up" ? info : info
+m26	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	26	split	(detail["status"] === "up" ? info : error)[key] = detail;	info[key] = detail;       if (detail["status"] !== "up") error[key] = detail;
+m27	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	29	body	const down = Object.keys(error).length > 0;	const down = Object.keys(error).length > 1;
+m28	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	32	body	body: { status: down ? "error" : "ok", info, error },	body: { status: down ? "error" : "ok", info: error, error: info },
+m29	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	31	body	code: down ? 503 : 200,	code: 503,
+m30	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	31	body	code: down ? 503 : 200,	code: 200,
+m31	killed	ex-ready, exit 1	examples/5.10/solutions/ex-ready/readiness.mts	29	body	const down = Object.keys(error).length > 0;	const down = indicators.length > 0 && Object.keys(info).length === 0;
+m32	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	9	order	"onModuleDestroy",     `beforeApplicationShutdown ${signal}`,	`beforeApplicationShutdown ${signal}`,     "onModuleDestroy",
+m33	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	11	order	...(inFlight ? ["handler finishing"] : []),     `onApplicationShutdown ${signal}`,	`onApplicationShutdown ${signal}`,     ...(inFlight ? ["handler finishing"] : []),
+m34	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	10	order	`beforeApplicationShutdown ${signal}`,     ...(inFlight ? ["handler finishing"] : []),	...(inFlight ? ["handler finishing"] : []),     `beforeApplicationShutdown ${signal}`,
+m35	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	10	signal	`beforeApplicationShutdown ${signal}`	`beforeApplicationShutdown ${trigger}`
+m36	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	12	signal	`onApplicationShutdown ${signal}`	`onApplicationShutdown ${trigger}`
+m37	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	7	signal	trigger === "close" ? "undefined" : trigger	trigger === "close" ? "" : trigger
+m38	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	7	signal	trigger === "close" ? "undefined" : trigger	trigger === "SIGINT" ? "SIGTERM" : trigger
+m39	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	11	flight	inFlight ? ["handler finishing"] : []	["handler finishing"]
+m40	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	owners	const listeners = (owners.hooks ? 1 : 0) + (owners.coordinator ? 1 : 0);	const listeners = owners.hooks ? 1 : owners.coordinator ? 1 : 0;
+m41	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	22	owners	const listeners = (owners.hooks ? 1 : 0) + (owners.coordinator ? 1 : 0);	const listeners = (owners.hooks ? 1 : 0) + (owners.coordinator ? 2 : 0);
+m42	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	23	owners	race: listeners > 1	race: listeners > 0
+m43	killed	ex-hooks, exit 1	examples/5.10/solutions/ex-hooks/hooks.mts	23	owners	race: listeners > 1	race: owners.hooks
+m44	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	14	order	adapter.setHeader(response, "x-by", "neutral");   adapter.reply(response, { error: { code: `HTTP_${status}` } }, status);	adapter.reply(response, { error: { code: `HTTP_${status}` } }, status);   adapter.setHeader(response, "x-by", "neutral");
+m45	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	once	adapter.reply(response, { error: { code: `HTTP_${status}` } }, status);	adapter.reply(response, { error: { code: `HTTP_${status}` } }, status);   adapter.reply(response, { error: { code: `HTTP_${status}` } }, status);
+m46	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	13	once	const status = failure.getStatus();	const status = failure.getStatus();   void failure.getStatus();
+m47	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	14	once	adapter.setHeader(response, "x-by", "neutral");	adapter.setHeader(response, "x-by", "neutral");   adapter.setHeader(response, "x-by", "neutral");
+m48	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	13	touch	const status = failure.getStatus();	const status = failure.getStatus();   void (response as { status?: unknown }).status;
+m49	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	touch	adapter.reply(response, { error	adapter.reply({ ...(response as object) }, { error
+m50	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	body	code: `HTTP_${status}`	code: `HTTP_${status}`, status
+m51	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	body	{ error: { code: `HTTP_${status}` } }	{ code: `HTTP_${status}` }
+m52	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	body	code: `HTTP_${status}`	code: "CUT"
+m53	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	14	header	"x-by", "neutral"	"X-By", "neutral"
+m54	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	14	header	"x-by", "neutral"	"x-by", "express-form"
+m55	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	status	{ error: { code: `HTTP_${status}` } }, status);	{ error: { code: `HTTP_${status}` } });
+m56	killed	ex-neutral, exit 1	examples/5.10/solutions/ex-neutral/filter.mts	15	status	{ error: { code: `HTTP_${status}` } }, status);	{ error: { code: `HTTP_${status}` } }, 500);
+m57	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	13	regexp	(?:@[^/]+\/)?	(?:@[^/]+\/)??
+m58	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	13	regexp	/node_modules\/((?:@[^/]+\/)?[^/]+)\//	/node_modules\/([^/]+)\//
+m59	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	13	regexp	/node_modules\/((?:@[^/]+\/)?[^/]+)\//	/node_modules\/((?:@[^/]+\/)?[^/]+)/
+m60	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	13	regexp	/node_modules\/((?:@[^/]+\/)?[^/]+)\//	/node_modules((?:\/@[^/]+)?\/[^/]+)\//
+m61	survived	ex-profile, exit 0	examples/5.10/solutions/ex-profile/profile.mts	13	regexp	/node_modules\/((?:@[^/]+\/)?[^/]+)\//	/node_modules\/((?:@[^/]+\/)?[^/]+)\//g
+m62	survived	ex-profile, exit 0	examples/5.10/solutions/ex-profile/profile.mts	14	order	if (match !== null) return match[1] as string;   if (url.startsWith("node:")) return "node internals";	if (url.startsWith("node:")) return "node internals";   if (match !== null) return match[1] as string;
+m63	survived	ex-profile, exit 0	examples/5.10/solutions/ex-profile/profile.mts	14	order	if (match !== null) return match[1] as string;   if (url.startsWith("node:")) return "node internals";   return url === "" ? "(native, gc, idle)" : "this program";	if (url.startsWith("node:")) return "node internals";   if (url === "") return "(native, gc, idle)";   return match !== null ? (match[1] as string) : "this program";
+m64	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	15	bucket	url.startsWith("node:")	url.includes("node:")
+m65	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	15	bucket	url.startsWith("node:")	url.startsWith("node")
+m66	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	16	bucket	url === "" ? "(native, gc, idle)" : "this program"	url.length < 2 ? "(native, gc, idle)" : "this program"
+m67	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	23	bucket	urls.get(id) ?? ""	urls.get(id) ?? "node:missing"
+m68	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	23	bucket	urls.get(id) ?? ""	urls.get(id) ?? "x"
+m69	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	24	sum	(total.get(name) ?? 0) + (profile.timeDeltas[i] ?? 0)	(profile.timeDeltas[i] ?? 0)
+m70	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	24	sum	(total.get(name) ?? 0) + (profile.timeDeltas[i] ?? 0)	Math.max(total.get(name) ?? 0, profile.timeDeltas[i] ?? 0)
+m71	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	24	sum	(total.get(name) ?? 0) + (profile.timeDeltas[i] ?? 0)	(total.get(name) ?? 0) + (profile.timeDeltas[i + 1] ?? 0)
+m72	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	24	sum	(total.get(name) ?? 0) + (profile.timeDeltas[i] ?? 0)	(total.get(name) ?? 0) + 1
+m73	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	sort	b[1] - a[1] || (a[0] < b[0] ? -1 : 1)	a[1] - b[1] || (a[0] < b[0] ? -1 : 1)
+m74	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	sort	b[1] - a[1] || (a[0] < b[0] ? -1 : 1)	b[1] - a[1] || (a[0] < b[0] ? 1 : -1)
+m75	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	sort	b[1] - a[1] || (a[0] < b[0] ? -1 : 1)	b[1] - a[1]
+m76	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	26	sort	b[1] - a[1] || (a[0] < b[0] ? -1 : 1)	b[1] - a[1] || a[0].localeCompare(b[0])
+m77	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	10	culprit	const NOT_PACKAGES = ["node internals", "(native, gc, idle)", "this program"];	const NOT_PACKAGES = ["node internals", "(native, gc, idle)"];
+m78	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	10	culprit	const NOT_PACKAGES = ["node internals", "(native, gc, idle)", "this program"];	const NOT_PACKAGES = ["(native, gc, idle)", "this program"];
+m79	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	10	culprit	const NOT_PACKAGES = ["node internals", "(native, gc, idle)", "this program"];	const NOT_PACKAGES = ["node internals", "this program"];
+m80	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	30	culprit	selfTime(profile).find(([name]) => !NOT_PACKAGES.includes(name))?.[0]	selfTime(profile).at(-1)?.[0]
+m81	killed	ex-profile, exit 1	examples/5.10/solutions/ex-profile/profile.mts	30	culprit	selfTime(profile).find(([name]) => !NOT_PACKAGES.includes(name))?.[0]	selfTime(profile).find(([name]) => !NOT_PACKAGES.includes(name))?.[0] ?? "none"
+m82	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	8	compare	const difference = (a[i] ?? 0) - (b[i] ?? 0);	const difference = String(a[i] ?? 0).localeCompare(String(b[i] ?? 0));
+m83	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	7	compare	for (let i = 0; i < 3; i++) {	for (let i = 0; i < 2; i++) {
+m84	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	7	compare	for (let i = 0; i < 3; i++) {	for (let i = 1; i < 3; i++) {
+m85	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	4	compare	const parse = (version: string): number[] => version.split(".").map(Number);	const parse = (version: string): number[] => version.split(".").map(Number).slice(0, 2);
+m86	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	19	operator	if (operator === ">=") return compare(version, base) >= 0;	if (operator === ">=") return compare(version, base) > 0;
+m87	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	20	operator	if (operator === "<") return compare(version, base) < 0;	if (operator === "<") return compare(version, base) <= 0;
+m88	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	21	operator	if (operator === "") return compare(version, base) === 0;	if (operator === "") return compare(version, base) >= 0;
+m89	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	21	operator	if (operator === "") return compare(version, base) === 0;	if (operator === "") return compare(version, upperOf(base)) < 0;
+m90	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	23	upper	[base[0] as number, (base[1] as number) + 1, 0]	[base[0] as number, (base[1] as number) + 1, 1]
+m91	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	24	upper	[(base[0] as number) + 1, 0, 0]	[(base[0] as number) + 1, 0, 1]
+m92	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	24	upper	[(base[0] as number) + 1, 0, 0]	[(base[0] as number) + 2, 0, 0]
+m93	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	upper	compare(version, base) >= 0 && compare(version, upper) < 0	compare(version, base) >= 0 && compare(version, upper) <= 0
+m94	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	upper	compare(version, base) >= 0 && compare(version, upper) < 0	compare(version, upper) < 0
+m95	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	upper	compare(version, base) >= 0 && compare(version, upper) < 0	compare(version, base) >= 0
+m96	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	25	upper	compare(version, base) >= 0 && compare(version, upper) < 0	compare(version, base) > 0 && compare(version, upper) < 0
+m97	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	22	tilde	operator === "~"	operator === "^"
+m98	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	31	range	alternative.trim().split(/\s+/).every((comparator) => accepts(comparator, wanted))	alternative.trim().split(/\s+/).some((comparator) => accepts(comparator, wanted))
+m99	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	30	range	range.split("||").some((alternative) =>	range.split("||").every((alternative) =>
+m100	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	30	range	range.split("||").some((alternative) =>	range.split("||").slice(0, 1).some((alternative) =>
+m101	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	31	range	alternative.trim().split(/\s+/)	alternative.trim().split(/\s+/).slice(0, 1)
+m102	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	31	range	alternative.trim().split(/\s+/)	alternative.split(/\s+/)
+m103	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	16	syntax	if (match === null) throw new RangeError(`not a comparator: ${comparator}`);	if (match === null) return false;
+m104	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	15	syntax	/^(\^|~|>=|<)?(\d+\.\d+\.\d+)$/	/^(\^|~|>=|<)?(\d+\.\d+\.\d+)/
+m105	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	15	syntax	/^(\^|~|>=|<)?(\d+\.\d+\.\d+)$/	/(\^|~|>=|<)?(\d+\.\d+\.\d+)$/
+m106	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	15	syntax	/^(\^|~|>=|<)?(\d+\.\d+\.\d+)$/	/^(\^|~|>=|<|>)?(\d+\.\d+\.\d+)$/
+m107	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	40	blockers	version !== undefined && !satisfies(range, version)	version === undefined || !satisfies(range, version)
+m108	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	40	blockers	version !== undefined && !satisfies(range, version)	!satisfies(range, version ?? "0.0.0")
+m109	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	40	blockers	version !== undefined && !satisfies(range, version)	version !== undefined && satisfies(range, version)
+m110	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	37	blockers	Object.entries(peers)	Object.entries(installed)
+m111	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	42	blockers	.map(([name]) => name);	.map(([name]) => name)     .sort();
+m112	killed	ex-peer, exit 1	examples/5.10/solutions/ex-peer/peers.mts	42	blockers	.map(([name]) => name);	.map(([name]) => name)     .slice(0, 1);

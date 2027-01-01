@@ -1,0 +1,7 @@
+# file, line, class, from, to, reason (TAB-separated; * = any)
+profile.mts	26	*	*	*	Equivalent on Node 26: the comparator never sees two equal names (they are keys of one Map), and the sort places a result of 0 and a positive one alike, so `<=`, `-2`, `2` and `0` for `1` order the same; 300 seeded random profiles with ties give the same lines.
+peers.mts	7	*	*	*	Equivalent: `compare` reads three parts and every version and base of the exercise has three, so a fourth read is `0` against `0`; 300 seeded random versions give the same lines.
+peers.mts	8	*	*	*	Equivalent for a version of three parts, the only kind the exercise names: `?? 0` is reached only by a shorter one. With versions of one to three parts the lines differ (control).
+split.mts	14	values	*	*	Equivalent: it reassigns the local parameter after both filters have run, so the caller's array and the result are as before; 300 seeded random calls give the same lines.
+profile.mts	13	regexp	*	*	Equivalent: the regular expression literal is a new object on each call, so the `g` flag starts each search at index 0; 300 seeded random profiles give the same lines.
+profile.mts	14	order	*	*	Unreachable by the urls a profile holds: the two orders differ only for a url that starts with `node:` and holds `node_modules/<x>/`, which Node does not produce and the exercise does not define; 300 seeded random profiles without such a url give the same lines, and with one they differ (control).

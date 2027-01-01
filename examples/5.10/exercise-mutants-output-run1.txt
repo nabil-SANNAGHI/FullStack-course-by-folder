@@ -1,0 +1,62 @@
+$ bash examples/5.10/exercises/probe-exercise-mutants.sh
+node v26.15.1
+listed 247: skipped 15 (type position: no runtime effect; does not parse)
+run 232 (120 generated, 112 hand-written):
+  killed by a check 219, killed by the type check only 1,
+  hung 0, survived 12
+  ex-split: 31 of 32 mutants killed
+  ex-ready: 27 of 27 mutants killed
+  ex-hooks: 22 of 22 mutants killed
+  ex-neutral: 15 of 15 mutants killed
+  ex-profile: 43 of 50 mutants killed
+  ex-peer: 82 of 86 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (12), grouped by reason (count, reason, then file:line, class, change):
+  4x Equivalent on Node 26: the comparator never sees two equal names (they are keys
+      of one Map), and the sort places a result of 0 and a positive one alike, so `<=`,
+      `-2`, `2` and `0` for `1` order the same; 300 seeded random profiles with ties give
+      the same lines.
+    - profile.mts:26 relational: < => <=
+    - profile.mts:26 number: 1 => 2
+    - profile.mts:26 number: 1 => 0
+    - profile.mts:26 number: 1 => 2
+  2x Equivalent: `compare` reads three parts and every version and base of the
+      exercise has three, so a fourth read is `0` against `0`; 300 seeded random versions
+      give the same lines.
+    - peers.mts:7 relational: < => <=
+    - peers.mts:7 number: 3 => 4
+  2x Equivalent for a version of three parts, the only kind the exercise names: `?? 0`
+      is reached only by a shorter one. With versions of one to three parts the lines
+      differ (control).
+    - peers.mts:8 number: 0 => 1
+    - peers.mts:8 number: 0 => 1
+  1x Equivalent: it reassigns the local parameter after both filters have run, so the
+      caller's array and the result are as before; 300 seeded random calls give the same
+      lines.
+    - split.mts:14 values: const values = params.filter((p) => typeof p !==
+        "string"); => const values = params.filter((p) => typeof p !== "string");  
+        params = [];
+  1x Equivalent: the regular expression literal is a new object on each call, so the
+      `g` flag starts each search at index 0; 300 seeded random profiles give the same
+      lines.
+    - profile.mts:13 regexp: /node_modules\/((?:@[^/]+\/)?[^/]+)\// =>
+        /node_modules\/((?:@[^/]+\/)?[^/]+)\//g
+  2x Unreachable by the urls a profile holds: the two orders differ only for a url
+      that starts with `node:` and holds `node_modules/<x>/`, which Node does not produce
+      and the exercise does not define; 300 seeded random profiles without such a url give
+      the same lines, and with one they differ (control).
+    - profile.mts:14 order: if (match !== null) return match[1] as string;   if
+        (url.startsWith("node:")) return "node internals"; => if
+        (url.startsWith("node:")) return "node internals";   if (match !== null)
+        return match[1] as string;
+    - profile.mts:14 order: if (match !== null) return match[1] as string;   if
+        (url.startsWith("node:")) return "node internals";   return url === "" ?
+        "(native, gc, idle)" : "this program"; => if (url.startsWith("node:")) return
+        "node internals";   if (url === "") return "(native, gc, idle)";   return
+        match !== null ? (match[1] as string) : "this program";
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137
