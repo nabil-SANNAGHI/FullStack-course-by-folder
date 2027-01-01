@@ -1,0 +1,7 @@
+node:http: server CPU 38 us/request, client throughput 8749/s
+express: server CPU 67 us/request, client throughput 9965/s
+fastify: server CPU 46 us/request, client throughput 10094/s
+nest+express: server CPU 74 us/request, client throughput 11265/s
+nest+express+pipeline: server CPU 100 us/request, client throughput 9340/s
+nest+fastify: server CPU 55 us/request, client throughput 11098/s
+nest+fastify+pipeline: server CPU 73 us/request, client throughput 11357/s

@@ -29,7 +29,21 @@ const span = (xs) => {
 // `both("<base>-samples")` (the saved sample file and its -run1 twin) with a regex
 // whose first group is the number. Example (a future section):
 //   stopMs: grab(both("signal-samples"), /^stop (\d+) ms/),
-const ranges = {};
+const cost = (name) => grab(both("request-cost-samples"),
+  new RegExp(`^${name.replace(/[+]/g, "\\$&")}: server CPU (\\d+) us/request`));
+const client = (name) => grab(both("request-cost-samples"),
+  new RegExp(`^${name.replace(/[+]/g, "\\$&")}: .* client throughput (\\d+)/s`));
+const ranges = {
+  cpuHttp: cost("node:http"),
+  cpuExpress: cost("express"),
+  cpuFastify: cost("fastify"),
+  cpuNestExpress: cost("nest+express"),
+  cpuNestExpressPipe: cost("nest+express+pipeline"),
+  cpuNestFastify: cost("nest+fastify"),
+  cpuNestFastifyPipe: cost("nest+fastify+pipeline"),
+  tpHttp: client("node:http"),
+  tpNestFastifyPipe: client("nest+fastify+pipeline"),
+};
 
 export function fill(text) {
   return text.replace(/\{\{(\w+)(:to)?\}\}/g, (_, name, to) => {

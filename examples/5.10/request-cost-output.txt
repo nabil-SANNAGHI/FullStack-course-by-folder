@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.10/request-cost.mts
+pipeline: 2 guards, 3 interceptors, 1 pipe
+node:http: 200 {"id":"42"}; 3000 requests, 0 failed, shape ok
+express: 200 {"id":"42"}; 3000 requests, 0 failed, shape ok
+fastify: 200 {"id":"42"}; 3000 requests, 0 failed, shape ok
+nest+express: 200 {"id":"42"}; 3000 requests, 0 failed, shape ok
+nest+express+pipeline: 200 {"id":"42"}; 3000 requests, 0 failed, shape ok
+nest+fastify: 200 {"id":"42"}; 3000 requests, 0 failed, shape ok
+nest+fastify+pipeline: 200 {"id":"42"}; 3000 requests, 0 failed, shape ok
