@@ -33,6 +33,10 @@ const cost = (name) => grab(both("request-cost-samples"),
   new RegExp(`^${name.replace(/[+]/g, "\\$&")}: server CPU (\\d+) us/request`));
 const client = (name) => grab(both("request-cost-samples"),
   new RegExp(`^${name.replace(/[+]/g, "\\$&")}: .* client throughput (\\d+)/s`));
+const startup = (re) => grab(both("startup-cost-samples"), re).map(Math.round);
+const boot = (n) => startup(new RegExp(`^boot ${n} providers: ([\\d.]+) ms`));
+const imported = (name) => startup(new RegExp(`^import ${name}: ([\\d.]+) ms`));
+const shareOf = (name) => startup(new RegExp(`^profile shares %: .*${name} (\\d+)`));
 const ranges = {
   cpuHttp: cost("node:http"),
   cpuExpress: cost("express"),
@@ -43,6 +47,15 @@ const ranges = {
   cpuNestFastifyPipe: cost("nest+fastify+pipeline"),
   tpHttp: client("node:http"),
   tpNestFastifyPipe: client("nest+fastify+pipeline"),
+  boot10: boot(10),
+  boot100: boot(100),
+  boot1000: boot(1000),
+  boot3000: boot(3000),
+  importExpress: imported("express"),
+  importFastify: imported("fastify"),
+  shareInternals: shareOf("node internals"),
+  shareCore: shareOf("@nestjs/core"),
+  shareCommon: shareOf("@nestjs/common"),
 };
 
 export function fill(text) {

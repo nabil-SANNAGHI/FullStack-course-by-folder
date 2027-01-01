@@ -1,0 +1,20 @@
+$ node scripts/run-nest-example.mjs examples/5.10/startup-cost.mts
+== 1. boot time against the number of providers
+10 providers: built 10, last value 10, ok
+100 providers: built 100, last value 100, ok
+1000 providers: built 1000, last value 1000, ok
+3000 providers: built 3000, last value 3000, ok
+boot time divided by providers falls as the count grows: true
+== 2. loading the packages (after @nestjs/core and common)
+express: imported ok
+fastify: imported ok
+@nestjs/platform-express: imported ok
+@nestjs/platform-fastify: imported ok
+@nestjs/terminus: imported ok
+== 3. what if the boot is a preview
+preview: built 0 of 1000
+== 4. one --cpu-prof of a 1000-provider boot, self time by package
+profile written: true
+packages in the profile: @nestjs/core, @nestjs/common
+node internals lead the packages: true
+@nestjs/core is a minority: true
