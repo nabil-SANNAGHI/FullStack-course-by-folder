@@ -1,0 +1,59 @@
+$ node scripts/run-nest-example.mjs examples/5.10/shutdown.mts
+== 1. enableShutdownHooks alone: the order
+  SIGTERM listeners: 1
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+== 2. a request in flight
+  SIGTERM listeners: 1
+  handler started
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  handler finishing
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+  (client got 200 done)
+== 3. useProcessExit
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  onApplicationShutdown SIGTERM
+  exit code=0 signal=null
+== 4. a destroy hook that throws
+  onModuleDestroy
+  error: destroy failed
+  beforeApplicationShutdown SIGTERM
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+== 5. a hook that never resolves, then a second SIGTERM
+  signals seen 1
+  onModuleDestroy
+  held
+  signals seen 2
+  exit code=null signal=SIGKILL
+  (the parent ended it: Nest ignored the second SIGTERM)
+== 6. the coordinator alone
+  SIGTERM listeners: 1
+  coordinator: step not ready
+  coordinator: step drain
+  coordinator: step nest
+  onModuleDestroy
+  beforeApplicationShutdown undefined
+  onApplicationShutdown undefined
+  exit code=0 signal=null
+== 7. the coordinator, a step that never ends, a second SIGTERM
+  coordinator: step not ready
+  coordinator: second signal, exit now
+  exit code=1 signal=null
+== 8. two owners
+  SIGTERM listeners: 2
+  Nest ran its hooks with the signal: true
+  the coordinator ran its steps: true
+  ended by itself, code 0 or 1: true
+== 9. two owners, a step that never ends
+  coordinator: step not ready
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  onApplicationShutdown SIGTERM
+  coordinator: second signal, exit now
+  exit code=1 signal=null
