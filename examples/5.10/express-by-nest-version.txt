@@ -1,0 +1,5 @@
+$ grep express (plan-probes/10-upgrade-output.txt, npm view, read 2027-01-01)
+platform-express@11.2.16
+  express 5.2.1
+platform-express@12.8.0
+  express 5.3.0

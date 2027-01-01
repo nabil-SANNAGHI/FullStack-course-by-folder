@@ -1,0 +1,22 @@
+$ node scripts/run-nest-example.mjs examples/5.10/upgrade.mts
+== what the installed Nest says
+@nestjs/core 12.8.0: type module
+express under the adapter: 5.3.0
+== companions: does the peer range accept this Nest?
+@nestjs/terminus: peers "^11.0.0 || ^12.0.0", accepts 12.8.0: yes
+acme-legacy-plugin (made up): peers "^11.0.0", accepts 12.8.0: NO
+== the TypeScript pin
+typescript 6.0.3: both accept
+typescript 7.1.2: refused by the Nest CLI 12.1.0, typescript-eslint 8.79.0
+== @deprecated in the installed typings
+6 deprecated declarations
+  common: ParseArrayOptions
+  common: message?
+  core: attachRootInquirer
+  core: getAllFilteredMethodNames
+  core: getRootInquirer
+  core: scanFromPrototype
+== a team's own deprecation, under Node's switches
+flag [none]: exit 0; stdout: warning event: DEP_ACME | after
+flag [--no-deprecation]: exit 0; stdout: after
+flag [--throw-deprecation]: exit 1; stdout: nothing
