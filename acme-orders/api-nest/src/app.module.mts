@@ -17,6 +17,8 @@ import { JobsModule } from "./jobs/jobs.module.mts";
 import type { JobsOptions } from "./jobs/jobs.module.mts";
 import { OrdersModule } from "./orders/orders.module.mts";
 import { PipelineModule } from "./pipeline/pipeline.module.mts";
+import { QuotesModule } from "./quote/quote.modules.mts";
+import type { QuotesOptions } from "./quote/quote.modules.mts";
 import { StartupLog } from "./startup/startup-log.service.mts";
 import { StoreModule } from "./store/store.module.mts";
 import type { ExportLines } from "./store/store.module.mts";
@@ -31,6 +33,7 @@ export interface AppOptions {
   readonly adapter?: AdapterName; // where orders live; "file" by default (Section 5.7.3)
   readonly sqliteFile?: string; // adapter "sqlite": a path, or ":memory:"
   readonly jobs?: JobsOptions; // given: a queue, a lock and a schedule (Chapter 5.8)
+  readonly quotes?: QuotesOptions; // given: clients of the quote and audit services
 }
 
 @Module({})
@@ -42,8 +45,8 @@ export class AppModule implements NestModule {
   }
 
   // Middleware runs before the guards (Section 5.5.2). The request id and context see
-  // every path, even an unknown one; the body is read for POST /orders, the batch and
-  // POST /imports.
+  // every path, even an unknown one; the body is read for POST /orders, the batch,
+  // POST /imports and POST /quotes.
   configure(consumer: MiddlewareConsumer): void {
     consumer.apply(requestContext()).forRoutes("{*splat}");
     consumer
@@ -52,12 +55,13 @@ export class AppModule implements NestModule {
         { path: "orders", method: RequestMethod.POST },
         { path: "orders/batch", method: RequestMethod.POST },
         { path: "imports", method: RequestMethod.POST },
+        { path: "quotes", method: RequestMethod.POST },
       );
   }
 
   static register(options: AppOptions): DynamicModule {
     const { env, logger, store, exportLines, bodyLimit = 1_048_576 } = options;
-    const { adapter = "file", sqliteFile, jobs } = options;
+    const { adapter = "file", sqliteFile, jobs, quotes } = options;
     return {
       module: AppModule,
       imports: [
@@ -68,6 +72,8 @@ export class AppModule implements NestModule {
         OrdersModule,
         // without the option there is no queue and no schedule: the 5.7 app, unchanged
         ...(jobs === undefined ? [] : [JobsModule.register(jobs)]),
+        // without the option the app calls no other process: the 5.8 app, unchanged
+        ...(quotes === undefined ? [] : [QuotesModule.register(quotes)]),
         HealthModule,
         PipelineModule,
       ],

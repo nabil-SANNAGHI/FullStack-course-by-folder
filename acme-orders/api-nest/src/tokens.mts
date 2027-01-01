@@ -21,3 +21,8 @@ export const ORDER_ADAPTER = Symbol("ORDER_ADAPTER");
 export const JOB_QUEUE = Symbol("JOB_QUEUE");
 export const JOB_LOCK = Symbol("JOB_LOCK");
 export const EXPORT_DIR = Symbol("EXPORT_DIR");
+// The clients of the quote and audit services, and how long a quote may take
+// (Chapter 5.9).
+export const QUOTE_CLIENT = Symbol("QUOTE_CLIENT");
+export const AUDIT_CLIENT = Symbol("AUDIT_CLIENT");
+export const QUOTE_DEADLINE_MS = Symbol("QUOTE_DEADLINE_MS");

@@ -1,0 +1,83 @@
+$ bash examples/5.9/probe-lab-a-survivors.sh
+unmutated:
+  open, no meta at all: {"code":"INVALID_INPUT","message":"the message carries no tenant"}
+  open, no request id: none
+  quote with an extra key: same quote
+  failed parses with an issue: issue,issue,issue,issue,issue
+  audit rows (request ids): req-7,none
+  publisher in a request: {"tenant":"t-acme","requestId":"req-1"}
+  publisher outside a request: TenantNotResolvedError: no tenant was resolved for
+  sent outside a request: 0
+  console lines from the service: none
+  quote answered, then close() with the client connected: 6000
+  audit log reachable from the service: true
+  localhost resolves to an IPv4 address first: true
+  quote through the default host: 200
+unmutated typecheck exit: 0
+== g117 audit.handler.mts:14 statement deleted: readonly log: AuditLog; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'log' does not exist on t
+  no observation differs
+== g118 audit.handler.mts:15 statement deleted: readonly tenants: TenantContext; => (delet
+  typecheck exit 2: 3 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g127 audit.handler.mts:27 optional chain: ?. => .
+  typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
+  no observation differs
+== g128 order-audit.publisher.mts:17 statement deleted: readonly client: ClientProxy; => (
+  typecheck exit 2: 2 error(s): error TS2339: Property 'client' does not exist o
+  no observation differs
+== g129 order-audit.publisher.mts:18 statement deleted: readonly tenants: TenantContext; =
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g130 order-audit.publisher.mts:19 statement deleted: readonly logger: Logger; => (delet
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g22 envelope.mts:41 optional chain: ?. => .
+  typecheck exit 2: 2 error(s): error TS18048: 'meta' is possibly 'undefined'.
+  no observation differs
+== g30 quote-client.mts:20 statement deleted: readonly client: ClientProxy; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'client' does not exist o
+  no observation differs
+== g31 quote-client.mts:21 statement deleted: readonly tenants: TenantContext; => (deleted
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g32 quote-client.mts:22 statement deleted: readonly deadlineMs: number; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'deadlineMs' does not exi
+  no observation differs
+== g55 quote.handler.mts:16 statement deleted: readonly service: QuoteService; => (deleted
+  typecheck exit 2: 2 error(s): error TS2339: Property 'service' does not exist 
+  no observation differs
+== g56 quote.handler.mts:17 statement deleted: readonly tenants: TenantContext; => (delete
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g69 quote.handler.mts:31 optional chain: ?. => .
+  typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
+  no observation differs
+== g84 quote.service.mts:24 statement deleted: readonly pricer: Pricer; => (deleted)
+  typecheck exit 2: 3 error(s): error TS6196: 'Pricer' is declared but never use
+  no observation differs
+== g85 quotes.controller.mts:12 statement deleted: readonly quotes: QuoteClient; => (delet
+  typecheck exit 2: 2 error(s): error TS2551: Property 'quotes' does not exist o
+  no observation differs
+== g97 service.mts:36 boolean: false => true
+  typecheck exit 0
+  no observation differs
+== g98 service.mts:38 boolean: false => true
+  typecheck exit 2: 1 error(s): error TS2322: Type 'true' is not assignable to t
+  original: console lines from the service: none
+  mutant:   console lines from the service: some
+== m29 quote.handler.mts:35 unparsed payload used: this.service.price(parsed.data) => this
+  typecheck exit 0
+  no observation differs
+== m65 audit.handler.mts:27 default request id: getContext()?.requestId ?? "none" => getCo
+  typecheck exit 0
+  no observation differs
+== m68 service.mts:36 graceful default: gracefulShutdown: options.gracefulShutdown ?? fals
+  typecheck exit 0
+  no observation differs
+== m72 quote.modules.mts:29 default host: host: a.host ?? "127.0.0.1" => host: a.host ?? "
+  typecheck exit 0
+  no observation differs
+== m78 quote.modules.mts:56 export removed: exports: [AuditLog], => (deleted)
+  typecheck exit 0
+  no observation differs

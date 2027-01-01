@@ -1,0 +1,13 @@
+$ node examples/5.9/lab-a-demo.mjs
+== the service is up
+  POST /quotes              200 total 6000 SAVE5
+  POST /quotes, no lines    400 INVALID_ORDER
+  POST /orders              201
+  audit rows                [{"tenant":"t-acme","requestId":"demo-1","ref":"PO-1"}]
+== the service process is stopped
+  POST /quotes              503 {"error":{"code":"SUPPLIER_UNAVAILABLE"}}
+  POST /orders              201
+  audit event not sent      PO-2
+exit: 0
+after: 000 000 (000: nothing listens)
+demo processes left: 0

@@ -1,6 +1,6 @@
 # Progress
 
-Next: Section 5.9.11 Guided lab A
+Next: Section 5.9.12 Guided lab B
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-31 | 5.9.11 Guided lab A: the quote service, the envelope and the audit consumer | book/05-express-nestjs/5.9.11-lab-quote-service.md (generated), acme-orders/{README.md,package.json,package-lock.json,api-nest/{src/quote,src/audit,src/tokens.mts,src/app.module.mts,test/{quote-helpers,quote-handler,quote-client,quote-service,quote-api,audit}}}, examples/5.9/{templates/5.9.11-lab-quote-service.md,chapter-state/before-lab-a-*,mutate.mjs,mutants-report.mjs,lab-a-manual-mutants.mjs,probe-lab-a*.sh,lab-a-*.mjs,lab-a-*-output*.txt,lab-a-mutant-reasons.tsv}, examples/5.8/templates/5.8.12-lab-imports-mutants.md (excerpt retargeted), course/{decisions (D397-D402),glossary,progress}.md | Node v26.15.1, Nest 12.8.0. `@nestjs/microservices` 12.8.0 added as an exact devDependency (lock file +56 lines). `test:nest` 246 to 287 (41 new, none skipped); `npm test` 669; typecheck 0; server 287 and api-express 76 unchanged. 10 idle and 10 loaded repeats all 287 pass; demo twice identical. Mutants: 221 generated, 42 skipped, 179 run: 124 killed by own tests, 33 hung (0 reach the 300 s limit), 22 survived (16 fail `tsc`, 6 defaults with probe reasons), two runs identical; first draft (277 tests) had 54 survivors. One killed mutant (`app.module.mts:76`) leaves 29 temp folders, cause untraced. 366 prose words (target 380). Next: 5.9.12 |
 | 2026-12-31 | 5.9.10 Testing a microservice, and when not to split | book/05-express-nestjs/5.9.10-testing-and-when-not-to-split.md (generated), examples/5.9/{templates/5.9.10-testing-and-when-not-to-split.md,testing.mts,probe-testing.sh,testing-output(-run1).txt}, course/{decisions (D396),glossary,progress}.md | Node v26.15.1, Nest 12.8.0. One Nest example (self-contained, no `acme-orders` import, no `nest.build` exclude; port 0, nothing printed of a port, no clock, two runs identical): level 1 `{"total":42}`, level 2 with `overrideProvider` (`n + 1000` gives 1021), sockets 1 then 0 after `api.close()`, a second listener on the held port `EADDRINUSE`, level 3 fake client (`{"total":7}` and `INVALID_INPUT`). 328 prose words (target 360, ceiling 389). Next: 5.9.11 |
 | 2026-12-31 | 5.9.9 Redis and the other transports | book/05-express-nestjs/5.9.09-redis-and-other-transports.md (generated), examples/5.9/{templates/5.9.09-redis-and-other-transports.md,redis-transport.mts,probe-redis.sh,redis-transport-output(-run1).txt}, course/{decisions (D395),glossary,progress}.md | Node v26.15.1, Nest 12.8.0, ioredis 6.2.0, redis-server found in the container (no install). New run (not the plan stage's) against a throwaway redis-server on a free port, stopped by pid, two runs identical, nothing printed of a port, pid or id, no clock (gates on handlers and on a spy subscriber): the early event lost and the late one handled by A, the spy's channels (`order.created`, `quote`, `quote.reply`), `send` to one service, two services both handle one request (caller got one reply), no service gives `TimeoutError` by the caller's `timeout(30)`. Kafka, MQTT, AMQP, NATS, gRPC named only ("recalled, verify at"). 326 prose words incl. generated line, headings and version box (target 360, ceiling 389). Next: 5.9.10 |
 | 2026-12-31 | 5.9.8 The hybrid application | book/05-express-nestjs/5.9.08-hybrid-application.md (generated), examples/5.9/{templates/5.9.08-hybrid-application.md,hybrid.mts,probe-hybrid.sh,hybrid-output(-run1).txt}, course/{decisions (D394),glossary,progress}.md | Node v26.15.1, Nest 12.8.0. One Nest example (port 0, nothing printed of a port, two runs identical, self-contained, no `nest.build` exclude): a cut `BearerGuard` as global guard; default: guard ran in `http` only, message unguarded; `inheritAppConfig: true`: guard ran in `rpc`, `TypeError`, caller `Internal server error`; guard with `getType()` check: message passes; TCP port refused after `app.close()`. 308 prose words (target 330). |
@@ -963,7 +964,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 | 5.6 | Configuration, Request Context & Multi-Tenancy in NestJS | complete |
 | 5.7 | Data Access in NestJS | complete |
 | 5.8 | Background Jobs, Scheduling & Queues | complete |
-| 5.9 | Microservices & Transports | planned |
+| 5.9 | Microservices & Transports | in progress |
 | 5.10 | NestJS in Production: Observability, Performance & Upgrades | not started |
 
 ### Part 06 — Databases, Caching & Data Modeling

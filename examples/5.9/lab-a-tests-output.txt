@@ -1,0 +1,53 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && for f in quote-handler quote-client quote-service \
+    quote-api audit; do node --test api-nest/dist/api-nest/test/$f.test.mjs; done
+✔ a quote: subtotal, promotion and shipping from the core pricer
+✔ free shipping from the threshold
+✔ a bad payload is an RpcException with a stable code and Zod's text
+✔ a message with no tenant is refused before any work
+✔ the handler runs in the sender's tenant and request id
+✔ ping answers pong
+✔ the schema's limits are the contract's
+✔ the promotion and free shipping start exactly at their thresholds
+✔ SAVE5 runs from the epoch up to, not including, 4_000_000_000_000
+✔ a RangeError from the pricer is INVALID_INPUT; another error is not
+✔ open runs the work in the sender's tenant box and request context
+ℹ tests 11
+✔ the call carries the tenant in an envelope
+✔ a call with no tenant is refused before it is sent
+✔ an INVALID_INPUT answer is an AppError INVALID_INPUT, not retryable
+✔ a refused and a closed connection are retryable outages
+✔ no answer within the deadline is SUPPLIER_UNAVAILABLE, retryable
+✔ an unplanned error is not hidden as an outage
+✔ a thrown string or null is not mangled into something else
+ℹ tests 7
+✔ a quote over the wire
+✔ ping is the readiness check
+✔ an invalid payload comes back as a coded error
+✔ a message with no tenant is refused
+✔ a pattern nobody handles is an error the caller sees
+✔ an event is not answered: the row appears after emit
+✔ many events from two tenants at once keep their own tenant
+✔ an event with no tenant records nothing; the service goes on
+✔ the service listens on the loopback address only
+ℹ tests 9
+✔ a quote through the API
+✔ the request id of the HTTP request reaches the service's log
+✔ twenty quotes from two tenants at once all answer
+✔ a body the edge refuses never reaches the service
+✔ no token is a 401 and no call to the service
+✔ other methods on /quotes are 405
+✔ a service that is down is a 503 SUPPLIER_UNAVAILABLE
+✔ a slow service is a 503 at the deadline, and nobody waits
+✔ a body the edge refuses is never sent to the service
+✔ the quote and audit clients keep their own addresses
+ℹ tests 10
+✔ a stored order reaches the audit service with its context
+✔ two tenants storing at once: each row has its own tenant
+✔ an audit service that is down: the order stands, the loss is logged
+✔ an event with no tenant sends nothing and is not swallowed
+ℹ tests 4
