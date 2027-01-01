@@ -1,0 +1,13 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 293
+ℹ pass 293
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && node --test api-nest/dist/api-nest/test/hybrid.test.mjs
+✔ one process: the API over HTTP, the quote service over TCP
+✔ by default the HTTP pipeline does not apply to a message
+✔ inheritAppConfig: the HTTP guard runs on a message and fails
+✔ closing the app closes both doors
+✔ a message held in the service does not hold the HTTP door
+✔ the HTTP door reads the rows the TCP door recorded
+ℹ tests 6

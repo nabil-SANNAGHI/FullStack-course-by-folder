@@ -1,0 +1,52 @@
+$ node --test --test-force-exit --test-timeout=20000 \
+    api-nest/dist/api-nest/test/{quote-client,quote-api}.test.mjs
+original:
+  ✔ a quote through the API
+  ✔ the request id of the HTTP request reaches the service's log
+  ✔ twenty quotes from two tenants at once all answer
+  ✔ a body the edge refuses never reaches the service
+  ✔ no token is a 401 and no call to the service
+  ✔ other methods on /quotes are 405
+  ✔ a service that is down is a 503 SUPPLIER_UNAVAILABLE
+  ✔ a slow service is a 503 at the deadline, and nobody waits
+  ✔ a body the edge refuses is never sent to the service
+  ✔ the quote and audit clients keep their own addresses
+  ✔ the call carries the tenant in an envelope
+  ✔ a call with no tenant is refused before it is sent
+  ✔ an INVALID_INPUT answer is an AppError INVALID_INPUT, not retryable
+  ✔ a refused and a closed connection are retryable outages
+  ✔ no answer within the deadline is SUPPLIER_UNAVAILABLE, retryable
+  ✔ an unplanned error is not hidden as an outage
+  ✔ a thrown string or null is not mangled into something else
+  ℹ tests 17
+  ℹ pass 17
+  ℹ fail 0
+  ℹ cancelled 0
+  exit code: 0
+mutant m12 (.pipe(timeout(this.deadlineMs)) => .pipe()):
+  ✔ a quote through the API
+  ✔ the request id of the HTTP request reaches the service's log
+  ✔ twenty quotes from two tenants at once all answer
+  ✔ a body the edge refuses never reaches the service
+  ✔ no token is a 401 and no call to the service
+  ✔ other methods on /quotes are 405
+  ✔ a service that is down is a 503 SUPPLIER_UNAVAILABLE
+  ✔ a slow service is a 503 at the deadline, and nobody waits
+  ✔ a body the edge refuses is never sent to the service
+  ✔ the quote and audit clients keep their own addresses
+  ✔ the call carries the tenant in an envelope
+  ✔ a call with no tenant is refused before it is sent
+  ✔ an INVALID_INPUT answer is an AppError INVALID_INPUT, not retryable
+  ✔ a refused and a closed connection are retryable outages
+  ✖ no answer within the deadline is SUPPLIER_UNAVAILABLE, retryable
+  ✔ an unplanned error is not hidden as an outage
+  ✔ a thrown string or null is not mangled into something else
+  ℹ tests 17
+  ℹ pass 16
+  ℹ fail 0
+  ℹ cancelled 1
+  ✖ failing tests:
+    'test timed out after 20000ms'
+  exit code: 1
+processes left in the scratch copy: 0
+live file unchanged: yes
