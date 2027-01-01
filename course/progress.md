@@ -1,6 +1,6 @@
 # Progress
 
-Next: Section 5.9.16 Key
+Next: Review Chapter 5.9
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2026-12-31 | 5.9.16 Summary and key | book/05-express-nestjs/5.9.16-summary-answer-key.md (generated), examples/5.9/key-template.md, course/{decisions (D417),progress}.md | Key, 1,283 prose words (target 1,400, hard stop 1,450): summary table, checklist, further reading (saved probe lines), quiz answers from quiz-output.txt, six solutions with their saved checks, ten interview notes with grep/sed evidence. No glossary row. Chapter 5.9 prose 5,848 words. |
 | 2026-12-31 | 5.9.15 Interview (10) and quiz (9) | book/05-express-nestjs/5.9.15-interview-quiz.md (generated), examples/5.9/{quiz.mts,probe-quiz.sh,quiz-output.txt (+ -run1 twin),templates/5.9.15-interview-quiz.md}, course/{decisions (D415-D416),progress}.md | Node v26. One Nest program (run-nest-example; TCP on port 0, a gate, no clock, no port printed), run twice, identical: 1 `[]`, 2 `string`, 3 `Internal server error`, 4 `INVALID_INPUT`, 5 `nothing`, 6 `rpc`, 7 `EADDRINUSE`, 8 `3 tries, 3 side effects`, 9 `ECONNREFUSED`. Ten interview questions with follow-ups cite sections; answers go to 5.9.16 (`quiz-output.txt` is the Key's evidence). Glossary: 0 rows. 255 prose words (target 250, ceiling 270). Next: 5.9.16 |
 | 2026-12-31 | 5.9.14 Exercises | book/05-express-nestjs/5.9.14-exercises.md (generated), examples/5.9/{templates/5.9.14-exercises.md,exercises/,solutions/,exercise-*-output*.txt,exercise-mutants-detail*.txt*,exercise-first-draft-mutants-*,exercises-*output*.txt}, course/{decisions (D412-D414),glossary,progress}.md | Node v26.15.1. 135 prose words (target 130, ceiling 140). Six exercises (`ex-ready`, `ex-version`, `ex-retry`, `ex-codes`, `ex-dedupe`, `ex-deadline`), self-contained plain TypeScript run by Node as it is (no build, no acme-orders import, no `tsconfig.nest.build.json` change); each starter fails, each solution passes, two `run-all.sh` runs identical; `repeat.sh` 10 of 10 idle and under load. Mutants: 227 candidates, 36 skipped, 191 run, two identical runs: 182 killed by a check, 6 by the type check only, 0 hung, 3 survived, all equivalent (probe 300 sequences, three controls differ). No port, pid, date or duration printed; no clock wait. Deviations: D412-D414. Next: 5.9.15 |
 | 2026-12-31 | 5.9.13 Common mistakes and debugging clinic | book/05-express-nestjs/5.9.13-common-mistakes.md (generated), examples/5.9/{templates/5.9.13-common-mistakes.md,clinic.mts,probe-clinic.sh,clinic-output.txt,clinic-output-run1.txt}, course/{decisions (D410-D411),glossary,progress}.md | Node v26.15.1, Nest 12.8.0. 229 prose words (target 230, ceiling 248). Six cases a to f in one Nest program `clinic.mts` (no Redis, no `acme-orders` import, so no `tsconfig.nest.build.json` change); two runs identical; no port, pid or duration printed; no sleep. Deviations: D410, D411. Next: 5.9.14 |
@@ -968,7 +969,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 | 5.6 | Configuration, Request Context & Multi-Tenancy in NestJS | complete |
 | 5.7 | Data Access in NestJS | complete |
 | 5.8 | Background Jobs, Scheduling & Queues | complete |
-| 5.9 | Microservices & Transports | in progress |
+| 5.9 | Microservices & Transports | complete |
 | 5.10 | NestJS in Production: Observability, Performance & Upgrades | not started |
 
 ### Part 06 — Databases, Caching & Data Modeling
