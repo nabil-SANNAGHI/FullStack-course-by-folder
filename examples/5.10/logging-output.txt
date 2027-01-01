@@ -1,0 +1,26 @@
+$ node scripts/run-nest-example.mjs examples/5.10/logging.mts
+== 1. what a LoggerService receives
+log ["created",{"id":1},"Ctx"]
+error ["failed","STACK","Ctx"]
+error ["failed","Ctx"]
+warn ["from an instance","Local"]
+== 2. bufferLogs
+bufferLogs false, useLogger true: recorder 3, default logger 2
+bufferLogs true, useLogger true: recorder 5, default logger 0
+bufferLogs true, useLogger false: recorder 0, default logger 5
+== 3. the adapter, at info and at debug
+level info: 2 rows
+{"level":"info","msg":"stored","context":"Shop","params":[{"apiKey":"[redacted]"}]}
+{"level":"error","msg":"failed","context":"Shop","stack":"Error: no\n    at pay (o:1:1)"}
+level debug: 7 rows
+{"level":"debug","context":"NestFactory"}
+{"level":"debug","context":"InstanceLoader"}
+{"level":"debug","context":"RoutesResolver"}
+{"level":"debug","context":"RouterExplorer"}
+{"level":"debug","context":"NestApplication"}
+{"level":"info","msg":"stored","context":"Shop","params":[{"apiKey":"[redacted]"}]}
+{"level":"error","msg":"failed","context":"Shop","stack":"Error: no\n    at pay (o:1:1)"}
+== 4. a first draft of the adapter
+{"msg":"failed","context":"Error: no\n    at pay (o:1:1)"}
+== 5. ConsoleLogger v12 with json: true
+{"level":"log","message":"made","context":"Acme","params":{"apiKey":"[REDACTED]"}}
