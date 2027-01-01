@@ -1,0 +1,50 @@
+$ bash examples/5.9/exercises/probe-exercise-mutants.sh
+node v26.15.1
+listed 227: skipped 36 (does not parse; type position: no runtime effect)
+run 191 (116 generated, 75 hand-written):
+  killed by a check 165, killed by the type check only 6,
+  hung 6, survived 14
+  ex-ready: 12 of 13 mutants killed
+  ex-version: 30 of 33 mutants killed
+  ex-retry: 40 of 42 mutants killed
+  ex-codes: 37 of 40 mutants killed
+  ex-dedupe: 30 of 33 mutants killed
+  ex-deadline: 28 of 30 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): exit 124 x 6;
+  137 would mean the -k kill was needed
+  hung: retrying.mts:22 number: 1 => 2
+  hung: retrying.mts:22 number: 1 => 0
+  hung: retrying.mts:26 condition: !retryable(error) || attempt === attempts => false
+  hung: retrying.mts:26 logical: || => &&
+  hung: retrying.mts:26 last: !retryable(error) || attempt === attempts =>
+      !retryable(error)
+  hung: retrying.mts:26 last: !retryable(error) || attempt === attempts =>
+      !retryable(error) || attempt === attempts - 1
+survivors (14), grouped by reason (count, reason, then file:line, class, change):
+  14x NO REASON GIVEN
+    - envelope.mts:8 statement deleted: this.name = "CodedError"; => (deleted)
+    - retrying.mts:27 await: await  => (deleted)
+    - translate.mts:8 statement deleted: override name = "AppError"; => (deleted)
+    - translate.mts:11 boolean: false => true
+    - consumer.mts:12 relational: < => <=
+    - consumer.mts:12 number: 1 => 2
+    - deadline.mts:8 statement deleted: this.name = "CodedError"; => (deleted)
+    - deadline.mts:29 number: 0 => 1
+    - readiness.mts:19 text: error.message.includes("ECONNREFUSED") =>
+        error.message.includes("REFUSED")
+    - envelope.mts:30 loose: meta["v"] === undefined ? VERSION : meta["v"] => "v" in
+        meta ? meta["v"] : VERSION
+    - envelope.mts:29 meta: isObject(message["meta"]) ? message["meta"] : {} =>
+        (message["meta"] ?? {}) as Record<string, unknown>
+    - retrying.mts:26 last: !retryable(error) || attempt === attempts =>
+        !retryable(error) || attempt >= attempts
+    - translate.mts:30 lookup: typeof wire?.code === "string" ? TABLE.get(wire.code)
+        : undefined => TABLE.get(String(wire?.code))
+    - consumer.mts:25 bound: if (seen.size > maxSeen)
+        seen.delete(seen.values().next().value as string); => while (seen.size >
+        maxSeen) seen.delete(seen.values().next().value as string);
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

@@ -1,0 +1,22 @@
+$ bash examples/5.9/exercises/probe-exercise-survivors.sh
+node v26.15.1
+--- envelope.mts:29, a meta that is not an object
+meta read as it is, null and undefined made {}: 300 sequences, same lines as the solution
+--- retrying.mts:26, the last attempt
+>= instead of ===, attempts 1 to 6: 300 sequences, same lines as the solution
+--- consumer.mts:25, the oldest id forgotten
+while instead of if, maxSeen 1 to 3, runs held: 300 sequences, same lines as the solution
+--- controls: a real bug must be told apart by the same driver
+control, >= in the bound: DIFFERENT, the first pair of lines:
+  < 2: d handled; c handled; d duplicate; b duplicate; c duplicate; e handled; b failed
+  > 2: d handled; c handled; d duplicate; b duplicate; c handled; e failed; b handled
+  lines that differ: 264
+control, one attempt too few: DIFFERENT, the first pair of lines:
+  < 3: try 1; wait 3; try 2; threw f
+  > 3: try 1; threw r
+  lines that differ: 38
+control, an empty tenant accepted: DIFFERENT, the first pair of lines:
+  < 40: threw NO_TENANT
+  > 40: opened {"tenant":"","requestId":"none","payload":1}
+  lines that differ: 1
+real tree unchanged: file hashes of exercises and solutions

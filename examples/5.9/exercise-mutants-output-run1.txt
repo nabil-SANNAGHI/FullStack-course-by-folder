@@ -1,0 +1,35 @@
+$ bash examples/5.9/exercises/probe-exercise-mutants.sh
+node v26.15.1
+listed 227: skipped 36 (does not parse; type position: no runtime effect)
+run 191 (116 generated, 75 hand-written):
+  killed by a check 182, killed by the type check only 6,
+  hung 0, survived 3
+  ex-ready: 13 of 13 mutants killed
+  ex-version: 32 of 33 mutants killed
+  ex-retry: 41 of 42 mutants killed
+  ex-codes: 40 of 40 mutants killed
+  ex-dedupe: 32 of 33 mutants killed
+  ex-deadline: 30 of 30 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (3), grouped by reason (count, reason, then file:line, class, change):
+  1x Equivalent: a string or a number has no `v`, `tenant` or `requestId` property, so
+      a meta that is not an object reads as an empty one; 300 seeded random messages give
+      the same lines.
+    - envelope.mts:29 meta: isObject(message["meta"]) ? message["meta"] : {} =>
+        (message["meta"] ?? {}) as Record<string, unknown>
+  1x Equivalent: `attempt` starts at 1 and grows by 1 up to `attempts`, so `>=` and
+      `===` are the same test; 300 seeded random runs give the same lines.
+    - retrying.mts:26 last: !retryable(error) || attempt === attempts =>
+        !retryable(error) || attempt >= attempts
+  1x Equivalent: each consume adds one id and removes one at once when the set is over
+      `maxSeen`, so it is never two over and `while` runs as often as `if`; 300 seeded
+      random runs with held handlers give the same lines.
+    - consumer.mts:25 bound: if (seen.size > maxSeen)
+        seen.delete(seen.values().next().value as string); => while (seen.size >
+        maxSeen) seen.delete(seen.values().next().value as string);
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

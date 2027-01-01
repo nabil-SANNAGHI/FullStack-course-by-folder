@@ -1,0 +1,227 @@
+g1 skipped (does not parse) readiness.mts:9 relational: < => <=
+g2 skipped (does not parse) readiness.mts:9 relational: > => >=
+g3 skipped (does not parse) readiness.mts:10 relational: < => <=
+g4 skipped (does not parse) readiness.mts:10 relational: > => >=
+g5 skipped (does not parse) readiness.mts:11 relational: < => <=
+g6 skipped (does not parse) readiness.mts:11 relational: > => >=
+g7 killed (ex-ready, exit 1) readiness.mts:13 await: await  => 
+g8 killed (ex-ready, exit 1) readiness.mts:17 equality: === => !==
+g9 killed (ex-ready, exit 1) readiness.mts:19 condition: error instanceof Error && error.message.includes("ECONNREFUSED") => false
+g10 killed (ex-ready, exit 1) readiness.mts:19 condition: error instanceof Error && error.message.includes("ECONNREFUSED") => true
+g11 killed (ex-ready, exit 1) readiness.mts:19 logical: && => ||
+g12 typed (ex-version, exit 0) envelope.mts:5 statement deleted: readonly code: string; => 
+g13 killed (ex-version, exit 1) envelope.mts:7 statement deleted: super(message); => 
+g14 killed (ex-version, exit 1) envelope.mts:8 statement deleted: this.name = "CodedError"; => 
+g15 killed (ex-version, exit 1) envelope.mts:9 statement deleted: this.code = code; => 
+g16 skipped (does not parse) envelope.mts:19 relational: < => <=
+g17 skipped (does not parse) envelope.mts:19 relational: > => >=
+g18 killed (ex-version, exit 1) envelope.mts:20 equality: === => !==
+g19 killed (ex-version, exit 1) envelope.mts:20 logical: && => ||
+g20 killed (ex-version, exit 1) envelope.mts:20 equality: !== => ===
+g21 killed (ex-version, exit 1) envelope.mts:23 number: 1 => 0
+g22 killed (ex-version, exit 1) envelope.mts:23 number: 1 => 2
+g23 killed (ex-version, exit 1) envelope.mts:26 condition: !isObject(message) => false
+g24 killed (ex-version, exit 1) envelope.mts:26 condition: !isObject(message) => true
+g25 killed (ex-version, exit 1) envelope.mts:26 negation: ! => 
+g26 killed (ex-version, exit 1) envelope.mts:30 equality: === => !==
+g27 killed (ex-version, exit 1) envelope.mts:31 condition: version !== VERSION => false
+g28 killed (ex-version, exit 1) envelope.mts:31 condition: version !== VERSION => true
+g29 killed (ex-version, exit 1) envelope.mts:31 equality: !== => ===
+g30 killed (ex-version, exit 1) envelope.mts:36 condition: typeof tenant !== "string" || tenant === "" => false
+g31 killed (ex-version, exit 1) envelope.mts:36 condition: typeof tenant !== "string" || tenant === "" => true
+g32 killed (ex-version, exit 1) envelope.mts:36 equality: !== => ===
+g33 killed (ex-version, exit 1) envelope.mts:36 logical: || => &&
+g34 killed (ex-version, exit 1) envelope.mts:36 equality: === => !==
+g35 killed (ex-version, exit 1) envelope.mts:39 equality: === => !==
+g36 skipped (type position: no runtime effect) retrying.mts:7 relational: < => <=
+g37 skipped (type position: no runtime effect) retrying.mts:7 relational: > => >=
+g38 killed (ex-retry, exit 1) retrying.mts:11 equality: === => !==
+g39 killed (ex-retry, exit 1) retrying.mts:11 logical: && => ||
+g40 killed (ex-retry, exit 1) retrying.mts:11 equality: !== => ===
+g41 killed (ex-retry, exit 1) retrying.mts:12 logical: && => ||
+g42 killed (ex-retry, exit 1) retrying.mts:12 equality: === => !==
+g43 killed (ex-retry, exit 1) retrying.mts:12 boolean: true => false
+g44 skipped (does not parse) retrying.mts:14 relational: < => <=
+g45 skipped (does not parse) retrying.mts:14 relational: > => >=
+g46 skipped (does not parse) retrying.mts:15 relational: < => <=
+g47 skipped (does not parse) retrying.mts:15 relational: > => >=
+g48 skipped (does not parse) retrying.mts:17 relational: < => <=
+g49 skipped (does not parse) retrying.mts:17 relational: > => >=
+g50 killed (ex-retry, exit 1) retrying.mts:19 condition: !Number.isSafeInteger(attempts) || attempts < 1 => false
+g51 killed (ex-retry, exit 1) retrying.mts:19 condition: !Number.isSafeInteger(attempts) || attempts < 1 => true
+g52 killed (ex-retry, exit 1) retrying.mts:19 negation: ! => 
+g53 killed (ex-retry, exit 1) retrying.mts:19 logical: || => &&
+g54 killed (ex-retry, exit 1) retrying.mts:19 relational: < => <=
+g55 killed (ex-retry, exit 1) retrying.mts:19 number: 1 => 0
+g56 killed (ex-retry, exit 1) retrying.mts:19 number: 1 => 2
+g57 killed (ex-retry, exit 1) retrying.mts:22 number: 1 => 0
+g58 killed (ex-retry, exit 1) retrying.mts:22 number: 1 => 2
+g59 killed (ex-retry, exit 1) retrying.mts:22 number: 1 => 0
+g60 killed (ex-retry, exit 1) retrying.mts:22 number: 1 => 2
+g61 killed (ex-retry, exit 1) retrying.mts:24 await: await  => 
+g62 killed (ex-retry, exit 1) retrying.mts:26 condition: !retryable(error) || attempt === attempts => false
+g63 killed (ex-retry, exit 1) retrying.mts:26 condition: !retryable(error) || attempt === attempts => true
+g64 killed (ex-retry, exit 1) retrying.mts:26 negation: ! => 
+g65 killed (ex-retry, exit 1) retrying.mts:26 logical: || => &&
+g66 killed (ex-retry, exit 1) retrying.mts:26 equality: === => !==
+g67 killed (ex-retry, exit 1) retrying.mts:27 statement deleted: await wait(baseDelayMs * 2 ** (attempt - 1)); => 
+g68 killed (ex-retry, exit 1) retrying.mts:27 await: await  => 
+g69 killed (ex-retry, exit 1) retrying.mts:27 number: 2 => 1
+g70 killed (ex-retry, exit 1) retrying.mts:27 number: 2 => 3
+g71 killed (ex-retry, exit 1) retrying.mts:27 number: 1 => 0
+g72 killed (ex-retry, exit 1) retrying.mts:27 number: 1 => 2
+g73 killed (ex-codes, exit 1) translate.mts:8 statement deleted: override name = "AppError"; => 
+g74 typed (ex-codes, exit 0) translate.mts:9 statement deleted: readonly code: Code; => 
+g75 typed (ex-codes, exit 0) translate.mts:10 statement deleted: readonly retryable: boolean; => 
+g76 killed (ex-codes, exit 1) translate.mts:11 boolean: false => true
+g77 killed (ex-codes, exit 1) translate.mts:12 statement deleted: super(message); => 
+g78 killed (ex-codes, exit 1) translate.mts:13 statement deleted: this.code = code; => 
+g79 killed (ex-codes, exit 1) translate.mts:14 statement deleted: this.retryable = retryable; => 
+g80 skipped (does not parse) translate.mts:20 relational: < => <=
+g81 skipped (does not parse) translate.mts:20 relational: > => >=
+g82 killed (ex-codes, exit 1) translate.mts:21 boolean: false => true
+g83 killed (ex-codes, exit 1) translate.mts:22 boolean: false => true
+g84 killed (ex-codes, exit 1) translate.mts:23 boolean: false => true
+g85 killed (ex-codes, exit 1) translate.mts:24 boolean: true => false
+g86 killed (ex-codes, exit 1) translate.mts:28 condition: error instanceof AppError => false
+g87 killed (ex-codes, exit 1) translate.mts:28 condition: error instanceof AppError => true
+g88 killed (ex-codes, exit 1) translate.mts:30 optional chain: ?. => .
+g89 killed (ex-codes, exit 1) translate.mts:30 equality: === => !==
+g90 killed (ex-codes, exit 1) translate.mts:31 condition: entry !== undefined => false
+g91 killed (ex-codes, exit 1) translate.mts:31 condition: entry !== undefined => true
+g92 killed (ex-codes, exit 1) translate.mts:31 equality: !== => ===
+g93 typed (ex-codes, exit 0) translate.mts:32 optional chain: ?. => .
+g94 killed (ex-codes, exit 1) translate.mts:32 equality: === => !==
+g95 killed (ex-codes, exit 1) translate.mts:35 condition: error instanceof Error && error.message.includes("ECONNREFUSED") => false
+g96 killed (ex-codes, exit 1) translate.mts:35 condition: error instanceof Error && error.message.includes("ECONNREFUSED") => true
+g97 killed (ex-codes, exit 1) translate.mts:35 logical: && => ||
+g98 killed (ex-codes, exit 1) translate.mts:36 boolean: true => false
+g99 skipped (does not parse) consumer.mts:7 relational: < => <=
+g100 skipped (does not parse) consumer.mts:7 relational: > => >=
+g101 skipped (does not parse) consumer.mts:8 relational: < => <=
+g102 skipped (does not parse) consumer.mts:8 relational: > => >=
+g103 skipped (does not parse) consumer.mts:10 relational: < => <=
+g104 skipped (does not parse) consumer.mts:10 relational: > => >=
+g105 killed (ex-dedupe, exit 1) consumer.mts:12 condition: !Number.isSafeInteger(maxSeen) || maxSeen < 1 => false
+g106 killed (ex-dedupe, exit 1) consumer.mts:12 condition: !Number.isSafeInteger(maxSeen) || maxSeen < 1 => true
+g107 killed (ex-dedupe, exit 1) consumer.mts:12 negation: ! => 
+g108 killed (ex-dedupe, exit 1) consumer.mts:12 logical: || => &&
+g109 killed (ex-dedupe, exit 1) consumer.mts:12 relational: < => <=
+g110 killed (ex-dedupe, exit 1) consumer.mts:12 number: 1 => 0
+g111 killed (ex-dedupe, exit 1) consumer.mts:12 number: 1 => 2
+g112 skipped (does not parse) consumer.mts:16 relational: < => <=
+g113 skipped (does not parse) consumer.mts:16 relational: > => >=
+g114 killed (ex-dedupe, exit 1) consumer.mts:20 condition: typeof id !== "string" || id === "" => false
+g115 killed (ex-dedupe, exit 1) consumer.mts:20 condition: typeof id !== "string" || id === "" => true
+g116 killed (ex-dedupe, exit 1) consumer.mts:20 equality: !== => ===
+g117 killed (ex-dedupe, exit 1) consumer.mts:20 logical: || => &&
+g118 killed (ex-dedupe, exit 1) consumer.mts:20 equality: === => !==
+g119 killed (ex-dedupe, exit 1) consumer.mts:23 condition: seen.has(id) => false
+g120 killed (ex-dedupe, exit 13) consumer.mts:23 condition: seen.has(id) => true
+g121 killed (ex-dedupe, exit 1) consumer.mts:25 condition: seen.size > maxSeen => false
+g122 killed (ex-dedupe, exit 1) consumer.mts:25 condition: seen.size > maxSeen => true
+g123 killed (ex-dedupe, exit 1) consumer.mts:25 relational: > => >=
+g124 killed (ex-dedupe, exit 13) consumer.mts:27 statement deleted: await handle(event); => 
+g125 killed (ex-dedupe, exit 1) consumer.mts:27 await: await  => 
+g126 typed (ex-deadline, exit 0) deadline.mts:5 statement deleted: readonly code: string; => 
+g127 killed (ex-deadline, exit 1) deadline.mts:7 statement deleted: super(message); => 
+g128 killed (ex-deadline, exit 1) deadline.mts:8 statement deleted: this.name = "CodedError"; => 
+g129 killed (ex-deadline, exit 1) deadline.mts:9 statement deleted: this.code = code; => 
+g130 skipped (type position: no runtime effect) deadline.mts:13 relational: < => <=
+g131 skipped (type position: no runtime effect) deadline.mts:13 relational: > => >=
+g132 skipped (does not parse) deadline.mts:18 relational: < => <=
+g133 skipped (does not parse) deadline.mts:18 relational: > => >=
+g134 skipped (does not parse) deadline.mts:19 relational: < => <=
+g135 skipped (does not parse) deadline.mts:19 relational: > => >=
+g136 skipped (does not parse) deadline.mts:21 relational: < => <=
+g137 skipped (does not parse) deadline.mts:21 relational: > => >=
+g138 skipped (does not parse) deadline.mts:21 relational: < => <=
+g139 skipped (does not parse) deadline.mts:21 relational: > => >=
+g140 killed (ex-deadline, exit 1) deadline.mts:23 optional chain: ?. => .
+g141 killed (ex-deadline, exit 1) deadline.mts:24 condition: expiresAt === undefined => false
+g142 killed (ex-deadline, exit 1) deadline.mts:24 condition: expiresAt === undefined => true
+g143 killed (ex-deadline, exit 1) deadline.mts:24 equality: === => !==
+g144 killed (ex-deadline, exit 1) deadline.mts:25 condition: typeof expiresAt !== "number" || !Number.isFinite(expiresAt) => false
+g145 killed (ex-deadline, exit 1) deadline.mts:25 condition: typeof expiresAt !== "number" || !Number.isFinite(expiresAt) => true
+g146 killed (ex-deadline, exit 1) deadline.mts:25 equality: !== => ===
+g147 killed (ex-deadline, exit 1) deadline.mts:25 logical: || => &&
+g148 killed (ex-deadline, exit 1) deadline.mts:25 negation: ! => 
+g149 killed (ex-deadline, exit 1) deadline.mts:29 condition: remaining <= 0 => false
+g150 killed (ex-deadline, exit 1) deadline.mts:29 condition: remaining <= 0 => true
+g151 killed (ex-deadline, exit 1) deadline.mts:29 relational: <= => <
+g152 killed (ex-deadline, exit 1) deadline.mts:29 number: 0 => 1
+m1 killed (ex-ready, exit 1) readiness.mts:14 order: ping().then(() => "answered" as const),       expired.then(() => "expired" as const), => expired.then(() => "expired" as const),       ping().then(() => "answered" as const),
+m2 killed (ex-ready, exit 1) readiness.mts:17 order: first === "answered" ? "up" : "down: timeout" => first === "answered" ? "down: timeout" : "up"
+m3 killed (ex-ready, exit 1) readiness.mts:19 text: error.message.includes("ECONNREFUSED") => error.message.includes("REFUSED")
+m4 killed (ex-ready, exit 1) readiness.mts:19 type: error instanceof Error && error.message => error.message
+m5 killed (ex-ready, exit 1) readiness.mts:22 rethrow: throw error; // anything else is a bug: the caller sees it => return "down: timeout";
+m6 killed (ex-ready, exit 1) readiness.mts:22 rethrow: throw error; // anything else is a bug: the caller sees it => throw new Error("not ready");
+m7 killed (ex-ready, exit 1) readiness.mts:14 handled: ping().then(() => "answered" as const), => ping().then(() => "answered" as const, () => "expired" as const),
+m8 killed (ex-ready, exit 1) readiness.mts:14 calls: ping().then(() => "answered" as const), => (ping(), ping()).then(() => "answered" as const),
+m9 killed (ex-version, exit 1) envelope.mts:30 order: const version = meta["v"] === undefined ? VERSION : meta["v"];   if (version !== VERSION) {     // the sender's value is not echoed: it is the sender's text     throw new CodedError("UNSUPPORTED_VERSION", `envelope version ${VERSION} only`);   } => (deleted)
+m10 killed (ex-version, exit 1) envelope.mts:30 loose: meta["v"] === undefined ? VERSION : meta["v"] => meta["v"] ?? VERSION
+m11 killed (ex-version, exit 1) envelope.mts:31 loose: version !== VERSION => version != VERSION
+m12 killed (ex-version, exit 1) envelope.mts:30 loose: meta["v"] === undefined ? VERSION : meta["v"] => "v" in meta ? meta["v"] : VERSION
+m13 killed (ex-version, exit 1) envelope.mts:33 echo: envelope version ${VERSION} only => envelope version ${String(version)} refused
+m14 killed (ex-version, exit 1) envelope.mts:36 tenant: typeof tenant !== "string" || tenant === "" => typeof tenant !== "string"
+m15 killed (ex-version, exit 1) envelope.mts:36 tenant: typeof tenant !== "string" || tenant === "" => tenant === undefined || tenant === ""
+m16 killed (ex-version, exit 1) envelope.mts:39 request id: typeof meta["requestId"] === "string" ? meta["requestId"] : "none" => String(meta["requestId"] ?? "none")
+m17 killed (ex-version, exit 1) envelope.mts:29 meta: isObject(message["meta"]) ? message["meta"] : {} => message["meta"] as Record<string, unknown>
+m18 survived (ex-version, exit 0) envelope.mts:29 meta: isObject(message["meta"]) ? message["meta"] : {} => (message["meta"] ?? {}) as Record<string, unknown>
+m19 killed (ex-version, exit 1) envelope.mts:26 input: if (!isObject(message)) { => if (message === null || message === undefined) {
+m20 killed (ex-retry, exit 1) retrying.mts:24 await: return await send(attempt); => return send(attempt);
+m21 killed (ex-retry, exit 1) retrying.mts:27 growth: baseDelayMs * 2 ** (attempt - 1) => baseDelayMs * attempt
+m22 killed (ex-retry, exit 1) retrying.mts:27 growth: baseDelayMs * 2 ** (attempt - 1) => baseDelayMs * 2 ** attempt
+m23 killed (ex-retry, exit 1) retrying.mts:27 growth: baseDelayMs * 2 ** (attempt - 1) => baseDelayMs
+m24 killed (ex-retry, exit 1) retrying.mts:26 last: !retryable(error) || attempt === attempts => !retryable(error)
+m25 survived (ex-retry, exit 0) retrying.mts:26 last: !retryable(error) || attempt === attempts => !retryable(error) || attempt >= attempts
+m26 killed (ex-retry, exit 1) retrying.mts:26 last: !retryable(error) || attempt === attempts => !retryable(error) || attempt === attempts - 1
+m27 killed (ex-retry, exit 1) retrying.mts:12 retryable: (error as { retryable?: unknown }).retryable === true => (error as { retryable?: unknown }).retryable !== false
+m28 killed (ex-retry, exit 1) retrying.mts:12 retryable: (error as { retryable?: unknown }).retryable === true => Boolean((error as { retryable?: unknown }).retryable)
+m29 killed (ex-retry, exit 1) retrying.mts:11 retryable: typeof error === "object" && error !== null   && => typeof error === "object"   &&
+m30 killed (ex-retry, exit 1) retrying.mts:19 range: Number.isSafeInteger(attempts) => Number.isInteger(attempts)
+m31 killed (ex-retry, exit 1) retrying.mts:19 range: !Number.isSafeInteger(attempts) || attempts < 1 => attempts < 1
+m32 killed (ex-retry, exit 1) retrying.mts:19 range: attempts < 1) { => attempts < 0) {
+m33 killed (ex-codes, exit 1) translate.mts:24 retryable: ["SUPPLIER_UNAVAILABLE", { code: "SUPPLIER_UNAVAILABLE", retryable: true }] => ["SUPPLIER_UNAVAILABLE", { code: "SUPPLIER_UNAVAILABLE", retryable: false }]
+m34 killed (ex-codes, exit 1) translate.mts:23 retryable: ["CONFLICT", { code: "CONFLICT", retryable: false }] => ["CONFLICT", { code: "CONFLICT", retryable: true }]
+m35 killed (ex-codes, exit 1) translate.mts:33 retryable: new AppError(entry.code, text, entry.retryable) => new AppError(entry.code, text, (wire as { retryable?: boolean }).retryable === true)
+m36 killed (ex-codes, exit 1) translate.mts:23 table: ["CONFLICT", { code: "CONFLICT", retryable: false }], => (deleted)
+m37 killed (ex-codes, exit 1) translate.mts:21 table: ["INVALID_INPUT", { code: "INVALID_INPUT", retryable: false }], => (deleted)
+m38 killed (ex-codes, exit 1) translate.mts:22 table: { code: "NOT_FOUND", retryable: false } => { code: "INVALID_INPUT", retryable: false }
+m39 killed (ex-codes, exit 1) translate.mts:30 lookup: TABLE.get(wire.code) => TABLE.get(wire.code.toUpperCase())
+m40 killed (ex-codes, exit 1) translate.mts:30 lookup: typeof wire?.code === "string" ? TABLE.get(wire.code) : undefined => TABLE.get(String(wire?.code))
+m41 killed (ex-codes, exit 1) translate.mts:30 lookup: TABLE.get(wire.code) => (Object.fromEntries(TABLE) as Record<string, { code: Code; retryable: boolean }>)[wire.code]
+m42 killed (ex-codes, exit 1) translate.mts:32 message: typeof wire?.message === "string" ? wire.message : entry.code => String(wire?.message ?? entry.code)
+m43 killed (ex-codes, exit 1) translate.mts:32 message: typeof wire?.message === "string" ? wire.message : entry.code => entry.code
+m44 killed (ex-codes, exit 1) translate.mts:36 leak: "the service is down" => error.message
+m45 killed (ex-codes, exit 1) translate.mts:36 refused: "the service is down", true) => "the service is down", false)
+m46 killed (ex-codes, exit 1) translate.mts:35 refused: error instanceof Error && error.message.includes("ECONNREFUSED") => error instanceof Error
+m47 killed (ex-codes, exit 1) translate.mts:28 pass: if (error instanceof AppError) return error; => (deleted)
+m48 killed (ex-codes, exit 1) translate.mts:35 order: if (error instanceof Error && error.message.includes("ECONNREFUSED")) {     return new AppError("SUPPLIER_UNAVAILABLE", "the service is down", true);   }   return error; => return error;
+m49 killed (ex-dedupe, exit 1) consumer.mts:24 order: seen.add(id);       if (seen.size > maxSeen) seen.delete(seen.values().next().value as string);       try {         await handle(event); => try {         await handle(event);         seen.add(id);         if (seen.size > maxSeen) seen.delete(seen.values().next().value as string);
+m50 killed (ex-dedupe, exit 1) consumer.mts:29 free: seen.delete(id); // a failed event may be delivered again => (deleted)
+m51 killed (ex-dedupe, exit 1) consumer.mts:29 free: seen.delete(id); // a failed event may be delivered again         throw error; => throw error;
+m52 killed (ex-dedupe, exit 1) consumer.mts:29 free: seen.delete(id); // a failed event may be delivered again         throw error; => seen.delete(id);         return "duplicate";
+m53 killed (ex-dedupe, exit 1) consumer.mts:25 bound: seen.size > maxSeen => seen.size >= maxSeen
+m54 killed (ex-dedupe, exit 1) consumer.mts:25 bound: seen.delete(seen.values().next().value as string) => seen.delete([...seen].at(-2) as string)
+m55 survived (ex-dedupe, exit 0) consumer.mts:25 bound: if (seen.size > maxSeen) seen.delete(seen.values().next().value as string); => while (seen.size > maxSeen) seen.delete(seen.values().next().value as string);
+m56 killed (ex-dedupe, exit 1) consumer.mts:25 bound: if (seen.size > maxSeen) seen.delete(seen.values().next().value as string); => (deleted)
+m57 killed (ex-dedupe, exit 1) consumer.mts:12 range: !Number.isSafeInteger(maxSeen) || maxSeen < 1 => maxSeen < 1
+m58 killed (ex-dedupe, exit 1) consumer.mts:12 range: maxSeen < 1 => maxSeen < 0
+m59 killed (ex-dedupe, exit 1) consumer.mts:20 id: typeof id !== "string" || id === "" => typeof id !== "string"
+m60 killed (ex-dedupe, exit 1) consumer.mts:20 id: typeof id !== "string" || id === "" => id === undefined || id === ""
+m61 killed (ex-dedupe, exit 1) consumer.mts:21 id: throw new RangeError("the event has no eventId"); => return "duplicate";
+m62 killed (ex-dedupe, exit 1) consumer.mts:32 result: return "handled"; => return "duplicate";
+m63 killed (ex-deadline, exit 1) deadline.mts:29 edge: remaining <= 0 => remaining < 0
+m64 killed (ex-deadline, exit 1) deadline.mts:24 absent: expiresAt === undefined => expiresAt == null
+m65 killed (ex-deadline, exit 1) deadline.mts:24 absent: handler(message.payload, Infinity) => handler(message.payload, Number.MAX_SAFE_INTEGER)
+m66 killed (ex-deadline, exit 1) deadline.mts:25 finite: typeof expiresAt !== "number" || !Number.isFinite(expiresAt) => typeof expiresAt !== "number"
+m67 typed (ex-deadline, exit 0) deadline.mts:25 finite: typeof expiresAt !== "number" || !Number.isFinite(expiresAt) => !Number.isFinite(expiresAt)
+m68 killed (ex-deadline, exit 1) deadline.mts:25 finite: typeof expiresAt !== "number" || !Number.isFinite(expiresAt) => typeof expiresAt === "string"
+m69 killed (ex-deadline, exit 1) deadline.mts:23 meta: message.meta?.expiresAt => message.meta!.expiresAt
+m70 killed (ex-deadline, exit 1) deadline.mts:28 clock: const remaining = expiresAt - now(); // the clock is read once => void now();     const remaining = expiresAt - now();
+m71 killed (ex-deadline, exit 1) deadline.mts:24 clock: if (expiresAt === undefined) return handler(message.payload, Infinity); => void now();     if (expiresAt === undefined) return handler(message.payload, Infinity);
+m72 killed (ex-deadline, exit 1) deadline.mts:32 args: return handler(message.payload, remaining); => return handler(message.payload, expiresAt);
+m73 killed (ex-deadline, exit 1) deadline.mts:32 args: return handler(message.payload, remaining); => return handler(message as P, remaining);
+m74 killed (ex-deadline, exit 1) deadline.mts:32 args: return handler(message.payload, remaining); => return handler(message.payload, Infinity);
+m75 killed (ex-deadline, exit 1) deadline.mts:30 text: "the message expired before it was read" => `the message ${String(message.payload)} expired`

@@ -1,0 +1,141 @@
+$ bash examples/5.9/exercises/run-all.sh
+node v26.15.1
+=== starters (each must fail)
+$ node examples/5.9/exercises/ex-ready/check-ready.mts
+FAIL an answer before the deadline is up, and ping ran once
+FAIL the deadline first is down: timeout
+FAIL a ping that fails after the deadline is not unhandled
+FAIL a refused connection is down: refused
+FAIL a ping that throws at once is judged like one that rejects
+FAIL any other error is rethrown as it is
+FAIL only ECONNREFUSED is a refusal: other errors are bugs
+FAIL a rejection that is not an Error is rethrown, not read
+ok   an answer already there beats a deadline already passed
+FAIL: ex-ready: the readiness verdict of one ping against a deadline
+exit 1
+$ node examples/5.9/exercises/ex-version/check-version.mts
+ok   version 1 opens: tenant, request id and payload
+ok   no version means 1, and a missing request id is 'none'
+FAIL an unknown version is refused, with a tenant or not
+FAIL a version that is not the number 1 is refused
+FAIL the refusal does not echo what the sender wrote
+ok   no tenant is NO_TENANT: missing, empty, or not a string
+ok   a message that is not an object is INVALID_INPUT
+FAIL a version of undefined is no version; the error is named
+ok   a request id that is not a string is 'none'
+FAIL: ex-version: read meta.v, refuse a version the receiver does not know
+exit 1
+$ node examples/5.9/exercises/ex-retry/check-retry.mts
+ok   an answer on the first try: one call, no wait
+FAIL retryable failures are retried; the waits double (down 1)
+ok   an error that is not retryable is thrown at once
+ok   only true counts: 'yes', 1, a string and null are not retried
+FAIL the last error is thrown after `attempts` tries; no wait then
+FAIL a retried charge is charged each time (the reason for a key) (down 1)
+FAIL attempts 1 means no retry; a bad `attempts` is a RangeError
+FAIL: ex-retry: retry a retryable error, at most `attempts` tries, and nothing else
+exit 1
+$ node examples/5.9/exercises/ex-codes/check-codes.mts
+FAIL each code of the table becomes its AppError
+FAIL the table decides retryable, not the wire
+FAIL a code with no message keeps the code as the message
+ok   a refused connection is retryable; the address is not named
+ok   a code that is not in the table is returned as it is
+ok   codes that an object would know are not in the table
+ok   a code is matched as written: 'not_found' is not NOT_FOUND
+FAIL a reply's code wins over the words ECONNREFUSED in its text
+ok   a code that is not a string is returned as it is
+ok   an AppError, a plain Error, a string, null and undefined pass
+FAIL: ex-codes: a table from wire codes to AppErrors, and nothing else translated
+exit 1
+$ node examples/5.9/exercises/ex-dedupe/check-dedupe.mts
+FAIL a new event is handled once; a repeat is a duplicate
+FAIL a copy that arrives while the first runs is a duplicate
+FAIL a handler that throws frees the id: the redelivery runs
+FAIL it remembers exactly maxSeen ids, the oldest forgotten first
+FAIL maxSeen 1 is allowed: only the last id is remembered
+FAIL an event with no usable eventId is refused and not handled
+FAIL a bad maxSeen is a RangeError when the consumer is made
+FAIL: ex-dedupe: an idempotent consumer with a bounded seen set
+exit 1
+$ node examples/5.9/exercises/ex-deadline/check-deadline.mts
+FAIL before the deadline the handler runs, with the time left
+FAIL at the deadline, and after it, the message is refused unread
+FAIL one ms left still runs; the refusal is a named CodedError
+FAIL the clock is read once per message
+ok   no expiresAt means no deadline: Infinity left, clock unread
+FAIL an expiresAt that is not a finite number is INVALID_INPUT
+ok   an error of the handler is not changed or hidden
+FAIL the refusal names a code and keeps the payload out of its text
+FAIL: ex-deadline: refuse an expired message, pass the remaining time to the handler
+exit 1
+=== solutions
+$ node examples/5.9/exercises/ex-ready/check-ready.mts
+ok   an answer before the deadline is up, and ping ran once
+ok   the deadline first is down: timeout
+ok   a ping that fails after the deadline is not unhandled
+ok   a refused connection is down: refused
+ok   a ping that throws at once is judged like one that rejects
+ok   any other error is rethrown as it is
+ok   only ECONNREFUSED is a refusal: other errors are bugs
+ok   a rejection that is not an Error is rethrown, not read
+ok   an answer already there beats a deadline already passed
+PASS: one ping, one deadline: up, down: timeout, down: refused
+exit 0
+$ node examples/5.9/exercises/ex-version/check-version.mts
+ok   version 1 opens: tenant, request id and payload
+ok   no version means 1, and a missing request id is 'none'
+ok   an unknown version is refused, with a tenant or not
+ok   a version that is not the number 1 is refused
+ok   the refusal does not echo what the sender wrote
+ok   no tenant is NO_TENANT: missing, empty, or not a string
+ok   a message that is not an object is INVALID_INPUT
+ok   a version of undefined is no version; the error is named
+ok   a request id that is not a string is 'none'
+PASS: the version is read first; an unknown one is refused
+exit 0
+$ node examples/5.9/exercises/ex-retry/check-retry.mts
+ok   an answer on the first try: one call, no wait
+ok   retryable failures are retried; the waits double
+ok   an error that is not retryable is thrown at once
+ok   only true counts: 'yes', 1, a string and null are not retried
+ok   the last error is thrown after `attempts` tries; no wait then
+ok   a retried charge is charged each time (the reason for a key)
+ok   attempts 1 means no retry; a bad `attempts` is a RangeError
+PASS: only a retryable error is repeated, with doubling waits
+exit 0
+$ node examples/5.9/exercises/ex-codes/check-codes.mts
+ok   each code of the table becomes its AppError
+ok   the table decides retryable, not the wire
+ok   a code with no message keeps the code as the message
+ok   a refused connection is retryable; the address is not named
+ok   a code that is not in the table is returned as it is
+ok   codes that an object would know are not in the table
+ok   a code is matched as written: 'not_found' is not NOT_FOUND
+ok   a reply's code wins over the words ECONNREFUSED in its text
+ok   a code that is not a string is returned as it is
+ok   an AppError, a plain Error, a string, null and undefined pass
+PASS: a reply's code becomes an AppError from the table; the rest is rethrown
+exit 0
+$ node examples/5.9/exercises/ex-dedupe/check-dedupe.mts
+ok   a new event is handled once; a repeat is a duplicate
+ok   a copy that arrives while the first runs is a duplicate
+ok   a handler that throws frees the id: the redelivery runs
+ok   it remembers exactly maxSeen ids, the oldest forgotten first
+ok   maxSeen 1 is allowed: only the last id is remembered
+ok   an event with no usable eventId is refused and not handled
+ok   a bad maxSeen is a RangeError when the consumer is made
+PASS: each eventId is handled once, a failed one may come again, memory is bounded
+exit 0
+$ node examples/5.9/exercises/ex-deadline/check-deadline.mts
+ok   before the deadline the handler runs, with the time left
+ok   at the deadline, and after it, the message is refused unread
+ok   one ms left still runs; the refusal is a named CodedError
+ok   the clock is read once per message
+ok   no expiresAt means no deadline: Infinity left, clock unread
+ok   an expiresAt that is not a finite number is INVALID_INPUT
+ok   an error of the handler is not changed or hidden
+ok   the refusal names a code and keeps the payload out of its text
+PASS: a message past its expiresAt is refused; the others see the time left
+exit 0
+checks left alive: 0
