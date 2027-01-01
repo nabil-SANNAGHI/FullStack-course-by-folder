@@ -1,0 +1,20 @@
+$ node scripts/run-nest-example.mjs examples/5.3/clinic.mts
+a. cannot resolve
+  ByInterface paramtypes: Object
+  ByType paramtypes: Function
+  ByClass paramtypes: Clock
+  interface: ByInterface needs at index [0] -> current module.
+  import type: ByType needs Function at index [0] -> AppModule module.
+  not exported: ByClass needs Clock at index [0] -> AppModule module.
+  exported: booted
+b. no @Injectable()
+  paramtypes: undefined
+  clock: undefined
+  Cannot read properties of undefined (reading 'now')
+  get(Clock, { strict: false }): 1
+c. cycle
+  class-typed: ReferenceError: Cannot access 'Invoices' before initialization
+d. default abortOnError
+  child exit 1; stdout: ""
+e. get() of a scoped provider
+  Error: PerRequest is marked as a scoped provider

@@ -1,0 +1,53 @@
+// P1: default status codes, return values and route order of a controller.
+import { Controller, Delete, Get, HttpCode, Header, Module, Param, Patch, Post, Put }
+  from "@nestjs/common";
+import { hit, show, start } from "./h.mts";
+
+@Controller("things")
+class Things {
+  @Post() create() { return { made: true }; }
+  @Get("list") list() { return [1, 2]; }
+  @Get("text") text() { return "plain text"; }
+  @Get("num") num() { return 42; }
+  @Get("nothing") nothing() { return undefined; }
+  @Get("null") isNull() { return null; }
+  @Get("late") async late() { return Promise.resolve({ late: true }); }
+  @Get("obj") obj() { return { a: 1 }; }
+  @Put("p") put() { return { put: true }; }
+  @Patch("p") patch() { return { patch: true }; }
+  @Delete("p") del() { return { del: true }; }
+  @Post("accepted") @HttpCode(202) accepted() { return { queued: true }; }
+  @Post("empty") @HttpCode(204) empty() { return undefined; }
+  @Get("hdr") @Header("Cache-Control", "no-store") @Header("X-Thing", "1") hdr() { return {}; }
+  // route order: ":ref" declared before "export" takes the export
+  @Get(":ref") one(@Param("ref") ref: string) { return { ref }; }
+  @Get("export") exp() { return "the export"; }
+}
+
+@Module({ controllers: [Things] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  const t = `${url}/things`;
+  show("POST   /things        ", await hit(t, "POST", "{}"));
+  show("GET    /things/list   ", await hit(`${t}/list`));
+  show("GET    /things/text   ", await hit(`${t}/text`));
+  show("GET    /things/num    ", await hit(`${t}/num`));
+  show("GET    /things/nothing", await hit(`${t}/nothing`));
+  show("GET    /things/null   ", await hit(`${t}/null`));
+  show("GET    /things/late   ", await hit(`${t}/late`));
+  show("PUT    /things/p      ", await hit(`${t}/p`, "PUT", "{}"));
+  show("PATCH  /things/p      ", await hit(`${t}/p`, "PATCH", "{}"));
+  show("DELETE /things/p      ", await hit(`${t}/p`, "DELETE"));
+  show("POST   /things/accepted", await hit(`${t}/accepted`, "POST", "{}"));
+  show("POST   /things/empty  ", await hit(`${t}/empty`, "POST", "{}"));
+  show("GET    /things/hdr    ", await hit(`${t}/hdr`), ["cache-control", "x-thing"]);
+  show("GET    /things/export ", await hit(`${t}/export`));
+  show("POST   /things/list   ", await hit(`${t}/list`, "POST", "{}"));
+  const h = await hit(`${t}/list`);
+  console.log("etag:", h.headers.get("etag") ?? "-", "x-powered-by:",
+    h.headers.get("x-powered-by") ?? "-");
+} finally {
+  await app.close();
+}

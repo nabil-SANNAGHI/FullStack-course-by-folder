@@ -1,0 +1,81 @@
+$ bash examples/5.1/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 27 ℹ fail 0  processes left: 0, folders left: 0
+generated 102: skipped 4 (2 type position: no runtime effect, 2 does not parse)
+run 98: killed by the shared suite 72, killed only by the router tests 3, hung 7,
+    survived 16
+runs that left a process behind (killed by pid): 0
+by class (run: killed + hung / survived):
+  .all removed       4    3 / 1
+  allow              4    4 / 0
+  await              6    3 / 3
+  body parser        2    2 / 0
+  body               1    1 / 0
+  boolean            5    2 / 3
+  condition          4    4 / 0
+  equality           1    1 / 0
+  export             4    3 / 1
+  location           4    4 / 0
+  negation           1    1 / 0
+  number             16   14 / 2
+  return             4    4 / 0
+  route order        1    1 / 0
+  statement deleted  13   11 / 2
+  statements swapped 7    4 / 3
+  status             3    3 / 0
+  string             18   17 / 1
+by file:
+  app.mts                  9    7 / 2
+  http-server.mts          12   12 / 0
+  router.mts               67   60 / 7
+  store-fixture.mts        10   3 / 7
+hung (still running at the 20 s limit, ended by timeout): exit 124 x 7; 137 would mean
+    the -k kill was needed
+survivors (16), grouped by reason (count, reason, then file:line, class, change):
+  2x the default bodyLimit, used when the options carry none: no test sends a body
+      near 1 MiB, and 1 byte more or less is a size, not a behaviour the suite names
+    - router.mts:22 number: 1_048_576 => 1048575
+    - router.mts:22 number: 1_048_576 => 1048577
+  2x strict and caseSensitive: observable (GET /orders/ and GET /ORDERS/PO-1 change
+      from 404 to 200 or 405) but untested here; Lab A's suite has no such case, Section
+      5.1.12 adds one and the router would then lose these survivors
+    - router.mts:25 boolean: true => false
+    - router.mts:25 boolean: true => false
+  1x observable but untested: no test makes the export stream fail; without the await
+      a failing stream no longer reaches next (an inference from Section 5.1.8, not run);
+      Chapter 5.2 owns that error
+    - router.mts:35 await: await  => (deleted)
+  2x equivalent: a setting is read when a response is sent, so app.set and app.use may
+      come in either order
+    - app.mts:11 statements swapped: app.disable("x-powered-by"); => app.set("etag",
+        false);
+    - app.mts:12 statements swapped: app.set("etag", false); =>
+        app.use(ordersRouter(options));
+  1x equivalent: only the prefix of a temporary folder's name
+    - store-fixture.mts:17 string: "order-api-" => "order-api-X"
+  2x the fixture has no test of its own (it is exercised by every suite run): a
+      skipped close or rm is observable (an open store, a folder left in the temp
+      directory) but no case looks
+    - store-fixture.mts:25 statement deleted: await store.close(); => (deleted)
+    - store-fixture.mts:26 statement deleted: await rm(dir, { recursive: true,
+        force: true }); => (deleted)
+  1x the fixture has no test of its own: no suite answer depends on the order of the
+      two calls (the run)
+    - store-fixture.mts:25 statements swapped: await store.close(); => await rm(dir,
+        { recursive: true, force: true });
+  2x the fixture has no test of its own: the call still starts and the folder is still
+      removed; no case waits for it or looks
+    - store-fixture.mts:25 await: await  => (deleted)
+    - store-fixture.mts:26 await: await  => (deleted)
+  1x force: true only matters for a path that does not exist, and the folder always
+      exists
+    - store-fixture.mts:26 boolean: true => false
+  1x equivalent: a POST to /orders/export then matches /orders/:ref, whose own .all
+      answers the same 405 with Allow GET
+    - router.mts:36 .all removed: })... => });    router.route("/orders/:ref")
+  1x the same change as the await row: no test makes the export stream fail
+    - router.mts:35 export: await pipeline(exportLines(), res); =>
+        pipeline(exportLines(), res);
+temporary folders the scratch run left in its TMPDIR: 106
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

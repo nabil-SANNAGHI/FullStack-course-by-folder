@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.4/body-parser.mts
+default, no useBodyParser              json 413        form 201 object
+default + useBodyParser before init    json 201 object form 201 object
+bodyParser false + useBodyParser       json 201 object form 201 undefined
+default + useBodyParser after init     json 413        form 201 object

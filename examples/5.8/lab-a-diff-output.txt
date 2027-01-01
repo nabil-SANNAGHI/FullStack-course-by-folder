@@ -1,0 +1,16 @@
+$ git diff -U0 f5a7c5b -- <the two existing test files>
+== acme-orders/api-nest/test/app-module.test.mts
+@@ -7,0 +8 @@ import "reflect-metadata";
++import { EventEmitter2 } from "@nestjs/event-emitter";
+@@ -45,2 +46,2 @@ test("the build kept the constructor metadata", () => {
+-  // transaction manager is a class.
+-  assert.deepEqual(types, [Object, Object, TransactionManager]);
++  // transaction manager and the event emitter are classes.
++  assert.deepEqual(types, [Object, Object, TransactionManager, EventEmitter2]);
+== acme-orders/api-nest/test/orders-service.test.mts
+@@ -8,0 +9 @@ import { Injectable } from "@nestjs/common";
++import { EventEmitter2 } from "@nestjs/event-emitter";
+@@ -137 +138 @@ test("placeMany passes on an error of the repository, and logs 
+nothing", async (
+-  const service = new OrdersService(logger, failing, manager);
++  const service = new OrdersService(logger, failing, manager, new EventEmitter2());

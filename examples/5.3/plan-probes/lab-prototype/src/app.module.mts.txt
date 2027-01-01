@@ -1,0 +1,34 @@
+import { Global, Module } from "@nestjs/common";
+import type { DynamicModule } from "@nestjs/common";
+import { loadConfig } from "../../server/src/config.mts";
+import { createLogger, stdoutSink } from "../../server/src/log/logger.mts";
+import type { Logger } from "../../server/src/log/logger.mts";
+import { HealthController } from "./health/health.controller.mts";
+import { OrdersModule } from "./orders/orders.module.mts";
+import { CONFIG, LOGGER } from "./tokens.mts";
+
+@Global()
+@Module({})
+export class CoreModule {
+  static forRoot(env: Readonly<Record<string, string | undefined>>, logger?: Logger): DynamicModule {
+    return {
+      module: CoreModule,
+      providers: [
+        { provide: CONFIG, useFactory: () => loadConfig(env) },
+        { provide: LOGGER, useValue: logger ?? createLogger({ sink: stdoutSink() }) },
+      ],
+      exports: [CONFIG, LOGGER],
+    };
+  }
+}
+
+@Module({})
+export class AppModule {
+  static register(env: Readonly<Record<string, string | undefined>>, logger?: Logger): DynamicModule {
+    return {
+      module: AppModule,
+      imports: [CoreModule.forRoot(env, logger), OrdersModule],
+      controllers: [HealthController],
+    };
+  }
+}

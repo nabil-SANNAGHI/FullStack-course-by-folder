@@ -1,0 +1,299 @@
+g1 skipped (does not parse) memory-queue.mts:31 relational: < => <=
+g10 hung (own tests (timeout, exit 124)) memory-queue.mts:42 relational: > => >=
+g100 killed (own tests) job-lock.mts:57 condition: row === undefined => false
+g101 killed (own tests) job-lock.mts:57 condition: row === undefined => true
+g102 killed (own tests) job-lock.mts:57 equality: === => !==
+g103 skipped (does not parse) tenant-job.mts:13 relational: < => <=
+g104 skipped (does not parse) tenant-job.mts:13 relational: > => >=
+g105 skipped (does not parse) tenant-job.mts:16 relational: < => <=
+g106 skipped (does not parse) tenant-job.mts:16 relational: > => >=
+g107 skipped (does not parse) tenant-job.mts:17 relational: < => <=
+g108 skipped (does not parse) tenant-job.mts:17 relational: > => >=
+g109 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) tenant-job.mts:19 statement deleted: context.resolve(tenant); => 
+g11 hung (own tests (timeout, exit 124)) memory-queue.mts:42 number: 0 => 1
+g110 skipped (does not parse) tenant-job.mts:26 relational: < => <=
+g111 skipped (does not parse) tenant-job.mts:26 relational: > => >=
+g112 skipped (does not parse) tenant-job.mts:29 relational: < => <=
+g113 skipped (does not parse) tenant-job.mts:29 relational: > => >=
+g114 skipped (does not parse) tenant-job.mts:30 relational: < => <=
+g115 skipped (does not parse) tenant-job.mts:30 relational: > => >=
+g116 killed (own tests) tenant-job.mts:31 optional chain: ?. => .
+g117 killed (own tests) tenant-job.mts:32 condition: typeof tenant !== "string" || tenant === "" => false
+g118 killed (own tests) tenant-job.mts:32 condition: typeof tenant !== "string" || tenant === "" => true
+g119 killed (own tests) tenant-job.mts:32 equality: !== => ===
+g12 hung (own tests (timeout, exit 124)) memory-queue.mts:43 number: 0 => 1
+g120 killed (own tests) tenant-job.mts:32 logical: || => &&
+g121 killed (own tests) tenant-job.mts:32 equality: === => !==
+g122 survived (other tests) receipt.processor.mts:22 statement deleted: readonly queue: JobQueue; => 
+g123 survived (other tests) receipt.processor.mts:23 statement deleted: readonly tenants: TenantContext; => 
+g124 survived (other tests) receipt.processor.mts:24 statement deleted: readonly orders: OrdersService; => 
+g125 survived (other tests) receipt.processor.mts:25 statement deleted: readonly logger: Logger; => 
+g126 killed (own tests) receipt.processor.mts:33 statement deleted: this.queue = queue; => 
+g127 killed (own tests) receipt.processor.mts:34 statement deleted: this.tenants = tenants; => 
+g128 killed (own tests) receipt.processor.mts:35 statement deleted: this.orders = orders; => 
+g129 killed (own tests) receipt.processor.mts:36 statement deleted: this.logger = logger; => 
+g13 skipped (does not parse) memory-queue.mts:46 relational: < => <=
+g130 killed (own tests) receipt.processor.mts:40 statement deleted: this.queue.process<ReceiptJob>("order-receipt", (job) => this.receipt(job)); => 
+g131 killed (own tests) receipt.processor.mts:40 relational: < => <=
+g132 killed (own tests) receipt.processor.mts:40 relational: > => >=
+g133 skipped (does not parse) receipt.processor.mts:43 relational: < => <=
+g134 skipped (does not parse) receipt.processor.mts:43 relational: > => >=
+g135 killed (own tests) receipt.processor.mts:46 await: await  => 
+g136 killed (own tests) receipt.processor.mts:47 condition: order === undefined => false
+g137 killed (own tests) receipt.processor.mts:47 condition: order === undefined => true
+g138 killed (own tests) receipt.processor.mts:47 equality: === => !==
+g139 killed (own tests) receipt.processor.mts:48 statement deleted: this.logger.info("receipt sent", { ref, tenant, lines: order.lines.length }); => 
+g14 skipped (does not parse) memory-queue.mts:46 relational: > => >=
+g140 survived (other tests) order-stored.listener.mts:19 statement deleted: readonly queue: JobQueue; => 
+g141 survived (other tests) order-stored.listener.mts:20 statement deleted: readonly tenants: TenantContext; => 
+g142 killed (own tests) order-stored.listener.mts:23 statement deleted: this.queue = queue; => 
+g143 killed (own tests) order-stored.listener.mts:24 statement deleted: this.tenants = tenants; => 
+g144 skipped (does not parse) order-stored.listener.mts:28 relational: < => <=
+g145 skipped (does not parse) order-stored.listener.mts:28 relational: > => >=
+g146 killed (own tests) order-stored.listener.mts:31 statement deleted: await this.queue.add<ReceiptJob>("order-receipt", { tenant, ref: event.ref }); => 
+g147 killed (own tests) order-stored.listener.mts:31 await: await  => 
+g148 killed (own tests) order-stored.listener.mts:31 relational: < => <=
+g149 killed (own tests) order-stored.listener.mts:31 relational: > => >=
+g15 hung (own tests (timeout, exit 124)) memory-queue.mts:48 condition: closed => false
+g150 killed (own tests) nightly-export.mts:20 number: 30 => 29
+g151 killed (own tests) nightly-export.mts:20 number: 30 => 31
+g152 killed (own tests) nightly-export.mts:20 number: 60_000 => 59999
+g153 killed (own tests) nightly-export.mts:20 number: 60_000 => 60001
+g154 survived (other tests) nightly-export.mts:24 statement deleted: readonly lock: JobLock; => 
+g155 survived (other tests) nightly-export.mts:25 statement deleted: readonly orders: OrdersService; => 
+g156 survived (other tests) nightly-export.mts:26 statement deleted: readonly tenants: TenantContext; => 
+g157 survived (other tests) nightly-export.mts:27 statement deleted: readonly settings: TenantSettings; => 
+g158 survived (other tests) nightly-export.mts:28 statement deleted: readonly logger: Logger; => 
+g159 survived (other tests) nightly-export.mts:29 statement deleted: readonly dir: string | undefined; => 
+g16 hung (own tests (timeout, exit 124)) memory-queue.mts:48 condition: closed => true
+g160 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:39 statement deleted: this.lock = lock; => 
+g161 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:40 statement deleted: this.orders = orders; => 
+g162 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:41 statement deleted: this.tenants = tenants; => 
+g163 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:42 statement deleted: this.settings = settings; => 
+g164 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:43 statement deleted: this.logger = logger; => 
+g165 killed (own tests) nightly-export.mts:44 statement deleted: this.dir = dir; => 
+g166 skipped (does not parse) nightly-export.mts:48 relational: < => <=
+g167 skipped (does not parse) nightly-export.mts:48 relational: < => <=
+g168 skipped (does not parse) nightly-export.mts:48 relational: > => >=
+g169 skipped (does not parse) nightly-export.mts:48 relational: > => >=
+g17 hung (own tests (timeout, exit 124)) memory-queue.mts:50 condition: next !== undefined => false
+g170 killed (own tests) nightly-export.mts:49 await: await  => 
+g171 killed (own tests) nightly-export.mts:50 condition: lease === undefined => false
+g172 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:50 condition: lease === undefined => true
+g173 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:50 equality: === => !==
+g174 killed (own tests) nightly-export.mts:51 statement deleted: this.logger.info("nightly export skipped", { reason: "lock held elsewhere" }); => 
+g175 skipped (does not parse) nightly-export.mts:55 relational: < => <=
+g176 skipped (does not parse) nightly-export.mts:55 relational: > => >=
+g177 skipped (does not parse) nightly-export.mts:57 relational: < => <=
+g178 skipped (does not parse) nightly-export.mts:57 relational: > => >=
+g179 killed (own tests) nightly-export.mts:58 statement deleted: counts[tenant] = await inTenant(this.tenants, tenant, work); => 
+g18 hung (own tests (timeout, exit 124)) memory-queue.mts:50 condition: next !== undefined => true
+g180 killed (own tests) nightly-export.mts:58 await: await  => 
+g181 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:60 statement deleted: this.logger.info("nightly export done", { counts }); => 
+g182 killed (own tests) nightly-export.mts:63 statement deleted: this.logger.error("nightly export failed", { error }); => 
+g183 killed (own tests) nightly-export.mts:66 statement deleted: await lease.release(); => 
+g184 killed (own tests) nightly-export.mts:66 await: await  => 
+g185 skipped (does not parse) nightly-export.mts:72 relational: < => <=
+g186 skipped (does not parse) nightly-export.mts:72 relational: > => >=
+g187 killed (own tests) nightly-export.mts:73 number: 0 => 1
+g188 killed (own tests) nightly-export.mts:76 condition: byte === 10 => false
+g189 killed (own tests) nightly-export.mts:76 condition: byte === 10 => true
+g19 hung (own tests (timeout, exit 124)) memory-queue.mts:50 equality: !== => ===
+g190 killed (own tests) nightly-export.mts:76 equality: === => !==
+g191 killed (own tests) nightly-export.mts:76 number: 10 => 11
+g192 killed (own tests) nightly-export.mts:76 number: 10 => 9
+g193 killed (own tests) nightly-export.mts:76 number: 1 => 0
+g194 killed (own tests) nightly-export.mts:76 number: 1 => 2
+g195 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:77 statement deleted: done(null, chunk); => 
+g196 killed (own tests) nightly-export.mts:81 condition: this.dir === undefined => false
+g197 killed (own tests) nightly-export.mts:81 condition: this.dir === undefined => true
+g198 killed (own tests) nightly-export.mts:81 equality: === => !==
+g199 killed (own tests) nightly-export.mts:83 statement deleted: await pipeline(source, count, discard); => 
+g2 skipped (does not parse) memory-queue.mts:31 relational: > => >=
+g20 hung (own tests (timeout, exit 124)) memory-queue.mts:51 statement deleted: await new Promise<void>((resolve) => wakers.push(resolve)); => 
+g200 killed (own tests) nightly-export.mts:83 await: await  => 
+g201 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:86 statement deleted: await mkdir(this.dir, { recursive: true }); => 
+g202 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:86 await: await  => 
+g203 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:86 boolean: true => false
+g204 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:89 statement deleted: await pipeline(source, count, createWriteStream(partial)); => 
+g205 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:89 await: await  => 
+g206 killed (own tests) nightly-export.mts:90 statement deleted: await rename(partial, target); => 
+g207 survived (other tests) nightly-export.mts:90 await: await  => 
+g208 skipped (type position: no runtime effect) jobs.module.mts:22 relational: < => <=
+g209 skipped (type position: no runtime effect) jobs.module.mts:22 relational: > => >=
+g21 hung (own tests (heap cap, exit 1)) memory-queue.mts:51 await: await  => 
+g210 survived (other tests) jobs.module.mts:33 statement deleted: readonly queue: JobQueue; => 
+g211 survived (other tests) jobs.module.mts:34 statement deleted: readonly lockDb: DatabaseSync | undefined; => 
+g212 survived (other tests) jobs.module.mts:40 statement deleted: this.queue = queue; => 
+g213 survived (other tests) jobs.module.mts:41 statement deleted: this.lockDb = lockDb; => 
+g214 skipped (does not parse) jobs.module.mts:44 relational: < => <=
+g215 skipped (does not parse) jobs.module.mts:44 relational: > => >=
+g216 survived (other tests) jobs.module.mts:45 statement deleted: await this.queue.close(); => 
+g217 survived (other tests) jobs.module.mts:45 await: await  => 
+g218 survived (other tests) jobs.module.mts:46 condition: this.lockDb?.isOpen === true => false
+g219 survived (other tests) jobs.module.mts:46 condition: this.lockDb?.isOpen === true => true
+g22 skipped (does not parse) memory-queue.mts:51 relational: < => <=
+g220 survived (other tests) jobs.module.mts:46 optional chain: ?. => .
+g221 survived (other tests) jobs.module.mts:46 equality: === => !==
+g222 survived (other tests) jobs.module.mts:46 boolean: true => false
+g223 killed (other tests) jobs.module.mts:60 number: 2 => 1
+g224 killed (other tests) jobs.module.mts:60 number: 2 => 3
+g225 killed (other tests) jobs.module.mts:60 number: 3 => 2
+g226 killed (other tests) jobs.module.mts:60 number: 3 => 4
+g227 killed (other tests) jobs.module.mts:60 number: 100 => 101
+g228 killed (other tests) jobs.module.mts:60 number: 100 => 99
+g229 survived (other tests) jobs.module.mts:60 number: 2_000 => 1999
+g23 skipped (does not parse) memory-queue.mts:51 relational: > => >=
+g230 survived (other tests) jobs.module.mts:60 number: 2_000 => 2001
+g231 killed (own tests) jobs.module.mts:67 equality: === => !==
+g232 survived (other tests) jobs.module.mts:68 number: 2_000 => 1999
+g233 survived (other tests) jobs.module.mts:68 number: 2_000 => 2001
+g234 killed (own tests) jobs.module.mts:74 equality: === => !==
+g24 skipped (does not parse) memory-queue.mts:55 relational: < => <=
+g25 skipped (does not parse) memory-queue.mts:55 relational: > => >=
+g26 hung (own tests (timeout, exit 124)) memory-queue.mts:56 statement deleted: record.state = "active"; => 
+g27 killed (own tests) memory-queue.mts:59 condition: handler === undefined => false
+g28 hung (own tests (timeout, exit 124)) memory-queue.mts:59 condition: handler === undefined => true
+g29 hung (own tests (timeout, exit 124)) memory-queue.mts:59 equality: === => !==
+g3 skipped (does not parse) memory-queue.mts:33 relational: < => <=
+g30 killed (own tests) memory-queue.mts:62 await: await  => 
+g31 killed (own tests) memory-queue.mts:63 statement deleted: record.attempts = attempt; => 
+g32 killed (own tests) memory-queue.mts:70 equality: === => !==
+g33 killed (own tests) memory-queue.mts:72 statement deleted: record.state = "completed"; => 
+g34 killed (own tests) memory-queue.mts:74 number: 1 => 0
+g35 killed (own tests) memory-queue.mts:74 number: 1 => 2
+g36 killed (own tests) memory-queue.mts:75 statement deleted: record.failedReason = last instanceof Error ? last.message : String(last); => 
+g37 killed (own tests) memory-queue.mts:76 statement deleted: record.state = "failed"; => 
+g38 hung (own tests (timeout, exit 124)) memory-queue.mts:78 statement deleted: pending -= 1; => 
+g39 hung (own tests (timeout, exit 124)) memory-queue.mts:78 number: 1 => 0
+g4 skipped (does not parse) memory-queue.mts:33 relational: > => >=
+g40 hung (own tests (timeout, exit 124)) memory-queue.mts:78 number: 1 => 2
+g41 hung (own tests (timeout, exit 124)) memory-queue.mts:79 statement deleted: notifyIdle(); => 
+g42 hung (own tests (timeout, exit 124)) memory-queue.mts:84 await: await  => 
+g43 hung (own tests (timeout, exit 124)) memory-queue.mts:84 equality: !== => ===
+g44 hung (own tests (heap cap, exit 124)) memory-queue.mts:84 await: await  => 
+g45 killed (own tests) memory-queue.mts:84 await: await  => 
+g46 killed (own tests) memory-queue.mts:89 condition: closed => false
+g47 killed (own tests) memory-queue.mts:89 condition: closed => true
+g48 killed (own tests) memory-queue.mts:92 condition: existing !== undefined => false
+g49 hung (own tests (timeout, exit 124)) memory-queue.mts:92 condition: existing !== undefined => true
+g5 hung (own tests (timeout, exit 124)) memory-queue.mts:37 number: 0 => 1
+g50 hung (own tests (timeout, exit 124)) memory-queue.mts:92 equality: !== => ===
+g51 skipped (does not parse) memory-queue.mts:92 relational: < => <=
+g52 skipped (does not parse) memory-queue.mts:92 relational: > => >=
+g53 killed (own tests) memory-queue.mts:93 number: 0 => 1
+g54 hung (own tests (timeout, exit 124)) memory-queue.mts:94 statement deleted: records.set(id, record); => 
+g55 hung (own tests (timeout, exit 124)) memory-queue.mts:95 statement deleted: pending += 1; => 
+g56 hung (own tests (timeout, exit 124)) memory-queue.mts:95 number: 1 => 0
+g57 hung (own tests (timeout, exit 124)) memory-queue.mts:95 number: 1 => 2
+g58 hung (own tests (timeout, exit 124)) memory-queue.mts:96 statement deleted: waiting.push(record); => 
+g59 hung (own tests (timeout, exit 124)) memory-queue.mts:97 statement deleted: wakers.shift()?.(); => 
+g6 killed (own tests) memory-queue.mts:38 boolean: false => true
+g60 skipped (does not parse) memory-queue.mts:97 optional chain: ?. => .
+g61 skipped (does not parse) memory-queue.mts:98 relational: < => <=
+g62 skipped (does not parse) memory-queue.mts:98 relational: > => >=
+g63 hung (own tests (timeout, exit 124)) memory-queue.mts:101 statement deleted: handlers.set(name, handler as JobHandler); => 
+g64 hung (own tests (timeout, exit 124)) memory-queue.mts:105 equality: === => !==
+g65 killed (own tests) memory-queue.mts:108 equality: === => !==
+g66 hung (own tests (timeout, exit 124)) memory-queue.mts:112 condition: closed => false
+g67 hung (own tests (timeout, exit 124)) memory-queue.mts:112 condition: closed => true
+g68 hung (own tests (timeout, exit 124)) memory-queue.mts:112 await: await  => 
+g69 hung (own tests (timeout, exit 124)) memory-queue.mts:113 condition: pending === 0 => false
+g7 killed (own tests) memory-queue.mts:39 number: 0 => 1
+g70 hung (own tests (timeout, exit 124)) memory-queue.mts:113 condition: pending === 0 => true
+g71 hung (own tests (timeout, exit 124)) memory-queue.mts:113 equality: === => !==
+g72 hung (own tests (timeout, exit 124)) memory-queue.mts:113 number: 0 => 1
+g73 hung (own tests (timeout, exit 124)) memory-queue.mts:114 statement deleted: await new Promise<void>((resolve) => idle.push(resolve)); => 
+g74 hung (own tests (timeout, exit 124)) memory-queue.mts:114 await: await  => 
+g75 skipped (does not parse) memory-queue.mts:114 relational: < => <=
+g76 skipped (does not parse) memory-queue.mts:114 relational: > => >=
+g77 hung (own tests (timeout, exit 124)) memory-queue.mts:117 statement deleted: closed = true; => 
+g78 hung (own tests (timeout, exit 124)) memory-queue.mts:117 boolean: true => false
+g79 hung (own tests (timeout, exit 124)) memory-queue.mts:118 statement deleted: stop.abort(new Error("the queue is closing")); => 
+g8 hung (own tests (timeout, exit 124)) memory-queue.mts:42 condition: pending > 0 => false
+g80 hung (own tests (timeout, exit 124)) memory-queue.mts:119 number: 0 => 1
+g81 killed (own tests) memory-queue.mts:120 statement deleted: await Promise.all(loops); => 
+g82 killed (own tests) memory-queue.mts:120 await: await  => 
+g83 hung (own tests (timeout, exit 124)) memory-queue.mts:121 number: 0 => 1
+g84 skipped (type position: no runtime effect) job-lock.mts:10 relational: < => <=
+g85 skipped (type position: no runtime effect) job-lock.mts:10 relational: > => >=
+g86 skipped (type position: no runtime effect) job-lock.mts:14 relational: < => <=
+g87 skipped (type position: no runtime effect) job-lock.mts:14 relational: > => >=
+g88 skipped (does not parse) job-lock.mts:19 relational: < => <=
+g89 skipped (does not parse) job-lock.mts:19 relational: > => >=
+g9 hung (own tests (timeout, exit 124)) memory-queue.mts:42 condition: pending > 0 => true
+g90 killed (own tests) job-lock.mts:23 condition: current !== undefined && current.expiresAt > now() => false
+g91 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) job-lock.mts:23 condition: current !== undefined && current.expiresAt > now() => true
+g92 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) job-lock.mts:23 equality: !== => ===
+g93 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) job-lock.mts:23 logical: && => ||
+g94 killed (own tests) job-lock.mts:23 relational: > => >=
+g95 killed (own tests) job-lock.mts:25 statement deleted: held.set(name, { holder, expiresAt: now() + ttlMs }); => 
+g96 killed (own tests) job-lock.mts:28 condition: held.get(name)?.holder === holder => false
+g97 killed (own tests) job-lock.mts:28 condition: held.get(name)?.holder === holder => true
+g98 killed (own tests) job-lock.mts:28 optional chain: ?. => .
+g99 killed (own tests) job-lock.mts:28 equality: === => !==
+m1 hung (own tests (timeout, exit 124)) memory-queue.mts:83 loop count: { length: options.concurrency } => { length: 1 }
+m10 killed (own tests) memory-queue.mts:62 result dropped: record.result = await retry( => await retry(
+m11 killed (own tests) memory-queue.mts:75 reason dropped: record.failedReason = last instanceof Error ? last.messag... => (deleted)
+m12 killed (own tests) memory-queue.mts:60 no handler passes: throw new AppError("INVALID_INPUT", `no handler for job $... => return;
+m13 killed (own tests) memory-queue.mts:28 snapshot dropped: const info = (record: Entry): JobInfo => ({ ...record }); => const info = (record: Entry): JobInfo => record;
+m14 hung (own tests (timeout, exit 124)) memory-queue.mts:121 idle not released on close: for (const resolve of idle.splice(0)) resolve(); // waiti... => (deleted)
+m15 killed (own tests) memory-queue.mts:92 dedupe off: if (existing !== undefined) return info(existing) => if (false as boolean) return info(existing)
+m16 hung (own tests (timeout, exit 124)) memory-queue.mts:90 id sequence: `job-${(sequence += 1)}` => `job-${sequence}`
+m17 killed (own tests) job-lock.mts:23 expiry boundary: current.expiresAt > now() => current.expiresAt >= now()
+m18 killed (own tests) job-lock.mts:28 release by anyone: if (held.get(name)?.holder === holder) held.delete(name); => held.delete(name);
+m19 killed (own tests) job-lock.mts:24 holder fixed: const holder = randomUUID();       held.set( => const holder = "h";       held.set(
+m2 hung (own tests (timeout, exit 124)) memory-queue.mts:83 loop count: { length: options.concurrency } => { length: options.concurrency + 1 }
+m20 killed (own tests) job-lock.mts:25 ttl dropped: held.set(name, { holder, expiresAt: now() + ttlMs }); => held.set(name, { holder, expiresAt: now() });
+m21 killed (own tests) job-lock.mts:39 SQL expiry boundary: WHERE job_locks.expires_at <= :now => WHERE job_locks.expires_at < :now
+m22 killed (own tests) job-lock.mts:39 SQL always takes: WHERE job_locks.expires_at <= :now => WHERE true
+m23 killed (own tests) job-lock.mts:51 SQL release by anyone: "DELETE FROM job_locks WHERE name = ? AND holder = ?" => "DELETE FROM job_locks WHERE name = ? AND ? IS NOT NULL"
+m24 killed (own tests) job-lock.mts:56 SQL ttl dropped: expires: at + ttlMs => expires: at
+m25 killed (own tests) job-lock.mts:54 SQL holder fixed: const holder = randomUUID();       const at = now(); => const holder = "h";       const at = now();
+m26 killed (own tests) job-lock.mts:56 SQL name dropped: take.get({ name, holder => take.get({ name: "x", holder
+m27 killed (own tests) tenant-job.mts:33 default tenant: throw new AppError("INVALID_INPUT", `job ${job.id} carrie... => return inTenant(context, "t-acme", work);
+m28 killed (own tests) tenant-job.mts:32 empty id accepted: typeof tenant !== "string" || tenant === "" => typeof tenant !== "string"
+m29 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) tenant-job.mts:18 box not opened: return context.run(() => {... => context.resolve(tenant);   return work();
+m3 killed (own tests) memory-queue.mts:66 option dropped: attempts: options.attempts, => attempts: 1,
+m30 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) tenant-job.mts:19 tenant not resolved: context.resolve(tenant); => (deleted)
+m31 killed (own tests) receipt.processor.mts:40 handler name: this.queue.process<ReceiptJob>("order-receipt" => this.queue.process<ReceiptJob>("order-receipts"
+m32 killed (own tests) receipt.processor.mts:44 tenant box removed: return runAsTenant(this.tenants, job, async () => {... => return (async () => {...
+m33 killed (own tests) receipt.processor.mts:47 gone order accepted: if (order === undefined) throw new AppError("INVALID_INPU... => (deleted)
+m34 killed (own tests) order-stored.listener.mts:27 event name: @OnEvent("order.stored") => @OnEvent("order.saved")
+m35 killed (own tests) order-stored.listener.mts:30 fixed tenant: const tenant = this.tenants.current(); => const tenant = "t-acme";
+m36 killed (own tests) order-stored.listener.mts:31 job name: this.queue.add<ReceiptJob>("order-receipt" => this.queue.add<ReceiptJob>("order-receipts"
+m37 killed (own tests) order-stored.listener.mts:31 ref dropped: { tenant, ref: event.ref } => { tenant, ref: "" }
+m38 killed (own tests) nightly-export.mts:20 cron changed: cron: "0 2 * * *" => cron: "0 3 * * *"
+m39 killed (own tests) nightly-export.mts:47 zone dropped: { name: NIGHTLY.name, timeZone: "UTC" } => { name: NIGHTLY.name }
+m4 killed (own tests) memory-queue.mts:67 option dropped: baseDelayMs: options.baseDelayMs, => baseDelayMs: 0,
+m40 killed (own tests) nightly-export.mts:20 name changed: name: "nightly-export" => name: "nightly"
+m41 killed (own tests) nightly-export.mts:20 ttl short: ttlMs: 30 * 60_000 => ttlMs: 1
+m42 killed (own tests) nightly-export.mts:56 first tenant only: for (const tenant of Object.keys(this.settings.known)) { => for (const tenant of Object.keys(this.settings.known).sli...
+m43 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:58 tenant box removed: counts[tenant] = await inTenant(this.tenants, tenant, work); => counts[tenant] = await work();
+m44 killed (own tests) nightly-export.mts:49 lock name: this.lock.acquire(NIGHTLY.name, NIGHTLY.ttlMs) => this.lock.acquire("other", NIGHTLY.ttlMs)
+m45 survived (other tests) nightly-export.mts:88 temporary file kept: const partial = `${target}.tmp`; => const partial = target;
+m46 killed (own tests) nightly-export.mts:87 file name: `${tenant}.ndjson` => `${tenant}.json`
+m47 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) nightly-export.mts:86 directory not made: await mkdir(this.dir, { recursive: true }); => (deleted)
+m48 killed (own tests) nightly-export.mts:63 error swallowed: this.logger.error("nightly export failed", { error });... => this.logger.error("nightly export failed", { error });...
+m49 survived (other tests) jobs.module.mts:45 queue not closed: await this.queue.close(); => (deleted)
+m5 killed (own tests) memory-queue.mts:68 option dropped: maxDelayMs: options.maxDelayMs, => maxDelayMs: options.baseDelayMs,
+m50 survived (other tests) jobs.module.mts:46 lock file not closed: if (this.lockDb?.isOpen === true) this.lockDb.close(); => (deleted)
+m51 killed (own tests) jobs.module.mts:55 schedule removed: imports: [ScheduleModule.forRoot(), OrdersModule], => imports: [OrdersModule],
+m52 killed (own tests) jobs.module.mts:74 lock always memory: db === undefined ? createMemoryLock() : createSqliteLock(... => createMemoryLock(),
+m53 killed (other tests) jobs.module.mts:60 queue default: concurrency: 2, attempts: 3, baseDelayMs: 100, maxDelayMs... => concurrency: 1, attempts: 3, baseDelayMs: 100, maxDelayMs...
+m54 killed (other tests) jobs.module.mts:61 options ignored: ...options.queue, => (deleted)
+m55 killed (own tests) jobs.module.mts:76 export dir ignored: { provide: EXPORT_DIR, useValue: options.exportDir } => { provide: EXPORT_DIR, useValue: undefined }
+m56 killed (own tests) jobs.module.mts:80 listener removed: OrderStoredListener, => (deleted)
+m57 killed (own tests) jobs.module.mts:78 receipt processor removed: ReceiptProcessor, => (deleted)
+m58 killed (own tests) orders.service.mts:45 emit removed: this.events.emit("order.stored", { ref: order.ref }); => (deleted)
+m59 killed (own tests) orders.service.mts:45 event name: this.events.emit("order.stored" => this.events.emit("order.saved"
+m6 hung (own tests (timeout, exit 124)) memory-queue.mts:69 option dropped: signal: stop.signal, => (deleted)
+m60 killed (own tests) orders.service.mts:45 payload: { ref: order.ref });     });   }    // Several => { ref: "" });     });   }    // Several
+m61 killed (own tests) orders.service.mts:42 emit outside afterCommit: this.transactions.afterCommit(() => {... => this.transactions.afterCommit(() => {...
+m62 killed (own tests, LEFT 29 temp folder(s)) orders.module.mts:11 emitter module removed: imports: [EventEmitterModule.forRoot()], => (deleted)
+m63 killed (other tests) app.module.mts:68 jobs always on: ...(jobs === undefined ? [] : [JobsModule.register(jobs)]), => JobsModule.register(jobs),
+m64 killed (other tests) app.module.mts:68 jobs never on: ...(jobs === undefined ? [] : [JobsModule.register(jobs)]), => (deleted)
+m65 killed (other tests) app.module.mts:68 jobs options dropped: JobsModule.register(jobs)] => JobsModule.register()]
+m7 killed (own tests) memory-queue.mts:70 option dropped: ...(options.random === undefined ? {} : { random: options... => (deleted)
+m8 killed (own tests) memory-queue.mts:48 close check moved: if (closed) return undefined; // jobs still waiting are l... => const next = waiting.shift();...
+m9 killed (own tests) memory-queue.mts:74 first reason: error.errors.at(-1) => error.errors.at(0)

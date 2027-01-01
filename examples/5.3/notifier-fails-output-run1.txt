@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.3/notifier-fails.mts
+Notifier paramtypes: ["Object"]
+interface: Nest can't resolve dependencies of the Notifier (?).
+  Please make sure that the argument at index [0] is available in the current module.
+  - This commonly occurs when using 'import type'
+    instead of 'import' for injectable classes
+@Inject(MAILER): boots
+mailer: sent to ana
+no @Injectable: boots
+clock: undefined

@@ -1,0 +1,160 @@
+// P5: BullMQ 6.9.11 (ioredis 6.2.0) against a throwaway redis-server on Node 26: the
+// job options the chapter names, what a worker does, retries with backoff, the failed set,
+// a custom jobId, removeOnComplete, a delayed job, a job scheduler, graceful close, and
+// the meaning of drain() (it is NOT "wait until idle"). REDIS_PORT comes from the runner.
+import { Queue, UnrecoverableError, Worker } from "bullmq";
+import { createHash } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(54)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const connection = { host: "127.0.0.1", port: Number(process.env["REDIS_PORT"]) };
+const suffix = `p05-${process.pid}`;
+const name = (n: string): string => `${n}-${suffix}`;
+const opened: (Queue | Worker)[] = [];
+const queue = (n: string): Queue => { const q = new Queue(name(n), { connection }); opened.push(q); return q; };
+const worker = (n: string, fn: ConstructorParameters<typeof Worker>[1], opts: object = {}): Worker => {
+  const w = new Worker(name(n), fn, { connection, ...opts }); opened.push(w); return w;
+};
+
+// 1. add, process, result, state, data carries the tenant
+{
+  const q = queue("basic");
+  const seen: unknown[] = [];
+  const w = worker("basic", async (job) => { seen.push(job.data); return { stored: 3 }; });
+  const job = await q.add("import", { tenant: "t-acme", rows: 3 });
+  show("state right after add", await job.getState());
+  await sleep(200);
+  show("data the worker saw", seen);
+  const done = await q.getJob(job.id as string);
+  show("state, returnvalue after the run", [await done?.getState(), done?.returnvalue]);
+  show("job counts", await q.getJobCounts("waiting", "active", "completed", "failed", "delayed"));
+  await w.close();
+}
+
+// 2. concurrency 3: the most jobs in the worker at once
+{
+  const q = queue("conc");
+  let now = 0; let max = 0;
+  const w = worker("conc", async () => { now += 1; max = Math.max(max, now); await sleep(60); now -= 1; }, { concurrency: 3 });
+  await q.addBulk(Array.from({ length: 9 }, (_, i) => ({ name: "j", data: { i } })));
+  await sleep(500);
+  show("concurrency 3: most at once", max);
+  await w.close();
+}
+
+// 3. attempts and exponential backoff: when each attempt ran
+{
+  const q = queue("retry");
+  const starts: number[] = [];
+  const w = worker("retry", async (job) => {
+    starts.push(Date.now());
+    if (job.attemptsMade < 2) throw new Error(`attempt ${job.attemptsMade + 1} failed`);
+    return "ok";
+  });
+  const job = await q.add("flaky", {}, { attempts: 4, backoff: { type: "exponential", delay: 100 } });
+  await sleep(900);
+  const gaps = starts.slice(1).map((t, i) => t - (starts[i] as number));
+  show("attempts run (2 fail, 3rd passes)", starts.length);
+  show("gap 1 >= 100 ms, gap 2 >= 200 ms", [gaps[0] as number >= 95, gaps[1] as number >= 195]);
+  const done = await q.getJob(job.id as string);
+  show("state, attemptsMade", [await done?.getState(), done?.attemptsMade]);
+  await w.close();
+}
+
+// 4. a job that always fails stays in the failed set; UnrecoverableError skips the retries
+{
+  const q = queue("fail");
+  const calls: string[] = [];
+  const w = worker("fail", async (job) => {
+    calls.push(job.name);
+    if (job.name === "permanent") throw new UnrecoverableError("bad row 7");
+    throw new Error("down");
+  });
+  await q.add("transient", {}, { attempts: 2, backoff: { type: "fixed", delay: 20 } });
+  await q.add("permanent", {}, { attempts: 5, backoff: { type: "fixed", delay: 20 } });
+  await sleep(500);
+  const failed = await q.getFailed();
+  show("failed set (name, attemptsMade, reason)", failed.map((j) => [j.name, j.attemptsMade, j.failedReason]).sort());
+  show("worker calls (transient twice, permanent once)", [...calls].sort());
+  await w.close();
+}
+
+// 5. removeOnComplete, removeOnFail with a count
+{
+  const q = queue("remove");
+  const w = worker("remove", async (job) => { if ((job.data as { bad?: boolean }).bad === true) throw new Error("no"); });
+  await q.add("a", {}, { removeOnComplete: true });
+  await q.add("b", { bad: true }, { removeOnFail: { count: 1 } });
+  await q.add("c", { bad: true }, { removeOnFail: { count: 1 } });
+  await sleep(300);
+  show("after the run: counts (completed kept? failed kept?)", await q.getJobCounts("completed", "failed"));
+  await w.close();
+}
+
+// 6. a custom jobId is the idempotency key: a second add with it creates nothing
+{
+  const q = queue("dedupe");
+  // the tenant-prefix habit of Chapter 5.6 ("t-acme:key-1") is refused by BullMQ itself
+  try { await q.add("import", {}, { jobId: "t-acme:key-1" }); } catch (e) { show("jobId with a colon", (e as Error).message); }
+  const id = createHash("sha256").update("t-acme\0key-1").digest("hex").slice(0, 16);
+  const a = await q.add("import", { n: 1 }, { jobId: id });
+  const b = await q.add("import", { n: 2 }, { jobId: id });
+  show("same jobId twice: same job, first data kept", [a.id === b.id, (await q.getJob(id))?.data]);
+  show("jobs in the queue", await q.getJobCounts("waiting"));
+}
+
+// 7. delayed job and states
+{
+  const q = queue("delayed");
+  const job = await q.add("later", {}, { delay: 150 });
+  show("delayed job state", await job.getState());
+  const w = worker("delayed", async () => "done");
+  await sleep(400);
+  show("after the delay", (await q.getJob(job.id as string))?.returnvalue);
+  await w.close();
+}
+
+// 8. a job scheduler (repeatable job) makes a job every 100 ms
+{
+  const q = queue("sched");
+  let runs = 0;
+  const w = worker("sched", async () => { runs += 1; });
+  await q.upsertJobScheduler("nightly", { every: 100 }, { name: "export", data: { kind: "nightly" } });
+  await sleep(550);
+  const schedulers = await q.getJobSchedulers();
+  show("scheduler runs in 550 ms (>= 3)", runs >= 3);
+  show("scheduler id, every", schedulers.map((s) => [s.key, s.every]));
+  await q.removeJobScheduler("nightly");
+  await w.close();
+}
+
+// 9. close: graceful waits for the active job; drain() empties the waiting list
+{
+  const q = queue("close");
+  let finished = false;
+  const w = worker("close", async () => { await sleep(300); finished = true; });
+  await q.add("slow", {});
+  await sleep(100);
+  const t0 = Date.now();
+  await w.close();
+  show("worker.close() waited for the active job", [finished, Date.now() - t0 >= 150]);
+  await q.addBulk([{ name: "x", data: {} }, { name: "y", data: {} }]);
+  show("waiting before queue.drain()", (await q.getJobCounts("waiting"))["waiting"]);
+  await q.drain();
+  show("waiting after queue.drain() (it removed them)", (await q.getJobCounts("waiting"))["waiting"]);
+}
+
+// 10. a worker with no Redis: what the error looks like (a closed port)
+{
+  const w = new Worker(name("down"), async () => {}, { connection: { host: "127.0.0.1", port: 1, retryStrategy: () => null } });
+  const errors: string[] = [];
+  w.on("error", (e) => errors.push((e as { code?: string }).code ?? e.message));
+  await sleep(300);
+  show("worker on a closed port emits 'error'", errors.length >= 1 ? errors[0] : "none");
+  await w.close(true).catch(() => undefined);
+}
+
+for (const x of opened) await x.close().catch(() => undefined);
+await sleep(50);
+process.exit(0);

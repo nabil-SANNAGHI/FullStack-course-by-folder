@@ -1,0 +1,8 @@
+$ node scripts/run-nest-example.mjs examples/5.4/schema-pipe.mts
+no pipe, bad body  -> 201 {"body":{"ref":"","qty":0}}
+pipe, bad body     -> 400 ["ref: required","qty: must be 1 or more"]
+pipe, extra key    -> 201 {"body":{"ref":"PO-1","qty":2}}
+transform: false   -> 201 {"body":{"ref":"PO-1","qty":2,"extra":"x"}}
+query limit=5      -> 200 {"limit":5,"type":"number"}
+query no limit     -> 200 {"limit":20,"type":"number"}
+query limit=abc    -> 400 ["limit: Invalid input: expected number, received NaN"]

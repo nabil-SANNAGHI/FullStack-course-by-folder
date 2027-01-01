@@ -1,0 +1,9 @@
+$ node dist/p10-per-tenant-config.mjs
+t-acme: {"timeoutMs":10000}
+t-globex: {"timeoutMs":25000}
+t-other: unknown tenant t-other
+merged object is a new one each call: true; source frozen: true
+tenant id with a dot: invalid configuration: tenants.acme.corp
+tenant id that is a path: invalid configuration: tenants.../etc
+timeout above the cap: invalid configuration: tenants.t-acme.timeoutMs
+exit 0

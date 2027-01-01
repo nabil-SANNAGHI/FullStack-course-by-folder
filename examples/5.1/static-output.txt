@@ -1,0 +1,4 @@
+$ node examples/5.1/static.mts
+GET /hello.txt -> 200 true
+again with If-None-Match -> 304
+GET /..%2fsecret.txt -> 404

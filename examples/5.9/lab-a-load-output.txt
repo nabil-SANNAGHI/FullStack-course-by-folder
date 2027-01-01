@@ -1,0 +1,14 @@
+$ for i in 1 2 3 4 5 6 7 8; do node -e 'for(;;){}' & done   # 8 busy loops, 4 CPUs
+$ cd acme-orders && for i in $(seq 1 10); do echo "run $i: $(node \
+    --enable-source-maps --test api-nest/dist/api-nest/test/*.test.mjs 2>&1 \
+    | grep -E '^ℹ (pass|fail|skipped) ' | tr '\n' ' ' | sed -E 's/ℹ //g; s/ $//')"; done
+run 1: pass 287 fail 0 skipped 0
+run 2: pass 287 fail 0 skipped 0
+run 3: pass 287 fail 0 skipped 0
+run 4: pass 287 fail 0 skipped 0
+run 5: pass 287 fail 0 skipped 0
+run 6: pass 287 fail 0 skipped 0
+run 7: pass 287 fail 0 skipped 0
+run 8: pass 287 fail 0 skipped 0
+run 9: pass 287 fail 0 skipped 0
+run 10: pass 287 fail 0 skipped 0

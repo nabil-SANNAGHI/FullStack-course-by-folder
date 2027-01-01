@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/p02b-ts1272.mts", "src/p02c-mailer.mts"],
+  "exclude": []
+}

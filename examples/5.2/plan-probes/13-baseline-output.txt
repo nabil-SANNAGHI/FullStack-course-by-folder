@@ -1,0 +1,1 @@
+acme-orders baseline at 2026-12-29 (Chapter 5.1 complete, HEAD cea71b8+): npm test 620 tests, 620 pass; node --test server/test/ 281 pass; api-express and api-contract tests: see per-file counts in the plan.

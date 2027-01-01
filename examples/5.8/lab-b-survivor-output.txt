@@ -1,0 +1,54 @@
+$ bash examples/5.8/probe-lab-b-survivors.sh
+unmutated:
+  default queue waits: 100,200,400,800,1600,2000,2000
+  8 tries: state and tries: failed 8
+  feed requests before reading: 0
+  import of three rows reports: {"stored":3}
+  key missing: issues: 1
+  key short: issues: 1
+  key spaces: issues: 1
+  key long: issues: 1
+  key number: issues: 1
+unmutated typecheck exit: 0
+== g100 jobs.module.mts:37 statement deleted: readonly queue: JobQueue; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'queue' does not exist on
+  no observation differs
+== g101 jobs.module.mts:38 statement deleted: readonly lockDb: DatabaseSync | undefined; =
+  typecheck exit 2: 3 error(s): error TS2339: Property 'lockDb' does not exist o
+  no observation differs
+== g119 jobs.module.mts:65 number: 2_000 => 1999
+  typecheck exit 0
+  original: default queue waits: 100,200,400,800,1600,2000,2000
+  mutant:   default queue waits: 100,200,400,800,1600,1999,1999
+== g120 jobs.module.mts:65 number: 2_000 => 2001
+  typecheck exit 0
+  original: default queue waits: 100,200,400,800,1600,2000,2000
+  mutant:   default queue waits: 100,200,400,800,1600,2001,2001
+== g15 imports.service.mts:26 statement deleted: readonly queue: JobQueue; => (deleted)
+  typecheck exit 2: 4 error(s): error TS2339: Property 'queue' does not exist on
+  no observation differs
+== g16 imports.service.mts:27 statement deleted: readonly tenants: TenantContext; => (dele
+  typecheck exit 2: 3 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g51 imports.controller.mts:19 statement deleted: readonly imports: ImportsService; => (
+  typecheck exit 2: 3 error(s): error TS2339: Property 'imports' does not exist 
+  no observation differs
+== g60 imports.controller.mts:35 optional chain: ?. => .
+  typecheck exit 2: 1 error(s): error TS2532: Object is possibly 'undefined'.
+  no observation differs
+== g73 import.processor.mts:23 number: 0 => 1
+  typecheck exit 0
+  original: feed requests before reading: 0
+  mutant:   feed requests before reading: 1
+== g79 import.processor.mts:35 statement deleted: readonly queue: JobQueue; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'queue' does not exist on
+  no observation differs
+== g80 import.processor.mts:36 statement deleted: readonly tenants: TenantContext; => (del
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenants' does not exist 
+  no observation differs
+== g81 import.processor.mts:37 statement deleted: readonly orders: OrdersService; => (dele
+  typecheck exit 2: 2 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== m51 import.processor.mts:65 stored count: return { stored: parsed.length }; => return {
+  typecheck exit 0
+  no observation differs

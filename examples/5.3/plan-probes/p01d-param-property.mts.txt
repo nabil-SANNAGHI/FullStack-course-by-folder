@@ -1,0 +1,8 @@
+// Probe 01d: a parameter property, no decorator: what Node type stripping says.
+class Billing {
+  constructor(private readonly rate: number) {}
+  total(qty: number): number {
+    return qty * this.rate;
+  }
+}
+console.log(new Billing(2).total(3));

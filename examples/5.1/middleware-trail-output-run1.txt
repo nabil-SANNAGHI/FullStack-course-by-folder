@@ -1,0 +1,11 @@
+$ node examples/5.1/middleware-trail.mts
+/x -> 200 c
+  A url=/x base= orig=/x
+  B1 url=/x base= orig=/x
+  B2 next('route')
+  C answers
+/m/y?q=1 -> 200 fallback sees /y?q=1
+  A url=/m/y?q=1 base= orig=/m/y?q=1
+  R url=/y?q=1 base=/m orig=/m/y?q=1
+  R-get next('router')
+  M answers

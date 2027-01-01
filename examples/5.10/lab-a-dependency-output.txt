@@ -1,0 +1,9 @@
+$ git diff --stat dbc0db5 -- acme-orders/package.json acme-orders/package-lock.json
+ acme-orders/package-lock.json | 74 +++++++++++++++++++++++++++++++++++++++++++
+ acme-orders/package.json      |  1 +
+ 2 files changed, 75 insertions(+)
+$ git diff -U0 dbc0db5 -- acme-orders/package.json | grep '^[+-] '
++    "@nestjs/terminus": "12.2.1",
+$ cd acme-orders && npm ls @nestjs/terminus | sed -E '1s# /.*$##; /^$/d'
+acme-orders@0.1.0
+`-- @nestjs/terminus@12.2.1

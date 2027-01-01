@@ -1,0 +1,4 @@
+$ node examples/5.2/no-socket.mts
+GET found: 200 {"ref":"A-1","qty":1}
+POST bad body: 400 {"error":{"code":"INVALID_ORDER","message":"ref: empty"}}
+POST bad JSON: 400 {"error":{"code":"BAD_JSON","message":"bad JSON"}}

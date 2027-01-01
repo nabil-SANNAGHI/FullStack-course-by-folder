@@ -1,0 +1,28 @@
+zod 4.6.7
+a {} -> {"limit":20}
+b {"limit":"5"} -> {"limit":5}
+c {"limit":""} -> [{"code":"too_small","path":["limit"],"message":"Too small: expected number to be >=1"}]
+d {"limit":"abc"} -> [{"code":"invalid_type","path":["limit"],"message":"Invalid input: expected number, received NaN"}]
+e {"limit":"1e2"} -> {"limit":100}
+f {"limit":"10.5"} -> [{"code":"invalid_type","path":["limit"],"message":"Invalid input: expected int, received number"}]
+g {"limit":["1","2"]} -> [{"code":"invalid_type","path":["limit"],"message":"Invalid input: expected number, received NaN"}]
+h {"limit":"101"} -> [{"code":"too_big","path":["limit"],"message":"Too big: expected number to be <=100"}]
+i {"limit":"0x10"} -> {"limit":16}
+j {"limit":" 7 "} -> {"limit":7}
+k {"limit":"5","extra":"x"} -> {"limit":5}
+strictObject: [{"code":"unrecognized_keys","keys":["extra","other"],"path":[],"message":"Unrecognized keys: \"extra\", \"other\""}]
+typeof flatten: function | z.flattenError: function | z.treeifyError: function | z.prettifyError: function
+flattenError: {"formErrors":[],"fieldErrors":{"limit":["Invalid input: expected number, received NaN"],"cursor":["Invalid input: expected string, received number"]}}
+treeifyError: {"errors":[],"properties":{"limit":{"errors":["Invalid input: expected number, received NaN"]},"cursor":{"errors":["Invalid input: expected string, received number"]}}}
+prettifyError:
+✖ Invalid input: expected number, received NaN
+  → at limit
+✖ Invalid input: expected string, received number
+  → at cursor
+error instanceof Error: true ZodError | message is JSON: true
+adapter bad: [{"code":"custom","message":"not an order","path":[]}]
+adapter ok: {"ok":1}
+parse default: {"limit":20}
+params empty: ["Too small: expected string to have >=1 characters"]
+nested path: [["lines",0,"qty"]]
+async refine in safeParse: $ZodAsyncError Encountered Promise during synchronous parse. Use .parseAsync() instea

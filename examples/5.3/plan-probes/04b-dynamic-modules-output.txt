@@ -1,0 +1,8 @@
+two registrations: A dir a id 1 | B dir b id 2 | same instance: false
+equal options, two imports: StoreService constructed 2 time(s) | same instance: false
+one DynamicModule object imported twice: StoreService constructed 1 time(s) | same instance: true
+forRoot() returns: module BuiltModule global true provider keys module,providers,global
+builder forRoot -> sync
+builder forRootAsync -> async
+static methods on BuiltModule: forRoot,forRootAsync
+exit 0

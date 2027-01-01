@@ -1,0 +1,78 @@
+// file: acme-orders/api-nest/src/jobs/import.processor.mts
+// The consumer of "import-orders" jobs (Section 5.8.8). It re-enters the job's tenant,
+// checks every row with the core's supplierOrders (the lazy, validating reader that the
+// Part 01 import uses), and stores the whole batch in one unit (Section 5.7.8): all
+// rows, or none. It also consumes "order-receipt" jobs (Section 5.8.5).
+import { Inject, Injectable } from "@nestjs/common";
+import type { OnModuleInit } from "@nestjs/common";
+import { AppError } from "acme-orders";
+import type { FeedPage, SupplierFeed } from "acme-orders";
+import { supplierOrders } from "../../../src/orders/import-orders.mts";
+import type { Logger } from "../../../server/src/log/logger.mts";
+import { OrdersService } from "../orders/orders.service.mts";
+import { LOGGER, JOB_QUEUE } from "../tokens.mts";
+import { TenantContext } from "../tenant/tenant-context.mts";
+import type { JobQueue } from "./job-queue.mts";
+import type { ImportJob } from "./imports.service.mts";
+import { runAsTenant } from "./tenant-job.mts";
+import type { TenantJob } from "./tenant-job.mts";
+
+// The rows already in memory, served as pages: the shape the core reader takes.
+function feedOf(rows: readonly unknown[], pageSize = 100): SupplierFeed {
+  return {
+    requests: 0,
+    async fetchPage(cursor: string | undefined): Promise<FeedPage> {
+      const start = cursor === undefined ? 0 : Number(cursor);
+      const end = start + pageSize;
+      return { orders: rows.slice(start, end),
+        nextCursor: end < rows.length ? String(end) : undefined };
+    },
+  };
+}
+
+export interface ReceiptJob extends TenantJob {
+  readonly ref: string;
+}
+
+@Injectable()
+export class ImportProcessor implements OnModuleInit {
+  readonly queue: JobQueue;
+  readonly tenants: TenantContext;
+  readonly orders: OrdersService;
+  readonly logger: Logger;
+
+  constructor(
+    @Inject(JOB_QUEUE) queue: JobQueue,
+    tenants: TenantContext,
+    orders: OrdersService,
+    @Inject(LOGGER) logger: Logger,
+  ) {
+    this.queue = queue;
+    this.tenants = tenants;
+    this.orders = orders;
+    this.logger = logger;
+  }
+
+  onModuleInit(): void {
+    this.queue.process<ImportJob>("import-orders", (job) => this.importRows(job.data));
+    this.queue.process<ReceiptJob>("order-receipt", (job) => this.receipt(job.data));
+  }
+
+  importRows(data: ImportJob): Promise<{ stored: number }> {
+    return runAsTenant(this.tenants, data.tenant, async () => {
+      const parsed = [];
+      for await (const row of supplierOrders(feedOf(data.rows))) parsed.push(row);
+      await this.orders.placeMany(parsed); // one unit: all rows, or none
+      return { stored: parsed.length };
+    });
+  }
+
+  receipt(data: ReceiptJob): Promise<void> {
+    return runAsTenant(this.tenants, data.tenant, async () => {
+      const order = await this.orders.find(data.ref);
+      if (order === undefined) throw new AppError("INVALID_INPUT", "order is gone");
+      this.logger.info("receipt sent", { ref: data.ref, tenant: data.tenant,
+        lines: order.lines.length });
+    });
+  }
+}

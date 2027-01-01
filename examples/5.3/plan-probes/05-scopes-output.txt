@@ -1,0 +1,14 @@
+DEFAULT only: after boot           {"shared":1,"perRequest":0,"transient":0,"consumer":0,"controller":1}
+DEFAULT only: after 3 requests     {"shared":1,"perRequest":0,"transient":0,"consumer":0,"controller":1}
+REQUEST bubbles to consumer: after boot {"shared":0,"perRequest":0,"transient":0,"consumer":0,"controller":0}
+REQUEST bubbles to consumer: after 3 requests {"shared":0,"perRequest":3,"transient":0,"consumer":3,"controller":3}
+TRANSIENT: after boot (2 consumers) {"shared":0,"perRequest":0,"transient":2,"consumer":0,"controller":0}
+consumers share the transient: false
+get(Transient): Transient is marked as a scoped provider. Request and transient-scoped providers can't be used in combination with "get()" method. Please, use "resolve()" instead.
+resolve(Transient) twice, same instance: false
+REQUEST: after boot                {"shared":0,"perRequest":0,"transient":0,"consumer":0,"controller":0}
+get(PerRequest): PerRequest is marked as a scoped provider. Request and transient-scoped providers can't be used in combination with "get()" method. Please, use "resolve()" instead.
+resolve with the same context id, same instance: true
+resolve with another context id, same instance: false
+REQUEST: after 3 resolves          {"shared":0,"perRequest":2,"transient":0,"consumer":0,"controller":0}
+exit 0

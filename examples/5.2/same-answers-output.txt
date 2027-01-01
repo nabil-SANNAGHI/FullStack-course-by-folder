@@ -1,0 +1,14 @@
+$ node examples/5.2/same-answers.mts
+POST /orders     valid order  same
+  201 {"ref":"PO-1","qty":2}
+POST /orders     rule broken  same
+  400 {"error":{"code":"INVALID_INPUT","message":"qty above 100"}}
+POST /orders     bad fields   same
+  400 {"error":{"code":"INVALID_ORDER","message":"ref: empty; qty: not an integer"}}
+POST /orders     bad JSON     same
+  400 {"error":{"code":"BAD_JSON","message":"bad JSON"}}
+GET /orders/PO-1 found        same
+  200 {"ref":"PO-1","qty":2}
+GET /orders/PO-9 missing      same
+  404 {"error":{"code":"NOT_FOUND"}}
+identical answers: 6 of 6

@@ -1,0 +1,18 @@
+$ node dist/p01-config-basics.mjs
+== A: validate sees the whole process.env, the result is served typed
+  validate received PROBE_MARKER: true; many keys
+  PORT=3000 typeof=number
+  get unknown -> undefined
+  get with default -> fallback
+  getOrThrow unknown -> Configuration key "NOPE" does not exist
+  process.env.PORT after validate: 3000 (typeof string)
+== B: ConfigService without isGlobal, in a module that does not import ConfigModule
+  Nest can't resolve dependencies of the Feature (?). Please make sure that the argument ConfigService at index [0] is available in the FeatureModule module.
+  with isGlobal: true -> injected
+== C: keeping the test environment out of process.env
+  ignoreEnvVars: validate received PROBE_MARKER: false
+  PORT=4000 typeof=number; process.env.PORT now 4000
+== D: does ConfigService fall back on process.env? (a variable that no namespace loaded)
+  skipProcessEnv: false -> get("ONLY_IN_PROCESS_ENV") = yes; get("own") = 1
+  skipProcessEnv: true  -> get("ONLY_IN_PROCESS_ENV") = undefined; get("own") = 1
+exit 0

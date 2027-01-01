@@ -1,0 +1,26 @@
+// Probe 02g: a dependency that cannot be resolved, with Nest's DEFAULT abortOnError.
+import "reflect-metadata";
+import { Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+interface Mailer {
+  send(to: string): string;
+}
+@Injectable()
+class Notifier {
+  readonly mailer: Mailer;
+  constructor(mailer: Mailer) {
+    this.mailer = mailer;
+  }
+}
+@Module({ providers: [Notifier] })
+class AppModule {}
+
+process.on("exit", (code) => console.log("exit event, code", code));
+try {
+  await NestFactory.create(AppModule, { logger: ["error"] });
+  console.log("create() returned");
+} catch {
+  console.log("caught in the caller's try/catch");
+}
+console.log("after the try/catch");

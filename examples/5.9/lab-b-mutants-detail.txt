@@ -1,0 +1,255 @@
+g1 skipped (type position: no runtime effect) envelope.mts:13 relational: < => <=
+g10 skipped (does not parse) envelope.mts:32 relational: > => >=
+g100 killed (own tests) service.mts:40 await: await  => 
+g101 skipped (does not parse) service.mts:41 relational: < => <=
+g102 skipped (does not parse) service.mts:41 relational: > => >=
+g103 killed (own tests) service.mts:45 boolean: false => true
+g104 killed (own tests) audit-log.mts:14 statement deleted: readonly rows: AuditRow[] = []; => 
+g105 skipped (does not parse) audit-log.mts:16 relational: < => <=
+g106 skipped (does not parse) audit-log.mts:16 relational: > => >=
+g107 killed (own tests, a test timed out) audit-log.mts:19 statement deleted: this.rows.push(row); => 
+g108 killed (own tests, a test timed out) audit-log.mts:20 number: 0 => 1
+g109 skipped (does not parse) audit-log.mts:23 relational: < => <=
+g11 skipped (does not parse) envelope.mts:33 relational: < => <=
+g110 skipped (does not parse) audit-log.mts:23 relational: > => >=
+g111 skipped (does not parse) audit-log.mts:24 relational: < => <=
+g112 skipped (does not parse) audit-log.mts:24 relational: > => >=
+g113 killed (own tests, a test timed out) audit-log.mts:26 condition: this.rows.length >= count => false
+g114 killed (own tests) audit-log.mts:26 condition: this.rows.length >= count => true
+g115 killed (own tests, a test timed out) audit-log.mts:26 relational: >= => >
+g116 killed (own tests, a test timed out) audit-log.mts:29 statement deleted: check(); => 
+g117 survived (other tests) audit.handler.mts:14 statement deleted: readonly log: AuditLog; => 
+g118 survived (other tests) audit.handler.mts:15 statement deleted: readonly tenants: TenantContext; => 
+g119 killed (own tests, a test timed out) audit.handler.mts:18 statement deleted: this.log = log; => 
+g12 skipped (does not parse) envelope.mts:33 relational: > => >=
+g120 killed (own tests, a test timed out) audit.handler.mts:19 statement deleted: this.tenants = tenants; => 
+g121 skipped (does not parse) audit.handler.mts:23 relational: < => <=
+g122 skipped (does not parse) audit.handler.mts:23 relational: > => >=
+g123 skipped (does not parse) audit.handler.mts:23 relational: < => <=
+g124 skipped (does not parse) audit.handler.mts:23 relational: > => >=
+g125 skipped (does not parse) audit.handler.mts:24 relational: < => <=
+g126 skipped (does not parse) audit.handler.mts:24 relational: > => >=
+g127 survived (other tests) audit.handler.mts:27 optional chain: ?. => .
+g128 survived (other tests) order-audit.publisher.mts:17 statement deleted: readonly client: ClientProxy; => 
+g129 survived (other tests) order-audit.publisher.mts:18 statement deleted: readonly tenants: TenantContext; => 
+g13 skipped (does not parse) envelope.mts:34 relational: < => <=
+g130 survived (other tests) order-audit.publisher.mts:19 statement deleted: readonly logger: Logger; => 
+g131 killed (own tests, a test timed out) order-audit.publisher.mts:26 statement deleted: this.client = client; => 
+g132 killed (own tests, a test timed out) order-audit.publisher.mts:27 statement deleted: this.tenants = tenants; => 
+g133 killed (own tests, a test timed out) order-audit.publisher.mts:28 statement deleted: this.logger = logger; => 
+g134 skipped (does not parse) order-audit.publisher.mts:32 relational: < => <=
+g135 skipped (does not parse) order-audit.publisher.mts:32 relational: > => >=
+g136 killed (own tests) order-audit.publisher.mts:34 optional chain: ?. => .
+g137 killed (own tests, a test timed out) order-audit.publisher.mts:36 statement deleted: await firstValueFrom(this.client.emit("order.created", message)); => 
+g138 killed (own tests) order-audit.publisher.mts:36 await: await  => 
+g139 killed (own tests, a test timed out) order-audit.publisher.mts:38 statement deleted: this.logger.warn("audit event not sent", { ref: event.ref, error }); => 
+g14 skipped (does not parse) envelope.mts:34 relational: > => >=
+g140 survived (other tests) app-exception.filter.mts:19 statement deleted: readonly logger: Logger; => 
+g141 survived (other tests) app-exception.filter.mts:20 statement deleted: readonly tenant: TenantContext; => 
+g142 killed (own tests) app-exception.filter.mts:23 statement deleted: this.logger = logger; => 
+g143 killed (own tests) app-exception.filter.mts:24 statement deleted: this.tenant = tenant; => 
+g144 skipped (does not parse) app-exception.filter.mts:28 relational: < => <=
+g145 skipped (does not parse) app-exception.filter.mts:28 relational: > => >=
+g146 killed (own tests) app-exception.filter.mts:29 condition: exception instanceof MethodNotAllowed => false
+g147 killed (own tests) app-exception.filter.mts:29 condition: exception instanceof MethodNotAllowed => true
+g148 killed (own tests, a test timed out) app-exception.filter.mts:31 statement deleted: handleError(response, toKnownNestError(exception), this.logger.child({ tenantId })); => 
+g149 survived (other tests) bearer.guard.mts:19 statement deleted: readonly reflector: Reflector; => 
+g15 killed (own tests) envelope.mts:34 optional chain: ?. => .
+g150 killed (own tests) bearer.guard.mts:22 statement deleted: this.reflector = reflector; => 
+g151 killed (own tests) bearer.guard.mts:27 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => false
+g152 killed (own tests) bearer.guard.mts:27 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => true
+g153 killed (own tests) bearer.guard.mts:27 relational: < => <=
+g154 killed (own tests) bearer.guard.mts:27 relational: > => >=
+g155 killed (own tests) bearer.guard.mts:28 boolean: true => false
+g156 skipped (does not parse) bearer.guard.mts:30 relational: < => <=
+g157 skipped (does not parse) bearer.guard.mts:30 relational: > => >=
+g158 killed (own tests) bearer.guard.mts:34 condition: session === undefined => false
+g159 killed (own tests) bearer.guard.mts:34 condition: session === undefined => true
+g16 killed (own tests) envelope.mts:35 optional chain: ?. => .
+g160 killed (own tests) bearer.guard.mts:34 equality: === => !==
+g161 killed (own tests) bearer.guard.mts:38 condition: roles !== undefined && !roles.includes(session.role) => false
+g162 killed (own tests) bearer.guard.mts:38 condition: roles !== undefined && !roles.includes(session.role) => true
+g163 killed (own tests) bearer.guard.mts:38 equality: !== => ===
+g164 killed (own tests) bearer.guard.mts:38 logical: && => ||
+g165 killed (own tests) bearer.guard.mts:38 negation: ! => 
+g166 killed (own tests) bearer.guard.mts:41 statement deleted: request.principal = session; => 
+g167 killed (own tests) bearer.guard.mts:42 boolean: true => false
+g17 killed (own tests) envelope.mts:36 condition: typeof tenant !== "string" || tenant === "" => false
+g18 killed (own tests, a test timed out) envelope.mts:36 condition: typeof tenant !== "string" || tenant === "" => true
+g19 killed (own tests, a test timed out) envelope.mts:36 equality: !== => ===
+g2 skipped (type position: no runtime effect) envelope.mts:13 relational: > => >=
+g20 killed (own tests) envelope.mts:36 logical: || => &&
+g21 killed (own tests, a test timed out) envelope.mts:36 equality: === => !==
+g22 survived (other tests) envelope.mts:41 optional chain: ?. => .
+g23 killed (own tests) envelope.mts:41 equality: === => !==
+g24 killed (own tests, a test timed out) envelope.mts:44 statement deleted: tenants.resolve(tenant); => 
+g25 killed (own tests) quote-client.mts:16 equality: === => !==
+g26 killed (own tests) quote-client.mts:16 logical: && => ||
+g27 killed (own tests) quote-client.mts:16 equality: !== => ===
+g28 killed (own tests) quote-client.mts:16 logical: && => ||
+g29 killed (own tests) quote-client.mts:16 logical: && => ||
+g3 skipped (does not parse) envelope.mts:19 relational: < => <=
+g30 survived (other tests) quote-client.mts:20 statement deleted: readonly client: ClientProxy; => 
+g31 survived (other tests) quote-client.mts:21 statement deleted: readonly tenants: TenantContext; => 
+g32 survived (other tests) quote-client.mts:22 statement deleted: readonly deadlineMs: number; => 
+g33 killed (own tests) quote-client.mts:29 statement deleted: this.client = client; => 
+g34 killed (own tests) quote-client.mts:30 statement deleted: this.tenants = tenants; => 
+g35 killed (own tests) quote-client.mts:31 statement deleted: this.deadlineMs = deadlineMs; => 
+g36 skipped (does not parse) quote-client.mts:34 relational: < => <=
+g37 skipped (does not parse) quote-client.mts:34 relational: > => >=
+g38 killed (own tests) quote-client.mts:35 optional chain: ?. => .
+g39 killed (own tests) quote-client.mts:37 await: await  => 
+g4 skipped (does not parse) envelope.mts:19 relational: > => >=
+g40 killed (own tests) quote-client.mts:38 relational: < => <=
+g41 killed (own tests) quote-client.mts:38 relational: > => >=
+g42 killed (own tests) quote-client.mts:42 condition: isCoded(error) && error.code === "INVALID_INPUT" => false
+g43 killed (own tests) quote-client.mts:42 condition: isCoded(error) && error.code === "INVALID_INPUT" => true
+g44 killed (own tests) quote-client.mts:42 logical: && => ||
+g45 killed (own tests) quote-client.mts:42 equality: === => !==
+g46 killed (own tests) quote-client.mts:45 condition: error instanceof Error && error.name === "TimeoutError" => false
+g47 killed (own tests) quote-client.mts:45 condition: error instanceof Error && error.name === "TimeoutError" => true
+g48 killed (own tests) quote-client.mts:45 logical: && => ||
+g49 killed (own tests) quote-client.mts:45 equality: === => !==
+g5 skipped (does not parse) envelope.mts:23 relational: < => <=
+g50 killed (own tests) quote-client.mts:47 boolean: true => false
+g51 killed (own tests) quote-client.mts:49 condition: error instanceof Error &&           /ECONNREFUSED|Connection closed/.test(error.message) => false
+g52 killed (own tests) quote-client.mts:49 condition: error instanceof Error &&           /ECONNREFUSED|Connection closed/.test(error.message) => true
+g53 killed (own tests) quote-client.mts:49 logical: && => ||
+g54 killed (own tests) quote-client.mts:52 boolean: true => false
+g55 survived (other tests) quote.handler.mts:16 statement deleted: readonly service: QuoteService; => 
+g56 survived (other tests) quote.handler.mts:17 statement deleted: readonly tenants: TenantContext; => 
+g57 killed (own tests) quote.handler.mts:20 statement deleted: this.service = service; => 
+g58 killed (own tests) quote.handler.mts:21 statement deleted: this.tenants = tenants; => 
+g59 skipped (does not parse) quote.handler.mts:25 relational: < => <=
+g6 skipped (does not parse) envelope.mts:23 relational: > => >=
+g60 skipped (does not parse) quote.handler.mts:25 relational: > => >=
+g61 skipped (does not parse) quote.handler.mts:25 relational: < => <=
+g62 skipped (does not parse) quote.handler.mts:25 relational: > => >=
+g63 killed (own tests) quote.handler.mts:26 relational: < => <=
+g64 killed (own tests) quote.handler.mts:26 relational: > => >=
+g65 killed (own tests) quote.handler.mts:28 condition: !parsed.success => false
+g66 killed (own tests) quote.handler.mts:28 condition: !parsed.success => true
+g67 killed (own tests) quote.handler.mts:28 negation: ! => 
+g68 killed (own tests) quote.handler.mts:31 number: 0 => 1
+g69 survived (other tests) quote.handler.mts:31 optional chain: ?. => .
+g7 skipped (does not parse) envelope.mts:29 relational: < => <=
+g70 killed (own tests) quote.handler.mts:37 condition: error instanceof RangeError => false
+g71 killed (own tests) quote.handler.mts:37 condition: error instanceof RangeError => true
+g72 killed (own tests) quote.service.mts:15 number: 5_000 => 4999
+g73 killed (own tests) quote.service.mts:15 number: 5_000 => 5001
+g74 killed (own tests) quote.service.mts:15 number: 500 => 499
+g75 killed (own tests) quote.service.mts:15 number: 500 => 501
+g76 killed (own tests) quote.service.mts:15 number: 0 => 1
+g77 killed (own tests) quote.service.mts:16 number: 0 => 1
+g78 killed (own tests) quote.service.mts:16 number: 4_000_000_000_000 => 3999999999999
+g79 killed (own tests) quote.service.mts:16 number: 4_000_000_000_000 => 4000000000001
+g8 skipped (does not parse) envelope.mts:29 relational: > => >=
+g80 killed (own tests) quote.service.mts:18 number: 500 => 499
+g81 killed (own tests) quote.service.mts:18 number: 500 => 501
+g82 killed (own tests) quote.service.mts:19 number: 10_000 => 10001
+g83 killed (own tests) quote.service.mts:19 number: 10_000 => 9999
+g84 survived (other tests) quote.service.mts:24 statement deleted: readonly pricer: Pricer; => 
+g85 survived (other tests) quotes.controller.mts:12 statement deleted: readonly quotes: QuoteClient; => 
+g86 killed (own tests) quotes.controller.mts:15 statement deleted: this.quotes = quotes; => 
+g87 skipped (does not parse) quotes.controller.mts:20 relational: < => <=
+g88 skipped (does not parse) quotes.controller.mts:20 relational: > => >=
+g89 skipped (type position: no runtime effect) service.mts:19 relational: < => <=
+g9 skipped (does not parse) envelope.mts:32 relational: < => <=
+g90 skipped (type position: no runtime effect) service.mts:19 relational: > => >=
+g91 skipped (does not parse) service.mts:25 relational: < => <=
+g92 skipped (does not parse) service.mts:25 relational: > => >=
+g93 killed (own tests) service.mts:31 await: await  => 
+g94 killed (own tests) service.mts:31 relational: < => <=
+g95 killed (own tests) service.mts:31 relational: > => >=
+g96 killed (own tests (a fixed port: a failed test or the limit)) service.mts:35 number: 0 => 1
+g97 survived (other tests) service.mts:36 boolean: false => true
+g98 survived (other tests) service.mts:38 boolean: false => true
+g99 killed (own tests) service.mts:40 statement deleted: await app.listen(); => 
+m1 killed (own tests) envelope.mts:36 guard removed: if (typeof tenant !== "string" || tenant === "") { => if (false as boolean) {
+m10 killed (own tests, a test timed out) envelope.mts:42 payload dropped: const payload = (message as { payload: T }).payload; => const payload = undefined as T;
+m11 killed (own tests) envelope.mts:29 async dropped: export async function open<T, R>( => export function open<T, R>(
+m12 killed (own tests, a test timed out) quote-client.mts:39 deadline dropped: .pipe(timeout(this.deadlineMs)) => .pipe()
+m13 survived (own tests, a slow pass (a test timed out at the 20 s limit)) quote-client.mts:39 deadline ignored: .pipe(timeout(this.deadlineMs)) => .pipe(timeout(60_000))
+m14 killed (own tests) quote-client.mts:42 code changed: error.code === "INVALID_INPUT" => error.code === "INVALID"
+m15 killed (own tests) quote-client.mts:43 invalid input message: throw new AppError("INVALID_INPUT", error.message); => throw new AppError("INVALID_INPUT", "bad");
+m16 killed (own tests) quote-client.mts:45 timeout name: error.name === "TimeoutError" => error.name === "Timeout"
+m17 killed (own tests) quote-client.mts:50 refused only: /ECONNREFUSED|Connection closed/ => /ECONNREFUSED/
+m18 killed (own tests) quote-client.mts:50 closed only: /ECONNREFUSED|Connection closed/ => /Connection closed/
+m19 killed (own tests) quote-client.mts:47 not retryable: "the quote service did not answer in time", { retryable: ... => "the quote service did not answer in time", { cause: erro...
+m2 killed (own tests) envelope.mts:36 empty tenant accepted: if (typeof tenant !== "string" || tenant === "") { => if (typeof tenant !== "string") {
+m20 killed (own tests) quote-client.mts:52 not retryable: "the quote service is unavailable", { retryable: true, ca... => "the quote service is unavailable", { cause: error });
+m21 killed (own tests) quote-client.mts:52 cause dropped: "the quote service is unavailable", { retryable: true, ca... => "the quote service is unavailable", { retryable: true });
+m22 killed (own tests) quote-client.mts:54 bug hidden: throw error; // a bug => throw new AppError("SUPPLIER_UNAVAILABLE", "x"); // a bug...
+m23 killed (own tests) quote-client.mts:38 pattern name: .send<Quote, typeof message>("quote", message) => .send<Quote, typeof message>("quotes", message)
+m24 killed (own tests) quote-client.mts:35 no envelope: const message = seal(this.tenants, getContext()?.requestI... => const message = body as never;
+m25 killed (own tests) quote-client.mts:35 request id dropped: getContext()?.requestId, body => undefined, body
+m26 killed (own tests) quote.handler.mts:28 validation removed: if (!parsed.success) { => if (false as boolean) {
+m27 killed (own tests) quote.handler.mts:30 code changed: code: "INVALID_INPUT",           message: parsed.error => code: "BAD",           message: parsed.error
+m28 killed (own tests) quote.handler.mts:31 issue message dropped: parsed.error.issues[0]?.message ?? "bad quote" => "bad quote"
+m29 survived (other tests) quote.handler.mts:35 unparsed payload used: this.service.price(parsed.data) => this.service.price(payload as QuoteBodyDto)
+m3 killed (own tests, a test timed out) envelope.mts:44 tenant not resolved: tenants.resolve(tenant); => (deleted)
+m30 killed (own tests) quote.handler.mts:37 range error unmapped: if (error instanceof RangeError) { => if (false as boolean) {
+m31 killed (own tests) quote.handler.mts:46 pattern changed: @MessagePattern("ping") => @MessagePattern("pong")
+m32 killed (own tests) quote.handler.mts:24 pattern changed: @MessagePattern("quote") => @MessagePattern("price")
+m33 killed (own tests) quote.handler.mts:48 ping answer: return "pong"; => return "ping" as "pong";
+m34 killed (own tests) quote.dto.mts:11 limit: .min(1).max(100) => .min(1).max(101)
+m35 killed (own tests) quote.dto.mts:11 limit: .min(1).max(100) => .min(0).max(100)
+m36 killed (own tests) quote.dto.mts:9 limit: quantity: z.number().int().min(0).max(10_000) => quantity: z.number().int().max(10_000)
+m37 killed (own tests) quote.dto.mts:9 limit: quantity: z.number().int().min(0).max(10_000) => quantity: z.number().int().min(0).max(10_001)
+m38 killed (own tests) quote.dto.mts:9 limit: quantity: z.number().int().min(0).max(10_000) => quantity: z.number().min(0).max(10_000)
+m39 killed (own tests) quote.dto.mts:10 limit: unitPriceMinor: z.number().int().min(0).max(100_000_000) => unitPriceMinor: z.number().int().max(100_000_000)
+m4 killed (own tests) envelope.mts:45 no request context: return withContext({ requestId, tenantId: tenant }, async... => return work(payload);
+m40 killed (own tests) quote.dto.mts:10 limit: unitPriceMinor: z.number().int().min(0).max(100_000_000) => unitPriceMinor: z.number().int().min(0).max(100_000_001)
+m41 killed (own tests) quote.dto.mts:8 limit: sku: z.string().min(1).max(32) => sku: z.string().min(0).max(32)
+m42 killed (own tests) quote.dto.mts:8 limit: sku: z.string().min(1).max(32) => sku: z.string().min(1).max(33)
+m43 killed (own tests) quote.service.mts:15 policy number: amountOffMinor: 500 => amountOffMinor: 0
+m44 killed (own tests) quote.service.mts:15 policy number: minSubtotalMinor: 5_000 => minSubtotalMinor: 7_000
+m45 killed (own tests) quote.service.mts:18 policy number: shippingMinor: 500 => shippingMinor: 600
+m46 killed (own tests) quote.service.mts:19 policy number: freeShippingFromMinor: 10_000 => freeShippingFromMinor: 20_000
+m47 killed (own tests) quote.service.mts:19 policy number: freeShippingFromMinor: 10_000 => freeShippingFromMinor: 10_001
+m48 killed (own tests) quote.service.mts:13 policy number: currency: "EUR",   promotions => currency: "USD",   promotions
+m49 killed (own tests) quotes.controller.mts:19 status code: @HttpCode(HttpStatus.OK) => @HttpCode(HttpStatus.CREATED)
+m5 killed (own tests) envelope.mts:45 context tenant dropped: { requestId, tenantId: tenant } => { requestId, tenantId: "" }
+m50 killed (own tests) quotes.controller.mts:24 fallback removed: @All()... => (deleted)
+m51 killed (own tests) quotes.controller.mts:26 allow header: new MethodNotAllowed("POST") => new MethodNotAllowed("GET")
+m52 killed (own tests) quotes.controller.mts:20 schema removed: @Body({ schema: quoteBody }) body => @Body() body
+m53 killed (own tests, a test timed out) order-audit.publisher.mts:31 event name: @OnEvent("order.stored") => @OnEvent("order.saved")
+m54 killed (own tests, a test timed out) order-audit.publisher.mts:36 pattern name: this.client.emit("order.created", message) => this.client.emit("order.made", message)
+m55 killed (own tests, a test timed out) order-audit.publisher.mts:38 catch rethrows: this.logger.warn("audit event not sent", { ref: event.ref... => throw error;
+m56 killed (own tests, a test timed out) order-audit.publisher.mts:38 log message: this.logger.warn("audit event not sent", => this.logger.warn("audit event lost",
+m57 killed (own tests) order-audit.publisher.mts:34 seal moved after await: const message = seal(this.tenants, getContext()?.requestI... => try {...
+m58 killed (own tests) order-audit.publisher.mts:36 await dropped: await firstValueFrom(this.client.emit("order.created", me... => void firstValueFrom(this.client.emit("order.created", mes...
+m59 killed (own tests) order-audit.publisher.mts:34 request id dropped: getContext()?.requestId, { ref: event.ref } => undefined, { ref: event.ref }
+m6 killed (own tests) envelope.mts:41 default request id: : "none";   const payload => : "x";   const payload
+m60 killed (own tests) order-audit.publisher.mts:34 payload dropped: { ref: event.ref });     try => { ref: "" });     try
+m61 killed (own tests, a test timed out) audit.handler.mts:22 event name: @EventPattern("order.created") => @EventPattern("order.made")
+m62 killed (own tests) audit.handler.mts:26 row field: tenant: this.tenants.current(), => tenant: "t-acme",
+m63 killed (own tests) audit.handler.mts:27 row field: requestId: getContext()?.requestId ?? "none", => requestId: "none",
+m64 killed (own tests) audit.handler.mts:28 row field: ref: payload.ref, => ref: "",
+m65 survived (other tests) audit.handler.mts:27 default request id: getContext()?.requestId ?? "none" => getContext()?.requestId ?? "x"
+m66 killed (own tests, a test timed out) audit-log.mts:20 wake removed: for (const wake of this.waiters.splice(0)) wake(); => (deleted)
+m67 killed (own tests (a fixed port: a failed test or the limit)) service.mts:35 port: port: options.port ?? 0, => port: options.port ?? 3748,
+m68 survived (other tests) service.mts:36 graceful default: gracefulShutdown: options.gracefulShutdown ?? false => gracefulShutdown: options.gracefulShutdown ?? true
+m69 killed (own tests) service.mts:34 bind address: host: "127.0.0.1",       port: options.port => host: "0.0.0.0",       port: options.port
+m7 killed (own tests) envelope.mts:24 default request id: requestId: requestId ?? "none" => requestId: requestId ?? "x"
+m70 killed (own tests) quote.modules.mts:39 client address: { name: AUDIT_CLIENT, ...tcp(options.auditService) }, => { name: AUDIT_CLIENT, ...tcp(options.quoteService) },
+m71 killed (own tests) quote.modules.mts:38 client address: { name: QUOTE_CLIENT, ...tcp(options.quoteService) }, => { name: QUOTE_CLIENT, ...tcp(options.auditService) },
+m72 survived (other tests) quote.modules.mts:29 default host: host: a.host ?? "127.0.0.1" => host: a.host ?? "localhost"
+m73 killed (own tests) quote.modules.mts:43 default deadline: options.deadlineMs ?? 2_000 => options.deadlineMs ?? 1
+m74 killed (own tests) quote.modules.mts:41 controller removed: controllers: [QuotesController], => controllers: [],
+m75 killed (own tests, a test timed out) quote.modules.mts:44 publisher removed: QuoteClient,         OrderAuditPublisher, => QuoteClient,
+m76 killed (own tests, a test timed out) quote.modules.mts:54 handler removed: controllers: [QuoteHandler, AuditHandler], => controllers: [QuoteHandler],
+m77 killed (own tests) quote.modules.mts:54 handler removed: controllers: [QuoteHandler, AuditHandler], => controllers: [AuditHandler],
+m78 killed (own tests) quote.modules.mts:56 export removed: exports: [AuditLog], => (deleted)
+m79 killed (own tests) app.module.mts:58 body parser route removed: { path: "quotes", method: RequestMethod.POST }, => (deleted)
+m8 killed (own tests) envelope.mts:24 request id dropped: requestId: requestId ?? "none" => requestId: "none"
+m80 killed (own tests, a test timed out) app.module.mts:76 quotes never on: ...(quotes === undefined ? [] : [QuotesModule.register(qu... => (deleted)
+m81 killed (own tests, LEFT 29 temp folder(s)) app.module.mts:76 quotes always on: ...(quotes === undefined ? [] : [QuotesModule.register(qu... => QuotesModule.register(quotes as never),
+m82 killed (own tests, a test timed out) app.module.mts:76 quotes options dropped: QuotesModule.register(quotes)] => QuotesModule.register({ quoteService: { port: 1 }, auditS...
+m83 killed (other tests: a public route has no tenant: current() fails cl) app-exception.filter.mts:30 tenant label: this.tenant.peek() ?? "unresolved" => this.tenant.peek() ?? "x"
+m84 killed (own tests) app-exception.filter.mts:29 allow header dropped: if (exception instanceof MethodNotAllowed) response.set("... => (deleted)
+m85 killed (own tests) bearer.guard.mts:15 scheme: const PREFIX = "Bearer "; => const PREFIX = "bearer ";
+m86 killed (own tests) bearer.guard.mts:27 public route closed: this.reflector.getAllAndOverride<boolean | undefined>(IS_... => false as boolean
+m87 killed (own tests) quote.modules.mts:55 provider removed: providers: [TenantContext, QuoteService, AuditLog], => providers: [TenantContext, QuoteService],
+m88 killed (own tests) quote.modules.mts:55 provider removed: providers: [TenantContext, QuoteService, AuditLog], => providers: [QuoteService, AuditLog],
+m9 killed (own tests) envelope.mts:24 tenant fixed: meta: { tenant: tenants.current(), => meta: { tenant: "t-acme",

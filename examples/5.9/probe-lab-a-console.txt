@@ -1,0 +1,71 @@
+tests identical
+demo identical
+$ cd acme-orders && for i in $(seq 1 10); do node --enable-source-maps \
+    --test api-nest/dist/api-nest/test/*.test.mjs; done
+run 1: pass 287 fail 0 skipped 0
+run 2: pass 287 fail 0 skipped 0
+run 3: pass 287 fail 0 skipped 0
+run 4: pass 287 fail 0 skipped 0
+run 5: pass 287 fail 0 skipped 0
+run 6: pass 287 fail 0 skipped 0
+run 7: pass 287 fail 0 skipped 0
+run 8: pass 287 fail 0 skipped 0
+run 9: pass 287 fail 0 skipped 0
+run 10: pass 287 fail 0 skipped 0
+$ # the same ten runs while eight busy processes share 4 CPUs
+run 1: pass 287 fail 0 skipped 0
+run 2: pass 287 fail 0 skipped 0
+run 3: pass 287 fail 0 skipped 0
+run 4: pass 287 fail 0 skipped 0
+run 5: pass 287 fail 0 skipped 0
+run 6: pass 287 fail 0 skipped 0
+run 7: pass 287 fail 0 skipped 0
+run 8: pass 287 fail 0 skipped 0
+run 9: pass 287 fail 0 skipped 0
+run 10: pass 287 fail 0 skipped 0
+$ cd acme-orders && npm test | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 669
+ℹ pass 669
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && npm run typecheck; echo $?
+0
+$ cd acme-orders && node --test server/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+$ cd acme-orders && node --test api-express/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 76
+ℹ pass 76
+ℹ fail 0
+$ git diff --stat 6f09e8d -- acme-orders
+ acme-orders/README.md                              |   5 +-
+ acme-orders/api-nest/src/app.module.mts            |  12 +-
+ acme-orders/api-nest/src/audit/audit-log.mts       |  32 +++++
+ acme-orders/api-nest/src/audit/audit.handler.mts   |  32 +++++
+ .../api-nest/src/audit/order-audit.publisher.mts   |  41 ++++++
+ acme-orders/api-nest/src/quote/envelope.mts        |  47 ++++++
+ acme-orders/api-nest/src/quote/quote-client.mts    |  57 ++++++++
+ acme-orders/api-nest/src/quote/quote.dto.mts       |  14 ++
+ acme-orders/api-nest/src/quote/quote.handler.mts   |  50 +++++++
+ acme-orders/api-nest/src/quote/quote.modules.mts   |  58 ++++++++
+ acme-orders/api-nest/src/quote/quote.service.mts   |  38 +++++
+ .../api-nest/src/quote/quotes.controller.mts       |  28 ++++
+ acme-orders/api-nest/src/quote/service.mts         |  48 +++++++
+ acme-orders/api-nest/src/tokens.mts                |   5 +
+ acme-orders/api-nest/test/audit.test.mts           |  60 ++++++++
+ acme-orders/api-nest/test/quote-api.test.mts       | 136 ++++++++++++++++++
+ acme-orders/api-nest/test/quote-client.test.mts    |  91 ++++++++++++
+ acme-orders/api-nest/test/quote-handler.test.mts   | 159 +++++++++++++++++++++
+ acme-orders/api-nest/test/quote-helpers.mts        | 129 +++++++++++++++++
+ acme-orders/api-nest/test/quote-service.test.mts   | 104 ++++++++++++++
+ acme-orders/package-lock.json                      |  56 ++++++++
+ acme-orders/package.json                           |   1 +
+ 22 files changed, 1198 insertions(+), 5 deletions(-)
+busy loops left: 0
+port answers: 000
+port answers: 000

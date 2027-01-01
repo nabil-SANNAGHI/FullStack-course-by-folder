@@ -1,0 +1,17 @@
+$ node dist/p09-tenant-store.mjs
+test x variant (pass = ok, FAIL = the test notices the leak)
+  correct                    pass pass pass pass pass pass
+  no-prefix                  FAIL FAIL pass FAIL pass pass
+  export-unfiltered          pass pass FAIL FAIL FAIL pass
+  prefix-without-separator   pass pass pass pass FAIL pass
+  test 1: other tenant cannot get my order
+  test 2: same ref in two tenants, no overwrite
+  test 3: export: every line is mine (vacuous when empty)
+  test 4: export: my lines, exactly one, and only mine
+  test 5: a tenant whose id starts with another's (t-a, t-ab)
+  test 6: 40 interleaved puts and gets, two tenants
+== what no test proves: a provider that injects the raw store
+  TenantStoreProvider  @Inject tokens: ["Symbol(RAW)"] -> allowed
+  GoodService          @Inject tokens: [] -> allowed
+  LeakyService         @Inject tokens: ["Symbol(RAW)"] -> VIOLATION
+exit 0

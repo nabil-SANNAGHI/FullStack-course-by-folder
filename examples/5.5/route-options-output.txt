@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.5/route-options.mts
+default: GET /t/export -> 200 ref
+routeResolutionStrategy: specificity: GET /t/export -> 200 export
+routeConflictPolicy: shadow error: boot failed: Conflicting HTTP routes detected:

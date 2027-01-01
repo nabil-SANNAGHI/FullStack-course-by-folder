@@ -1,0 +1,7 @@
+$ bash examples/5.5/probe-lab-a-hang.sh
+unmutated, no token: status 401 (curl exit 0), /health 200
+unmutated, POST with a token: status 201 (curl exit 0), /health 200
+handleError deleted, no token: status none (curl exit 124), /health 200
+passthrough false, POST with a token: status none (curl exit 124), /health 200
+server left: 0
+port 3746 answers: 000 (000: nothing listens)

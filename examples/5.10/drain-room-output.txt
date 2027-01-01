@@ -1,0 +1,4 @@
+$ node examples/5.10/drain-room.mts
+in flight at the signal, 1600 ms: status 200, exit 0, forced line: false
+sent at the end of the grace, 1600 ms: cut by the shutdown, exit 1, forced line: true
+in flight at the signal, 2600 ms: cut by the shutdown, exit 1, forced line: true

@@ -1,0 +1,18 @@
+$ bash examples/5.8/exercises/probe-exercise-survivors.sh
+node v26.14.0
+--- priority-queue.mts:107, the insertion
+push then sort: 300 sequences, same lines as the solution
+findLastIndex: 300 sequences, same lines as the solution
+--- priority-queue.mts:101, ?? 0 against || 0
+|| 0, priorities undefined and -2 to 2: 300 sequences, same lines as the solution
+|| 0, with NaN among the priorities: DIFFERENT, the first pair of lines:
+  < 1: h,j1,j4,j5,j6,j0,j2,j3
+  > 1: h,j1,j2,j4,j5,j6,j0,j3
+  lines that differ: 132
+--- renewable-lock.mts:30 and :27
+entry found by holder, not by name: 300 sequences, same lines as the solution
+release sets the expiry to 0: 300 sequences, same lines as the solution
+--- ticks.mts:50, the interval delay
+delay 3599999: PASS: the guard skips an overlap and survives an error; the cron waits
+delay 60000: PASS: the guard skips an overlap and survives an error; the cron waits
+real tree unchanged: file hashes of exercises and solutions

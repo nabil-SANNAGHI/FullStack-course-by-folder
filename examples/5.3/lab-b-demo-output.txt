@@ -1,0 +1,42 @@
+$ bash examples/5.3/lab-b-demo.sh
+== serve-nest on port 3716
+$ node api-nest/dist/api-nest/bin/serve-nest.mjs --dir DIR --port 3716
+rows at the start:
+  api-nest ready app=api-nest
+  listening port=3716
+$ curl -si http://127.0.0.1:3716/health   # Date, Connection, Keep-Alive left out
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+
+{"status":"ok"}
+
+probes: /livez 200, /readyz 200
+$ curl -si http://127.0.0.1:3716/nope
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 67
+ETag: W/"43-73MzLCH8UXOP2MFLIVT5mijAPmQ"
+
+{"message":"Cannot GET /nope","error":"Not Found","statusCode":404}
+
+== SIGTERM
+$ kill -TERM PID
+rows after the signal:
+  shutdown started reason=SIGTERM steps=["not ready","drain","store","nest"]
+  shutdown step step=not ready
+  drained forced=false openAtDeadline=0
+  shutdown step step=drain
+  shutdown step step=store
+  api-nest stopped app=api-nest signal=null
+  shutdown step step=nest
+exit status seen by the shell: 0
+data folder made by the store: yes
+== a token that is too short, port 3717
+$ API_TOKEN=short node api-nest/dist/api-nest/bin/serve-nest.mjs --port 3717
+exit status: 2; stderr: invalid configuration: API_TOKEN; stdout bytes: 0
+data folder made: no
+ports after: 000 000 000 (000: nothing listens)

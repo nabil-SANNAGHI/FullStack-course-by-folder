@@ -1,0 +1,34 @@
+$ node dist/p06-als-vs-request.mjs
+1. als.run in a middleware (handler, then the filter on /t/boom)
+  answer 200 acme
+  saw: handler-before-await=acme handler-after-await=acme
+1b. same, the failing route
+  answer 500 {"tenant":"acme"}
+  saw: filter=acme
+2. als.run(store, () => next.handle()) in an interceptor
+  answer 200 acme
+  saw: handler-before-await=acme handler-after-await=acme
+3. als.run around the subscription (handler)
+  answer 200 acme
+  saw: handler-before-await=acme handler-after-await=acme
+3b. same, the failing route (the filter)
+  answer 500 {"tenant":"-"}
+  saw: filter=-
+4. enterWith in a guard (handler)
+  answer 200 acme
+  saw: handler-before-await=acme handler-after-await=acme
+4b. same, the failing route (the filter)
+  answer 500 {"tenant":"acme"}
+  saw: filter=acme
+5. empty box from a middleware, filled by the guard (handler)
+  answer 200 acme
+  saw: handler-before-await=acme handler-after-await=acme
+5b. same, the failing route (the filter)
+  answer 500 {"tenant":"acme"}
+  saw: filter=acme
+5c. same, an unknown path (no guard runs, the filter)
+  answer 500 {"tenant":"-"}
+  saw: filter=-
+6. 60 concurrent requests, two tenants, route als: all 60 saw their own tenant
+6. 60 concurrent requests, two tenants, route field: fewer than 60 saw their own tenant
+exit 0

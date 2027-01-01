@@ -1,0 +1,34 @@
+$ # in a scratch copy: .forRoutes({ path: "orders", method: POST }) -> "{*splat}"
+build exit: 0
+$ node --test api-nest/dist/api-nest/test/contract.test.mjs
+✖ POST /health is 405 with Allow GET
+✖ POST /orders/PO-1 is 405 with Allow GET
+✖ POST /orders/export is 405 with Allow GET
+ℹ tests 30
+ℹ pass 27
+ℹ fail 3
+ℹ skipped 0
+✖ failing tests:
+✖ POST /health is 405 with Allow GET
+✖ POST /orders/PO-1 is 405 with Allow GET
+✖ POST /orders/export is 405 with Allow GET
+
+$ # in a scratch copy: swap the two APP_INTERCEPTOR lines of pipeline.module.mts
+8:import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
+line 21: { provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor },
+line 22: { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
+build exit: 0
+$ node --test <the six test files of Lab A>
+ℹ tests 26
+ℹ pass 26
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/pipeline-order.test.mjs
+✖ a request meets the six elements in the order of Section 5.5.2
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+ℹ skipped 0
+✖ failing tests:
+✖ a request meets the six elements in the order of Section 5.5.2
+the live module is unchanged: yes

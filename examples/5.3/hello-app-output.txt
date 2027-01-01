@@ -1,0 +1,2 @@
+$ node scripts/run-nest-example.mjs examples/5.3/hello-app.mts
+200 hello nest

@@ -1,0 +1,118 @@
+$ bash examples/5.10/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 334 ℹ fail 0  processes left: 0, folders left: 0
+generated 215: skipped 0 ()
+run 215: killed by the module's own test file 177, killed only by another test file 0,
+    hung 0, survived 38
+runs that left a process or a temporary folder behind: 0
+by class (run: killed + hung / survived):
+  base image floating 4    4 / 0
+  core range         1    1 / 0
+  core row drifts    1    1 / 0
+  data directory owner 1    0 / 1
+  data directory     1    0 / 1
+  dependency deleted 30   30 / 0
+  dependency moved   30   30 / 0
+  dev dependencies shipped 1    1 / 0
+  digest changed     1    1 / 0
+  entry deleted      9    6 / 3
+  environment value changed 3    3 / 0
+  failures not counted 1    0 / 1
+  flag removed       9    4 / 5
+  instruction deleted 29   14 / 15
+  microservices back in devDependencies 1    1 / 0
+  node version changed 1    1 / 0
+  number changed     7    3 / 4
+  one request too many 1    0 / 1
+  percentiles unsorted 1    1 / 0
+  probe answer inverted 1    0 / 1
+  probe commented out 1    1 / 0
+  probe port         1    0 / 1
+  probe route        1    1 / 0
+  range loosened     30   30 / 0
+  runner builds      1    1 / 0
+  samples dropped    1    1 / 0
+  shell-form command 1    1 / 0
+  source imports a package the list lacks 1    0 / 1
+  source imports a test package 1    0 / 1
+  source imports the fastify adapter 1    0 / 1
+  source imports typescript 1    0 / 1
+  stage alias renamed 3    3 / 0
+  stage reference renamed 2    2 / 0
+  terminus drifts    1    1 / 0
+  terminus row one of two drifts 1    0 / 1
+  terminus rows drift 1    1 / 0
+  throughput zero    1    1 / 0
+  typescript 7       1    1 / 0
+  typescript row drifts 1    1 / 0
+  user changed       1    1 / 0
+  version changed    30   30 / 0
+by file:
+  Dockerfile               69   41 / 28
+  Dockerfile.dockerignore  9    6 / 3
+  audit.handler.mts        4    0 / 4
+  load.mts                 5    3 / 2
+  package-lock.json        60   60 / 0
+  package.json             64   64 / 0
+  versions.md              4    3 / 1
+hung (still running at the 60 s limit, ended by timeout): ; 137 would mean the -k kill
+    was needed
+survivors (38), grouped by reason (count, reason, then file:line, class, change):
+  38x NO REASON GIVEN
+    - Dockerfile:11 instruction deleted: WORKDIR /app => (deleted)
+    - Dockerfile:12 instruction deleted: COPY package.json package-lock.json ./ =>
+        (deleted)
+    - Dockerfile:13 instruction deleted: RUN npm ci --ignore-scripts => (deleted)
+    - Dockerfile:13 flag removed:  --ignore-scripts => (deleted)
+    - Dockerfile:14 instruction deleted: COPY tsconfig.json ./ => (deleted)
+    - Dockerfile:15 instruction deleted: COPY src ./src => (deleted)
+    - Dockerfile:16 instruction deleted: COPY server ./server => (deleted)
+    - Dockerfile:17 instruction deleted: COPY api-express ./api-express => (deleted)
+    - Dockerfile:18 instruction deleted: COPY api-nest ./api-nest => (deleted)
+    - Dockerfile:19 instruction deleted: RUN npm run build:nest => (deleted)
+    - Dockerfile:22 instruction deleted: WORKDIR /app => (deleted)
+    - Dockerfile:23 instruction deleted: COPY package.json package-lock.json ./ =>
+        (deleted)
+    - Dockerfile:27 instruction deleted: WORKDIR /app => (deleted)
+    - Dockerfile:30 instruction deleted: COPY package.json ./ => (deleted)
+    - Dockerfile:31 instruction deleted: COPY src ./src => (deleted)
+    - Dockerfile:33 instruction deleted: RUN mkdir /data && chown node:node /data =>
+        (deleted)
+    - Dockerfile:36 flag removed:  --interval=10s => (deleted)
+    - Dockerfile:36 flag removed:  --timeout=3s => (deleted)
+    - Dockerfile:36 flag removed:  --start-period=5s => (deleted)
+    - Dockerfile:36 flag removed:  --retries=3 => (deleted)
+    - Dockerfile:36 number changed: 10 => 11
+    - Dockerfile:36 number changed: 3 => 4
+    - Dockerfile:36 number changed: 5 => 6
+    - Dockerfile:36 number changed: 3 => 4
+    - Dockerfile.dockerignore:6 entry deleted: dist => (deleted)
+    - Dockerfile.dockerignore:9 entry deleted: .dev-orders => (deleted)
+    - Dockerfile.dockerignore:10 entry deleted: **/*.test.mts => (deleted)
+    - audit.handler.mts:5 source imports typescript: import { EventPattern, Payload
+        } from "@nestjs/microservi... => import { EventPattern, Payload } from
+        "@nestjs/microservi...
+    - audit.handler.mts:5 source imports a test package: import { EventPattern,
+        Payload } from "@nestjs/microservi... => import { EventPattern, Payload } from
+        "@nestjs/microservi...
+    - audit.handler.mts:5 source imports the fastify adapter: import { EventPattern,
+        Payload } from "@nestjs/microservi... => import { EventPattern, Payload } from
+        "@nestjs/microservi...
+    - audit.handler.mts:5 source imports a package the list lacks: import {
+        EventPattern, Payload } from "@nestjs/microservi... => import { EventPattern,
+        Payload } from "@nestjs/microservi...
+    - versions.md:547 terminus row one of two drifts: | @nestjs/terminus | 12.2.1 |
+        => | @nestjs/terminus | 12.2.0 |
+    - load.mts:51 failures not counted: if (!res.ok) failed++; => (deleted)
+    - load.mts:45 one request too many: while (started < options.requests) => while
+        (started <= options.requests)
+    - Dockerfile:38 probe answer inverted: /livez`).then(r=>process.exit(+!r.ok)) =>
+        /livez`).then(r=>process.exit(+r.ok))
+    - Dockerfile:38 probe port: ${process.env.PORT}/livez =>
+        ${process.env.PORT}1/livez
+    - Dockerfile:33 data directory owner: mkdir /data && chown node:node /data =>
+        mkdir /data
+    - Dockerfile:33 data directory: mkdir /data && => mkdir /datax &&
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

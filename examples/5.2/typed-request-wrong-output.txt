@@ -1,0 +1,5 @@
+$ npx tsc --noEmit -p examples/5.2/broken/tsconfig.broken.json
+examples/5.2/broken/wrong-typed.mts(9,31): error TS2551: Property 'limt' does not
+exist on type '{ limit: number; }'. Did you mean 'limit'?
+examples/5.2/broken/wrong-typed.mts(10,9): error TS2322: Type 'number' is not
+assignable to type 'string'.

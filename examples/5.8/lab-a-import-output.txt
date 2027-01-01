@@ -1,0 +1,15 @@
+$ sed -i 's|"#lib/retry.mts"|"../../../src/lib/retry.mts"|' \
+    api-nest/src/jobs/memory-queue.mts
+8:import { retry } from "../../../src/lib/retry.mts";
+$ npx tsc -p api-nest --noEmit; echo $?
+0
+$ npm run build:nest && node --test \
+    api-nest/dist/api-nest/test/memory-queue.test.mjs
+build exit: 0
+✖ a retryable error is tried again after the backoff, then the job completes
+✖ when every try fails the job is failed with the last reason
+✖ close ends the wait between two tries: the job fails with the closing reason
+ℹ tests 12
+ℹ pass 9
+ℹ fail 3
+ℹ skipped 0

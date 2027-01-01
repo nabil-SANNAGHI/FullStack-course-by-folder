@@ -1,0 +1,6 @@
+$ node scripts/run-nest-example.mjs examples/5.4/response.mts
+passthrough -> 201 location=/r/A%2FB {"ref":"A/B"}
+own -> 202 {"own":true}
+forgot -> no answer in 400 ms: TimeoutError
+old -> 301 location=/r/new
+dyn -> 307 location=/r/other

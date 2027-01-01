@@ -1,0 +1,34 @@
+query simple             200 {"query":{"a":["1","2"],"b[c]":"3","d[]":"4"},"same":false} | content-type=application/json; charset=utf-8; etag=W/"3b-Z53E4wUwxWGKm0uz0SxUle5wTMY"; content-length=59
+info                     200 {"proto":false,"protoOfProto":false,"resProtoOk":true,"app":true,"ip":"127.0.0.1","protocol":"http","host":"127.0.0.1:39005","hostname":"127.0.0.1","get":"v","header":"v","locals":["acme","r-1"],"path | content-type=application/json; charset=utf-8; etag=W/"e3-K+m6bQw363tokk6aqcwZbwpAb/o"; content-length=227
+status+object            201 {"n":1} | content-type=application/json; charset=utf-8; etag=W/"7-uBU3jI8NTTRRmcLuWhj5PJNmtxg"; content-length=7
+string                   200 hello | content-type=text/html; charset=utf-8; etag=W/"5-qvTGHdzF6KLavt4PO0gs2a6pQ00"; content-length=5
+buffer                   200 x | content-type=application/octet-stream; etag=W/"1-EfatjsUqKYSrqv18O1FlA3hcIHI"; content-length=1
+send(404) number         200 404 | content-type=application/json; charset=utf-8; etag=W/"3-w1qfxSu1Vsefj6VA31h6K/RluUA"; content-length=3
+status(99.5)             200 TypeError: Invalid status code: 99.5. Status code must be an integer. | content-type=text/html; charset=utf-8; etag=W/"45-9BEndtIt38PAQTIhXcfFTEEbQYE"; content-length=69
+POST /orders             201 Created | content-type=text/plain; charset=utf-8; etag=W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"; content-length=7
+GET /orders (all)        405 {"error":{"code":"METHOD_NOT_ALLOWED"}} | allow=POST; content-type=application/json; charset=utf-8; etag=W/"27-kcwCk/nnpJ0pkldC4e6O2Tdphys"; content-length=39
+HEAD /only-get           200  | content-type=text/html; charset=utf-8; etag=W/"3-eDkj5Xul6PEERjLDH9gG7iSBS7U"; content-length=3
+OPTIONS /only-get        200 GET, HEAD | allow=GET, HEAD; content-type=text/plain; content-length=9
+POST /only-get           404 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot POST /only-get</pre>
+</body>
+</html>
+ | content-type=text/html; charset=utf-8; content-length=148
+GET /nowhere             404 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /nowhere</pre>
+</body>
+</html>
+ | content-type=text/html; charset=utf-8; content-length=146
+query extended           200 {"query":{"a":["1","2"],"b":{"c":"3"},"d":["4"]},"same":false}

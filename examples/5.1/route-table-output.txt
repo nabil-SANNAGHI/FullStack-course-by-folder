@@ -1,0 +1,6 @@
+$ node examples/5.1/route-table.mts
+mount  /v1
+mount  /v1/orders
+GET,*,HEAD /v1/orders/export
+GET,HEAD   /v1/orders/:ref
+GET,HEAD   /health

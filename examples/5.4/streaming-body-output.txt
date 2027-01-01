@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.4/streaming-body.mts
+objects -> 200 application/x-ndjson "{\"n\":1}\n{\"n\":2}\n"
+strings -> 200 text/plain; charset=utf-8 "a\nb\n"
+bare -> 200 text/plain; charset=utf-8 "x\ny\n"

@@ -1,0 +1,2 @@
+$ node examples/5.8/drain-check.mts ./broken/queue-two-counters.mts
+after drain: active

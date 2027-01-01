@@ -1,0 +1,37 @@
+// P10: two Nest 12.8.0 application options found in the typings: routeResolutionStrategy
+// and routeConflictPolicy, against the order trap of Section 5.4.2 and an @All fallback.
+import { All, Controller, Get, Module } from "@nestjs/common";
+import type { NestApplicationOptions } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { hit } from "./h.mts";
+
+@Controller("t")
+class T {
+  @Get(":ref") one(): string { return "one"; }
+  @Get("export") exportAll(): string { return "export"; }
+  @All(":ref") other(): string { return "fallback"; }
+}
+@Module({ controllers: [T] }) class M {}
+
+const variants: [string, NestApplicationOptions][] = [
+  ["default", {}],
+  ["routeResolutionStrategy: 'specificity'", { routeResolutionStrategy: "specificity" }],
+  ["routeConflictPolicy: { shadow: 'error' }", { routeConflictPolicy: { shadow: "error" } }],
+  ["routeConflictPolicy: { duplicate: 'error' }", { routeConflictPolicy: { duplicate: "error" } }],
+];
+for (const [label, options] of variants) {
+  console.log(`== ${label}`);
+  try {
+    const app = await NestFactory.create(M, { logger: false, abortOnError: false, ...options });
+    await app.listen(0, "127.0.0.1");
+    const url = `http://127.0.0.1:${(app.getHttpServer().address() as { port: number }).port}`;
+    try {
+      for (const [m, p] of [["GET", "/t/export"], ["GET", "/t/A"], ["DELETE", "/t/A"]] as const) {
+        const r = await hit(`${url}${p}`, m);
+        console.log(`  ${m} ${p} -> ${r.status} ${r.text}`);
+      }
+    } finally { await app.close(); }
+  } catch (e) {
+    console.log(`  boot failed: ${(e as Error).message.split("\n")[0]}`);
+  }
+}

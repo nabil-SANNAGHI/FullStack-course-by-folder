@@ -1,0 +1,10 @@
+$ node examples/5.2/validate-basic.mts
+GET /orders/PO-1 200 {"limit":20,"kind":"number","keys":["limit"]}
+GET /orders/PO-1?limit=5&extra=x 200 {"limit":5,"kind":"number","keys":["limit"]}
+  log warn request rejected {"code":"INVALID_QUERY","status":400}
+GET /orders/PO-1?limit=0x10 400 INVALID_QUERY | limit: digits only
+  log warn request rejected {"code":"INVALID_PARAMS","status":400}
+GET /orders/bad?limit=0x10 400 INVALID_PARAMS | ref: not a ref
+POST /orders 201 {"ref":"PO-1","qty":2}
+  log warn request rejected {"code":"INVALID_ORDER","status":400}
+POST /orders 400 INVALID_ORDER | row is invalid: ref: empty; qty: not positive

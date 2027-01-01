@@ -1,0 +1,2 @@
+$ node examples/5.8/drain-check.mts
+after drain: completed

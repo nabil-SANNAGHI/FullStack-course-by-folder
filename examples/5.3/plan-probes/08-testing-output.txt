@@ -1,0 +1,12 @@
+override useValue -> find: fake:PO-9
+real factory ran: 0 time(s)
+get(OrdersController) works without a server: fake:PO-1
+override useClass -> find: class:PO-2
+override useFactory -> find: factory
+no override -> find: from the real store | real ran: 1
+providers only -> find: inline
+after init, listening: false
+GET /orders -> 200 over http
+compile, STORE missing: Nest can't resolve dependencies of the OrdersService (?). Please make sure that the argument Symbol(STORE) at index [0] is available in the RootTestModule module.
+useMocker -> find: mocked
+exit 0

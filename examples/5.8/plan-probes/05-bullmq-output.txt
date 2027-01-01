@@ -1,0 +1,23 @@
+state right after add                                  waiting
+data the worker saw                                    [{"tenant":"t-acme","rows":3}]
+state, returnvalue after the run                       ["completed",{"stored":3}]
+job counts                                             {"waiting":0,"active":0,"completed":1,"failed":0,"delayed":0}
+concurrency 3: most at once                            3
+attempts run (2 fail, 3rd passes)                      3
+gap 1 >= 100 ms, gap 2 >= 200 ms                       [true,true]
+state, attemptsMade                                    ["completed",3]
+failed set (name, attemptsMade, reason)                [["permanent",1,"bad row 7"],["transient",2,"down"]]
+worker calls (transient twice, permanent once)         ["permanent","transient","transient"]
+after the run: counts (completed kept? failed kept?)   {"completed":0,"failed":1}
+jobId with a colon                                     Custom Id cannot contain :
+same jobId twice: same job, first data kept            [true,{"n":1}]
+jobs in the queue                                      {"waiting":1}
+delayed job state                                      delayed
+after the delay                                        done
+scheduler runs in 550 ms (>= 3)                        true
+scheduler id, every                                    [["nightly",100]]
+worker.close() waited for the active job               [true,true]
+waiting before queue.drain()                           2
+waiting after queue.drain() (it removed them)          0
+worker on a closed port emits 'error'                  ECONNREFUSED
+exit code 0

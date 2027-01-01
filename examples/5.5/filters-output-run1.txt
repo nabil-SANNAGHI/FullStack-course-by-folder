@@ -1,0 +1,23 @@
+$ node scripts/run-nest-example.mjs examples/5.5/filters.mts
+GET /t/gone: 404 {"error":{"code":"ORDER_NOT_FOUND","message":"request refused"}}
+  filter ran: true
+GET /t/bug: 500 {"error":{"code":"INTERNAL"}}
+  filter ran: true
+GET /nowhere: 404 {"error":{"code":"HTTP_404","message":"request refused"}}
+  filter ran: true
+POST /t/echo: 400 {"error":{"code":"BAD_JSON","message":"bad JSON"}}
+  filter ran: true
+POST /t/echo: 413 {"error":{"code":"BODY_TOO_LARGE","message":"too big"}}
+  filter ran: true
+GET /t/%E0%A4%A: 400 {"error":{"code":"BAD_URL","message":"bad %"}}
+  filter ran: true
+GET /t/stream-before: 400 Bad Request
+  filter ran: false
+GET /t/stream-after: client TypeError
+  filter ran: false
+warn {"code":"ORDER_NOT_FOUND","status":404}
+error {"code":"INTERNAL"}
+warn {"code":"HTTP_404","status":404}
+warn {"code":"BAD_JSON","status":400}
+warn {"code":"BODY_TOO_LARGE","status":413}
+warn {"code":"BAD_URL","status":400}

@@ -1,0 +1,62 @@
+// P11: a service in a REAL second process (child_process.fork of this same compiled file).
+// The child listens on port 0 and tells the parent its port over the IPC channel; the
+// parent calls it, shows that nothing of the parent's AsyncLocalStorage or memory is on
+// the other side, then kills the child by the pid it started and shows what the caller
+// and the client's status stream see. Nothing is slept for: every wait is an event.
+import "reflect-metadata";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { fork } from "node:child_process";
+import * as net from "node:net";
+import { Controller, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, MessagePattern, Payload, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions } from "@nestjs/microservices";
+import { filter, firstValueFrom } from "rxjs";
+
+const als = new AsyncLocalStorage<{ tenant: string }>();
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(48)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+let counter = 0; // memory of THIS process
+
+if (process.argv[2] === "child") {
+  @Controller()
+  class Svc11 {
+    @MessagePattern("whoami")
+    whoami(@Payload() data: { parentPid: number }) {
+      counter += 1;
+      return { store: als.getStore() ?? null, sameProcess: process.pid === data.parentPid, counterInChild: counter };
+    }
+  }
+  @Module({ controllers: [Svc11] })
+  class Child {}
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(Child, {
+    transport: Transport.TCP, options: { host: "127.0.0.1", port: 0 }, logger: false,
+  });
+  await app.listen();
+  process.send?.({ port: (app.unwrap<net.Server>().address() as net.AddressInfo).port });
+} else {
+  const child = fork(process.argv[1] ?? "", ["child"], { stdio: ["ignore", "inherit", "inherit", "ipc"] });
+  const port = await new Promise<number>((resolve) => child.once("message", (m) => resolve((m as { port: number }).port)));
+  const client = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port } });
+  const statuses: string[] = [];
+  client.status.subscribe((s) => statuses.push(s));
+  try {
+    await client.connect();
+    counter = 100; // the parent's own memory
+    const reply = await als.run({ tenant: "acme" }, () => firstValueFrom(client.send("whoami", { parentPid: process.pid })));
+    show("parent store {acme}, parent counter 100: child saw", reply);
+    show("is the child a different process", (child.pid ?? 0) !== process.pid);
+    // the child dies without a goodbye: SIGKILL, by the pid this program started
+    const gone = firstValueFrom(client.status.pipe(filter((s) => s === "disconnected")));
+    const exited = new Promise<string>((resolve) => child.once("exit", (_c, signal) => resolve(String(signal))));
+    child.kill("SIGKILL");
+    show("child exit signal", await exited);
+    await gone;
+    show("client status stream", statuses);
+    try { await firstValueFrom(client.send("whoami", { parentPid: process.pid })); show("send after the child died", "replied"); }
+    catch (e) { show("send after the child died", { name: (e as Error).name, message: (e as Error).message.split(" 127.")[0] }); }
+  } finally {
+    client.close();
+    if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
+  }
+}

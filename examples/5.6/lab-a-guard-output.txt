@@ -1,0 +1,23 @@
+$ sed -i "/useExisting: TenantGuard/d" api-nest/src/pipeline/pipeline.module.mts
+APP_GUARD bindings left: 2
+$ npx tsc -p api-nest --noEmit; echo $?
+0
+$ npm run build:nest && node --test api-nest/dist/api-nest/test/tenant-guard.test.mjs
+build exit: 0
+✖ the tenant is the principal's, read in the handler through the context
+✖ a header that agrees is allowed; one that disagrees is 403 TENANT_MISMATCH
+✖ a principal whose tenant is not in the registry is 403 TENANT_DISABLED
+✔ a public route has no tenant: current() fails closed, 500 INTERNAL
+✖ the filter logs the tenant of a refused request that got past the principal
+✔ the tenant is resolved once per request, and only inside the box
+✔ the tenant guard alone fails closed; only own keys are tenants
+ℹ tests 7
+ℹ pass 3
+ℹ fail 4
+ℹ skipped 0
+✖ failing tests:
+✖ the tenant is the principal's, read in the handler through the context
+✖ a header that agrees is allowed; one that disagrees is 403 TENANT_MISMATCH
+✖ a principal whose tenant is not in the registry is 403 TENANT_DISABLED
+✖ the filter logs the tenant of a refused request that got past the principal
+the live module is unchanged: yes

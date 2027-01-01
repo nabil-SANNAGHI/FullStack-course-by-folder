@@ -1,0 +1,6 @@
+# file, line, class, from, to, reason (TAB-separated; * = any)
+ticks.mts	50	number	*	*	Not covered by an input: only a real clock tells an hour from an hour and a millisecond, and the check never lets the interval fire (delays of 3,599,999 and 60,000 ms also pass).
+priority-queue.mts	107	order	*	*	Equivalent: `sort` is stable, and `findLastIndex` finds the same place in a list that is always in order; 300 seeded random sequences give the same lines.
+priority-queue.mts	101	priority	*	*	Equivalent for the integers the option takes: `??` and `||` differ only for NaN (300 sequences with undefined and -2 to 2 give the same lines; with NaN, 132 differ).
+renewable-lock.mts	30	name	*	*	Equivalent: every lease has its own random holder, so the entry found by holder is the entry found by name, or none; 300 random sequences give the same lines.
+renewable-lock.mts	27	release	*	*	Equivalent: `acquire` and `renew` read an expiry of 0 as a free name, as they read a deleted entry; 300 random sequences give the same lines (only a clock below 0 would differ).

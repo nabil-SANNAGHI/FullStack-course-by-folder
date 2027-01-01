@@ -1,0 +1,14 @@
+$ node scripts/run-nest-example.mjs examples/5.4/status.mts
+POST /t -> 201 application/json; charset=utf-8 {"made":true}
+GET /t/list -> 200 application/json; charset=utf-8 [1,2]
+GET /t/text -> 200 text/html; charset=utf-8 plain text
+GET /t/num -> 200 text/html; charset=utf-8 42
+GET /t/nothing -> 200 -
+GET /t/null -> 200 -
+GET /t/late -> 200 application/json; charset=utf-8 {"late":true}
+PUT /t/p -> 200 application/json; charset=utf-8 {"put":true}
+PATCH /t/p -> 200 application/json; charset=utf-8 {"patch":true}
+DELETE /t/p -> 200 application/json; charset=utf-8 {"del":true}
+POST /t/accepted -> 202 application/json; charset=utf-8 {"queued":true}
+POST /t/empty -> 204 -
+GET /t/hdr -> 200 application/json; charset=utf-8 cache-control=no-store {}

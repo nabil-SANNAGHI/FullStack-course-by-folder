@@ -1,0 +1,152 @@
+// Probe 04b: dynamic modules: a hand-written forRoot, two registrations, forRootAsync,
+// ConfigurableModuleBuilder (setClassMethodName, setExtras).
+import "reflect-metadata";
+import { ConfigurableModuleBuilder, Inject, Injectable, Module } from "@nestjs/common";
+import type { DynamicModule } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+interface StoreOptions {
+  readonly dir: string;
+}
+const STORE_OPTIONS = Symbol("STORE_OPTIONS");
+let created = 0;
+
+@Injectable()
+class StoreService {
+  readonly dir: string;
+  readonly id: number;
+  constructor(@Inject(STORE_OPTIONS) options: StoreOptions) {
+    this.dir = options.dir;
+    created += 1;
+    this.id = created;
+  }
+}
+
+@Module({})
+class StoreModule {
+  static register(options: StoreOptions): DynamicModule {
+    return {
+      module: StoreModule,
+      providers: [{ provide: STORE_OPTIONS, useValue: options }, StoreService],
+      exports: [StoreService],
+    };
+  }
+  static registerAsync(options: {
+    useFactory: () => StoreOptions | Promise<StoreOptions>;
+  }): DynamicModule {
+    return {
+      module: StoreModule,
+      providers: [
+        { provide: STORE_OPTIONS, useFactory: options.useFactory },
+        StoreService,
+      ],
+      exports: [StoreService],
+    };
+  }
+}
+
+@Injectable()
+class A {
+  readonly store: StoreService;
+  constructor(store: StoreService) {
+    this.store = store;
+  }
+}
+@Injectable()
+class B {
+  readonly store: StoreService;
+  constructor(store: StoreService) {
+    this.store = store;
+  }
+}
+@Module({ imports: [StoreModule.register({ dir: "a" })], providers: [A], exports: [A] })
+class AModule {}
+@Module({ imports: [StoreModule.register({ dir: "b" })], providers: [B], exports: [B] })
+class BModule {}
+@Module({ imports: [AModule, BModule] })
+class TwoRegistrations {}
+
+@Module({ imports: [StoreModule.register({ dir: "same" })], providers: [A], exports: [A] })
+class A2Module {}
+@Module({ imports: [StoreModule.register({ dir: "same" })], providers: [B], exports: [B] })
+class B2Module {}
+@Module({ imports: [A2Module, B2Module] })
+class SameOptions {}
+
+const shared = StoreModule.register({ dir: "shared" });
+@Module({ imports: [shared], providers: [A], exports: [A] })
+class A3Module {}
+@Module({ imports: [shared], providers: [B], exports: [B] })
+class B3Module {}
+@Module({ imports: [A3Module, B3Module] })
+class SameObject {}
+
+let app = await NestFactory.create(TwoRegistrations, { logger: false });
+console.log("two registrations: A dir", app.get(A).store.dir, "id", app.get(A).store.id,
+  "| B dir", app.get(B).store.dir, "id", app.get(B).store.id,
+  "| same instance:", app.get(A).store === app.get(B).store);
+await app.close();
+created = 0;
+app = await NestFactory.create(SameOptions, { logger: false });
+console.log("equal options, two imports: StoreService constructed", created, "time(s)",
+  "| same instance:", app.get(A).store === app.get(B).store);
+await app.close();
+
+created = 0;
+app = await NestFactory.create(SameObject, { logger: false });
+console.log("one DynamicModule object imported twice: StoreService constructed", created,
+  "time(s) | same instance:", app.get(A).store === app.get(B).store);
+await app.close();
+
+// ConfigurableModuleBuilder generates register/registerAsync-style statics.
+const { ConfigurableModuleClass, MODULE_OPTIONS_TOKEN, ASYNC_OPTIONS_TYPE } =
+  new ConfigurableModuleBuilder<StoreOptions>()
+    .setClassMethodName("forRoot")
+    .setExtras({ isGlobal: false }, (definition, extras) => ({
+      ...definition,
+      global: extras.isGlobal,
+    }))
+    .build();
+void ASYNC_OPTIONS_TYPE;
+
+@Injectable()
+class Built {
+  readonly options: StoreOptions;
+  constructor(@Inject(MODULE_OPTIONS_TOKEN) options: StoreOptions) {
+    this.options = options;
+  }
+}
+@Module({ providers: [Built], exports: [Built] })
+class BuiltModule extends ConfigurableModuleClass {}
+
+const sync = BuiltModule.forRoot({ dir: "sync", isGlobal: true });
+console.log("forRoot() returns: module", sync.module.name, "global", sync.global,
+  "provider keys", Object.keys(sync).join(","));
+app = await NestFactory.create(
+  (() => {
+    @Module({ imports: [sync] })
+    class Root {}
+    return Root;
+  })(),
+  { logger: false },
+);
+console.log("builder forRoot ->", app.get(Built).options.dir);
+await app.close();
+const asyncModule = BuiltModule.forRootAsync({
+  useFactory: async () => {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    return { dir: "async" };
+  },
+});
+app = await NestFactory.create(
+  (() => {
+    @Module({ imports: [asyncModule] })
+    class Root {}
+    return Root;
+  })(),
+  { logger: false },
+);
+console.log("builder forRootAsync ->", app.get(Built).options.dir);
+await app.close();
+console.log("static methods on BuiltModule:",
+  Object.getOwnPropertyNames(ConfigurableModuleClass).filter((n) => /^forRoot/.test(n)).join(","));

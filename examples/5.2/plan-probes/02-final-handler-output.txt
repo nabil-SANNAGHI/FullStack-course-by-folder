@@ -1,0 +1,18 @@
+NODE_ENV=(unset) app.get("env")=development
+plain: 500 text/html; charset=utf-8 pre="Error: secret detail|    at file:///home" csp=true xcto=nosniff
+status404: 404 text/html; charset=utf-8 pre="Error: nope|    at file:///<repo>" csp=true xcto=nosniff
+status418-expose-false: 418 text/html; charset=utf-8 pre="Error: tea|    at file:///<repo>" csp=true xcto=nosniff
+statusCode503: 503 text/html; charset=utf-8 pre="Error: later|    at file:///<repo>" csp=true xcto=nosniff
+status200: 500 text/html; charset=utf-8 pre="Error: weird|    at file:///<repo>" csp=true xcto=nosniff
+string: 500 text/html; charset=utf-8 pre="a string" csp=true xcto=nosniff
+null: 404 text/html; charset=utf-8 pre="Cannot GET /null" csp=true xcto=nosniff
+inside: 500 text/html; charset=utf-8 pre="Error: handler itself threw|    at file:" csp=true xcto=nosniff
+NODE_ENV=production app.get("env")=production
+plain: 500 text/html; charset=utf-8 pre="Internal Server Error" csp=true xcto=nosniff
+status404: 404 text/html; charset=utf-8 pre="Not Found" csp=true xcto=nosniff
+status418-expose-false: 418 text/html; charset=utf-8 pre="I&#39;m a Teapot" csp=true xcto=nosniff
+statusCode503: 503 text/html; charset=utf-8 pre="Service Unavailable" csp=true xcto=nosniff
+status200: 500 text/html; charset=utf-8 pre="Internal Server Error" csp=true xcto=nosniff
+string: 500 text/html; charset=utf-8 pre="Internal Server Error" csp=true xcto=nosniff
+null: 404 text/html; charset=utf-8 pre="Cannot GET /null" csp=true xcto=nosniff
+inside: 500 text/html; charset=utf-8 pre="Internal Server Error" csp=true xcto=nosniff

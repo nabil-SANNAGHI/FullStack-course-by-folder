@@ -1,0 +1,5 @@
+$ node examples/5.2/compose.mts
+app A: A-1 200, B-1 404
+app B: A-1 404, B-1 200
+case sensitive routing: true
+RangeError: prefix must start with "/", got "v1"

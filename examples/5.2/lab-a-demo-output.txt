@@ -1,0 +1,32 @@
+$ bash examples/5.2/lab-a-demo.sh
+== part04
+POST body {              400 {"error":{"code":"BAD_JSON","message":"the body is not JSON"
+POST invalid order       400 {"error":{"code":"INVALID_ORDER","message":"supplier row is 
+GET /orders/%E0%A4%A     400 {"error":{"code":"BAD_URL","message":"bad %-escape"}}
+  server log:
+  log warn request rejected BAD_JSON 400
+  log warn request rejected INVALID_ORDER 400
+  log warn request rejected BAD_URL 400
+POST over 64 bytes       413 {"error":{"code":"BODY_TOO_LARGE","message":"body over 64 by
+declared 1000, no body   HTTP/1.1 413 Payload Too Large
+  server log:
+  log warn request rejected BODY_TOO_LARGE 413
+  log warn request rejected BODY_TOO_LARGE 413
+== express
+POST body {              400 {"error":{"code":"BAD_JSON","message":"the body is not JSON"
+POST invalid order       400 {"error":{"code":"INVALID_ORDER","message":"supplier row is 
+GET /orders/%E0%A4%A     400 {"error":{"code":"BAD_URL","message":"bad %-escape"}}
+GET /orders?limit=2      200 refs: PO-1 PO-2  next: yes
+GET ...&cursor=<next>    200 refs: PO-3  next: no
+GET /orders?limit=0x10   400 {"error":{"code":"INVALID_QUERY","message":"limit: limit mus
+  server log:
+  log warn request rejected BAD_JSON 400
+  log warn request rejected INVALID_ORDER 400
+  log warn request rejected BAD_URL 400
+  log warn request rejected INVALID_QUERY 400
+POST over 64 bytes       413 {"error":{"code":"BODY_TOO_LARGE","message":"body over 64 by
+declared 1000, no body   HTTP/1.1 413 Payload Too Large
+  server log:
+  log warn request rejected BODY_TOO_LARGE 413
+  log warn request rejected BODY_TOO_LARGE 413
+ports after: 000 000 000 (000: nothing listens)

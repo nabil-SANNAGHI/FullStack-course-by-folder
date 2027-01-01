@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.5/binding.mts
+APP_GUARD in a module with no controller        403
+APP_GUARD useClass, Clock injected              200
+useGlobalGuards(new NeedsClock())               403
+useGlobalGuards(new NeedsClock(new Clock()))    200
+APP_GUARD, testing module                       403
+overrideGuard(Deny) on APP_GUARD useClass       403
+APP_GUARD useExisting + overrideProvider        200
+POST bad body, OrdersModule only                201
+POST bad body, + PipelineModule                 400

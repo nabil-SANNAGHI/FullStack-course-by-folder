@@ -1,0 +1,18 @@
+// Probe 09c: what a default boot prints (the Nest logger is on unless told otherwise).
+import "reflect-metadata";
+import { Controller, Get, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+@Controller("hello")
+class HelloController {
+  @Get()
+  hello(): string {
+    return "hi";
+  }
+}
+@Module({ controllers: [HelloController] })
+class AppModule {}
+
+const app = await NestFactory.create(AppModule);
+await app.listen(0, "127.0.0.1");
+await app.close();

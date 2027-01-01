@@ -1,0 +1,133 @@
+// P4: what a caller sees when the handler fails (RpcException, a plain Error, an app
+// error mapped by a filter, an HTTP exception from a guard), a client-side timeout
+// (the handler is NOT cancelled), a retry that repeats a side effect, a service that is
+// down, and a service that closes while a request is in flight. No clock waits: gates.
+import "reflect-metadata";
+import * as net from "node:net";
+import { Catch, Controller, Injectable, Module, UseFilters, UseGuards } from "@nestjs/common";
+import type { ArgumentsHost, CanActivate, ExceptionFilter, ExecutionContext } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, MessagePattern, Payload, RpcException, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions } from "@nestjs/microservices";
+import { firstValueFrom, retry, throwError, timeout } from "rxjs";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(46)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const attempt = async (call: () => Promise<unknown>): Promise<unknown> => {
+  try { return { ok: await call() }; } catch (e) { return { failed: e instanceof Error ? { name: e.name, message: e.message } : e }; }
+};
+
+class AppError extends Error {
+  readonly code: string;
+  constructor(code: string, message: string) { super(message); this.name = "AppError"; this.code = code; }
+}
+@Catch(AppError)
+class AppErrorToRpc implements ExceptionFilter {
+  catch(error: AppError, _host: ArgumentsHost) {
+    return throwError(() => ({ status: "error", code: error.code, message: error.message }));
+  }
+}
+@Injectable()
+class RpcOnly implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    show("guard: context.getType()", context.getType());
+    show("guard: switchToRpc().getData()", context.switchToRpc().getData());
+    return (context.switchToRpc().getData() as { allow?: boolean }).allow === true;
+  }
+}
+
+let open!: () => void;
+const gate = new Promise<void>((r) => { open = r; });
+let finished!: () => void;
+const handlerFinished = new Promise<void>((r) => { finished = r; });
+let entered!: () => void;
+let heldEntered = new Promise<void>((r) => { entered = r; });
+let openHeld!: () => void;
+let heldGate = new Promise<void>((r) => { openHeld = r; });
+const rearmHeld = (): void => {
+  heldEntered = new Promise<void>((r) => { entered = r; });
+  heldGate = new Promise<void>((r) => { openHeld = r; });
+};
+let charged = 0;
+let calls = 0;
+
+@Controller()
+@UseFilters(AppErrorToRpc)
+class Svc4 {
+  @MessagePattern("rpc-string") a(): never { throw new RpcException("quantity must be positive"); }
+  @MessagePattern("rpc-object") b(): never { throw new RpcException({ code: "INVALID_INPUT", message: "sku is unknown" }); }
+  @MessagePattern("plain") c(): never { throw new Error("database password is hunter2"); }
+  @MessagePattern("app") d(): never { throw new AppError("NOT_FOUND", "no such order"); }
+  @MessagePattern("guarded") @UseGuards(RpcOnly) e(@Payload() data: unknown) { return { reached: data }; }
+  @MessagePattern("slow") async f() { await gate; finished(); return "late"; }
+  @MessagePattern("charge") g() {
+    charged += 1; // a side effect BEFORE the failure
+    calls += 1;
+    if (calls < 3) throw new RpcException("try again");
+    return { charged };
+  }
+  @MessagePattern("hold") async h() { entered(); await heldGate; return "reply of the held handler"; }
+}
+@Module({ controllers: [Svc4], providers: [RpcOnly, AppErrorToRpc] })
+class Mod {}
+
+const start = async (graceful: boolean) => {
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(Mod, {
+    transport: Transport.TCP,
+    options: { host: "127.0.0.1", port: 0, ...(graceful ? { gracefulShutdown: true } : {}) },
+    logger: false,
+  });
+  await app.listen();
+  const port = (app.unwrap<net.Server>().address() as net.AddressInfo).port;
+  const client = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port } });
+  await client.connect();
+  return { app, client };
+};
+
+const { app, client } = await start(false);
+const call = (pattern: string, data: unknown = {}) => () => firstValueFrom(client.send(pattern, data));
+try {
+  show("RpcException('text')", await attempt(call("rpc-string")));
+  show("RpcException({code, message})", await attempt(call("rpc-object")));
+  show("plain Error", await attempt(call("plain")));
+  show("AppError + @UseFilters", await attempt(call("app")));
+  show("guard returns false", await attempt(call("guarded", { allow: false })));
+  show("guard returns true", await attempt(call("guarded", { allow: true })));
+  // a timeout is the client's: the handler keeps running
+  show("timeout(20) on a held handler", await attempt(() => firstValueFrom(client.send("slow", {}).pipe(timeout(20)))));
+  open();
+  await handlerFinished;
+  show("handler finished after the caller gave up", true);
+  // retry repeats the side effect
+  const result = await attempt(() => firstValueFrom(client.send("charge", {}).pipe(retry({ count: 2 }))));
+  show("retry({count: 2}) on a failing charge", result);
+  show("charged (side effects done)", charged);
+} finally {
+  client.close();
+  await app.close();
+}
+
+// a service that is not running: a port nobody listens on
+const dead = await new Promise<number>((resolve) => {
+  const s = net.createServer().listen(0, "127.0.0.1", () => { const p = (s.address() as net.AddressInfo).port; s.close(() => resolve(p)); });
+});
+const down = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port: dead } });
+const refused = (await attempt(() => firstValueFrom(down.send("quote", {})))) as { failed: { name: string; message: string } };
+show("send to a service that is down", { name: refused.failed.name, message: refused.failed.message.split(" 127.")[0] });
+down.close();
+
+// a service that closes while a request is in flight: default, then gracefulShutdown
+for (const graceful of [false, true]) {
+  rearmHeld();
+  const s = await start(graceful);
+  const inflight = attempt(() => firstValueFrom(s.client.send("hold", {})));
+  await heldEntered; // the handler is running
+  const closing = s.app.close();
+  // graceful: the handler may finish while close() waits for it; default: close() does
+  // not wait, so the gate opens afterwards and the handler's reply has no connection
+  if (graceful) openHeld();
+  await closing;
+  if (!graceful) openHeld();
+  show(`close() with a request in flight, graceful=${graceful}`, await inflight);
+  s.client.close();
+}

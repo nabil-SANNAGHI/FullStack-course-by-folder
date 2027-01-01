@@ -1,0 +1,29 @@
+== 1. what a LoggerService receives
+log ["plain"]
+log ["with context","Ctx"]
+log ["two values",{"a":1},"Ctx"]
+error ["boom","STACK-TEXT","Ctx"]
+error ["boom, one extra","Ctx"]
+warn ["warned"]
+debug ["dbg"]
+verbose ["verb"]
+fatal ["fatal one","Ctx"]
+log ["from an instance","Local"]
+error ["instance error","STACK-2","Local"]
+== 2. bufferLogs (the recorder's lines; the default logger's lines are counted)
+default: recorder 3 lines, default logger 2 lines
+  first: PingController {/}:
+buffer: recorder 5 lines, default logger 0 lines
+  first: Starting Nest application...
+buffer-never: recorder 0 lines, default logger 5 lines
+  first: (none)
+off: recorder 3 lines, default logger 0 lines
+  first: PingController {/}:
+== 3. ConsoleLogger v12, JSON mode (pid and timestamp removed)
+{"level":"log","message":"created","context":"Acme","params":{"userId":1}}
+{"level":"error","message":"failed","context":"Acme","stack":"STACK-TEXT"}
+{"level":"log","message":"flat","context":"Acme","userId":2}
+{"level":"log","message":"legacy","context":"Acme"}
+{"level":"log","message":{"userId":3},"context":"Acme"}
+{"level":"log","message":"redact","context":"Acme","params":{"password":"[REDACTED]","n":1}}
+exit code 0

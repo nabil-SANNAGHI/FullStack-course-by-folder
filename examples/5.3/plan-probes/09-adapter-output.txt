@@ -1,0 +1,18 @@
+adapter type: express
+adapter class: ExpressAdapter
+getInstance() is an Express app (function with .get/.use): true
+getInstance() settings: x-powered-by = true | etag = weak | query parser = simple
+getHttpServer() is an http.Server: true
+server === getHttpAdapter().getHttpServer(): true
+request listeners on the server before init: 1
+server.listening after init: false
+A. GET /hello  : 200 {"hello":"nest"}
+A. GET /nope   : 404 {"message":"Cannot GET /nope","error":"Not Found","statusCod
+A. server timeouts (Node defaults): 60000 300000 5000
+A. headersTimeout is assignable: 12345
+A. server.listening after app.close(): false
+B. GET /hello  : 200 {"hello":"nest"}
+B. our server's keepAliveTimeout: 3456
+B. app2.getHttpServer() === own: false
+B. app2.close() after our server closed: no error
+exit 0

@@ -1,0 +1,34 @@
+ok     /orders/:ref
+THROWS /files/* -> Missing parameter name at index 8: /files/*; visit https://git.new/pathToRegexpError for info
+ok     /files/*splat
+THROWS /orders/:ref? -> Unexpected ? at index 12: /orders/:ref?; visit https://git.new/pathToRegexpError for info
+ok     /orders{/:ref}
+ok     /a/:x-:y
+THROWS /orders/:ref(\d+) -> Unexpected ( at index 12: /orders/:ref(\d+); visit https://git.new/pathToRegexpError for info
+ok     /files{/*splat}
+ok     /:a/:b
+ok     /o\{x
+ok     /{*splat}
+ok     /orders/:ref.json
+/orders/PO-1 -> 200 {"ref":"PO-1"}
+/orders/PO%2F1 -> 200 {"ref":"PO/1"}
+/orders -> 200 {}
+/files/a/b -> 200 {"splat":["a","b"]}
+/files -> 200 {}
+/a/1-2 -> 200 {"x":"1","y":"2"}
+/orders/42.json -> 200 {"ref":"42.json"}
+URIError: Failed to decode param '%E0%A4%A'
+    at decodeURIComponent (<anonymous>)
+    at decodeParam (<scratch>/ex/node_modules/router/lib/layer.js:332:12)
+    at Array.match (<scratch>/ex/node_modules/path-to-regexp/dist/index.js:244:32)
+    at Layer.match (<scratch>/ex/node_modules/router/lib/layer.js:301:31)
+    at next (<scratch>/ex/node_modules/router/index.js:249:23)
+    at router.handle (<scratch>/ex/node_modules/router/index.js:187:3)
+    at app.handle (<scratch>/ex/node_modules/express/lib/application.js:177:15)
+    at Server.app (<scratch>/ex/node_modules/express/lib/express.js:38:9)
+    at Server.emit (node:events:514:20)
+    at parserOnIncoming (node:internal/http/server:1464:12) {
+  statusCode: 400,
+  status: 400
+}
+/orders/%E0%A4%A -> 400 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>URIError: Failed

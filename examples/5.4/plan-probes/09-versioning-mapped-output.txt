@@ -1,0 +1,8 @@
+$ node dist/p09-versioning-mapped.mjs
+GET /v1/orders   -> 200 content-type=application/json; charset=utf-8 body={"v":1}
+GET /v2/orders   -> 200 content-type=application/json; charset=utf-8 body={"v":2}
+GET /orders      -> 404 content-type=application/json; charset=utf-8 body={"message":"Cannot GET /orders","error":"Not Found","statusCode":404}
+PartialType ok   -> 201 content-type=application/json; charset=utf-8 body={"keys":["name"],"isUpdate":true}
+PartialType bad  -> 400 content-type=application/json; charset=utf-8 body={"message":["qty must not be less than 1"],"error":"Bad Request","statusCode":400}
+OmitType         -> 201 content-type=application/json; charset=utf-8 body={"b":{"name":"x"}}
+exit 0

@@ -1,0 +1,139 @@
+$ bash examples/5.5/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 77 ℹ fail 0  processes left: 0, folders left: 0
+generated 159: skipped 26 (26 does not parse)
+run 133: killed by the module's own test file 113, killed only by another test file 2,
+    hung 4, survived 14
+runs that left a process or a temporary folder behind: 1 (orders.controller.mts:30
+    hung)
+by class (run: killed + hung / survived):
+  allow header       2    2 / 0
+  await              1    1 / 0
+  binding removed    5    5 / 0
+  boolean            4    4 / 0
+  cause              1    1 / 0
+  code               6    6 / 0
+  coded body         1    1 / 0
+  codes swapped      1    1 / 0
+  condition          20   19 / 1
+  deadline removed   1    1 / 0
+  deadline           1    0 / 1
+  default code       2    2 / 0
+  default header     2    2 / 0
+  equality           7    7 / 0
+  factory            3    3 / 0
+  fields             1    1 / 0
+  guard binding      1    0 / 1
+  handler name       1    1 / 0
+  interceptors swapped 1    0 / 1
+  level              1    1 / 0
+  logical            1    1 / 0
+  lookup             1    1 / 0
+  mapping            1    1 / 0
+  message            2    2 / 0
+  metadata key       1    0 / 1
+  negation           2    2 / 0
+  number             4    2 / 2
+  optional chain     3    2 / 1
+  pass through       2    2 / 0
+  place removed      2    2 / 0
+  place              1    1 / 0
+  plain error        1    1 / 0
+  provider removed   2    2 / 0
+  public lookup      1    1 / 0
+  public removed     1    1 / 0
+  public value       1    1 / 0
+  relational         2    2 / 0
+  rethrow            1    1 / 0
+  role check         1    1 / 0
+  roles lookup       1    1 / 0
+  roles removed      1    1 / 0
+  roles swapped      1    1 / 0
+  roles              1    1 / 0
+  rounding           1    1 / 0
+  schema removed     2    2 / 0
+  scheme check       1    1 / 0
+  scheme             2    2 / 0
+  session            1    1 / 0
+  statement deleted  18   12 / 6
+  status swapped     1    1 / 0
+  status text        1    1 / 0
+  status             1    1 / 0
+  tap removed        1    1 / 0
+  target order       1    1 / 0
+  targets            1    1 / 0
+  tenant             4    4 / 0
+  token removed      1    1 / 0
+  uri error          1    1 / 0
+by file:
+  app-exception.filter.mts 11   10 / 1
+  bearer.guard.mts         31   30 / 1
+  contract-pipe.mts        13   13 / 0
+  health.controller.mts    1    1 / 0
+  known-error.mts          26   24 / 2
+  logging.interceptor.mts  9    8 / 1
+  metadata.mts             3    2 / 1
+  method-not-allowed.mts   3    2 / 1
+  orders.controller.mts    13   12 / 1
+  pipeline.module.mts      11   7 / 4
+  principal.decorator.mts  1    1 / 0
+  stub-session.mts         4    4 / 0
+  timeout.interceptor.mts  7    5 / 2
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 4; 137 would mean
+    the -k kill was needed
+survivors (14), grouped by reason (count, reason, then file:line, class, change):
+  6x same behaviour on every input tried (own keys and descriptors of the instance:
+      the constructor assigns what the declaration defines); `tsc -p api-nest` rejects it
+      (TS2339), so the typecheck gate kills it, the tests do not
+    - bearer.guard.mts:19 statement deleted: readonly reflector: Reflector; =>
+        (deleted)
+    - logging.interceptor.mts:14 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - timeout.interceptor.mts:12 statement deleted: readonly ms: number; =>
+        (deleted)
+    - method-not-allowed.mts:7 statement deleted: readonly allow: string; =>
+        (deleted)
+    - app-exception.filter.mts:19 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - orders.controller.mts:20 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+  1x observable by an untested input: an HttpException whose response is null (`new
+      HttpException(null, 400)`: the original answers 400 BAD_REQUEST, the mutant throws a
+      TypeError); no test throws one; `tsc -p api-nest` rejects it (TS2531), so the
+      typecheck gate kills it, the tests do not
+    - known-error.mts:15 optional chain: ?. => .
+  1x equivalent: the two conditions differ only when `cause` is undefined, and then
+      `toKnownError(undefined)` returns undefined (its first test returns any value that
+      is not an object), which is not an HttpError, so the block does nothing; every
+      observation equal, `new HttpException(text, 418)` (no cause) included; the typecheck
+      accepts it
+    - known-error.mts:22 condition: exception.cause !== undefined => true
+  2x observable by an untested input: the default deadline read from the module (10000
+      against 10001 or 9999); every test overrides it with `overrideProvider`; the
+      typecheck does not see it
+    - pipeline.module.mts:19 number: 10_000 => 10001
+    - pipeline.module.mts:19 number: 10_000 => 9999
+  1x observable only through the key itself (`Reflect.getMetadata("isPublic",
+      HealthController)` is true against undefined): the guard and `@Public()` read the
+      same constant, so every request behaves alike; the typecheck accepts it
+    - metadata.mts:7 metadata key: IS_PUBLIC = "isPublic" => IS_PUBLIC = "isPublicX"
+  1x same behaviour on every input tried; the deadline differs by one millisecond,
+      which only a duration assertion could see, and the tests assert none; the typecheck
+      accepts it
+    - timeout.interceptor.mts:20 deadline: timeout(this.ms) => timeout(this.ms + 1)
+  1x same behaviour on every input tried (a quick handler, and a handler past the
+      deadline with the work ending later: equal status and equal rows): the two
+      interceptors do not read each other's results, so only a test that records the order
+      can pin it (Lab B, Section 5.5.12); the typecheck accepts it
+    - pipeline.module.mts:21 interceptors swapped: { provide: APP_INTERCEPTOR,
+        useClass: LoggingInterceptor ... => { provide: APP_INTERCEPTOR, useClass:
+        TimeoutInterceptor ...
+  1x observable by an untested input: a guard replaced with
+      `overrideProvider(BearerGuard)` (a request with no token is 404 with `useExisting`
+      and 401 with `useClass`, which builds a second guard that the override does not
+      reach); no Lab A test replaces the guard; the typecheck accepts it
+    - pipeline.module.mts:20 guard binding: useExisting: BearerGuard => useClass:
+        BearerGuard
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

@@ -1,0 +1,40 @@
+== 1. SIGTERM, the order of the hooks
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+== 2. a request in flight when the signal arrives
+  handler started
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  handler finishing
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+  (client got 200 done)
+== 3. an idle keep-alive connection when the signal arrives
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+== 4. Terminus gracefulShutdownTimeoutMs with a SIGTERM
+  onModuleDestroy
+  beforeApplicationShutdown SIGTERM
+  log: Received termination signal SIGTERM
+  log: Awaiting 1ms before shutdown
+  log: Timeout reached, shutting down now
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+== 5. a destroy hook that throws
+  onModuleDestroy
+  error: destroy failed
+  beforeApplicationShutdown SIGTERM
+  onApplicationShutdown SIGTERM
+  exit code=null signal=SIGTERM
+== 6. a destroy hook that never resolves; a second signal
+  signals seen 1
+  onModuleDestroy
+  held
+  signals seen 2
+  exit code=null signal=SIGKILL
+  (the parent ends the child with SIGKILL: Nest ignored the second SIGTERM)
+exit code 0

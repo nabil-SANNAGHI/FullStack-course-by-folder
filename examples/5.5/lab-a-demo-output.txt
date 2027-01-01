@@ -1,0 +1,62 @@
+$ bash examples/5.5/lab-a-demo.sh
+== normal (LOG_LEVEL=info)
+GET /health, no token    200 {"status":"ok"}
+GET /orders/PO-1, no token 401 {"error":{"code":"UNAUTHENTICATED","messag
+GET /orders/PO-1, bad token 401 {"error":{"code":"UNAUTHENTICATED","messag
+POST valid, tok-ana      201 {"ref":"PO-1"}
+POST invalid, tok-ana    400 {"error":{"code":"INVALID_ORDER","message"
+POST not JSON, tok-ana   400 {"error":{"code":"BAD_JSON","message":"the
+GET /orders/PO-1, tok-bo 200 {"ref":"PO-1","tenantId":"t1","currency":"
+GET /orders/export, tok-bo 403 {"error":{"code":"FORBIDDEN","message":"Fo
+GET /orders/export, tok-ana 200 {"ref":"PO-1","tenantId":"t1","currency":"
+DELETE /orders/PO-1      404 {"error":{"code":"NOT_FOUND","message":"No
+GET /nowhere, no token   404 {"error":{"code":"NOT_FOUND","message":"No
+  log {"msg":"handled","handler":"HealthController.check","ms":N}
+  log {"msg":"handled","handler":"HealthController.check","ms":N}
+  log {"msg":"request rejected","tenantId":"unknown","code":"UNAUTHENTICATED",
+      "status":401}
+  log {"msg":"request rejected","tenantId":"unknown","code":"UNAUTHENTICATED",
+      "status":401}
+  log {"msg":"handled","handler":"OrdersController.create","ms":N}
+  log {"msg":"request rejected","tenantId":"unknown","code":"INVALID_ORDER",
+      "status":400}
+  log {"msg":"request rejected","tenantId":"unknown","code":"BAD_JSON",
+      "status":400}
+  log {"msg":"handled","handler":"OrdersController.one","ms":N}
+  log {"msg":"request rejected","tenantId":"unknown","code":"FORBIDDEN",
+      "status":403}
+  log {"msg":"handled","handler":"OrdersController.exportAll","ms":N}
+  log {"msg":"request rejected","tenantId":"unknown","code":"NOT_FOUND",
+      "status":404}
+  log {"msg":"request rejected","tenantId":"unknown","code":"NOT_FOUND",
+      "status":404}
+== quiet (LOG_LEVEL=warn)
+GET /health, no token    200 {"status":"ok"}
+GET /orders/PO-1, no token 401 {"error":{"code":"UNAUTHENTICATED","messag
+GET /orders/PO-1, bad token 401 {"error":{"code":"UNAUTHENTICATED","messag
+POST valid, tok-ana      201 {"ref":"PO-1"}
+POST invalid, tok-ana    400 {"error":{"code":"INVALID_ORDER","message"
+POST not JSON, tok-ana   400 {"error":{"code":"BAD_JSON","message":"the
+GET /orders/PO-1, tok-bo 200 {"ref":"PO-1","tenantId":"t1","currency":"
+GET /orders/export, tok-bo 403 {"error":{"code":"FORBIDDEN","message":"Fo
+GET /orders/export, tok-ana 200 {"ref":"PO-1","tenantId":"t1","currency":"
+DELETE /orders/PO-1      404 {"error":{"code":"NOT_FOUND","message":"No
+GET /nowhere, no token   404 {"error":{"code":"NOT_FOUND","message":"No
+  log {"msg":"request rejected","tenantId":"unknown","code":"UNAUTHENTICATED",
+      "status":401}
+  log {"msg":"request rejected","tenantId":"unknown","code":"UNAUTHENTICATED",
+      "status":401}
+  log {"msg":"request rejected","tenantId":"unknown","code":"INVALID_ORDER",
+      "status":400}
+  log {"msg":"request rejected","tenantId":"unknown","code":"BAD_JSON",
+      "status":400}
+  log {"msg":"request rejected","tenantId":"unknown","code":"FORBIDDEN",
+      "status":403}
+  log {"msg":"request rejected","tenantId":"unknown","code":"NOT_FOUND",
+      "status":404}
+  log {"msg":"request rejected","tenantId":"unknown","code":"NOT_FOUND",
+      "status":404}
+== bad token (too short)
+  ended
+  invalid configuration: API_TOKEN
+ports after: 000 000 000 (000: nothing listens)

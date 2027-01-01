@@ -1,0 +1,168 @@
+$ bash examples/5.9/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 287 ℹ fail 0  processes left: 0, folders left: 0
+generated 221: skipped 42 (4 type position: no runtime effect, 38 does not parse)
+run 179: killed by the module's own test file 124, killed only by another test file 0,
+    hung 32, survived 23
+runs that left a process or a temporary folder behind: 1 (app.module.mts:76 killed)
+by class (run: killed + hung / survived):
+  allow header       1    1 / 0
+  async dropped      1    1 / 0
+  await dropped      1    1 / 0
+  await              4    4 / 0
+  bind address       1    1 / 0
+  body parser route removed 1    1 / 0
+  boolean            5    3 / 2
+  bug hidden         1    1 / 0
+  catch rethrows     1    1 / 0
+  cause dropped      1    1 / 0
+  client address     2    2 / 0
+  closed only        1    1 / 0
+  code changed       2    2 / 0
+  condition          14   14 / 0
+  context tenant dropped 1    1 / 0
+  controller removed 1    1 / 0
+  deadline dropped   1    1 / 0
+  deadline ignored   1    0 / 1
+  default deadline   1    1 / 0
+  default host       1    0 / 1
+  default request id 3    2 / 1
+  empty tenant accepted 1    1 / 0
+  equality           7    7 / 0
+  event name         2    2 / 0
+  export removed     1    0 / 1
+  fallback removed   1    1 / 0
+  graceful default   1    0 / 1
+  guard removed      1    1 / 0
+  handler removed    2    2 / 0
+  invalid input message 1    1 / 0
+  issue message dropped 1    1 / 0
+  limit              9    9 / 0
+  log message        1    1 / 0
+  logical            7    7 / 0
+  negation           1    1 / 0
+  no envelope        1    1 / 0
+  no request context 1    1 / 0
+  not retryable      2    2 / 0
+  number             15   15 / 0
+  optional chain     7    4 / 3
+  pattern changed    2    2 / 0
+  pattern name       2    2 / 0
+  payload dropped    2    2 / 0
+  ping answer        1    1 / 0
+  policy number      6    6 / 0
+  port               1    1 / 0
+  publisher removed  1    1 / 0
+  quotes always on   1    1 / 0
+  quotes never on    1    1 / 0
+  quotes options dropped 1    1 / 0
+  range error unmapped 1    1 / 0
+  refused only       1    1 / 0
+  relational         7    7 / 0
+  request id dropped 3    3 / 0
+  row field          3    3 / 0
+  schema removed     1    1 / 0
+  seal moved after await 1    1 / 0
+  statement deleted  30   18 / 12
+  status code        1    1 / 0
+  tenant fixed       1    1 / 0
+  tenant not resolved 1    1 / 0
+  timeout name       1    1 / 0
+  unparsed payload used 1    0 / 1
+  validation removed 1    1 / 0
+  wake removed       1    1 / 0
+by file:
+  app.module.mts           4    4 / 0
+  audit-log.mts            8    8 / 0
+  audit.handler.mts        10   6 / 4
+  envelope.mts             21   20 / 1
+  order-audit.publisher.mts 18   15 / 3
+  quote-client.mts         42   38 / 4
+  quote.dto.mts            9    9 / 0
+  quote.handler.mts        21   17 / 4
+  quote.modules.mts        9    7 / 2
+  quote.service.mts        19   18 / 1
+  quotes.controller.mts    6    5 / 1
+  service.mts              12   9 / 3
+hung (still running at the 25 s limit, ended by timeout): exit 124 x 32; 137 would
+    mean the -k kill was needed
+survivors (23), grouped by reason (count, reason, then file:line, class, change):
+  12x the constructor still assigns the property, so run time behaves the same on
+      every input tried; `tsc -p api-nest` rejects it (TS2339 or TS6196), so the typecheck
+      gate kills it, the tests do not
+    - audit.handler.mts:14 statement deleted: readonly log: AuditLog; => (deleted)
+    - audit.handler.mts:15 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - order-audit.publisher.mts:17 statement deleted: readonly client: ClientProxy;
+        => (deleted)
+    - order-audit.publisher.mts:18 statement deleted: readonly tenants:
+        TenantContext; => (deleted)
+    - order-audit.publisher.mts:19 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - quote-client.mts:20 statement deleted: readonly client: ClientProxy; =>
+        (deleted)
+    - quote-client.mts:21 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - quote-client.mts:22 statement deleted: readonly deadlineMs: number; =>
+        (deleted)
+    - quote.handler.mts:16 statement deleted: readonly service: QuoteService; =>
+        (deleted)
+    - quote.handler.mts:17 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - quote.service.mts:24 statement deleted: readonly pricer: Pricer; => (deleted)
+    - quotes.controller.mts:12 statement deleted: readonly quotes: QuoteClient; =>
+        (deleted)
+  1x `open` has always opened a request context when the handler runs, so
+      `getContext()` is never absent (probe: same rows); `tsc -p api-nest` rejects `.`
+      (TS2532), so the typecheck gate kills it, the tests do not
+    - audit.handler.mts:27 optional chain: ?. => .
+  1x `meta` exists whenever the tenant check has passed, and a message with no `meta`
+      stops at that check (probe: the same refusal); `tsc -p api-nest` rejects `.`
+      (TS18048), so the typecheck gate kills it, the tests do not
+    - envelope.mts:41 optional chain: ?. => .
+  1x a failed parse always has an issue to report (probe: five bad bodies, each with
+      one); `tsc -p api-nest` rejects `.` (TS2532), so the typecheck gate kills it, the
+      tests do not
+    - quote.handler.mts:31 optional chain: ?. => .
+  1x no lab test closes the service while a handler holds a request open, and the
+      probe's close has none (same either way); 5.9.7's run tells them apart, a held
+      request ends `Connection closed` against `finished`; what the option does is
+      recalled, verify at docs.nestjs.com/microservices
+    - service.mts:36 boolean: false => true
+  1x `logger: false` to `true` only adds Nest's own lines to the console (probe:
+      `console lines from the service: some`), and no test reads the console; `tsc -p
+      api-nest` rejects it (TS2322), so the typecheck gate kills it, the tests do not
+    - service.mts:38 boolean: false => true
+  1x a slow pass: the only test of the deadline gives the client a deadline of 5 and a
+      peer that never answers, so with `timeout(60_000)` it still passes, after 60 s; no
+      assertion bounds the time (`probe-lab-a-hang.sh`: the plain run exits 0, fail 0);
+      the harness limit had counted it as a kill
+    - quote-client.mts:39 deadline ignored: .pipe(timeout(this.deadlineMs)) =>
+        .pipe(timeout(60_000))
+  1x the pricer reads three named fields per line, so an extra key changes nothing
+      (probe: `quote with an extra key: same quote`); the parsed and the raw body price
+      alike for the bodies tried
+    - quote.handler.mts:35 unparsed payload used: this.service.price(parsed.data) =>
+        this.service.price(payload as QuoteBodyDto)
+  1x `open` always opens a request context before the handler reads it, so the
+      handler's own default is never used (probe: the same rows, `req-7,none`; the `none`
+      comes from `open`'s default, which the handler tests kill)
+    - audit.handler.mts:27 default request id: getContext()?.requestId ?? "none" =>
+        getContext()?.requestId ?? "x"
+  1x the same change as the generated one at line 36 (the manual list names it, the
+      generator finds it too), so the same gap: no lab test closes the service with a
+      request in flight
+    - service.mts:36 graceful default: gracefulShutdown: options.gracefulShutdown ??
+        false => gracefulShutdown: options.gracefulShutdown ?? true
+  1x `localhost` resolves to an IPv4 address first in this sandbox (probe: true), so
+      the clients reach the same service; where it resolves to `::1` first the outcome
+      would differ (an inference, not run): the machine, not the code, decides
+    - quote.modules.mts:29 default host: host: a.host ?? "127.0.0.1" => host: a.host
+        ?? "localhost"
+  1x `startService` finds the log with `app.get(AuditLog, { strict: false })`; with
+      the line removed the probe's `audit log reachable from the service` is the same; no
+      module imports `ServiceModule` and asks for the log
+    - quote.modules.mts:56 export removed: exports: [AuditLog], => (deleted)
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

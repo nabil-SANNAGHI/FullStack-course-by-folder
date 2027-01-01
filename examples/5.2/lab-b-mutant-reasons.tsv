@@ -1,0 +1,7 @@
+# file, line, class, from, to, reason (TAB-separated; * means any)
+service.mts	33	number	1	2	equivalent: the check reads only the first entry of the page it asks for, so asking for two entries changes nothing it uses
+service.mts	33	limit	*	*	equivalent: the check reads only the first entry of the page it asks for, so asking for two entries changes nothing it uses
+router.mts	25	.all removed	*	*	equivalent: POST /orders/export then falls to the :ref route, whose .all answers the same 405 with the same Allow: GET
+create-app.mts	45	layer order	*	*	equivalent: notFound never calls next(err), so no request tells the two orders apart
+create-app.mts	40	setting	*	*	equivalent: router 2.3.0 index.js line 414 mounts with strict: false and line 444 gives strict only to routes the router itself declares, and createApp declares none (the routers carry their own option)
+app.mts	14	adapter	*	*	equivalent unless exportLines reads `this`: the wrapper calls the same function with the same arguments, and its type is a plain function

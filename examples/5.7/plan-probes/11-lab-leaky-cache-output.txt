@@ -1,0 +1,20 @@
+ℹ tests 18 ℹ pass 16 ℹ fail 2 
+✔ cache keyed by ref: an order is stored and read back equal
+✔ cache keyed by ref: an update replaces the order and keeps its place
+✔ cache keyed by ref: list and export hold only my orders, and are not empty
+✔ cache keyed by ref: list pages by position and says when more remain
+✔ cache keyed by ref: outside a tenant every call fails closed
+✔ cache keyed by ref: putAll stores all of its orders, or none
+✔ cache keyed by ref: the export has one JSON line per order, the last line wins
+✔ cache keyed by tenant and ref: a tenant id that starts with another's is another tenant
+✔ cache keyed by tenant and ref: an order is stored and read back equal
+✔ cache keyed by tenant and ref: an update replaces the order and keeps its place
+✔ cache keyed by tenant and ref: list and export hold only my orders, and are not empty
+✔ cache keyed by tenant and ref: list pages by position and says when more remain
+✔ cache keyed by tenant and ref: outside a tenant every call fails closed
+✔ cache keyed by tenant and ref: putAll stores all of its orders, or none
+✔ cache keyed by tenant and ref: the export has one JSON line per order, the last line wins
+✔ cache keyed by tenant and ref: the same ref in two tenants is two orders
+✖ cache keyed by ref: a tenant id that starts with another's is another tenant
+✖ cache keyed by ref: the same ref in two tenants is two orders
+leftover processes (must print nothing):

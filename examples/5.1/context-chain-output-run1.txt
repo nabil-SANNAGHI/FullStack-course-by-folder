@@ -1,0 +1,7 @@
+$ node examples/5.1/context-chain.mts
+after express.json: r-post
+after await: r-post
+answered, unbound close listener: answered
+answered, bound close listener: answered
+aborted, unbound close listener: LOST
+aborted, bound close listener: aborted

@@ -1,0 +1,185 @@
+g1	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	number	1	0
+g10	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	number	64	65
+g100	survived	other tests	api-nest/src/jobs/jobs.module.mts	37	statement deleted	readonly queue: JobQueue;	
+g101	survived	other tests	api-nest/src/jobs/jobs.module.mts	38	statement deleted	readonly lockDb: DatabaseSync | undefined;	
+g102	killed	own tests	api-nest/src/jobs/jobs.module.mts	44	statement deleted	this.queue = queue;	
+g103	killed	own tests	api-nest/src/jobs/jobs.module.mts	45	statement deleted	this.lockDb = lockDb;	
+g104	skipped	does not parse	api-nest/src/jobs/jobs.module.mts	48	relational	<	<=
+g105	skipped	does not parse	api-nest/src/jobs/jobs.module.mts	48	relational	>	>=
+g106	killed	own tests	api-nest/src/jobs/jobs.module.mts	49	statement deleted	await this.queue.close();	
+g107	killed	own tests	api-nest/src/jobs/jobs.module.mts	49	await	await 	
+g108	killed	own tests	api-nest/src/jobs/jobs.module.mts	50	condition	this.lockDb?.isOpen === true	false
+g109	survived	other tests (failed once, passed again)	api-nest/src/jobs/jobs.module.mts	50	condition	this.lockDb?.isOpen === true	true
+g11	skipped	type position: no runtime effect	api-nest/src/jobs/imports.dto.mts	15	relational	<	<=
+g110	survived	other tests	api-nest/src/jobs/jobs.module.mts	50	optional chain	?.	.
+g111	killed	own tests	api-nest/src/jobs/jobs.module.mts	50	equality	===	!==
+g112	killed	own tests	api-nest/src/jobs/jobs.module.mts	50	boolean	true	false
+g113	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	65	number	2	1
+g114	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	65	number	2	3
+g115	killed	own tests	api-nest/src/jobs/jobs.module.mts	65	number	3	2
+g116	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	65	number	3	4
+g117	killed	own tests	api-nest/src/jobs/jobs.module.mts	65	number	100	101
+g118	killed	own tests	api-nest/src/jobs/jobs.module.mts	65	number	100	99
+g119	survived	other tests	api-nest/src/jobs/jobs.module.mts	65	number	2_000	1999
+g12	skipped	type position: no runtime effect	api-nest/src/jobs/imports.dto.mts	15	relational	>	>=
+g120	survived	other tests (failed once, passed again)	api-nest/src/jobs/jobs.module.mts	65	number	2_000	2001
+g121	killed	own tests	api-nest/src/jobs/jobs.module.mts	72	equality	===	!==
+g122	survived	other tests	api-nest/src/jobs/jobs.module.mts	73	number	2_000	1999
+g123	survived	other tests	api-nest/src/jobs/jobs.module.mts	73	number	2_000	2001
+g124	killed	own tests	api-nest/src/jobs/jobs.module.mts	79	equality	===	!==
+g13	skipped	does not parse	api-nest/src/jobs/imports.service.mts	20	relational	<	<=
+g14	skipped	does not parse	api-nest/src/jobs/imports.service.mts	20	relational	>	>=
+g15	survived	other tests	api-nest/src/jobs/imports.service.mts	26	statement deleted	readonly queue: JobQueue;	
+g16	survived	other tests	api-nest/src/jobs/imports.service.mts	27	statement deleted	readonly tenants: TenantContext;	
+g17	skipped	does not parse	api-nest/src/jobs/imports.service.mts	29	relational	<	<=
+g18	skipped	does not parse	api-nest/src/jobs/imports.service.mts	29	relational	>	>=
+g19	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	32	statement deleted	this.queue = queue;	
+g2	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.dto.mts	8	number	1	2
+g20	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	33	statement deleted	this.tenants = tenants;	
+g21	skipped	does not parse	api-nest/src/jobs/imports.service.mts	37	relational	<	<=
+g22	skipped	does not parse	api-nest/src/jobs/imports.service.mts	37	relational	>	>=
+g23	killed	own tests	api-nest/src/jobs/imports.service.mts	45	condition	claimed !== undefined	false
+g24	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	45	condition	claimed !== undefined	true
+g25	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	45	equality	!==	===
+g26	killed	own tests	api-nest/src/jobs/imports.service.mts	46	condition	claimed.fingerprint !== fingerprint	false
+g27	killed	own tests	api-nest/src/jobs/imports.service.mts	46	condition	claimed.fingerprint !== fingerprint	true
+g28	killed	own tests	api-nest/src/jobs/imports.service.mts	46	equality	!==	===
+g29	killed	own tests	api-nest/src/jobs/imports.service.mts	50	boolean	true	false
+g3	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	number	1000	1001
+g30	killed	own tests	api-nest/src/jobs/imports.service.mts	55	await	await 	
+g31	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	55	relational	<	<=
+g32	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	55	relational	>	>=
+g33	killed	own tests	api-nest/src/jobs/imports.service.mts	63	boolean	false	true
+g34	skipped	does not parse	api-nest/src/jobs/imports.service.mts	67	relational	<	<=
+g35	skipped	does not parse	api-nest/src/jobs/imports.service.mts	67	relational	>	>=
+g36	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	68	await	await 	
+g37	killed	own tests	api-nest/src/jobs/imports.service.mts	70	condition	job === undefined || job.name !== IMPORT_JOB	false
+g38	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	70	condition	job === undefined || job.name !== IMPORT_JOB	true
+g39	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	70	equality	===	!==
+g4	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	number	1000	999
+g40	killed	own tests	api-nest/src/jobs/imports.service.mts	70	logical	||	&&
+g41	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	70	equality	!==	===
+g42	killed	own tests	api-nest/src/jobs/imports.service.mts	71	condition	(job.data as TenantJob).tenant !== tenant	false
+g43	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	71	condition	(job.data as TenantJob).tenant !== tenant	true
+g44	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	71	equality	!==	===
+g45	killed	own tests	api-nest/src/jobs/imports.service.mts	73	condition	job.state === "completed"	false
+g46	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	73	condition	job.state === "completed"	true
+g47	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	73	equality	===	!==
+g48	killed	own tests	api-nest/src/jobs/imports.service.mts	76	condition	job.state === "failed"	false
+g49	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	76	condition	job.state === "failed"	true
+g5	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	number	9_	10
+g50	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	76	equality	===	!==
+g51	survived	other tests	api-nest/src/jobs/imports.controller.mts	19	statement deleted	readonly imports: ImportsService;	
+g52	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	22	statement deleted	this.imports = imports;	
+g53	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	30	boolean	true	false
+g54	skipped	does not parse	api-nest/src/jobs/imports.controller.mts	31	relational	<	<=
+g55	skipped	does not parse	api-nest/src/jobs/imports.controller.mts	31	relational	>	>=
+g56	killed	own tests	api-nest/src/jobs/imports.controller.mts	34	condition	!key.success	false
+g57	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	34	condition	!key.success	true
+g58	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	34	negation	!	
+g59	survived	other tests	api-nest/src/jobs/imports.controller.mts	35	number	0	1
+g6	survived	other tests	api-nest/src/jobs/imports.dto.mts	12	number	9_	8
+g60	survived	other tests	api-nest/src/jobs/imports.controller.mts	35	optional chain	?.	.
+g61	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	37	await	await 	
+g62	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	38	statement deleted	res.location(`/imports/${id}`);	
+g63	killed	own tests	api-nest/src/jobs/imports.controller.mts	39	condition	replayed	false
+g64	killed	own tests	api-nest/src/jobs/imports.controller.mts	39	condition	replayed	true
+g65	skipped	does not parse	api-nest/src/jobs/imports.controller.mts	49	relational	<	<=
+g66	skipped	does not parse	api-nest/src/jobs/imports.controller.mts	49	relational	>	>=
+g67	killed	own tests	api-nest/src/jobs/imports.controller.mts	50	await	await 	
+g68	killed	own tests	api-nest/src/jobs/imports.controller.mts	51	condition	view === undefined	false
+g69	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	51	condition	view === undefined	true
+g7	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	number	8	7
+g70	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	51	equality	===	!==
+g71	killed	own tests	api-nest/src/jobs/import.processor.mts	21	number	100	101
+g72	killed	own tests	api-nest/src/jobs/import.processor.mts	21	number	100	99
+g73	survived	other tests	api-nest/src/jobs/import.processor.mts	23	number	0	1
+g74	skipped	does not parse	api-nest/src/jobs/import.processor.mts	24	relational	<	<=
+g75	skipped	does not parse	api-nest/src/jobs/import.processor.mts	24	relational	>	>=
+g76	killed	own tests	api-nest/src/jobs/import.processor.mts	25	equality	===	!==
+g77	killed	own tests	api-nest/src/jobs/import.processor.mts	25	number	0	1
+g78	killed	own tests	api-nest/src/jobs/import.processor.mts	28	relational	<	<=
+g79	survived	other tests	api-nest/src/jobs/import.processor.mts	35	statement deleted	readonly queue: JobQueue;	
+g8	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	number	8	9
+g80	survived	other tests	api-nest/src/jobs/import.processor.mts	36	statement deleted	readonly tenants: TenantContext;	
+g81	survived	other tests	api-nest/src/jobs/import.processor.mts	37	statement deleted	readonly orders: OrdersService;	
+g82	killed	own tests	api-nest/src/jobs/import.processor.mts	44	statement deleted	this.queue = queue;	
+g83	hung	own tests (timeout, exit 124)	api-nest/src/jobs/import.processor.mts	45	statement deleted	this.tenants = tenants;	
+g84	hung	own tests (timeout, exit 124)	api-nest/src/jobs/import.processor.mts	46	statement deleted	this.orders = orders;	
+g85	hung	own tests (timeout, exit 124)	api-nest/src/jobs/import.processor.mts	50	statement deleted	this.queue.process<ImportJob>(IMPORT_JOB, (job) => this.importRows(job));	
+g86	killed	own tests	api-nest/src/jobs/import.processor.mts	50	relational	<	<=
+g87	killed	own tests	api-nest/src/jobs/import.processor.mts	50	relational	>	>=
+g88	skipped	does not parse	api-nest/src/jobs/import.processor.mts	53	relational	<	<=
+g89	skipped	does not parse	api-nest/src/jobs/import.processor.mts	53	relational	>	>=
+g9	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	number	64	63
+g90	skipped	does not parse	api-nest/src/jobs/import.processor.mts	53	relational	<	<=
+g91	skipped	does not parse	api-nest/src/jobs/import.processor.mts	53	relational	>	>=
+g92	skipped	does not parse	api-nest/src/jobs/import.processor.mts	59	relational	<	<=
+g93	skipped	does not parse	api-nest/src/jobs/import.processor.mts	59	relational	>	>=
+g94	killed	own tests	api-nest/src/jobs/import.processor.mts	61	condition	refs.has(ref)	false
+g95	hung	own tests (timeout, exit 124)	api-nest/src/jobs/import.processor.mts	61	condition	refs.has(ref)	true
+g96	killed	own tests	api-nest/src/jobs/import.processor.mts	62	statement deleted	refs.add(ref);	
+g97	killed	own tests	api-nest/src/jobs/import.processor.mts	64	await	await 	
+g98	skipped	type position: no runtime effect	api-nest/src/jobs/jobs.module.mts	26	relational	<	<=
+g99	skipped	type position: no runtime effect	api-nest/src/jobs/jobs.module.mts	26	relational	>	>=
+m1	survived	other tests	api-nest/src/jobs/imports.service.mts	42	fingerprint of one row	JSON.stringify(body.rows)	JSON.stringify(body.rows[0])
+m10	killed	own tests	api-nest/src/jobs/imports.service.mts	21	label	completed: "succeeded"	completed: "done"
+m11	killed	own tests	api-nest/src/jobs/imports.service.mts	21	label	failed: "failed"	failed: "error"
+m12	killed	own tests	api-nest/src/jobs/imports.service.mts	74	stored dropped	return { ...base, stored: (job.result as { stored: number...	return base;
+m13	killed	own tests	api-nest/src/jobs/imports.service.mts	76	error dropped	if (job.state === "failed") return { ...base, error: job....	if (job.state === "failed") return base;
+m14	survived	other tests	api-nest/src/jobs/imports.service.mts	76	error fallback	job.failedReason ?? "failed"	job.failedReason ?? "x"
+m15	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	56	job id not passed	{ jobId: id });	{});
+m16	killed	own tests	api-nest/src/jobs/imports.service.mts	50	replay not flagged	return { id: claimed.id, replayed: true };	return { id: claimed.id, replayed: false };
+m17	killed	own tests	api-nest/src/jobs/imports.service.mts	47	conflict code	code: "IDEMPOTENCY_KEY_REUSED"	code: "CONFLICT"
+m18	survived	other tests	api-nest/src/jobs/imports.service.mts	14	job name	export const IMPORT_JOB = "import-orders";	export const IMPORT_JOB = "imports";
+m19	survived	other tests	api-nest/src/jobs/imports.service.mts	55	tenant not in the job	{ tenant, rows: body.rows }	{ tenant: "t-acme", rows: body.rows }
+m2	killed	own tests	api-nest/src/jobs/imports.service.mts	40	claim key without tenant	const claimKey = `${tenant.length}:${tenant}${key}`;	const claimKey = key;
+m20	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	26	status code	@HttpCode(HttpStatus.ACCEPTED)	@HttpCode(HttpStatus.CREATED)
+m21	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	38	location dropped	res.location(`/imports/${id}`);	(deleted)
+m22	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	38	location wrong	res.location(`/imports/${id}`);	res.location(`/import/${id}`);
+m23	killed	own tests	api-nest/src/jobs/imports.controller.mts	39	replay header dropped	if (replayed) res.set("idempotent-replayed", "true");	(deleted)
+m24	killed	own tests	api-nest/src/jobs/imports.controller.mts	39	replay header always	if (replayed) res.set("idempotent-replayed", "true");	res.set("idempotent-replayed", "true");
+m25	killed	own tests	api-nest/src/jobs/imports.controller.mts	43	405 on the root removed	@All()...	(deleted)
+m26	killed	own tests	api-nest/src/jobs/imports.controller.mts	54	405 on the id removed	@All(":id")...	(deleted)
+m27	killed	own tests	api-nest/src/jobs/imports.controller.mts	45	allow wrong	throw new MethodNotAllowed("POST");	throw new MethodNotAllowed("GET");
+m28	killed	own tests	api-nest/src/jobs/imports.controller.mts	57	allow wrong	throw new MethodNotAllowed("GET");	throw new MethodNotAllowed("POST");
+m29	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.controller.mts	28	header name	@Headers("idempotency-key")	@Headers("x-idempotency-key")
+m3	survived	other tests	api-nest/src/jobs/imports.service.mts	40	claim key not length-prefixed	const claimKey = `${tenant.length}:${tenant}${key}`;	const claimKey = `${tenant}${key}`;
+m30	killed	own tests	api-nest/src/jobs/imports.controller.mts	33	key not checked	const key = idempotencyKey.safeParse(header);	const key = idempotencyKey.safeParse(header ?? "missing-k...
+m31	killed	own tests	api-nest/src/jobs/imports.controller.mts	29	body schema dropped	@Body({ schema: importBody }) body: ImportBodyDto,	@Body() body: ImportBodyDto,
+m32	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	limit	.min(1).max(1000)	.min(0).max(1000)
+m33	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.dto.mts	8	limit	.min(1).max(1000)	.min(2).max(1000)
+m34	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	limit	.min(1).max(1000)	.min(1).max(999)
+m35	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	limit	.min(1).max(1000)	.min(1).max(1001)
+m36	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	limit	.min(1).max(1000)	.min(1)
+m37	killed	own tests	api-nest/src/jobs/imports.dto.mts	8	row shape dropped	z.array(z.record(z.string(), z.unknown()))	z.array(z.unknown())
+m38	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	key length	{8,64}	{7,64}
+m39	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	key length	{8,64}	{9,64}
+m4	killed	own tests	api-nest/src/jobs/imports.service.mts	53	claim after the await	this.claims.set(claimKey, { id, fingerprint }); // no awa...	(deleted)
+m40	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	key length	{8,64}	{8,65}
+m41	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	key length	{8,64}	{8,63}
+m42	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	key alphabet	[A-Za-z0-9_-]	[A-Za-z0-9_ -]
+m43	killed	own tests	api-nest/src/jobs/imports.dto.mts	12	key anchors	/^[A-Za-z0-9_-]{8,64}$/	/[A-Za-z0-9_-]{8,64}/
+m44	killed	own tests	api-nest/src/jobs/import.processor.mts	54	tenant box removed	return runAsTenant(this.tenants, job, async () => {...	return (async () => {...
+m45	killed	own tests	api-nest/src/jobs/import.processor.mts	64	rows placed one by one	await this.orders.placeMany(parsed); // one unit: all row...	for (const row of parsed) await this.orders.place(row);...
+m46	killed	own tests	api-nest/src/jobs/import.processor.mts	56	rows not validated	for await (const row of supplierOrders(feedOf(job.data.ro...	for (const row of job.data.rows) parsed.push(row as unkno...
+m47	killed	own tests	api-nest/src/jobs/import.processor.mts	60	duplicate check removed	for (const { ref } of parsed) {...	(deleted)
+m48	killed	own tests	api-nest/src/jobs/import.processor.mts	21	page size	pageSize = 100	pageSize = 1
+m49	killed	own tests	api-nest/src/jobs/import.processor.mts	21	page size	pageSize = 100	pageSize = 1000
+m5	killed	own tests	api-nest/src/jobs/imports.service.mts	60	claim kept on failure	this.claims.delete(claimKey);	(deleted)
+m50	hung	own tests (timeout, exit 124)	api-nest/src/jobs/import.processor.mts	50	handler name	this.queue.process<ImportJob>(IMPORT_JOB,	this.queue.process<ImportJob>("import",
+m51	survived	other tests	api-nest/src/jobs/import.processor.mts	65	stored count	return { stored: parsed.length };	return { stored: job.data.rows.length };
+m52	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	60	controller removed	controllers: [ImportsController],	(deleted)
+m53	killed	own tests	api-nest/src/jobs/jobs.module.mts	83	service removed	ImportsService,	(deleted)
+m54	hung	own tests (timeout, exit 124)	api-nest/src/jobs/jobs.module.mts	84	processor removed	ImportProcessor,	(deleted)
+m55	killed	own tests	api-nest/src/jobs/jobs.module.mts	48	close hook moved	async onModuleDestroy(): Promise<void> {	async beforeApplicationShutdown(): Promise<void> {
+m56	killed	own tests	api-nest/src/jobs/jobs.module.mts	48	close hook moved	async onModuleDestroy(): Promise<void> {	async onApplicationShutdown(): Promise<void> {
+m57	killed	own tests	api-nest/src/jobs/jobs.module.mts	49	queue not closed	await this.queue.close();	(deleted)
+m58	killed	own tests	api-nest/src/jobs/jobs.module.mts	50	lock file not closed	if (this.lockDb?.isOpen === true) this.lockDb.close();	(deleted)
+m59	killed	own tests	api-nest/src/app.module.mts	54	imports parser removed	{ path: "imports", method: RequestMethod.POST },	(deleted)
+m6	killed	own tests	api-nest/src/jobs/imports.service.mts	71	tenant filter removed	if ((job.data as TenantJob).tenant !== tenant) return und...	(deleted)
+m60	killed	own tests	api-nest/src/app.module.mts	54	imports parser on GET	{ path: "imports", method: RequestMethod.POST }	{ path: "imports", method: RequestMethod.GET }
+m61	killed	own tests	api-nest/src/app.module.mts	54	imports parser on the wrong path	{ path: "imports", method: RequestMethod.POST }	{ path: "import", method: RequestMethod.POST }
+m7	killed	own tests	api-nest/src/jobs/imports.service.mts	70	job name filter removed	if (job === undefined || job.name !== IMPORT_JOB) return ...	if (job === undefined) return undefined;
+m8	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	21	label	waiting: "queued"	waiting: "running"
+m9	hung	own tests (timeout, exit 124)	api-nest/src/jobs/imports.service.mts	21	label	active: "running"	active: "queued"

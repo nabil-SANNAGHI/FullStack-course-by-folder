@@ -1,0 +1,40 @@
+$ node dist/p07-filters.mjs
+== what a global @Catch() filter receives (body limit 64 bytes)
+handler throws HttpException: 599
+    NotFoundException status=404 response={"error":{"code":"NOT_FOUND"}} cause=none own=errorCode,message,name headersSent=false
+handler throws Error: 599
+    Error message="a bug" props=[] headersSent=false
+handler throws a string: 599
+    string just a string
+unknown path: 599
+    NotFoundException status=404 response={"message":"Cannot GET /nowhere","error":"Not Found","statusCode":404} cause=none own=errorCode,message,name headersSent=false
+wrong method, no fallback route: 599
+    NotFoundException status=404 response={"message":"Cannot DELETE /u","error":"Not Found","statusCode":404} cause=none own=errorCode,message,name headersSent=false
+bad JSON: 599
+    BadRequestException status=400 response={"message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)","error":"Bad Request","statusCode":400} cause=SyntaxError{status=400 type=entity.parse.failed} own=errorCode,message,name headersSent=false
+body over the limit: 599
+    HttpException status=413 response="request entity too large" cause=PayloadTooLargeError{status=413 type=entity.too.large limit=64} own=errorCode,message,name headersSent=false
+bad %-escape: 599
+    BadRequestException status=400 response={"message":"Failed to decode param '%E0%A4%A'","error":"Bad Request","statusCode":400} cause=URIError{status=400} own=errorCode,message,name headersSent=false
+stream fails before the first byte: 400
+    (filter not called)
+stream fails after the first chunk: client TypeError
+    (filter not called)
+wrong method, @All fallback sets Allow then throws: 599
+    MethodNotAllowedException status=405 response={"error":{"code":"METHOD_NOT_ALLOWED"}} cause=none own=errorCode,message,name headersSent=false
+    answer: 599 allow=GET {"spy":true}
+== precedence between filters of different @Catch types
+  global [catch-all, HttpException], handler throws http: 599 {"by":"http"} (ran: http)
+  global [catch-all, HttpException], handler throws plain: 599 {"by":"all"} (ran: all)
+  global [HttpException, catch-all], handler throws http: 599 {"by":"all"} (ran: all)
+  global [HttpException, catch-all], handler throws plain: 599 {"by":"all"} (ran: all)
+  APP_FILTER [catch-all, HttpException], handler throws http: ran http
+  APP_FILTER [HttpException, catch-all], handler throws http: ran all
+  APP_FILTER catch-all beside useGlobalFilters catch-all: ran useGlobalFilters:all
+  method @Catch(NotFoundException) + global catch-all, nf: ran method:NotFound
+  method @Catch(NotFoundException) + global catch-all, bad: ran global:all
+== HttpAdapterHost, BaseExceptionFilter, DI in a filter
+  adapter reply: 418 x-seen-by=adapter {"path":"/z","method":"GET","isError":true}
+  BaseExceptionFilter delegation, plain: 500 {"statusCode":500,"message":"Internal server error"} (seen: secret detail)
+  BaseExceptionFilter delegation, http: 400 {"message":"bad","error":"Bad Request","statusCode":400} (seen: secret detail,bad)
+exit 0

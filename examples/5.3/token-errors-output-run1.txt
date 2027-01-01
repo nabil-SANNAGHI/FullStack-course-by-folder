@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.3/token-errors.mts
+typo: Nest can't resolve dependencies of the Typo (?).
+  Please make sure that the argument "CHACHE"
+  at index [0] is available in the TypoModule module.
+forgot: Nest can't resolve dependencies of the Forgot (?).
+  Please make sure that the argument Symbol(AUDIT)
+  at index [0] is available in the ForgotModule module.
+optional typo: boots, cache: undefined
+throwing: DATABASE_URL is not set

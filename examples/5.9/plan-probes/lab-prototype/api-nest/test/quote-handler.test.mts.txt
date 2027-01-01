@@ -1,0 +1,66 @@
+// The quote handler as a plain class: no transport, no socket (Section 5.9.9, level one).
+import "reflect-metadata";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { RpcException } from "@nestjs/microservices";
+import type { Envelope } from "../src/quote/envelope.mts";
+import type { QuoteBodyDto } from "../src/quote/quote.dto.mts";
+import { QuoteHandler } from "../src/quote/quote.handler.mts";
+import { QuoteService } from "../src/quote/quote.service.mts";
+import { TenantContext } from "../src/tenant/tenant-context.mts";
+import { rowsLogger } from "./helpers.mts";
+
+const lines = [{ sku: "MUG", quantity: 2, unitPriceMinor: 3_000 }];
+const envelope = (payload: unknown, tenant: string | null = "t-acme") =>
+  ({ meta: { ...(tenant === null ? {} : { tenant }), requestId: "req-1" }, payload }) as
+    unknown as Envelope<QuoteBodyDto>;
+
+function handler() {
+  const { logger, rows } = rowsLogger();
+  const tenants = new TenantContext();
+  return { rows, tenants, handler: new QuoteHandler(new QuoteService(logger), tenants) };
+}
+
+test("a quote: subtotal, promotion and shipping from the core pricer", async () => {
+  const { handler: h } = handler();
+  assert.deepEqual(await h.quote(envelope({ lines })), {
+    subtotal: { amountMinor: 6_000, currency: "EUR" },
+    total: { amountMinor: 6_000, currency: "EUR" },
+    applied: ["SAVE5"],
+  });
+});
+
+test("free shipping from the threshold", async () => {
+  const { handler: h } = handler();
+  const quote = await h.quote(envelope({ lines: [{ sku: "MUG", quantity: 4, unitPriceMinor: 3_000 }] }));
+  assert.equal(quote.total.amountMinor, 11_500);
+});
+
+test("a bad payload is an RpcException with a stable code", async () => {
+  const { handler: h } = handler();
+  for (const payload of [{ lines: [] }, { lines: [{ sku: "", quantity: 1, unitPriceMinor: 1 }] }, {}]) {
+    await assert.rejects(h.quote(envelope(payload)), (e: unknown) =>
+      e instanceof RpcException &&
+      (e.getError() as { code: string }).code === "INVALID_INPUT");
+  }
+});
+
+test("a message with no tenant is refused before any work", async () => {
+  const { handler: h, rows } = handler();
+  for (const message of [envelope({ lines }, null), envelope({ lines }, ""), null, {}]) {
+    await assert.rejects(h.quote(message as never), (e: unknown) =>
+      e instanceof RpcException && /no tenant/.test((e.getError() as { message: string }).message));
+  }
+  assert.deepEqual(rows.filter((r) => String(r["msg"]).startsWith("priced")), []);
+});
+
+test("the handler runs in the sender's tenant and request id", async () => {
+  const { handler: h, rows } = handler();
+  await h.quote(envelope({ lines }));
+  const priced = rows.find((r) => String(r["msg"]).startsWith("priced"));
+  assert.equal(priced?.["requestId"], "req-1");
+});
+
+test("ping answers pong", () => {
+  assert.equal(handler().handler.ping(), "pong");
+});

@@ -1,0 +1,9 @@
+$ node examples/5.1/listener.mts
+typeof app: function | app.length: 3
+app.close: undefined
+request listeners: 1
+keepAliveTimeout: 1234
+headersTimeout: 5000
+app.listen returns http.Server: true
+its keepAliveTimeout: 5000
+200 {"status":"ok"}

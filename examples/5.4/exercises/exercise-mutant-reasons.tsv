@@ -1,0 +1,4 @@
+# file	line	class	from	to	reason
+routes.mts	*	boolean	true	false	Unreachable: Swapped.all is shadowed by `:ref`, the very bug the exercise shows, so no request reaches it.
+leak.mts	*	boolean	true	false	Not observable: the handlers answer the keys only, and `transform` changes the class of the body (Section 5.4.8), not its keys.
+leak.mts	*	pipe	new ValidationPipe({ whitelist: true, transform: true })	*	Not observable: the handlers answer the keys only, and `transform` changes the class of the body (Section 5.4.8), not its keys.

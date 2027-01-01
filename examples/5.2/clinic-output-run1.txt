@@ -1,0 +1,21 @@
+$ node examples/5.2/clinic.mts
+a. the error handler never runs
+  three parameters handle/3 threeParams/3
+                   /boom 500 text/html Error: db password is hunter2
+  mounted first    fourParams/4 handle/3
+                   /boom 500 text/html Error: db password is hunter2
+  four, last       handle/3 fourParams/4
+                   /boom 500 application/json {"error":{"code":"INTERNAL"}}
+  routes: /boom
+b. the client hangs after a failure
+  naive caught ERR_HTTP_HEADERS_SENT
+  naive        no end of body in 1500 ms
+  handleError  fetch failed: other side closed
+c. ?limit=1&limit=2
+  none   200 application/json {"limit":["1","2"],"items":[]}
+  schema 400 application/json {"error":{"code":"INVALID_QUERY","message":"limi
+d. a prefix without a slash
+  "v1" /v1/orders/A-1 404 text/html Cannot GET /v1/orders/A-1
+  "/v1" /v1/orders/A-1 200 application/json {"ref":"A-1","qty":1}
+e. throw null
+  404 text/html Cannot GET /null

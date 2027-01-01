@@ -1,0 +1,7 @@
+$ node scripts/run-nest-example.mjs examples/5.3/token-kinds.mts
+optional, absent : undefined
+optional, present: audit log
+string tokens    : from lib B
+symbol tokens    : from lib A | from lib B
+Symbol(x) equals Symbol(x): false
+Symbol.for(x) equals Symbol.for(x): true

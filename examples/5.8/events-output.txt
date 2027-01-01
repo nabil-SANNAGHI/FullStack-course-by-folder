@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.8/events.mts
+emit returned: true | seen at once: [ 'first, tenant acme', 'second starts' ]
+after the async listener:
+[ 'first, tenant acme', 'second starts', 'second ends, tenant acme' ]
+emit(order.broken) returned: true
+logged: [ 'receipt failed' ] | wildcard calls: false
+emit(order.loud) returned: true
+unhandled rejection: Error: loud failure
+emitAsync rejects: Error: loud failure
+emit after close: false

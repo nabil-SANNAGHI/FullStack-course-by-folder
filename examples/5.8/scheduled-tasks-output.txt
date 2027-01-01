@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.8/scheduled-tasks.mts
+names: guarded, nightly
+source: 0 2 * * * next: 02:00
+nightly: two ticks, most runs alive at once: 2
+guarded: two ticks, most runs alive at once: 1

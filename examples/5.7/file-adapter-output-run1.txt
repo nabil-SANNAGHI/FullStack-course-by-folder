@@ -1,0 +1,11 @@
+$ node examples/5.7/file-adapter-run.mts
+get PO-1 quantity: 5
+list: PO-1@1 PO-2@2
+export lines: 3 for 2 orders
+keys in the log: t-a:PO-1 t-a:PO-2 t-a:PO-1
+t-ab list: PO-9@1
+t-a list: PO-1@1 PO-2@2 | t-a get PO-9: undefined
+no tenant: no tenant resolved
+batch with a bad third order: INVALID_INPUT | stored 0
+crash on the second put: disk full
+list after the crash: PO-1@1 PO-2@2 PO-6@3

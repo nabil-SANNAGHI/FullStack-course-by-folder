@@ -1,0 +1,207 @@
+$ git diff -U0 79304bd -- <the eight existing test files>
+== acme-orders/api-nest/test/app-module.test.mts
+@@ -2,0 +3,2 @@ import assert from "node:assert/strict";
++import { existsSync } from "node:fs";
++import path from "node:path";
+@@ -9 +10,0 @@ import { OrdersService } from "../src/orders/orders.service.mts";
+-import { TenantOrders } from "../src/tenant/tenant-orders.mts";
+@@ -42,2 +43,26 @@ test("the build kept the constructor metadata", () => {
+-  // The logger is an interface (Object); the tenant's orders are a class.
+-  assert.deepEqual(types, [Object, TenantOrders]);
++  // The logger and the repository are interfaces, so both compile to Object.
++  assert.deepEqual(types, [Object, Object]);
++});
++
++// AppModule over an adapter other than the file store: no StoreModule, so no folder.
++async function compileWith(t: TestContext, dir: string, options: object) {
++  const env = { API_TOKEN: TOKEN, DATA_DIR: dir };
++  const moduleRef = await Test.createTestingModule({
++    imports: [AppModule.register({ env, ...options })],
++  }).compile();
++  t.after(() => moduleRef.close());
++  return moduleRef;
++}
++
++test("adapter memory opens no order store: no data folder", async (t) => {
++  const dir = path.join(await tempDir(t), "orders");
++  await compileWith(t, dir, { adapter: "memory" });
++  assert.equal(existsSync(dir), false);
++});
++
++test("adapter sqlite opens the file it is given, not another", async (t) => {
++  const root = await tempDir(t);
++  const file = path.join(root, "orders.sqlite");
++  const options = { adapter: "sqlite", sqliteFile: file };
++  await compileWith(t, path.join(root, "orders"), options);
++  assert.equal(existsSync(file), true);
+== acme-orders/api-nest/test/config-module.test.mts
+@@ -12,0 +13 @@ import { CoreModule } from "../src/core/core.module.mts";
++import { DataModule } from "../src/data/data.module.mts";
+@@ -19 +20,2 @@ const compile = (env: Record<string, string>) => 
+Test.createTestingModule({
+-  imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env } }), PipelineModule],
++  imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env } }),
++    DataModule.register({ adapter: "memory" }), PipelineModule],
+== acme-orders/api-nest/test/orders-controller.test.mts
+@@ -8,0 +9 @@ import { CoreModule } from "../src/core/core.module.mts";
++import { DataModule } from "../src/data/data.module.mts";
+@@ -26,2 +27,2 @@ async function start(t: TestContext) {
+-    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(), OrdersModule,
+-      PipelineModule],
++    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(),
++      DataModule.register({ adapter: "file" }), OrdersModule, PipelineModule],
+== acme-orders/api-nest/test/orders-service.test.mts
+@@ -12,0 +13 @@ import { CoreModule } from "../src/core/core.module.mts";
++import { DataModule } from "../src/data/data.module.mts";
+@@ -42,0 +44 @@ async function build(t: TestContext, setup: Setup) {
++      DataModule.register({ adapter: "file" }),
+@@ -60 +62 @@ test("a validated order is stored and found", async (t) => {
+-    assert.deepEqual(service.find("PO-1"), order("PO-1"));
++    assert.deepEqual(await service.find("PO-1"), order("PO-1"));
+@@ -69 +71 @@ test("find of an unknown ref is undefined", async (t) => {
+-    assert.equal(service.find("nope"), undefined);
++    assert.equal(await service.find("nope"), undefined);
+@@ -99 +101 @@ test("a borrowed store never touches the disk", async (t) => {
+-    assert.equal(service.find("PO-6")?.ref, "PO-6");
++    assert.equal((await service.find("PO-6"))?.ref, "PO-6");
+@@ -130,0 +133,31 @@ test("exportLines streams the log, one JSON line per put", async 
+(t) => {
++
++test("a cursor whose id is not the ref at its position is refused", async (t) => {
++  const { service, inTenant } = await build(t, { dir: await tempDir(t) });
++  await inTenant("t-acme", async () => {
++    for (const ref of ["PO-12", "PO-13"]) await service.place(order(ref));
++    const first = await service.list({ limit: 1 });
++    assert.ok(first.next !== undefined);
++    const real = decodeCursor(first.next);
++    await assert.rejects(service.list({ limit: 1, cursor: { ...real, id: "PO-13" } }),
++      { code: "INVALID_INPUT" });
++  });
++});
++
++test("cursors: position 1 passes, position 0 and a missing one are refused",
++  async (t) => {
++    const { service, inTenant } = await build(t, { dir: await tempDir(t) });
++    await inTenant("t-acme", async () => {
++      for (const ref of ["PO-14", "PO-15"]) await service.place(order(ref));
++      const first = await service.list({ limit: 1 });
++      assert.ok(first.next !== undefined);
++      const real = decodeCursor(first.next);
++      assert.equal(real.createdAtMs, 1);
++      const second = await service.list({ limit: 1, cursor: real });
++      assert.deepEqual(second.items.map((o) => o.ref), ["PO-15"]);
++      const refused = { code: "INVALID_INPUT" };
++      await assert.rejects(
++        service.list({ limit: 1, cursor: { ...real, createdAtMs: 0 } }), refused);
++      await assert.rejects(
++        service.list({ limit: 1, cursor: { ...real, createdAtMs: 99 } }), refused);
++    });
++  });
+== acme-orders/api-nest/test/pipeline-helpers.mts
+@@ -10,0 +11 @@ import { CoreModule } from "../src/core/core.module.mts";
++import { DataModule } from "../src/data/data.module.mts";
+@@ -35,0 +37 @@ export async function startPipeline(
++      DataModule.register({ adapter: "memory" }),
+== acme-orders/api-nest/test/pipeline-order.test.mts
+@@ -20,0 +21 @@ import { CoreModule } from "../src/core/core.module.mts";
++import { DataModule } from "../src/data/data.module.mts";
+@@ -96,2 +97,2 @@ test("a request meets the six elements in the order of Section 
+5.5.2", limit,
+-      imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN }, logger }), 
+PipelineModule,
+-        RecordedModule],
++      imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN }, logger }),
++        DataModule.register({ adapter: "memory" }), PipelineModule, RecordedModule],
+== acme-orders/api-nest/test/tenant-helpers.mts
+@@ -4 +4 @@
+-// tenant.
++// tenant. The adapter is the file one unless a test names another (Section 5.7.11).
+@@ -8,0 +9 @@ import { Test } from "@nestjs/testing";
++import type { TestingModule } from "@nestjs/testing";
+@@ -10,0 +12,2 @@ import { CoreModule } from "../src/core/core.module.mts";
++import { DataModule } from "../src/data/data.module.mts";
++import type { AdapterName } from "../src/data/data.module.mts";
+@@ -24,0 +28 @@ export interface Tenanted {
++  readonly moduleRef: TestingModule;
+@@ -44,0 +49 @@ export async function startTenanted(
++  adapter: AdapterName = "file",
+@@ -52,0 +58 @@ export async function startTenanted(
++      DataModule.register({ adapter }),
+@@ -61 +67 @@ export async function startTenanted(
+-  return { base: `http://127.0.0.1:${port}`, rows, store };
++  return { base: `http://127.0.0.1:${port}`, rows, store, moduleRef };
+== acme-orders/api-nest/test/tenant-isolation.test.mts
+@@ -3,4 +3,3 @@
+-// guard resolves, the store prefixes), and directly on the tenant's orders. Every
+-// assertion on a list asserts it is not empty, so a leak that returns nothing cannot
+-// pass (Section 5.6.10).
+-import "reflect-metadata";
++// guard resolves, the adapter keeps the tenants apart). The adapters' own isolation is
++// in the contract suite (Section 5.7.6). Every assertion on a list asserts it is not
++// empty, so a leak that returns nothing cannot pass (Section 5.6.10).
+@@ -11,10 +10 @@ import { test } from "node:test";
+-import type { TestContext } from "node:test";
+-import { Test } from "@nestjs/testing";
+-import { CoreModule } from "../src/core/core.module.mts";
+-import { OrdersModule } from "../src/orders/orders.module.mts";
+-import { OrdersService } from "../src/orders/orders.service.mts";
+-import { StoreModule } from "../src/store/store.module.mts";
+-import { TenantContext } from "../src/tenant/tenant-context.mts";
+-import { TenantOrders } from "../src/tenant/tenant-orders.mts";
+-import { EXPORT_LINES, ORDER_STORE } from "../src/tokens.mts";
+-import { TOKEN, memoryStore, order } from "./helpers.mts";
++import { order } from "./helpers.mts";
+@@ -100,50 +89,0 @@ test("40 interleaved requests of two tenants each see only their 
+own", limit,
+-
+-// Direct: no HTTP, so the tenant is set by hand and a pair of ids where one starts 
+with
+-// the other ("t-a", "t-ab") is possible, which no stub token gives.
+-async function direct(t: TestContext) {
+-  const moduleRef = await Test.createTestingModule({
+-    imports: [
+-      CoreModule.forRoot({ env: { API_TOKEN: TOKEN } }),
+-      StoreModule.forRoot({ store: memoryStore(), exportLines: () => Readable.from([]) 
+}),
+-      OrdersModule,
+-    ],
+-  }).compile();
+-  t.after(() => moduleRef.close());
+-  const tenants = moduleRef.get(TenantContext);
+-  const orders = moduleRef.get(TenantOrders);
+-  const as = <T,>(id: string, fn: () => T): T =>
+-    tenants.run(() => {
+-      tenants.resolve(id);
+-      return fn();
+-    });
+-  return { as, orders };
+-}
+-
+-test("a tenant id that starts with another's does not see its orders", limit,
+-  async (t) => {
+-    const { as, orders } = await direct(t);
+-    await as("t-ab", () => orders.put(order("PO-5")));
+-    assert.equal(as("t-a", () => orders.get("PO-5")), undefined);
+-    assert.equal(as("t-a", () => orders.get("bPO-5")), undefined);
+-    assert.equal(as("t-ab", () => orders.get("PO-5"))?.ref, "PO-5");
+-  });
+-
+-test("outside a tenant, every read and write fails closed", limit, async (t) => {
+-  const { orders } = await direct(t);
+-  const closed = { name: "TenantNotResolvedError" };
+-  assert.throws(() => orders.get("PO-1"), closed);
+-  await assert.rejects(async () => orders.put(order("PO-1")), closed);
+-  assert.throws(() => orders.exportLines(), closed);
+-});
+-
+-test("only TenantOrders injects the raw store", limit, () => {
+-  const raw = [ORDER_STORE, EXPORT_LINES];
+-  const classes = [TenantOrders, OrdersService];
+-  const injectors = classes.filter((cls) => {
+-    const self = (Reflect.getMetadata("self:paramtypes", cls) ?? []) as {
+-      param: unknown;
+-    }[];
+-    return self.some((p) => raw.includes(p.param as symbol));
+-  }).map((cls) => cls.name);
+-  assert.deepEqual(injectors, ["TenantOrders"]);
+-});

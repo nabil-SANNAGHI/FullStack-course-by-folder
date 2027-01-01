@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.3/context-id.mts
+get(): PerRequest is marked as a scoped provider
+same id, same instance: true
+other id, same instance: false
+resolves 3, built: 2

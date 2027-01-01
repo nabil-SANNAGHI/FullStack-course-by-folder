@@ -1,0 +1,29 @@
+$ node scripts/run-nest-example.mjs examples/5.10/clinic.mts
+== 1. the details route without its catch, while draining
+  /readyz: 503 {"status":"not ready"}
+  first draft: 503 {"error":{"code":"INTERNAL"}}
+  fixed: 503 status error, readiness down: ["draining"]
+== 2. bufferLogs: true
+  useLogger false: the logger got 0 lines, the default console got 5
+  useLogger true: the logger got 5 lines, the default console got 0
+== 3. two owners of SIGTERM, then one
+  both: listeners 2; hooks signal SIGTERM
+    the coordinator ran its steps: true; ended by itself, code 0 or 1: true
+  coordinator alone: listeners 1; hooks signal undefined
+    the coordinator ran its steps: true; ended by itself, code=0
+== 4. an Express-form filter on Fastify
+  express-form: 500 {"statusCode":500,"message":"Internal server error"}
+  neutral: 418 {"error":{"code":"CUT"}}
+== 5. client throughput against server CPU
+  client throughput of Nest within 1.5x of node:http: true
+  server CPU per request of Nest above 1.5x node:http: true
+== 6. a dependency in devDependencies that the app imports
+  broken:
+    ✖ every package the app imports is a production dependency
+    ℹ pass 2
+    ℹ fail 1
+    +   '@nestjs/microservices'
+  fixed:
+    ✔ every package the app imports is a production dependency
+    ℹ pass 3
+    ℹ fail 0

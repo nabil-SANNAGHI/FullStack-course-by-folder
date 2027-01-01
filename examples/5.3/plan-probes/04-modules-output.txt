@@ -1,0 +1,10 @@
+provider not exported: Nest can't resolve dependencies of the Checkout (?). Please make sure that the argument Prices at index [0] is available in the HiddenApp module.
+provider exported: ok
+exported through a re-export: ok
+global module: ok
+no global module: Nest can't resolve dependencies of the Ticker (?). Please make sure that the argument Clock at index [0] is available in the TickerModule module.
+app.get(Prices) (default, strict false): 42
+ModuleRef.get(Prices) (default): 42
+app.get(Prices, { strict: true }): Nest could not find Prices element (this provider does not exist in the current context)
+app.select(PricingModule).get(Prices, { strict: true }): 42
+exit 0

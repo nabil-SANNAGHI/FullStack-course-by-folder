@@ -1,0 +1,13 @@
+$ node dist/p12-rxjs-minimum.mjs
+created, not subscribed: runs=0
+first subscription: 1, second: 2 (runs=2)
+of(1, 2, 3): first=1 last=3
+map and tap: 20
+firstValueFrom(EMPTY) rejects: EmptyErrorImpl instanceof EmptyError=true
+firstValueFrom(EMPTY, { defaultValue }): none
+catchError + throwError: mapped: boom
+catchError returning a value: fallback
+retry(2): ok after 3 attempts
+timeout(20): TimeoutError instanceof TimeoutError=true
+from(promise): p
+exit 0

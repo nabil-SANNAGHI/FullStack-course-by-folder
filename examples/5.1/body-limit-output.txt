@@ -1,0 +1,7 @@
+$ node examples/5.1/body-limit.mts
+next received: {"type":"entity.too.large","status":413,"expose":true}
+/peek 48 bytes, sent in full -> 413 PayloadTooLargeError: request entity too large
+/json 48 bytes, sent in full -> 413 PayloadTooLargeError: request entity too large
+Express: no bytes in 1500 ms
+Express: HTTP/1.1 413 Payload Too Large (after the 1000 bytes were sent)
+readBody: HTTP/1.1 413 Payload Too Large

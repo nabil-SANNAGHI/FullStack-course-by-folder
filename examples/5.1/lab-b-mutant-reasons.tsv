@@ -1,0 +1,4 @@
+# file, line, class, from, to, reason (TAB-separated; * means any)
+app.mts	*	statements swapped	app.disable("x-powered-by");	app.set("etag", false);	equivalent: a setting is read when a response is sent, so two app.set or app.disable calls may come in either order
+app.mts	*	statements swapped	app.set("etag", false);	app.use(requestContext());	equivalent: a setting is read when a response is sent, so app.set and app.use may come in either order
+serve-express.mts	*	await	await 	*	equivalent: without the await, .catch(refuse) still ends a ConfigError with exit 2, and a crash that refuse rethrows reaches the unhandledRejection handler, as the awaited one does (lab-b-await-output.txt: same origin, same exit 1)

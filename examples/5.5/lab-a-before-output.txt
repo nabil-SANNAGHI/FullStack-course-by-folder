@@ -1,0 +1,61 @@
+$ git diff --stat 24f0be9 -- acme-orders/api-nest/test
+ .../api-nest/test/app-exception-filter.test.mts    | 125 +++++++++++++++++++++
+ acme-orders/api-nest/test/bearer-guard.test.mts    |  83 ++++++++++++++
+ acme-orders/api-nest/test/binding.test.mts         |  16 ++-
+ acme-orders/api-nest/test/contract-pipe.test.mts   |  44 ++++++++
+ acme-orders/api-nest/test/contract.test.mts        |   6 +-
+ acme-orders/api-nest/test/host-settings.test.mts   |  19 ++--
+ acme-orders/api-nest/test/interceptors.test.mts    |  62 ++++++++++
+ acme-orders/api-nest/test/nest-host.test.mts       |   2 +-
+ .../api-nest/test/orders-controller.test.mts       |  15 ++-
+ acme-orders/api-nest/test/pipeline-helpers.mts     |  40 +++++++
+ 10 files changed, 393 insertions(+), 19 deletions(-)
+$ # the old test files against the new sources, in a scratch copy
+build exit: 0
+✖ every parameter with a schema also has a pipe
+✖ Nest app: POST /orders is 201 with Location and { ref }
+✖ Nest app: POST then GET returns the stored order
+✖ Nest app: an invalid order is 400 INVALID_ORDER
+✖ Nest app: an unknown ref is 404 NOT_FOUND
+✖ Nest app: a ref with %2F round-trips
+✖ Nest app: GET /orders/export is NDJSON of every order
+✖ Nest app: a failing export ends the body, the server lives
+✖ Nest app: GET /orders pages in order, an update keeps its place
+✖ Nest app: a bad limit or cursor is 400 INVALID_QUERY
+✖ Nest app: a page has at most 20 orders by default
+✖ the export streams the orders as NDJSON, ahead of :ref
+✖ the default body limit is 1 MiB: one byte more is 413
+✖ the path is case and slash sensitive; a ref's case is data
+✖ x-powered-by and etag are not sent, not even on a 500
+✖ bodyLimit from the options is applied, at its boundary
+✖ /health answers in Nest, the probes in front of it
+✖ an invalid body is 400 INVALID_ORDER and nothing is stored
+✖ a key the schema does not know is stripped
+✖ list: the default limit is 20 and the cursor gives the rest
+✖ an invalid query is 400 INVALID_QUERY
+ℹ tests 90
+ℹ pass 56
+ℹ fail 21
+ℹ skipped 13
+✖ failing tests:
+✖ every parameter with a schema also has a pipe
+✖ Nest app: POST /orders is 201 with Location and { ref }
+✖ Nest app: POST then GET returns the stored order
+✖ Nest app: an invalid order is 400 INVALID_ORDER
+✖ Nest app: an unknown ref is 404 NOT_FOUND
+✖ Nest app: a ref with %2F round-trips
+✖ Nest app: GET /orders/export is NDJSON of every order
+✖ Nest app: a failing export ends the body, the server lives
+✖ Nest app: GET /orders pages in order, an update keeps its place
+✖ Nest app: a bad limit or cursor is 400 INVALID_QUERY
+✖ Nest app: a page has at most 20 orders by default
+✖ the export streams the orders as NDJSON, ahead of :ref
+✖ the default body limit is 1 MiB: one byte more is 413
+✖ the path is case and slash sensitive; a ref's case is data
+✖ x-powered-by and etag are not sent, not even on a 500
+✖ bodyLimit from the options is applied, at its boundary
+✖ /health answers in Nest, the probes in front of it
+✖ an invalid body is 400 INVALID_ORDER and nothing is stored
+✖ a key the schema does not know is stripped
+✖ list: the default limit is 20 and the cursor gives the rest
+✖ an invalid query is 400 INVALID_QUERY

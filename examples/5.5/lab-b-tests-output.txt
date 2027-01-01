@@ -1,0 +1,18 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 100
+ℹ pass 100
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/{request-id,pipeline-order,\
+    contract}.test.mjs
+✔ a request meets the six elements in the order of Section 5.5.2
+✔ every row of a request carries its id, on any path
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/contract.test.mjs
+ℹ tests 30
+ℹ pass 30
+ℹ fail 0
+ℹ skipped 0

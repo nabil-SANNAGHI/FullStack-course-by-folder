@@ -1,0 +1,145 @@
+// P4: guards, Reflector, custom decorators, fail closed, where a global guard lives.
+import {
+  applyDecorators, Body, Controller, createParamDecorator, Get, Injectable, Module, Post,
+  SetMetadata, UnauthorizedException, UseGuards,
+} from "@nestjs/common";
+import type { CanActivate, ExecutionContext } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { hit, start } from "./h.mts";
+
+interface Req { headers: Record<string, string | undefined>; principal?: { id: string } }
+
+const PUBLIC = "isPublic";
+const Public = (): MethodDecorator & ClassDecorator => SetMetadata(PUBLIC, true);
+const Roles = Reflector.createDecorator<string[]>();
+
+@Injectable()
+class Bearer implements CanActivate {
+  readonly reflector: Reflector;
+  constructor(reflector: Reflector) { this.reflector = reflector; }
+  canActivate(ctx: ExecutionContext): boolean {
+    const open = this.reflector.getAllAndOverride<boolean | undefined>(PUBLIC,
+      [ctx.getHandler(), ctx.getClass()]);
+    if (open === true) return true;
+    const req = ctx.switchToHttp().getRequest<Req>();
+    const token = req.headers["authorization"]?.replace(/^Bearer /, "");
+    if (token === undefined) throw new UnauthorizedException({ error: { code: "UNAUTHENTICATED" } });
+    req.principal = { id: token };
+    const roles = this.reflector.getAllAndOverride<string[] | undefined>(Roles,
+      [ctx.getHandler(), ctx.getClass()]);
+    return roles === undefined || roles.includes(token === "tok-ana" ? "staff" : "shopper");
+  }
+}
+
+const Principal = createParamDecorator((field: "id" | undefined, ctx: ExecutionContext) => {
+  const p = ctx.switchToHttp().getRequest<Req>().principal;
+  return field === undefined ? p : p?.[field];
+});
+const Staff = (): MethodDecorator & ClassDecorator =>
+  applyDecorators(Roles(["staff"]), SetMetadata("note", "staff-only"));
+
+@Controller("a")
+class A {
+  @Get("open") @Public() open(): string { return "open"; }
+  @Get("who") who(@Principal("id") id: string, @Principal() p: unknown): unknown { return { id, p }; }
+  @Get("staff") @Staff() staff(): string { return "staff"; }
+  @Post("body") body(@Body() b: unknown): unknown { return b; }
+}
+@Controller("b")
+class B { @Get() b(): string { return "b is guarded too (global guard)"; } }
+
+@Module({ controllers: [A, B], providers: [{ provide: APP_GUARD, useClass: Bearer }] })
+class Global {}
+
+console.log("== default-deny: APP_GUARD with @Public() and @Roles()");
+{
+  const { app, url } = await start(Global);
+  try {
+    const call = async (label: string, path: string, h: Record<string, string> = {}, m = "GET", body?: string) => {
+      const r = await hit(`${url}${path}`, m, body, h);
+      console.log(`  ${label}: ${r.status} ${r.text}`);
+    };
+    await call("public, no token", "/a/open");
+    await call("who, no token", "/a/who");
+    await call("who, tok-ana", "/a/who", { authorization: "Bearer tok-ana" });
+    await call("staff, tok-bo", "/a/staff", { authorization: "Bearer tok-bo" });
+    await call("staff, tok-ana", "/a/staff", { authorization: "Bearer tok-ana" });
+    await call("other controller, no token", "/b");
+    await call("unknown path, no token", "/nowhere");
+    await call("bad JSON, no token", "/a/body", {}, "POST", "{");
+    await call("bad JSON, tok-ana", "/a/body", { authorization: "Bearer tok-ana" }, "POST", "{");
+  } finally { await app.close(); }
+}
+
+console.log("== opt-in: @UseGuards on one controller only");
+{
+  @UseGuards(Bearer)
+  @Controller("c")
+  class C { @Get() c(): string { return "c"; } }
+  @Controller("d")
+  class D { @Get() d(): string { return "d, nobody guarded me"; } }
+  @Module({ controllers: [C, D], providers: [Bearer] })
+  class M {}
+  const { app, url } = await start(M);
+  try {
+    for (const p of ["/c", "/d"]) {
+      const r = await hit(`${url}${p}`);
+      console.log(`  ${p}, no token: ${r.status} ${r.text}`);
+    }
+  } finally { await app.close(); }
+}
+
+console.log("== false answer and a bare throw");
+{
+  class No implements CanActivate { canActivate(): boolean { return false; } }
+  class Bare implements CanActivate { canActivate(): boolean { throw new UnauthorizedException(); } }
+  @Controller("n") class N {
+    @Get("false") @UseGuards(No) f(): string { return "x"; }
+    @Get("bare") @UseGuards(Bare) b(): string { return "x"; }
+  }
+  @Module({ controllers: [N] }) class M {}
+  const { app, url } = await start(M);
+  try {
+    for (const p of ["/n/false", "/n/bare"]) {
+      const r = await hit(`${url}${p}`);
+      console.log(`  ${p}: ${r.status} ${r.text}`);
+    }
+  } finally { await app.close(); }
+}
+
+console.log("== Reflector reads: get, getAllAndOverride, getAllAndMerge");
+{
+  const R = Reflector.createDecorator<string[]>();
+  const seen: string[] = [];
+  @Injectable()
+  class Probe implements CanActivate {
+    readonly reflector: Reflector;
+    constructor(reflector: Reflector) { this.reflector = reflector; }
+    canActivate(ctx: ExecutionContext): boolean {
+      const t = [ctx.getHandler(), ctx.getClass()] as const;
+      seen.push(`get(handler)=${JSON.stringify(this.reflector.get(R, ctx.getHandler()))}`);
+      seen.push(`get(class)=${JSON.stringify(this.reflector.get(R, ctx.getClass()))}`);
+      seen.push(`getAllAndOverride=${JSON.stringify(this.reflector.getAllAndOverride(R, [...t]))}`);
+      seen.push(`getAllAndMerge=${JSON.stringify(this.reflector.getAllAndMerge(R, [...t]))}`);
+      seen.push(`getAllAndOverride(string key)=${JSON.stringify(this.reflector.getAllAndOverride("k", [...t]))}`);
+      seen.push(`getAllAndMerge(string key, scalars)=${JSON.stringify(this.reflector.getAllAndMerge("k", [...t]))}`);
+      return true;
+    }
+  }
+  @R(["class-a", "class-b"]) @SetMetadata("k", 1)
+  @UseGuards(Probe) @Controller("r")
+  class RC {
+    @Get("both") @R(["method"]) @SetMetadata("k", 2) both(): string { return "x"; }
+    @Get("class-only") classOnly(): string { return "x"; }
+  }
+  @Module({ controllers: [RC], providers: [Probe] }) class M {}
+  const { app, url } = await start(M);
+  try {
+    for (const p of ["/r/both", "/r/class-only"]) {
+      seen.length = 0;
+      const r = await hit(`${url}${p}`);
+      console.log(`  ${p} -> ${r.status}`);
+      for (const s of seen) console.log(`    ${s}`);
+    }
+  } finally { await app.close(); }
+}

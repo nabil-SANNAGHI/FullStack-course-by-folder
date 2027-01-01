@@ -1,0 +1,15 @@
+$ node examples/5.8/lab-a-demo.mjs
+== one instance (3745)
+  POST x3 statuses              201 201 201
+  receipts sent                 t-acme:PO-1 t-acme:PO-2 t-globex:GX-1
+  failed jobs                   0
+  a tenantless job              failed, attempts 1: job job-N carries no tenant
+  tick fired, counts            {"t-acme":2,"t-globex":1}
+  files                         t-acme.ndjson t-globex.ndjson
+  t-globex.ndjson first ref     GX-1
+== two instances, one lock file (3746, 3747)
+  exports done                  1
+  skips logged                  1
+  skip reason                   lock held elsewhere
+exit: 0
+ports after: 000 000 000 (000: nothing listens)

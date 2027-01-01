@@ -1,0 +1,20 @@
+Part 04 server
+  HEAD /orders/PO-1 -> 405 allow=GET ct=application/json body=0b
+  HEAD /health -> 405 allow=GET ct=application/json body=0b
+  HEAD /orders/export -> 405 allow=GET ct=application/json body=0b
+  HEAD /orders -> 405 allow=POST ct=application/json body=0b
+  OPTIONS /orders/PO-1 -> 405 allow=GET ct=application/json body=39b
+  OPTIONS /orders -> 405 allow=POST ct=application/json body=39b
+  OPTIONS /nowhere -> 404 allow=null ct=application/json body=30b
+  PUT /orders -> 405 allow=POST ct=application/json body=39b
+  DELETE /orders/PO-1 -> 405 allow=GET ct=application/json body=39b
+Express app (5.1 state)
+  HEAD /orders/PO-1 -> 200 allow=null ct=application/json; charset=utf-8 body=0b
+  HEAD /health -> 200 allow=null ct=application/json; charset=utf-8 body=0b
+  HEAD /orders/export -> 200 allow=null ct=application/x-ndjson body=0b
+  HEAD /orders -> 405 allow=POST ct=application/json; charset=utf-8 body=0b
+  OPTIONS /orders/PO-1 -> 405 allow=GET ct=application/json; charset=utf-8 body=39b
+  OPTIONS /orders -> 405 allow=POST ct=application/json; charset=utf-8 body=39b
+  OPTIONS /nowhere -> 404 allow=null ct=application/json; charset=utf-8 body=30b
+  PUT /orders -> 405 allow=POST ct=application/json; charset=utf-8 body=39b
+  DELETE /orders/PO-1 -> 405 allow=GET ct=application/json; charset=utf-8 body=39b

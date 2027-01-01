@@ -1,0 +1,37 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 320
+ℹ pass 320
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && for f in nest-logger nest-boot-log health-details \
+    shutdown-owner; do node --test api-nest/dist/api-nest/test/$f.test.mjs; done
+✔ split reads what Nest passes after the message
+✔ log is info with its context; the boot narrators are debug
+✔ at the default level the boot narration is not written
+✔ without a context the fields carry no context key at all
+✔ error keeps the stack and the context apart
+✔ an Error message keeps its own name, message and stack
+✔ warn, debug, verbose and fatal have levels; fatal says so
+✔ a value that is not text is kept, and a secret in it is redacted
+✔ the request id of the context is on the row
+✔ Nest's static Logger reaches the adapter once it is installed
+✔ CoreModule exports NestLogger to a module that imports nothing
+ℹ tests 11
+✔ at debug, Nest's boot lines are in the service's own JSON rows, first
+✔ at the default level none of them is written
+✔ the ready row says how long the process took to get there
+ℹ tests 3
+✔ staff get Terminus's body: ok, readiness up
+✔ no token is 401, a shopper is 403, a wrong method is 405
+✔ draining: /readyz and the details route say the same thing
+✔ a failing readiness check is named by both routes
+✔ a host that never attached the Health is 'starting'
+✔ an error that is not Terminus's 503 is not turned into one
+ℹ tests 6
+✔ Nest adds no signal listener: the coordinator owns them
+✔ with signals on, the coordinator adds exactly one listener per signal
+✔ the hooks run inside the coordinator's step, with no signal name
+✔ a second close resolves, and the stop row is written once
+✔ the stop hook names the signal Nest gives it
+✔ Terminus is registered with its own shutdown wait off
+ℹ tests 6

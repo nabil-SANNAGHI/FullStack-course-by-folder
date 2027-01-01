@@ -1,0 +1,47 @@
+$ bash examples/5.10/probe-lab-a-survivors.sh
+unmutated:
+  none: c=- s=- v=[]
+  object only: c=- s=- v=[{"a":1}]
+  plain string: c="Orders" s=- v=[]
+  real stack: c=- s="Error: boom\n    at here" v=[]
+  unindented at: c="Error: x\nat here" s=- v=[]
+  raw 1: {"level":"info","msg":"no context, no params"}
+  raw 2: {"level":"info","msg":"with params","params":[{"n":1}]}
+unmutated typecheck exit: 0
+== g17 nest-logger.mts:30 condition: strings.length >= 2 => true
+  typecheck exit 0
+  no observation differs
+== g19 nest-logger.mts:30 number: 2 => 1
+  typecheck exit 0
+  no observation differs
+== g25 nest-logger.mts:38 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 4 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g3 nest-logger.mts:20 statement deleted: readonly context: string | undefined; => (dele
+  typecheck exit 2: 8 error(s): error TS2353: Object literal may only specify kn
+  no observation differs
+== g4 nest-logger.mts:21 statement deleted: readonly stack: string | undefined; => (delete
+  typecheck exit 2: 5 error(s): error TS2353: Object literal may only specify kn
+  no observation differs
+== g5 nest-logger.mts:22 statement deleted: readonly values: readonly unknown[]; => (delet
+  typecheck exit 2: 8 error(s): error TS2353: Object literal may only specify kn
+  no observation differs
+== g58 readiness.indicator.mts:17 statement deleted: readonly indicators: HealthIndicatorS
+  typecheck exit 2: 2 error(s): error TS2339: Property 'indicators' does not exi
+  no observation differs
+== g59 readiness.indicator.mts:18 statement deleted: readonly source: ReadinessSource; => 
+  typecheck exit 2: 2 error(s): error TS2339: Property 'source' does not exist o
+  no observation differs
+== g65 health-details.controller.mts:17 statement deleted: readonly health: HealthCheckSer
+  typecheck exit 2: 2 error(s): error TS2339: Property 'health' does not exist o
+  no observation differs
+== g66 health-details.controller.mts:18 statement deleted: readonly readiness: ReadinessIn
+  typecheck exit 2: 2 error(s): error TS2339: Property 'readiness' does not exis
+  no observation differs
+== g80 startup-log.service.mts:12 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== m10 nest-logger.mts:15 stack pattern: /\n\s+at / => /\n\s*at /
+  typecheck exit 0
+  original: unindented at: c="Error: x\nat here" s=- v=[]
+  mutant:   unindented at: c=- s="Error: x\nat here" v=[]

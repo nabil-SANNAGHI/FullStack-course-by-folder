@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.4/serializer.mts
+one    -> 200 {"id":"u1","name":"Ana"}
+list   -> 200 [{"id":"u1","name":"Ana"},{"id":"u2","name":"Ana"}]
+broken -> 500 {"statusCode":500,"message":"Internal server error"}

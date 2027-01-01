@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.3/dynamic-fails.mts
+class imported: Nest can't resolve dependencies of the StoreService (?).
+  Please make sure that the argument "CONFIGURABLE_MODULE_OPTIONS[id]"
+  at index [0] is available in the StoreModule module.
+forRoot called: boots

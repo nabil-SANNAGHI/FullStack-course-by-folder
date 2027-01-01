@@ -1,0 +1,6 @@
+boot 10 providers: 110 ms
+boot 100 providers: 112 ms
+boot 1000 providers: 143.1 ms
+boot 3000 providers: 206.9 ms
+IMPORTS express 36.9; fastify 34.5; @nestjs/platform-express 16.6; @nestjs/platform-fastify 12.4; @nestjs/terminus 16.9
+profile shares %: node internals 49, (native, gc, idle) 27, @nestjs/core 15, @nestjs/common 4, rxjs 1, iterare 1

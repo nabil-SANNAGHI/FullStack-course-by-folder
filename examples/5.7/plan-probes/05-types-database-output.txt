@@ -1,0 +1,3 @@
+$ tsc -p tsconfig.json   (expected to fail)
+src/p05-types-database.mts(3,10): error TS2305: Module '"node:sqlite"' has no exported member 'Database'.
+tsc exit 2

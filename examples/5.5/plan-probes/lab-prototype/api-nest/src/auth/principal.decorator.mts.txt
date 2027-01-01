@@ -1,0 +1,10 @@
+// file: acme-orders/api-nest/src/auth/principal.decorator.mts
+import { createParamDecorator } from "@nestjs/common";
+import type { ExecutionContext } from "@nestjs/common";
+import type { AuthedRequest } from "./bearer.guard.mts";
+import type { Principal } from "./stub-session.mts";
+
+export const CurrentPrincipal = createParamDecorator(
+  (_data: undefined, context: ExecutionContext): Principal | undefined =>
+    context.switchToHttp().getRequest<AuthedRequest>().principal,
+);

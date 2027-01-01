@@ -1,0 +1,66 @@
+// P10: per-tenant configuration: a registerAs namespace validated at boot, merged over
+// defaults, looked up by the tenant of the request; unknown tenants fail closed.
+import { AsyncLocalStorage } from "node:async_hooks";
+import { Inject, Injectable, Module } from "@nestjs/common";
+import { ConfigModule, registerAs } from "@nestjs/config";
+import type { ConfigType } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+import * as z from "zod";
+import { first } from "./h.mts";
+
+const TENANT_ID = /^[a-z][a-z0-9-]{0,31}$/;
+const settings = z.object({ timeoutMs: z.number().int().min(1).max(60_000) });
+const file = z.object({
+  defaults: settings,
+  tenants: z.record(z.string().regex(TENANT_ID), settings.partial()),
+});
+class ConfigError extends Error {
+  readonly names: string[];
+  constructor(names: string[]) { super(`invalid configuration: ${names.join(", ")}`); this.name = "ConfigError"; this.names = names; }
+}
+function tenantsFrom(raw: unknown) {
+  const r = file.safeParse(raw);
+  if (!r.success) throw new ConfigError([...new Set(r.error.issues.map((i) => i.path.join(".")))]);
+  return Object.freeze(r.data);
+}
+const good = { defaults: { timeoutMs: 10_000 }, tenants: { "t-acme": {}, "t-globex": { timeoutMs: 25_000 } } };
+const make = (raw: unknown) => registerAs("tenantSettings", () => tenantsFrom(raw));
+
+const als = new AsyncLocalStorage<string>();
+const appFor = (ns: ReturnType<typeof make>) => {
+  @Injectable()
+  class TenantSettings {
+    readonly cfg: ConfigType<typeof ns>;
+    constructor(@Inject(ns.KEY) cfg: ConfigType<typeof ns>) { this.cfg = cfg; }
+    current(): { timeoutMs: number } {
+      const id = als.getStore();
+      const own = id === undefined ? undefined : this.cfg.tenants[id];
+      if (id === undefined || own === undefined) throw new Error(`unknown tenant ${String(id)}`);
+      return { ...this.cfg.defaults, ...own };
+    }
+  }
+  @Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, ignoreEnvVars: true, load: [ns] })], providers: [TenantSettings] })
+  class Root {}
+  return { Root, TenantSettings };
+};
+
+{
+  const { Root, TenantSettings } = appFor(make(good));
+  const app = await NestFactory.create(Root, { logger: false });
+  const s = app.get(TenantSettings);
+  for (const id of ["t-acme", "t-globex", "t-other"]) {
+    try { console.log(`${id}: ${JSON.stringify(als.run(id, () => s.current()))}`); }
+    catch (e) { console.log(`${id}: ${first(e)}`); }
+  }
+  console.log(`merged object is a new one each call: ${als.run("t-acme", () => s.current()) !== als.run("t-acme", () => s.current())}; source frozen: ${Object.isFrozen(s.cfg)}`);
+  await app.close();
+}
+for (const [label, raw] of [
+  ["tenant id with a dot", { ...good, tenants: { "acme.corp": {} } }],
+  ["tenant id that is a path", { ...good, tenants: { "../etc": {} } }],
+  ["timeout above the cap", { ...good, tenants: { "t-acme": { timeoutMs: 999_999 } } }],
+] as const) {
+  const { Root } = appFor(make(raw));
+  try { await NestFactory.create(Root, { logger: false, abortOnError: false }); console.log(`${label}: booted`); }
+  catch (e) { console.log(`${label}: ${first(e)}`); }
+}

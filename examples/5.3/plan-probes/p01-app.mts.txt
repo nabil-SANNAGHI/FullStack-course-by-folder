@@ -1,0 +1,16 @@
+import "reflect-metadata";
+import { Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import type { AddressInfo } from "node:net";
+import { GreetingService } from "./p01-greeting.service.mts";
+import { HelloController } from "./p01-hello.controller.mts";
+
+@Module({ controllers: [HelloController], providers: [GreetingService] })
+class AppModule {}
+
+const app = await NestFactory.create(AppModule, { logger: false });
+await app.listen(0, "127.0.0.1");
+const { port } = app.getHttpServer().address() as AddressInfo;
+const res = await fetch(`http://127.0.0.1:${port}/hello`);
+console.log(res.status, await res.text());
+await app.close();

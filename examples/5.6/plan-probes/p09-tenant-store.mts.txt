@@ -1,0 +1,90 @@
+// P9: a tenant-aware store as a key prefix over one shared store, the isolation tests
+// that kill the leaks, the leaks a test with too-friendly data does not kill, and the
+// guard over the injection metadata for what no test can prove.
+import "reflect-metadata";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { Inject, Injectable } from "@nestjs/common";
+
+interface Rec { readonly ref: string; readonly tenantId: string; readonly note: string }
+interface Raw { get(k: string): Rec | undefined; put(r: Rec): Promise<void>; lines(): string[] }
+const RAW = Symbol("RAW");
+
+function rawStore(): Raw {
+  const m = new Map<string, Rec>();
+  const log: string[] = [];
+  return { get: (k) => m.get(k), put: async (r) => { m.set(r.ref, r); log.push(JSON.stringify(r)); }, lines: () => [...log] };
+}
+const als = new AsyncLocalStorage<string>();
+const current = (): string => { const t = als.getStore(); if (t === undefined) throw new Error("no tenant"); return t; };
+
+type Variant = "correct" | "no-prefix" | "export-unfiltered" | "prefix-without-separator";
+function tenantStore(raw: Raw, variant: Variant) {
+  const key = (ref: string) => variant === "no-prefix" ? ref : variant === "prefix-without-separator" ? `${current()}${ref}` : `${current()}:${ref}`;
+  const mine = (k: string) => variant === "prefix-without-separator" ? k.startsWith(current()) : k.startsWith(`${current()}:`);
+  const strip = (r: Rec): Rec => ({ ...r, ref: r.ref.slice(r.ref.indexOf(":") + 1) });
+  return {
+    get(ref: string): Rec | undefined {
+      const hit = raw.get(key(ref));
+      if (hit === undefined) return undefined;
+      return variant === "prefix-without-separator" ? { ...hit, ref } : strip(hit);
+    },
+    put: (r: Rec) => raw.put({ ...r, ref: key(r.ref) }),
+    lines(): string[] {
+      const all = raw.lines().map((l) => JSON.parse(l) as Rec);
+      const chosen = variant === "export-unfiltered" ? all : all.filter((r) => mine(r.ref));
+      return chosen.map((r) => JSON.stringify(variant === "prefix-without-separator" ? { ...r, ref: r.ref.slice(current().length) } : strip(r)));
+    },
+  };
+}
+const as = <T,>(tenant: string, fn: () => T): T => als.run(tenant, fn);
+
+type Test = { name: string; run: (s: ReturnType<typeof tenantStore>) => Promise<boolean> };
+const rec = (ref: string, tenantId: string, note = "x"): Rec => ({ ref, tenantId, note });
+const tests: Test[] = [
+  { name: "other tenant cannot get my order", run: async (s) => { await as("t-acme", () => s.put(rec("PO-1", "t-acme"))); return as("t-globex", () => s.get("PO-1")) === undefined; } },
+  { name: "same ref in two tenants, no overwrite", run: async (s) => {
+    await as("t-acme", () => s.put(rec("PO-2", "t-acme", "acme")));
+    await as("t-globex", () => s.put(rec("PO-2", "t-globex", "globex")));
+    return as("t-acme", () => s.get("PO-2"))?.note === "acme" && as("t-globex", () => s.get("PO-2"))?.note === "globex"; } },
+  { name: "export: every line is mine (vacuous when empty)", run: async (s) => {
+    await as("t-acme", () => s.put(rec("PO-3", "t-acme"))); await as("t-globex", () => s.put(rec("PO-4", "t-globex")));
+    return as("t-acme", () => s.lines()).every((l) => (JSON.parse(l) as Rec).tenantId === "t-acme"); } },
+  { name: "export: my lines, exactly one, and only mine", run: async (s) => {
+    await as("t-acme", () => s.put(rec("PO-3", "t-acme"))); await as("t-globex", () => s.put(rec("PO-4", "t-globex")));
+    const got = as("t-acme", () => s.lines()).map((l) => (JSON.parse(l) as Rec).ref);
+    return got.length === 1 && got[0] === "PO-3"; } },
+  { name: "a tenant whose id starts with another's (t-a, t-ab)", run: async (s) => {
+    await as("t-ab", () => s.put(rec("PO-5", "t-ab")));
+    return as("t-a", () => s.lines()).every((l) => (JSON.parse(l) as Rec).tenantId !== "t-ab") && as("t-a", () => s.get("bPO-5")) === undefined; } },
+  { name: "40 interleaved puts and gets, two tenants", run: async (s) => {
+    const jobs = Array.from({ length: 40 }, (_, i) => { const t = i % 2 === 0 ? "t-acme" : "t-globex";
+      return as(t, async () => { await new Promise((r) => setTimeout(r, Math.random() * 5)); await s.put(rec(`PO-9${i}`, t, t)); return s.get(`PO-9${i}`)?.note === t; }); });
+    return (await Promise.all(jobs)).every(Boolean); } },
+];
+const variants: Variant[] = ["correct", "no-prefix", "export-unfiltered", "prefix-without-separator"];
+console.log("test x variant (pass = ok, FAIL = the test notices the leak)");
+for (const v of variants) {
+  const row: string[] = [];
+  for (const t of tests) {
+    let ok: boolean;
+    try { ok = await t.run(tenantStore(rawStore(), v)); } catch { ok = false; }
+    row.push(ok ? "pass" : "FAIL");
+  }
+  console.log(`  ${v.padEnd(26)} ${row.join(" ")}`);
+}
+for (const [i, t] of tests.entries()) console.log(`  test ${i + 1}: ${t.name}`);
+
+console.log("== what no test proves: a provider that injects the raw store");
+@Injectable() class TenantStoreProvider { constructor(@Inject(RAW) _r: Raw) {} }
+@Injectable() class GoodService { constructor(_t: TenantStoreProvider) {} }
+@Injectable() class LeakyService { constructor(@Inject(RAW) _r: Raw, _t: TenantStoreProvider) {} }
+const injectedTokens = (cls: object): unknown[] => {
+  const self = (Reflect.getMetadata("self:paramtypes", cls) ?? []) as { index: number; param: unknown }[];
+  return self.map((p) => p.param);
+};
+const allowed = new Set<unknown>([TenantStoreProvider]);
+for (const cls of [TenantStoreProvider, GoodService, LeakyService]) {
+  const raw = injectedTokens(cls).includes(RAW);
+  const ok = !raw || allowed.has(cls);
+  console.log(`  ${(cls as { name: string }).name.padEnd(20)} @Inject tokens: ${JSON.stringify(injectedTokens(cls).map(String))} -> ${ok ? "allowed" : "VIOLATION"}`);
+}

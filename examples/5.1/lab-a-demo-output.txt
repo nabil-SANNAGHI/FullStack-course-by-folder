@@ -1,0 +1,18 @@
+$ bash examples/5.1/lab-a-demo.sh
+== part04
+GET /health                200 {"status":"ok"}
+POST /orders               201 Location: /orders/A%2FB
+GET /orders/A%2FB          200 {"ref":"A/B","tenantId":"t1","currency
+GET /orders/export         200 1 line(s), application/x-ndjson
+GET /orders (405)          405 Allow: POST
+POST /orders/export (405)  405 Allow: GET
+GET /orders/PO-404         404 {"error":{"code":"NOT_FOUND"}}
+== express
+GET /health                200 {"status":"ok"}
+POST /orders               201 Location: /orders/A%2FB
+GET /orders/A%2FB          200 {"ref":"A/B","tenantId":"t1","currency
+GET /orders/export         200 1 line(s), application/x-ndjson
+GET /orders (405)          405 Allow: POST
+POST /orders/export (405)  405 Allow: GET
+GET /orders/PO-404         404 {"error":{"code":"NOT_FOUND"}}
+port after: 000 (000: nothing listens)

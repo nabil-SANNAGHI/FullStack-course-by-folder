@@ -1,0 +1,6 @@
+HEAD /with-all       200 allow: null
+OPTIONS /with-all    405 allow: GET
+POST /with-all       405 allow: GET
+HEAD /no-all         200 allow: null
+OPTIONS /no-all      200 allow: GET, HEAD
+POST /no-all         404 allow: null

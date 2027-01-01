@@ -1,0 +1,15 @@
+200 https://nodejs.org/docs/v26.14.0/api/sqlite.md
+200 https://nodejs.org/docs/v26.14.0/api/deprecations.md
+000 https://docs.nestjs.com/techniques/database
+000 https://docs.nestjs.com/recipes/prisma
+000 https://docs.nestjs.com/techniques/mongodb
+000 https://docs.nestjs.com/fundamentals/custom-providers
+000 https://typeorm.io
+000 https://mongoosejs.com
+000 https://www.prisma.io/docs
+000 https://orm.drizzle.team
+000 https://sqlite.org/lang_upsert.html
+> Stability: 1.2 - Release candidate.
+`DatabaseSync` is a deprecated alias for `Database`, kept for backward
+### DEP0210: `sqlite.DatabaseSync`
+Type: Documentation-only

@@ -1,0 +1,16 @@
+typecheck api-nest: 0 lines of errors
+all Nest tests:
+ℹ tests 325 ℹ pass 325 ℹ fail 0 ℹ skipped 0 
+tests per new or changed file:
+  adapters.test 3
+  nest-boot-log.test 3
+  nest-logger.test 9
+  health-details.test 5
+  dockerfile.test 3
+  upgrade-checklist.test 4
+  production-deps.test 2
+  shutdown-owner.test 3
+shared suite against the Part 04 server and the Express app (unchanged counts):
+ℹ tests 21 ℹ pass 21 ℹ fail 0 ℹ skipped 0 
+ℹ tests 24 ℹ pass 24 ℹ fail 0 ℹ skipped 0 
+leftover processes (must print nothing):

@@ -1,0 +1,4 @@
+$ node examples/5.7/interleave-run.mts
+held BEGIN: B reads its own write: ["a1","b1"]
+held BEGIN: rows after A rolled back: []
+one synchronous unit each: rows: ["b1"]

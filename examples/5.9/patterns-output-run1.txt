@@ -1,0 +1,15 @@
+$ node scripts/run-nest-example.mjs examples/5.9/patterns.mts
+emit resolved with                   undefined
+log right after emit                 []
+log when the barrier answered        []
+log after the gate opened            ["slow event done"]
+one event, two handlers              ["handler A o-2","handler B o-2"]
+emit boom resolved with              undefined
+the handler ran                      boom handler ran
+emit to no handler resolved with     undefined
+send to an event pattern replied     {"current":"not a reply"}
+log after that send                  ["handler A o-3","handler B o-3"]
+same string, send gets               reply of the message handler
+same string, emit ran the event      false
+emit, never subscribed, ran          true
+send, never subscribed, ran          false

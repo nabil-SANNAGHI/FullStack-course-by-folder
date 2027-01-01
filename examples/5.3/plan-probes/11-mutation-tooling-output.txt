@@ -1,0 +1,5 @@
+stripTypeScriptTypes decorated, valid: parsed
+stripTypeScriptTypes decorated, syntax error: ERR_INVALID_TYPESCRIPT_SYNTAX
+ts.transpileModule decorated, valid: parsed
+ts.transpileModule decorated, syntax error: TS1109
+exit 0

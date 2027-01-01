@@ -1,0 +1,65 @@
+// P1: node:sqlite on Node 26.14.0 — availability, warnings, names, binding, row shape.
+import { DatabaseSync, StatementSync } from "node:sqlite";
+import * as sqlite from "node:sqlite";
+
+const warnings: string[] = [];
+process.on("warning", (w) => warnings.push(`${w.name}: ${w.message}`));
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(34)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const first = (e: unknown): string =>
+  e instanceof Error ? `${e.name} | ${(e as { code?: string }).code} | ${e.message}` : String(e);
+
+show("exports", Object.keys(sqlite).sort());
+show("Database === DatabaseSync", (sqlite as Record<string, unknown>)["Database"] === DatabaseSync);
+show("Statement === StatementSync", (sqlite as Record<string, unknown>)["Statement"] === StatementSync);
+show("process.versions.sqlite", process.versions.sqlite ?? "none");
+
+const db = new DatabaseSync(":memory:");
+show("isOpen / isTransaction", [db.isOpen, db.isTransaction]);
+show("location()", String(db.location()));
+db.exec(`CREATE TABLE t (seq INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL,
+  n INTEGER NOT NULL, UNIQUE (name)) STRICT`);
+const insert = db.prepare("INSERT INTO t (name, n) VALUES (?, ?)");
+show("run() result", insert.run("a", 1));
+show("run() lastInsertRowid typeof", typeof insert.run("b", 2).lastInsertRowid);
+const byName = db.prepare("SELECT seq, name, n FROM t WHERE name = ?");
+const row = byName.get("a");
+show("get() row", row);
+show("row prototype is null", Object.getPrototypeOf(row) === null);
+show("get() missing", String(byName.get("zzz")));
+show("all()", db.prepare("SELECT name FROM t ORDER BY seq").all());
+const named = db.prepare("SELECT name FROM t WHERE name = :who");
+show("named :who with { who }", named.get({ who: "b" }));
+show("named :who with { ':who' }", named.get({ ":who": "b" }));
+for (const [label, fn] of [
+  ["undefined bound", () => byName.get(undefined as never)],
+  ["boolean bound", () => insert.run("c", true as never)],
+  ["object bound", () => insert.run("d", {} as never)],
+  ["too few parameters", () => byName.get()],
+  ["unknown named parameter", () => named.get({ nope: 1 })],
+] as const) {
+  try { show(label, fn() ?? "undefined"); } catch (e) { show(label, first(e)); }
+}
+try { show("big integer, default", db.prepare("SELECT 9007199254740993 AS big").get() ?? "none"); }
+catch (e) { show("big integer, default", first(e)); }
+const bigs = db.prepare("SELECT 9007199254740993 AS big");
+bigs.setReadBigInts(true);
+show("big integer, setReadBigInts", String(bigs.get()?.["big"]));
+show("typeof INTEGER 1 in a row", typeof db.prepare("SELECT 1 AS one").get()?.["one"]);
+show("boolean round trip", db.prepare("SELECT n FROM t WHERE name = 'c'").get());
+show("iterate()", [...db.prepare("SELECT name FROM t ORDER BY seq").iterate()]);
+show("two :memory: are separate", (() => {
+  const other = new DatabaseSync(":memory:");
+  const out = (() => { try { other.prepare("SELECT 1 FROM t").get(); return "same"; } catch (e) { return first(e); } })();
+  other.close();
+  return out;
+})());
+db.close();
+show("isOpen after close", db.isOpen);
+for (const [label, fn] of [
+  ["prepare after close", () => db.prepare("SELECT 1")],
+  ["close twice", () => db.close()],
+] as const) {
+  try { show(label, String(fn())); } catch (e) { show(label, first(e)); }
+}
+show("warnings emitted", warnings.length === 0 ? "none" : warnings);

@@ -1,0 +1,137 @@
+g1 typed (ex-tokens, exit 0) tokens.mts:14 statement deleted: readonly mailer: Mailer; => 
+g2 killed (ex-tokens, exit 1) tokens.mts:16 statement deleted: this.mailer = mailer; => 
+g3 killed (ex-notify, exit 1) notify.mts:11 statement deleted: sent.push(to); => 
+g4 typed (ex-notify, exit 0) notify.mts:21 statement deleted: readonly notifier: NotificationService; => 
+g5 killed (ex-notify, exit 1) notify.mts:23 statement deleted: this.notifier = notifier; => 
+g6 skipped (does not parse) notify.mts:33 relational: < => <=
+g7 skipped (does not parse) notify.mts:33 relational: > => >=
+g8 killed (ex-notify, exit 1) notify.mts:34 await: await  => 
+g9 survived (ex-notify, exit 0) notify.mts:41 statement deleted: await moduleRef.close(); => 
+g10 survived (ex-notify, exit 0) notify.mts:41 await: await  => 
+g11 skipped (does not parse) clock.mts:10 relational: < => <=
+g12 skipped (does not parse) clock.mts:10 relational: > => >=
+g13 typed (ex-clock, exit 0) clock.mts:14 statement deleted: readonly options: ClockOptions; => 
+g14 killed (ex-clock, exit 1) clock.mts:16 statement deleted: this.options = options; => 
+g15 typed (ex-clock, exit 0) clock.mts:29 statement deleted: readonly clock: ClockService; => 
+g16 killed (ex-clock, exit 1) clock.mts:31 statement deleted: this.clock = clock; => 
+g17 typed (ex-clock, exit 0) clock.mts:43 statement deleted: readonly clock: ClockService; => 
+g18 killed (ex-clock, exit 1) clock.mts:45 statement deleted: this.clock = clock; => 
+g19 killed (ex-scopes, exit 1) scopes.mts:16 statement deleted: made.provider += 1; => 
+g20 killed (ex-scopes, exit 1) scopes.mts:16 number: 1 => 0
+g21 killed (ex-scopes, exit 1) scopes.mts:16 number: 1 => 2
+g22 typed (ex-scopes, exit 0) scopes.mts:21 statement deleted: readonly tally: Tally; => 
+g23 typed (ex-scopes, exit 0) scopes.mts:23 statement deleted: this.tally = tally; => 
+g24 killed (ex-scopes, exit 1) scopes.mts:24 statement deleted: made.controller += 1; => 
+g25 killed (ex-scopes, exit 1) scopes.mts:24 number: 1 => 0
+g26 killed (ex-scopes, exit 1) scopes.mts:24 number: 1 => 2
+g27 skipped (does not parse) scopes.mts:36 relational: < => <=
+g28 skipped (does not parse) scopes.mts:36 relational: > => >=
+g29 killed (ex-scopes, exit 1) scopes.mts:37 number: 0 => 1
+g30 killed (ex-scopes, exit 1) scopes.mts:37 number: 0 => 1
+g31 killed (ex-scopes, exit 1) scopes.mts:38 await: await  => 
+g32 typed (ex-scopes, exit 0) scopes.mts:39 boolean: false => true
+g33 survived (ex-scopes, exit 0) scopes.mts:40 boolean: false => true
+g34 killed (ex-scopes, exit 1) scopes.mts:43 statement deleted: await app.listen(0, "127.0.0.1"); => 
+g35 killed (ex-scopes, exit 1) scopes.mts:43 await: await  => 
+g36 killed (ex-scopes, exit 1) scopes.mts:43 number: 0 => 1
+g37 killed (ex-scopes, exit 1) scopes.mts:45 number: 0 => 1
+g38 killed (ex-scopes, exit 1) scopes.mts:45 relational: < => <=
+g39 hung (ex-scopes, exit 124) scopes.mts:45 number: 1 => 0
+g40 killed (ex-scopes, exit 1) scopes.mts:45 number: 1 => 2
+g41 killed (ex-scopes, exit 1) scopes.mts:46 statement deleted: await (await fetch(`http://127.0.0.1:${port}/items`)).text(); => 
+g42 survived (ex-scopes, exit 0) scopes.mts:46 await: await  => 
+g43 killed (ex-scopes, exit 1) scopes.mts:46 await: await  => 
+g44 survived (ex-scopes, exit 0) scopes.mts:49 statement deleted: await app.close(); => 
+g45 survived (ex-scopes, exit 0) scopes.mts:49 await: await  => 
+g46 survived (ex-hooks, exit 0) hooks.mts:7 boolean: true => false
+g47 skipped (does not parse) hooks.mts:8 relational: < => <=
+g48 skipped (does not parse) hooks.mts:8 relational: > => >=
+g49 killed (ex-hooks, exit 1) hooks.mts:13 statement deleted: ran.add("Good.onModuleInit"); => 
+g50 killed (ex-hooks, exit 1) hooks.mts:16 statement deleted: ran.add("Good.onModuleDestroy"); => 
+g51 killed (ex-hooks, exit 1) hooks.mts:23 statement deleted: ran.add("Bad.onModuleInit"); => 
+g52 killed (ex-hooks, exit 1) hooks.mts:24 condition: plan.fail => false
+g53 killed (ex-hooks, exit 1) hooks.mts:24 condition: plan.fail => true
+g54 killed (ex-hooks, exit 1) hooks.mts:27 statement deleted: ran.add("Bad.onModuleDestroy"); => 
+g55 skipped (does not parse) hooks.mts:37 relational: < => <=
+g56 skipped (does not parse) hooks.mts:37 relational: > => >=
+g57 killed (ex-hooks, exit 1) hooks.mts:38 statement deleted: plan.fail = fail; => 
+g58 killed (ex-hooks, exit 1) hooks.mts:39 statement deleted: ran.clear(); => 
+g59 killed (ex-hooks, exit 1) hooks.mts:40 await: await  => 
+g60 killed (ex-hooks, exit 1) hooks.mts:41 boolean: false => true
+g61 killed (ex-hooks, exit 1) hooks.mts:43 statement deleted: await moduleRef.init(); => 
+g62 killed (ex-hooks, exit 1) hooks.mts:43 await: await  => 
+g63 killed (ex-hooks, exit 1) hooks.mts:45 statement deleted: rejected = true; => 
+g64 killed (ex-hooks, exit 1) hooks.mts:45 boolean: true => false
+g65 killed (ex-hooks, exit 1) hooks.mts:48 statement deleted: ran.clear(); => 
+g66 killed (ex-hooks, exit 1) hooks.mts:49 statement deleted: await moduleRef.close(); => 
+g67 killed (ex-hooks, exit 1) hooks.mts:49 await: await  => 
+g68 skipped (type position: no runtime effect) cycle.mts:15 relational: < => <=
+g69 skipped (type position: no runtime effect) cycle.mts:15 relational: > => >=
+g70 skipped (type position: no runtime effect) cycle.mts:16 relational: < => <=
+g71 skipped (type position: no runtime effect) cycle.mts:16 relational: > => >=
+g72 typed (ex-cycle, exit 0) cycle.mts:21 statement deleted: readonly invoices: InvoicesApi; => 
+g73 killed (ex-cycle, exit 1) cycle.mts:23 statement deleted: this.invoices = invoices; => 
+g74 killed (ex-cycle, exit 1) cycle.mts:26 number: 3 => 2
+g75 killed (ex-cycle, exit 1) cycle.mts:26 number: 3 => 4
+g76 typed (ex-cycle, exit 0) cycle.mts:34 statement deleted: readonly orders: OrdersApi; => 
+g77 killed (ex-cycle, exit 1) cycle.mts:36 statement deleted: this.orders = orders; => 
+g78 killed (ex-cycle, exit 1) cycle.mts:39 number: 10 => 11
+g79 killed (ex-cycle, exit 1) cycle.mts:39 number: 10 => 9
+g80 killed (ex-cycle, exit 1) cycle.mts:48 number: 3 => 2
+g81 killed (ex-cycle, exit 1) cycle.mts:48 number: 3 => 4
+g82 killed (ex-cycle, exit 1) cycle.mts:51 number: 10 => 11
+g83 killed (ex-cycle, exit 1) cycle.mts:51 number: 10 => 9
+g84 typed (ex-cycle, exit 0) cycle.mts:56 statement deleted: readonly ledger: Ledger; => 
+g85 killed (ex-cycle, exit 1) cycle.mts:58 statement deleted: this.ledger = ledger; => 
+g86 typed (ex-cycle, exit 0) cycle.mts:69 statement deleted: readonly ledger: Ledger; => 
+g87 killed (ex-cycle, exit 1) cycle.mts:71 statement deleted: this.ledger = ledger; => 
+m1 killed (ex-tokens, exit 1) tokens.mts:15 token: @Inject(MAILER) mailer: Mailer => mailer: Mailer
+m2 typed (ex-tokens, exit 0) tokens.mts:12 decorator: @Injectable() export class Notifier => export class Notifier
+m3 killed (ex-tokens, exit 1) tokens.mts:15 token: constructor(@Inject(MAILER) mailer => constructor(@Inject("MAILER") mailer
+m4 killed (ex-tokens, exit 1) tokens.mts:20 provider: { provide: MAILER, useValue: mailer }, Notifier => Notifier
+m5 killed (ex-tokens, exit 1) tokens.mts:8 prediction: ByClass: "Clock" => ByClass: "Object"
+m6 killed (ex-tokens, exit 1) tokens.mts:8 prediction: ByInterface: "Object" => ByInterface: "Mailer"
+m7 killed (ex-tokens, exit 1) tokens.mts:8 prediction: Bare: "none" => Bare: "Clock"
+m8 killed (ex-tokens, exit 1) tokens.mts:9 prediction: failsToBoot: ["InterfaceApp"] => failsToBoot: ["BareApp"]
+m9 killed (ex-tokens, exit 1) tokens.mts:9 prediction: failsToBoot: ["InterfaceApp"] => failsToBoot: ["InterfaceApp", "BareApp"]
+m10 killed (ex-notify, exit 1) notify.mts:16 exports: providers: [NotificationService], exports: [NotificationService] => providers: [NotificationService]
+m11 killed (ex-notify, exit 1) notify.mts:16 exports: exports: [NotificationService] }) export class NotificationModule => exports: [] }) export class NotificationModule
+m12 killed (ex-notify, exit 1) notify.mts:35 override: .overrideProvider(NotificationService)     .useValue({ send: () => "fake" }) => (deleted)
+m13 killed (ex-notify, exit 1) notify.mts:36 override: .useValue({ send: () => "fake" }) => .useValue({ send: () => "other" })
+m14 killed (ex-notify, exit 1) notify.mts:35 target: .overrideProvider(NotificationService) => .overrideProvider(ReportService)
+m15 survived (ex-notify, exit 0) notify.mts:41 close: await moduleRef.close(); => (deleted)
+m16 killed (ex-notify, exit 1) notify.mts:30 imports: imports: [NotificationModule], providers: [ReportService] => providers: [ReportService]
+m17 killed (ex-clock, exit 1) clock.mts:10 global-name: .setClassMethodName("forRoot") => (deleted)
+m18 killed (ex-clock, exit 1) clock.mts:10 name: .setClassMethodName("forRoot") => .setClassMethodName("register")
+m19 killed (ex-clock, exit 1) clock.mts:23 exports: providers: [ClockService], exports: [ClockService] => providers: [ClockService]
+m20 killed (ex-clock, exit 1) clock.mts:23 providers: @Module({ providers: [ClockService], exports: [ClockService] }) => @Module({ exports: [ClockService] })
+m21 killed (ex-clock, exit 1) clock.mts:15 token: @Inject(MODULE_OPTIONS_TOKEN) options => @Inject("OPTIONS") options
+m22 killed (ex-clock, exit 1) clock.mts:19 default: this.options.fixed ?? new Date().toISOString() => this.options.fixed ?? ""
+m23 killed (ex-clock, exit 1) clock.mts:19 override: this.options.fixed ?? new Date().toISOString() => new Date().toISOString()
+m24 survived (ex-clock, exit 0) clock.mts:51 async: forRootAsync({ useFactory: async () => ({ fixed: "2027-02-02" }) }) => forRoot({ fixed: "2027-02-02" })
+m25 killed (ex-clock, exit 1) clock.mts:24 builder: extends ConfigurableModuleClass => (deleted)
+m26 killed (ex-scopes, exit 1) scopes.mts:13 scope: @Injectable({ scope }) => @Injectable()
+m27 survived (ex-scopes, exit 0) scopes.mts:49 close: await app.close(); => (deleted)
+m28 survived (ex-scopes, exit 0) scopes.mts:43 host: app.listen(0, "127.0.0.1") => app.listen(0)
+m29 killed (ex-scopes, exit 1) scopes.mts:46 path: /items` => /item`
+m30 survived (ex-scopes, exit 0) scopes.mts:46 read: await (await fetch(`http://127.0.0.1:${port}/items`)).text(); => await fetch(`http://127.0.0.1:${port}/items`);
+m31 killed (ex-scopes, exit 1) scopes.mts:24 controller: made.controller += 1; => (deleted)
+m32 killed (ex-scopes, exit 1) scopes.mts:16 provider: made.provider += 1; => (deleted)
+m33 killed (ex-scopes, exit 1) scopes.mts:45 count: i < requests => i < 5
+m34 killed (ex-hooks, exit 1) hooks.mts:38 plan: plan.fail = fail; => (deleted)
+m35 killed (ex-hooks, exit 1) hooks.mts:39 clear: ran.clear();   const moduleRef => const moduleRef
+m36 killed (ex-hooks, exit 1) hooks.mts:48 clear: ran.clear();   await moduleRef.close(); => await moduleRef.close();
+m37 killed (ex-hooks, exit 1) hooks.mts:47 sort: const init = [...ran].sort(); => const init = [...ran];
+m38 killed (ex-hooks, exit 1) hooks.mts:50 sort: close: [...ran].sort() => close: [...ran]
+m39 killed (ex-hooks, exit 1) hooks.mts:40 providers: providers: [Good, Bad] => providers: [Good]
+m40 killed (ex-hooks, exit 1) hooks.mts:43 init: await moduleRef.init(); => void moduleRef;
+m41 killed (ex-hooks, exit 1) hooks.mts:49 close: await moduleRef.close();   return => return
+m42 killed (ex-hooks, exit 1) hooks.mts:45 rejected: rejected = true; => rejected = false;
+m43 killed (ex-cycle, exit 1) cycle.mts:22 ref: @Inject(forwardRef(() => InvoicesF)) invoices => @Inject("INVOICES") invoices
+m44 killed (ex-cycle, exit 1) cycle.mts:35 ref: @Inject(forwardRef(() => OrdersF)) orders => @Inject("ORDERS") orders
+m45 killed (ex-cycle, exit 1) cycle.mts:77 provider: providers: [Ledger, OrdersX, InvoicesX] => providers: [OrdersX, InvoicesX]
+m46 killed (ex-cycle, exit 1) cycle.mts:42 provider: providers: [OrdersF, InvoicesF] => providers: [OrdersF]
+m47 killed (ex-cycle, exit 1) cycle.mts:86 root: root: ExtractedApp, => root: ForwardApp,
+m48 killed (ex-cycle, exit 1) cycle.mts:81 root: root: ForwardApp, => root: ExtractedApp,
+m49 killed (ex-cycle, exit 1) cycle.mts:74 shared: return this.ledger.total(); => return 0;
+m50 killed (ex-cycle, exit 1) cycle.mts:87 variant: orders: OrdersX, => orders: OrdersF,

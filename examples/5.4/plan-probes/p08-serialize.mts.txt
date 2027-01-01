@@ -1,0 +1,52 @@
+// P8: serialization on the way out: the leak, the Standard Schema interceptor, the class one.
+import { ClassSerializerInterceptor, Controller, Get, Module, SerializeOptions,
+  StandardSchemaSerializerInterceptor, UseInterceptors } from "@nestjs/common";
+import { Exclude } from "class-transformer";
+import * as z from "zod";
+import { hit, show, start } from "./h.mts";
+
+interface StoredUser { id: string; name: string; passwordHash: string }
+const stored: StoredUser = { id: "u1", name: "Ana", passwordHash: "x9f..." };
+const publicUser = z.object({ id: z.string(), name: z.string() });
+
+@Controller("o")
+class O {
+  @Get("leak") leak() { return stored; }
+  @Get("clean") @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: publicUser })
+  clean() { return stored; }
+  @Get("list") @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: publicUser })
+  list() { return [stored, { ...stored, id: "u2" }]; }
+  @Get("broken") @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: publicUser })
+  broken() { return { id: 7, name: "Ana" }; }
+}
+
+class UserEntity {
+  id = "u1";
+  name = "Ana";
+  @Exclude() passwordHash = "x9f...";
+}
+
+@Controller("k")
+@UseInterceptors(ClassSerializerInterceptor)
+class K {
+  @Get("instance") instance() { return new UserEntity(); }
+  @Get("plain") plain() { return { id: "u1", name: "Ana", passwordHash: "x9f..." }; }
+}
+
+@Module({ controllers: [O, K] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  show("no serializer       ", await hit(`${url}/o/leak`));
+  show("standard schema     ", await hit(`${url}/o/clean`));
+  show("standard schema list", await hit(`${url}/o/list`));
+  show("schema failure      ", await hit(`${url}/o/broken`));
+  show("class: instance     ", await hit(`${url}/k/instance`));
+  show("class: plain object ", await hit(`${url}/k/plain`));
+} finally {
+  await app.close();
+}

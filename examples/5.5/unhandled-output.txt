@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.5/unhandled.mts
+== recording logger
+GET /t/bug: 500 {"statusCode":500,"message":"Internal server error"}
+GET /t/bad: 400 {"message":"nope","error":"Bad Request","statusCode":400}
+error calls: 1
+  object Error: secret detail | extra: undefined / ExceptionsHandler
+== logger: false
+GET /t/bug: 500 {"statusCode":500,"message":"Internal server error"}
+GET /t/bad: 400 {"message":"nope","error":"Bad Request","statusCode":400}
+error calls: 0

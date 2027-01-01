@@ -1,0 +1,24 @@
+$ bash examples/5.4/lab-b-demo.sh
+== normal (port 3728)
+POST PO-1                201 {"ref":"PO-1"}
+POST po-2 (lower case)   201 {"ref":"po-2"}
+  export: HTTP/1.1 200 OK
+  export: Content-Type: application/x-ndjson
+  export: Transfer-Encoding: chunked
+  line: {"ref":"PO-1","tenantId":"t1","cur
+  line: {"ref":"po-2","tenantId":"t1","cur
+GET /orders/PO-1         200 {"ref":"PO-1","tenantId":"t1","currency":"EUR","lines":[
+GET /orders/po-2         200 {"ref":"po-2","tenantId":"t1","currency":"EUR","lines":[
+GET /orders/ (slash)     404 {"message":"Cannot GET /orders/","error":"Not Found","st
+GET /ORDERS/PO-1         404 {"message":"Cannot GET /ORDERS/PO-1","error":"Not Found"
+GET /orders/export/      404 {"message":"Cannot GET /orders/export/","error":"Not Fou
+x-powered-by             absent
+etag                     absent
+content-type             application/json; charset=utf-8
+== small body limit (port 3729)
+POST PO-1 (over 64 bytes) 413 {"statusCode":413,"message":"request entity too large"}
+POST tiny body           400 {"error":{"code":"INVALID_ORDER","message":"supplier row
+== restart over the same data folder (port 3730)
+  line: {"ref":"PO-1","tenan
+  line: {"ref":"po-2","tenan
+ports after: 000 000 000 (000: nothing listens)

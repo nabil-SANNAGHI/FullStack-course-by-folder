@@ -1,0 +1,73 @@
+// Probe 02: constructor injection resolves by design:paramtypes; an interface has none.
+import "reflect-metadata";
+import { Inject, Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+interface Mailer {
+  send(to: string): string;
+}
+const MAILER = Symbol("MAILER");
+
+@Injectable()
+class Clock {
+  now(): number {
+    return 1;
+  }
+}
+
+@Injectable()
+class Billing {
+  readonly clock: Clock;
+  constructor(clock: Clock) {
+    this.clock = clock;
+  }
+}
+
+@Injectable()
+class Notifier {
+  readonly mailer: Mailer;
+  constructor(mailer: Mailer) {
+    this.mailer = mailer;
+  }
+}
+
+@Injectable()
+class TokenNotifier {
+  readonly mailer: Mailer;
+  constructor(@Inject(MAILER) mailer: Mailer) {
+    this.mailer = mailer;
+  }
+}
+
+const names = (key: string, target: object): string =>
+  JSON.stringify((Reflect.getMetadata(key, target) as { name: string }[]).map((t) => t.name));
+console.log("design:paramtypes Billing      ", names("design:paramtypes", Billing));
+console.log("design:paramtypes Notifier     ", names("design:paramtypes", Notifier));
+console.log("design:paramtypes TokenNotifier", names("design:paramtypes", TokenNotifier));
+console.log("self:paramtypes TokenNotifier  ", JSON.stringify(
+  Reflect.getMetadata("self:paramtypes", TokenNotifier)));
+
+async function boot(label: string, module: new () => unknown): Promise<void> {
+  try {
+    const app = await NestFactory.create(module, { logger: false, abortOnError: false });
+    await app.init();
+    console.log(`${label}: ok`);
+    await app.close();
+  } catch (error) {
+    console.log(`${label}: ${(error as Error).name}: ${(error as Error).message}`);
+  }
+}
+
+@Module({ providers: [Clock, Billing] })
+class ByType {}
+@Module({ providers: [Notifier] })
+class ByInterface {}
+@Module({ providers: [{ provide: MAILER, useValue: { send: (to: string) => to } }, TokenNotifier] })
+class ByToken {}
+@Module({ providers: [Billing] })
+class MissingClock {}
+
+await boot("by class type", ByType);
+await boot("interface-typed parameter", ByInterface);
+await boot("@Inject(MAILER)", ByToken);
+await boot("class not registered", MissingClock);

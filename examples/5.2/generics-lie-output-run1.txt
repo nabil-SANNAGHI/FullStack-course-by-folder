@@ -1,0 +1,5 @@
+$ node examples/5.2/generics-lie.mts
+/lie {"qty":2}     200 {"type":"number","plusOne":3}
+/lie {"qty":"2"}   200 {"type":"string","plusOne":"21"}
+/checked {"qty":2} 200 {"type":"number","plusOne":3}
+/checked {"qty":"2"} 400 qty: not an integer

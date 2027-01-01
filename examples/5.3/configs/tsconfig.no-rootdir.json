@@ -1,0 +1,13 @@
+// file: examples/5.3/configs/tsconfig.no-rootdir.json
+{
+  "extends": "../../../acme-orders/tsconfig.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "outDir": "../../dist/no-rootdir"
+  },
+  "include": ["../hello-app.mts"]
+}

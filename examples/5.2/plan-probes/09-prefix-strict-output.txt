@@ -1,0 +1,11 @@
+/v1/orders/A       200 {"tag":"v1","base":"/v1","url":"/orders/A","orig":"/v1/orders/A","route":"/orders/:ref","ref":"A"}
+/v2/orders         200 {"tag":"v2","base":"/v2","route":"/orders"}
+/orders            404 {"nf":true}
+/v1                404 {"nf":true}
+/v1/               404 {"nf":true}
+/v10/orders        404 {"nf":true}
+/v1orders          404 {"nf":true}
+/V1/orders         404 {"nf":true}
+/v1/orders/        404 {"nf":true}
+/v1/orders/A%2FB   200 {"tag":"v1","base":"/v1","url":"/orders/A%2FB","orig":"/v1/orders/A%2FB","route":"/orders/:ref","ref":"A/B"}
+layer shapes: router:1 router:1 <anonymous>:1

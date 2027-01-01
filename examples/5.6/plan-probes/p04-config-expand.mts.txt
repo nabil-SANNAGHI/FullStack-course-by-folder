@@ -1,0 +1,40 @@
+// P4: expandVariables and the layering of a file under the real environment.
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { Module } from "@nestjs/common";
+import { ConfigModule, ConfigService } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+
+const dir = await mkdtemp(path.join(tmpdir(), "p04-"));
+const file = path.join(dir, ".env");
+await writeFile(file, [
+  "HOST=localhost",
+  "PORT=3000",
+  "URL=http://${HOST}:${PORT}",
+  "PLAIN=$HOST",
+  "KEEP=price-$5",
+  "",
+].join("\n"));
+
+async function read(label: string, options: Parameters<typeof ConfigModule.forRoot>[0], keys: string[]) {
+  @Module({ imports: [ConfigModule.forRoot({ envFilePath: file, ...options })] })
+  class Root {}
+  const app = await NestFactory.create(Root, { logger: false });
+  const c = app.get(ConfigService);
+  console.log(`${label}: ${keys.map((k) => `${k}=${String(c.get(k))}`).join(" | ")}`);
+  await app.close();
+  for (const k of ["HOST", "PORT", "URL", "PLAIN", "KEEP"]) delete process.env[k];
+}
+try {
+  await read("default (no expandVariables)", {}, ["URL", "PLAIN"]);
+  await read("expandVariables: true", { expandVariables: true }, ["URL", "PLAIN", "KEEP"]);
+  process.env["PORT"] = "9999";
+  await read("real env PORT=9999 beats the file", { expandVariables: true }, ["PORT", "URL"]);
+  process.env["PORT"] = "9999";
+  await read("override: true (the file wins)", { override: true, expandVariables: true }, ["PORT", "URL"]);
+  await read("ignoreEnvFile: true", { ignoreEnvFile: true }, ["HOST"]);
+  await read("missing file is not an error", { envFilePath: path.join(dir, "nope.env") }, ["HOST"]);
+} finally {
+  await rm(dir, { recursive: true, force: true });
+}

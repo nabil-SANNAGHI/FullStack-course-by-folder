@@ -1,0 +1,27 @@
+$ cd acme-orders && npm test | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 669
+ℹ pass 669
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 125
+ℹ pass 125
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && npm run typecheck; echo $?
+0
+$ cd acme-orders && node --test server/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+$ cd acme-orders && node --test api-express/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 76
+ℹ pass 76
+ℹ fail 0
+$ git diff --stat 214c941 -- acme-orders
+ acme-orders/README.md                             |   2 +-
+ acme-orders/api-nest/test/scoped-fixture.mts      | 119 ++++++++++++++++++++++
+ acme-orders/api-nest/test/scoped-variant.test.mts |  52 ++++++++++
+ acme-orders/api-nest/test/serve-variant.mts       |  44 ++++++++
+ 4 files changed, 216 insertions(+), 1 deletion(-)
+$ git diff --stat 214c941 -- acme-orders/api-nest/src acme-orders/server
+(no output above: no production source changed)

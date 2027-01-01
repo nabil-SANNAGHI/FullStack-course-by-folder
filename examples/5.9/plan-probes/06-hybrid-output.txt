@@ -1,0 +1,15 @@
+inheritAppConfig=false: GET /quote                   {"total":10}
+inheritAppConfig=false: send("quote") over TCP       {"total":10}
+inheritAppConfig=false: HTTP AppError                {"status":404,"body":{"code":"NOT_FOUND"}}
+inheritAppConfig=false: RPC AppError, raw reply      {"err":{"status":"error","message":"Internal server error"},"isDisposed":true,"id":"m1"}
+inheritAppConfig=false: where the filter ran         ["filter ran in a http context"]
+inheritAppConfig=false: after app.close()            ["handlers onModuleDestroy"]
+inheritAppConfig=false: TCP port still accepting     false
+inheritAppConfig=true: GET /quote                    {"total":10}
+inheritAppConfig=true: send("quote") over TCP        {"total":10}
+inheritAppConfig=true: HTTP AppError                 {"status":404,"body":{"code":"NOT_FOUND"}}
+inheritAppConfig=true: RPC AppError, raw reply       {"err":{"status":"error","code":"NOT_FOUND","message":"no such quote"},"isDisposed":true,"id":"m1"}
+inheritAppConfig=true: where the filter ran          ["filter ran in a http context","filter ran in a rpc context"]
+inheritAppConfig=true: after app.close()             ["handlers onModuleDestroy"]
+inheritAppConfig=true: TCP port still accepting      false
+exit code 0

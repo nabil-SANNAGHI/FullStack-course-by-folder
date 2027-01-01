@@ -1,0 +1,21 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { startApp } from "../../server/src/app/start-app.mts";
+import { createNestServer } from "../src/main.mts";
+import { createExpressServer } from "../../api-express/src/http-server.mts";
+
+const dir = mkdtempSync(path.join(tmpdir(), "nest-proto-"));
+const env = { DATA_DIR: dir, API_TOKEN: "x".repeat(24), PORT: "3999", LOG_LEVEL: "error" };
+const which = process.argv[2] ?? "nest";
+const exit = (code: number) => console.log("exit called", code);
+const app = await startApp(env, {
+  port: 0, diag: false, exit, sink: () => {},
+  createServer: (o) => which === "nest" ? createNestServer({ ...env }).then((s) => s) : createExpressServer(o),
+});
+const base = `http://127.0.0.1:${app.port}`;
+for (const p of ["/health", "/livez", "/readyz", "/orders/PO-1", "/nope"]) {
+  const r = await fetch(base + p);
+  console.log(p, r.status, (await r.text()).slice(0, 80));
+}
+await app.shutdown.run?.("proto");

@@ -1,0 +1,5 @@
+$ npx tsc -p examples/5.3/configs/tsconfig.no-rootdir.json
+error TS5011: The common source directory of 'tsconfig.no-rootdir.json' is '..'.
+exit 2
+$ ls examples/5.3/hello-app.mjs
+examples/5.3/hello-app.mjs

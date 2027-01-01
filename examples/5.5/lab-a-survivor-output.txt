@@ -1,0 +1,81 @@
+$ bash examples/5.5/probe-lab-a-survivors.sh
+unmutated:
+  two bad fields: INVALID_QUERY 2 message(s), joined by semicolon
+  GET with "Basic: tok-ana": 401
+  GET with "bearer tok-ana": 401
+  GET with "Bearer tok-ana ": 404
+  allow header on a 401: null
+  shopper on the export: 403
+  staff on the export: 200
+  bad %-escape: 400 BAD_URL
+  rejected row: tenantId unknown fields app,code,level,msg,status,tenantId,time
+  handled row ms is an integer: true
+  default handler timeout: 10000
+  overrideProvider(BearerGuard), no token: 404
+  past the deadline: 503 rows api-nest ready,request failed
+  past the deadline, after the put ended: rows api-nest ready,request failed,order placed
+  BearerGuard own keys: 1 keys, plain true
+  LoggingInterceptor own keys: 1 keys, plain true
+  TimeoutInterceptor own keys: 1 keys, plain true
+  MethodNotAllowed own keys: 8 keys, plain false
+  AppExceptionFilter own keys: 1 keys, plain true
+  OrdersController own keys: 1 keys, plain true
+  stub tokens: tok-ana t-acme staff; tok-bo t-acme shopper
+  BadRequestException(text): 400 BAD_REQUEST
+  NotFoundException(): 404 NOT_FOUND
+  HttpException(text, 418): 418 BAD_REQUEST
+  HttpException(null, 400): 400 BAD_REQUEST
+  BadRequestException with a plain Error cause: 400 BAD_REQUEST
+  body-parser error, not wrapped: 413 BODY_TOO_LARGE
+  BadRequestException with a URIError cause: 400 BAD_URL
+  BadRequestException with a body-parser cause: 400 BAD_JSON
+  isPublic on HealthController: true
+  Roles of the export: ["staff"]
+unmutated typecheck exit: 0
+== g8 bearer.guard.mts:19 statement deleted: readonly reflector: Reflector; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'reflector' does not exis
+  no observation differs
+== g34 logging.interceptor.mts:14 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g39 timeout.interceptor.mts:12 statement deleted: readonly ms: number; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'ms' does not exist on ty
+  no observation differs
+== g45 known-error.mts:15 optional chain: ?. => .
+  typecheck exit 2: 1 error(s): error TS2531: Object is possibly 'null'.
+  original: HttpException(null, 400): 400 BAD_REQUEST
+  mutant:   HttpException(null, 400): throws TypeError
+== g54 known-error.mts:22 condition: exception.cause !== undefined => true
+  typecheck exit 0
+  no observation differs
+== g63 method-not-allowed.mts:7 statement deleted: readonly allow: string; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'allow' does not exist on
+  no observation differs
+== g66 app-exception.filter.mts:19 statement deleted: readonly logger: Logger; => (deleted
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g74 pipeline.module.mts:19 number: 10_000 => 10001
+  typecheck exit 0
+  original: default handler timeout: 10000
+  mutant:   default handler timeout: 10001
+== g75 pipeline.module.mts:19 number: 10_000 => 9999
+  typecheck exit 0
+  original: default handler timeout: 10000
+  mutant:   default handler timeout: 9999
+== g76 orders.controller.mts:20 statement deleted: readonly orders: OrdersService; => (del
+  typecheck exit 2: 5 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== m20 metadata.mts:7 metadata key: IS_PUBLIC = "isPublic" => IS_PUBLIC = "isPublicX"
+  typecheck exit 0
+  original: isPublic on HealthController: true
+  mutant:   isPublic on HealthController: undefined
+== m43 timeout.interceptor.mts:20 deadline: timeout(this.ms) => timeout(this.ms + 1)
+  typecheck exit 0
+  no observation differs
+== m63 pipeline.module.mts:21 interceptors swapped: { provide: APP_INTERCEPTOR, useClass: 
+  typecheck exit 0
+  no observation differs
+== m64 pipeline.module.mts:20 guard binding: useExisting: BearerGuard => useClass: BearerG
+  typecheck exit 0
+  original: overrideProvider(BearerGuard), no token: 404
+  mutant:   overrideProvider(BearerGuard), no token: 401

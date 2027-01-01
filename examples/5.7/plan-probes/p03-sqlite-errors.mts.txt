@@ -1,0 +1,38 @@
+// P3: what a driver error looks like, and what is in its message.
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+
+const dir = mkdtempSync(path.join(tmpdir(), "p03-"));
+const db = new DatabaseSync(":memory:");
+db.exec(`CREATE TABLE o (tenant TEXT NOT NULL, ref TEXT NOT NULL, total INTEGER NOT NULL
+  CHECK (total >= 0), PRIMARY KEY (tenant, ref)) STRICT`);
+const put = db.prepare("INSERT INTO o VALUES (?, ?, ?)");
+put.run("t-a", "PO-1", 1);
+
+function describe(label: string, fn: () => unknown): void {
+  try { fn(); console.log(`${label.padEnd(24)} no error`); } catch (e) {
+    const err = e as Error & Record<string, unknown>;
+    console.log(`${label.padEnd(24)} ${err.name} code=${String(err.code)} errcode=${String(err.errcode)} errstr=${JSON.stringify(err.errstr)}`);
+    console.log(`${"".padEnd(24)} message: ${err.message}`);
+  }
+}
+describe("duplicate primary key", () => put.run("t-a", "PO-1", 1));
+describe("CHECK violated", () => put.run("t-a", "PO-2", -1));
+describe("NOT NULL violated", () => put.run("t-a", "PO-3", null));
+describe("no such table", () => db.prepare("SELECT * FROM nope"));
+describe("syntax error", () => db.exec("SELEC 1"));
+describe("wrong type, STRICT", () => put.run("t-a", "PO-4", "many"));
+
+// a busy file database: two connections, the first holds a write lock
+const file = path.join(dir, "busy.db");
+const one = new DatabaseSync(file);
+const two = new DatabaseSync(file, { timeout: 0 });
+one.exec("CREATE TABLE k (v INTEGER)");
+one.exec("BEGIN IMMEDIATE");
+describe("second writer, busy", () => two.exec("BEGIN IMMEDIATE"));
+one.exec("ROLLBACK");
+one.close(); two.close();
+rmSync(dir, { recursive: true, force: true });
+console.log("temporary folder removed");

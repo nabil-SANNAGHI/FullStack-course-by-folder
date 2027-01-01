@@ -1,0 +1,17 @@
+$ node dist/p02-params.mjs
+param %2F         -> 200 content-type=application/json; charset=utf-8 body={"ref":"A/B","type":"string"}
+params all        -> 200 content-type=application/json; charset=utf-8 body={"params":{"a":"x","b":"y"}}
+query             -> 200 content-type=application/json; charset=utf-8 body={"query":{"limit":"5","cursor":"abc"}}
+query repeated    -> 200 content-type=application/json; charset=utf-8 body={"query":{"limit":["1","2"]}}
+query nested      -> 200 content-type=application/json; charset=utf-8 body={"query":{"a[b]":"1"}}
+query one         -> 200 content-type=application/json; charset=utf-8 body={"limit":"5","type":"string"}
+query absent      -> 200 content-type=application/json; charset=utf-8 body={"type":"undefined"}
+header            -> 200 content-type=application/json; charset=utf-8 body={"id":"r-1","hasHost":true}
+body json         -> 201 content-type=application/json; charset=utf-8 body={"body":{"a":1},"type":"object"}
+body empty        -> 201 content-type=application/json; charset=utf-8 body={"body":{},"type":"object"}
+body bad json     -> 400 content-type=application/json; charset=utf-8 body={"message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)","error":"Bad Request","statusCode":400}
+body array        -> 201 content-type=application/json; charset=utf-8 body={"body":[1],"type":"object"}
+body text/plain   -> 201 content-type=application/json; charset=utf-8 body={"type":"undefined"}
+req                -> 200 content-type=application/json; charset=utf-8 body={"method":"GET","url":"/p/r?x=1"}
+bad escape        -> 400 content-type=application/json; charset=utf-8 body={"message":"Failed to decode param '%E0%A4%A'","error":"Bad Request","statusCode":400}
+exit 0

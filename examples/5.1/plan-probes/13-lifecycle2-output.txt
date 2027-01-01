@@ -1,0 +1,17 @@
+/twice -> 200 {"n":1} | events: res:finish, res:close, req:close
+Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client
+    at ServerResponse.setHeader (node:internal/http/outgoing:816:11)
+    at ServerResponse.header (<scratch>/ex/node_modules/express/lib/response.js:685:10)
+    at ServerResponse.send (<scratch>/ex/node_modules/express/lib/response.js:141:14)
+    at ServerResponse.json (<scratch>/ex/node_modules/express/lib/response.js:249:15)
+    at file://<scratch>/ex/p/13-lifecycle2.mjs:8:59
+    at Layer.handleRequest (<scratch>/ex/node_modules/router/lib/layer.js:169:33)
+    at next (<scratch>/ex/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (<scratch>/ex/node_modules/router/lib/route.js:123:3)
+    at handle (<scratch>/ex/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (<scratch>/ex/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_HTTP_HEADERS_SENT'
+}
+  later events: res:finish, res:close, req:close
+client: AbortError
+/slow aborted -> res:close | req:close | handler resumed, destroyed=true, writableEnded=false

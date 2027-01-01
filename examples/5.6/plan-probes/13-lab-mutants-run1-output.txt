@@ -1,0 +1,23 @@
+M01: killed (14 failing)
+M02: killed (22 failing)
+M03: killed (1 failing)
+M04: killed (9 failing)
+M05: killed (9 failing)
+M06: killed (8 failing)
+M07: killed (2 failing)
+M08: killed (1 failing)
+M09: killed (31 failing)
+M10: killed (12 failing)
+M11: killed (2 failing)
+M12: SURVIVED
+M13: SURVIVED
+M14: SURVIVED
+M15: killed (2 failing)
+M16: SURVIVED
+M17: killed (1 failing)
+M18: killed (51 failing)
+M19: killed (8 failing)
+M20: killed (5 failing)
+M21: killed (31 failing)
+M22: killed (1 failing)
+leftover processes (must print nothing):

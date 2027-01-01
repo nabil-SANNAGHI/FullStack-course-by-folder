@@ -1,0 +1,80 @@
+// P6: class-validator 0.15.1 and class-transformer 0.5.1 under Nest 12.8.0's ValidationPipe.
+import { Body, Controller, Get, Module, Post, Query, ValidationPipe } from "@nestjs/common";
+import { Type } from "class-transformer";
+import { ArrayMinSize, IsArray, IsInt, IsString, Length, Max, Min, ValidateNested,
+  IsOptional } from "class-validator";
+import { hit, show, start } from "./h.mts";
+
+export class LineDto {
+  @IsString() @Length(1, 20) sku!: string;
+  @IsInt() @Min(1) quantity!: number;
+  @IsString() unitPrice!: string;
+}
+
+export class CreateOrderDto {
+  @IsString() @Length(1, 40) ref!: string;
+  @IsString() @Length(3, 3) currency!: string;
+  @IsArray() @ArrayMinSize(1) @ValidateNested({ each: true }) @Type(() => LineDto)
+  lines!: LineDto[];
+}
+
+export class ListQueryDto {
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit?: number;
+}
+
+const good = { ref: "PO-1", currency: "EUR", lines: [{ sku: "MUG", quantity: 1, unitPrice: "9.50" }] };
+const bad = { ref: "", currency: "EURO", lines: [{ sku: "", quantity: 0 }], extra: true };
+
+@Controller("pipe-default")
+class Default {
+  // ValidationPipe with no options: validates, returns the plain object
+  @Post() p(@Body(new ValidationPipe()) b: CreateOrderDto) {
+    return { isInstance: b instanceof CreateOrderDto, keys: Object.keys(b) };
+  }
+}
+@Controller("pipe-transform")
+class Transforming {
+  @Post() p(@Body(new ValidationPipe({ transform: true })) b: CreateOrderDto) {
+    return { isInstance: b instanceof CreateOrderDto, line: b.lines[0] instanceof LineDto, keys: Object.keys(b) };
+  }
+  @Get() q(@Query(new ValidationPipe({ transform: true })) q: ListQueryDto) {
+    return { limit: q.limit, type: typeof q.limit };
+  }
+}
+@Controller("pipe-whitelist")
+class Whitelist {
+  @Post() p(@Body(new ValidationPipe({ whitelist: true, transform: true })) b: CreateOrderDto) {
+    return { keys: Object.keys(b) };
+  }
+}
+@Controller("pipe-forbid")
+class Forbid {
+  @Post() p(@Body(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })) b: CreateOrderDto) {
+    return { keys: Object.keys(b) };
+  }
+}
+@Controller("pipe-forbid-only")
+class ForbidOnly {
+  @Post() p(@Body(new ValidationPipe({ forbidNonWhitelisted: true })) b: CreateOrderDto) {
+    return { keys: Object.keys(b) };
+  }
+}
+
+@Module({ controllers: [Default, Transforming, Whitelist, Forbid, ForbidOnly] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  const j = JSON.stringify;
+  show("default, good          ", await hit(`${url}/pipe-default`, "POST", j(good)));
+  show("default, bad           ", await hit(`${url}/pipe-default`, "POST", j(bad)));
+  show("transform, good+extra  ", await hit(`${url}/pipe-transform`, "POST", j({ ...good, extra: 1 })));
+  show("transform, query       ", await hit(`${url}/pipe-transform?limit=5`));
+  show("transform, query bad   ", await hit(`${url}/pipe-transform?limit=abc`));
+  show("whitelist, good+extra  ", await hit(`${url}/pipe-whitelist`, "POST", j({ ...good, extra: 1 })));
+  show("forbid, good+extra     ", await hit(`${url}/pipe-forbid`, "POST", j({ ...good, extra: 1 })));
+  show("forbid without whitelist", await hit(`${url}/pipe-forbid-only`, "POST", j({ ...good, extra: 1 })));
+  show("empty body             ", await hit(`${url}/pipe-default`, "POST", ""));
+} finally {
+  await app.close();
+}

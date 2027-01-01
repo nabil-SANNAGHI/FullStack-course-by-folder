@@ -1,0 +1,57 @@
+$ bash examples/5.5/exercises/probe-exercise-mutants.sh
+node v26.14.0
+listed 183: skipped 29 (does not parse)
+run 154 (77 generated, 77 hand-written):
+  killed by a check 132, killed by the type check only 5,
+  hung 0, survived 17
+  ex-public: 34 of 34 mutants killed
+  ex-order: 33 of 37 mutants killed
+  ex-envelope: 15 of 16 mutants killed
+  ex-refpipe: 21 of 22 mutants killed
+  ex-domain: 12 of 13 mutants killed
+  ex-deadline: 22 of 32 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (17), grouped by reason (count, reason, then file:line, class, change):
+  3x Not observable: the check reads the recording of the elements, not the status the
+      filter sends.
+    - order.mts:58 number: 400 => 399
+    - order.mts:58 number: 400 => 401
+    - order.mts:58 answer: .status(400).json({ by: "F" }) => .status(500).json({ by:
+        "F" })
+  1x Not observable: every check sets handled.calls to 0 before it reads it.
+    - envelope.mts:28 number: 0 => 1
+  1x Not observable: no check reads the name of the error.
+    - domain.mts:13 statement deleted: this.name = "OutOfStock"; => (deleted)
+  2x Not covered by an input: the handlers need 60 and 150 ms, so a deadline of 29 or
+      31 ms cuts the same requests.
+    - deadline.mts:16 number: 30 => 29
+    - deadline.mts:16 number: 30 => 31
+  2x Not observable: the check sets both counters to 0 before it reads them.
+    - deadline.mts:26 number: 0 => 1
+    - deadline.mts:26 number: 0 => 1
+  2x Not covered by an input: the handler's time matters against the 30 ms deadline
+      only; 149 and 151 ms are both far past it.
+    - deadline.mts:33 number: 150 => 149
+    - deadline.mts:33 number: 150 => 151
+  2x Unreachable: the value of a handler that the deadline cuts is never sent.
+    - deadline.mts:35 boolean: true => false
+    - deadline.mts:39 boolean: true => false
+  2x Not covered by an input: the handler's time matters against the 30 ms deadline
+      only; 59 and 61 ms are both far past it.
+    - deadline.mts:38 number: 60 => 59
+    - deadline.mts:38 number: 60 => 61
+  1x Not observable: order counts only inside one APP_* token, and these four bindings
+      use four tokens (Section 5.5.10).
+    - order.mts:65 binding: { provide: APP_GUARD, useClass: G1 },   { provide:
+        APP_INTERCEPTOR, useClass: I1 }, => { provide: APP_INTERCEPTOR, useClass: I1
+        },   { provide: APP_GUARD, useClass: G1 },
+  1x Equivalent on the probed set: survivor-probe.mjs finds no difference on 2,293,760
+      inputs, because the pipe upper-cases before the expression runs
+      (exercise-survivor-output.txt).
+    - ref-pipe.mts:10 regex: /^PO-\d{1,6}$/ => /^PO-[0-9a-z]{1,6}$/
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.4/mapped.mts
+PartialType, name only -> 201 {"b":{"name":"x"}}
+PartialType, qty 0     -> 400 ["qty must not be less than 1"]
+OmitType, name only    -> 201 {"b":{"name":"x"}}

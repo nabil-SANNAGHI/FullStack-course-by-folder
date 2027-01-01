@@ -1,0 +1,196 @@
+g1	skipped	type position: no runtime effect	api-express/src/orders/repository.mts	25	relational	<	<=
+g2	skipped	type position: no runtime effect	api-express/src/orders/repository.mts	25	relational	>	>=
+g3	skipped	type position: no runtime effect	api-express/src/orders/repository.mts	26	relational	<	<=
+g4	skipped	type position: no runtime effect	api-express/src/orders/repository.mts	26	relational	>	>=
+g5	skipped	does not parse	api-express/src/orders/repository.mts	39	relational	<	<=
+g6	skipped	does not parse	api-express/src/orders/repository.mts	39	relational	>	>=
+g7	killed	unit tests	api-express/src/orders/repository.mts	42	condition	!parsed.ok	false
+g8	killed	suite	api-express/src/orders/repository.mts	42	condition	!parsed.ok	true
+g9	killed	suite	api-express/src/orders/repository.mts	42	negation	!	
+g10	killed	suite	api-express/src/orders/repository.mts	44	optional chain	?.	.
+g11	killed	suite	api-express/src/orders/repository.mts	44	number	1	0
+g12	killed	unit tests	api-express/src/orders/repository.mts	44	number	1	2
+g13	killed	suite	api-express/src/orders/repository.mts	45	statement deleted	byRef.set(ref, { position, order: parsed.value });	
+g14	killed	suite	api-express/src/orders/repository.mts	47	relational	>	>=
+g15	killed	suite	api-express/src/orders/repository.mts	48	number	1	0
+g16	killed	suite	api-express/src/orders/repository.mts	48	number	1	2
+g17	killed	suite	api-express/src/orders/repository.mts	49	relational	<	<=
+g18	skipped	type position: no runtime effect	api-express/src/orders/service.mts	19	relational	<	<=
+g19	skipped	type position: no runtime effect	api-express/src/orders/service.mts	19	relational	>	>=
+g20	skipped	type position: no runtime effect	api-express/src/orders/service.mts	21	relational	<	<=
+g21	skipped	type position: no runtime effect	api-express/src/orders/service.mts	21	relational	>	>=
+g22	skipped	type position: no runtime effect	api-express/src/orders/service.mts	22	relational	<	<=
+g23	skipped	type position: no runtime effect	api-express/src/orders/service.mts	22	relational	>	>=
+g24	killed	unit tests	api-express/src/orders/service.mts	31	condition	cursor !== undefined	false
+g25	killed	suite	api-express/src/orders/service.mts	31	condition	cursor !== undefined	true
+g26	killed	suite	api-express/src/orders/service.mts	31	equality	!==	===
+g27	killed	suite	api-express/src/orders/service.mts	33	await	await 	
+g28	killed	suite	api-express/src/orders/service.mts	33	number	1	0
+g29	killed	suite	api-express/src/orders/service.mts	33	number	1	2
+g30	killed	suite	api-express/src/orders/service.mts	33	number	1	0
+g31	survived	unit tests	api-express/src/orders/service.mts	33	number	1	2
+g32	killed	unit tests	api-express/src/orders/service.mts	34	condition	cursor.createdAtMs < 1 || at.items[0]?.order.ref !== cursor.id	false
+g33	killed	suite	api-express/src/orders/service.mts	34	condition	cursor.createdAtMs < 1 || at.items[0]?.order.ref !== cursor.id	true
+g34	killed	unit tests	api-express/src/orders/service.mts	34	relational	<	<=
+g35	killed	unit tests	api-express/src/orders/service.mts	34	number	1	0
+g36	killed	unit tests	api-express/src/orders/service.mts	34	number	1	2
+g37	killed	unit tests	api-express/src/orders/service.mts	34	logical	||	&&
+g38	killed	suite	api-express/src/orders/service.mts	34	number	0	1
+g39	killed	unit tests	api-express/src/orders/service.mts	34	optional chain	?.	.
+g40	killed	suite	api-express/src/orders/service.mts	34	equality	!==	===
+g41	killed	suite	api-express/src/orders/service.mts	38	await	await 	
+g42	killed	suite	api-express/src/orders/service.mts	38	optional chain	?.	.
+g43	killed	suite	api-express/src/orders/service.mts	38	number	0	1
+g44	killed	suite	api-express/src/orders/service.mts	40	number	1	0
+g45	killed	suite	api-express/src/orders/service.mts	40	number	1	2
+g46	killed	suite	api-express/src/orders/service.mts	41	condition	last === undefined || !page.more	false
+g47	killed	suite	api-express/src/orders/service.mts	41	condition	last === undefined || !page.more	true
+g48	killed	suite	api-express/src/orders/service.mts	41	equality	===	!==
+g49	killed	suite	api-express/src/orders/service.mts	41	logical	||	&&
+g50	killed	suite	api-express/src/orders/service.mts	41	negation	!	
+g51	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	14	relational	<	<=
+g52	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	14	relational	>	>=
+g53	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	15	relational	<	<=
+g54	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	15	relational	<	<=
+g55	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	15	relational	>	>=
+g56	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	15	relational	>	>=
+g57	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	16	relational	<	<=
+g58	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	16	relational	<	<=
+g59	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	16	relational	>	>=
+g60	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	16	relational	>	>=
+g61	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	19	relational	<	<=
+g62	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	19	relational	>	>=
+g63	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	20	relational	<	<=
+g64	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	20	relational	>	>=
+g65	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	21	relational	<	<=
+g66	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	21	relational	>	>=
+g67	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	22	relational	<	<=
+g68	skipped	type position: no runtime effect	api-express/src/orders/controller.mts	22	relational	>	>=
+g69	killed	suite	api-express/src/orders/controller.mts	29	statement deleted	await service.place(order);	
+g70	killed	suite	api-express/src/orders/controller.mts	29	await	await 	
+g71	killed	suite	api-express/src/orders/controller.mts	30	statement deleted	res.set("location", `/orders/${encodeURIComponent(order.ref)}`);	
+g72	hung	suite (timeout, exit 124)	api-express/src/orders/controller.mts	31	statement deleted	res.status(201).json({ ref: order.ref });	
+g73	killed	suite	api-express/src/orders/controller.mts	31	number	201	200
+g74	killed	suite	api-express/src/orders/controller.mts	31	number	201	202
+g75	killed	suite	api-express/src/orders/controller.mts	35	condition	order === undefined	false
+g76	killed	suite	api-express/src/orders/controller.mts	35	condition	order === undefined	true
+g77	killed	suite	api-express/src/orders/controller.mts	35	equality	===	!==
+g78	killed	suite	api-express/src/orders/controller.mts	35	number	404	403
+g79	killed	suite	api-express/src/orders/controller.mts	35	number	404	405
+g80	hung	suite (timeout, exit 124)	api-express/src/orders/controller.mts	36	statement deleted	res.status(200).json(order);	
+g81	killed	suite	api-express/src/orders/controller.mts	36	number	200	199
+g82	killed	suite	api-express/src/orders/controller.mts	36	number	200	201
+g83	hung	suite (timeout, exit 124)	api-express/src/orders/controller.mts	40	statement deleted	res.status(200).json(await service.list({ cursor, limit }));	
+g84	killed	suite	api-express/src/orders/controller.mts	40	number	200	199
+g85	killed	suite	api-express/src/orders/controller.mts	40	number	200	201
+g86	killed	suite	api-express/src/orders/controller.mts	40	await	await 	
+g87	killed	suite	api-express/src/orders/controller.mts	43	statement deleted	res.status(200).type("application/x-ndjson");	
+g88	killed	suite	api-express/src/orders/controller.mts	43	number	200	199
+g89	killed	suite	api-express/src/orders/controller.mts	43	number	200	201
+g90	hung	suite (timeout, exit 124)	api-express/src/orders/controller.mts	44	statement deleted	await pipeline(service.exportLines(), res);	
+g91	killed	suite	api-express/src/orders/controller.mts	44	await	await 	
+g92	killed	suite	api-express/src/orders/router.mts	21	boolean	true	false
+g93	killed	suite	api-express/src/orders/router.mts	21	boolean	true	false
+g94	killed	unit tests	api-express/src/health/router.mts	9	boolean	true	false
+g95	killed	suite	api-express/src/health/router.mts	9	boolean	true	false
+g96	killed	suite	api-express/src/health/router.mts	11	number	200	199
+g97	killed	suite	api-express/src/health/router.mts	11	number	200	201
+g98	killed	suite	api-express/src/middleware/not-allowed.mts	7	statement deleted	res.set("allow", allow);	
+g99	hung	suite (timeout, exit 124)	api-express/src/middleware/not-allowed.mts	8	statement deleted	res.status(405).json({ error: { code: "METHOD_NOT_ALLOWED" } });	
+g100	killed	suite	api-express/src/middleware/not-allowed.mts	8	number	405	404
+g101	killed	suite	api-express/src/middleware/not-allowed.mts	8	number	405	406
+g102	killed	unit tests	api-express/src/create-app.mts	31	number	1_048_576	1048575
+g103	killed	unit tests	api-express/src/create-app.mts	31	number	1_048_576	1048577
+g104	killed	unit tests	api-express/src/create-app.mts	32	condition	prefix !== "/" && !PREFIX.test(prefix)	false
+g105	killed	suite	api-express/src/create-app.mts	32	condition	prefix !== "/" && !PREFIX.test(prefix)	true
+g106	killed	unit tests	api-express/src/create-app.mts	32	equality	!==	===
+g107	killed	suite	api-express/src/create-app.mts	32	logical	&&	||
+g108	killed	suite	api-express/src/create-app.mts	32	negation	!	
+g109	killed	suite	api-express/src/create-app.mts	36	statement deleted	app.disable("x-powered-by");	
+g110	killed	suite	api-express/src/create-app.mts	37	statement deleted	app.set("etag", false);	
+g111	killed	suite	api-express/src/create-app.mts	37	boolean	false	true
+g112	killed	suite	api-express/src/create-app.mts	42	statement deleted	app.use(requestContext());	
+g113	killed	unit tests	api-express/src/create-app.mts	43	statement deleted	app.use(accessLog(logger));	
+g114	killed	suite	api-express/src/create-app.mts	44	statement deleted	app.use(healthRouter());	
+g115	killed	suite	api-express/src/create-app.mts	45	statement deleted	app.use(prefix, ordersRouter(controller, { bodyLimit }));	
+g116	killed	suite	api-express/src/create-app.mts	46	statement deleted	app.use(notFound);	
+g117	killed	suite	api-express/src/create-app.mts	47	statement deleted	app.use(errorHandler(logger));	
+m1	killed	suite	api-express/src/orders/repository.mts	44	position	const position = byRef.get(ref)?.position ?? byRef.size + 1;	const position = byRef.size + 1;
+m2	killed	suite	api-express/src/orders/repository.mts	44	position	byRef.get(ref)?.position ?? byRef.size + 1;	byRef.get(ref)?.position ?? byRef.size;
+m3	killed	suite	api-express/src/orders/repository.mts	49	more	more: items.length < rest.length	more: false
+m4	killed	suite	api-express/src/orders/repository.mts	49	more	more: items.length < rest.length	more: true
+m5	killed	suite	api-express/src/orders/repository.mts	48	page	pageAt(rest, 1, limit)	pageAt(rest, 1, 20)
+m6	killed	suite	api-express/src/orders/repository.mts	35	delegate	get: (ref) => store.get(ref),	get: () => undefined,
+m7	killed	suite	api-express/src/orders/repository.mts	36	delegate	put: (order) => store.put(order),	put: async () => {},
+m8	killed	suite	api-express/src/orders/repository.mts	47	log order	const rest = [...byRef.values()].filter((e) => e.position...	const rest = [...byRef.values()].reverse().filter((e) => ...
+m9	killed	unit tests	api-express/src/orders/service.mts	31	check removed	if (cursor !== undefined) {	if (false) {
+m10	killed	suite	api-express/src/orders/service.mts	34	check inverted	at.items[0]?.order.ref !== cursor.id	at.items[0]?.order.ref === cursor.id
+m11	killed	unit tests	api-express/src/orders/service.mts	34	check weakened	cursor.createdAtMs < 1 ||	(deleted)
+m12	killed	unit tests	api-express/src/orders/service.mts	35	code	"INVALID_INPUT"	"SAVE_FAILED"
+m13	killed	unit tests	api-express/src/orders/service.mts	35	message	"cursor does not match"	"bad cursor"
+m14	killed	suite	api-express/src/orders/service.mts	38	limit	repository.list(cursor?.createdAtMs ?? 0, limit)	repository.list(cursor?.createdAtMs ?? 0, 20)
+m15	survived	unit tests	api-express/src/orders/service.mts	33	limit	repository.list(cursor.createdAtMs - 1, 1)	repository.list(cursor.createdAtMs - 1, 2)
+m16	killed	suite	api-express/src/orders/service.mts	42	cursor	id: last.order.ref })	id: "x" })
+m17	killed	suite	api-express/src/orders/service.mts	42	cursor	createdAtMs: last.position,	createdAtMs: last.position + 1,
+m18	killed	suite	api-express/src/orders/service.mts	27	delegate	place: (order) => repository.put(order),	place: async () => {},
+m19	killed	suite	api-express/src/orders/service.mts	28	delegate	find: (ref) => repository.get(ref),	find: () => undefined,
+m20	killed	suite	api-express/src/orders/controller.mts	31	status	res.status(201).json({ ref: order.ref });	res.status(200).json({ ref: order.ref });
+m21	killed	suite	api-express/src/orders/controller.mts	35	status	return void res.status(404).json(notFound);	return void res.status(400).json(notFound);
+m22	killed	suite	api-express/src/orders/controller.mts	36	status	res.status(200).json(order);	res.status(201).json(order);
+m23	killed	suite	api-express/src/orders/controller.mts	40	status	res.status(200).json(await service.list(	res.status(201).json(await service.list(
+m24	killed	suite	api-express/src/orders/controller.mts	30	header	res.set("location", `/orders/${encodeURIComponent(order.r...	(deleted)
+m25	killed	suite	api-express/src/orders/controller.mts	30	header	encodeURIComponent(order.ref)	order.ref
+m26	killed	suite	api-express/src/orders/controller.mts	43	header	.type("application/x-ndjson")	.type("text/plain")
+m27	killed	suite	api-express/src/orders/controller.mts	12	code	{ error: { code: "NOT_FOUND" } }	{ error: { code: "MISSING" } }
+m28	killed	suite	api-express/src/orders/controller.mts	40	forward	service.list({ cursor, limit })	service.list({ limit })
+m29	killed	suite	api-express/src/orders/controller.mts	40	forward	service.list({ cursor, limit })	service.list({ cursor, limit: 20 })
+m30	killed	suite	api-express/src/orders/controller.mts	34	forward	service.find(req.params.ref)	service.find("PO-1")
+m31	killed	suite	api-express/src/orders/router.mts	37	layer removed	declaredLength(bodyLimit),	(deleted)
+m32	killed	suite	api-express/src/orders/router.mts	37	layer order	declaredLength before express.json	declaredLength after express.json
+m33	killed	suite	api-express/src/orders/router.mts	39	layer removed	validate({ body: orderBody }, { body: "INVALID_ORDER" }),...	(deleted)
+m34	killed	suite	api-express/src/orders/router.mts	35	layer removed	.get(validate({ query: listQuery }), controller.list)	.get(controller.list)
+m35	killed	suite	api-express/src/orders/router.mts	39	code	{ body: "INVALID_ORDER" }	{}
+m36	killed	unit tests	api-express/src/orders/router.mts	38	limit	express.json({ limit: bodyLimit })	express.json()
+m37	killed	suite	api-express/src/orders/router.mts	42	allow	.all(notAllowed("GET, POST"))	.all(notAllowed("POST"))
+m38	killed	suite	api-express/src/orders/router.mts	42	allow	.all(notAllowed("GET, POST"))	.all(notAllowed("GET"))
+m39	killed	suite	api-express/src/orders/router.mts	41	.all removed	)     .all(notAllowed("GET, POST"));	);
+m40	killed	suite	api-express/src/orders/router.mts	29	.all removed	.get(controller.get)     .all(notAllowed("GET"));	.get(controller.get);
+m41	survived	unit tests	api-express/src/orders/router.mts	25	.all removed	.get(controller.export)     .all(notAllowed("GET"));	.get(controller.export);
+m42	killed	suite	api-express/src/orders/router.mts	24	route order	export before :ref	:ref before export
+m43	killed	suite	api-express/src/orders/router.mts	21	option	express.Router({ strict: true, caseSensitive: true })	express.Router({ caseSensitive: true })
+m44	killed	suite	api-express/src/orders/router.mts	21	option	express.Router({ strict: true, caseSensitive: true })	express.Router({ strict: true })
+m45	killed	suite	api-express/src/create-app.mts	47	layer removed	app.use(errorHandler(logger));	(deleted)
+m46	killed	suite	api-express/src/create-app.mts	46	layer removed	app.use(notFound);	(deleted)
+m47	killed	suite	api-express/src/create-app.mts	42	layer removed	app.use(requestContext());	(deleted)
+m48	killed	unit tests	api-express/src/create-app.mts	43	layer removed	app.use(accessLog(logger));	(deleted)
+m49	killed	suite	api-express/src/create-app.mts	44	layer removed	app.use(healthRouter());	(deleted)
+m50	survived	unit tests	api-express/src/create-app.mts	45	layer order	errorHandler after notFound	errorHandler before notFound
+m51	killed	suite	api-express/src/create-app.mts	45	layer order	errorHandler after the router	errorHandler before the router
+m52	killed	suite	api-express/src/create-app.mts	42	layer order	requestContext before accessLog	accessLog before requestContext
+m53	killed	unit tests	api-express/src/create-app.mts	45	prefix	app.use(prefix, ordersRouter(controller, { bodyLimit }));	app.use(ordersRouter(controller, { bodyLimit }));
+m54	killed	unit tests	api-express/src/create-app.mts	44	prefix	app.use(healthRouter());	app.use(prefix, healthRouter());
+m55	killed	unit tests	api-express/src/create-app.mts	28	prefix check	/^(\/[\w.-]+)*$/	/^(\/[\w.-]+)*/
+m56	killed	unit tests	api-express/src/create-app.mts	28	prefix check	/^(\/[\w.-]+)*$/	/(\/[\w.-]+)*$/
+m57	killed	unit tests	api-express/src/create-app.mts	28	prefix check	/^(\/[\w.-]+)*$/	/^(\/[\w.-]*)*$/
+m58	killed	unit tests	api-express/src/create-app.mts	28	prefix check	/^(\/[\w.-]+)*$/	/^(\/[\w-]+)*$/
+m59	killed	unit tests	api-express/src/create-app.mts	32	prefix check	prefix !== "/" && !PREFIX.test(prefix)	!PREFIX.test(prefix)
+m60	killed	unit tests	api-express/src/create-app.mts	32	prefix check	prefix !== "/" && !PREFIX.test(prefix)	false
+m61	killed	unit tests	api-express/src/create-app.mts	33	prefix check	throw new RangeError(	throw new TypeError(
+m62	killed	unit tests	api-express/src/create-app.mts	40	setting	app.enable("case sensitive routing");	(deleted)
+m63	survived	unit tests	api-express/src/create-app.mts	40	setting	app.enable("case sensitive routing");	adds app.enable("strict routing");
+m64	killed	suite	api-express/src/create-app.mts	36	setting	app.disable("x-powered-by");	(deleted)
+m65	killed	suite	api-express/src/create-app.mts	37	setting	app.set("etag", false);	(deleted)
+m66	killed	unit tests	api-express/src/create-app.mts	31	default	bodyLimit = 1_048_576	bodyLimit = 1_048_575
+m67	killed	suite	api-express/src/create-app.mts	45	forward	ordersRouter(controller, { bodyLimit })	ordersRouter(controller, { bodyLimit: 1_048_576 })
+m68	killed	unit tests	api-express/src/app.mts	15	adapter	logger: options.logger ?? silentLogger,	logger: silentLogger,
+m69	killed	suite	api-express/src/app.mts	16	adapter	bodyLimit: options.bodyLimit,	(deleted)
+m70	survived	unit tests	api-express/src/app.mts	14	adapter	storeRepository(options.store, options.exportLines)	storeRepository(options.store, () => options.exportLines())
+m71	killed	suite	api-express/src/health/router.mts	11	status	res.status(200).json({ status: "ok" })	res.status(201).json({ status: "ok" })
+m72	killed	suite	api-express/src/health/router.mts	11	body	{ status: "ok" }	{ status: "up" }
+m73	killed	suite	api-express/src/health/router.mts	12	allow	.all(notAllowed("GET"))	.all(notAllowed("GET, HEAD"))
+m74	killed	suite	api-express/src/health/router.mts	11	.all removed	.all(notAllowed("GET"));	;
+m75	killed	unit tests	api-express/src/health/router.mts	9	option	express.Router({ strict: true, caseSensitive: true })	express.Router({ caseSensitive: true })
+m76	killed	suite	api-express/src/health/router.mts	9	option	express.Router({ strict: true, caseSensitive: true })	express.Router({ strict: true })
+m77	killed	suite	api-express/src/middleware/not-allowed.mts	7	header	res.set("allow", allow);	res.set("allow", "GET");
+m78	killed	suite	api-express/src/middleware/not-allowed.mts	8	status	res.status(405)	res.status(404)
+m79	killed	suite	api-express/src/middleware/not-allowed.mts	8	code	"METHOD_NOT_ALLOWED"	"NOT_ALLOWED"

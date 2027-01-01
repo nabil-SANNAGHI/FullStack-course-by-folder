@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.3/dynamic-register.mts
+two folders: a/b, built 2, same: false
+equal options: x/x, built 2, same: false
+one object: x/x, built 1, same: true

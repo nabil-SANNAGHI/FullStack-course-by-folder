@@ -1,0 +1,19 @@
+$ node dist/p13-unhandled-log.mjs
+== logger: ['error']
+[Nest] <pid> - <time> ERROR [ExceptionsHandler] Error: secret detail
+    at T.bug (file://<tmp>/dist/p13-unhandled-log.mjs:14:19)
+    at file://<tmp>/node_modules/@nestjs/core/router/router-execution-context.js:90:37
+    at InterceptorsConsumer.intercept (file://<tmp>/node_modules/@nestjs/core/interceptors/interceptors-consumer.js:12:20)
+    at file://<tmp>/node_modules/@nestjs/core/router/router-execution-context.js:134:68
+    at file://<tmp>/node_modules/@nestjs/core/router/router-proxy.js:6:23
+    at AsyncResource.runInAsyncScope (node:async_hooks:226:14)
+    at T.bug (file://<tmp>/node_modules/@nestjs/core/router/router-explorer.js:307:58)
+    at Layer.handleRequest (<tmp>/node_modules/router/lib/layer.js:169:33)
+    at next (<tmp>/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (<tmp>/node_modules/router/lib/route.js:123:3)
+  GET /t/bug -> 500 {"statusCode":500,"message":"Internal server error"}
+  GET /t/bad -> 400 {"message":"nope","error":"Bad Request","statusCode":400}
+== logger: false
+  GET /t/bug -> 500 {"statusCode":500,"message":"Internal server error"}
+  GET /t/bad -> 400 {"message":"nope","error":"Bad Request","statusCode":400}
+exit 0

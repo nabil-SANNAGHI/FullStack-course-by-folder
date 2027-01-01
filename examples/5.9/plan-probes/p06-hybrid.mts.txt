@@ -1,0 +1,84 @@
+// P6: a hybrid application: one process serves HTTP (Express) and a TCP microservice from
+// the same modules. What connectMicroservice inherits from the HTTP app (a global
+// filter), what startAllMicroservices does, and what app.close() closes.
+import "reflect-metadata";
+import * as net from "node:net";
+import { Catch, Controller, Get, Module } from "@nestjs/common";
+import type { ArgumentsHost, ExceptionFilter, INestApplication, OnModuleDestroy } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, MessagePattern, Payload, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions } from "@nestjs/microservices";
+import { firstValueFrom, throwError } from "rxjs";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(52)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const order: string[] = [];
+
+class AppError extends Error {
+  readonly code: string;
+  constructor(code: string, message: string) { super(message); this.code = code; }
+}
+// ONE global filter for both worlds: it answers by the kind of the host
+@Catch(AppError)
+class OneFilter implements ExceptionFilter {
+  catch(error: AppError, host: ArgumentsHost) {
+    order.push(`filter ran in a ${host.getType()} context`);
+    if (host.getType() === "rpc") return throwError(() => ({ status: "error", code: error.code, message: error.message }));
+    host.switchToHttp().getResponse<{ status(n: number): { json(b: unknown): void } }>().status(404).json({ code: error.code });
+    return undefined;
+  }
+}
+
+// one function behind two doors: an HTTP route and a message pattern
+const price = (n: number): { total: number } => ({ total: n * 2 });
+@Controller()
+class Handlers implements OnModuleDestroy {
+  @MessagePattern("quote") quote(@Payload() d: { n: number }) { return price(d.n); }
+  @MessagePattern("missing") missing(): never { throw new AppError("NOT_FOUND", "no such quote"); }
+  @Get("quote") http() { return price(5); }
+  @Get("missing-http") missingHttp(): never { throw new AppError("NOT_FOUND", "no such quote"); }
+  onModuleDestroy(): void { order.push("handlers onModuleDestroy"); }
+}
+@Module({ controllers: [Handlers] })
+class Mod {}
+
+for (const inherit of [false, true]) {
+  order.length = 0;
+  const app: INestApplication = await NestFactory.create(Mod, { logger: false });
+  app.useGlobalFilters(new OneFilter());
+  const micro = app.connectMicroservice<MicroserviceOptions>(
+    { transport: Transport.TCP, options: { host: "127.0.0.1", port: 0 } },
+    { inheritAppConfig: inherit },
+  );
+  await app.startAllMicroservices();
+  const tcpPort = (micro.unwrap<net.Server>().address() as net.AddressInfo).port;
+  await app.listen(0, "127.0.0.1");
+  const base = `http://127.0.0.1:${(app.getHttpServer().address() as net.AddressInfo).port}`;
+  try {
+    show(`inheritAppConfig=${inherit}: GET /quote`, await (await fetch(`${base}/quote`, { signal: AbortSignal.timeout(10000) })).json());
+    const client = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port: tcpPort } });
+    show(`inheritAppConfig=${inherit}: send("quote") over TCP`, await firstValueFrom(client.send("quote", { n: 5 })));
+    client.close();
+    const http = await fetch(`${base}/missing-http`, { signal: AbortSignal.timeout(10000) });
+    show(`inheritAppConfig=${inherit}: HTTP AppError`, { status: http.status, body: await http.json() });
+    const direct = new net.Socket();
+    const reply = await new Promise<string>((resolve) => {
+      direct.connect(tcpPort, "127.0.0.1", () => {
+        const body = JSON.stringify({ pattern: "missing", data: {}, id: "m1" });
+        direct.write(`${body.length}#${body}`);
+      });
+      direct.once("data", (b) => { resolve(b.toString()); direct.destroy(); });
+    });
+    show(`inheritAppConfig=${inherit}: RPC AppError, raw reply`, reply.slice(reply.indexOf("#") + 1));
+    show(`inheritAppConfig=${inherit}: where the filter ran`, order.filter((o) => o.startsWith("filter")));
+  } finally {
+    await app.close();
+  }
+  show(`inheritAppConfig=${inherit}: after app.close()`, order.filter((o) => !o.startsWith("filter")));
+  const stillOpen = await new Promise<boolean>((resolve) => {
+    const s = net.connect(tcpPort, "127.0.0.1");
+    s.once("connect", () => { s.destroy(); resolve(true); });
+    s.once("error", () => resolve(false));
+  });
+  show(`inheritAppConfig=${inherit}: TCP port still accepting`, stillOpen);
+}

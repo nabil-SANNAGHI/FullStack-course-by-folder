@@ -1,0 +1,102 @@
+$ bash examples/5.4/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 22 ℹ fail 0  processes left: 0, folders left: 0
+generated 89: skipped 14 (10 does not parse, 4 type position: no runtime effect)
+run 75: killed by the module's own test file 63, killed only by another test file 1,
+    hung 1, survived 10
+runs that left a process behind (killed by pid): 0
+by class (run: killed + hung / survived):
+  await              2    1 / 1
+  boolean            1    1 / 0
+  code               2    2 / 0
+  codes swapped      1    1 / 0
+  composition        1    1 / 0
+  condition          2    2 / 0
+  constructor type   1    1 / 0
+  controllers        2    2 / 0
+  created body       2    2 / 0
+  decorator order    1    0 / 1
+  decorator          1    0 / 1
+  equality           1    1 / 0
+  export             1    1 / 0
+  exports            1    1 / 0
+  factory            4    2 / 2
+  find forwarding    1    0 / 1
+  find               1    1 / 0
+  hang               1    1 / 0
+  level              1    1 / 0
+  list forwarding    2    2 / 0
+  list               2    2 / 0
+  location           3    3 / 0
+  log folder         1    1 / 0
+  log name           1    1 / 0
+  logged ref         2    2 / 0
+  message            1    1 / 0
+  not found code     1    1 / 0
+  not found          1    1 / 0
+  order              1    1 / 0
+  passthrough        1    1 / 0
+  pipe removed       2    2 / 0
+  pipe unconfigured  2    2 / 0
+  providers          1    1 / 0
+  re-export          2    2 / 0
+  route              7    7 / 0
+  schema removed     2    2 / 0
+  schemas swapped    1    1 / 0
+  statement deleted  10   7 / 3
+  status             2    1 / 1
+  token              2    2 / 0
+  wrong source       1    1 / 0
+by file:
+  orders.controller.mts    47   40 / 7
+  orders.dto.mts           2    2 / 0
+  orders.module.mts        4    4 / 0
+  orders.service.mts       22   19 / 3
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 1; 137 would mean
+    the -k kill was needed
+survivors (10), grouped by reason (count, reason, then file:line, class, change):
+  1x same behaviour on every input tried (own keys and descriptors of the instance:
+      the constructor assigns what the declaration defines); `tsc -p api-nest` rejects it
+      (TS2339), so the typecheck gate kills it, the tests do not
+    - orders.controller.mts:25 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+  1x observable by an untested input: a store whose put rejects (the original answers
+      500; the mutant answers 201 and leaves one unhandled rejection); the controller
+      tests use a store that works; the typecheck does not see it
+    - orders.controller.mts:37 await: await  => (deleted)
+  1x observable by an untested input: the order of the instance's own keys (orders,
+      logger becomes logger, orders); the typecheck rejects it (TS2339)
+    - orders.service.mts:24 statement deleted: readonly orders: OrderService; =>
+        (deleted)
+  1x same behaviour on every input tried (the last field: own keys and descriptors are
+      equal); the typecheck rejects it (TS2339)
+    - orders.service.mts:25 statement deleted: readonly logger: Logger; => (deleted)
+  1x observable by an untested input: a query with two bad fields (`; ` against `, `
+      between the two messages); the tests read the code and one message; the typecheck
+      does not see it
+    - orders.controller.mts:20 factory: .join("; ") => .join(", ")
+  1x observable by an untested input: a query with two bad fields (one message against
+      two); the typecheck does not see it
+    - orders.controller.mts:20 factory: issues.map((issue) => issue.message) =>
+        issues.slice(0, 1).map((issue) => issue.message)
+  1x behaves alike on every input tried (a valid POST, the same POST again, an invalid
+      POST: equal status, header names and body), because 201 is the default of `@Post()`;
+      only the `__httpCode__` metadata differs (201 against undefined); the typecheck
+      rejects it only because the mutant leaves an import unused
+    - orders.controller.mts:32 status: @HttpCode(HttpStatus.CREATED) => (deleted)
+  1x same behaviour on every input tried (every observation equal, the metadata of
+      `create` included: path, method and `__httpCode__`); the typecheck accepts it
+    - orders.controller.mts:31 decorator order: @Post()  
+        @HttpCode(HttpStatus.CREATED) => @HttpCode(HttpStatus.CREATED)   @Post()
+  1x observable by an untested input: a stored ref with lower-case letters (200
+      against 404); the tests' refs are upper case; the typecheck does not see it
+    - orders.controller.mts:51 find forwarding: this.orders.find(ref) =>
+        this.orders.find(ref.toUpperCase())
+  1x observable only through the `__injectable__` metadata (true against undefined):
+      Nest 12.8.0 built the class without it and all 22 tests pass (the `@Inject`
+      decorators make tsc emit the metadata); the typecheck rejects it only because the
+      mutant leaves an import unused
+    - orders.service.mts:22 decorator: @Injectable() => (deleted)
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

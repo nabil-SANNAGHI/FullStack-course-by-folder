@@ -1,0 +1,67 @@
+== dist-tags of @nestjs/core
+{"rc":"6.0.0-rc.1","beta":"9.3.0-beta.3","old":"10.4.19","next":"12.0.0-alpha.7","legacy":"11.2.16","latest":"12.8.0"}
+== @nestjs/core@11.2.16: type, engines, peers
+type= engines={"node":">=20"}
+{"rxjs":"^7.1.0","@nestjs/common":"^11.0.0","reflect-metadata":"^0.1.12||^0.2.0","@nestjs/websockets":"^11.0.0","@nestjs/microservices":"^11.0.0","@nestjs/platform-express":"^11.0.0"}
+-- @nestjs/platform-express@11.2.16 dependencies
+{"cors":"2.8.6","tslib":"2.8.1","multer":"2.5.0","express":"5.2.1","path-to-regexp":"8.4.2"}
+== @nestjs/core@12.8.0: type, engines, peers
+type=module engines={"node":">=20"}
+{"rxjs":"^7.1.0","@nestjs/common":"^12.0.0","reflect-metadata":"^0.1.12||^0.2.0","@nestjs/websockets":"^12.0.0","@nestjs/microservices":"^12.0.0","@nestjs/platform-express":"^12.0.0"}
+-- @nestjs/platform-express@12.8.0 dependencies
+{"cors":"2.8.6","tslib":"2.9.1","multer":"2.5.0","express":"5.3.0","path-to-regexp":"8.4.2"}
+== the TypeScript constraint
+@nestjs/cli@12.1.0 typescript: ~6.0.2
+@nestjs/schematics 12.1.0: peers {"prettier":"^3.0.0"} engines {"node":"^22.22.3||^24.15.0||>=26.0.0"}
+typescript-eslint@8.79.0 peer typescript: >=4.8.4 <6.1.0
+typescript dist-tags: {"dev":"3.9.4","tag-for-publishing-older-releases":"4.1.6","insiders":"4.6.2-insiders.20220225","latest":"7.1.2","beta":"7.1.0-beta","rc":"7.1.1-rc","next":"7.2.0-dev.20261217.1"}
+== every @deprecated declaration in the installed 12.8.0 typings of @nestjs/common and core
+6 deprecated declarations
+  common: ParseArrayOptions
+  common: message?
+  core: attachRootInquirer
+  core: getAllFilteredMethodNames
+  core: getRootInquirer
+  core: scanFromPrototype
+== headings of the official migration guide, 11 to 12 (raw.githubusercontent.com, read today)
+Upgrading packages
+Node.js requirements
+ESM packages
+New project defaults
+Testing stack
+Linting defaults
+Route decorator schemas
+Standard Schema serialization
+GraphQL IDE configuration
+GraphQL subscriptions transport
+NATS v3
+Fastify plugins
+Lifecycle hook ordering
+`@Optional()` is no longer inherited by a redeclared constructor
+class-validator and class-transformer
+Config module
+Terminus module
+Webpack deprecation in CLI workflows
+New CLI commands and flags
+Route conflict diagnostics
+Machine-readable error codes
+Structured logging params
+Native observability support
+Other notable release changes
+Switching your project to ESM
+Moving your own code to ESM
+== packages named (never installed in the repository): latest versions, read today
+@nestjs/observe 0.3.32
+@opentelemetry/sdk-node 0.303.0
+@opentelemetry/instrumentation-nestjs-core 0.74.0
+nestjs-pino 5.3.2
+pino 10.4.0
+hono 5.0.7
+fastify 5.12.10
+express 5.3.0
+@nestjs/observe: Observability and APM agent for NestJS - traces, runtime metrics and custom metrics
+@nestjs/observe peers @nestjs/core: ^11.0.0 || ^12.0.0
+== Node's own switches for a team's deprecations (a child process each)
+flag [none]: exit 0; stdout: warning event: DeprecationWarning DEP_ACME|after|
+flag [--no-deprecation]: exit 0; stdout: after|
+flag [--throw-deprecation]: exit 1; stdout: |

@@ -1,0 +1,5 @@
+$ node examples/5.1/async-handlers.mts
+express 5.3.0
+/sync       500 error middleware got: sync boom
+/async      500 error middleware got: async boom
+/undefined  500 error middleware got: Rejected promise

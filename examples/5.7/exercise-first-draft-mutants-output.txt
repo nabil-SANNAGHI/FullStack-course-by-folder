@@ -1,0 +1,91 @@
+$ bash examples/5.7/exercises/probe-exercise-mutants.sh
+node v26.14.0
+listed 229: skipped 40 (type position: no runtime effect; does not parse)
+run 189 (91 generated, 98 hand-written):
+  killed by a check 132, killed by the type check only 10,
+  hung 0, survived 47
+  ex-delete: 36 of 47 mutants killed
+  ex-latency: 17 of 19 mutants killed
+  ex-currency: 13 of 23 mutants killed
+  ex-tenant-test: 35 of 50 mutants killed
+  ex-after-commit: 26 of 32 mutants killed
+  ex-break: 15 of 18 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (47), grouped by reason (count, reason, then file:line, class, change):
+  47x NO REASON GIVEN
+    - delete.mts:31 number: 0 => 1
+    - delete.mts:45 statement deleted: known.order = order; => (deleted)
+    - delete.mts:54 relational: > => >=
+    - delete.mts:57 relational: < => <=
+    - delete.mts:88 condition: db.isTransaction => false
+    - delete.mts:88 condition: db.isTransaction => true
+    - tenant-test.mts:9 number: 1 => 2
+    - tenant-test.mts:18 await: await  => (deleted)
+    - tenant-test.mts:20 statement deleted: current = ""; => (deleted)
+    - tenant-test.mts:24 number: 10 => 11
+    - tenant-test.mts:24 number: 10 => 9
+    - tenant-test.mts:32 await: await  => (deleted)
+    - tenant-test.mts:33 await: await  => (deleted)
+    - tenant-test.mts:36 condition: (await refs("t-b")).length !== 0 => false
+    - tenant-test.mts:37 condition: (await exported("t-b")).length !== 0 => false
+    - receive.mts:20 number: 1 => 2
+    - receive.mts:41 await: await  => (deleted)
+    - receive.mts:42 await: await  => (deleted)
+    - receive.mts:44 number: 2 => 1
+    - receive.mts:44 number: 2 => 3
+    - delete.mts:31 position: let next = 0; => let next = 1;
+    - delete.mts:82 unit: db.exec("BEGIN"); => (deleted)
+    - delete.mts:88 unit: if (db.isTransaction) db.exec("ROLLBACK"); => (deleted)
+    - delete.mts:88 unit: if (db.isTransaction) db.exec("ROLLBACK");         throw
+        error; => throw error;
+    - delete.mts:82 unit: db.exec("BEGIN"); => db.exec("BEGIN IMMEDIATE");
+    - latency.mts:18 forward: slow(() => inner.get(ref)) => slow(() =>
+        inner.get(ref.toUpperCase()))
+    - latency.mts:26 stream: yield* source; => for await (const chunk of source)
+        yield chunk;
+    - currency.mts:15 check: currency TEXT NOT NULL CHECK (currency GLOB
+        '[A-Z][A-Z][A-Z]'), => currency TEXT CHECK (currency GLOB '[A-Z][A-Z][A-Z]'),
+    - currency.mts:13 schema: CHECK (length(ref) BETWEEN 1 AND 64) => CHECK
+        (length(ref) BETWEEN 0 AND 64)
+    - currency.mts:12 schema: tenant TEXT NOT NULL, => tenant TEXT,
+    - currency.mts:14 schema: supplier_tenant TEXT NOT NULL, => supplier_tenant
+        TEXT,
+    - currency.mts:16 schema: UNIQUE (tenant, ref)   ) STRICT; => UNIQUE (tenant,
+        ref)   );
+    - currency.mts:19 schema: order_seq INTEGER NOT NULL REFERENCES orders (seq), =>
+        order_seq INTEGER NOT NULL,
+    - currency.mts:24 schema: PRIMARY KEY (order_seq, line_no)   ) STRICT; =>
+        PRIMARY KEY (order_seq, line_no)   );
+    - currency.mts:24 schema: PRIMARY KEY (order_seq, line_no) => PRIMARY KEY
+        (order_seq)
+    - currency.mts:11 schema: seq INTEGER PRIMARY KEY AUTOINCREMENT, => seq INTEGER
+        PRIMARY KEY,
+    - currency.mts:29 map: (tenant, ref, supplier_tenant, currency) VALUES ('t-a',
+        'PO-1', 't1', ?)`)     .run(currency)); => (tenant, ref, supplier_tenant,
+        currency) VALUES ('t-a', 'PO-1', 't1', ?)`)     .run(currency.trim()));
+    - tenant-test.mts:36 test: if ((await refs("t-b")).length !== 0) return false;
+        => (deleted)
+    - tenant-test.mts:37 test: if ((await exported("t-b")).length !== 0) return
+        false; => (deleted)
+    - tenant-test.mts:39 test: return (await refs("t-a")).join() === "PO-1"     &&
+        (await exported("t-a")).join() === "PO-1"; => return (await
+        refs("t-a")).length === 1     && (await exported("t-a")).join() === "PO-1";
+    - tenant-test.mts:39 test: return (await refs("t-a")).join() === "PO-1"     &&
+        (await exported("t-a")).join() === "PO-1"; => return (await
+        refs("t-a")).join() === "PO-1";
+    - tenant-test.mts:20 test: current = ""; => (deleted)
+    - tenant-test.mts:14 given: const repo = make(() => current); => const repo =
+        make(() => current || "t-a");
+    - receive.mts:44 route: return { received: 2 }; => return { received: 3 };
+    - break.mts:33 restored: // the line `if (!unit.open) throw new
+        UnitEndedError();` was here => if (!unit.open) return;
+    - break.mts:38 unused path: return this.adapter.list(afterPosition, limit); =>
+        return Promise.resolve({ items: [], more: false });
+    - break.mts:42 unused path: return this.adapter.exportLines(); => return
+        this.adapter.exportLines().take(0);
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

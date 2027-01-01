@@ -1,0 +1,15 @@
+$ node scripts/run-nest-example.mjs examples/5.4/error-shapes.mts
+schema pipe -> 400 (no echo)
+  {"message":["limit: limit must be 1 to 100"],
+  "error":"Bad Request","statusCode":400}
+ParseIntPipe -> 400 (no echo)
+  {"message":"Validation failed (numeric string is expected)",
+  "error":"Bad Request","statusCode":400}
+NotFoundException() -> 404 (no echo)
+  {"message":"Not Found","statusCode":404}
+NotFoundException({ error }) -> 404 (no echo)
+  {"error":{"code":"NOT_FOUND"}}
+HttpException(string) -> 409 (no echo)
+  {"statusCode":409,"message":"plain message"}
+Error -> 500 (no echo)
+  {"statusCode":500,"message":"Internal server error"}

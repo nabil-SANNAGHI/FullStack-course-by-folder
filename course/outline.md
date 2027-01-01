@@ -712,15 +712,175 @@ Status of each chapter lives in course/progress.md, not here.
 ## Part 05 — Express & NestJS (book/05-express-nestjs/)
 
 - 5.1 Express Internals: Middleware, Routing & the Request Lifecycle
+  - 5.1.1 Why this matters, objectives and prerequisites -> 5.1.01-why-this-matters.md
+  - 5.1.2 Express is a request listener: `express()`, `listen` and settings (core) -> 5.1.02-request-listener.md
+  - 5.1.3 `req` and `res`: what Express adds to the Node.js objects (core) -> 5.1.03-req-res.md
+  - 5.1.4 The middleware contract: `next`, order and mounting (core) -> 5.1.04-middleware-contract.md
+  - 5.1.5 Routers and routes: order, methods and parameters (core) -> 5.1.05-routers-routes.md
+  - 5.1.6 Path syntax in Express 5 (core) -> 5.1.06-path-syntax.md
+  - 5.1.7 Built-in middleware and body parsing (core) -> 5.1.07-body-parsing.md
+  - 5.1.8 The request lifecycle and async handlers (core) -> 5.1.08-lifecycle-async.md
+  - 5.1.9 Express 4 versus Express 5 (core) -> 5.1.09-express-4-vs-5.md
+  - 5.1.10 Reading the `router` package: the stack, `Layer` and `Route` (core) -> 5.1.10-router-internals.md
+  - 5.1.11 Guided lab A: the order API as an Express router (guided lab) -> 5.1.11-lab-router.md
+  - 5.1.12 Guided lab B: the middleware stack, the server and the seam (guided lab) -> 5.1.12-lab-stack-seam.md
+  - 5.1.13 Common mistakes and debugging clinic (debugging clinic) -> 5.1.13-common-mistakes.md
+  - 5.1.14 Exercises (exercises) -> 5.1.14-exercises.md
+  - 5.1.15 Interview questions and quiz (interview) -> 5.1.15-interview-quiz.md
+  - 5.1.16 Summary, cheat sheet, further reading and answer key (summary) -> 5.1.16-summary-answer-key.md
 - 5.2 Express Error Handling, Validation & Project Structure
+  - 5.2.1 Why this matters, objectives and prerequisites -> 5.2.01-why-this-matters.md
+  - 5.2.2 Error-handling middleware and the catch-all 404 (core) -> 5.2.02-error-middleware.md
+  - 5.2.3 The paths that skip the handler (core) -> 5.2.03-failure-paths.md
+  - 5.2.4 The query string (core) -> 5.2.04-query-string.md
+  - 5.2.5 Validation middleware and typed requests (core) -> 5.2.05-validation-middleware.md
+  - 5.2.6 Structure by hand: layers and feature folders (core) -> 5.2.06-layers-feature-folders.md
+  - 5.2.7 The composition root: `createApp(deps)` (core) -> 5.2.07-composition-root.md
+  - 5.2.8 Prefixes and versioned mounts (core) -> 5.2.08-prefix-versioned-mount.md
+  - 5.2.9 Testing Express without a server and with one (core) -> 5.2.09-testing-express.md
+  - 5.2.10 Where Express stops helping (core) -> 5.2.10-where-express-stops.md
+  - 5.2.11 Guided lab A: errors, validation and the list (guided lab) -> 5.2.11-lab-errors-validation.md
+  - 5.2.12 Guided lab B: feature folders and the composition root (guided lab) -> 5.2.12-lab-structure-root.md
+  - 5.2.13 Common mistakes and debugging clinic (debugging clinic) -> 5.2.13-common-mistakes.md
+  - 5.2.14 Exercises (exercises) -> 5.2.14-exercises.md
+  - 5.2.15 Interview questions and quiz (interview) -> 5.2.15-interview-quiz.md
+  - 5.2.16 Summary, cheat sheet, further reading and answer key (summary) -> 5.2.16-summary-answer-key.md
 - 5.3 NestJS Architecture: Modules, Providers & Dependency Injection
+  - 5.3.1 Why this matters, objectives and prerequisites -> 5.3.01-why-this-matters.md
+  - 5.3.2 Dependency injection and the container, by hand (core) -> 5.3.02-di-container.md
+  - 5.3.3 Decorators, metadata and the build (core) -> 5.3.03-decorators-metadata-build.md
+  - 5.3.4 The Nest application: providers, `@Injectable()` and `NestFactory` (core) -> 5.3.04-nest-application.md
+  - 5.3.5 Custom providers and tokens (core) -> 5.3.05-custom-providers.md
+  - 5.3.6 Modules and encapsulation (core) -> 5.3.06-modules-encapsulation.md
+  - 5.3.7 Dynamic modules (core) -> 5.3.07-dynamic-modules.md
+  - 5.3.8 Scopes and circular dependencies (core) -> 5.3.08-scopes-cycles.md
+  - 5.3.9 Lifecycle hooks (core) -> 5.3.09-lifecycle-hooks.md
+  - 5.3.10 The testing module (core) -> 5.3.10-testing-module.md
+  - 5.3.11 Guided lab A: the first modules and providers (guided lab) -> 5.3.11-lab-first-module.md
+  - 5.3.12 Guided lab B: a dynamic module, hooks, scopes and Nest under `startApp` (guided lab) -> 5.3.12-lab-modules-host.md
+  - 5.3.13 Common mistakes and debugging clinic (debugging clinic) -> 5.3.13-common-mistakes.md
+  - 5.3.14 Exercises (exercises) -> 5.3.14-exercises.md
+  - 5.3.15 Interview questions and quiz (interview) -> 5.3.15-interview-quiz.md
+  - 5.3.16 Summary, cheat sheet, further reading and answer key (summary) -> 5.3.16-summary-answer-key.md
 - 5.4 Controllers, DTOs & Validation with Standard Schema
+  - 5.4.1 Why this matters, objectives and prerequisites -> 5.4.01-why-this-matters.md
+  - 5.4.2 Controllers and routes (core) -> 5.4.02-controllers-routes.md
+  - 5.4.3 Parameters and request objects (core) -> 5.4.03-parameters-request.md
+  - 5.4.4 Status codes, headers and return values (core) -> 5.4.04-status-headers-returns.md
+  - 5.4.5 Streaming a response (core) -> 5.4.05-streaming-response.md
+  - 5.4.6 DTOs and the three shapes (core) -> 5.4.06-dtos-three-shapes.md
+  - 5.4.7 Validation with Standard Schema (core) -> 5.4.07-validation-standard-schema.md
+  - 5.4.8 Validation with class-validator and the trade-off (core) -> 5.4.08-class-validator-trade-off.md
+  - 5.4.9 Built-in pipes and the error shape (core) -> 5.4.09-builtin-pipes-error-shape.md
+  - 5.4.10 Serialization on the way out (core) -> 5.4.10-serialization-out.md
+  - 5.4.11 Guided lab A: the orders controller and its DTOs (guided lab) -> 5.4.11-lab-orders-controller.md
+  - 5.4.12 Guided lab B: export, the contract suite and the comparison (guided lab) -> 5.4.12-lab-export-contract.md
+  - 5.4.13 Common mistakes and debugging clinic (debugging clinic) -> 5.4.13-common-mistakes.md
+  - 5.4.14 Exercises (exercises) -> 5.4.14-exercises.md
+  - 5.4.15 Interview questions and quiz (interview) -> 5.4.15-interview-quiz.md
+  - 5.4.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.4.16-summary-answer-key.md
 - 5.5 The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters
+  - 5.5.1 Why this matters, objectives and prerequisites -> 5.5.01-why-this-matters.md
+  - 5.5.2 The request pipeline: six elements and their order (core) -> 5.5.02-pipeline-order.md
+  - 5.5.3 Middleware in Nest (core) -> 5.5.03-middleware.md
+  - 5.5.4 Guards and the execution context (core) -> 5.5.04-guards-execution-context.md
+  - 5.5.5 Metadata, `Reflector` and custom decorators (core) -> 5.5.05-metadata-decorators.md
+  - 5.5.6 The minimum of Observable and RxJS (core) -> 5.5.06-observable-minimum.md
+  - 5.5.7 Interceptors (core) -> 5.5.07-interceptors.md
+  - 5.5.8 Custom pipes (core) -> 5.5.08-custom-pipes.md
+  - 5.5.9 Exception filters (core) -> 5.5.09-exception-filters.md
+  - 5.5.10 Global binding, injection and testing (core) -> 5.5.10-global-binding-testing.md
+  - 5.5.11 Guided lab A: guard, interceptors, pipe and filter (guided lab) -> 5.5.11-lab-guard-filter.md
+  - 5.5.12 Guided lab B: middleware, 405, order and the full suite (guided lab) -> 5.5.12-lab-middleware-suite.md
+  - 5.5.13 Common mistakes and debugging clinic (debugging clinic) -> 5.5.13-common-mistakes.md
+  - 5.5.14 Exercises (exercises) -> 5.5.14-exercises.md
+  - 5.5.15 Interview questions and quiz (interview) -> 5.5.15-interview-quiz.md
+  - 5.5.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.5.16-summary-answer-key.md
 - 5.6 Configuration, Request Context & Multi-Tenancy in NestJS
+  - 5.6.1 Why this matters, objectives and prerequisites -> 5.6.01-why-this-matters.md
+  - 5.6.2 `@nestjs/config`: `forRoot`, `ConfigService` and failing at start (core) -> 5.6.02-config-module.md
+  - 5.6.3 Configuration as a typed provider: `registerAs` (core) -> 5.6.03-register-as.md
+  - 5.6.4 Layers, `expandVariables` and the `process.env` hazard (core) -> 5.6.04-layers-process-env.md
+  - 5.6.5 Request context: the options and `Scope.REQUEST` (core) -> 5.6.05-request-context-options.md
+  - 5.6.6 What `Scope.REQUEST` costs, measured (core) -> 5.6.06-scope-cost-measured.md
+  - 5.6.7 `AsyncLocalStorage` in Nest: the box and where to fill it (core) -> 5.6.07-als-in-nest.md
+  - 5.6.8 Resolving the tenant: guard, middleware and the header that lies (core) -> 5.6.08-resolving-the-tenant.md
+  - 5.6.9 A tenant-aware provider and per-tenant configuration (core) -> 5.6.09-tenant-provider-config.md
+  - 5.6.10 Isolation tests and what they cannot prove (core) -> 5.6.10-isolation-tests.md
+  - 5.6.11 Guided lab A: `ConfigModule` and the tenant layer (guided lab) -> 5.6.11-lab-config-tenant.md
+  - 5.6.12 Guided lab B: the `Scope.REQUEST` variant, the measurement, the mutants (guided lab) -> 5.6.12-lab-scope-measure.md
+  - 5.6.13 Common mistakes and debugging clinic (debugging clinic) -> 5.6.13-common-mistakes.md
+  - 5.6.14 Exercises (exercises) -> 5.6.14-exercises.md
+  - 5.6.15 Interview questions and quiz (interview) -> 5.6.15-interview-quiz.md
+  - 5.6.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.6.16-summary-answer-key.md
 - 5.7 Data Access in NestJS
+  - 5.7.1 Why this matters, objectives and prerequisites -> 5.7.01-why-this-matters.md
+  - 5.7.2 The repository and the port (core) -> 5.7.02-repository-port.md
+  - 5.7.3 Adapters, tokens and `DataModule.register` (core) -> 5.7.03-adapters-tokens.md
+  - 5.7.4 The file adapter (core) -> 5.7.04-file-adapter.md
+  - 5.7.5 A SQL adapter with `node:sqlite` (core) -> 5.7.05-sqlite-adapter.md
+  - 5.7.6 The in-memory fake and the adapter contract suite (core) -> 5.7.06-fake-contract-suite.md
+  - 5.7.7 Mapping rows to domain objects (core) -> 5.7.07-mapping-rows.md
+  - 5.7.8 The transaction boundary and the unit of work (core) -> 5.7.08-unit-of-work.md
+  - 5.7.9 Error mapping from a driver (core) -> 5.7.09-error-mapping.md
+  - 5.7.10 ORMs in Nest, compared (core) -> 5.7.10-orms-compared.md
+  - 5.7.11 Guided lab A: the port, three adapters and the contract suite (guided lab) -> 5.7.11-lab-port-adapters.md
+  - 5.7.12 Guided lab B: the unit of work, the interceptor and the mutants (guided lab) -> 5.7.12-lab-unit-mutants.md
+  - 5.7.13 Common mistakes and debugging clinic (debugging clinic) -> 5.7.13-common-mistakes.md
+  - 5.7.14 Exercises (exercises) -> 5.7.14-exercises.md
+  - 5.7.15 Interview questions and quiz (interview) -> 5.7.15-interview-quiz.md
+  - 5.7.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.7.16-summary-answer-key.md
 - 5.8 Background Jobs, Scheduling & Queues
+  - 5.8.1 Why this matters, objectives and prerequisites -> 5.8.01-why-this-matters.md
+  - 5.8.2 Background jobs and the `JobQueue` port (core) -> 5.8.02-job-queue-port.md
+  - 5.8.3 The in-memory queue: workers, retries, failed jobs, `drain()` (core) -> 5.8.03-memory-queue.md
+  - 5.8.4 What a job inherits: the tenant travels in the job (core) -> 5.8.04-job-context-tenant.md
+  - 5.8.5 Scheduled tasks with `@nestjs/schedule` (core) -> 5.8.05-scheduled-tasks.md
+  - 5.8.6 Many instances: a lease so one runs the tick (core) -> 5.8.06-many-instances-lock.md
+  - 5.8.7 In-process events with `@OnEvent` (core) -> 5.8.07-in-process-events.md
+  - 5.8.8 The asynchronous API: `202`, the job resource, idempotency by key (core) -> 5.8.08-async-api-imports.md
+  - 5.8.9 BullMQ on Redis (examples only) (core) -> 5.8.09-bullmq-redis.md
+  - 5.8.10 Shutting a queue down (core) -> 5.8.10-shutting-down-queue.md
+  - 5.8.11 Guided lab A: the queue, the tenant, the nightly export, the event (guided lab) -> 5.8.11-lab-queue-schedule-events.md
+  - 5.8.12 Guided lab B: the imports API, idempotency, shutdown and the mutants (guided lab) -> 5.8.12-lab-imports-mutants.md
+  - 5.8.13 Common mistakes and debugging clinic (debugging clinic) -> 5.8.13-common-mistakes.md
+  - 5.8.14 Exercises (exercises) -> 5.8.14-exercises.md
+  - 5.8.15 Interview questions and quiz (interview) -> 5.8.15-interview-quiz.md
+  - 5.8.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.8.16-summary-answer-key.md
 - 5.9 Microservices & Transports
+  - 5.9.1 Why this matters, objectives and prerequisites -> 5.9.01-why-this-matters.md
+  - 5.9.2 From a function call to a message: the first service on TCP (core) -> 5.9.02-call-to-message.md
+  - 5.9.3 Message patterns and event patterns: `send` against `emit` (core) -> 5.9.03-message-and-event-patterns.md
+  - 5.9.4 The client: `ClientProxy`, `ClientsModule`, timeouts and retries (core) -> 5.9.04-client-timeouts-retries.md
+  - 5.9.5 Errors across the wire: `RpcException` and the caller (core) -> 5.9.05-errors-across-the-wire.md
+  - 5.9.6 Context across a process: the envelope (core) -> 5.9.06-context-across-processes.md
+  - 5.9.7 Is it alive? Status, ping, close (core) -> 5.9.07-is-it-alive.md
+  - 5.9.8 The hybrid application (core) -> 5.9.08-hybrid-application.md
+  - 5.9.9 Redis and the other transports (core) -> 5.9.09-redis-and-other-transports.md
+  - 5.9.10 Testing a microservice, and when not to split (core) -> 5.9.10-testing-and-when-not-to-split.md
+  - 5.9.11 Guided lab A: the quote service, the envelope and the audit consumer (guided lab) -> 5.9.11-lab-quote-service.md
+  - 5.9.12 Guided lab B: the hybrid app, the failure paths and the mutants (guided lab) -> 5.9.12-lab-hybrid-failures-mutants.md
+  - 5.9.13 Common mistakes and debugging clinic (debugging clinic) -> 5.9.13-common-mistakes.md
+  - 5.9.14 Exercises (exercises) -> 5.9.14-exercises.md
+  - 5.9.15 Interview questions and quiz (interview) -> 5.9.15-interview-quiz.md
+  - 5.9.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.9.16-summary-answer-key.md
 - 5.10 NestJS in Production: Observability, Performance & Upgrades
+  - 5.10.1 Why this matters, objectives and prerequisites -> 5.10.01-why-this-matters.md
+  - 5.10.2 Logging in Nest (Logger, LoggerService, bufferLogs, adapter) (core) -> 5.10.02-logging-in-nest.md
+  - 5.10.3 Health with Terminus (core) -> 5.10.03-health-with-terminus.md
+  - 5.10.4 Shutdown: enableShutdownHooks, app.close(), the coordinator (core) -> 5.10.04-shutdown-in-nest.md
+  - 5.10.5 Express or Fastify adapter, and the filter that breaks (core) -> 5.10.05-express-or-fastify-adapter.md
+  - 5.10.6 What a request costs: the pipeline, measured (core) -> 5.10.06-what-a-request-costs.md
+  - 5.10.7 What starting costs, and one profile (core) -> 5.10.07-startup-cost-and-profiling.md
+  - 5.10.8 Building for production: `tsc`, SWC named, the image (core) -> 5.10.08-building-for-production.md
+  - 5.10.9 Upgrading Nest: 11 to 12, deprecations, the TypeScript pin (core) -> 5.10.09-upgrading-nest.md
+  - 5.10.10 Express, Nest, Fastify or Hono (core) -> 5.10.10-choosing-a-framework.md
+  - 5.10.11 Guided lab A: the logger, the health route and one owner of the signal (guided lab) -> 5.10.11-lab-production-wiring.md
+  - 5.10.12 Guided lab B: adapters, the image and the upgrade checklist (guided lab) -> 5.10.12-lab-adapters-build-upgrade.md
+  - 5.10.13 Common mistakes and debugging clinic (debugging clinic) -> 5.10.13-common-mistakes.md
+  - 5.10.14 Exercises (exercises) -> 5.10.14-exercises.md
+  - 5.10.15 Interview questions and quiz (interview) -> 5.10.15-interview-quiz.md
+  - 5.10.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.10.16-summary-answer-key.md
 
 ## Part 06 — Databases, Caching & Data Modeling (book/06-databases-caching/)
 

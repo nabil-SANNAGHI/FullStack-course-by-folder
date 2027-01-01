@@ -1,0 +1,229 @@
+g1	skipped	type position: no runtime effect	examples/5.7/solutions/ex-delete/delete.mts	17	relational	<	<=
+g2	skipped	type position: no runtime effect	examples/5.7/solutions/ex-delete/delete.mts	17	relational	>	>=
+g3	typed	ex-delete, exit 0	examples/5.7/solutions/ex-delete/delete.mts	28	statement deleted	tenant: TenantSource;	
+g4	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	30	relational	<	<=
+g5	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	30	relational	<	<=
+g6	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	30	relational	>	>=
+g7	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	30	relational	>	>=
+g8	survived	ex-delete, exit 0	examples/5.7/solutions/ex-delete/delete.mts	31	number	0	1
+g9	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	32	relational	<	<=
+g10	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	32	relational	>	>=
+g11	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	35	condition	orders === undefined	false
+g12	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	35	condition	orders === undefined	true
+g13	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	35	equality	===	!==
+g14	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	38	relational	<	<=
+g15	skipped	does not parse	examples/5.7/solutions/ex-delete/delete.mts	38	relational	>	>=
+g16	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	42	condition	known === undefined	false
+g17	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	42	condition	known === undefined	true
+g18	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	42	equality	===	!==
+g19	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	43	statement deleted	orders.set(order.ref, { position: ++next, order });	
+g20	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	45	statement deleted	known.order = order;	
+g21	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	50	optional chain	?.	.
+g22	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	54	relational	>	>=
+g23	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	55	number	0	1
+g24	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	57	relational	<	<=
+g25	typed	ex-delete, exit 0	examples/5.7/solutions/ex-delete/delete.mts	67	statement deleted	db: DatabaseSync;	
+g26	typed	ex-delete, exit 0	examples/5.7/solutions/ex-delete/delete.mts	68	statement deleted	tenant: TenantSource;	
+g27	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	80	condition	head === undefined	false
+g28	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	80	condition	head === undefined	true
+g29	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	80	equality	===	!==
+g30	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	80	boolean	false	true
+g31	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	82	statement deleted	db.exec("BEGIN");	
+g32	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	84	statement deleted	dropLines.run(seq);	
+g33	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	85	statement deleted	dropOrder.run(seq);	
+g34	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	86	statement deleted	db.exec("COMMIT");	
+g35	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	88	condition	db.isTransaction	false
+g36	survived	ex-delete, exit 0	examples/5.7/solutions/ex-delete/delete.mts	88	condition	db.isTransaction	true
+g37	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	91	boolean	true	false
+g38	skipped	does not parse	examples/5.7/solutions/ex-latency/latency.mts	13	relational	<	<=
+g39	skipped	does not parse	examples/5.7/solutions/ex-latency/latency.mts	13	relational	>	>=
+g40	skipped	does not parse	examples/5.7/solutions/ex-latency/latency.mts	13	relational	<	<=
+g41	skipped	does not parse	examples/5.7/solutions/ex-latency/latency.mts	13	relational	>	>=
+g42	skipped	does not parse	examples/5.7/solutions/ex-latency/latency.mts	13	relational	<	<=
+g43	skipped	does not parse	examples/5.7/solutions/ex-latency/latency.mts	13	relational	>	>=
+g44	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	14	statement deleted	await sleep(ms);	
+g45	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	14	await	await 	
+g46	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	25	statement deleted	await sleep(ms);	
+g47	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	25	await	await 	
+g48	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	26	statement deleted	yield* source;	
+g49	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	9	number	1	0
+g50	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	9	number	1	2
+g51	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	12	relational	<	<=
+g52	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	12	relational	>	>=
+g53	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	15	relational	<	<=
+g54	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	15	relational	>	>=
+g55	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	15	relational	<	<=
+g56	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	15	relational	>	>=
+g57	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	15	relational	<	<=
+g58	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	15	relational	>	>=
+g59	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	16	statement deleted	current = id;	
+g60	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	18	await	await 	
+g61	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	20	statement deleted	current = "";	
+g62	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	23	relational	<	<=
+g63	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	23	relational	>	>=
+g64	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	24	await	await 	
+g65	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	24	number	0	1
+g66	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	24	number	10	11
+g67	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	24	number	10	9
+g68	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	25	relational	<	<=
+g69	skipped	does not parse	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	25	relational	>	>=
+g70	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	28	statement deleted	found.push((JSON.parse(text) as SupplierOrder).ref);	
+g71	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	32	statement deleted	await as("t-a", () => repo.put(one("PO-1")));	
+g72	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	32	await	await 	
+g73	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	33	statement deleted	await as("t-ab", () => repo.put(one("PO-2")));	
+g74	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	33	await	await 	
+g75	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	35	condition	(await as("t-b", () => repo.get("PO-1"))) !== undefined	false
+g76	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	35	condition	(await as("t-b", () => repo.get("PO-1"))) !== undefined	true
+g77	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	35	await	await 	
+g78	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	35	equality	!==	===
+g79	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	35	boolean	false	true
+g80	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	36	condition	(await refs("t-b")).length !== 0	false
+g81	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	36	condition	(await refs("t-b")).length !== 0	true
+g82	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	36	await	await 	
+g83	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	36	equality	!==	===
+g84	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	36	number	0	1
+g85	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	36	boolean	false	true
+g86	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	37	condition	(await exported("t-b")).length !== 0	false
+g87	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	37	condition	(await exported("t-b")).length !== 0	true
+g88	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	37	await	await 	
+g89	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	37	equality	!==	===
+g90	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	37	number	0	1
+g91	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	37	boolean	false	true
+g92	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	39	await	await 	
+g93	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	39	equality	===	!==
+g94	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	40	logical	&&	||
+g95	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	40	await	await 	
+g96	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	40	equality	===	!==
+g97	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	20	number	1	0
+g98	survived	ex-after-commit, exit 0	examples/5.7/solutions/ex-after-commit/receive.mts	20	number	1	2
+g99	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	21	number	0	1
+g100	typed	ex-after-commit, exit 0	examples/5.7/solutions/ex-after-commit/receive.mts	25	statement deleted	readonly repository: OrderRepository;	
+g101	typed	ex-after-commit, exit 0	examples/5.7/solutions/ex-after-commit/receive.mts	26	statement deleted	readonly transactions: TransactionManager;	
+g102	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	32	statement deleted	this.repository = repository;	
+g103	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	33	statement deleted	this.transactions = transactions;	
+g104	skipped	does not parse	examples/5.7/solutions/ex-after-commit/receive.mts	40	relational	<	<=
+g105	skipped	does not parse	examples/5.7/solutions/ex-after-commit/receive.mts	40	relational	>	>=
+g106	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	41	statement deleted	await this.repository.put(one("R-1", mug));	
+g107	survived	ex-after-commit, exit 0	examples/5.7/solutions/ex-after-commit/receive.mts	41	await	await 	
+g108	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	42	statement deleted	await this.repository.put(one("R-2", bad === undefined ? mug : none));	
+g109	survived	ex-after-commit, exit 0	examples/5.7/solutions/ex-after-commit/receive.mts	42	await	await 	
+g110	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	42	equality	===	!==
+g111	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	43	statement deleted	this.transactions.afterCommit(() => emit("received 2"));	
+g112	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	44	number	2	1
+g113	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	44	number	2	3
+g114	typed	ex-break, exit 0	examples/5.7/solutions/ex-break/break.mts	14	statement deleted	readonly adapter: OrderRepository;	
+g115	typed	ex-break, exit 0	examples/5.7/solutions/ex-break/break.mts	15	statement deleted	readonly current: CurrentUnit;	
+g116	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	18	statement deleted	this.adapter = adapter;	
+g117	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	19	statement deleted	this.current = current;	
+g118	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	22	relational	<	<=
+g119	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	22	relational	>	>=
+g120	typed	ex-break, exit 0	examples/5.7/solutions/ex-break/break.mts	23	optional chain	?.	.
+g121	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	26	relational	<	<=
+g122	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	26	relational	>	>=
+g123	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	30	relational	<	<=
+g124	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	30	relational	>	>=
+g125	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	32	condition	unit === undefined	false
+g126	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	32	condition	unit === undefined	true
+g127	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	32	equality	===	!==
+g128	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	37	relational	<	<=
+g129	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	37	relational	>	>=
+g130	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	41	relational	<	<=
+g131	skipped	does not parse	examples/5.7/solutions/ex-break/break.mts	41	relational	>	>=
+m1	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	43	position	orders.set(order.ref, { position: ++next, order });	orders.set(order.ref, { position: orders.size + 1, order });
+m2	survived	ex-delete, exit 0	examples/5.7/solutions/ex-delete/delete.mts	31	position	let next = 0;	let next = 1;
+m3	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	43	position	position: ++next,	position: next++,
+m4	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	43	position	position: ++next,	position: 1,
+m5	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	60	result	delete: async (ref) => mine().delete(ref),	delete: async (ref) => (mine().delete(ref), true),
+m6	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	60	result	delete: async (ref) => mine().delete(ref),	delete: async (ref) => (mine().delete(ref), false),
+m7	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	60	tenant	delete: async (ref) => mine().delete(ref),	delete: async (ref) => [...byTenant.values()].some((o) => o.delete(ref)),
+m8	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	84	sql	dropLines.run(seq);	(deleted)
+m9	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	85	sql	dropOrder.run(seq);	(deleted)
+m10	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	72	sql	WHERE tenant = ? AND ref = ?");	WHERE ref = ?");
+m11	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	72	sql	WHERE tenant = ? AND ref = ?");	WHERE tenant LIKE ? || '%' AND ref = ?");
+m12	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	73	sql	DELETE FROM order_lines WHERE order_seq = ?	DELETE FROM order_lines WHERE line_no = ?
+m13	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	74	sql	DELETE FROM orders WHERE seq = ?	DELETE FROM orders WHERE ref = ?
+m14	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	82	unit	db.exec("BEGIN");	(deleted)
+m15	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	88	unit	if (db.isTransaction) db.exec("ROLLBACK");	(deleted)
+m16	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	88	unit	if (db.isTransaction) db.exec("ROLLBACK");         throw error;	throw error;
+m17	survived	ex-delete, exit 0	examples/5.7/solutions/ex-delete/delete.mts	82	unit	db.exec("BEGIN");	db.exec("BEGIN IMMEDIATE");
+m18	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	86	unit	db.exec("COMMIT");	db.exec("ROLLBACK");
+m19	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	78	tenant	const id = tenant();       const head = found.get(id, ref);	const head = found.get("t-a", ref);
+m20	killed	ex-delete, exit 1	examples/5.7/solutions/ex-delete/delete.mts	71	reuse	const adapter = createSqliteAdapter(options); // creates the tables first	(deleted)
+m21	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	14	wait	await sleep(ms);     return call();	return call();
+m22	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	14	wait	await sleep(ms);     return call();	await sleep(1);     return call();
+m23	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	25	wait	await sleep(ms);         yield* source;	yield* source;
+m24	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	25	wait	await sleep(ms);         yield* source;	await sleep(1);         yield* source;
+m25	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	14	once	await sleep(ms);     return call();	await sleep(ms);     await call();     return call();
+m26	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	19	forward	put: (order) => slow(() => inner.put(order)),	put: (order) => slow(() => inner.putAll([order])),
+m27	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	20	forward	putAll: (orders) => slow(() => inner.putAll(orders)),	putAll: (orders) => slow(async () => { for (const o of orders) await inner.put(o); }),
+m28	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	21	forward	slow(() => inner.list(afterPosition, limit))	slow(() => inner.list(limit, afterPosition))
+m29	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	18	forward	slow(() => inner.get(ref))	slow(() => inner.get(ref.toUpperCase()))
+m30	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	21	forward	slow(() => inner.list(afterPosition, limit))	slow(() => inner.list(afterPosition, limit + 1))
+m31	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	23	lazy	const source = inner.exportLines(); // read now: the tenant is known now	(deleted)
+m32	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	24	stream	return Readable.from(async function* () {         await sleep(ms);         yield* source;       }());	return source;
+m33	survived	ex-latency, exit 0	examples/5.7/solutions/ex-latency/latency.mts	26	stream	yield* source;	for await (const chunk of source) yield chunk;
+m34	killed	ex-latency, exit 1	examples/5.7/solutions/ex-latency/latency.mts	26	stream	yield* source;	yield* [...(await Array.fromAsync(source))].slice(0, 1);
+m35	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	CHECK (currency GLOB '[A-Z][A-Z][A-Z]')	CHECK (currency GLOB '[A-Z][A-Z]')
+m36	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	CHECK (currency GLOB '[A-Z][A-Z][A-Z]')	CHECK (currency GLOB '[A-Z][A-Z][A-Z]*')
+m37	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	CHECK (currency GLOB '[A-Z][A-Z][A-Z]')	CHECK (currency GLOB '[A-Za-z][A-Za-z][A-Za-z]')
+m38	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	CHECK (currency GLOB '[A-Z][A-Z][A-Z]')	CHECK (length(currency) = 3)
+m39	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	CHECK (currency GLOB '[A-Z][A-Z][A-Z]')	CHECK (length(currency) >= 3)
+m40	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	CHECK (currency GLOB '[A-Z][A-Z][A-Z]')	CHECK (currency <> '')
+m41	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	currency TEXT NOT NULL CHECK (currency GLOB '[A-Z][A-Z][A-Z]'),	currency TEXT NOT NULL,
+m42	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	15	check	currency TEXT NOT NULL CHECK (currency GLOB '[A-Z][A-Z][A-Z]'),	currency TEXT CHECK (currency GLOB '[A-Z][A-Z][A-Z]'),
+m43	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	13	schema	CHECK (length(ref) BETWEEN 1 AND 64)	CHECK (length(ref) BETWEEN 1 AND 65)
+m44	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	13	schema	CHECK (length(ref) BETWEEN 1 AND 64)	CHECK (length(ref) BETWEEN 0 AND 64)
+m45	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	13	schema	ref TEXT NOT NULL CHECK (length(ref) BETWEEN 1 AND 64),	ref TEXT NOT NULL,
+m46	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	16	schema	UNIQUE (tenant, ref)	UNIQUE (ref)
+m47	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	16	schema	UNIQUE (tenant, ref)	UNIQUE (tenant, ref, currency)
+m48	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	12	schema	tenant TEXT NOT NULL,	tenant TEXT,
+m49	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	14	schema	supplier_tenant TEXT NOT NULL,	supplier_tenant TEXT,
+m50	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	16	schema	UNIQUE (tenant, ref)   ) STRICT;	UNIQUE (tenant, ref)   );
+m51	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	19	schema	order_seq INTEGER NOT NULL REFERENCES orders (seq),	order_seq INTEGER NOT NULL,
+m52	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	24	schema	PRIMARY KEY (order_seq, line_no)   ) STRICT;	PRIMARY KEY (order_seq, line_no)   );
+m53	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	24	schema	PRIMARY KEY (order_seq, line_no)	PRIMARY KEY (order_seq)
+m54	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	11	schema	seq INTEGER PRIMARY KEY AUTOINCREMENT,	seq INTEGER PRIMARY KEY,
+m55	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	28	map	guarded(() => db.prepare(`INSERT INTO orders     (tenant, ref, supplier_tenant, currency) VALUES ('t-a', 'PO-1', 't1', ?)`)     .run(currency));	db.prepare(`INSERT INTO orders     (tenant, ref, supplier_tenant, currency) VALUES ('t-a', 'PO-1', 't1', ?)`)     .run(currency);
+m56	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	29	map	(tenant, ref, supplier_tenant, currency) VALUES ('t-a', 'PO-1', 't1', ?)`)     .run(currency));	(tenant, ref, supplier_tenant, currency) VALUES ('t-a', 'PO-1', 't1', ?)`)     .run(currency.trim()));
+m57	killed	ex-currency, exit 1	examples/5.7/solutions/ex-currency/currency.mts	29	map	VALUES ('t-a', 'PO-1', 't1', ?)	VALUES ('t-a', 'PO-1', 't1', upper(?))
+m58	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	35	test	if ((await as("t-b", () => repo.get("PO-1"))) !== undefined) return false;	(deleted)
+m59	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	36	test	if ((await refs("t-b")).length !== 0) return false;	(deleted)
+m60	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	37	test	if ((await exported("t-b")).length !== 0) return false;	(deleted)
+m61	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	33	test	await as("t-ab", () => repo.put(one("PO-2")));	(deleted)
+m62	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	33	test	await as("t-ab", () => repo.put(one("PO-2")));	await as("t-x", () => repo.put(one("PO-2")));
+m63	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	32	test	await as("t-a", () => repo.put(one("PO-1")));	await as("t-ab", () => repo.put(one("PO-1")));
+m64	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	39	test	return (await refs("t-a")).join() === "PO-1"     && (await exported("t-a")).join() === "PO-1";	return (await refs("t-a")).length === 1     && (await exported("t-a")).join() === "PO-1";
+m65	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	39	test	return (await refs("t-a")).join() === "PO-1"     && (await exported("t-a")).join() === "PO-1";	return (await exported("t-a")).join() === "PO-1";
+m66	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	39	test	return (await refs("t-a")).join() === "PO-1"     && (await exported("t-a")).join() === "PO-1";	return (await refs("t-a")).join() === "PO-1";
+m67	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	39	test	return (await refs("t-a")).join() === "PO-1"     && (await exported("t-a")).join() === "PO-1";	return true;
+m68	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	24	test	repo.list(0, 10)	repo.list(0, 1)
+m69	killed	ex-tenant-test, exit 1	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	23	test	const refs = async (id: string): Promise<string[]> =>     (await as(id, () => repo.list(0, 10))).items.map((e) => e.order.ref);	const refs = async (id: string): Promise<string[]> =>     (await as(id, () => repo.list(0, 10))).items.map((e) => e.order.ref).slice(0, 1);
+m70	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	20	test	current = "";	(deleted)
+m71	survived	ex-tenant-test, exit 0	examples/5.7/solutions/ex-tenant-test/tenant-test.mts	14	given	const repo = make(() => current);	const repo = make(() => current || "t-a");
+m72	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	43	event	this.transactions.afterCommit(() => emit("received 2"));	emit("received 2");
+m73	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	43	event	this.transactions.afterCommit(() => emit("received 2"));	(deleted)
+m74	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	43	event	emit("received 2")	emit("received 3")
+m75	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	43	event	this.transactions.afterCommit(() => emit("received 2"));	this.transactions.afterCommit(() => emit("received 2"));     this.transactions.afterCommit(() => emit("received 2"));
+m76	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	43	event	this.transactions.afterCommit(() => emit("received 2"));	setTimeout(() => emit("received 2"), 0);
+m77	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	38	unit	@Transactional()	(deleted)
+m78	typed	ex-after-commit, exit 0	examples/5.7/solutions/ex-after-commit/receive.mts	39	route	@HttpCode(HttpStatus.CREATED)	(deleted)
+m79	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	23	route	@Controller("receipts")	@Controller("receipt")
+m80	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	37	route	@Post()	@Get()
+m81	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	39	route	@HttpCode(HttpStatus.CREATED)	@HttpCode(HttpStatus.OK)
+m82	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	44	route	return { received: 2 };	return { received: 3 };
+m83	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	42	orders	await this.repository.put(one("R-2",	await this.repository.put(one("R-1",
+m84	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	41	orders	await this.repository.put(one("R-1", mug));	(deleted)
+m85	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	21	orders	const none = [{ sku: "MUG", quantity: 0,	const none = [{ sku: "MUG", quantity: 1,
+m86	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	42	orders	bad === undefined ? mug : none	bad === "1" ? mug : none
+m87	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	42	orders	bad === undefined ? mug : none	mug
+m88	killed	ex-after-commit, exit 1	examples/5.7/solutions/ex-after-commit/receive.mts	42	orders	bad === undefined ? mug : none	none
+m89	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	33	restored	// the line `if (!unit.open) throw new UnitEndedError();` was here	if (!unit.open) throw new UnitEndedError();
+m90	survived	ex-break, exit 0	examples/5.7/solutions/ex-break/break.mts	33	silent drop	// the line `if (!unit.open) throw new UnitEndedError();` was here	if (!unit.open) return;
+m91	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	23	second break	return this.current.get()?.writes.get(ref) ?? this.adapter.get(ref);	return this.adapter.get(ref);
+m92	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	32	second break	if (unit === undefined) return this.adapter.putAll(orders);	(deleted)
+m93	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	34	second break	for (const order of orders) unit.writes.set(order.ref, order);	for (const order of orders) void order;
+m94	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	34	second break	for (const order of orders) unit.writes.set(order.ref, order);	for (const order of orders) unit.writes.set(order.ref, order);     await this.adapter.putAll(orders);
+m95	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	34	second break	unit.writes.set(order.ref, order)	unit.writes.set("x", order)
+m96	survived	ex-break, exit 0	examples/5.7/solutions/ex-break/break.mts	38	unused path	return this.adapter.list(afterPosition, limit);	return Promise.resolve({ items: [], more: false });
+m97	survived	ex-break, exit 0	examples/5.7/solutions/ex-break/break.mts	42	unused path	return this.adapter.exportLines();	return this.adapter.exportLines().take(0);
+m98	killed	ex-break, exit 1	examples/5.7/solutions/ex-break/break.mts	46	suite	export function broken(adapter: OrderRepository, current: CurrentUnit): OrderRepository {   return new CopyOfUnitRepository(adapter, current);	export function broken(adapter: OrderRepository, current: CurrentUnit): OrderRepository {   return adapter;

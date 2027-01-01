@@ -1,0 +1,10 @@
+$ node examples/5.2/real-vs-fake.mts
+POST /orders     same
+  201 {"ref":"PO-1","qty":2}
+POST /orders     same
+  400 {"error":{"code":"INVALID_INPUT","message":"qty above 100"}}
+GET /orders/PO-1 same
+  200 {"ref":"PO-1","qty":2}
+GET /orders/PO-2 same
+  404 {"error":{"code":"NOT_FOUND"}}
+identical answers: 4 of 4

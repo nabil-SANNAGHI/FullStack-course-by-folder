@@ -1,0 +1,40 @@
+$ cd acme-orders && npm test | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 669
+ℹ pass 669
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 320
+ℹ pass 320
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && npm run typecheck; echo $?
+0
+$ cd acme-orders && node --test server/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+$ cd acme-orders && node --test api-express/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 76
+ℹ pass 76
+ℹ fail 0
+$ git diff --stat dbc0db5 -- acme-orders
+ acme-orders/README.md                              |   9 +-
+ acme-orders/api-nest/bin/serve-nest.mts            |   3 +-
+ acme-orders/api-nest/src/app.module.mts            |   9 +-
+ acme-orders/api-nest/src/core/core.module.mts      |   4 +-
+ acme-orders/api-nest/src/nest-host.mts             |  20 ++-
+ .../observability/health-details.controller.mts    |  41 ++++++
+ .../api-nest/src/observability/nest-logger.mts     |  95 ++++++++++++++
+ .../src/observability/observability.module.mts     |  31 +++++
+ .../src/observability/readiness.indicator.mts      |  34 +++++
+ .../api-nest/src/startup/startup-log.service.mts   |   3 +-
+ acme-orders/api-nest/src/tokens.mts                |   3 +
+ acme-orders/api-nest/test/health-details.test.mts  |  77 +++++++++++
+ acme-orders/api-nest/test/hosted-helpers.mts       |  39 ++++++
+ acme-orders/api-nest/test/nest-boot-log.test.mts   |  29 +++++
+ acme-orders/api-nest/test/nest-logger.test.mts     | 145 +++++++++++++++++++++
+ acme-orders/api-nest/test/serve-nest.test.mts      |  12 ++
+ acme-orders/api-nest/test/shutdown-owner.test.mts  |  61 +++++++++
+ acme-orders/package-lock.json                      |  74 +++++++++++
+ acme-orders/package.json                           |   1 +
+ 19 files changed, 680 insertions(+), 10 deletions(-)

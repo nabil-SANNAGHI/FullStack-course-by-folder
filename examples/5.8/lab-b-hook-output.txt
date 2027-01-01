@@ -1,0 +1,15 @@
+$ sed -i 's/async onModuleDestroy()/async beforeApplicationShutdown()/' \
+    api-nest/src/jobs/jobs.module.mts
+changed lines: 1
+$ npx tsc -p api-nest --noEmit | grep -c 'error TS'
+5
+$ npm run build:nest && node --test \
+    api-nest/dist/api-nest/test/jobs-shutdown.test.mjs
+build exit: 0
+✖ app.close() waits for a running import: it succeeds against an open database
+✖ the closer is harmless twice: with no lock file, and with a handle closed
+ℹ tests 4
+ℹ pass 2
+ℹ fail 2
+ℹ skipped 0
+the live module is unchanged: yes

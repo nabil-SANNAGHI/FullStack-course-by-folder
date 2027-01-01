@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.4/bad-input.mts
+wrong type -> 201 {"ref":"A-1","qty":"many","type":"string"}
+bad json   -> 400 Expected property name or '}' in JSON at position 1 (line 1 column 2)
+bad escape -> 400 Failed to decode param '%E0%A4%A'
+design:paramtypes of make: String, Object

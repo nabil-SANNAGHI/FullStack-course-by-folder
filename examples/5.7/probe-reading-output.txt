@@ -1,0 +1,8 @@
+$ bash examples/5.7/probe-reading.sh
+200 https://nodejs.org/api/sqlite.html
+200 https://raw.githubusercontent.com/nodejs/node/main/doc/api/sqlite.md
+000 https://sqlite.org/rescode.html
+000 https://docs.nestjs.com/techniques/database
+000 https://docs.nestjs.com/fundamentals/custom-providers
+000 https://martinfowler.com/eaaCatalog/repository.html
+000 https://martinfowler.com/eaaCatalog/unitOfWork.html

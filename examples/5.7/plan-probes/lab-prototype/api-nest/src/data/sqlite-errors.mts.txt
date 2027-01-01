@@ -1,0 +1,37 @@
+// file: acme-orders/api-nest/src/data/sqlite-errors.mts
+// A driver's error never leaves the adapter. A broken storage rule is the caller's
+// INVALID_INPUT; anything else is SAVE_FAILED with the driver's error kept as `cause`
+// (the log keeps it, the client never sees it). The message the client may see is fixed
+// text: the driver's own names tables and columns.
+import { AppError } from "acme-orders";
+
+interface SqliteLike {
+  readonly code?: unknown;
+  readonly errcode?: unknown;
+}
+
+// SQLite's primary result code of a constraint failure is 19; the extended codes
+// (275 CHECK, 1299 NOT NULL, 1555 PRIMARY KEY, 2067 UNIQUE, 787 FOREIGN KEY, 3091
+// STRICT type) keep it in the low byte.
+function isConstraint(error: SqliteLike): boolean {
+  return typeof error.errcode === "number" && (error.errcode & 0xff) === 19;
+}
+
+export function toDataError(error: unknown): unknown {
+  if (error instanceof AppError) return error;
+  if (error instanceof Error && (error as SqliteLike).code === "ERR_SQLITE_ERROR") {
+    return isConstraint(error as SqliteLike)
+      ? new AppError("INVALID_INPUT", "the order breaks a storage rule", { cause: error })
+      : new AppError("SAVE_FAILED", "the order store failed", { cause: error });
+  }
+  return new AppError("SAVE_FAILED", "the order store failed", { cause: error });
+}
+
+// Runs a driver call and translates what it throws.
+export function guarded<T>(fn: () => T): T {
+  try {
+    return fn();
+  } catch (error) {
+    throw toDataError(error);
+  }
+}

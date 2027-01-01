@@ -1,0 +1,40 @@
+import "reflect-metadata";
+import { Controller, Get, Injectable, Module } from "@nestjs/common";
+import type {
+  BeforeApplicationShutdown, OnApplicationBootstrap, OnApplicationShutdown,
+  OnModuleDestroy, OnModuleInit,
+} from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import type { INestApplication } from "@nestjs/common";
+import type { Server } from "node:http";
+import type { OrderServerOptions } from "../../server/src/http/http-server.mts";
+
+export const events: string[] = [];
+
+@Injectable()
+class Hooks implements OnModuleInit, OnApplicationBootstrap, OnModuleDestroy,
+  BeforeApplicationShutdown, OnApplicationShutdown {
+  onModuleInit() { events.push("onModuleInit"); }
+  onApplicationBootstrap() { events.push("onApplicationBootstrap"); }
+  onModuleDestroy() { events.push("onModuleDestroy"); }
+  beforeApplicationShutdown(signal?: string) { events.push(`beforeApplicationShutdown ${signal}`); }
+  onApplicationShutdown(signal?: string) { events.push(`onApplicationShutdown ${signal}`); }
+}
+
+@Controller("health")
+class H { @Get() get() { return { status: "ok" }; } }
+
+@Module({ controllers: [H], providers: [Hooks] })
+class SeamModule {}
+
+export let nestApp: INestApplication | undefined;
+
+export async function createSeamServer(o: OrderServerOptions): Promise<Server> {
+  nestApp = await NestFactory.create(SeamModule, { logger: false });
+  await nestApp.init();
+  const server = nestApp.getHttpAdapter().getHttpServer() as Server;
+  if (o.headersTimeout !== undefined) server.headersTimeout = o.headersTimeout;
+  if (o.requestTimeout !== undefined) server.requestTimeout = o.requestTimeout;
+  if (o.keepAliveTimeout !== undefined) server.keepAliveTimeout = o.keepAliveTimeout;
+  return server;
+}

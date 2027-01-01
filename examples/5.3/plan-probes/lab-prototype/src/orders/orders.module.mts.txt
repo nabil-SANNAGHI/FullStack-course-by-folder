@@ -1,0 +1,6 @@
+import { Module } from "@nestjs/common";
+import { StoreModule } from "../store/store.module.mts";
+import { OrdersService } from "./orders.service.mts";
+
+@Module({ imports: [StoreModule], providers: [OrdersService], exports: [OrdersService] })
+export class OrdersModule {}

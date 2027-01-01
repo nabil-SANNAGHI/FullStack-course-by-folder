@@ -1,0 +1,7 @@
+$ grep -n "TCP_DEFAULT" constants.js
+2:export const TCP_DEFAULT_PORT = 3000;
+3:export const TCP_DEFAULT_HOST = 'localhost';
+$ grep -n "delimiter = " helpers/json-socket.js
+46:    delimiter = '#';
+$ grep -n "length + this.delimiter" helpers/json-socket.js
+564:        const data = length + this.delimiter + messageData;

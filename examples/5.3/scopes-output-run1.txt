@@ -1,0 +1,7 @@
+$ node scripts/run-nest-example.mjs examples/5.3/scopes.mts
+DEFAULT: boot        shared 1, controller 1
+DEFAULT: 3 requests  shared 1, controller 1
+REQUEST: boot        perRequest 0, consumer 0, controller 0
+REQUEST: 3 requests  perRequest 3, consumer 3, controller 3
+TRANSIENT: boot      transient 2
+consumers share the helper: false

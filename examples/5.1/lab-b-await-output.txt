@@ -1,0 +1,3 @@
+$ bash examples/5.1/lab-b-await-check.sh
+serve-express.mts: exit 1, "origin":"unhandledRejection"
+mutant-await.mts: exit 1, "origin":"unhandledRejection"

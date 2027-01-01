@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.6/als-in-nest.mts
+interceptor run: /t        200 handler=acme
+interceptor run: /t/boom   500 filter=-
+middleware+guard: /t        200 handler=acme
+middleware+guard: /t/boom   500 filter=acme
+middleware+guard: /nowhere  500 filter=-
+second resolve: already resolved as acme
+60 requests, 2 tenants: box 60 of 60
+  singleton field fewer than 60

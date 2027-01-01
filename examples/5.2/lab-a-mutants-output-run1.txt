@@ -1,0 +1,130 @@
+$ bash examples/5.2/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 84 ℹ fail 0  processes left: 0, folders left: 0
+generated 259: skipped 42 (24 does not parse, 18 type position: no runtime effect)
+run 217: killed by the shared suite 145, killed only by a later stage 42 (unit or
+    other tests), hung 10, survived 20
+runs that left a process behind (killed by pid): 0
+by class (run: killed + hung / survived):
+  .all removed       1    1 / 0
+  adapter            1    1 / 0
+  allow              2    2 / 0
+  arity              1    1 / 0
+  await              7    5 / 2
+  boolean            7    6 / 1
+  child              1    1 / 0
+  code               9    9 / 0
+  condition          28   26 / 2
+  connection         1    1 / 0
+  cursor             4    3 / 1
+  declared length    1    1 / 0
+  default            1    1 / 0
+  equality           16   16 / 0
+  export             1    1 / 0
+  fallback           1    1 / 0
+  header             1    1 / 0
+  headers sent       1    1 / 0
+  joiner             1    1 / 0
+  layer order        3    2 / 1
+  layer removed      4    4 / 0
+  location           1    1 / 0
+  logger             1    0 / 1
+  logical            6    5 / 1
+  mapping            2    2 / 0
+  message            4    4 / 0
+  negation           4    4 / 0
+  next               1    1 / 0
+  number             48   43 / 5
+  optional chain     3    3 / 0
+  order              2    2 / 0
+  page               2    2 / 0
+  passthrough        1    0 / 1
+  path               1    1 / 0
+  position           2    2 / 0
+  regex              4    2 / 2
+  relational         4    4 / 0
+  replace            3    3 / 0
+  route              1    1 / 0
+  scenario           3    3 / 0
+  statement deleted  28   25 / 3
+  status             1    1 / 0
+  transform          1    1 / 0
+  type               2    2 / 0
+by file:
+  app.mts                  12   10 / 2
+  body.mts                 3    3 / 0
+  declared-length.mts      8    8 / 0
+  error-handler.mts        10   10 / 0
+  http-server.mts          2    2 / 0
+  issues.mts               4    4 / 0
+  known-errors.mts         42   40 / 2
+  router.mts               67   62 / 5
+  schemas.mts              25   20 / 5
+  store-fixture.mts        17   12 / 5
+  validate.mts             27   26 / 1
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 10; 137 would
+    mean the -k kill was needed
+survivors (20), grouped by reason (count, reason, then file:line, class, change):
+  1x observable but untested: the mutant lets `undefined` reach the destructuring; no
+      test passes `undefined` to the layer, and Express never gives it a falsy error
+      (Section 5.2.2)
+    - known-errors.mts:8 logical: || => &&
+  1x equivalent: the field declaration only types `where`; the constructor assigns it
+      on its next line
+    - validate.mts:28 statement deleted: readonly where: Where; => (deleted)
+  1x equivalent while decodeCursor throws only CursorError (every throw in cursor.mts
+      is one); the rethrow is defensive
+    - schemas.mts:15 condition: !(error instanceof CursorError) => false
+  2x observable but untested: an empty `limit` then passes the regex and fails min(1):
+      the status and code stay 400, the message becomes `Too small`; a test of `?limit=`
+      that reads the message kills it
+    - schemas.mts:22 number: 1 => 0
+    - schemas.mts:22 regex: /^\d{1,3}$/ => /^\d{0,3}$/
+  2x observable but untested: a four-digit `limit` then passes the regex and fails
+      max(100): the status and code stay 400, the message becomes `Too big`; a test of
+      `?limit=1000` that reads the message kills it
+    - schemas.mts:22 number: 3 => 4
+    - schemas.mts:22 regex: /^\d{1,3}$/ => /^\d{1,4}$/
+  1x observable but untested: needs an export holding a line that is not a valid
+      order; the store refuses to open on such a log and validates every put, so no case
+      has one
+    - router.mts:45 condition: !parsed.ok => false
+  1x observable but untested: the cursors the server issues page alike, but a
+      hand-built cursor such as `{ createdAtMs: 1, id: "PO-1" }` selects other orders
+      (read from the code, not run); a cursor is an input, and no test sends one
+    - router.mts:47 number: 1 => 2
+  2x the default bodyLimit, used when the options carry none: no test sends a body
+      near 1 MiB (the same two survivors as Section 5.1.11)
+    - router.mts:60 number: 1_048_576 => 1048575
+    - router.mts:60 number: 1_048_576 => 1048577
+  2x a missed await on closing a file handle nothing reads again: the later rm still
+      works, so nothing fails
+    - store-fixture.mts:45 statement deleted: await real.close(); => (deleted)
+    - store-fixture.mts:45 await: await  => (deleted)
+  1x a folder that is not removed: the suite does not look for leftover folders (the
+      probe's TMPDIR listing counts them)
+    - store-fixture.mts:46 statement deleted: await rm(dir, { recursive: true,
+        force: true }); => (deleted)
+  1x a folder that is not removed before the case ends: the suite does not look for
+      leftover folders (the probe's TMPDIR listing counts them)
+    - store-fixture.mts:46 await: await  => (deleted)
+  1x `force` matters only when the folder is already gone, which no case arranges
+    - store-fixture.mts:46 boolean: true => false
+  1x observable but untested: a cursor whose id is not the ref at its position is
+      accepted; Lab A has no such check (Lab B's service adds it)
+    - router.mts:55 cursor: id: last.order.ref }) => id: "x" })
+  1x equivalent: notFound answers and never calls next(err), so the error layer sees
+      the same errors before or after it
+    - app.mts:24 layer order: errorHandler after notFound => errorHandler before
+        notFound
+  1x observable but untested: no test gives createExpressApp a logger and reads the
+      rows the error layer writes
+    - app.mts:25 logger: app.use(errorHandler(logger)); =>
+        app.use(errorHandler(silentLogger));
+  1x equivalent: an HttpError has a numeric status and no `type`, so it reaches
+      `return error` through the later checks anyway
+    - known-errors.mts:8 passthrough: error instanceof HttpError || typeof error =>
+        typeof error
+temporary folders the scratch run left in its TMPDIR: 190
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

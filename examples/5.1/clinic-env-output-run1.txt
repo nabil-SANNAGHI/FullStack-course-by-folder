@@ -1,0 +1,14 @@
+$ node examples/5.1/clinic-env.mts
+NODE_ENV (unset)
+  env setting: development
+  status: 500
+  body shows the message: true
+  body shows a stack frame: true
+Error: secret detail
+$ NODE_ENV=production node examples/5.1/clinic-env.mts
+NODE_ENV production
+  env setting: production
+  status: 500
+  body shows the message: false
+  body shows a stack frame: false
+Error: secret detail

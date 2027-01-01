@@ -1,0 +1,22 @@
+NODE_OPTIONS "--use-openssl-ca --max-old-space-size=8192"
+node v26.14.0
+typescript 6.0.3
+@types/node 26.6.6
+platform Linux x86_64
+express 5.3.0
+@types/express 5.0.6
+router 2.3.0
+path-to-regexp 8.4.2
+body-parser 2.4.0
+finalhandler 2.1.1
+qs 6.17.2
+send 1.2.1
+serve-static 2.2.1
+@types/express-serve-static-core 5.1.5
+express engines.node >= 18
+express requires router ^2.2.0
+typeof app.router.listRoutes function
+npm dist-tags:
+  latest 5.3.0
+  latest-4 4.22.3
+express 4.22.3 on the registry: 4.22.3

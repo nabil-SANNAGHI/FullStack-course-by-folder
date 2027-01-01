@@ -1,0 +1,167 @@
+$ bash examples/5.10/exercises/run-all.sh
+node v26.15.1
+=== starters (each must fail)
+$ node examples/5.10/exercises/ex-split/check-split.mts
+FAIL one string is the context
+ok   no parameters: nothing
+FAIL two strings: the stack, then the context
+FAIL a lone string that holds a stack is the stack
+FAIL a string before the context is the stack, whatever it says
+FAIL three strings: the last two count
+FAIL objects and numbers are values, in order, around the strings
+ok   values only: no context, no stack
+FAIL a lone string with a newline but no stack shape is a context
+FAIL a lone string is a stack only if it has the shape of one
+FAIL undefined is a value too
+ok   the parameters are not changed
+FAIL: ex-split: the context, the stack and the values of a log call
+exit 1
+$ node examples/5.10/exercises/ex-ready/check-ready.mts
+FAIL no reasons: up, with the state
+FAIL reasons: down, with the state and the reasons
+FAIL the key is the one given
+FAIL the reasons are a copy
+FAIL one up indicator: ok, 200, in info
+FAIL one down indicator: error, 503, in error
+FAIL a mix: each in its place, and one down is enough
+ok   no indicators: ok, 200, nothing
+FAIL a status that is not 'up' counts as down
+FAIL: ex-ready: the indicator of a snapshot and the answer over indicators
+exit 1
+$ node examples/5.10/exercises/ex-hooks/check-hooks.mts
+FAIL SIGTERM: destroy, before, after
+FAIL SIGINT names SIGINT
+FAIL close has no signal name
+FAIL a request in flight finishes between the last two hooks
+FAIL the same between the last two hooks on close
+ok   each call gives a new list
+FAIL hooks alone: one listener, no race
+FAIL the coordinator alone: one listener, no race
+FAIL two owners: two listeners, a race
+ok   no owner: no listener, no race
+FAIL: ex-hooks: the order of the shutdown hooks and the number of signal owners
+exit 1
+$ node examples/5.10/exercises/ex-neutral/check-neutral.mts
+FAIL a 418: the header, then the reply
+FAIL a 404: the status and the code follow the failure
+FAIL the response object is the one handed over
+FAIL one header call and one reply call, nothing else
+FAIL the failure is asked for its status once
+ok   two different adapters see the same header, status and body
+FAIL: ex-neutral: a filter that writes through the adapter, never the response
+exit 1
+$ node examples/5.10/exercises/ex-profile/check-profile.mts
+FAIL a package, a scoped package, and the three other buckets
+FAIL the time of samples in one package adds up
+FAIL a scoped package is two segments, not one
+FAIL equal times are ordered by name
+FAIL a sample with no node counts as native
+FAIL equal times are ordered by code unit, so Zebra comes before pino
+FAIL a sample without a delta adds nothing
+FAIL a file in node_modules, with no package folder, is this program
+FAIL other urls are this program: short, or with node only inside
+ok   no samples: an empty list
+FAIL the culprit skips node internals, native time and this program
+FAIL the culprit is the package with the most self time
+ok   no package: no culprit
+FAIL node_modules without a slash after it is not a package
+FAIL: ex-profile: the self time of a cpu profile by package, and the culprit
+exit 1
+$ node examples/5.10/exercises/ex-peer/check-peer.mts
+FAIL caret: the same major, from the base up
+FAIL caret: the minor and the patch of the base count
+FAIL numbers, not text: 12.10.0 is above 12.9.0
+FAIL tilde: the same minor
+FAIL a pair of comparators: both must hold
+FAIL >= includes the base and < excludes it
+ok   >= alone has no upper limit
+FAIL || means either
+FAIL a bare version is the pin: exactly that one
+FAIL anything else is a RangeError
+FAIL blockers: the peers the installed version breaks, in order
+ok   blockers: none, and a peer that is not installed is skipped
+FAIL: ex-peer: does the installed version satisfy the peer range, and who blocks
+exit 1
+=== solutions
+$ node examples/5.10/exercises/ex-split/check-split.mts
+ok   one string is the context
+ok   no parameters: nothing
+ok   two strings: the stack, then the context
+ok   a lone string that holds a stack is the stack
+ok   a string before the context is the stack, whatever it says
+ok   three strings: the last two count
+ok   objects and numbers are values, in order, around the strings
+ok   values only: no context, no stack
+ok   a lone string with a newline but no stack shape is a context
+ok   a lone string is a stack only if it has the shape of one
+ok   undefined is a value too
+ok   the parameters are not changed
+PASS: context, stack and values, each in its place
+exit 0
+$ node examples/5.10/exercises/ex-ready/check-ready.mts
+ok   no reasons: up, with the state
+ok   reasons: down, with the state and the reasons
+ok   the key is the one given
+ok   the reasons are a copy
+ok   one up indicator: ok, 200, in info
+ok   one down indicator: error, 503, in error
+ok   a mix: each in its place, and one down is enough
+ok   no indicators: ok, 200, nothing
+ok   a status that is not 'up' counts as down
+PASS: one snapshot, one indicator, one answer: 200 or 503
+exit 0
+$ node examples/5.10/exercises/ex-hooks/check-hooks.mts
+ok   SIGTERM: destroy, before, after
+ok   SIGINT names SIGINT
+ok   close has no signal name
+ok   a request in flight finishes between the last two hooks
+ok   the same between the last two hooks on close
+ok   each call gives a new list
+ok   hooks alone: one listener, no race
+ok   the coordinator alone: one listener, no race
+ok   two owners: two listeners, a race
+ok   no owner: no listener, no race
+PASS: the hooks in order, and one signal owner
+exit 0
+$ node examples/5.10/exercises/ex-neutral/check-neutral.mts
+ok   a 418: the header, then the reply
+ok   a 404: the status and the code follow the failure
+ok   the response object is the one handed over
+ok   one header call and one reply call, nothing else
+ok   the failure is asked for its status once
+ok   two different adapters see the same header, status and body
+PASS: the header and the reply go through the adapter, and only through it
+exit 0
+$ node examples/5.10/exercises/ex-profile/check-profile.mts
+ok   a package, a scoped package, and the three other buckets
+ok   the time of samples in one package adds up
+ok   a scoped package is two segments, not one
+ok   equal times are ordered by name
+ok   a sample with no node counts as native
+ok   equal times are ordered by code unit, so Zebra comes before pino
+ok   a sample without a delta adds nothing
+ok   a file in node_modules, with no package folder, is this program
+ok   other urls are this program: short, or with node only inside
+ok   no samples: an empty list
+ok   the culprit skips node internals, native time and this program
+ok   the culprit is the package with the most self time
+ok   no package: no culprit
+ok   node_modules without a slash after it is not a package
+PASS: the self time by package, and the package to blame
+exit 0
+$ node examples/5.10/exercises/ex-peer/check-peer.mts
+ok   caret: the same major, from the base up
+ok   caret: the minor and the patch of the base count
+ok   numbers, not text: 12.10.0 is above 12.9.0
+ok   tilde: the same minor
+ok   a pair of comparators: both must hold
+ok   >= includes the base and < excludes it
+ok   >= alone has no upper limit
+ok   || means either
+ok   a bare version is the pin: exactly that one
+ok   anything else is a RangeError
+ok   blockers: the peers the installed version breaks, in order
+ok   blockers: none, and a peer that is not installed is skipped
+PASS: a peer range is a few comparators; the check names who blocks the upgrade
+exit 0
+checks left alive: 0

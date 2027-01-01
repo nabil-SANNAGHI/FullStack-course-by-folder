@@ -1,0 +1,102 @@
+// P8: what a Nest boot costs and where it goes. A child process per size (a fork of this
+// compiled file) boots an application with N factory providers in a chain and reports
+// the time from before create() to after init(); one more child runs with --cpu-prof and
+// the parent reads the .cpuprofile back and groups self time by package. The printed
+// output is what must not vary; the numbers go to the file named by SAMPLES. The profile
+// folder is a mktemp folder the parent removes. No pid, path or port is printed.
+import "reflect-metadata";
+import { spawn } from "node:child_process";
+import { appendFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Controller, Get, Module } from "@nestjs/common";
+import type { Provider } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+@Controller()
+class Ping { @Get("ping") ping(): string { return "pong"; } }
+
+function chain(n: number): Provider[] {
+  const tokens = Array.from({ length: n }, (_, i) => Symbol(`p${i}`));
+  return tokens.map((token, i) => ({
+    provide: token,
+    useFactory: (previous?: number) => (previous ?? 0) + 1,
+    inject: i === 0 ? [] : [tokens[i - 1] as symbol],
+  }));
+}
+
+if (process.argv[2] === "imports") {
+  // how long loading the code takes, before any application exists (decorators already
+  // ran for this file's own classes; the packages below are imported fresh by name)
+  const t = async (name: string): Promise<string> => {
+    const begin = performance.now();
+    await import(name);
+    return `${name} ${(performance.now() - begin).toFixed(1)}`;
+  };
+  const rows = [];
+  for (const name of ["express", "fastify", "@nestjs/platform-express", "@nestjs/platform-fastify", "@nestjs/terminus"]) rows.push(await t(name));
+  process.stdout.write(`IMPORTS ${rows.join("; ")}\n`);
+} else if (process.argv[2] === "boot") {
+  const n = Number(process.argv[3]);
+  @Module({ controllers: [Ping], providers: chain(n) })
+  class AppModule {}
+  const begin = performance.now();
+  const app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
+  await app.init();
+  const ms = performance.now() - begin;
+  await app.close();
+  process.stdout.write(`BOOT ${ms.toFixed(1)}\n`);
+} else {
+  function child(args: string[], env: NodeJS.ProcessEnv = {}): Promise<string> {
+    return new Promise((resolve) => {
+      const c = spawn(process.execPath, [...args], { stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, ...env } });
+      let out = "";
+      c.stdout.on("data", (d: Buffer) => (out += d));
+      c.on("exit", () => resolve(out));
+    });
+  }
+  const samples = process.env["SAMPLES"];
+  console.log("== 1. boot time against the number of providers (numbers go to the samples file)");
+  for (const n of [10, 100, 1000, 3000]) {
+    const out = await child([process.argv[1] as string, "boot", String(n)]);
+    const ms = Number(/BOOT ([0-9.]+)/.exec(out)?.[1]);
+    console.log(`${n} providers in a chain: booted ${Number.isFinite(ms) ? "ok" : "FAILED"}`);
+    if (samples !== undefined) appendFileSync(samples, `boot ${n} providers: ${ms} ms\n`);
+  }
+  console.log("== 2. loading the packages (after @nestjs/core and common are loaded: numbers go to the samples file)");
+  const imp = await child([process.argv[1] as string, "imports"]);
+  console.log(`imports measured: ${imp.startsWith("IMPORTS ")}`);
+  if (samples !== undefined) appendFileSync(samples, `${imp.trim()}\n`);
+  console.log("== 3. one --cpu-prof of a 1000-provider boot, self time grouped by package");
+  const dir = mkdtempSync(join(tmpdir(), "p8-"));
+  try {
+    await child(["--cpu-prof", `--cpu-prof-dir=${dir}`, process.argv[1] as string, "boot", "1000"]);
+    const file = readdirSync(dir).find((f) => f.endsWith(".cpuprofile"));
+    console.log(`profile written: ${file !== undefined}`);
+    const profile = JSON.parse(readFileSync(join(dir, file as string), "utf8")) as {
+      nodes: { id: number; callFrame: { url: string; functionName: string } }[];
+      samples: number[]; timeDeltas: number[];
+    };
+    const byId = new Map(profile.nodes.map((n) => [n.id, n] as const));
+    const bucket = (url: string): string => {
+      const m = /node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(url);
+      if (m !== null) return m[1] as string;
+      if (url.startsWith("node:")) return "node internals";
+      if (url === "") return "(native, gc, idle)";
+      return "this program";
+    };
+    const total = new Map<string, number>();
+    profile.samples.forEach((id, i) => {
+      const b = bucket(byId.get(id)?.callFrame.url ?? "");
+      total.set(b, (total.get(b) ?? 0) + (profile.timeDeltas[i] ?? 0));
+    });
+    const ranked = [...total.entries()].sort((a, b) => b[1] - a[1]);
+    const sum = ranked.reduce((s, [, t]) => s + t, 0);
+    const share = (name: string): number => Math.round(((total.get(name) ?? 0) / sum) * 100);
+    console.log(`packages seen in the profile: ${["@nestjs/core", "@nestjs/common"].filter((b) => total.has(b)).join(", ")}`);
+    console.log(`@nestjs/core is among the top 4 by self time: ${ranked.slice(0, 4).some(([b]) => b === "@nestjs/core")}`);
+    if (samples !== undefined) appendFileSync(samples, `profile shares %: ${ranked.slice(0, 6).map(([b]) => `${b} ${share(b)}`).join(", ")}\n`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}

@@ -1,0 +1,68 @@
+// Probe 07: the order of the five lifecycle hooks, on init and on close, with a module
+// that imports another and a provider that awaits in a hook. `app.close()` and a signal.
+import "reflect-metadata";
+import { Injectable, Module } from "@nestjs/common";
+import type {
+  BeforeApplicationShutdown, OnApplicationBootstrap, OnApplicationShutdown,
+  OnModuleDestroy, OnModuleInit,
+} from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import type { AddressInfo } from "node:net";
+
+const trail: string[] = [];
+const pause = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
+abstract class Traced implements OnModuleInit, OnApplicationBootstrap, OnModuleDestroy,
+  BeforeApplicationShutdown, OnApplicationShutdown {
+  abstract readonly label: string;
+  async onModuleInit(): Promise<void> {
+    await pause(this.label === "B" ? 20 : 1);
+    trail.push(`${this.label}.onModuleInit`);
+  }
+  onApplicationBootstrap(): void {
+    trail.push(`${this.label}.onApplicationBootstrap`);
+  }
+  onModuleDestroy(): void {
+    trail.push(`${this.label}.onModuleDestroy`);
+  }
+  beforeApplicationShutdown(signal?: string): void {
+    trail.push(`${this.label}.beforeApplicationShutdown(${String(signal)})`);
+  }
+  onApplicationShutdown(signal?: string): void {
+    trail.push(`${this.label}.onApplicationShutdown(${String(signal)})`);
+  }
+}
+@Injectable()
+class A extends Traced {
+  readonly label = "A";
+}
+@Injectable()
+class B extends Traced {
+  readonly label = "B";
+}
+@Injectable()
+class C extends Traced {
+  readonly label = "C";
+}
+@Module({ providers: [B], exports: [B] })
+class ModB {}
+@Module({ imports: [ModB], providers: [A, C] })
+class ModA {}
+@Module({ imports: [ModA] })
+class Root {}
+
+const flush = (title: string): void => {
+  console.log(title);
+  for (const line of trail.splice(0)) console.log("  " + line);
+};
+
+let app = await NestFactory.create(Root, { logger: false });
+flush("after create (no init):");
+await app.init();
+flush("after init:");
+await app.listen(0, "127.0.0.1");
+void (app.getHttpServer().address() as AddressInfo);
+flush("after listen:");
+await app.close();
+flush("after close:");
+

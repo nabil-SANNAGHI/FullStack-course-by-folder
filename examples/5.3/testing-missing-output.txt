@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.3/testing-missing.mts
+compile: Nest can't resolve dependencies of the Orders (?).
+  Please make sure that the argument Symbol(CLOCK)
+  at index [0] is available in the RootTestModule module.
+override of a token nobody provides: compiled, get -> 1
+overrideProvider on the compiled module: undefined
+useMocker fills the missing CLOCK: 7
+Pool real -> hooks: Pool.onModuleInit, Pool.onModuleDestroy
+Pool overridden -> hooks: none

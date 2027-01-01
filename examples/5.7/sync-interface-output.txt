@@ -1,0 +1,4 @@
+$ npx tsc --noEmit -p examples/5.7/broken/tsconfig.broken.json
+examples/5.7/broken/sync-interface.mts(13,17): error TS2739: Type
+'Promise<SupplierOrder | undefined>' is missing the following properties from type
+'SupplierOrder': ref, tenantId, currency, lines

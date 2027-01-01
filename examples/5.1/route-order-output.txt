@@ -1,0 +1,7 @@
+$ node examples/5.1/route-order.mts
+:ref route first
+  GET /orders/PO-1 -> 200 {"handler":"byRef","ref":"PO-1"}
+  GET /orders/export -> 200 {"handler":"byRef","ref":"export"}
+literal route first
+  GET /orders/PO-1 -> 200 {"handler":"byRef","ref":"PO-1"}
+  GET /orders/export -> 200 {"handler":"exportAll"}

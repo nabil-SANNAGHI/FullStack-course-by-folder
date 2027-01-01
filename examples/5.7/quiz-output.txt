@@ -1,0 +1,10 @@
+$ node examples/5.7/quiz.mts
+1 null
+2 AssertionError
+3 0
+4 false
+5 EUR
+6 1 2 4
+7 19
+8 UnitEndedError
+9 0 stored, 0 logged

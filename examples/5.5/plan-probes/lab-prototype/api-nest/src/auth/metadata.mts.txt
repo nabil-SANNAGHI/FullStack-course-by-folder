@@ -1,0 +1,9 @@
+// file: acme-orders/api-nest/src/auth/metadata.mts
+// The two marks a route can carry for the guard: @Public() opens it, @Roles(...) limits
+// it. Both are read with the Reflector (Section 5.5.4).
+import { SetMetadata } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+
+export const IS_PUBLIC = Symbol("IS_PUBLIC");
+export const Public = (): MethodDecorator & ClassDecorator => SetMetadata(IS_PUBLIC, true);
+export const Roles = Reflector.createDecorator<string[]>();

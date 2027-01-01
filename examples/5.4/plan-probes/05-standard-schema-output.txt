@@ -1,0 +1,25 @@
+$ node dist/p05-standard-schema.mjs
+a no pipe, bad body     -> 201 content-type=application/json; charset=utf-8 body={"body":{"ref":"","qty":0}}
+b param pipe, good body -> 201 content-type=application/json; charset=utf-8 body={"body":{"ref":"PO-1","qty":2}}
+b param pipe, bad body  -> 400 content-type=application/json; charset=utf-8 body={"message":["ref: Too small: expected string to have >=1 characters","qty: Too small: expected number to be >=1"],"error":"Bad Request","statusCode":400}
+b query coerced         -> 200 content-type=application/json; charset=utf-8 body={"q":{"limit":5},"type":"number"}
+b query default         -> 200 content-type=application/json; charset=utf-8 body={"q":{"limit":20},"type":"number"}
+b query bad             -> 400 content-type=application/json; charset=utf-8 body={"message":["limit: Invalid input: expected number, received NaN"],"error":"Bad Request","statusCode":400}
+b param bad             -> 400 content-type=application/json; charset=utf-8 body={"message":["Invalid string: must match pattern /^\\d+$/"],"error":"Bad Request","statusCode":400}
+c controller pipe good  -> 201 content-type=application/json; charset=utf-8 body={"body":{"ref":"PO-1","qty":2}}
+c controller pipe bad   -> 400 content-type=application/json; charset=utf-8 body={"message":["ref: Too small: expected string to have >=1 characters","qty: Too small: expected number to be >=1"],"error":"Bad Request","statusCode":400}
+c unschematised         -> 201 content-type=application/json; charset=utf-8 body={"body":{"ref":"","qty":0},"note":"no schema, not validated"}
+exit 0
+$ node dist/p05b-error-shape.mjs
+default           -> 400 content-type=application/json; charset=utf-8 body={"message":["ref: Too small: expected string to have >=1 characters"],"error":"Bad Request","statusCode":400}
+missing field     -> 400 content-type=application/json; charset=utf-8 body={"message":["ref: Invalid input: expected string, received undefined"],"error":"Bad Request","statusCode":400}
+body not object   -> 400 content-type=application/json; charset=utf-8 body={"message":"Unexpected token '\"', \"\"x\"\" is not valid JSON","error":"Bad Request","statusCode":400}
+errorHttpStatus   -> 422 content-type=application/json; charset=utf-8 body={"message":["ref: Too small: expected string to have >=1 characters"],"error":"Unprocessable Entity","statusCode":422}
+exceptionFactory  -> 400 content-type=application/json; charset=utf-8 body={"error":{"code":"INVALID_ORDER","message":"Too small: expected string to have >=1 characters"}}
+transform false   -> 201 content-type=application/json; charset=utf-8 body={"b":{"ref":"a","extra":1}}
+NotFound()        -> 404 content-type=application/json; charset=utf-8 body={"message":"Not Found","statusCode":404}
+NotFound(object)  -> 404 content-type=application/json; charset=utf-8 body={"error":{"code":"NOT_FOUND"}}
+HttpException obj -> 418 content-type=application/json; charset=utf-8 body={"error":{"code":"TEAPOT"}}
+HttpException str -> 409 content-type=application/json; charset=utf-8 body={"statusCode":409,"message":"plain message"}
+plain Error       -> 500 content-type=application/json; charset=utf-8 body={"statusCode":500,"message":"Internal server error"}
+exit 0

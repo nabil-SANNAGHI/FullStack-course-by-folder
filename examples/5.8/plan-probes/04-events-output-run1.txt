@@ -1,0 +1,15 @@
+emit returns (had listeners)                         true
+log right after emit returned                        ["first PO-1 tenant=t-acme","second start PO-1"]
+log after the async listener finished                ["first PO-1 tenant=t-acme","second start PO-1","second end tenant=t-acme"]
+emit of a throwing listener (default)                no
+unhandledRejection events so far                     0
+emit with suppressErrors: false throws               no
+...but the rejection is unhandled (events)           1
+emitAsync with suppressErrors: false rejects         Error: loud listener failed
+async listener rejection, default: events            1
+emitAsync resolves with one value per listener       2
+emit of a name nobody listens to returns             false
+no handler: emit + suppressErrors:false exit code    1
+no handler: stderr names the listener error          true
+emit after app.close()                               false
+exit code 0

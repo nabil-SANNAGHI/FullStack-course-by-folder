@@ -1,0 +1,33 @@
+// file: acme-orders/api-nest/test/dockerfile.test.mts
+// What a test can say about an image without a daemon: the file's own promises. The
+// image itself is built and run in the lab (Section 5.10.12) when a daemon exists.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+
+const limit = { timeout: 30_000 };
+// the tests run with acme-orders/ as the working directory (npm run test:nest)
+const read = (name: string) => readFileSync(path.join(process.cwd(), name), "utf8");
+const nest = read("api-nest/Dockerfile");
+const server = read("server/Dockerfile");
+const stages = [...nest.matchAll(/^FROM .* AS (\w+)$/gm)].map((m) => m[1]);
+
+test("three stages, and the last one is what ships", limit, () => {
+  assert.deepEqual(stages, ["build", "deps", "runner"]);
+  assert.match(nest, /COPY --from=build \/app\/api-nest\/dist/);
+  assert.doesNotMatch(nest.split("AS runner")[1] ?? "", /npm run build|npm ci(?! --omit=dev)/);
+});
+
+test("it uses the same pinned base image as the Part 04 server", limit, () => {
+  const pin = (text: string) => /^ARG DIGEST=(sha256:\w+)$/m.exec(text)?.[1];
+  assert.ok(pin(nest) !== undefined);
+  assert.equal(pin(nest), pin(server));
+});
+
+test("production dependencies only, a non-root user, exec-form command, a probe", limit, () => {
+  assert.match(nest, /npm ci --omit=dev/);
+  assert.match(nest, /^USER node$/m);
+  assert.match(nest, /^CMD \["node", /m);
+  assert.match(nest, /\/livez/);
+});

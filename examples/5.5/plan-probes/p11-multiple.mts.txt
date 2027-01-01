@@ -1,0 +1,45 @@
+// P11: several providers under one APP_* token, in one module and across modules.
+import { Controller, Get, Module } from "@nestjs/common";
+import type { CallHandler, CanActivate, ExecutionContext, NestInterceptor } from "@nestjs/common";
+import { APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
+import { tap } from "rxjs";
+import { hit, start } from "./h.mts";
+
+const log: string[] = [];
+const guard = (name: string) => {
+  class G implements CanActivate { canActivate(): boolean { log.push(`guard ${name}`); return true; } }
+  return G;
+};
+const interceptor = (name: string) => {
+  class I implements NestInterceptor {
+    intercept(_c: ExecutionContext, next: CallHandler) {
+      log.push(`${name} before`);
+      return next.handle().pipe(tap(() => log.push(`${name} after`)));
+    }
+  }
+  return I;
+};
+
+@Controller("t") class T { @Get() t(): string { return "t"; } }
+
+@Module({ providers: [
+  { provide: APP_GUARD, useClass: guard("A (module One, first)") },
+  { provide: APP_INTERCEPTOR, useClass: interceptor("A (module One)") },
+  { provide: APP_GUARD, useClass: guard("B (module One, second)") },
+  { provide: APP_INTERCEPTOR, useClass: interceptor("B (module One)") },
+] }) class One {}
+@Module({ providers: [
+  { provide: APP_GUARD, useClass: guard("C (module Two)") },
+  { provide: APP_INTERCEPTOR, useClass: interceptor("C (module Two)") },
+] }) class Two {}
+
+for (const [label, imports] of [["imports [One, Two]", [One, Two]], ["imports [Two, One]", [Two, One]]] as const) {
+  @Module({ imports: [...imports], controllers: [T] }) class Root {}
+  const { app, url } = await start(Root);
+  try {
+    log.length = 0;
+    await hit(`${url}/t`);
+    console.log(`== ${label}`);
+    for (const l of log) console.log(`  ${l}`);
+  } finally { await app.close(); }
+}

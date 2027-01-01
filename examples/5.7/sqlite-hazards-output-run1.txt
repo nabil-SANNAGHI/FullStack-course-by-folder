@@ -1,0 +1,8 @@
+$ node examples/5.7/sqlite-hazards.mts
+row prototype is null: true
+deepStrictEqual(row, plain): Expected values to be strictly deep-equal:
+deepStrictEqual({ ...row }, plain): passes
+undefined bound to a nullable column: [Object: null prototype] { name: null }
+undefined bound to a NOT NULL column: 1299 NOT NULL constraint failed: orders.currency
+joined into the text: 3 rows
+bound: 0 rows

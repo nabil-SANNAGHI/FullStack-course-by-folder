@@ -1,0 +1,4 @@
+# file, line, class, from, to, reason (TAB-separated; * = any)
+envelope.mts	29	meta	*	*	Equivalent: a string or a number has no `v`, `tenant` or `requestId` property, so a meta that is not an object reads as an empty one; 300 seeded random messages give the same lines.
+retrying.mts	26	last	*	*	Equivalent: `attempt` starts at 1 and grows by 1 up to `attempts`, so `>=` and `===` are the same test; 300 seeded random runs give the same lines.
+consumer.mts	25	bound	*	*	Equivalent: each consume adds one id and removes one at once when the set is over `maxSeen`, so it is never two over and `while` runs as often as `if`; 300 seeded random runs with held handlers give the same lines.

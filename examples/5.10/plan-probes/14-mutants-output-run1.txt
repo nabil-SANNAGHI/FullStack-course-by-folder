@@ -1,0 +1,51 @@
+l-boot-contexts-emptied            killed
+l-boot-not-debug                   killed
+l-log-always-debug                 killed
+l-stack-regex                      killed
+l-two-strings-swapped              killed
+l-context-dropped                  killed
+l-params-dropped                   killed
+l-error-as-info                    killed
+l-error-stack-dropped              killed
+l-warn-as-info                     killed
+l-verbose-dropped                  killed
+l-fatal-flag-dropped               killed
+l-error-object-message             killed
+l-object-message-dropped           killed
+l-object-label                     killed
+r-indicator-always-up              killed
+r-indicator-inverted               killed
+r-reasons-dropped                  killed
+r-key-changed                      killed
+c-roles-dropped                    killed
+c-roles-anyone                     killed
+c-status-503-dropped               killed
+c-rethrow-all                      killed
+c-no-405                           killed
+c-healthcheck-decorator            killed
+o-graceful-timeout-on              survived
+o-not-registered                   killed
+h-no-use-logger                    killed
+h-no-buffer                        killed
+h-health-never-attached            killed
+h-starting-ready                   killed
+h-close-twice                      survived
+s-since-start-dropped              killed
+s-signal-always-null               survived
+d-non-root-dropped                 killed
+d-dev-deps-shipped                 killed
+d-shell-form-cmd                   killed
+d-no-healthcheck                   survived
+d-floating-base                    survived
+p-microservices-dev                killed
+u-core-range                       killed
+u-ts-7                             killed
+u-terminus-drift                   killed
+
+mutants 43: killed 38, survived 5, hung 0, not run 0
+SURVIVED o-graceful-timeout-on api-nest/src/observability/observability.module.mts
+SURVIVED h-close-twice api-nest/src/nest-host.mts
+SURVIVED s-signal-always-null api-nest/src/startup/startup-log.service.mts
+SURVIVED d-no-healthcheck api-nest/Dockerfile
+SURVIVED d-floating-base api-nest/Dockerfile
+leftover processes (must print nothing):

@@ -1,0 +1,233 @@
+g1 killed (ex-tenant-id, exit 1) tenant-id.mts:8 number: 9 => 10
+g2 killed (ex-tenant-id, exit 1) tenant-id.mts:8 number: 9 => 8
+g3 killed (ex-tenant-id, exit 1) tenant-id.mts:8 number: 0 => 1
+g4 killed (ex-tenant-id, exit 1) tenant-id.mts:8 number: 31 => 30
+g5 killed (ex-tenant-id, exit 1) tenant-id.mts:8 number: 31 => 32
+g6 skipped (type position: no runtime effect) tenant-id.mts:9 relational: < => <=
+g7 skipped (type position: no runtime effect) tenant-id.mts:9 relational: > => >=
+g8 killed (ex-tenant-id, exit 1) tenant-id.mts:16 condition: !parsed.success => false
+g9 killed (ex-tenant-id, exit 1) tenant-id.mts:16 condition: !parsed.success => true
+g10 killed (ex-tenant-id, exit 1) tenant-id.mts:16 negation: ! => 
+g11 skipped (does not parse) tenant-id.mts:25 relational: < => <=
+g12 skipped (does not parse) tenant-id.mts:25 relational: > => >=
+g13 survived (ex-tenant-id, exit 0) tenant-id.mts:27 boolean: true => false
+g14 killed (ex-tenant-id, exit 1) tenant-id.mts:29 await: await  => 
+g15 typed (ex-tenant-id, exit 0) tenant-id.mts:30 boolean: false => true
+g16 killed (ex-tenant-id, exit 1) tenant-id.mts:31 boolean: false => true
+g17 killed (ex-tenant-id, exit 1) tenant-id.mts:34 relational: < => <=
+g18 killed (ex-tenant-id, exit 1) tenant-id.mts:34 relational: > => >=
+g19 survived (ex-tenant-id, exit 0) tenant-id.mts:36 statement deleted: await app.close(); => 
+g20 survived (ex-tenant-id, exit 0) tenant-id.mts:36 await: await  => 
+g21 killed (ex-schema, exit 1) schema.mts:12 number: 1 => 0
+g22 killed (ex-schema, exit 1) schema.mts:12 number: 1 => 2
+g23 killed (ex-schema, exit 1) schema.mts:12 number: 65535 => 65534
+g24 killed (ex-schema, exit 1) schema.mts:12 number: 65535 => 65536
+g25 killed (ex-schema, exit 1) schema.mts:13 number: 16 => 15
+g26 killed (ex-schema, exit 1) schema.mts:13 number: 16 => 17
+g27 skipped (does not parse) schema.mts:22 relational: < => <=
+g28 skipped (does not parse) schema.mts:22 relational: > => >=
+g29 killed (ex-schema, exit 1) schema.mts:24 await: await  => 
+g30 killed (ex-schema, exit 1) schema.mts:26 statement deleted: await writeFile(file, lines.join("\n")); => 
+g31 killed (ex-schema, exit 1) schema.mts:26 await: await  => 
+g32 killed (ex-schema, exit 1) schema.mts:30 await: await  => 
+g33 typed (ex-schema, exit 0) schema.mts:31 boolean: false => true
+g34 killed (ex-schema, exit 1) schema.mts:32 boolean: false => true
+g35 survived (ex-schema, exit 0) schema.mts:37 statement deleted: await app.close(); => 
+g36 survived (ex-schema, exit 0) schema.mts:37 await: await  => 
+g37 killed (ex-schema, exit 1) schema.mts:41 condition: !(key in before) => false
+g38 survived (ex-schema, exit 0) schema.mts:41 condition: !(key in before) => true
+g39 killed (ex-schema, exit 1) schema.mts:41 negation: ! => 
+g40 survived (ex-schema, exit 0) schema.mts:43 statement deleted: Object.assign(process.env, before); => 
+g41 typed (ex-schema, exit 0) schema.mts:44 statement deleted: await rm(dir, { recursive: true, force: true }); => 
+g42 survived (ex-schema, exit 0) schema.mts:44 await: await  => 
+g43 killed (ex-schema, exit 1) schema.mts:44 boolean: true => false
+g44 survived (ex-schema, exit 0) schema.mts:44 boolean: true => false
+g45 skipped (does not parse) principal.mts:4 statement deleted: from "@nestjs/common"; => 
+g46 typed (ex-principal, exit 0) principal.mts:16 statement deleted: readonly req: Tagged; => 
+g47 killed (ex-principal, exit 1) principal.mts:18 statement deleted: this.req = req; => 
+g48 typed (ex-principal, exit 0) principal.mts:22 condition: principal === undefined => false
+g49 killed (ex-principal, exit 1) principal.mts:22 condition: principal === undefined => true
+g50 killed (ex-principal, exit 1) principal.mts:22 equality: === => !==
+g51 skipped (does not parse) principal.mts:29 relational: < => <=
+g52 skipped (does not parse) principal.mts:29 relational: > => >=
+g53 skipped (does not parse) principal.mts:37 relational: < => <=
+g54 skipped (does not parse) principal.mts:37 relational: > => >=
+g55 killed (ex-principal, exit 1) principal.mts:38 number: 7 => 6
+g56 killed (ex-principal, exit 1) principal.mts:38 number: 7 => 8
+g57 killed (ex-principal, exit 1) principal.mts:39 condition: principal === undefined => false
+g58 killed (ex-principal, exit 1) principal.mts:39 condition: principal === undefined => true
+g59 killed (ex-principal, exit 1) principal.mts:39 equality: === => !==
+g60 killed (ex-principal, exit 1) principal.mts:40 statement deleted: req.principal = principal; => 
+g61 killed (ex-principal, exit 1) principal.mts:41 boolean: true => false
+g62 typed (ex-principal, exit 0) principal.mts:47 statement deleted: readonly who: Who; => 
+g63 killed (ex-principal, exit 1) principal.mts:49 statement deleted: this.who = who; => 
+g64 killed (ex-collide, exit 1) collide.mts:7 statement deleted: as("t-acme", () => cache.set("k", "acme")); => 
+g65 killed (ex-collide, exit 1) collide.mts:8 statement deleted: as("t-globex", () => cache.set("k", "globex")); => 
+g66 survived (ex-collide, exit 0) collide.mts:9 condition: as("t-acme", () => cache.get("k")) !== "acme" => false
+g67 killed (ex-collide, exit 1) collide.mts:9 condition: as("t-acme", () => cache.get("k")) !== "acme" => true
+g68 killed (ex-collide, exit 1) collide.mts:9 equality: !== => ===
+g69 killed (ex-collide, exit 1) collide.mts:9 boolean: false => true
+g70 survived (ex-collide, exit 0) collide.mts:10 condition: as("t-globex", () => cache.get("k")) !== "globex" => false
+g71 killed (ex-collide, exit 1) collide.mts:10 condition: as("t-globex", () => cache.get("k")) !== "globex" => true
+g72 killed (ex-collide, exit 1) collide.mts:10 equality: !== => ===
+g73 survived (ex-collide, exit 0) collide.mts:10 boolean: false => true
+g74 killed (ex-collide, exit 1) collide.mts:11 statement deleted: as("u-a", () => cache.set("only-a", "1")); => 
+g75 killed (ex-collide, exit 1) collide.mts:12 statement deleted: as("u-ab", () => cache.set("only-ab", "2")); => 
+g76 killed (ex-collide, exit 1) collide.mts:14 equality: === => !==
+g77 killed (ex-collide, exit 1) collide.mts:14 number: 1 => 0
+g78 killed (ex-collide, exit 1) collide.mts:14 number: 1 => 2
+g79 killed (ex-collide, exit 1) collide.mts:14 logical: && => ||
+g80 killed (ex-collide, exit 1) collide.mts:14 number: 0 => 1
+g81 killed (ex-collide, exit 1) collide.mts:14 equality: === => !==
+g82 skipped (does not parse) body-limit.mts:10 relational: < => <=
+g83 skipped (does not parse) body-limit.mts:10 relational: > => >=
+g84 skipped (does not parse) body-limit.mts:11 relational: < => <=
+g85 skipped (does not parse) body-limit.mts:11 relational: > => >=
+g86 killed (ex-body-limit, exit 1) body-limit.mts:13 number: 9 => 10
+g87 killed (ex-body-limit, exit 1) body-limit.mts:13 number: 9 => 8
+g88 killed (ex-body-limit, exit 1) body-limit.mts:13 number: 0 => 1
+g89 killed (ex-body-limit, exit 1) body-limit.mts:13 number: 31 => 30
+g90 killed (ex-body-limit, exit 1) body-limit.mts:13 number: 31 => 32
+g91 killed (ex-body-limit, exit 1) body-limit.mts:15 number: 1 => 0
+g92 killed (ex-body-limit, exit 1) body-limit.mts:15 number: 1 => 2
+g93 killed (ex-body-limit, exit 1) body-limit.mts:15 number: 60_000 => 59999
+g94 killed (ex-body-limit, exit 1) body-limit.mts:15 number: 60_000 => 60001
+g95 killed (ex-body-limit, exit 1) body-limit.mts:16 number: 1 => 0
+g96 killed (ex-body-limit, exit 1) body-limit.mts:16 number: 1 => 2
+g97 killed (ex-body-limit, exit 1) body-limit.mts:16 number: 10_485_760 => 10485759
+g98 killed (ex-body-limit, exit 1) body-limit.mts:16 number: 10_485_760 => 10485761
+g99 killed (ex-body-limit, exit 1) body-limit.mts:26 condition: !parsed.success => false
+g100 killed (ex-body-limit, exit 1) body-limit.mts:26 condition: !parsed.success => true
+g101 killed (ex-body-limit, exit 1) body-limit.mts:26 negation: ! => 
+g102 skipped (type position: no runtime effect) body-limit.mts:33 relational: < => <=
+g103 skipped (type position: no runtime effect) body-limit.mts:33 relational: < => <=
+g104 skipped (type position: no runtime effect) body-limit.mts:33 relational: > => >=
+g105 skipped (type position: no runtime effect) body-limit.mts:33 relational: > => >=
+g106 typed (ex-body-limit, exit 0) body-limit.mts:39 statement deleted: readonly cfg: Registry; => 
+g107 killed (ex-body-limit, exit 1) body-limit.mts:41 statement deleted: this.cfg = cfg; => 
+g108 killed (ex-body-limit, exit 1) body-limit.mts:45 condition: id === undefined => false
+g109 killed (ex-body-limit, exit 1) body-limit.mts:45 condition: id === undefined => true
+g110 killed (ex-body-limit, exit 1) body-limit.mts:45 equality: === => !==
+g111 killed (ex-body-limit, exit 1) body-limit.mts:46 condition: !Object.hasOwn(this.cfg.tenants, id) => false
+g112 killed (ex-body-limit, exit 1) body-limit.mts:46 condition: !Object.hasOwn(this.cfg.tenants, id) => true
+g113 killed (ex-body-limit, exit 1) body-limit.mts:46 negation: ! => 
+g114 killed (ex-body-limit, exit 1) body-limit.mts:51 relational: <= => <
+g115 survived (ex-body-limit, exit 0) body-limit.mts:55 boolean: true => false
+g116 skipped (does not parse) body-limit.mts:63 relational: < => <=
+g117 skipped (does not parse) body-limit.mts:63 relational: > => >=
+g118 skipped (does not parse) body-limit.mts:64 relational: < => <=
+g119 skipped (does not parse) body-limit.mts:64 relational: > => >=
+g120 killed (ex-body-limit, exit 1) body-limit.mts:66 await: await  => 
+g121 typed (ex-body-limit, exit 0) body-limit.mts:67 boolean: false => true
+g122 killed (ex-body-limit, exit 1) body-limit.mts:68 boolean: false => true
+g123 survived (ex-body-limit, exit 0) body-limit.mts:73 statement deleted: await app.close(); => 
+g124 survived (ex-body-limit, exit 0) body-limit.mts:73 await: await  => 
+g125 skipped (does not parse) break.mts:11 relational: < => <=
+g126 skipped (does not parse) break.mts:11 relational: > => >=
+g127 skipped (does not parse) break.mts:12 relational: < => <=
+g128 skipped (does not parse) break.mts:12 relational: > => >=
+g129 killed (ex-break, exit 1) break.mts:15 condition: id === undefined => false
+g130 killed (ex-break, exit 1) break.mts:15 condition: id === undefined => true
+g131 killed (ex-break, exit 1) break.mts:15 equality: === => !==
+g132 skipped (does not parse) break.mts:20 relational: < => <=
+g133 skipped (does not parse) break.mts:20 relational: > => >=
+g134 killed (ex-break, exit 1) break.mts:25 number: 1 => 0
+g135 killed (ex-break, exit 1) break.mts:25 number: 1 => 2
+g136 skipped (does not parse) break.mts:31 relational: < => <=
+g137 skipped (does not parse) break.mts:31 relational: > => >=
+g138 killed (ex-break, exit 1) break.mts:35 number: 1 => 0
+g139 killed (ex-break, exit 1) break.mts:35 number: 1 => 2
+g140 skipped (does not parse) break.mts:40 relational: < => <=
+g141 skipped (does not parse) break.mts:40 relational: > => >=
+g142 survived (ex-break, exit 0) break.mts:42 statement deleted: as("t-acme", () => r.put("PO-1", "acme")); => 
+g143 killed (ex-break, exit 1) break.mts:43 equality: === => !==
+g144 killed (ex-break, exit 1) break.mts:46 statement deleted: as("t-acme", () => r.put("PO-2", "acme")); => 
+g145 survived (ex-break, exit 0) break.mts:47 statement deleted: as("t-globex", () => r.put("PO-2", "globex")); => 
+g146 killed (ex-break, exit 1) break.mts:48 equality: === => !==
+g147 killed (ex-break, exit 1) break.mts:51 statement deleted: as("t-acme", () => r.put("PO-3", "x")); => 
+g148 survived (ex-break, exit 0) break.mts:52 statement deleted: as("t-globex", () => r.put("PO-4", "x")); => 
+g149 killed (ex-break, exit 1) break.mts:53 equality: === => !==
+g150 killed (ex-break, exit 1) break.mts:56 statement deleted: as("t-a", () => r.put("PO-5", "x")); => 
+g151 killed (ex-break, exit 1) break.mts:57 statement deleted: as("t-ab", () => r.put("PO-6", "x")); => 
+g152 killed (ex-break, exit 1) break.mts:58 equality: === => !==
+m1 killed (ex-tenant-id, exit 1) tenant-id.mts:8 regex: {0,31}$/; => {0,32}$/;
+m2 killed (ex-tenant-id, exit 1) tenant-id.mts:8 regex: [a-z0-9-] => [a-z0-9.-]
+m3 killed (ex-tenant-id, exit 1) tenant-id.mts:8 regex: [a-z0-9-] => [a-z0-9./-]
+m4 killed (ex-tenant-id, exit 1) tenant-id.mts:8 regex: /^[a-z][a-z0-9-] => /[a-z][a-z0-9-]
+m5 killed (ex-tenant-id, exit 1) tenant-id.mts:8 regex: /^[a-z][a-z0-9-] => /^[a-zA-Z][a-z0-9-]
+m6 killed (ex-tenant-id, exit 1) tenant-id.mts:11 schema: z.string().regex(TENANT_ID) => z.string().min(1)
+m7 killed (ex-tenant-id, exit 1) tenant-id.mts:11 schema: z.string().regex(TENANT_ID) => z.string().optional()
+m8 killed (ex-tenant-id, exit 1) tenant-id.mts:18 message: `invalid configuration: ${ => `invalid config: ${
+m9 killed (ex-tenant-id, exit 1) tenant-id.mts:18 message: ${[...new Set(paths)].join(", ")}` => ${[...new Set(paths)].join(", ")} ${String(raw["TENANT_ID"])}`
+m10 killed (ex-tenant-id, exit 1) tenant-id.mts:17 message: issue.path.join(".") => issue.message
+m11 survived (ex-tenant-id, exit 0) tenant-id.mts:18 message: [...new Set(paths)] => paths
+m12 killed (ex-tenant-id, exit 1) tenant-id.mts:20 result: return Object.freeze({ id: parsed.data.TENANT_ID }); => return { id: parsed.data.TENANT_ID };
+m13 survived (ex-tenant-id, exit 0) tenant-id.mts:20 result: id: parsed.data.TENANT_ID => id: raw["TENANT_ID"] ?? ""
+m14 killed (ex-tenant-id, exit 1) tenant-id.mts:20 result: id: parsed.data.TENANT_ID => id: parsed.data.TENANT_ID.toUpperCase()
+m15 killed (ex-tenant-id, exit 1) tenant-id.mts:16 guard: if (!parsed.success) { => if (false) {
+m16 survived (ex-tenant-id, exit 0) tenant-id.mts:14 namespace: registerAs("tenant", () => { => registerAs("tenants", () => {
+m17 survived (ex-tenant-id, exit 0) tenant-id.mts:27 given: ignoreEnvFile: true, load: [namespace] => ignoreEnvFile: true, load: [namespace], skipProcessEnv: true
+m18 killed (ex-schema, exit 1) schema.mts:17 option: validationSchema: schema => validate: (raw) => raw
+m19 killed (ex-schema, exit 1) schema.mts:17 option: envFilePath: file, validationSchema: schema => envFilePath: file, validate: (raw) => raw, validationSchema: schema
+m20 killed (ex-schema, exit 1) schema.mts:17 option: envFilePath: file, validationSchema => ignoreEnvFile: true, validationSchema
+m21 killed (ex-schema, exit 1) schema.mts:12 schema: z.coerce.number() => z.number()
+m22 killed (ex-schema, exit 1) schema.mts:12 schema: z.coerce.number().int() => z.coerce.number()
+m23 killed (ex-schema, exit 1) schema.mts:13 schema: z.string().min(16) => z.string()
+m24 killed (ex-schema, exit 1) schema.mts:12 schema: PORT: z.coerce => PORT: z.coerce
+m25 killed (ex-schema, exit 1) schema.mts:35 given: return app.get(ConfigService).get("PORT"); => return app.get(ConfigService).get("API_TOKEN");
+m26 killed (ex-schema, exit 1) schema.mts:40 given: for (const key of Object.keys(process.env)) {       if (!(key in before)) delete process.env[key];     } => (deleted)
+m27 survived (ex-schema, exit 0) schema.mts:43 given: Object.assign(process.env, before); => (deleted)
+m28 typed (ex-principal, exit 0) principal.mts:14 scope: @Injectable({ scope: Scope.REQUEST }) => @Injectable()
+m29 killed (ex-principal, exit 1) principal.mts:21 lazy: const principal = this.req.principal;     if (principal === undefined) throw new Error("no principal on this request");     return principal.tenantId; => return this.seen;
+m30 killed (ex-principal, exit 1) principal.mts:22 fail closed: if (principal === undefined) throw new Error("no principal on this request"); => if (principal === undefined) return "";
+m31 killed (ex-principal, exit 1) principal.mts:22 fail closed: if (principal === undefined) throw new Error("no principal on this request"); => if (principal === undefined) return "t-acme";
+m32 survived (ex-principal, exit 0) principal.mts:22 message: "no principal on this request" => "no principal"
+m33 killed (ex-principal, exit 1) principal.mts:23 result: return principal.tenantId; => return principal.tenantId.toUpperCase();
+m34 killed (ex-principal, exit 1) principal.mts:31 tokens: ["tok-gus", { tenantId: "t-globex" }] => ["tok-gus", { tenantId: "t-acme" }]
+m35 killed (ex-principal, exit 1) principal.mts:30 tokens: ["tok-ana", { tenantId: "t-acme" }] => ["tok-ana", { tenantId: "t-globex" }]
+m36 killed (ex-principal, exit 1) principal.mts:39 guard: if (principal === undefined) throw new UnauthorizedException();     req.principal = principal; => req.principal = principal;
+m37 killed (ex-principal, exit 1) principal.mts:39 guard: throw new UnauthorizedException(); => throw new ForbiddenException();
+m38 killed (ex-principal, exit 1) principal.mts:40 guard: req.principal = principal; => req.principal = { tenantId: "t-acme" };
+m39 killed (ex-principal, exit 1) principal.mts:45 route: @Controller("me") => @Controller("you")
+m40 killed (ex-principal, exit 1) principal.mts:52 route: return { tenant: this.who.tenantId() }; => return { tenant: this.who.tenantId(), extra: 1 } as { tenant: string };
+m41 killed (ex-collide, exit 1) collide.mts:12 test: as("u-ab", () => cache.set("only-ab", "2")); => (deleted)
+m42 killed (ex-collide, exit 1) collide.mts:12 test: as("u-ab", () => cache.set("only-ab", "2")); => as("u-b", () => cache.set("only-ab", "2"));
+m43 killed (ex-collide, exit 1) collide.mts:11 test: as("u-a", () => cache.set("only-a", "1")); => as("u-x", () => cache.set("only-a", "1"));
+m44 killed (ex-collide, exit 1) collide.mts:8 test: as("t-globex", () => cache.set("k", "globex")); => (deleted)
+m45 killed (ex-collide, exit 1) collide.mts:8 test: as("t-globex", () => cache.set("k", "globex")); => as("t-globex", () => cache.set("j", "globex"));
+m46 survived (ex-collide, exit 0) collide.mts:9 test: if (as("t-acme", () => cache.get("k")) !== "acme") return false; => (deleted)
+m47 survived (ex-collide, exit 0) collide.mts:10 test: if (as("t-globex", () => cache.get("k")) !== "globex") return false; => (deleted)
+m48 killed (ex-collide, exit 1) collide.mts:14 test: return mine.length === 1 && mine[0] === "only-a"; => return mine[0] === "only-a";
+m49 killed (ex-collide, exit 1) collide.mts:14 test: return mine.length === 1 && mine[0] === "only-a"; => return mine.length === 1;
+m50 killed (ex-collide, exit 1) collide.mts:14 test: return mine.length === 1 && mine[0] === "only-a"; => return true;
+m51 killed (ex-collide, exit 1) collide.mts:13 test: const mine = as("u-a", () => cache.keys()); => const mine = as("u-ab", () => cache.keys());
+m52 killed (ex-body-limit, exit 1) body-limit.mts:16 schema: bodyLimit: z.number().int().min(1).max(10_485_760), => bodyLimit: z.number().int().min(1).max(10_485_760).optional(),
+m53 killed (ex-body-limit, exit 1) body-limit.mts:16 schema: bodyLimit: z.number().int().min(1) => bodyLimit: z.number().min(1)
+m54 killed (ex-body-limit, exit 1) body-limit.mts:20 schema: tenants: z.record(z.string().regex(TENANT_ID), limits.partial()), => tenants: z.record(z.string().regex(TENANT_ID), limits),
+m55 killed (ex-body-limit, exit 1) body-limit.mts:20 schema: tenants: z.record(z.string().regex(TENANT_ID), limits.partial()), => tenants: z.record(z.string(), limits.partial()),
+m56 killed (ex-body-limit, exit 1) body-limit.mts:28 message: `invalid configuration: ${[...new Set(paths)].join(", ")}` => `invalid configuration: ${paths[0] ?? ""}`
+m57 killed (ex-body-limit, exit 1) body-limit.mts:46 message: `unknown tenant ${id}` => `unknown tenant`
+m58 killed (ex-body-limit, exit 1) body-limit.mts:46 lookup: !Object.hasOwn(this.cfg.tenants, id) => !(id in this.cfg.tenants)
+m59 killed (ex-body-limit, exit 1) body-limit.mts:46 lookup: if (!Object.hasOwn(this.cfg.tenants, id)) throw new Error(`unknown tenant ${id}`); => (deleted)
+m60 killed (ex-body-limit, exit 1) body-limit.mts:47 lookup: { ...this.cfg.defaults, ...this.cfg.tenants[id] }.bodyLimit => { ...this.cfg.tenants[id], ...this.cfg.defaults }.bodyLimit
+m61 killed (ex-body-limit, exit 1) body-limit.mts:47 lookup: { ...this.cfg.defaults, ...this.cfg.tenants[id] }.bodyLimit => this.cfg.defaults.bodyLimit
+m62 killed (ex-body-limit, exit 1) body-limit.mts:45 lookup: if (id === undefined) return this.cfg.defaults.bodyLimit; => if (id === undefined) return 1_048_576;
+m63 killed (ex-body-limit, exit 1) body-limit.mts:44 lookup: const id = box.getStore(); // peek: a public route has no tenant => const id = box.getStore() ?? "t-acme";
+m64 killed (ex-body-limit, exit 1) body-limit.mts:51 accepts: return bytes <= this.bodyLimit(); => return bytes < this.bodyLimit();
+m65 killed (ex-body-limit, exit 1) body-limit.mts:51 accepts: return bytes <= this.bodyLimit(); => return bytes <= this.cfg.defaults.bodyLimit;
+m66 survived (ex-body-limit, exit 0) body-limit.mts:30 result: return Object.freeze(parsed.data); => return parsed.data;
+m67 killed (ex-body-limit, exit 1) body-limit.mts:13 given: const TENANT_ID = /^[a-z][a-z0-9-]{0,31}$/; => const TENANT_ID = /^[a-z][a-z0-9.-]{0,31}$/;
+m68 killed (ex-break, exit 1) break.mts:34 leak: filter((key) => key.startsWith(current())) => filter((key) => key.startsWith(`${current()}:`))
+m69 killed (ex-break, exit 1) break.mts:34 leak: filter((key) => key.startsWith(current())) => filter((key) => key.length > 0)
+m70 survived (ex-break, exit 0) break.mts:34 leak: filter((key) => key.startsWith(current())) => filter((key) => key.includes(current()))
+m71 killed (ex-break, exit 1) break.mts:34 leak: list: () => [...rows.keys()].filter((key) => key.startsWith(current()))       .map((key) => key.slice(current().length + 1)),   }; }  // Given => list: () => [...rows.keys()].filter((key) => key.startsWith(current()))       .map((key) => key.slice(current().length + 1)),     get: (ref) => rows.get(ref),   }; }  // Given
+m72 killed (ex-break, exit 1) break.mts:33 leak: ...correct(rows), => ...correct(rows),     put: (ref, note) => void rows.set(ref, note),
+m73 killed (ex-break, exit 1) break.mts:22 correct: put: (ref, note) => void rows.set(`${current()}:${ref}`, note), => put: (ref, note) => void rows.set(`${current()}${ref}`, note),
+m74 killed (ex-break, exit 1) break.mts:23 correct: get: (ref) => rows.get(`${current()}:${ref}`), => get: (ref) => rows.get(ref),
+m75 killed (ex-break, exit 1) break.mts:24 correct: list: () => [...rows.keys()].filter((key) => key.startsWith(`${current()}:`)) => list: () => [...rows.keys()].filter((key) => key.startsWith(current()))
+m76 killed (ex-break, exit 1) break.mts:25 correct: .map((key) => key.slice(current().length + 1)),   }; }  // The leak => .map((key) => key),   }; }  // The leak
+m77 survived (ex-break, exit 0) break.mts:43 suite: return as("t-globex", () => r.get("PO-1")) === undefined; => return true;
+m78 survived (ex-break, exit 0) break.mts:48 suite: return as("t-acme", () => r.get("PO-2")) === "acme"; => return as("t-acme", () => r.get("PO-2")) !== undefined;
+m79 killed (ex-break, exit 1) break.mts:58 suite: return as("t-a", () => r.list()).join() === "PO-5"; => return as("t-a", () => r.list()).length >= 1;
+m80 killed (ex-break, exit 1) break.mts:57 suite: as("t-ab", () => r.put("PO-6", "x")); => (deleted)
+m81 killed (ex-break, exit 1) break.mts:13 given: const current = (): string => {   const id = box.getStore();   if (id === undefined) throw new Error("no tenant resolved: fail closed");   return id; }; => const current = (): string => box.getStore() ?? "t-acme";

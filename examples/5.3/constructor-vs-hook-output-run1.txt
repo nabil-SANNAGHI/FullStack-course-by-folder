@@ -1,0 +1,6 @@
+$ node scripts/run-nest-example.mjs examples/5.3/constructor-vs-hook.mts
+init resolved
+constructor's connection open: false
+hook's connection open: true
+hook open when Reader was built: false
+constructor's connection open later: true

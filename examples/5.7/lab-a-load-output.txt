@@ -1,0 +1,11 @@
+$ # the same ten runs while eight busy processes share 4 CPUs
+run 1: pass 166 fail 0 skipped 0
+run 2: pass 166 fail 0 skipped 0
+run 3: pass 166 fail 0 skipped 0
+run 4: pass 166 fail 0 skipped 0
+run 5: pass 166 fail 0 skipped 0
+run 6: pass 166 fail 0 skipped 0
+run 7: pass 166 fail 0 skipped 0
+run 8: pass 166 fail 0 skipped 0
+run 9: pass 166 fail 0 skipped 0
+run 10: pass 166 fail 0 skipped 0

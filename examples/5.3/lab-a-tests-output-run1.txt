@@ -1,0 +1,18 @@
+$ cd acme-orders && npm run test:nest
+✔ AppModule compiles with a valid environment
+✔ get(OrdersService) twice is one instance
+✔ the store is not in the root module: strict get fails
+✔ the build kept the constructor metadata
+✔ a valid order is stored and found
+✔ an invalid order returns the core's message and stores nothing
+✔ find of an unknown ref is undefined
+✔ one order placed row per order, with the ref
+✔ a store that fails propagates its error and nothing is logged
+✔ an overridden store never touches the disk
+✔ CONFIG fails at compile() and names the variable, never the value
+✔ LOGGER rows carry app and obey LOG_LEVEL
+✔ the async provider opens the store and close() closes it
+✔ a DATA_DIR that is a file makes compile() reject
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0

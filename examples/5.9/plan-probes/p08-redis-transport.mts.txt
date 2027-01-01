@@ -1,0 +1,75 @@
+// P8: Transport.REDIS against a throwaway redis-server (REDIS_PORT). Same handlers, other
+// semantics: Redis here is publish/subscribe, so an event nobody is subscribed to is
+// gone, two subscribed services both handle one request, and a request with no service
+// never fails by itself. The channel names and the payload are read with a plain ioredis
+// subscriber. Handlers open gates; nothing sleeps.
+import "reflect-metadata";
+import { Controller, Logger, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, EventPattern, MessagePattern, Payload, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions } from "@nestjs/microservices";
+import { Redis } from "ioredis";
+import { firstValueFrom, timeout } from "rxjs";
+
+Logger.overrideLogger(false); // the transport clients log with a pid and a time
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(50)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const options = { host: "127.0.0.1", port: Number(process.env["REDIS_PORT"]) };
+const handled: string[] = [];
+const waiters: Array<() => void> = [];
+
+const makeModule = (who: string) => {
+  @Controller()
+  class Svc8 {
+    @MessagePattern("quote") quote(@Payload() d: { n: number }) { handled.push(`${who} quote`); waiters.shift()?.(); return { total: d.n * 2, by: who }; }
+    @EventPattern("order.created") created(@Payload() d: { ref: string }) { handled.push(`${who} event ${d.ref}`); waiters.shift()?.(); }
+  }
+  @Module({ controllers: [Svc8] })
+  class Mod {}
+  return Mod;
+};
+const startService = async (who: string) => {
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(makeModule(who), { transport: Transport.REDIS, options, logger: false });
+  await app.listen();
+  return app;
+};
+const nextHandled = (): Promise<void> => new Promise<void>((r) => waiters.push(r));
+
+// a spy: sees every channel and payload
+const spy = new Redis({ ...options, maxRetriesPerRequest: null });
+const seen: string[] = [];
+spy.on("pmessage", (_p: string, channel: string, message: string) => { seen.push(`${channel} ${message}`); });
+await spy.psubscribe("*");
+
+const client = ClientProxyFactory.create({ transport: Transport.REDIS, options });
+await client.connect();
+try {
+  // 1. an event with nobody subscribed is lost
+  await firstValueFrom(client.emit("order.created", { ref: "lost" }));
+  const a = await startService("A");
+  const waitA = nextHandled();
+  await firstValueFrom(client.emit("order.created", { ref: "seen" }));
+  await waitA;
+  show("events handled (the first was published early)", handled);
+  show("channels and payloads a spy saw (emit)", seen);
+  // 2. a request with one service, and the wire
+  seen.length = 0;
+  show("send quote to one service", await firstValueFrom(client.send("quote", { n: 4 })));
+  show("channels and payloads a spy saw (send)", seen.map((m) => m.replace(/"id":"[^"]+"/, '"id":"<id>"')));
+  // 4. two services subscribed to one pattern: both handle the one request
+  const b = await startService("B");
+  handled.length = 0;
+  const both = Promise.all([nextHandled(), nextHandled()]);
+  const reply = await firstValueFrom(client.send("quote", { n: 4 }));
+  await both;
+  show("send with two services: the caller gets", { total: (reply as { total: number }).total });
+  show("send with two services: handled by", [...handled].sort());
+  await a.close();
+  await b.close();
+  // 5. no service at all: nothing fails by itself, the deadline is the caller's
+  try { await firstValueFrom(client.send("quote", { n: 1 }).pipe(timeout(30))); show("send with no service", "replied"); }
+  catch (e) { show("send with no service, timeout(30)", (e as Error).name); }
+} finally {
+  client.close();
+  spy.disconnect();
+}

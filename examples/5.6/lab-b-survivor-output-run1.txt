@@ -1,0 +1,63 @@
+$ bash examples/5.6/probe-lab-b-survivors.sh
+unmutated:
+  built at import: none
+  ScopedTenant own keys: request:object, plain true
+  Link own keys: below:object, plain true
+  Guard own keys: tenant:object, plain true
+  Interceptor own keys: tenant:object, plain true
+  ScopedController own keys: tenant:object, plain true
+  seen after resetCounts: 0
+  two requests, as built: tenant=2 links=4 guard=2 interceptor=2 controller=2
+unmutated typecheck exit: 0
+== g1 scoped-fixture.mts:15 number: 0 => 1
+  typecheck exit 0
+  original: built at import: none
+  mutant:   built at import: tenant=1
+== g2 scoped-fixture.mts:15 number: 0 => 1
+  typecheck exit 0
+  original: built at import: none
+  mutant:   built at import: links=1
+== g3 scoped-fixture.mts:15 number: 0 => 1
+  typecheck exit 0
+  original: built at import: none
+  mutant:   built at import: guard=1
+== g4 scoped-fixture.mts:15 number: 0 => 1
+  typecheck exit 0
+  original: built at import: none
+  mutant:   built at import: interceptor=1
+== g5 scoped-fixture.mts:15 number: 0 => 1
+  typecheck exit 0
+  original: built at import: none
+  mutant:   built at import: controller=1
+== g6 scoped-fixture.mts:16 number: 0 => 1
+  typecheck exit 0
+  original: built at import: none
+  mutant:   built at import: unrelated=1
+== g9 scoped-fixture.mts:25 statement deleted: readonly request: GuardedRequest; => (delet
+  typecheck exit 2: 2 error(s): error TS2339: Property 'request' does not exist 
+  no observation differs
+== g20 scoped-fixture.mts:43 statement deleted: readonly below: Who; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'below' does not exist on
+  no observation differs
+== g29 scoped-fixture.mts:63 statement deleted: readonly tenant: Who; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenant' does not exist o
+  no observation differs
+== g36 scoped-fixture.mts:75 statement deleted: readonly tenant: Who; => (deleted)
+  typecheck exit 2: 1 error(s): error TS2339: Property 'tenant' does not exist o
+  no observation differs
+== g40 scoped-fixture.mts:78 statement deleted: this.tenant = tenant; => (deleted)
+  typecheck exit 2: 1 error(s): error TS2564: Property 'tenant' has no initializ
+  original: Interceptor own keys: tenant:object, plain true
+  mutant:   Interceptor own keys: tenant:undefined, plain true
+== g43 scoped-fixture.mts:92 statement deleted: readonly tenant: ScopedTenant; => (deleted
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenant' does not exist o
+  no observation differs
+== m1 scoped-fixture.mts:23 tenant scope removed: @Injectable({ scope: Scope.REQUEST })...
+  typecheck exit 0
+  no observation differs
+== m8 scoped-fixture.mts:64 chain cut at the guard: constructor(@Inject(top) tenant: Who) 
+  typecheck exit 0
+  no observation differs
+== m9 scoped-fixture.mts:76 chain cut at the interceptor: constructor(@Inject(top) tenant:
+  typecheck exit 0
+  no observation differs

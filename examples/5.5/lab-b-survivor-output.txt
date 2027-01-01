@@ -1,0 +1,57 @@
+$ bash examples/5.5/probe-lab-b-survivors.sh
+unmutated:
+  default limit, a body of 1048575 bytes: 201
+  default limit, a body of 1048576 bytes: 201
+  default limit, a body of 1048577 bytes: 413
+  a guard and an interceptor run: guard then logging
+  DELETE /orders with a body that is not JSON: 405 allow GET, POST
+  a chunked body of 200 bytes, limit 64: 413
+  POST /orders/export: 405 allow GET
+  PUT /orders/export: 405 allow GET
+  PATCH /orders/export: 405 allow GET
+  DELETE /orders/export: 405 allow GET
+  OPTIONS /orders/export: 405 allow GET
+  x-request-id on an unknown path: 404 r-1
+  AppModule instance keys: bodyLimit
+  OrdersController instance keys: orders
+  Nest suite: tests 30 pass 30 fail 0 
+  Part 04 suite: tests 21 pass 21 fail 0 
+  Express suite: tests 24 pass 24 fail 0 
+unmutated typecheck exit: 0
+== g1 app.module.mts:31 statement deleted: readonly bodyLimit: number; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'bodyLimit' does not exis
+  no observation differs
+== g4 app.module.mts:47 number: 1_048_576 => 1048575
+  typecheck exit 0
+  original: default limit, a body of 1048576 bytes: 201
+  mutant:   default limit, a body of 1048576 bytes: 413
+== g5 app.module.mts:47 number: 1_048_576 => 1048577
+  typecheck exit 0
+  original: default limit, a body of 1048577 bytes: 413
+  mutant:   default limit, a body of 1048577 bytes: 201
+== g37 orders.controller.mts:22 statement deleted: readonly orders: OrdersService; => (del
+  typecheck exit 2: 5 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== g74 order-api.suite.mts:300 condition: features.auth => true
+  typecheck exit 0
+  original: Part 04 suite: tests 21 pass 21 fail 0 
+  original: Express suite: tests 24 pass 24 fail 0 
+  mutant:   Part 04 suite: tests 26 pass 23 fail 3 
+  mutant:   Express suite: tests 29 pass 26 fail 3 
+== m8 app.module.mts:43 method: RequestMethod.POST => RequestMethod.ALL
+  typecheck exit 0
+  original: DELETE /orders with a body that is not JSON: 405 allow GET, POST
+  mutant:   DELETE /orders with a body that is not JSON: 400 allow null
+== m11 app.module.mts:42 limit: express.json({ limit: this.bodyLimit }) => express.json({ 
+  typecheck exit 0
+  original: a chunked body of 200 bytes, limit 64: 413
+  mutant:   a chunked body of 200 bytes, limit 64: 201
+== m15 app.module.mts:30 interface: export class AppModule implements NestModule { => expo
+  typecheck exit 2: 1 error(s): error TS6196: 'NestModule' is declared but never
+  no observation differs
+== m20 orders.controller.mts:58 fallback removed: @All("export")... => (deleted)
+  typecheck exit 0
+  no observation differs
+== m32 pipeline.module.mts:20 guard after interceptors: { provide: APP_GUARD, useExisting:
+  typecheck exit 0
+  no observation differs

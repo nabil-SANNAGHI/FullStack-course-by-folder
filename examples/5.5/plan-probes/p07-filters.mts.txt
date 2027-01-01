@@ -1,0 +1,222 @@
+// P7: exception filters: what a catch-all sees, precedence, headers, the adapter, delegation.
+import {
+  All, BadRequestException, Catch, Controller, Get, HttpException, Inject, Injectable, Module,
+  NotFoundException, Post, Res, StreamableFile, MethodNotAllowedException, UseFilters,
+} from "@nestjs/common";
+import type { ArgumentsHost, ExceptionFilter } from "@nestjs/common";
+import { APP_FILTER, BaseExceptionFilter, HttpAdapterHost, NestFactory } from "@nestjs/core";
+import { Readable } from "node:stream";
+import { ExpressAdapter } from "@nestjs/platform-express";
+import express from "express";
+import type { Response } from "express";
+import { hit, start } from "./h.mts";
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+let last = "";
+
+function causeOf(c: unknown): string {
+  const o = c as Record<string, unknown>;
+  const keys = ["status", "type", "limit"].filter((k) => k in o).map((k) => `${k}=${String(o[k])}`);
+  return `${(c as Error).constructor.name}{${keys.join(" ")}}`;
+}
+
+function describe(e: unknown, host: ArgumentsHost): string {
+  const res = host.switchToHttp().getResponse<Response>();
+  if (e instanceof HttpException) {
+    const own = Object.keys(e).filter((k) => !["response", "status", "options", "cause"].includes(k));
+    return `${e.constructor.name} status=${e.getStatus()} response=${JSON.stringify(e.getResponse())}`
+      + ` cause=${e.cause === undefined ? "none" : causeOf(e.cause)}`
+      + `${own.length ? ` own=${own.join(",")}` : ""} headersSent=${res.headersSent}`;
+  }
+  if (e instanceof Error) {
+    const props = Object.keys(e).map((k) => `${k}=${JSON.stringify((e as unknown as Record<string, unknown>)[k])}`);
+    return `${e.constructor.name} message=${JSON.stringify(e.message)} props=[${props.join(" ")}] headersSent=${res.headersSent}`;
+  }
+  return `${typeof e} ${String(e)}`;
+}
+
+@Catch()
+class Spy implements ExceptionFilter {
+  catch(e: unknown, host: ArgumentsHost): void {
+    last = describe(e, host);
+    const res = host.switchToHttp().getResponse<Response>();
+    if (res.headersSent) { res.destroy(); return; }
+    res.status(599).json({ spy: true });
+  }
+}
+
+@Controller("t")
+class T {
+  @Get("http") http(): never { throw new NotFoundException({ error: { code: "NOT_FOUND" } }); }
+  @Get("plain") plain(): never { throw new Error("a bug"); }
+  @Get("string") str(): never { throw "just a string"; }
+  @Post("echo") echo(): string { return "ok"; }
+  @Get("stream-before") before(): StreamableFile {
+    return new StreamableFile(Readable.from((async function* () { throw new Error("before the first byte"); yield ""; })()));
+  }
+  @Get("stream-after") after(): StreamableFile {
+    return new StreamableFile(Readable.from((async function* () { yield "one\n"; await sleep(20); throw new Error("after the first chunk"); })()));
+  }
+  @Get(":ref") one(): string { return "one"; }
+  @All(":ref") fallback(@Res({ passthrough: true }) res: Response): never {
+    res.set("allow", "GET");
+    throw new MethodNotAllowedException({ error: { code: "METHOD_NOT_ALLOWED" } });
+  }
+}
+
+@Controller("u")
+class U { @Get() u(): string { return "u"; } }
+
+@Module({ controllers: [T, U], providers: [{ provide: APP_FILTER, useClass: Spy }] })
+class M {}
+
+console.log("== what a global @Catch() filter receives (body limit 64 bytes)");
+{
+  const { app, url } = await start(M, (a) => {
+    (a as unknown as { useBodyParser(t: string, o: object): void }).useBodyParser("json", { limit: 64 });
+  }, { bodyParser: false });
+  try {
+    const call = async (label: string, path: string, method = "GET", body?: string) => {
+      last = "(filter not called)";
+      let status: number | string;
+      try {
+        const r = await hit(`${url}${path}`, method, body);
+        status = r.status;
+      } catch (e) {
+        status = `client ${(e as Error).constructor.name}`;
+      }
+      await sleep(40);
+      console.log(`${label}: ${status}\n    ${last}`);
+    };
+    await call("handler throws HttpException", "/t/http");
+    await call("handler throws Error", "/t/plain");
+    await call("handler throws a string", "/t/string");
+    await call("unknown path", "/nowhere");
+    await call("wrong method, no fallback route", "/u", "DELETE");
+    await call("bad JSON", "/t/echo", "POST", "{");
+    await call("body over the limit", "/t/echo", "POST", JSON.stringify({ pad: "x".repeat(100) }));
+    await call("bad %-escape", "/t/%E0%A4%A");
+    await call("stream fails before the first byte", "/t/stream-before");
+    await call("stream fails after the first chunk", "/t/stream-after");
+    await call("wrong method, @All fallback sets Allow then throws", "/t/abc", "DELETE");
+    const r = await hit(`${url}/t/abc`, "DELETE");
+    console.log(`    answer: ${r.status} allow=${r.headers.get("allow")} ${r.text}`);
+  } finally { await app.close(); }
+}
+
+console.log("== precedence between filters of different @Catch types");
+{
+  const order: string[] = [];
+  const mk = (name: string, ...types: (new (...a: never[]) => unknown)[]) => {
+    class F implements ExceptionFilter {
+      catch(_e: unknown, host: ArgumentsHost): void {
+        order.push(name);
+        host.switchToHttp().getResponse<Response>().status(599).json({ by: name });
+      }
+    }
+    Catch(...(types as never[]))(F);
+    return F;
+  };
+  @Controller("x") class X { @Get("http") h(): never { throw new BadRequestException(); } @Get("plain") p(): never { throw new Error("x"); } }
+  const combos: [string, () => ExceptionFilter[]][] = [
+    ["global [catch-all, HttpException]", () => [new (mk("all"))(), new (mk("http", HttpException))()]],
+    ["global [HttpException, catch-all]", () => [new (mk("http", HttpException))(), new (mk("all"))()]],
+  ];
+  for (const [label, filters] of combos) {
+    @Module({ controllers: [X] }) class XM {}
+    const { app, url } = await start(XM, (a) => a.useGlobalFilters(...filters()));
+    try {
+      for (const p of ["http", "plain"]) {
+        order.length = 0;
+        const r = await hit(`${url}/x/${p}`);
+        console.log(`  ${label}, handler throws ${p}: ${r.status} ${r.text} (ran: ${order.join(",")})`);
+      }
+    } finally { await app.close(); }
+  }
+  // APP_FILTER providers: the same two orders, then APP_FILTER against useGlobalFilters.
+  for (const [label, list] of [["APP_FILTER [catch-all, HttpException]", ["all", "http"]],
+    ["APP_FILTER [HttpException, catch-all]", ["http", "all"]]] as const) {
+    const providers = list.map((n) => ({
+      provide: APP_FILTER, useClass: n === "all" ? mk("all") : mk("http", HttpException),
+    }));
+    @Module({ controllers: [X], providers }) class XM2 {}
+    const { app, url } = await start(XM2);
+    try {
+      order.length = 0;
+      const r = await hit(`${url}/x/http`);
+      console.log(`  ${label}, handler throws http: ran ${order.join(",")}`);
+      void r;
+    } finally { await app.close(); }
+  }
+  {
+    @Module({ controllers: [X], providers: [{ provide: APP_FILTER, useClass: mk("APP_FILTER:all") }] })
+    class XM3 {}
+    const { app, url } = await start(XM3, (a) => a.useGlobalFilters(new (mk("useGlobalFilters:all"))()));
+    try {
+      order.length = 0;
+      await hit(`${url}/x/plain`);
+      console.log(`  APP_FILTER catch-all beside useGlobalFilters catch-all: ran ${order.join(",")}`);
+    } finally { await app.close(); }
+  }
+  // Method-level @Catch(NotFoundException) beside a global catch-all.
+  @Controller("y") class Y {
+    @Get("nf") @UseFilters(mk("method:NotFound", NotFoundException)) nf(): never { throw new NotFoundException(); }
+    @Get("bad") @UseFilters(mk("method:NotFound", NotFoundException)) bad(): never { throw new BadRequestException(); }
+  }
+  @Module({ controllers: [Y] }) class YM {}
+  const { app, url } = await start(YM, (a) => a.useGlobalFilters(new (mk("global:all"))()));
+  try {
+    for (const p of ["nf", "bad"]) {
+      order.length = 0;
+      const r = await hit(`${url}/y/${p}`);
+      console.log(`  method @Catch(NotFoundException) + global catch-all, ${p}: ran ${order.join(",")}`);
+      void r;
+    }
+  } finally { await app.close(); }
+}
+
+console.log("== HttpAdapterHost, BaseExceptionFilter, DI in a filter");
+{
+  @Injectable()
+  @Catch()
+  class Neutral implements ExceptionFilter {
+    readonly host: HttpAdapterHost;
+    constructor(@Inject(HttpAdapterHost) host: HttpAdapterHost) { this.host = host; }
+    catch(e: unknown, argsHost: ArgumentsHost): void {
+      const { httpAdapter } = this.host;
+      const ctx = argsHost.switchToHttp();
+      httpAdapter.setHeader(ctx.getResponse(), "x-seen-by", "adapter");
+      httpAdapter.reply(ctx.getResponse(), { path: httpAdapter.getRequestUrl(ctx.getRequest()),
+        method: httpAdapter.getRequestMethod(ctx.getRequest()), isError: e instanceof Error }, 418);
+    }
+  }
+  @Controller("z") class Z { @Get() z(): never { throw new Error("x"); } }
+  @Module({ controllers: [Z], providers: [{ provide: APP_FILTER, useClass: Neutral }] }) class ZM {}
+  const { app, url } = await start(ZM);
+  try {
+    const r = await hit(`${url}/z`);
+    console.log(`  adapter reply: ${r.status} x-seen-by=${r.headers.get("x-seen-by")} ${r.text}`);
+  } finally { await app.close(); }
+
+  const seenByBase: string[] = [];
+  @Catch()
+  class Delegating extends BaseExceptionFilter {
+    override catch(e: unknown, host: ArgumentsHost): void {
+      seenByBase.push(e instanceof Error ? e.message : "non-error");
+      super.catch(e, host);
+    }
+  }
+  @Controller("b") class B { @Get("plain") p(): never { throw new Error("secret detail"); } @Get("http") h(): never { throw new BadRequestException("bad"); } }
+  @Module({ controllers: [B] }) class BM {}
+  const adapter = new ExpressAdapter(express());
+  const app2 = await NestFactory.create(BM, adapter, { logger: false, abortOnError: false });
+  app2.useGlobalFilters(new Delegating(adapter));
+  await app2.listen(0, "127.0.0.1");
+  const port = (app2.getHttpServer().address() as { port: number }).port;
+  try {
+    for (const p of ["plain", "http"]) {
+      const r = await hit(`http://127.0.0.1:${port}/b/${p}`);
+      console.log(`  BaseExceptionFilter delegation, ${p}: ${r.status} ${r.text} (seen: ${seenByBase.join(",")})`);
+    }
+  } finally { await app2.close(); }
+}

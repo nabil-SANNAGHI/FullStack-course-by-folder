@@ -1,0 +1,101 @@
+// file: acme-orders/api-nest/test/adapters.test.mts
+// The same module on the Express adapter and on the Fastify adapter (Section 5.10.5):
+// the filter of Section 5.5.9 is Express-only, a filter written on HttpAdapterHost is
+// neutral, and the load script of Section 4.9.9 gives a REPORT of the right shape from
+// both. The test asserts shape only: a comparison of two numbers is not a test.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { Catch, Controller, Get, HttpException, Module } from "@nestjs/common";
+import type { ArgumentsHost, ExceptionFilter, INestApplication } from "@nestjs/common";
+import { APP_FILTER, HttpAdapterHost, NestFactory } from "@nestjs/core";
+import { ExpressAdapter } from "@nestjs/platform-express";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import { FastifyAdapter } from "@nestjs/platform-fastify";
+import type { NestFastifyApplication } from "@nestjs/platform-fastify";
+import type { AddressInfo } from "node:net";
+import { loadRun } from "../../server/bin/load.mts";
+
+const limit = { timeout: 60_000 };
+
+// The Express form, as AppExceptionFilter writes it: the Express response's methods.
+@Catch(HttpException)
+class ExpressForm implements ExceptionFilter {
+  catch(exception: HttpException, host: ArgumentsHost): void {
+    const res = host.switchToHttp().getResponse<{ status(c: number): { json(b: unknown): void } }>();
+    res.status(exception.getStatus()).json({ error: { code: "FORM" } });
+  }
+}
+
+// The neutral form: the adapter writes the response, so the filter does not know which.
+@Catch(HttpException)
+class Neutral implements ExceptionFilter {
+  readonly host: HttpAdapterHost;
+  constructor(host: HttpAdapterHost) {
+    this.host = host;
+  }
+  catch(exception: HttpException, host: ArgumentsHost): void {
+    const res = host.switchToHttp().getResponse();
+    this.host.httpAdapter.reply(res, { error: { code: "FORM" } }, exception.getStatus());
+  }
+}
+
+@Controller()
+class Routes {
+  @Get("items") items(): { ok: true } { return { ok: true }; }
+  @Get("teapot") teapot(): never { throw new HttpException("short", 418); }
+}
+
+function moduleWith(neutral: boolean) {
+  @Module({
+    controllers: [Routes],
+    providers: [{
+      provide: APP_FILTER,
+      inject: [HttpAdapterHost],
+      useFactory: (host: HttpAdapterHost) => (neutral ? new Neutral(host) : new ExpressForm()),
+    }],
+  })
+  class Adapted {}
+  return Adapted;
+}
+
+async function start(adapter: "express" | "fastify", neutral: boolean) {
+  const options = { logger: false, abortOnError: false } as const;
+  const app: INestApplication = adapter === "express"
+    ? await NestFactory.create<NestExpressApplication>(moduleWith(neutral), new ExpressAdapter(), options)
+    : await NestFactory.create<NestFastifyApplication>(moduleWith(neutral), new FastifyAdapter(), options);
+  await app.listen(0, "127.0.0.1");
+  const port = (app.getHttpServer().address() as AddressInfo).port;
+  return { app, base: `http://127.0.0.1:${port}` };
+}
+
+test("the neutral filter answers alike on both adapters", limit, async (t) => {
+  for (const adapter of ["express", "fastify"] as const) {
+    const { app, base } = await start(adapter, true);
+    t.after(() => app.close());
+    const res = await fetch(`${base}/teapot`);
+    assert.equal(res.status, 418, adapter);
+    assert.deepEqual(await res.json(), { error: { code: "FORM" } }, adapter);
+  }
+});
+
+test("the Express-form filter works on Express and fails on Fastify", limit, async (t) => {
+  const express = await start("express", false);
+  const fastify = await start("fastify", false);
+  t.after(() => Promise.all([express.app.close(), fastify.app.close()]));
+  assert.equal((await fetch(`${express.base}/teapot`)).status, 418);
+  const broken = await fetch(`${fastify.base}/teapot`);
+  assert.equal(broken.status, 500);
+  assert.deepEqual(await broken.json(), { statusCode: 500, message: "Internal server error" });
+});
+
+test("the load script reports the same shape from both adapters", limit, async (t) => {
+  for (const adapter of ["express", "fastify"] as const) {
+    const { app, base } = await start(adapter, true);
+    t.after(() => app.close());
+    const report = await loadRun(`${base}/items`, { requests: 40, concurrency: 4 });
+    assert.equal(report.requests, 40, adapter);
+    assert.equal(report.failed, 0, adapter);
+    assert.ok(report.throughput > 0, adapter);
+    assert.ok(report.p50 <= report.p95 && report.p95 <= report.p99, adapter);
+  }
+});

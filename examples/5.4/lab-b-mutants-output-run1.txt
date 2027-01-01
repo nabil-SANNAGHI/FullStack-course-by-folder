@@ -1,0 +1,154 @@
+$ bash examples/5.4/probe-lab-b-mutants.sh
+scratch baseline: pass 64, skipped 13, fail 0, processes left: 0, folders left: 0
+generated 122: skipped 16 (12 does not parse, 4 type position: no runtime effect)
+run 106: killed by the module's own test file 79, killed only by another test file 4,
+    hung 1, survived 22
+survivors that pass every test and change only the summary's pass or skipped counts: 4
+runs that left a process (killed by pid) or a folder behind: 5
+    (orders.controller.mts:36 hung; store.module.mts:72 killed; nest-host.mts:34 killed;
+    store.module.mts:74 killed; contract.test.mts:21 survived)
+by class (run: killed + hung / survived):
+  adapter            2    2 / 0
+  argument           5    3 / 2
+  await              6    6 / 0
+  body parser flag   2    0 / 2
+  body parser        2    2 / 0
+  boolean            6    5 / 1
+  borrowed export    1    1 / 0
+  case gated         3    3 / 0
+  case ungated       3    0 / 3
+  cleanup            3    0 / 3
+  condition          8    8 / 0
+  decorator order    1    0 / 1
+  decorator          1    0 / 1
+  default            2    2 / 0
+  equality           5    5 / 0
+  export body        1    1 / 0
+  export path        1    1 / 0
+  export type        2    2 / 0
+  export             1    0 / 1
+  exports            1    1 / 0
+  factory            2    0 / 2
+  find forwarding    1    1 / 0
+  gate reason        1    0 / 1
+  gate               4    4 / 0
+  inject removed     1    1 / 0
+  limit              3    3 / 0
+  log folder         1    1 / 0
+  log name           1    1 / 0
+  not forwarded      2    2 / 0
+  number             2    2 / 0
+  optional chain     1    1 / 0
+  order              1    1 / 0
+  provider removed   2    2 / 0
+  route order        1    1 / 0
+  setting            4    4 / 0
+  statement deleted  20   16 / 4
+  status             2    1 / 1
+  token              1    1 / 0
+by file:
+  app.module.mts           1    1 / 0
+  contract.test.mts        6    2 / 4
+  host-settings.test.mts   2    1 / 1
+  nest-host.mts            41   38 / 3
+  order-api.suite.mts      11   7 / 4
+  orders.controller.mts    20   15 / 5
+  orders.service.mts       10   6 / 4
+  store.module.mts         15   14 / 1
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 1; 137 would mean
+    the -k kill was needed
+survivors (22), grouped by reason (count, reason, then file:line, class, change):
+  1x Lab A survivor: same behaviour on every input tried (own keys and descriptors of
+      the instance: the constructor assigns what the declaration defines); `tsc -p
+      api-nest` rejects it (TS2339), so the typecheck gate kills it, the tests do not
+    - orders.controller.mts:26 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+  1x Lab A survivor: observable by an untested input: the order of the instance's own
+      keys (orders, logger becomes logger, orders); the typecheck rejects it (TS2339)
+    - orders.service.mts:22 statement deleted: readonly orders: OrderService; =>
+        (deleted)
+  1x Lab A survivor: same behaviour on every input tried (the last field: own keys and
+      descriptors are equal); the typecheck rejects it (TS2339)
+    - orders.service.mts:23 statement deleted: readonly logger: Logger; => (deleted)
+  1x same behaviour on every input tried (the field of StoreCloser: the constructor
+      assigns it and onModuleDestroy reads it, so the shutdown tests pass); the typecheck
+      rejects it (TS2339)
+    - store.module.mts:35 statement deleted: readonly store: OrderStore; =>
+        (deleted)
+  1x observable by an untested input: a form-encoded body
+      (`application/x-www-form-urlencoded`): the original reads no body (`expected object,
+      received undefined`), the mutant parses it (`currency: ...`); both answer 400, and
+      the JSON limit is unchanged because `useBodyParser` runs before `init()`
+      (body-parser.mts); the typecheck does not see it
+    - nest-host.mts:33 boolean: false => true
+  1x Lab A survivor, still alive: observable by an untested input: a query with two
+      bad fields (`limit; cursor` against `limit, cursor`); no Lab B test sends one; the
+      typecheck does not see it
+    - orders.controller.mts:21 factory: .join("; ") => .join(", ")
+  1x Lab A survivor, still alive: observable by an untested input: a query with two
+      bad fields (one message against two); the typecheck does not see it
+    - orders.controller.mts:21 factory: issues.map((issue) => issue.message) =>
+        issues.slice(0, 1).map((issue) => issue.message)
+  1x Lab A survivor, still alive: behaves alike on every input tried (a valid POST,
+      the same POST again, an invalid POST: equal status, header names and body), because
+      201 is the default of `@Post()`; only the `__httpCode__` metadata differs (201
+      against undefined); the typecheck rejects it only because the mutant leaves an
+      import unused
+    - orders.controller.mts:33 status: @HttpCode(HttpStatus.CREATED) => (deleted)
+  1x Lab A survivor, still alive: same behaviour on every input tried (every
+      observation equal, the metadata of `create` included: path, method and
+      `__httpCode__`); the typecheck accepts it
+    - orders.controller.mts:32 decorator order: @Post()  
+        @HttpCode(HttpStatus.CREATED) => @HttpCode(HttpStatus.CREATED)   @Post()
+  1x Lab A survivor, still alive: observable only through the `__injectable__`
+      metadata (true against undefined): Nest 12.8.0 built the class without it and every
+      test passes (the `@Inject` decorators make tsc emit the metadata); the typecheck
+      rejects it only because the mutant leaves an import unused
+    - orders.service.mts:20 decorator: @Injectable() => (deleted)
+  1x behaves alike on every input tried (an export of two orders and of 300: status,
+      header names, size and lines equal); not shown for a stream that pauses again; the
+      typecheck accepts it
+    - orders.service.mts:48 export: return this.orders.exportLines(); => return
+        this.orders.exportLines().pause();
+  2x observable by an untested input: a form-encoded body (the original reads no body,
+      the mutant parses it); both answer 400, and the JSON limit is unchanged because
+      `useBodyParser` runs before `init()` (body-parser.mts); the typecheck does not see
+      it
+    - nest-host.mts:33 body parser flag: bodyParser: false => bodyParser: true
+    - nest-host.mts:33 body parser flag: , bodyParser: false } => }
+  1x not covered by an input: the reason is printed beside each skipped case and no
+      assertion reads it; only the runner's skip line differs
+    - order-api.suite.mts:60 gate reason: skip: "needs the request pipeline (Chapter
+        5.5)" => skip: "x"
+  3x a case moved from run to skipped reports no failure: the runs pass and only the
+      summary's counts change (pass 11 to 10, skipped 13 to 14); the checkpoint prints
+      those counts, no test asserts them
+    - order-api.suite.mts:69 case ungated: GET /health is 200 {"status":"ok"}`,
+        always => GET /health is 200 {"status":"ok"}`, limit
+    - order-api.suite.mts:193 case ungated: a failing export ends the body, the
+        server lives`, always => a failing export ends the body, the server lives`,
+        limit
+    - order-api.suite.mts:117 case ungated: GET /orders/export is NDJSON of every
+        order`, always => GET /orders/export is NDJSON of every order`, limit
+  1x `list: true` removed: the three list cases are not registered, nothing fails and
+      only the summary's pass count changes (11 to 8); no test asserts the count
+    - contract.test.mts:24 argument: { list: true, pipeline: false } => { pipeline:
+        false }
+  1x not covered by an input: no test reads the hook rows or open handles of the
+      closed app; the scratch run left no process and no folder
+    - contract.test.mts:20 cleanup: await host.close(); => (deleted)
+  1x the temporary folder of the fixture stays (the run listed it as LEFT); no
+      assertion looks at the disk after a case ends
+    - contract.test.mts:21 cleanup: await fixture.dispose(); => (deleted)
+  1x not covered by an input: every case still ends and the scratch run left no
+      process; no test holds a connection open at close
+    - contract.test.mts:18 cleanup: server.closeAllConnections(); => (deleted)
+  1x the mutated test passes: its other leg (a limit one byte short answers 413) still
+      pins the boundary, and the exact leg now shows only that a limit above the body
+      accepts it
+    - host-settings.test.mts:91 argument: { bodyLimit: size } => { bodyLimit: size +
+        1 }
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

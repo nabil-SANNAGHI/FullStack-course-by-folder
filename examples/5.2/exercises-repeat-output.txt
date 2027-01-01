@@ -1,0 +1,6 @@
+ex-stack: 10 of 10 runs passed
+ex-params: 10 of 10 runs passed
+ex-typed: 10 of 10 runs passed
+ex-v2: 10 of 10 runs passed
+ex-collect: 10 of 10 runs passed
+ex-midstream: 10 of 10 runs passed

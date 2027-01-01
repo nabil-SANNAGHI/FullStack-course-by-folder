@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.6/resolving-the-tenant.mts
+guard (principal decides):
+tok-ana /o                     200 orders of t-acme
+tok-gus /o                     200 orders of t-globex
+tok-ana /o t-acme              200 orders of t-acme
+tok-ana /o t-globex            403 TENANT_MISMATCH
+tok-old /o                     403 TENANT_DISABLED
+no token /o                    401 UNAUTHENTICATED
+middleware trusting the header:
+tok-ana /o t-globex            200 orders of t-globex

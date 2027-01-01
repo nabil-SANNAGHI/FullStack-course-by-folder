@@ -1,0 +1,58 @@
+$ tsc -p tsconfig.json   # the repository's strict options + experimentalDecorators
+src/p01d-param-property.mts(3,15): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+exit 2
+$ tsc -p tsconfig.build.json   # emit .mjs
+src/p01d-param-property.mts(3,15): error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled.
+exit 2
+$ node dist/p01-app.mjs
+200 hello nest
+$ grep design:paramtypes dist/p01-hello.controller.mjs
+24:    __metadata("design:paramtypes", []),
+29:    __metadata("design:paramtypes", [GreetingService])
+$ node src/p01-app.mts   # Node type stripping
+file://<tmp>/probes/src/p01-app.mts:8
+@Module({ controllers: [HelloController], providers: [GreetingService] })
+^
+
+SyntaxError: Invalid or unexpected token
+exit 1
+$ node src/p01d-param-property.mts   # a parameter property, no decorator
+SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+  code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+$ node src/p01-greeting.service.mts
+file://<tmp>/probes/src/p01-greeting.service.mts:3
+@Injectable()
+^
+
+SyntaxError: Invalid or unexpected token
+$ tsx src/p01-app.mts   # tsx 4.23.15, no tsconfig
+file://<tmp>/node_modules/@nestjs/common/decorators/http/request-mapping.decorator.js:12
+        Reflect.defineMetadata(PATH_METADATA, path, descriptor.value);
+                                                               ^
+
+TypeError: Cannot read properties of undefined (reading 'value')
+    at file://<tmp>/node_modules/@nestjs/common/decorators/http/request-mapping.decorator.js:12:64
+$ tsx src/p01-app.mts   # tsconfig with experimentalDecorators + emitDecoratorMetadata
+[Nest] <pid> - <time> ERROR [ExceptionsHandler] TypeError: Cannot read properties of undefined (reading 'greet')
+    at HelloController.hello (<tmp>/probes/tsx-b/src/p01-hello.controller.mts:14:26)
+500 {"statusCode":500,"message":"Internal server error"}
+$ tsx src/p01-app.mts   # same, plus @Inject(GreetingService) on the parameter
+200 hello nest
+$ tsc -p tsconfig.std.json   # no experimentalDecorators (standard decorators)
+src/p01-hello.controller.mts(12,3): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  The runtime will invoke the decorator with 2 arguments, but the decorator expects 3.
+src/p01-hello.controller.mts(12,4): error TS1270: Decorator function return type 'void | TypedPropertyDescriptor<unknown>' is not assignable to type 'void | (() => string)'.
+  Type 'TypedPropertyDescriptor<unknown>' is not assignable to type 'void | (() => string)'.
+exit 2
+$ tsc -p tsconfig.meta.json   # emitDecoratorMetadata without experimentalDecorators
+tsconfig.meta.json(3,24): error TS5052: Option 'emitDecoratorMetadata' cannot be specified without specifying option 'experimentalDecorators'.
+$ tsc -p tsconfig.p02b.json   # interface imported without import type
+src/p02b-ts1272.mts(4,10): error TS1484: 'Mailer' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+exit 2
+$ tsc -p tsconfig.cjs-verbatim.json   # a .cts file under verbatimModuleSyntax
+src-cjs/app.cts(2,10): error TS1286: ECMAScript imports and exports cannot be written in a CommonJS file under 'verbatimModuleSyntax'.
+src-cjs/app.cts(2,22): error TS1286: ECMAScript imports and exports cannot be written in a CommonJS file under 'verbatimModuleSyntax'.
+exit 2
+$ tsc -p tsconfig.cjs.json && node dist-cjs/app.cjs   # CommonJS, require() of ESM-only Nest
+tsc exit 0
+200

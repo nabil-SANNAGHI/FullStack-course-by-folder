@@ -448,8 +448,7 @@ To verify at chapter time (decisions logged by each chapter's plan writer):
 - **Graceful shutdown and `next start`.** 4.11 uses the lab server; the Next.js server's
   own `SIGTERM` behaviour (3.11) is not re-measured unless the chapter plan finds it
   necessary and says so.
-- **The unreviewed draft on `origin/deepiaworkflow`** was not read and is not used. Part
-  04 starts from `main` (8dff125).
+- **Part 04 starts from `main` (8dff125).**
 
 ## 11. Accepted gaps (decided now)
 

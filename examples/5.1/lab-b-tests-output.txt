@@ -1,0 +1,36 @@
+$ cd acme-orders && node --test api-express/test/request-context.test.mts \
+    api-express/test/access-log.test.mts api-express/test/express-server.test.mts \
+    api-express/test/serve-express.test.mts \
+    server/test/start-app-create-server.test.mts
+✔ one line per request, with the id from the context
+✔ a request no route answers is logged with its 404
+✔ an aborted request is logged once, with Node's status
+✔ the four options are on the server, with their defaults
+✔ withProbes answers /livez and /readyz in front of Express
+✔ drainServer lets a handler in flight finish
+✔ a configured bodyLimit reaches the router
+✔ the context is visible in an async handler after an await
+✔ the context survives express.json() on a two-packet body
+✔ an unsafe tenant or id is replaced, a missing one defaulted
+✔ flags beat the environment; Express and /livez answer
+✔ a bad configuration exits 2, a crash at start exits 1
+✔ SIGTERM ends the child with exit 0 after the drained line
+✔ the factory gets the options the configuration gives
+✔ its server is the one returned, with probes, and is drained
+✔ an async factory is awaited, a rejecting one rejects
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+$ cd acme-orders && node --test api-express/test/contract.test.mts \
+    server/test/contract.test.mts   # the four new cases, one line each
+✔ Express app: an unknown path is 404 NOT_FOUND
+✔ Express app: a trailing slash or another case is 404
+✔ Express app: a safe x-request-id is echoed
+✔ Express app: an unsafe or missing x-request-id becomes a UUID
+✔ Part 04 server: an unknown path is 404 NOT_FOUND
+✔ Part 04 server: a trailing slash or another case is 404
+✔ Part 04 server: a safe x-request-id is echoed
+✔ Part 04 server: an unsafe or missing x-request-id becomes a UUID
+ℹ tests 30
+ℹ pass 30
+ℹ fail 0

@@ -1,0 +1,51 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 166
+ℹ pass 166
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/{order-repository.contract,\
+    sqlite-adapter,data-module}.test.mjs
+✔ file: the same HTTP behaviour, two tenants apart
+✔ memory: the same HTTP behaviour, two tenants apart
+✔ sqlite: the same HTTP behaviour, two tenants apart
+✔ the sqlite connection is closed when the application closes
+✔ a test replaces the adapter by its token, and the feature uses the double
+✔ the file adapter without a store module fails at boot, naming the token
+✔ memory: an order is stored and read back equal
+✔ memory: an update replaces the order and keeps its place
+✔ memory: list pages by position and says when more remain
+✔ memory: the same ref in two tenants is two orders
+✔ memory: list and export hold only my orders, and are not empty
+✔ memory: a tenant id that starts with another's is another tenant
+✔ memory: putAll stores all of its orders, or none
+✔ memory: the export has one JSON line per order, the last line wins
+✔ memory: outside a tenant every call fails closed
+✔ file: an order is stored and read back equal
+✔ file: an update replaces the order and keeps its place
+✔ file: list pages by position and says when more remain
+✔ file: the same ref in two tenants is two orders
+✔ file: list and export hold only my orders, and are not empty
+✔ file: a tenant id that starts with another's is another tenant
+✔ file: putAll stores all of its orders, or none
+✔ file: the export has one JSON line per order, the last line wins
+✔ file: outside a tenant every call fails closed
+✔ sqlite: an order is stored and read back equal
+✔ sqlite: an update replaces the order and keeps its place
+✔ sqlite: list pages by position and says when more remain
+✔ sqlite: the same ref in two tenants is two orders
+✔ sqlite: list and export hold only my orders, and are not empty
+✔ sqlite: a tenant id that starts with another's is another tenant
+✔ sqlite: putAll stores all of its orders, or none
+✔ sqlite: the export has one JSON line per order, the last line wins
+✔ sqlite: outside a tenant every call fails closed
+✔ rows map to the domain object and back, in line order
+✔ a broken storage rule is INVALID_INPUT with fixed text; the driver's is the cause
+✔ any other driver failure is SAVE_FAILED on every call; the cause is kept
+✔ an error that is already an AppError passes through unchanged
+✔ a tenant id is bound, never joined into the SQL text
+✔ a rule that fails the second order rolls back the first
+✔ when the engine already rolled back, the first error is the one reported
+ℹ tests 40
+ℹ pass 40
+ℹ fail 0
+ℹ skipped 0

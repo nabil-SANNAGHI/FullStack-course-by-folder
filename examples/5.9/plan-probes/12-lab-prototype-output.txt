@@ -1,0 +1,16 @@
+typecheck api-nest: 0 lines of errors
+all Nest tests:
+ℹ tests 281 ℹ pass 281 ℹ fail 0 ℹ skipped 0 
+tests per file (new and changed files):
+  quote-handler 6
+  quote-client 6
+  quote-service 8
+  quote-api 8
+  audit 3
+  hybrid 4
+  app-module 6
+  orders-service 12
+shared suite against the Part 04 server and the Express app (unchanged counts):
+ℹ tests 21 ℹ pass 21 ℹ fail 0 ℹ skipped 0 
+ℹ tests 24 ℹ pass 24 ℹ fail 0 ℹ skipped 0 
+leftover processes (must print nothing):

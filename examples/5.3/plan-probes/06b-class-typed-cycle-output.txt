@@ -1,0 +1,6 @@
+file://<tmp>/probes/dist/p06b-class-typed-cycle.mjs:21
+    __metadata("design:paramtypes", [Invoices])
+                                     ^
+
+ReferenceError: Cannot access 'Invoices' before initialization
+exit 1

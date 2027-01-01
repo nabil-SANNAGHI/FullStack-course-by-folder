@@ -1,0 +1,89 @@
+g1	survived	other tests	api-nest/src/orders/orders.controller.mts	25	statement deleted	readonly orders: OrdersService;	
+g2	killed	own tests	api-nest/src/orders/orders.controller.mts	28	statement deleted	this.orders = orders;	
+g3	killed	own tests	api-nest/src/orders/orders.controller.mts	35	boolean	true	false
+g4	skipped	does not parse	api-nest/src/orders/orders.controller.mts	36	relational	<	<=
+g5	skipped	does not parse	api-nest/src/orders/orders.controller.mts	36	relational	>	>=
+g6	killed	own tests	api-nest/src/orders/orders.controller.mts	37	statement deleted	await this.orders.place(order);	
+g7	survived	other tests	api-nest/src/orders/orders.controller.mts	37	await	await 	
+g8	killed	own tests	api-nest/src/orders/orders.controller.mts	38	statement deleted	res.location(`/orders/${encodeURIComponent(order.ref)}`);	
+g9	skipped	does not parse	api-nest/src/orders/orders.controller.mts	45	relational	<	<=
+g10	skipped	does not parse	api-nest/src/orders/orders.controller.mts	45	relational	>	>=
+g11	killed	own tests	api-nest/src/orders/orders.controller.mts	52	condition	order === undefined	false
+g12	killed	own tests	api-nest/src/orders/orders.controller.mts	52	condition	order === undefined	true
+g13	killed	own tests	api-nest/src/orders/orders.controller.mts	52	equality	===	!==
+g14	survived	other tests	api-nest/src/orders/orders.service.mts	24	statement deleted	readonly orders: OrderService;	
+g15	survived	other tests	api-nest/src/orders/orders.service.mts	25	statement deleted	readonly logger: Logger;	
+g16	killed	own tests	api-nest/src/orders/orders.service.mts	33	statement deleted	this.orders = createOrderService(storeRepository(store, lines));	
+g17	killed	own tests	api-nest/src/orders/orders.service.mts	34	statement deleted	this.logger = logger;	
+g18	skipped	does not parse	api-nest/src/orders/orders.service.mts	37	relational	<	<=
+g19	skipped	does not parse	api-nest/src/orders/orders.service.mts	37	relational	>	>=
+g20	killed	own tests	api-nest/src/orders/orders.service.mts	38	statement deleted	await this.orders.place(order);	
+g21	killed	own tests	api-nest/src/orders/orders.service.mts	38	await	await 	
+g22	killed	own tests	api-nest/src/orders/orders.service.mts	39	statement deleted	this.logger.info("order placed", { ref: order.ref });	
+g23	skipped	does not parse	api-nest/src/orders/orders.service.mts	46	relational	<	<=
+g24	skipped	does not parse	api-nest/src/orders/orders.service.mts	46	relational	>	>=
+g25	skipped	does not parse	api-nest/src/orders/orders.service.mts	50	relational	<	<=
+g26	skipped	does not parse	api-nest/src/orders/orders.service.mts	50	relational	>	>=
+g27	skipped	type position: no runtime effect	api-nest/src/orders/orders.dto.mts	10	relational	<	<=
+g28	skipped	type position: no runtime effect	api-nest/src/orders/orders.dto.mts	10	relational	>	>=
+g29	skipped	type position: no runtime effect	api-nest/src/orders/orders.dto.mts	11	relational	<	<=
+g30	skipped	type position: no runtime effect	api-nest/src/orders/orders.dto.mts	11	relational	>	>=
+m1	killed	own tests	api-nest/src/orders/orders.controller.mts	34	pipe removed	@Body({ schema: orderBody, pipes: [coded("INVALID_ORDER")...	@Body({ schema: orderBody })
+m2	killed	own tests	api-nest/src/orders/orders.controller.mts	44	pipe removed	@Query({ schema: listQuery, pipes: [coded("INVALID_QUERY"...	@Query({ schema: listQuery })
+m3	killed	own tests	api-nest/src/orders/orders.controller.mts	34	schema removed	@Body({ schema: orderBody, pipes: [coded("INVALID_ORDER")...	@Body({ pipes: [coded("INVALID_ORDER")] })
+m4	killed	own tests	api-nest/src/orders/orders.controller.mts	44	schema removed	@Query({ schema: listQuery, pipes: [coded("INVALID_QUERY"...	@Query({ pipes: [coded("INVALID_QUERY")] })
+m5	killed	own tests	api-nest/src/orders/orders.controller.mts	34	schemas swapped	@Body({ schema: orderBody, pipes: [coded("INVALID_ORDER")...	@Body({ schema: listQuery, pipes: [coded("INVALID_ORDER")...
+m6	killed	own tests	api-nest/src/orders/orders.controller.mts	34	pipe unconfigured	pipes: [coded("INVALID_ORDER")]	pipes: [new StandardSchemaValidationPipe()]
+m7	killed	own tests	api-nest/src/orders/orders.controller.mts	44	pipe unconfigured	pipes: [coded("INVALID_QUERY")]	pipes: [new StandardSchemaValidationPipe()]
+m8	killed	own tests	api-nest/src/orders/orders.controller.mts	34	codes swapped	@Body({ schema: orderBody, pipes: [coded("INVALID_ORDER")...	@Body({ schema: orderBody, pipes: [coded("INVALID_QUERY")...
+m9	killed	own tests	api-nest/src/orders/orders.controller.mts	34	code	coded("INVALID_ORDER")	coded("INVALID_BODY")
+m10	killed	own tests	api-nest/src/orders/orders.controller.mts	44	code	coded("INVALID_QUERY")	coded("INVALID_LIMIT")
+m11	killed	own tests	api-nest/src/orders/orders.controller.mts	19	factory	exceptionFactory: (issues) => new BadRequestException(...	(deleted)
+m12	killed	own tests	api-nest/src/orders/orders.controller.mts	20	factory	{ error: { code, message: issues	{ error: { code, text: issues
+m13	survived	other tests	api-nest/src/orders/orders.controller.mts	20	factory	.join("; ")	.join(", ")
+m14	survived	other tests	api-nest/src/orders/orders.controller.mts	20	factory	issues.map((issue) => issue.message)	issues.slice(0, 1).map((issue) => issue.message)
+m15	survived	other tests	api-nest/src/orders/orders.controller.mts	32	status	@HttpCode(HttpStatus.CREATED)	(deleted)
+m16	killed	own tests	api-nest/src/orders/orders.controller.mts	32	status	@HttpCode(HttpStatus.CREATED)	@HttpCode(HttpStatus.OK)
+m17	survived	other tests	api-nest/src/orders/orders.controller.mts	31	decorator order	@Post()   @HttpCode(HttpStatus.CREATED)	@HttpCode(HttpStatus.CREATED)   @Post()
+m18	killed	own tests	api-nest/src/orders/orders.controller.mts	35	passthrough	@Res({ passthrough: true })	@Res()
+m19	killed	own tests	api-nest/src/orders/orders.controller.mts	38	location	encodeURIComponent(order.ref)	order.ref
+m20	killed	own tests	api-nest/src/orders/orders.controller.mts	38	location	`/orders/${encodeURIComponent	`/order/${encodeURIComponent
+m21	killed	own tests	api-nest/src/orders/orders.controller.mts	38	location	res.location(	res.set("x-location",
+m22	killed	own tests	api-nest/src/orders/orders.controller.mts	39	created body	return { ref: order.ref };	return { ref: "x" };
+m23	killed	own tests	api-nest/src/orders/orders.controller.mts	39	created body	return { ref: order.ref };	return order;
+m24	killed	own tests	api-nest/src/orders/orders.controller.mts	23	route	@Controller("orders")	@Controller("order")
+m25	killed	own tests	api-nest/src/orders/orders.controller.mts	23	route	@Controller("orders")	(deleted)
+m26	killed	own tests	api-nest/src/orders/orders.controller.mts	31	route	@Post()	@Put()
+m27	killed	own tests	api-nest/src/orders/orders.controller.mts	49	route	@Get(":ref")	@Get(":id")
+m28	killed	own tests	api-nest/src/orders/orders.controller.mts	50	route	@Param("ref")	@Param("id")
+m29	killed	own tests	api-nest/src/orders/orders.controller.mts	50	route	@Param("ref") ref: string	@Param() ref: string
+m30	killed	own tests	api-nest/src/orders/orders.controller.mts	42	route	@Get()   list(	@Get(":ref")   list(
+m31	killed	own tests	api-nest/src/orders/orders.controller.mts	44	wrong source	@Query({ schema: listQuery, pipes: [coded("INVALID_QUERY"...	@Body({ schema: listQuery, pipes: [coded("INVALID_QUERY")...
+m32	killed	own tests	api-nest/src/orders/orders.controller.mts	53	not found code	code: "NOT_FOUND"	code: "NOT_FOUNDX"
+m33	killed	own tests	api-nest/src/orders/orders.controller.mts	53	not found	throw new NotFoundException({ error: { code: "NOT_FOUND" ...	return undefined as never;
+m34	killed	own tests	api-nest/src/orders/orders.controller.mts	46	list forwarding	this.orders.list(query)	this.orders.list({ limit: query.limit })
+m35	killed	own tests	api-nest/src/orders/orders.controller.mts	46	list forwarding	this.orders.list(query)	this.orders.list({ limit: 20 })
+m36	survived	other tests	api-nest/src/orders/orders.controller.mts	51	find forwarding	this.orders.find(ref)	this.orders.find(ref.toUpperCase())
+m37	killed	own tests	api-nest/src/orders/orders.controller.mts	27	constructor type	constructor(orders: OrdersService)	constructor(orders: Object)
+m38	survived	other tests	api-nest/src/orders/orders.service.mts	22	decorator	@Injectable()	(deleted)
+m39	killed	own tests	api-nest/src/orders/orders.service.mts	28	token	@Inject(ORDER_STORE) store: OrderStore,...	@Inject(LOGGER) store: OrderStore,...
+m40	killed	own tests	api-nest/src/orders/orders.service.mts	30	token	@Inject(CONFIG) config: Config	@Inject(LOGGER) config: Config
+m41	killed	own tests	api-nest/src/orders/orders.service.mts	39	message	"order placed"	"order placedX"
+m42	killed	own tests	api-nest/src/orders/orders.service.mts	39	logged ref	{ ref: order.ref }	{ ref: "x" }
+m43	killed	own tests	api-nest/src/orders/orders.service.mts	39	logged ref	{ ref: order.ref }	{}
+m44	killed	own tests	api-nest/src/orders/orders.service.mts	39	level	this.logger.info(	this.logger.debug(
+m45	killed	own tests	api-nest/src/orders/orders.service.mts	38	order	await this.orders.place(order);...	this.logger.info("order placed", { ref: order.ref });...
+m46	killed	own tests	api-nest/src/orders/orders.service.mts	32	log name	path.join(config.DATA_DIR, LOG_NAME)	path.join(config.DATA_DIR, "orders.log")
+m47	killed	own tests	api-nest/src/orders/orders.service.mts	32	log folder	path.join(config.DATA_DIR, LOG_NAME)	path.join(".", LOG_NAME)
+m48	killed	own tests	api-nest/src/orders/orders.service.mts	43	find	return this.orders.find(ref);	return undefined;
+m49	killed	own tests	api-nest/src/orders/orders.service.mts	47	list	return this.orders.list(query);	return this.orders.list({ limit: query.limit });
+m50	killed	own tests	api-nest/src/orders/orders.service.mts	47	list	return this.orders.list(query);	return this.orders.list({ ...query, limit: 1 });
+m51	killed	own tests	api-nest/src/orders/orders.service.mts	51	export	return this.orders.exportLines();	return createReadStream("/dev/null");
+m52	killed	own tests	api-nest/src/orders/orders.service.mts	33	composition	storeRepository(store, lines)	storeRepository(store, () => createReadStream("/dev/null"))
+m53	killed	own tests	api-nest/src/orders/orders.dto.mts	9	re-export	export { listQuery, orderBody };	export { listQuery as orderBody, orderBody as listQuery };
+m54	killed	own tests	api-nest/src/orders/orders.dto.mts	9	re-export	export { listQuery, orderBody };	export { orderBody };
+m55	killed	own tests	api-nest/src/orders/orders.module.mts	10	controllers	controllers: [OrdersController],	controllers: [],
+m56	killed	own tests	api-nest/src/orders/orders.module.mts	10	controllers	controllers: [OrdersController],	(deleted)
+m57	killed	own tests	api-nest/src/orders/orders.module.mts	11	providers	providers: [OrdersService],	providers: [],
+m58	killed	other tests	api-nest/src/orders/orders.module.mts	12	exports	exports: [OrdersService],	exports: [],
+m59	hung	own tests (timeout, exit 124)	api-nest/src/orders/orders.controller.mts	37	hang	await this.orders.place(order);	await new Promise(() => setInterval(() => {}, 1000));...

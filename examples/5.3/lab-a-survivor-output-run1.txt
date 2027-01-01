@@ -1,0 +1,62 @@
+$ bash examples/5.3/probe-lab-a-survivors.sh
+unmutated:
+  strict get CONFIG: Nest could not find Symbol(CONFIG) element
+  strict get LOGGER: Nest could not find Symbol(LOGGER) element
+  OrdersService keys: store,logger,parser plain true
+  StoreModule keys: store plain true
+  tokens found: object object object
+  after close: put refused: the order store is closed
+  rows on stdout: 1
+  closed when close() returned: true
+  OrderParser __injectable__: true
+  OrdersService __injectable__: true
+  ConfigError frame: config.mts
+unmutated typecheck exit: 0
+== g1 store.module.mts:25 statement deleted: readonly store: OrderStore; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'store' does not exist on
+  no observation differs
+== g6 store.module.mts:32 await: await  => (deleted)
+  typecheck exit 0
+  original: closed when close() returned: true
+  mutant:   closed when close() returned: false
+== g11 orders.service.mts:18 statement deleted: readonly store: OrderStore; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'store' does not exist on
+  original: OrdersService keys: store,logger,parser plain true
+  mutant:   OrdersService keys: logger,parser,store plain true
+== g12 orders.service.mts:19 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  original: OrdersService keys: store,logger,parser plain true
+  mutant:   OrdersService keys: store,parser,logger plain true
+== g13 orders.service.mts:20 statement deleted: readonly parser: OrderParser; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'parser' does not exist o
+  no observation differs
+== m1 tokens.mts:4 token name: Symbol("CONFIG") => Symbol("CONFIGX")
+  typecheck exit 0
+  original: strict get CONFIG: Nest could not find Symbol(CONFIG) element
+  mutant:   strict get CONFIG: Nest could not find Symbol(CONFIGX) element
+== m2 tokens.mts:5 token name: Symbol("LOGGER") => Symbol("LOGGERX")
+  typecheck exit 0
+  original: strict get LOGGER: Nest could not find Symbol(LOGGER) element
+  mutant:   strict get LOGGER: Nest could not find Symbol(LOGGERX) element
+== m12 logger.provider.mts:10 default sink: sink: Sink = stdoutSink() => sink: Sink = () =
+  typecheck exit 2: 1 error(s): error TS6133: 'stdoutSink' is declared but its v
+  original: rows on stdout: 1
+  mutant:   rows on stdout: 0
+== m25 order-parser.mts:9 decorator: @Injectable() => (deleted)
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: OrderParser __injectable__: true
+  mutant:   OrderParser __injectable__: undefined
+== m27 orders.service.mts:16 decorator: @Injectable() => (deleted)
+  typecheck exit 2: 1 error(s): error TS6133: 'Injectable' is declared but its v
+  original: OrdersService __injectable__: true
+  mutant:   OrdersService __injectable__: undefined
+== m42 app.module.mts:9 imports: imports: [CoreModule, StoreModule, OrdersModule] => impor
+  typecheck exit 2: 1 error(s): error TS6133: 'CoreModule' is declared but its v
+  no observation differs
+== m43 app.module.mts:9 imports: imports: [CoreModule, StoreModule, OrdersModule] => impor
+  typecheck exit 2: 1 error(s): error TS6133: 'StoreModule' is declared but its 
+  no observation differs
+== m47 tsconfig.build.json:8 build: "sourceMap": true, => (deleted)
+  typecheck exit 0
+  original: ConfigError frame: config.mts
+  mutant:   ConfigError frame: config.mjs

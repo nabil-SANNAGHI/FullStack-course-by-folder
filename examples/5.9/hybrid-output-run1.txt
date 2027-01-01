@@ -1,0 +1,17 @@
+$ node scripts/run-nest-example.mjs examples/5.9/hybrid.mts
+-- inheritAppConfig false
+HTTP, no token    401
+message, no token {"total":10}
+ran               ["guard in http"]
+after close()     refused
+-- inheritAppConfig true
+HTTP, no token    401
+message, no token {"failed":{"status":"error","message":"Internal server error"}}
+ran               ["guard in http","guard in rpc","filter in rpc"]
+cause             TypeError: Cannot read properties of undefined (reading 'authorization')
+after close()     refused
+-- true, guard checks getType()
+HTTP, no token    401
+message, no token {"total":10}
+ran               ["guard in http","guard in rpc"]
+after close()     refused

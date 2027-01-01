@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.3/failing-init.mts
+init rejected: cannot open the resource
+hooks run by init: Bad.onModuleInit, Good.onModuleInit
+hooks run by close: Bad.onModuleDestroy, Good.onModuleDestroy

@@ -1,0 +1,45 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 223
+ℹ pass 223
+ℹ fail 0
+ℹ skipped 0
+$ node --test api-nest/dist/api-nest/test/{memory-queue,job-lock,\
+    nightly-export,order-stored,jobs-module}.test.mjs
+✔ memory: a second caller gets nothing until the lease is released
+✔ memory: a lease expires at its exact millisecond; the old holder cannot release
+✔ sqlite: two connections to one file elect one holder
+✔ sqlite: a release lets the other instance in
+✔ sqlite: a crashed holder's lease expires; its late release does not undo the new
+✔ sqlite: names are independent locks; releasing one frees only that name
+✔ without the jobs option the app has no queue and no lock; with it, both
+✔ the queue options of the host are the queue's: one loop runs one job at a time
+✔ the default queue runs two jobs at a time
+✔ the default queue tries a job three times, waiting 100 ms and then 200 ms
+✔ a job runs once and keeps its result
+✔ no more than `concurrency` jobs run at the same time
+✔ a retryable error is tried again after the backoff, then the job completes
+✔ an error that is not retryable fails the job at once, with its reason
+✔ when every try fails the job is failed with the last reason
+✔ a job with no handler fails and does not stop the queue
+✔ drain resolves at once when idle, and only after the last job
+✔ the same job id is added once: the second add returns the first job
+✔ close lets the running job finish, leaves the waiting ones, refuses new ones
+✔ drain ends with a close that is under way, and after it with jobs left waiting
+✔ a job runs in no caller's context: the producer's store is not visible
+✔ close ends the wait between two tries: the job fails with the closing reason
+✔ the schedule is 02:00 UTC every day, whatever the machine's zone
+✔ a fired tick writes one file per known tenant and counts its lines
+✔ two instances on one lock file: one exports, the other skips and says so
+✔ the same instance does not start a second run while one is going
+✔ the lease is released after a run and after a failure
+✔ the run asks for the lease nightly-export for 30 minutes, and returns it first
+✔ a stored order adds a receipt job; the worker finds the order in its tenant
+✔ two tenants storing at once: each receipt is read in its own tenant
+✔ a unit that rolls back emits nothing; one that commits emits after the commit
+✔ a receipt job with no tenant fails for good and reads no tenant's data
+✔ a receipt job reads its own tenant's data: another tenant's order is gone
+✔ a listener that cannot add its job does not fail the request
+ℹ tests 34
+ℹ pass 34
+ℹ fail 0
+ℹ skipped 0

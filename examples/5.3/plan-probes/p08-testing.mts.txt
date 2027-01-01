@@ -1,0 +1,114 @@
+// Probe 08: Test.createTestingModule: overrideProvider (useValue, useClass, useFactory),
+// compile, get, resolve, createNestApplication + init without listen.
+import "reflect-metadata";
+import { Controller, Get, Inject, Injectable, Module } from "@nestjs/common";
+import { Test } from "@nestjs/testing";
+import type { AddressInfo } from "node:net";
+import http from "node:http";
+
+const STORE = Symbol("STORE");
+interface Store {
+  get(ref: string): string | undefined;
+}
+let realOpened = 0;
+
+@Injectable()
+class OrdersService {
+  readonly store: Store;
+  constructor(@Inject(STORE) store: Store) {
+    this.store = store;
+  }
+  find(ref: string): string {
+    return this.store.get(ref) ?? "none";
+  }
+}
+@Controller("orders")
+class OrdersController {
+  readonly service: OrdersService;
+  constructor(service: OrdersService) {
+    this.service = service;
+  }
+  @Get()
+  one(): string {
+    return this.service.find("PO-1");
+  }
+}
+@Module({
+  controllers: [OrdersController],
+  providers: [
+    OrdersService,
+    {
+      provide: STORE,
+      useFactory: () => {
+        realOpened += 1;
+        return { get: () => "from the real store" } satisfies Store;
+      },
+    },
+  ],
+})
+class AppModule {}
+
+// 1. compile + get, no HTTP
+let moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+  .overrideProvider(STORE)
+  .useValue({ get: (ref: string) => `fake:${ref}` })
+  .compile();
+console.log("override useValue -> find:", moduleRef.get(OrdersService).find("PO-9"));
+console.log("real factory ran:", realOpened, "time(s)");
+console.log("get(OrdersController) works without a server:",
+  moduleRef.get(OrdersController).one());
+await moduleRef.close();
+
+// 2. override with useClass and useFactory
+class FakeStore implements Store {
+  get(ref: string): string {
+    return `class:${ref}`;
+  }
+}
+moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+  .overrideProvider(STORE).useClass(FakeStore).compile();
+console.log("override useClass -> find:", moduleRef.get(OrdersService).find("PO-2"));
+await moduleRef.close();
+moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+  .overrideProvider(STORE).useFactory({ factory: () => ({ get: () => "factory" }) }).compile();
+console.log("override useFactory -> find:", moduleRef.get(OrdersService).find("PO-3"));
+await moduleRef.close();
+
+// 3. no override: the real provider is built
+realOpened = 0;
+moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+console.log("no override -> find:", moduleRef.get(OrdersService).find("PO-4"), "| real ran:", realOpened);
+await moduleRef.close();
+
+// 4. a test that targets one provider only (no module under it)
+moduleRef = await Test.createTestingModule({
+  providers: [OrdersService, { provide: STORE, useValue: { get: () => "inline" } }],
+}).compile();
+console.log("providers only -> find:", moduleRef.get(OrdersService).find("PO-5"));
+await moduleRef.close();
+
+// 5. an application from the testing module: init() without listen(), then listen(0)
+moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+  .overrideProvider(STORE).useValue({ get: () => "over http" }).compile();
+const app = moduleRef.createNestApplication({ logger: false });
+await app.init();
+const server = app.getHttpServer() as http.Server;
+console.log("after init, listening:", server.listening);
+await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+const { port } = server.address() as AddressInfo;
+const res = await fetch(`http://127.0.0.1:${port}/orders`);
+console.log("GET /orders ->", res.status, await res.text());
+await app.close();
+
+// 6. a missing provider in a testing module
+try {
+  await Test.createTestingModule({ providers: [OrdersService] }).compile();
+} catch (error) {
+  console.log("compile, STORE missing:", (error as Error).message.split("\n")[0]);
+}
+// 7. useMocker
+moduleRef = await Test.createTestingModule({ providers: [OrdersService] })
+  .useMocker((token) => token === STORE ? { get: () => "mocked" } : undefined)
+  .compile();
+console.log("useMocker -> find:", moduleRef.get(OrdersService).find("PO-6"));
+await moduleRef.close();

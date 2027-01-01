@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.5/quiz/quiz.mts
+1 middleware > guard > interceptor:in > pipe:query > handler > interceptor:out
+2 403
+3 401
+4 404
+5 merge ["staff","shopper"]
+6 3
+7 catch-all
+8 403
+9 4 of 6

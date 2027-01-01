@@ -1,0 +1,3 @@
+boots; Billing.clock is a Clock: true
+typeof Reflect.getMetadata: function
+exit 0

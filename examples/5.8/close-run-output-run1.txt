@@ -1,0 +1,6 @@
+$ node examples/5.8/close-run.mts
+close() while job 1 runs: pending
+add() after close(): the queue is closed
+close() after the gate opens: resolved
+job 1: completed
+job 2: waiting

@@ -1,0 +1,141 @@
+$ bash examples/5.7/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 185 ℹ fail 0  processes left: 0, folders left: 0
+generated 210: skipped 44 (38 does not parse, 6 type position: no runtime effect)
+run 166: killed by the module's own test file 135, killed only by another test file 0,
+    hung 2, survived 29
+runs that left a process or a temporary folder behind: 2 (orders.controller.mts:34
+    hung; app.module.mts:61 killed)
+by class (run: killed + hung / survived):
+  afterCommit before the commit 1    1 / 0
+  afterCommit dropped 1    1 / 0
+  afterCommit in reverse 1    0 / 1
+  afterCommit runs at once 1    1 / 0
+  always transactional 1    1 / 0
+  await              9    8 / 1
+  batch 405 allows the wrong method 1    1 / 0
+  batch 405 removed  1    1 / 0
+  batch answers the request count 1    1 / 0
+  batch body not parsed 1    1 / 0
+  batch body parsed for every method 1    0 / 1
+  batch route not transactional 1    0 / 1
+  batch status 200   1    0 / 1
+  boolean            9    8 / 1
+  branch swapped     1    1 / 0
+  class metadata only 1    1 / 0
+  close removed      1    1 / 0
+  commit before the work 1    1 / 0
+  condition          20   19 / 1
+  current unit not provided 1    1 / 0
+  cursor check removed 1    1 / 0
+  decorator and reader disagree on the key 1    1 / 0
+  ended unit still buffers 1    1 / 0
+  ended-unit error removed 1    1 / 0
+  equality           9    9 / 0
+  error class renamed 1    1 / 0
+  error message changed 1    0 / 1
+  feature gets the raw adapter 1    1 / 0
+  filename ignored   1    1 / 0
+  handler metadata only 1    0 / 1
+  list offset by one 1    1 / 0
+  log before the write 1    1 / 0
+  logical            2    2 / 0
+  manager commits through the unit repository 1    0 / 1
+  manager not exported 1    1 / 0
+  maximum 101        1    1 / 0
+  maximum 99         1    1 / 0
+  metadata value false 1    1 / 0
+  minimum two        1    1 / 0
+  minimum zero       1    1 / 0
+  negation           2    2 / 0
+  nested run opens a second unit 1    1 / 0
+  never transactional 1    1 / 0
+  no maximum         1    1 / 0
+  number             16   13 / 3
+  optional chain     5    5 / 0
+  orders not checked by the schema 1    0 / 1
+  place logs at once 1    1 / 0
+  placeMany count off 1    1 / 0
+  placeMany logs at once 1    1 / 0
+  placeMany puts in one call 1    0 / 1
+  placeMany stores the first order only 1    1 / 0
+  placeMany without a unit 1    1 / 0
+  read ignores the unit 1    1 / 0
+  relational         3    3 / 0
+  statement deleted  36   23 / 13
+  timeout removed    1    1 / 0
+  transaction after the timeout 1    1 / 0
+  transaction before the logging 1    1 / 0
+  transaction removed 1    1 / 0
+  unit not ended in finally 1    1 / 0
+  unit repository takes another unit 1    1 / 0
+  unit stays open after the work 1    0 / 1
+  write outside a unit dropped 1    1 / 0
+  writes keyed by tenant 1    1 / 0
+by file:
+  app.module.mts           8    4 / 4
+  data.module.mts          12   10 / 2
+  orders.controller.mts    17   14 / 3
+  orders.dto.mts           10   9 / 1
+  orders.service.mts       46   40 / 6
+  pipeline.module.mts      4    4 / 0
+  transaction.mts          52   42 / 10
+  transactional.mts        17   14 / 3
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 2; 137 would mean
+    the -k kill was needed
+survivors (29), grouped by reason (count, reason, then file:line, class, change):
+  29x NO REASON GIVEN
+    - transaction.mts:40 statement deleted: readonly adapter: OrderRepository; =>
+        (deleted)
+    - transaction.mts:41 statement deleted: readonly current: CurrentUnit; =>
+        (deleted)
+    - transaction.mts:75 statement deleted: readonly adapter: OrderRepository; =>
+        (deleted)
+    - transaction.mts:76 statement deleted: readonly current: CurrentUnit; =>
+        (deleted)
+    - transaction.mts:99 statement deleted: unit.open = false; => (deleted)
+    - transaction.mts:99 boolean: false => true
+    - transactional.mts:17 statement deleted: readonly manager: TransactionManager;
+        => (deleted)
+    - transactional.mts:18 statement deleted: readonly reflector: Reflector; =>
+        (deleted)
+    - data.module.mts:33 statement deleted: readonly db: DatabaseSync; => (deleted)
+    - data.module.mts:40 condition: this.db.isOpen => true
+    - orders.service.mts:19 statement deleted: readonly logger: Logger; => (deleted)
+    - orders.service.mts:20 statement deleted: readonly repository: OrderRepository;
+        => (deleted)
+    - orders.service.mts:21 statement deleted: readonly transactions:
+        TransactionManager; => (deleted)
+    - orders.service.mts:45 await: await  => (deleted)
+    - orders.service.mts:60 number: 1 => 2
+    - orders.controller.mts:24 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+    - app.module.mts:35 statement deleted: readonly bodyLimit: number; => (deleted)
+    - app.module.mts:54 number: 1_048_576 => 1048575
+    - app.module.mts:54 number: 1_048_576 => 1048577
+    - transaction.mts:99 unit stays open after the work: unit.open = false;... =>
+        await this.adapter.putAll([...unit.writes.values()]);
+    - transaction.mts:15 error message changed: the unit of work has ended: this
+        write was not stored => ended
+    - transaction.mts:101 afterCommit in reverse: for (const callback of
+        unit.afterCommit) callback(); => for (const callback of
+        [...unit.afterCommit].reverse()) c...
+    - transaction.mts:10 manager commits through the unit repository: import {
+        ORDER_ADAPTER } from "../tokens.mts"; => import { ORDER_REPOSITORY } from
+        "../tokens.mts";
+    - transactional.mts:27 handler metadata only: [context.getHandler(),
+        context.getClass()] => [context.getHandler()]
+    - orders.service.mts:45 placeMany puts in one call: for (const order of orders)
+        await this.repository.put(ord... => await this.repository.putAll(orders);
+    - orders.controller.mts:43 batch route not transactional: @Post("batch")  
+        @Transactional() => @Post("batch")
+    - orders.controller.mts:43 batch status 200: @Post("batch")... => @Post("batch")
+        @Transactional()
+    - orders.dto.mts:10 orders not checked by the schema: z.array(orderBody) =>
+        z.array(z.unknown())
+    - app.module.mts:49 batch body parsed for every method: { path: "orders/batch",
+        method: RequestMethod.POST } => { path: "orders/batch", method:
+        RequestMethod.ALL }
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

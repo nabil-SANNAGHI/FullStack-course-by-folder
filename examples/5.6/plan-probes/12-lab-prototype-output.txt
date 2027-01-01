@@ -1,0 +1,7 @@
+typecheck api-nest: 0 lines of errors
+all Nest tests:
+ℹ tests 123 ℹ pass 123 ℹ fail 0 ℹ skipped 0 
+shared suite against the Part 04 server and the Express app (unchanged counts):
+ℹ tests 21 ℹ pass 21 ℹ fail 0 ℹ skipped 0 
+ℹ tests 24 ℹ pass 24 ℹ fail 0 ℹ skipped 0 
+leftover processes (must print nothing):

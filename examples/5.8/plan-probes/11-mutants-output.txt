@@ -1,0 +1,73 @@
+q-attempt-not-counted              killed
+q-one-loop                         killed
+q-abort-signal-dropped             killed (exit 1)
+q-close-check-after-shift          killed
+q-pending-not-counted              killed
+q-pending-not-released             hung
+q-random-dropped                   killed
+q-first-reason                     killed
+q-dedupe-off                       killed
+q-no-wake                          hung
+q-add-after-close                  killed
+q-no-handler-ok                    killed
+q-one-attempt                      killed
+q-result-dropped                   killed
+q-failed-reason-dropped            killed
+q-idle-not-released-on-close       survived
+l-memory-expiry-gte                survived
+l-memory-release-any               killed
+l-sqlite-expiry-lt                 survived
+l-sqlite-release-any-holder        killed
+l-sqlite-always-lease              killed
+l-sqlite-ttl-zero                  killed
+s-fingerprint-ignored              killed
+s-claim-without-tenant             killed
+s-claim-after-await                killed
+s-claim-kept-on-failure            killed
+s-other-tenant-visible             killed
+s-any-job-visible                  killed
+s-queued-label                     survived
+s-stored-dropped                   killed
+c-http-code-201                    killed
+c-no-location                      killed
+c-no-replayed-header               killed
+c-no-405-root                      killed
+d-rows-max-1001                    killed
+d-rows-min-0                       killed
+d-key-min-1                        killed
+d-key-max-65                       killed
+p-no-tenant-reentry                killed
+p-receipt-no-tenant                killed
+p-page-size-1                      killed
+p-page-size-dropped-rows           killed
+p-stored-count                     killed
+p-receipt-gone-ignored             killed
+n-lease-not-released               killed
+n-skip-branch-off                  killed
+n-first-tenant-only                killed
+n-no-rename                        killed
+n-count-newlines-off               killed
+n-cron-3am                         killed
+n-timezone-dropped                 survived
+n-ttl-short                        killed
+e-listener-name                    killed
+e-fixed-tenant                     killed
+e-emit-removed                     killed
+e-emit-outside-aftercommit         killed
+m-queue-not-closed                 killed (exit 1)
+m-lock-db-not-closed               killed (exit 1)
+m-schedule-module-removed          killed
+m-memory-lock-always               killed
+m-default-concurrency-1            killed
+a-imports-body-parser-missing      survived
+
+mutants 62: killed 54, survived 6, hung 2, not run 0
+SURVIVED q-idle-not-released-on-close api-nest/src/jobs/memory-queue.mts
+SURVIVED l-memory-expiry-gte api-nest/src/jobs/job-lock.mts
+SURVIVED l-sqlite-expiry-lt api-nest/src/jobs/job-lock.mts
+SURVIVED s-queued-label api-nest/src/jobs/imports.service.mts
+SURVIVED n-timezone-dropped api-nest/src/jobs/nightly-export.mts
+SURVIVED a-imports-body-parser-missing api-nest/src/app.module.mts
+HUNG q-pending-not-released api-nest/src/jobs/memory-queue.mts
+HUNG q-no-wake api-nest/src/jobs/memory-queue.mts
+leftover processes (must print nothing):

@@ -1,0 +1,57 @@
+// file: acme-orders/api-nest/test/proto-check.test.mts (plan probe, throwaway)
+import { test } from "node:test";
+import type { AddressInfo } from "node:net";
+import { setTimeout as sleep } from "node:timers/promises";
+import { Test } from "@nestjs/testing";
+import type { OrderStore } from "../../server/src/store/file-store.mts";
+import { AppModule } from "../src/app.module.mts";
+import { HANDLER_TIMEOUT_MS } from "../src/tokens.mts";
+import { TOKEN, memoryStore, order, rowsLogger } from "./helpers.mts";
+
+async function start(store: OrderStore, ms: number, defaultParser: boolean) {
+  const { logger, rows } = rowsLogger();
+  const moduleRef = await Test.createTestingModule({
+    imports: [AppModule.register({ env: { API_TOKEN: TOKEN }, logger, store })],
+  }).overrideProvider(HANDLER_TIMEOUT_MS).useValue(ms).compile();
+  const app = moduleRef.createNestApplication({ logger: false, bodyParser: defaultParser });
+  await app.listen(0, "127.0.0.1");
+  const { port } = app.getHttpServer().address() as AddressInfo;
+  return { base: `http://127.0.0.1:${port}`, rows, app };
+}
+const auth = { authorization: "Bearer tok-ana", "content-type": "application/json" };
+const show = (label: string, res: Response, text: string, rows: unknown[]) =>
+  console.log(`# ${label}: ${res.status} x-request-id=${res.headers.get("x-request-id")?.length} ${text}\n#   rows: ${JSON.stringify(rows)}`);
+
+test("proto", async () => {
+  const { base, rows, app } = await start(memoryStore(), 10_000, false);
+  try {
+    let res = await fetch(`${base}/orders`, { method: "POST", headers: auth, body: "{" });
+    show("bad JSON with a token", res, await res.text(), rows.splice(0));
+    res = await fetch(`${base}/orders/PO-404`);
+    show("no token", res, await res.text(), rows.splice(0));
+    res = await fetch(`${base}/orders/PO-404`, { headers: auth });
+    show("unknown order", res, await res.text(), rows.splice(0));
+    res = await fetch(`${base}/orders`, { method: "POST", headers: auth, body: JSON.stringify(order("PO-1")) });
+    show("create", res, await res.text(), rows.splice(0));
+    res = await fetch(`${base}/health`, { method: "POST", headers: auth, body: "{" });
+    show("POST /health, bad JSON", res, await res.text(), rows.splice(0));
+  } finally { await app.close(); }
+  // Default Nest body parser kept (bodyParser true): the 405 case.
+  const d = await start(memoryStore(), 10_000, true);
+  try {
+    const res = await fetch(`${d.base}/health`, { method: "POST", headers: auth, body: "{" });
+    show("default parser, POST /health bad JSON", res, await res.text(), d.rows.splice(0));
+  } finally { await d.app.close(); }
+  // A slow store and a 30 ms deadline.
+  const stored: string[] = [];
+  const slow = memoryStore();
+  const put = slow.put.bind(slow);
+  const s = { ...slow, get: slow.get, put: async (o: never) => { await sleep(120); await put(o); stored.push("stored"); } } as OrderStore;
+  const t = await start(s, 30, false);
+  try {
+    const res = await fetch(`${t.base}/orders`, { method: "POST", headers: auth, body: JSON.stringify(order("PO-7")) });
+    show("slow put, 30 ms deadline", res, await res.text(), t.rows.splice(0));
+    await sleep(200);
+    console.log(`#   stored after the answer: ${stored.length === 1}`);
+  } finally { await t.app.close(); }
+});

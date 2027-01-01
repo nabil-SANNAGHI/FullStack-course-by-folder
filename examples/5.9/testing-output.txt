@@ -1,0 +1,8 @@
+$ node scripts/run-nest-example.mjs examples/5.9/testing.mts
+1 handler called directly      {"total":42}
+2 service, override n + 1000   {"total":1021}
+2 sockets open on the service  1
+2 second listener, same port   EADDRINUSE
+2 sockets after api.close()    0
+3 fake client, n = 1           {"total":7}
+3 fake client, n = -1          {"code":"INVALID_INPUT"}

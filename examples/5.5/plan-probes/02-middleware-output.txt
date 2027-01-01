@@ -1,0 +1,46 @@
+$ node dist/p02-middleware.mjs
+== forRoutes('*')
+  GET /health -> 200 middleware ran: true
+  GET /orders/A -> 200 middleware ran: true
+  GET /nowhere -> 404 middleware ran: true
+  POST /health -> 404 middleware ran: true
+  DELETE /orders/A -> 404 middleware ran: true
+== forRoutes('{*splat}')
+  GET /health -> 200 middleware ran: true
+  GET /orders/A -> 200 middleware ran: true
+  GET /nowhere -> 404 middleware ran: true
+  POST /health -> 404 middleware ran: true
+  DELETE /orders/A -> 404 middleware ran: true
+== forRoutes({path:'*splat',ALL})
+  GET /health -> 200 middleware ran: true
+  GET /orders/A -> 200 middleware ran: true
+  GET /nowhere -> 404 middleware ran: true
+  POST /health -> 404 middleware ran: true
+  DELETE /orders/A -> 404 middleware ran: true
+== forRoutes(C)
+  GET /health -> 200 middleware ran: true
+  GET /orders/A -> 200 middleware ran: true
+  GET /nowhere -> 404 middleware ran: false
+  POST /health -> 404 middleware ran: false
+  DELETE /orders/A -> 404 middleware ran: false
+== forRoutes('orders/:ref')
+  GET /health -> 200 middleware ran: false
+  GET /orders/A -> 200 middleware ran: true
+  GET /nowhere -> 404 middleware ran: false
+  POST /health -> 404 middleware ran: false
+  DELETE /orders/A -> 404 middleware ran: true
+== forRoutes({health,POST})
+  GET /health -> 200 middleware ran: false
+  GET /orders/A -> 200 middleware ran: false
+  GET /nowhere -> 404 middleware ran: false
+  POST /health -> 404 middleware ran: true
+  DELETE /orders/A -> 404 middleware ran: false
+== apply('{*splat}').exclude('health')
+  GET /health -> 200 middleware ran: false
+  GET /orders/A -> 200 middleware ran: true
+  GET /nowhere -> 404 middleware ran: true
+  POST /health -> 404 middleware ran: false
+  DELETE /orders/A -> 404 middleware ran: true
+== class middleware with an injected provider, and ALS
+  x-di header: hi
+exit 0

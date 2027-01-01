@@ -1,0 +1,21 @@
+# file, line, class, from, to, reason (TAB-separated; * = any)
+delete.mts	31	*	*	*	Equivalent by the port: positions only need to increase (Section 5.7.2), and no check compares a position with a number; a counter that starts at 1 gives 2, 3, 4 where 1, 2, 3 were.
+delete.mts	88	condition	*	*	Equivalent for every failure the check can cause: a trigger aborts one statement and leaves the transaction open, so `isTransaction` is true anyway; only an engine that rolls back by itself (a full disk) makes it false.
+delete.mts	82	unit	*	*	Equivalent with one connection: IMMEDIATE takes the write lock at BEGIN instead of at the first write, which matters only when a second connection competes.
+tenant-test.mts	9	number	*	*	Equivalent: the quantity of the sample order is not part of the question.
+receive.mts	20	number	*	*	Equivalent: the quantity of the sample order is not part of the question (any valid one is stored).
+tenant-test.mts	18	await	*	*	Not observable for these adapters: each reads `tenant()` before its first await, so resetting `current` before the call settles changes nothing; an adapter that read it later would show it.
+tenant-test.mts	20	*	*	*	Not covered by an input: every call of the test is wrapped in `as`, so a tenant left set is never read; only a test of the fail-closed rule would see it.
+tenant-test.mts	14	given	*	*	Not covered by an input: every call of the test is wrapped in `as`, so the fallback tenant is never used; only a test of the fail-closed rule would see it.
+tenant-test.mts	24	number	*	*	Equivalent: any limit of two or more shows both orders, and the test never stores more than two.
+tenant-test.mts	32	await	*	*	Not observable: the SQL adapter runs its SQL before it returns its promise, so the order is stored whether or not the test awaits it; an adapter that wrote later would show it.
+tenant-test.mts	33	await	*	*	Not observable: the SQL adapter runs its SQL before it returns its promise, so the order is stored whether or not the test awaits it; an adapter that wrote later would show it.
+tenant-test.mts	36	*	*	*	Not covered by an input: the two reads of `t-a` at the end catch every variant of variants.mts that this line catches (no variant fails only here).
+tenant-test.mts	37	*	*	*	Not covered by an input: the two reads of `t-a` at the end catch every variant of variants.mts that this line catches (no variant fails only here).
+tenant-test.mts	39	*	*	*	Not covered by an input: a leaking listing returns two orders, so `length === 1` fails it as the join does; and with the export read of `t-a` gone, the export read of `t-b` still catches the one variant that leaks only the export.
+receive.mts	41	await	*	*	Equivalent inside a unit: the unit repository keeps the write before it returns its promise, and that promise cannot reject, so awaiting it changes nothing the check can see.
+receive.mts	42	await	*	*	Equivalent inside a unit: the unit repository keeps the write before it returns its promise, and that promise cannot reject, so awaiting it changes nothing the check can see.
+latency.mts	26	stream	*	*	Equivalent: `yield*` and a loop that yields each chunk produce the same chunks in the same order.
+break.mts	33	silent drop	*	*	Equivalent for the check: a silent return is another way to drop the refusal, and the same one test dies (the late write is accepted).
+break.mts	38	unused path	*	*	Not covered by an input: the suite reads stored orders through the adapter, and no test calls `list` or `exportLines` of the repository.
+break.mts	42	unused path	*	*	Not covered by an input: the suite reads stored orders through the adapter, and no test calls `list` or `exportLines` of the repository.

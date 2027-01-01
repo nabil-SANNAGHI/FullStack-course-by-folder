@@ -1,0 +1,16 @@
+$ node dist/p10-route-options.mjs
+== default
+  GET /t/export -> 200 one
+  GET /t/A -> 200 one
+  DELETE /t/A -> 200 fallback
+== routeResolutionStrategy: 'specificity'
+  GET /t/export -> 200 export
+  GET /t/A -> 200 one
+  DELETE /t/A -> 200 fallback
+== routeConflictPolicy: { shadow: 'error' }
+  boot failed: Conflicting HTTP routes detected:
+== routeConflictPolicy: { duplicate: 'error' }
+  GET /t/export -> 200 one
+  GET /t/A -> 200 one
+  DELETE /t/A -> 200 fallback
+exit 0

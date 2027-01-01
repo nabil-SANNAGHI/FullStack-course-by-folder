@@ -1,0 +1,129 @@
+$ bash examples/5.3/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 34 ℹ fail 0  processes left: 0, folders left: 0
+generated 136: skipped 12 (8 type position: no runtime effect, 4 does not parse)
+run 124: killed by the module's own test file 100, killed only by another test file 9,
+    hung 2, survived 13
+runs that left a process behind (killed by pid): 0
+by class (run: killed + hung / survived):
+  await              5    4 / 1
+  body               1    1 / 0
+  boolean            5    5 / 0
+  borrowed close     1    1 / 0
+  build (Lab A)      1    0 / 1
+  child              2    2 / 0
+  close              1    1 / 0
+  condition          12   12 / 0
+  controllers        1    1 / 0
+  decorator (Lab A)  2    0 / 2
+  decorator          2    0 / 2
+  default sink       1    1 / 0
+  directory          1    1 / 0
+  environment        1    1 / 0
+  equality           7    7 / 0
+  error stream       1    1 / 0
+  exit code          1    1 / 0
+  exports            4    4 / 0
+  extra step         2    2 / 0
+  field deleted (Lab A) 3    0 / 3
+  field              2    2 / 0
+  flags              2    2 / 0
+  global             2    2 / 0
+  handlers           1    1 / 0
+  hang               2    2 / 0
+  hook name          3    3 / 0
+  hook               3    3 / 0
+  idempotent         1    1 / 0
+  imports            4    4 / 0
+  init               1    1 / 0
+  inject             2    2 / 0
+  level              1    1 / 0
+  message            1    1 / 0
+  method             1    1 / 0
+  negation           1    1 / 0
+  number             4    4 / 0
+  option             2    2 / 0
+  optional chain     1    1 / 0
+  options            4    4 / 0
+  owner              1    1 / 0
+  providers          2    2 / 0
+  remember           1    1 / 0
+  route              2    2 / 0
+  scope              2    2 / 0
+  server             1    1 / 0
+  signal             1    1 / 0
+  signals            1    1 / 0
+  statement deleted  14   12 / 2
+  timeout            3    3 / 0
+  token name (Lab A) 2    0 / 2
+  token              2    2 / 0
+by file:
+  app.module.mts           7    7 / 0
+  core.module.mts          14   14 / 0
+  health.controller.mts    4    4 / 0
+  health.module.mts        1    1 / 0
+  nest-host.mts            31   31 / 0
+  order-parser.mts         1    0 / 1
+  orders.module.mts        2    2 / 0
+  orders.service.mts       4    0 / 4
+  scopes.test.mts          2    2 / 0
+  serve-nest.mts           27   26 / 1
+  startup-log.service.mts  11   9 / 2
+  store.module.mts         17   15 / 2
+  tokens.mts               2    0 / 2
+  tsconfig.build.json      1    0 / 1
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 2; 137 would mean
+    the -k kill was needed
+survivors (13), grouped by reason (count, reason, then file:line, class, change):
+  1x same behaviour on every input tried (the only field of StoreCloser: own keys and
+      descriptors equal); `tsc -p api-nest` rejects it (TS2339), so the typecheck gate
+      kills it, the tests do not
+    - store.module.mts:23 statement deleted: readonly store: OrderStore; =>
+        (deleted)
+  1x same behaviour on every input tried (the only field of StartupLog: own keys and
+      descriptors equal); `tsc -p api-nest` rejects it (TS2339), so the typecheck gate
+      kills it, the tests do not
+    - startup-log.service.mts:12 statement deleted: readonly logger: Logger; =>
+        (deleted)
+  1x same behaviour on every input tried (a bad token, a crash at start, a port
+      already in use, a clean start and SIGTERM: exit code, stderr and the failing row's
+      origin are equal); no input found that tells the two apart; the typecheck accepts it
+    - serve-nest.mts:37 await: await  => (deleted)
+  2x observable only through the `__injectable__` metadata (true against undefined):
+      all tests pass, because the `@Inject` decorator on the constructor parameter makes
+      tsc emit the types anyway; the typecheck rejects it only because the mutant leaves
+      an import unused
+    - store.module.mts:21 decorator: @Injectable() class StoreCloser => class
+        StoreCloser
+    - startup-log.service.mts:10 decorator: @Injectable() => (deleted)
+  2x observable by an untested input: the description is in Nest's missing-provider
+      message (Symbol(CONFIG) against Symbol(CONFIGX)); no Lab B test reads CONFIG's or
+      LOGGER's; the typecheck does not see it
+    - tokens.mts:4 token name (Lab A): Symbol("CONFIG") => Symbol("CONFIGX")
+    - tokens.mts:5 token name (Lab A): Symbol("LOGGER") => Symbol("LOGGERX")
+  2x observable by an untested input: the order of the instance's own keys; the
+      typecheck rejects it (TS2339)
+    - orders.service.mts:18 field deleted (Lab A): readonly store: OrderStore; =>
+        (deleted)
+    - orders.service.mts:19 field deleted (Lab A): readonly logger: Logger; =>
+        (deleted)
+  1x same behaviour on every input tried (the last field: own keys and descriptors are
+      equal); the typecheck rejects it (TS2339)
+    - orders.service.mts:20 field deleted (Lab A): readonly parser: OrderParser; =>
+        (deleted)
+  1x observable only through the `__injectable__` metadata (true against undefined):
+      the metadata guard test still passes (the `@Inject` decorators make tsc emit
+      `design:paramtypes` anyway); the typecheck rejects it only because the mutant leaves
+      an import unused
+    - orders.service.mts:16 decorator (Lab A): @Injectable() => (deleted)
+  1x observable only through the `__injectable__` metadata (true against undefined):
+      Nest 12.8.0 built the class without it and every test passes; the typecheck rejects
+      it only because the mutant leaves an import unused
+    - order-parser.mts:9 decorator (Lab A): @Injectable() => (deleted)
+  1x observable by an untested input: the file an error's first stack frame names
+      under --enable-source-maps (config.mts against config.mjs); the typecheck does not
+      see it
+    - tsconfig.build.json:8 build (Lab A): "sourceMap": true, => (deleted)
+temporary folders the scratch run left in its TMPDIR: 2
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

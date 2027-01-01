@@ -1,0 +1,6 @@
+[Nest] <pid> - <time> LOG [NestFactory] Starting Nest application...
+[Nest] <pid> - <time> LOG [InstanceLoader] AppModule dependencies initialized
+[Nest] <pid> - <time> LOG [RoutesResolver] HelloController {/hello}:
+[Nest] <pid> - <time> LOG [RouterExplorer] Mapped {/hello, GET} route
+[Nest] <pid> - <time> LOG [NestApplication] Nest application successfully started
+exit 0

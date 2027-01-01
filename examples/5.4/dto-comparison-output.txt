@@ -1,0 +1,30 @@
+$ node scripts/run-nest-example.mjs examples/5.4/dto-comparison/dto-comparison.mts
+== empty object
+  schema 400
+    ref: Invalid input: expected string, received undefined
+    tenantId: Invalid input: expected string, received undefined
+    currency: Invalid input: expected string, received undefined
+    lines: Invalid input: expected array, received undefined
+  class  400
+    ref must be longer than or equal to 1 characters
+    ref must be a string
+    tenantId must be longer than or equal to 1 characters
+    tenantId must be a string
+    currency must match /^[A-Z]{3}$/ regular expression
+    lines must be an array
+== ref is a number
+  schema 400
+    ref: Invalid input: expected string, received number
+  class  400
+    ref must be longer than or equal to 1 and shorter than or equal to 100 characters
+    ref must be a string
+== bad line
+  schema 400
+    lines.0.sku: Too small: expected string to have >=1 characters
+    lines.0.quantity: Too small: expected number to be >0
+  class  400
+    lines.0.sku must be longer than or equal to 1 characters
+    lines.0.quantity must not be less than 1
+== extra key
+  schema 201 {"keys":["ref","tenantId","currency","lines"],"instance":false}
+  class  201 {"keys":["ref","tenantId","currency","lines"],"instance":true}

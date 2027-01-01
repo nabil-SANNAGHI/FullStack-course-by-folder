@@ -1,0 +1,12 @@
+# file	line	class	from	to	reason
+order.mts	*	number	400	*	Not observable: the check reads the recording of the elements, not the status the filter sends.
+order.mts	*	answer	*	*	Not observable: the check reads the recording of the elements, not the status the filter sends.
+order.mts	*	binding	*	*	Not observable: order counts only inside one APP_* token, and these four bindings use four tokens (Section 5.5.10).
+envelope.mts	*	number	0	1	Not observable: every check sets handled.calls to 0 before it reads it.
+domain.mts	*	statement deleted	this.name = "OutOfStock";	*	Not observable: no check reads the name of the error.
+deadline.mts	16	number	30	*	Not covered by an input: the handlers need 60 and 150 ms, so a deadline of 29 or 31 ms cuts the same requests.
+deadline.mts	26	number	0	1	Not observable: the check sets both counters to 0 before it reads them.
+deadline.mts	33	number	*	*	Not covered by an input: the handler's time matters against the 30 ms deadline only; 149 and 151 ms are both far past it.
+deadline.mts	38	number	*	*	Not covered by an input: the handler's time matters against the 30 ms deadline only; 59 and 61 ms are both far past it.
+deadline.mts	*	boolean	true	false	Unreachable: the value of a handler that the deadline cuts is never sent.
+ref-pipe.mts	*	regex	*	*	Equivalent on the probed set: survivor-probe.mjs finds no difference on 2,293,760 inputs, because the pipe upper-cases before the expression runs (exercise-survivor-output.txt).

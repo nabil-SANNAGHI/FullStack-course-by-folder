@@ -1,0 +1,97 @@
+// P3: Terminus 12.2.1 on Nest 12.8.0 (Express adapter). A readiness indicator written
+// with HealthIndicatorService; the 200 and the 503 body; an indicator that throws and one
+// that is held past its deadline (withTimeout); the exports that are gone (the legacy
+// API); the status a check reports from inside the shutdown hooks. Port 0; the port is
+// never printed; the held indicator waits on a gate, never on a clock.
+import "reflect-metadata";
+import type { OnApplicationShutdown } from "@nestjs/common";
+import { Controller, Get, Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import * as terminus from "@nestjs/terminus";
+import {
+  HealthCheck, HealthCheckService, HealthIndicatorService, TerminusModule,
+} from "@nestjs/terminus";
+import type { AddressInfo } from "node:net";
+
+const world = { ready: true, gate: Promise.resolve() };
+let shutdownStatus = "(not run)";
+
+@Injectable()
+class Indicators {
+  private readonly service: HealthIndicatorService;
+  constructor(service: HealthIndicatorService) { this.service = service; }
+  readiness() {
+    const session = this.service.check("readiness");
+    return world.ready ? session.up() : session.down({ reasons: ["data directory"] });
+  }
+  throwing() {
+    return this.service.check("broken").attempt(() => { throw new Error("no route to host"); });
+  }
+  held() {
+    return this.service.check("slow").attempt(() => world.gate).withTimeout(20);
+  }
+}
+
+@Controller("health")
+class DetailsController {
+  private readonly health: HealthCheckService;
+  private readonly i: Indicators;
+  constructor(health: HealthCheckService, i: Indicators) { this.health = health; this.i = i; }
+  @Get("details") @HealthCheck()
+  details() { return this.health.check([() => this.i.readiness()]); }
+  @Get("broken") @HealthCheck()
+  broken() { return this.health.check([() => this.i.readiness(), () => this.i.throwing()]); }
+  @Get("slow") @HealthCheck()
+  slow() { return this.health.check([() => this.i.held()]); }
+}
+
+@Injectable()
+class ShutdownProbe implements OnApplicationShutdown {
+  private readonly health: HealthCheckService;
+  private readonly i: Indicators;
+  constructor(health: HealthCheckService, i: Indicators) { this.health = health; this.i = i; }
+  async onApplicationShutdown(): Promise<void> {
+    const r = await this.health.check([() => this.i.readiness()]).catch((e: { getResponse(): { status: string } }) => e.getResponse());
+    shutdownStatus = r.status;
+  }
+}
+
+@Module({
+  imports: [TerminusModule.forRoot({ logger: false, errorLogStyle: "json" })],
+  controllers: [DetailsController],
+  providers: [Indicators, ShutdownProbe],
+})
+class AppModule {}
+
+const app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
+await app.listen(0, "127.0.0.1");
+const base = `http://127.0.0.1:${(app.getHttpServer().address() as AddressInfo).port}`;
+async function get(path: string): Promise<void> {
+  const res = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(5_000) });
+  const body = (await res.json()) as Record<string, unknown>;
+  console.log(`GET ${path} -> ${res.status} cache-control: ${res.headers.get("cache-control")}`);
+  console.log(`  ${JSON.stringify(body, (k, v) => (k === "responseTime" ? "<ms>" : v))}`);
+}
+try {
+  console.log("== 1. an indicator written with HealthIndicatorService");
+  await get("/health/details");
+  world.ready = false;
+  await get("/health/details");
+  world.ready = true;
+  console.log("== 2. a throwing indicator is down, not a crash");
+  await get("/health/broken");
+  console.log("== 3. an indicator held past withTimeout(20)");
+  world.gate = new Promise<void>(() => undefined);
+  await get("/health/slow");
+} finally {
+  await app.close();
+}
+console.log("== 4. what a check says from onApplicationShutdown");
+console.log(`status: ${shutdownStatus}`);
+console.log("== 5. the legacy API is gone from the exports");
+const names = Object.keys(terminus).sort();
+console.log(`HealthIndicator exported: ${"HealthIndicator" in terminus}`);
+console.log(`HealthCheckError exported: ${"HealthCheckError" in terminus}`);
+console.log(`HealthIndicatorService exported: ${"HealthIndicatorService" in terminus}`);
+console.log(`HealthCheckStatus: ${JSON.stringify(terminus.HealthCheckStatus)}`);
+console.log(`exports: ${names.join(" ")}`);

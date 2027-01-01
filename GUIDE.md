@@ -154,15 +154,38 @@ Type-check all examples (except `broken/`):
 npm run typecheck:examples
 ```
 
+### Running the Nest examples (Chapter 5.3 on)
+
+Node type stripping cannot run a decorated file (Section 5.3.3), so the NestJS examples
+in `examples/5.3/` run through one command that compiles them with `tsc` and runs the
+`.mjs` output (the compiled files go to `examples/dist/`, which git ignores):
+
+```bash
+node scripts/run-nest-example.mjs examples/5.3/hello-app.mts
+```
+
+`npm run typecheck:examples` checks them with `examples/tsconfig.nest.json`; files under
+`examples/5.3/broken/` and `examples/5.3/configs/` are left out on purpose.
+
+The decorated examples of Chapters 5.4 to 5.10 run the same way; the others are plain
+`node file.mts`. Three examples need more than Node.js. The BullMQ example of Chapter 5.8 and the Redis transport example of Chapter 5.9
+start a throwaway `redis-server` (7.0.15 when the book was written; install it with your
+package manager) through `examples/5.8/probe-bullmq.sh` and `examples/5.9/probe-redis.sh`;
+without one the book marks those runs "not run" (Section 5.8.9). Chapter 5.10's Lab B
+builds a Docker image (`api-nest/Dockerfile`, Docker 29.10.2 in the book); that build
+needs a daemon and is optional: the tests do not run it. The book's commands name commit ids
+(for example `git diff --stat <id>`): merge the branch without squashing or rebasing, or
+they stop resolving.
+
 ### The Acme Orders project (`acme-orders/`)
 
 The app built across the chapter labs. Run its commands from inside `acme-orders/`:
 
 ```bash
 cd acme-orders
-npm test                    # all tests (src/, web/, web-next/ and server/, through tsx)
+npm test                    # all tests (src/ to api-express/, through tsx; then test:nest)
 npm run test:compiled       # the same tests with the React Compiler enabled
-npm run typecheck           # tsc for src/, web/, web-next/ and server/ (needs web-next `npm ci`)
+npm run typecheck           # tsc for all of them, api-express and api-nest included (needs web-next `npm ci`)
 npm run dev:web             # start the web app; open the URL Vite prints
 npm run dev:server          # order HTTP server, port 3671; needs API_TOKEN (4.8.12)
 node server/bin/serve-cluster.mts   # cluster with a restart policy (4.9.12)
@@ -170,6 +193,11 @@ node server/bin/serve-diag.mts      # server with optional diagnostics (4.10.11)
 node server/bin/serve-prod.mts      # entry point with shutdown and probes (4.11.12)
 node server/bin/load.mts URL        # hand-written load run (4.9.9)
 docker build -f server/Dockerfile .   # the 4.11.12 image; server/deploy/pod.yaml is its pod
+npm run dev:express         # the order API as an Express app (5.1); needs API_TOKEN
+npm run dev:nest            # builds api-nest, then runs it (5.3 on); needs API_TOKEN
+npm run build:nest          # compile api-nest with tsc into api-nest/dist (5.3.12)
+npm run test:nest           # build, then run the compiled Nest tests (336 at the end of Part 05)
+docker build -f api-nest/Dockerfile -t acme-orders-nest .   # the 5.10.12 image
 npm run build:web           # production build into web/dist/
 npm run build:web:profiling # production build with the React Profiler enabled
 npm run build:core          # bundle the core (src/index.mts) into dist/core/

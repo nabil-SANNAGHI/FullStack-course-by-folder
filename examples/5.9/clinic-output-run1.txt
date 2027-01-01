@@ -1,0 +1,12 @@
+$ node scripts/run-nest-example.mjs examples/5.9/clinic.mts
+a. no deadline                    still pending
+a. with a deadline                TimeoutError
+b. pattern "qoute"                no matching message handler
+c. log right after emit           []
+c. log after the handler ended    ["audit written"]
+d. caller in a box, plain send    {"code":"NO_TENANT"}
+d. tenant in the envelope         {"tenant":"acme"}
+e. retry(2), no key               {"charges":3} for 1 order
+e. retry(2), one key              {"charges":1} for 1 order
+f. second listener, fixed port    listening, then EADDRINUSE
+f. second listener, port 0        listening, then listening

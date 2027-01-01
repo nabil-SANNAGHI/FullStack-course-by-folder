@@ -1,0 +1,73 @@
+$ git diff -U0 b0e9d73 -- <the five test files below>
+== acme-orders/api-nest/test/app-exception-filter.test.mts
+@@ -154 +154 @@ test("a plain Error is 500 INTERNAL with no message; the log has it", 
+limit,
+-    assert.equal(failed?.["tenantId"], "unknown"); // no request context until Lab B
++    assert.equal(failed?.["tenantId"], "t-acme"); // resolved by the tenant guard
+== acme-orders/api-nest/test/app-module.test.mts
+@@ -8,0 +9 @@ import { OrdersService } from "../src/orders/orders.service.mts";
++import { TenantOrders } from "../src/tenant/tenant-orders.mts";
+@@ -41,2 +42,2 @@ test("the build kept the constructor metadata", () => {
+-  // The store and the logger are interfaces (Object); the export reader is a function.
+-  assert.deepEqual(types, [Object, Object, Function]);
++  // The logger is an interface (Object); the tenant's orders are a class.
++  assert.deepEqual(types, [Object, TenantOrders]);
+== acme-orders/api-nest/test/contract.test.mts
+@@ -2,0 +3,2 @@ import assert from "node:assert/strict";
++import { createInterface } from "node:readline";
++import { Readable } from "node:stream";
+@@ -15,0 +18,11 @@ let started = 0;
++
++function prefixed(prefix: string, lines: (() => Readable) | undefined): Readable {
++  const source = lines?.() ?? Readable.from([]);
++  return Readable.from((async function* () {
++    for await (const line of createInterface({ input: source })) {
++      const row = JSON.parse(line) as { ref: string };
++      yield `${JSON.stringify({ ...row, ref: prefix + row.ref })}\n`;
++    }
++  })());
++}
++
+@@ -20 +33,7 @@ describeOrderApi("Nest app", async (scenario) => {
+-  const server = await host.createServer(fixture.options);
++  // The suite's failing export is a stream of unprefixed lines: it stands in for the 
+log
++  // of tenant t-acme (the token the suite sends), so the lines carry that prefix.
++  const { exportLines } = fixture.options;
++  const options = scenario === "failing-export"
++    ? { ...fixture.options, exportLines: () => prefixed("t-acme:", exportLines) }
++    : fixture.options;
++  const server = await host.createServer(options);
+== acme-orders/api-nest/test/orders-controller.test.mts
+@@ -51 +51 @@ test("POST stores the order: 201, Location and { ref }", limit, async (t) 
+=> {
+-  assert.deepEqual(store.get("PO-1"), order("PO-1"));
++  assert.deepEqual(store.get("t-acme:PO-1"), { ...order("PO-1"), ref: "t-acme:PO-1" });
+@@ -77 +77 @@ test("a key the schema does not know is stripped", limit, async (t) => {
+-  assert.deepEqual(store.get("PO-3"), order("PO-3"));
++  assert.deepEqual(store.get("t-acme:PO-3"), { ...order("PO-3"), ref: "t-acme:PO-3" });
+@@ -82 +82 @@ test("GET :ref answers the stored order", limit, async (t) => {
+-  await store.put(order("PO-4"));
++  await store.put({ ...order("PO-4"), ref: "t-acme:PO-4" });
+@@ -98 +98,3 @@ test("list: the default limit is 20 and the cursor gives the rest", 
+limit, async
+-  for (let i = 1; i <= 21; i++) await store.put(order(`PO-${i}`));
++  for (let i = 1; i <= 21; i++) {
++    await store.put({ ...order(`PO-${i}`), ref: `t-acme:PO-${i}` });
++  }
+== acme-orders/api-nest/test/pipeline-helpers.mts
+@@ -6 +6 @@
+-import type { Type } from "@nestjs/common";
++import type { Provider, Type } from "@nestjs/common";
+@@ -28,0 +29,2 @@ export async function startPipeline(
++  env: Record<string, string> = {},
++  providers: Provider[] = [],
+@@ -32 +34,4 @@ export async function startPipeline(
+-    imports: [CoreModule.forRoot({ env: { API_TOKEN: TOKEN }, logger }), 
+PipelineModule],
++    imports: [
++      CoreModule.forRoot({ env: { API_TOKEN: TOKEN, ...env }, logger }),
++      PipelineModule,
++    ],
+@@ -33,0 +39 @@ export async function startPipeline(
++    providers,

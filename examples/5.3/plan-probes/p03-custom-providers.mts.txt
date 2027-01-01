@@ -1,0 +1,105 @@
+// Probe 03: useClass, useValue, useFactory (+inject), useExisting, async factory, @Optional.
+import "reflect-metadata";
+import { Inject, Injectable, Module, Optional } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+const RATE = "RATE"; // string token
+const GREETER = Symbol("GREETER"); // symbol token
+const ASYNC_CONN = Symbol("ASYNC_CONN");
+const ALIAS = Symbol("ALIAS");
+const COPY = Symbol("COPY");
+let factoryCalls = 0;
+
+interface Greeter {
+  greet(name: string): string;
+}
+
+@Injectable()
+class EnglishGreeter implements Greeter {
+  greet(name: string): string {
+    return `hello ${name}`;
+  }
+}
+
+@Injectable()
+class FrenchGreeter implements Greeter {
+  greet(name: string): string {
+    return `bonjour ${name}`;
+  }
+}
+
+@Injectable()
+class Report {
+  readonly rate: number;
+  readonly greeter: Greeter;
+  readonly conn: { opened: boolean };
+  readonly audit: object | undefined;
+  constructor(
+    @Inject(RATE) rate: number,
+    @Inject(GREETER) greeter: Greeter,
+    @Inject(ASYNC_CONN) conn: { opened: boolean },
+    @Optional() @Inject("AUDIT") audit?: object,
+  ) {
+    this.rate = rate;
+    this.greeter = greeter;
+    this.conn = conn;
+    this.audit = audit;
+  }
+}
+
+@Module({
+  providers: [
+    EnglishGreeter,
+    { provide: RATE, useValue: 7 },
+    { provide: GREETER, useClass: FrenchGreeter },
+    {
+      provide: ASYNC_CONN,
+      inject: [RATE],
+      useFactory: async (rate: number) => {
+        factoryCalls += 1;
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        return { opened: rate === 7 };
+      },
+    },
+    { provide: ALIAS, useExisting: EnglishGreeter },
+    { provide: COPY, useClass: EnglishGreeter },
+    Report,
+  ],
+})
+class AppModule {}
+
+const app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
+await app.init();
+const report = app.get(Report);
+console.log("useValue   RATE          :", report.rate);
+console.log("useClass   GREETER       :", report.greeter.greet("ana"), "|", report.greeter.constructor.name);
+console.log("useFactory ASYNC_CONN    :", JSON.stringify(report.conn), "factory calls:", factoryCalls);
+console.log("@Optional  AUDIT         :", report.audit);
+console.log("useExisting ALIAS === EnglishGreeter instance:",
+  app.get(ALIAS) === app.get(EnglishGreeter));
+console.log("useClass COPY === EnglishGreeter instance:", app.get(COPY) === app.get(EnglishGreeter));
+console.log("get(Report) twice same instance:", app.get(Report) === app.get(Report));
+await app.close();
+
+@Injectable()
+class NeedsAudit {
+  readonly audit: object;
+  constructor(@Inject("AUDIT") audit: object) {
+    this.audit = audit;
+  }
+}
+@Module({ providers: [NeedsAudit] })
+class NoAudit {}
+try {
+  await NestFactory.create(NoAudit, { logger: false, abortOnError: false });
+} catch (error) {
+  console.log("required, missing:", (error as Error).message.split("\n")[0]);
+}
+// a factory that is not async but returns a Promise is awaited; one that throws aborts boot
+@Module({ providers: [{ provide: "BAD", useFactory: () => { throw new Error("factory failed"); } }] })
+class Failing {}
+try {
+  await NestFactory.create(Failing, { logger: false, abortOnError: false });
+} catch (error) {
+  console.log("throwing factory:", (error as Error).message);
+}

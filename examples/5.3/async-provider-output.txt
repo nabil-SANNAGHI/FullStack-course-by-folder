@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.3/async-provider.mts
+1 factory starts
+2 Orders built, pool opened: true
+3 create resolved, pool opened: true

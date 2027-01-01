@@ -1,0 +1,17 @@
+$ bash examples/5.2/probe-lab-b-survivor.sh
+service.mts line 42: id: last.order.ref })
+unchanged: ℹ cancelled 0
+unchanged: ℹ fail 0
+unchanged: ℹ pass 24
+the mutant:       id: "x" })
+mutant, suite: ℹ cancelled 0
+mutant, suite: ℹ fail 2
+mutant, suite: ℹ pass 22
+mutant, suite: ✖ Express app: GET /orders pages in order, an update keeps its place
+mutant, suite: ✖ Express app: a page has at most 20 orders by default
+mutant, service test: ℹ cancelled 0
+mutant, service test: ℹ fail 1
+mutant, service test: ℹ pass 2
+mutant, service test: ✖ list pages through: the next cursor leads to the rest
+real service.mts unchanged: yes
+processes left: 0

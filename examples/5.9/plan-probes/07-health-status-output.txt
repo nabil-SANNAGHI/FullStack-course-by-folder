@@ -1,0 +1,10 @@
+client status before connect()                 []
+client status after connect()                  ["connected"]
+server status after listen()                   ["connected"]
+check, service up                              up
+check, ping held (deadline 20 ms)              down: timeout
+client status after the server closed          ["connected","disconnected"]
+check, service closed                          down: refused
+check, service restarted                       up
+client status after the restart                ["connected","disconnected","connected"]
+exit code 0

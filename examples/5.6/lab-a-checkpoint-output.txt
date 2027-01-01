@@ -1,0 +1,48 @@
+$ cd acme-orders && npm test | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 669
+ℹ pass 669
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 123
+ℹ pass 123
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && npm run typecheck; echo $?
+0
+$ cd acme-orders && node --test server/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+$ cd acme-orders && node --test api-express/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 76
+ℹ pass 76
+ℹ fail 0
+$ git diff --stat b0e9d73 -- acme-orders
+ acme-orders/README.md                              |   5 +-
+ acme-orders/api-nest/src/auth/stub-session.mts     |   3 +-
+ acme-orders/api-nest/src/config/namespaces.mts     |  59 ++++++++
+ acme-orders/api-nest/src/core/core.module.mts      |  28 ++--
+ acme-orders/api-nest/src/orders/orders.module.mts  |   5 +-
+ acme-orders/api-nest/src/orders/orders.service.mts |  14 +-
+ .../api-nest/src/pipeline/app-exception.filter.mts |   8 +-
+ .../api-nest/src/pipeline/pipeline.module.mts      |  12 +-
+ .../api-nest/src/pipeline/timeout.interceptor.mts  |   9 +-
+ acme-orders/api-nest/src/tenant/tenant-context.mts |  61 +++++++++
+ acme-orders/api-nest/src/tenant/tenant-orders.mts  |  65 +++++++++
+ .../api-nest/src/tenant/tenant-settings.mts        |  36 +++++
+ acme-orders/api-nest/src/tenant/tenant.guard.mts   |  45 +++++++
+ acme-orders/api-nest/src/tenant/tenant.module.mts  |  18 +++
+ .../api-nest/test/app-exception-filter.test.mts    |   2 +-
+ acme-orders/api-nest/test/app-module.test.mts      |   5 +-
+ acme-orders/api-nest/test/config-module.test.mts   | 125 +++++++++++++++++
+ acme-orders/api-nest/test/contract.test.mts        |  21 ++-
+ .../api-nest/test/orders-controller.test.mts       |  10 +-
+ acme-orders/api-nest/test/orders-service.test.mts  |  99 ++++++++------
+ acme-orders/api-nest/test/pipeline-helpers.mts     |  10 +-
+ acme-orders/api-nest/test/tenant-guard.test.mts    | 122 +++++++++++++++++
+ acme-orders/api-nest/test/tenant-helpers.mts       |  62 +++++++++
+ .../api-nest/test/tenant-isolation.test.mts        | 149 +++++++++++++++++++++
+ acme-orders/api-nest/test/tenant-settings.test.mts |  65 +++++++++
+ acme-orders/package-lock.json                      |  71 ++++++++++
+ acme-orders/package.json                           |   1 +
+ 27 files changed, 1030 insertions(+), 80 deletions(-)

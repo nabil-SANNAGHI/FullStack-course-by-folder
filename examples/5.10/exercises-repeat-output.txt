@@ -1,0 +1,6 @@
+ex-split: 10 of 10 runs passed
+ex-ready: 10 of 10 runs passed
+ex-hooks: 10 of 10 runs passed
+ex-neutral: 10 of 10 runs passed
+ex-profile: 10 of 10 runs passed
+ex-peer: 10 of 10 runs passed

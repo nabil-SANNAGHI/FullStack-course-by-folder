@@ -1,0 +1,12 @@
+emit() resolved with                           undefined
+log when emit() resolved                       []
+log after the gate opened                      ["slow event done"]
+two handlers, one event                        ["event A o-2","event B o-2"]
+emit('boom') resolved with                     undefined (no error)
+the handler did run                            boom handler ran
+emit to a pattern with no handler              resolved with undefined (no error)
+send to an event pattern replied               {"current":"ignored by the transport"}
+log after that send                            ["event A o-3","event B o-3"]
+same string, send gets                         reply of the message handler
+same string, emit ran the event handler        false
+exit code 0

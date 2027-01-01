@@ -1,0 +1,18 @@
+$ git diff --stat 5fd6602 -- acme-orders/server/src
+ acme-orders/server/src/app/start-app.mts | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+$ git diff -U1 5fd6602 -- acme-orders/server/src/app/start-app.mts
+@@ -22,2 +22,3 @@ import { drainServer } from "../http/drain.mts";
+ import { createOrderServer, listen } from "../http/http-server.mts";
++import type { OrderServerOptions } from "../http/http-server.mts";
+ import { createHealth, withProbes } from "../http/probes.mts";
+@@ -43,2 +44,4 @@ export interface StartOptions {
+   readonly startLoop?: () => LoopProbe; // the event-loop probe; a test passes a stub
++  // default createOrderServer; Part 05 passes an Express or Nest server
++  readonly createServer?: (options: OrderServerOptions) => Server | Promise<Server>;
+ }
+@@ -93,3 +96,3 @@ export async function startApp(
+   const store = withEvents(await openOrderStore(app.DATA_DIR), events);
+-  const server = createOrderServer({
++  const server = await (options.createServer ?? createOrderServer)({
+     store,

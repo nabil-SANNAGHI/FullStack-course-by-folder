@@ -1,0 +1,13 @@
+$ cd acme-orders && for i in $(seq 1 10); do echo "run $i: $(node \
+    --enable-source-maps --test api-nest/dist/api-nest/test/*.test.mjs 2>&1 \
+    | grep -E '^ℹ (pass|fail|skipped) ' | tr '\n' ' ' | sed -E 's/ℹ //g; s/ $//')"; done
+run 1: pass 320 fail 0 skipped 0
+run 2: pass 320 fail 0 skipped 0
+run 3: pass 320 fail 0 skipped 0
+run 4: pass 320 fail 0 skipped 0
+run 5: pass 320 fail 0 skipped 0
+run 6: pass 320 fail 0 skipped 0
+run 7: pass 320 fail 0 skipped 0
+run 8: pass 320 fail 0 skipped 0
+run 9: pass 320 fail 0 skipped 0
+run 10: pass 320 fail 0 skipped 0

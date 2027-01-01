@@ -1,0 +1,6 @@
+$ bash examples/5.4/probe-lab-a-hang.sh
+unmutated: POST status 201 (curl exit 0), /health 200
+passthrough mutant: POST status none (curl exit 124), /health 200
+hang mutant: POST status none (curl exit 124), /health 200
+server left: 0
+port 3727 answers: 000 (000: nothing listens)

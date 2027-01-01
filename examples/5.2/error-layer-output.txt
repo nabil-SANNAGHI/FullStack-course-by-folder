@@ -1,0 +1,9 @@
+$ node examples/5.2/error-layer.mts
+POST /orders 201 {"received":{"ref":"PO-1"}}
+POST /orders 400 {"error":{"code":"BAD_JSON","message":"bad JSON"}}
+  log warn request rejected {"code":"BAD_JSON","status":400}
+POST /orders 413 {"error":{"code":"BODY_TOO_LARGE","message":"too big"}}
+  log warn request rejected {"code":"BODY_TOO_LARGE","status":413}
+GET /nowhere 404 {"error":{"code":"NOT_FOUND"}}
+GET /boom 500 {"error":{"code":"INTERNAL"}}
+  log error request failed {"code":"INTERNAL"}

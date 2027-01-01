@@ -1,0 +1,115 @@
+// P8: where a global binding lives, DI in guards, and what a testing module keeps.
+import { Controller, Get, Injectable, Module, UnauthorizedException } from "@nestjs/common";
+import type { CanActivate, ExecutionContext } from "@nestjs/common";
+import { APP_GUARD, Reflector } from "@nestjs/core";
+import { Test } from "@nestjs/testing";
+import { hit, start } from "./h.mts";
+
+@Injectable()
+class Clock { now(): string { return "tick"; } }
+
+@Injectable()
+class NeedsClock implements CanActivate {
+  readonly clock: Clock;
+  constructor(clock: Clock) { this.clock = clock; }
+  canActivate(): boolean {
+    if (this.clock === undefined) throw new UnauthorizedException("clock is undefined");
+    return true;
+  }
+}
+@Injectable()
+class WithReflector implements CanActivate {
+  readonly reflector: Reflector;
+  constructor(reflector: Reflector) { this.reflector = reflector; }
+  canActivate(ctx: ExecutionContext): boolean {
+    return this.reflector.get<boolean>("open", ctx.getHandler()) === true;
+  }
+}
+
+@Controller("a") class A { @Get() a(): string { return "a"; } }
+@Module({ controllers: [A] }) class ModuleA {}
+@Injectable()
+class Deny implements CanActivate { canActivate(): boolean { return false; } }
+// The guard is declared in ANOTHER module that has no controller.
+@Module({ providers: [Clock, { provide: APP_GUARD, useClass: Deny }] })
+class ModuleB {}
+@Module({ imports: [ModuleA, ModuleB] }) class Root {}
+
+console.log("== APP_GUARD declared in a module with no controller, a controller elsewhere");
+{
+  const { app, url } = await start(Root);
+  try {
+    const r = await hit(`${url}/a`);
+    console.log(`  GET /a (controller in ModuleA, a denying APP_GUARD in ModuleB) -> ${r.status}`);
+  } finally { await app.close(); }
+}
+
+console.log("== useGlobalGuards: an instance, so dependencies are passed by hand");
+{
+  @Module({ controllers: [A] }) class M {}
+  const { app, url } = await start(M, (a) => {
+    a.useGlobalGuards(new WithReflector(a.get(Reflector)));
+  });
+  try {
+    const r = await hit(`${url}/a`);
+    console.log(`  new WithReflector(app.get(Reflector)): ${r.status} ${r.text}`);
+  } finally { await app.close(); }
+  const bare = await start(M, (a) => {
+    a.useGlobalGuards(new NeedsClock(undefined as never));
+  });
+  try {
+    const r = await hit(`${bare.url}/a`);
+    console.log(`  new NeedsClock(undefined) (no DI): ${r.status} ${r.text}`);
+  } finally { await bare.app.close(); }
+}
+
+console.log("== testing module: bindings made in a module survive, bindings made in main do not");
+{
+  @Module({ controllers: [A], providers: [{ provide: APP_GUARD, useClass: WithReflector }] })
+  class ByModule {}
+  @Module({ controllers: [A] }) class ByMain {}
+  for (const [label, root, setup] of [
+    ["APP_GUARD in the module", ByModule, false],
+    ["useGlobalGuards in main only", ByMain, true],
+  ] as const) {
+    const moduleRef = await Test.createTestingModule({ imports: [root] }).compile();
+    const app = moduleRef.createNestApplication({ logger: false });
+    await app.init();
+    await app.listen(0, "127.0.0.1");
+    const port = (app.getHttpServer().address() as { port: number }).port;
+    try {
+      const r = await hit(`http://127.0.0.1:${port}/a`);
+      console.log(`  ${label}${setup ? " (main.ts not run by the test)" : ""}: ${r.status}`);
+    } finally { await app.close(); }
+  }
+  // overrideGuard on a class bound with APP_GUARD
+  const moduleRef = await Test.createTestingModule({ imports: [ByModule] })
+    .overrideGuard(WithReflector).useValue({ canActivate: () => true }).compile();
+  const app = moduleRef.createNestApplication({ logger: false });
+  await app.init();
+  await app.listen(0, "127.0.0.1");
+  const port = (app.getHttpServer().address() as { port: number }).port;
+  try {
+    const r = await hit(`http://127.0.0.1:${port}/a`);
+    console.log(`  overrideGuard(WithReflector) on an APP_GUARD class: ${r.status}`);
+  } finally { await app.close(); }
+}
+
+console.log("== overriding an APP_GUARD: useClass against useExisting");
+{
+  @Module({
+    controllers: [A],
+    providers: [WithReflector, { provide: APP_GUARD, useExisting: WithReflector }],
+  })
+  class Existing {}
+  const moduleRef = await Test.createTestingModule({ imports: [Existing] })
+    .overrideProvider(WithReflector).useValue({ canActivate: () => true }).compile();
+  const app = moduleRef.createNestApplication({ logger: false });
+  await app.init();
+  await app.listen(0, "127.0.0.1");
+  const port = (app.getHttpServer().address() as { port: number }).port;
+  try {
+    const r = await hit(`http://127.0.0.1:${port}/a`);
+    console.log(`  APP_GUARD useExisting + overrideProvider: ${r.status}`);
+  } finally { await app.close(); }
+}

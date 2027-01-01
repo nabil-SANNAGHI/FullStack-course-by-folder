@@ -1,0 +1,159 @@
+g1 skipped (does not parse) stub-session.mts:12 relational: < => <=
+g2 skipped (does not parse) stub-session.mts:12 relational: > => >=
+g3 skipped (does not parse) stub-session.mts:12 relational: < => <=
+g4 skipped (does not parse) stub-session.mts:12 relational: > => >=
+g5 killed (own tests) metadata.mts:9 boolean: true => false
+g6 skipped (does not parse) metadata.mts:10 relational: < => <=
+g7 skipped (does not parse) metadata.mts:10 relational: > => >=
+g8 survived (other tests) bearer.guard.mts:19 statement deleted: readonly reflector: Reflector; => 
+g9 killed (own tests) bearer.guard.mts:22 statement deleted: this.reflector = reflector; => 
+g10 killed (own tests) bearer.guard.mts:27 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => false
+g11 killed (own tests) bearer.guard.mts:27 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => true
+g12 killed (own tests) bearer.guard.mts:27 relational: < => <=
+g13 killed (own tests) bearer.guard.mts:27 relational: > => >=
+g14 killed (own tests) bearer.guard.mts:28 boolean: true => false
+g15 skipped (does not parse) bearer.guard.mts:30 relational: < => <=
+g16 skipped (does not parse) bearer.guard.mts:30 relational: > => >=
+g17 killed (own tests) bearer.guard.mts:34 condition: session === undefined => false
+g18 killed (own tests) bearer.guard.mts:34 condition: session === undefined => true
+g19 killed (own tests) bearer.guard.mts:34 equality: === => !==
+g20 killed (own tests) bearer.guard.mts:38 condition: roles !== undefined && !roles.includes(session.role) => false
+g21 killed (own tests) bearer.guard.mts:38 condition: roles !== undefined && !roles.includes(session.role) => true
+g22 killed (own tests) bearer.guard.mts:38 equality: !== => ===
+g23 killed (own tests) bearer.guard.mts:38 logical: && => ||
+g24 killed (own tests) bearer.guard.mts:38 negation: ! => 
+g25 killed (own tests) bearer.guard.mts:41 statement deleted: request.principal = session; => 
+g26 killed (own tests) bearer.guard.mts:42 boolean: true => false
+g27 skipped (does not parse) principal.decorator.mts:11 relational: < => <=
+g28 skipped (does not parse) principal.decorator.mts:11 relational: > => >=
+g29 skipped (does not parse) contract-pipe.mts:19 relational: < => <=
+g30 skipped (does not parse) contract-pipe.mts:19 relational: < => <=
+g31 skipped (does not parse) contract-pipe.mts:19 relational: > => >=
+g32 skipped (does not parse) contract-pipe.mts:19 relational: > => >=
+g33 killed (own tests) contract-pipe.mts:27 equality: === => !==
+g34 survived (other tests) logging.interceptor.mts:14 statement deleted: readonly logger: Logger; => 
+g35 killed (own tests) logging.interceptor.mts:17 statement deleted: this.logger = logger; => 
+g36 skipped (does not parse) logging.interceptor.mts:20 relational: < => <=
+g37 skipped (does not parse) logging.interceptor.mts:20 relational: > => >=
+g38 killed (own tests) logging.interceptor.mts:25 statement deleted: this.logger.info("handled", { handler, ms }); => 
+g39 survived (other tests) timeout.interceptor.mts:12 statement deleted: readonly ms: number; => 
+g40 killed (own tests) timeout.interceptor.mts:15 statement deleted: this.ms = ms; => 
+g41 skipped (does not parse) timeout.interceptor.mts:18 relational: < => <=
+g42 skipped (does not parse) timeout.interceptor.mts:18 relational: > => >=
+g43 skipped (does not parse) known-error.mts:15 relational: < => <=
+g44 skipped (does not parse) known-error.mts:15 relational: > => >=
+g45 survived (other tests) known-error.mts:15 optional chain: ?. => .
+g46 killed (own tests) known-error.mts:15 optional chain: ?. => .
+g47 killed (own tests) known-error.mts:15 equality: === => !==
+g48 killed (own tests) known-error.mts:18 condition: !(exception instanceof HttpException) => false
+g49 killed (own tests) known-error.mts:18 condition: !(exception instanceof HttpException) => true
+g50 killed (own tests) known-error.mts:18 negation: ! => 
+g51 killed (own tests) known-error.mts:21 condition: exception.cause instanceof URIError => false
+g52 killed (own tests) known-error.mts:21 condition: exception.cause instanceof URIError => true
+g53 killed (own tests) known-error.mts:22 condition: exception.cause !== undefined => false
+g54 survived (other tests) known-error.mts:22 condition: exception.cause !== undefined => true
+g55 killed (own tests) known-error.mts:22 equality: !== => ===
+g56 killed (own tests) known-error.mts:24 condition: known instanceof HttpError => false
+g57 killed (own tests) known-error.mts:24 condition: known instanceof HttpError => true
+g58 killed (own tests) known-error.mts:27 condition: isCoded(body) => false
+g59 killed (own tests) known-error.mts:27 condition: isCoded(body) => true
+g60 killed (own tests) known-error.mts:30 equality: === => !==
+g61 killed (own tests) known-error.mts:30 number: 404 => 403
+g62 killed (own tests) known-error.mts:30 number: 404 => 405
+g63 survived (other tests) method-not-allowed.mts:7 statement deleted: readonly allow: string; => 
+g64 killed (own tests) method-not-allowed.mts:10 statement deleted: super({ error: { code: "METHOD_NOT_ALLOWED" } }); => 
+g65 killed (own tests) method-not-allowed.mts:11 statement deleted: this.allow = allow; => 
+g66 survived (other tests) app-exception.filter.mts:19 statement deleted: readonly logger: Logger; => 
+g67 killed (own tests) app-exception.filter.mts:22 statement deleted: this.logger = logger; => 
+g68 skipped (does not parse) app-exception.filter.mts:26 relational: < => <=
+g69 skipped (does not parse) app-exception.filter.mts:26 relational: > => >=
+g70 killed (own tests) app-exception.filter.mts:27 condition: exception instanceof MethodNotAllowed => false
+g71 killed (own tests) app-exception.filter.mts:27 condition: exception instanceof MethodNotAllowed => true
+g72 killed (own tests) app-exception.filter.mts:28 optional chain: ?. => .
+g73 hung (own tests (timeout, exit 124)) app-exception.filter.mts:29 statement deleted: handleError(response, toKnownNestError(exception), this.logger.child({ tenantId })); => 
+g74 survived (other tests) pipeline.module.mts:19 number: 10_000 => 10001
+g75 survived (other tests) pipeline.module.mts:19 number: 10_000 => 9999
+g76 survived (other tests) orders.controller.mts:20 statement deleted: readonly orders: OrdersService; => 
+g77 killed (own tests) orders.controller.mts:23 statement deleted: this.orders = orders; => 
+g78 hung (own tests (timeout, exit 124), LEFT 1 temp folder(s)) orders.controller.mts:30 boolean: true => false
+g79 skipped (does not parse) orders.controller.mts:31 relational: < => <=
+g80 skipped (does not parse) orders.controller.mts:31 relational: > => >=
+g81 killed (own tests) orders.controller.mts:32 statement deleted: await this.orders.place(order); => 
+g82 killed (own tests) orders.controller.mts:32 await: await  => 
+g83 killed (own tests) orders.controller.mts:33 statement deleted: res.location(`/orders/${encodeURIComponent(order.ref)}`); => 
+g84 skipped (does not parse) orders.controller.mts:38 relational: < => <=
+g85 skipped (does not parse) orders.controller.mts:38 relational: > => >=
+g86 killed (own tests) orders.controller.mts:54 condition: order === undefined => false
+g87 killed (own tests) orders.controller.mts:54 condition: order === undefined => true
+g88 killed (own tests) orders.controller.mts:54 equality: === => !==
+m1 killed (own tests) bearer.guard.mts:27 public lookup: this.reflector.getAllAndOverride<boolean | undefined>(IS_... => this.reflector.get<boolean | undefined>(IS_PUBLIC, contex...
+m2 killed (own tests) bearer.guard.mts:37 roles lookup: getAllAndOverride(Roles, where) => get(Roles, context.getHandler())
+m3 killed (own tests) bearer.guard.mts:26 target order: [context.getHandler(), context.getClass()] => [context.getClass(), context.getHandler()]
+m4 killed (own tests) bearer.guard.mts:26 targets: [context.getHandler(), context.getClass()] => [context.getHandler()]
+m5 killed (own tests) bearer.guard.mts:35 status swapped: throw new UnauthorizedException({ error: { code: "UNAUTHE... => throw new ForbiddenException({ error: { code: "UNAUTHENTI...
+m6 killed (own tests) bearer.guard.mts:35 code: "UNAUTHENTICATED" => "UNAUTHORISED"
+m7 killed (own tests) bearer.guard.mts:39 code: "FORBIDDEN" => "DENIED"
+m8 killed (own tests) bearer.guard.mts:15 scheme: const PREFIX = "Bearer "; => const PREFIX = "Bearer";
+m9 killed (own tests) bearer.guard.mts:15 scheme: const PREFIX = "Bearer "; => const PREFIX = "bearer ";
+m10 killed (own tests) bearer.guard.mts:32 scheme check: header.startsWith(PREFIX) ? header.slice(PREFIX.length) : "" => header.slice(PREFIX.length)
+m11 killed (own tests) bearer.guard.mts:31 default header: request.headers.authorization ?? "" => request.headers.authorization ?? "Bearer tok-ana"
+m12 killed (own tests) bearer.guard.mts:31 default header: request.headers.authorization ?? "" => request.headers.authorization
+m13 killed (own tests) bearer.guard.mts:33 lookup: STUB_TOKENS.get(token); => STUB_TOKENS.get(token) ?? STUB_TOKENS.get("tok-bo");
+m14 killed (own tests) bearer.guard.mts:38 role check: !roles.includes(session.role) => !roles.includes("staff")
+m15 killed (own tests) stub-session.mts:13 roles swapped: ["tok-ana", { tenantId: "t-acme", role: "staff" }], => ["tok-ana", { tenantId: "t-acme", role: "shopper" }],
+m16 killed (own tests) stub-session.mts:13 tenant: ["tok-ana", { tenantId: "t-acme" => ["tok-ana", { tenantId: "t-x"
+m17 killed (own tests) stub-session.mts:14 tenant: ["tok-bo", { tenantId: "t-acme" => ["tok-bo", { tenantId: "t-x"
+m18 killed (own tests) stub-session.mts:14 token removed: ["tok-bo", { tenantId: "t-acme", role: "shopper" }], => (deleted)
+m19 killed (own tests) metadata.mts:9 public value: SetMetadata(IS_PUBLIC, true) => SetMetadata(IS_PUBLIC, false)
+m20 survived (other tests) metadata.mts:7 metadata key: IS_PUBLIC = "isPublic" => IS_PUBLIC = "isPublicX"
+m21 killed (own tests) principal.decorator.mts:11 session: .getRequest<GuardedRequest>().principal => .getRequest<GuardedRequest>().principal?.tenantId as never
+m22 killed (own tests) contract-pipe.mts:20 codes swapped: body: coded("INVALID_ORDER"), => body: coded("INVALID_QUERY"),
+m23 killed (own tests) contract-pipe.mts:20 code: coded("INVALID_ORDER") => coded("INVALID_ORDERX")
+m24 killed (own tests) contract-pipe.mts:21 code: coded("INVALID_QUERY") => coded("INVALID_QUERYX")
+m25 killed (own tests) contract-pipe.mts:22 code: coded("INVALID_PARAM") => coded("INVALID_PARAMX")
+m26 killed (own tests) contract-pipe.mts:22 place removed: param: coded("INVALID_PARAM"), => (deleted)
+m27 killed (own tests) contract-pipe.mts:20 place removed: body: coded("INVALID_ORDER"), => (deleted)
+m28 killed (own tests) contract-pipe.mts:27 pass through: pipe === undefined ? value : pipe.transform(value, metadata) => pipe!.transform(value, metadata)
+m29 killed (own tests) contract-pipe.mts:27 pass through: pipe === undefined ? value : pipe.transform(value, metadata) => value
+m30 killed (own tests) contract-pipe.mts:26 place: this.byPlace[metadata.type] => this.byPlace["body"]
+m31 killed (own tests) contract-pipe.mts:14 factory: .join("; ") => .join(", ")
+m32 killed (own tests) contract-pipe.mts:14 factory: issues.map((issue) => issue.message) => issues.slice(0, 1).map((issue) => issue.message)
+m33 killed (own tests) contract-pipe.mts:14 factory: { error: { code, message: issues => { error: { code, text: issues
+m34 killed (own tests) logging.interceptor.mts:22 handler name: `${context.getClass().name}.${context.getHandler().name}` => context.getHandler().name
+m35 killed (own tests) logging.interceptor.mts:25 message: "handled" => "handledX"
+m36 killed (own tests) logging.interceptor.mts:23 tap removed: return next.handle().pipe(tap(() => {... => return next.handle();
+m37 killed (own tests) logging.interceptor.mts:25 level: this.logger.info( => this.logger.debug(
+m38 killed (own tests) logging.interceptor.mts:25 fields: { handler, ms } => { handler }
+m39 killed (own tests) logging.interceptor.mts:24 rounding: Math.round(performance.now() - started) => performance.now() - started
+m40 killed (own tests) timeout.interceptor.mts:22 code: code: "TIMEOUT" => code: "TIMEOUTX"
+m41 killed (own tests) timeout.interceptor.mts:22 status: ServiceUnavailableException( => GatewayTimeoutException(
+m42 killed (other tests) timeout.interceptor.mts:21 rethrow: error instanceof TimeoutError => true
+m43 survived (other tests) timeout.interceptor.mts:20 deadline: timeout(this.ms) => timeout(this.ms + 1)
+m44 hung (own tests (timeout, exit 124)) timeout.interceptor.mts:20 deadline removed: timeout(this.ms), => (deleted)
+m45 killed (own tests) known-error.mts:18 plain error: if (!(exception instanceof HttpException)) return toKnown... => if (!(exception instanceof HttpException)) return exception;
+m46 killed (own tests) known-error.mts:21 uri error: if (exception.cause instanceof URIError) return exception... => (deleted)
+m47 killed (own tests) known-error.mts:22 cause: if (exception.cause !== undefined) {... => (deleted)
+m48 killed (own tests) known-error.mts:28 coded body: return new HttpError(status, body.error.code, body.error.... => return new HttpError(status, "BAD_REQUEST", text);
+m49 killed (other tests) known-error.mts:28 message: body.error.message ?? text => text
+m50 killed (own tests) known-error.mts:30 default code: status === 404 ? "NOT_FOUND" : "BAD_REQUEST" => status === 404 ? "BAD_REQUEST" : "NOT_FOUND"
+m51 killed (own tests) known-error.mts:30 default code: "BAD_REQUEST", text); } => "BAD_REQUESTX", text); }
+m52 killed (own tests) known-error.mts:20 status text: STATUS_CODES[status] ?? "" => ""
+m53 killed (own tests) app-exception.filter.mts:27 allow header: if (exception instanceof MethodNotAllowed) response.set("... => (deleted)
+m54 killed (own tests) app-exception.filter.mts:27 allow header: response.set("allow", exception.allow) => response.set("allow", "GET, POST")
+m55 killed (own tests) app-exception.filter.mts:29 mapping: toKnownNestError(exception) => exception
+m56 killed (own tests) app-exception.filter.mts:29 tenant: this.logger.child({ tenantId }) => this.logger
+m57 killed (own tests) app-exception.filter.mts:28 tenant: ?? "unknown" => ?? "nobody"
+m58 killed (own tests) pipeline.module.mts:20 binding removed: { provide: APP_GUARD, useExisting: BearerGuard }, => (deleted)
+m59 killed (own tests) pipeline.module.mts:23 binding removed: { provide: APP_PIPE, useClass: ContractPipe }, => (deleted)
+m60 killed (own tests) pipeline.module.mts:24 binding removed: { provide: APP_FILTER, useClass: AppExceptionFilter }, => (deleted)
+m61 killed (own tests) pipeline.module.mts:21 binding removed: { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor ... => (deleted)
+m62 hung (own tests (timeout, exit 124)) pipeline.module.mts:22 binding removed: { provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor ... => (deleted)
+m63 survived (other tests) pipeline.module.mts:21 interceptors swapped: { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor ... => { provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor ...
+m64 survived (other tests) pipeline.module.mts:20 guard binding: useExisting: BearerGuard => useClass: BearerGuard
+m65 killed (own tests) pipeline.module.mts:18 provider removed: BearerGuard, => (deleted)
+m66 killed (own tests) pipeline.module.mts:19 provider removed: { provide: HANDLER_TIMEOUT_MS, useValue: 10_000 }, => (deleted)
+m67 killed (own tests) orders.controller.mts:44 roles removed: @Roles(["staff"])   exportAll => exportAll
+m68 killed (own tests) orders.controller.mts:44 roles: @Roles(["staff"])   exportAll => @Roles(["shopper"])   exportAll
+m69 killed (own tests) orders.controller.mts:29 schema removed: @Body({ schema: orderBody }) => @Body()
+m70 killed (own tests) orders.controller.mts:38 schema removed: @Query({ schema: listQuery }) => @Query()
+m71 killed (own tests) health.controller.mts:12 public removed: @Public() => (deleted)

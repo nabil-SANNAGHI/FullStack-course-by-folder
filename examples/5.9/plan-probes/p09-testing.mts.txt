@@ -1,0 +1,78 @@
+// P9: testing without a fixed port. Level 1: call the handler method (no transport).
+// Level 2: a Nest testing module as a real TCP service on port 0, and an API module whose
+// client is registered from the port that the service reports (ClientsModule.registerAsync
+// with extraProviders). Level 3: a fake ClientProxy (no socket at all). Then: does closing
+// the API app close its clients?
+import "reflect-metadata";
+import * as net from "node:net";
+import { Controller, Inject, Injectable } from "@nestjs/common";
+import { Test } from "@nestjs/testing";
+import { ClientsModule, MessagePattern, Payload, Transport } from "@nestjs/microservices";
+import type { ClientProxy } from "@nestjs/microservices";
+import { Observable, firstValueFrom, of, throwError } from "rxjs";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(48)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+
+@Injectable()
+class Pricer { total(n: number): number { return n * 2; } }
+@Controller()
+class QuoteHandler {
+  readonly pricer: Pricer;
+  constructor(pricer: Pricer) { this.pricer = pricer; }
+  @MessagePattern("quote") quote(@Payload() d: { n: number }) { return { total: this.pricer.total(d.n) }; }
+}
+const QUOTES = Symbol("QUOTES");
+@Injectable()
+class Gateway {
+  readonly client: ClientProxy;
+  constructor(@Inject(QUOTES) client: ClientProxy) { this.client = client; }
+  quote(n: number): Promise<{ total: number }> { return firstValueFrom(this.client.send("quote", { n })); }
+}
+
+// Level 1: the handler is a class; a unit test needs no transport
+show("1. handler called directly", new QuoteHandler(new Pricer()).quote({ n: 21 }));
+
+// Level 2: a real TCP service on port 0, a real client
+const serviceModule = await Test.createTestingModule({ controllers: [QuoteHandler], providers: [Pricer] })
+  .overrideProvider(Pricer).useValue({ total: (n: number) => n + 1000 }) // a stub still works
+  .compile();
+const service = serviceModule.createNestMicroservice({ transport: Transport.TCP, options: { host: "127.0.0.1", port: 0 }, logger: false });
+await service.listen();
+const tcp = service.unwrap<net.Server>();
+const port = (tcp.address() as net.AddressInfo).port;
+const open = (): Promise<number> => new Promise((r) => tcp.getConnections((_e, n) => r(n)));
+const apiModule = await Test.createTestingModule({
+  imports: [ClientsModule.registerAsync([{
+    name: QUOTES,
+    extraProviders: [{ provide: "PORT", useValue: port }],
+    inject: ["PORT"],
+    useFactory: (p: number) => ({ transport: Transport.TCP, options: { host: "127.0.0.1", port: p } }),
+  }])],
+  providers: [Gateway],
+}).compile();
+const api = apiModule.createNestApplication({ logger: false });
+await api.init();
+const client = api.get<ClientProxy>(QUOTES);
+const statuses: string[] = [];
+client.status.subscribe((s) => statuses.push(s));
+try {
+  show("2. API module -> service module (override: n + 1000)", await api.get(Gateway).quote(21));
+  show("2. client status after the first call", statuses);
+  show("2. sockets open on the service", await open());
+} finally {
+  await api.close();
+  // the FIN of the client reaches the service a moment later: yield until it has
+  while ((await open()) > 0) await new Promise<void>((r) => setImmediate(r));
+  show("2. sockets open on the service after api.close()", await open());
+  await service.close();
+}
+
+// Level 3: a fake client: no service, no socket
+const fake: Pick<ClientProxy, "send"> = {
+  send: <T,>(_pattern: unknown, data: unknown): Observable<T> =>
+    (data as { n: number }).n < 0 ? throwError(() => ({ code: "INVALID_INPUT" })) : of({ total: 7 } as T),
+};
+const fakeGateway = new Gateway(fake as ClientProxy);
+show("3. fake client, n = 1", await fakeGateway.quote(1));
+try { await fakeGateway.quote(-1); } catch (e) { show("3. fake client, n = -1", e as object); }

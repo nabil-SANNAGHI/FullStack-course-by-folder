@@ -1,0 +1,72 @@
+{
+  "name": "acme-orders",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Acme Orders: the multi-tenant ordering platform built across the course",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mts",
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --test \"{src,web,web-next/test,server,api-express,api-contract}/**/*.test.*\" && npm run test:nest",
+    "build:nest": "node --eval \"fs.rmSync('api-nest/dist',{recursive:true,force:true})\" && tsc -p api-nest/tsconfig.build.json --noCheck",
+    "test:nest": "npm run build:nest && node --enable-source-maps --test \"api-nest/dist/api-nest/**/*.test.mjs\"",
+    "test:compiled": "tsx --disable-warning=ExperimentalWarning --tsconfig web/tsconfig.json --import ./web/test/css-modules.mts --import ./web/test/react-compiler.mts --test \"{src,web,web-next/test}/**/*.test.*\"",
+    "typecheck": "tsc && tsc -p web && tsc -p web-next && tsc -p server && tsc -p api-express && tsc -p api-nest",
+    "dev:server": "node --env-file-if-exists=.env server/bin/serve.mts --dir .dev-orders",
+    "dev:express": "node --env-file-if-exists=.env api-express/bin/serve-express.mts --dir .dev-orders",
+    "dev:nest": "npm run build:nest && node --env-file-if-exists=.env api-nest/dist/api-nest/bin/serve-nest.mjs --dir .dev-orders",
+    "dev:web-next": "npm --prefix web-next run dev",
+    "build:web-next": "npm --prefix web-next run build",
+    "build:core": "vite build --config vite.core.config.mts",
+    "build:types": "tsc -p tsconfig.build.json",
+    "bench": "node --expose-gc src/perf/bench-pricing.mts",
+    "dev:web": "vite web",
+    "build:web": "vite build web",
+    "build:web:profiling": "vite build web --mode profiling"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.13",
+    "@babel/plugin-transform-react-jsx": "7.29.7",
+    "@babel/plugin-transform-typescript": "7.29.15",
+    "@happy-dom/global-registrator": "21.0.4",
+    "@nestjs/microservices": "12.8.0",
+    "@nestjs/testing": "12.8.0",
+    "@rolldown/plugin-babel": "0.3.1",
+    "@types/babel__core": "7.20.5",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "dom-accessibility-api": "0.7.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.8.0",
+    "@nestjs/config": "12.1.2",
+    "@nestjs/core": "12.8.0",
+    "@nestjs/event-emitter": "12.0.4",
+    "@nestjs/platform-express": "12.8.0",
+    "@nestjs/schedule": "12.0.5",
+    "@nestjs/terminus": "12.2.1",
+    "@tanstack/react-query": "5.108.0",
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  }
+}

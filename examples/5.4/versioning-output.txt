@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.4/versioning.mts
+GET /v1/orders -> 200 {"v":1}
+GET /v2/orders -> 200 {"v":2}
+GET /orders -> 404 {"message":"Cannot GET /orders","error":"Not Found","statusCode":404}

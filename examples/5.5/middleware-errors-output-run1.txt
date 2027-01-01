@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.5/middleware-errors.mts
+context: guard=r1 handler=r1
+throw: 599 {"kind":"Error middleware threw"} guard ran: false
+string: 599 {"kind":"string just a string"} guard ran: false
+next: 599 {"kind":"HttpException 418"} guard ran: false

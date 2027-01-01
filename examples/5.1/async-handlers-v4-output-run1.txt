@@ -1,0 +1,7 @@
+$ bash examples/5.1/async-handlers-v4.sh
+express 4.22.3
+/sync       500 error middleware got: sync boom
+  unhandledRejection: async boom
+/async      no answer in 1000 ms: TimeoutError
+  unhandledRejection: undefined
+/undefined  no answer in 1000 ms: TimeoutError

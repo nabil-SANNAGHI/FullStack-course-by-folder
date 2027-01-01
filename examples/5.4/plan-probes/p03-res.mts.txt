@@ -1,0 +1,45 @@
+// P3: @Res() and @Res({ passthrough: true }), a dynamic Location, @Redirect.
+import { Controller, Get, Module, Post, Redirect, Res } from "@nestjs/common";
+import type { Response } from "express";
+import { hit, show, start } from "./h.mts";
+
+@Controller("r")
+class R {
+  // passthrough: Nest still sends the return value, the handler sets the header
+  @Post("pass") pass(@Res({ passthrough: true }) res: Response) {
+    res.location(`/r/${encodeURIComponent("A/B")}`);
+    return { ref: "A/B" };
+  }
+  // no passthrough: the handler owns the response; the return value is ignored
+  @Get("own") own(@Res() res: Response) {
+    res.status(201).json({ own: true });
+    return { ignored: true };
+  }
+  // no passthrough and nothing sent: the request never ends
+  @Get("forgot") forgot(@Res() _res: Response) {
+    return { forgot: true };
+  }
+  @Get("old") @Redirect("/r/new", 301) old() { return undefined; }
+  @Get("dyn") @Redirect("/r/new") dyn() { return { url: "/r/other", statusCode: 307 }; }
+}
+
+@Module({ controllers: [R] })
+class AppModule {}
+
+const { app, url } = await start(AppModule);
+try {
+  show("passthrough      ", await hit(`${url}/r/pass`, "POST", "{}"), ["content-type", "location"]);
+  show("own              ", await hit(`${url}/r/own`));
+  try {
+    await fetch(`${url}/r/forgot`, { signal: AbortSignal.timeout(400) });
+    console.log("forgot: answered");
+  } catch (e) {
+    console.log("forgot: no answer in 400 ms:", (e as Error).name);
+  }
+  const res = await fetch(`${url}/r/old`, { redirect: "manual" });
+  console.log("redirect static ->", res.status, res.headers.get("location"));
+  const res2 = await fetch(`${url}/r/dyn`, { redirect: "manual" });
+  console.log("redirect dynamic ->", res2.status, res2.headers.get("location"));
+} finally {
+  await app.close();
+}

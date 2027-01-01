@@ -1,0 +1,3 @@
+$ node scripts/run-nest-example.mjs examples/5.5/multiple.mts
+imports [One, Two]: guard A, guard B, guard C, A in, B in, C in, C out, B out, A out
+imports [Two, One]: guard C, guard A, guard B, C in, A in, B in, B out, A out, C out

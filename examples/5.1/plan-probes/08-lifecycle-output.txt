@@ -1,0 +1,21 @@
+trace                  200 {"headersSentBefore":false} | events: res:finish headersSent=true, res:close headersSent=true, req:close
+static file            200 hello | events: res:finish headersSent=true, res:close headersSent=true, req:close
+static revalidate      304 etag W/"5-1a2c27d20a3"
+static traversal       404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</tit | events: res:finish headersSent=true, req:close, res:close headersSent=true
+mergeParams true       200 {"ref":"PO-1","n":"2"} | events: res:finish headersSent=true, res:close headersSent=true, req:close
+mergeParams false      200 {"n":"2"} | events: res:finish headersSent=true, res:close headersSent=true, req:close
+router.param           200 {"loaded":"ref=PO-9"} | events: res:finish headersSent=true, res:close headersSent=true, req:close
+Error: after write
+    at file://<scratch>/ex/p/08-lifecycle.mjs:27:73
+    at Layer.handleRequest (<scratch>/ex/node_modules/router/lib/layer.js:169:33)
+    at next (<scratch>/ex/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (<scratch>/ex/node_modules/router/lib/route.js:123:3)
+    at handle (<scratch>/ex/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (<scratch>/ex/node_modules/router/lib/layer.js:169:33)
+    at <scratch>/ex/node_modules/router/index.js:309:15
+    at processParams (<scratch>/ex/node_modules/router/index.js:619:12)
+    at next (<scratch>/ex/node_modules/router/index.js:305:5)
+    at file://<scratch>/ex/p/08-lifecycle.mjs:14:3
+late error             fetch failed: other side closed | events: res:close headersSent=true, req:close
+ip, no trust proxy     200 {"ip":"127.0.0.1","proto":"http","ips":[]} | events: res:finish headersSent=true, res:close headersSent=true, req:close
+ip, trust proxy true   200 {"ip":"9.9.9.9","proto":"https","ips":["9.9.9.9"]} | events: res:finish headersSent=true, res:close headersSent=true, req:close

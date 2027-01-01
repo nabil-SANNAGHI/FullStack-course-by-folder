@@ -1,0 +1,8 @@
+$ bash examples/5.5/probe-lab-b-hang.sh
+suite line 304 (`const url = api(t);`): exit 124, tests reported before the limit: 34
+suite line 315 (`const url = api(t);`): exit 124, tests reported before the limit: 34
+suite line 327 (`const url = api(t);`): exit 124, tests reported before the limit: 34
+leftover servers of the suite after the kill: 0
+passthrough false, POST with a token: status none (curl exit 124), /health 200
+server left: 0
+port 3746 answers: 000 (000: nothing listens)

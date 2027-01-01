@@ -1,0 +1,13 @@
+$ node examples/5.5/rxjs-minimum.mts
+created and piped, not subscribed: runs=0
+subscribed twice: 1, 2
+tap ran
+pipe subscribed: 10
+of(1, 2, 3): first=1 last=3
+firstValueFrom(EMPTY) is EmptyError: true
+with defaultValue: none
+catchError with throwError: mapped: boom
+catchError with of: fallback
+retry(2): ok after 3 attempts
+timeout(20): TimeoutError, work finished yet: false
+later: work finished: true

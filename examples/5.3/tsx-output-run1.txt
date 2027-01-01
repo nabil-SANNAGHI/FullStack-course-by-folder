@@ -1,0 +1,12 @@
+$ npx tsx examples/5.3/hello-app.mts
+TypeError: Cannot read properties of undefined (reading 'value')
+$ npx tsx --tsconfig examples/tsconfig.nest.json examples/5.3/hello-app.mts
+ERROR [ExceptionsHandler] TypeError: Cannot read properties of undefined (reading 'greet')
+500 {"statusCode":500,"message":"Internal server error"}
+$ npx tsx --tsconfig examples/tsconfig.nest.json examples/5.3/metadata.mts
+marked Billing: true
+Billing undefined
+Notifier undefined
+Plain undefined
+$ npx tsx --tsconfig examples/tsconfig.nest.json examples/5.3/hello-explicit.mts
+200 hello nest

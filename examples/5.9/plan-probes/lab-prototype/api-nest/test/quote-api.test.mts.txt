@@ -1,0 +1,94 @@
+// POST /quotes through the real pipeline to the real service, and the three ways the
+// service can be wrong: down, slow, or bad input. Port 0 everywhere; no clock wait.
+import "reflect-metadata";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { Controller, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { MessagePattern, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions } from "@nestjs/microservices";
+import type { AddressInfo, Server } from "node:net";
+import { gate, opens } from "./jobs-helpers.mts";
+import { startApi, startQuotes } from "./quote-helpers.mts";
+import { acme, globex } from "./tenant-helpers.mts";
+
+const limit = { timeout: 30_000 };
+const lines = [{ sku: "MUG", quantity: 2, unitPriceMinor: 3_000 }];
+const post = (base: string, body: unknown, headers: object = acme) =>
+  fetch(`${base}/quotes`, { method: "POST", signal: AbortSignal.timeout(20_000),
+    headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+
+test("a quote through the API", limit, async (t) => {
+  const { base } = await startQuotes(t);
+  const res = await post(base, { lines });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), {
+    subtotal: { amountMinor: 6_000, currency: "EUR" },
+    total: { amountMinor: 6_000, currency: "EUR" }, applied: ["SAVE5"],
+  });
+});
+
+test("the request id of the HTTP request reaches the service's log", limit, async (t) => {
+  const { base, serviceRows } = await startQuotes(t);
+  await post(base, { lines }, { ...acme, "x-request-id": "req-from-client" });
+  const priced = serviceRows.filter((r) => String(r["msg"]).startsWith("priced"));
+  assert.deepEqual(priced.map((r) => r["requestId"]), ["req-from-client"]);
+});
+
+test("twenty quotes from two tenants at once all answer", limit, async (t) => {
+  const { base } = await startQuotes(t);
+  const answers = await Promise.all(Array.from({ length: 20 }, (_, i) =>
+    post(base, { lines }, i % 2 === 0 ? acme : globex)));
+  assert.deepEqual(answers.map((r) => r.status), Array(20).fill(200));
+});
+
+test("a body the edge refuses never reaches the service", limit, async (t) => {
+  const { base, serviceRows } = await startQuotes(t);
+  const res = await post(base, { lines: [] });
+  assert.equal(res.status, 400);
+  assert.deepEqual(serviceRows.filter((r) => String(r["msg"]).startsWith("priced")), []);
+});
+
+test("no token is a 401 and no call to the service", limit, async (t) => {
+  const { base, serviceRows } = await startQuotes(t);
+  assert.equal((await post(base, { lines }, {})).status, 401);
+  assert.deepEqual(serviceRows.filter((r) => String(r["msg"]).startsWith("priced")), []);
+});
+
+test("other methods on /quotes are 405", limit, async (t) => {
+  const { base } = await startQuotes(t);
+  const res = await fetch(`${base}/quotes`, { headers: acme, signal: AbortSignal.timeout(20_000) });
+  assert.equal(res.status, 405);
+  assert.equal(res.headers.get("allow"), "POST");
+});
+
+test("a service that is down is a 503 SUPPLIER_UNAVAILABLE", limit, async (t) => {
+  const { base } = await startQuotes(t, { down: true });
+  const res = await post(base, { lines });
+  assert.equal(res.status, 503);
+  assert.deepEqual(await res.json(), { error: { code: "SUPPLIER_UNAVAILABLE" } });
+});
+
+test("a slow service is a 503 within the deadline, and its late reply is dropped", limit, async (t) => {
+  const held = gate();
+  const entered = gate();
+  opens(t, held);
+  @Controller()
+  class SlowHandler {
+    @MessagePattern("quote")
+    async quote(): Promise<string> { entered.open(); await held.opened; return "late"; }
+  }
+  @Module({ controllers: [SlowHandler] })
+  class SlowService {}
+  const slow = await NestFactory.createMicroservice<MicroserviceOptions>(SlowService, {
+    transport: Transport.TCP, options: { host: "127.0.0.1", port: 0 }, logger: false,
+  });
+  await slow.listen();
+  t.after(() => slow.close());
+  const { port } = slow.unwrap<Server>().address() as AddressInfo;
+  const { base } = await startApi(t, { port, deadlineMs: 20 });
+  const res = await post(base, { lines });
+  assert.equal(res.status, 503);
+  await entered.opened; // the service really did start the work the caller gave up on
+  held.open();
+});

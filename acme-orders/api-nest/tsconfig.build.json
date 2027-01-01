@@ -1,0 +1,12 @@
+// file: acme-orders/api-nest/tsconfig.build.json
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "sourceMap": true,
+    "rootDir": "..",
+    "outDir": "dist"
+  }
+}

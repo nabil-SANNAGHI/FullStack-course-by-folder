@@ -1,0 +1,21 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { startApp } from "../../server/src/app/start-app.mts";
+import { createSeamServer, events, nestApp } from "../src/seam.mts";
+
+const dir = mkdtempSync(path.join(tmpdir(), "nest-seam-"));
+const env = { DATA_DIR: dir, API_TOKEN: "x".repeat(24), LOG_LEVEL: "error",
+  HEADERS_TIMEOUT_MS: "12345", REQUEST_TIMEOUT_MS: "23456", KEEP_ALIVE_TIMEOUT_MS: "3456" };
+const mode = process.argv[2] ?? "plain";
+const app = await startApp(env, {
+  port: 0, diag: false, exit: (c) => console.log("exit called", c), sink: () => {},
+  createServer: createSeamServer,
+  extraSteps: mode === "close" ? [{ name: "nest", run: async () => { await nestApp?.close(); } }] : [],
+});
+console.log("timeouts", app.server.headersTimeout, app.server.requestTimeout, app.server.keepAliveTimeout);
+console.log("events after start:", events.join(" | "));
+const r = await fetch(`http://127.0.0.1:${app.port}/health`);
+console.log("GET /health", r.status, await r.text());
+await app.shutdown.run("seam");
+console.log("events after shutdown:", events.join(" | "));

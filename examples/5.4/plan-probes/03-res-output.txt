@@ -1,0 +1,7 @@
+$ node dist/p03-res.mjs
+passthrough       -> 201 content-type=application/json; charset=utf-8 location=/r/A%2FB body={"ref":"A/B"}
+own               -> 201 content-type=application/json; charset=utf-8 body={"own":true}
+forgot: no answer in 400 ms: TimeoutError
+redirect static -> 301 /r/new
+redirect dynamic -> 307 /r/other
+exit 0

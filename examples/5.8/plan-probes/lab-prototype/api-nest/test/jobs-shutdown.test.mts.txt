@@ -1,0 +1,60 @@
+// file: acme-orders/api-nest/test/jobs-shutdown.test.mts
+// Closing the app: the queue stops first, so a running import finishes against an open
+// database; jobs still waiting are lost, which the status route shows as "queued".
+import "reflect-metadata";
+import assert from "node:assert/strict";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
+import { JOB_QUEUE, ORDER_ADAPTER } from "../src/tokens.mts";
+import type { OrderRepository } from "../src/data/order-repository.mts";
+import { order } from "./helpers.mts";
+import { startJobs } from "./jobs-helpers.mts";
+import { acme } from "./tenant-helpers.mts";
+
+const limit = { timeout: 30_000 };
+
+test("app.close() waits for a running import: it succeeds against an open sqlite db",
+  limit, async (t) => {
+    const dir = await mkdtemp(path.join(tmpdir(), "api-nest-shutdown-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const app = await startJobs(t, { adapter: "sqlite", sqliteFile: path.join(dir, "o.sqlite"),
+      jobs: { queue: { concurrency: 1, attempts: 1, baseDelayMs: 1, maxDelayMs: 1 } } });
+    const adapter = app.moduleRef.get<OrderRepository>(ORDER_ADAPTER);
+    const putAll = adapter.putAll.bind(adapter);
+    let entered: () => void = () => undefined;
+    const inside = new Promise<void>((resolve) => { entered = resolve; });
+    adapter.putAll = async (orders) => {
+      entered();
+      await sleep(80); // the close arrives while this write is still to come
+      return putAll(orders);
+    };
+    const res = await fetch(`${app.base}/imports`, { method: "POST", headers: { ...acme,
+      "content-type": "application/json", "idempotency-key": "shutdown-key-1" },
+    body: JSON.stringify({ rows: [order("S-1")] }) });
+    const { id } = (await res.json()) as { id: string };
+    await inside;
+    const queue = app.moduleRef.get(JOB_QUEUE);
+    await app.moduleRef.close();
+    const job = await queue.get(id);
+    assert.deepEqual([job?.state, job?.failedReason], ["completed", undefined]);
+  });
+
+test("jobs that never started are still 'waiting' after close: memory keeps no more",
+  limit, async (t) => {
+    const app = await startJobs(t, { jobs: { queue: { concurrency: 1, attempts: 1,
+      baseDelayMs: 1, maxDelayMs: 1 } } });
+    const queue = app.moduleRef.get(JOB_QUEUE);
+    let release: () => void = () => undefined;
+    queue.process("hold", () => new Promise<void>((resolve) => { release = resolve; }));
+    await queue.add("hold", {});
+    const waiting = await queue.add("hold", {});
+    await sleep(5);
+    const closing = app.moduleRef.close();
+    await sleep(10); // let the queue's hook run before the running job is let go
+    release();
+    await closing;
+    assert.equal((await queue.get(waiting.id))?.state, "waiting");
+  });

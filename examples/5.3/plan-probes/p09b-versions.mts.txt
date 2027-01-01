@@ -1,0 +1,13 @@
+// Probe 09b: which Express does the Nest adapter use?
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const adapterPath = require.resolve("@nestjs/platform-express/package.json");
+const fromAdapter = createRequire(adapterPath)("express/package.json") as { version: string };
+const fromHere = require("express/package.json") as { version: string };
+const adapterPkg = require("@nestjs/platform-express/package.json") as {
+  dependencies: Record<string, string>;
+};
+console.log("express resolved from the adapter:", fromAdapter.version);
+console.log("express resolved from the app     :", fromHere.version);
+console.log("adapter dependencies:", Object.keys(adapterPkg.dependencies).join(", "));

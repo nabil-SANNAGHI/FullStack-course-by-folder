@@ -1,0 +1,18 @@
+$ node examples/5.8/async-api.mts
+POST /imports acme import-0001 -> 202 queued /imports/<job 1>
+GET /imports/<job 1> acme - -> 200 running
+POST /imports acme import-0001 -> 202 queued /imports/<job 1> true
+POST /imports acme import-0001 -> 409 IDEMPOTENCY_KEY_REUSED
+POST /imports acme abc -> 400 INVALID_INPUT
+POST /imports acme - -> 400 INVALID_INPUT
+POST /imports globex import-0001 -> 202 queued /imports/<job 2>
+POST /imports acme import-0002 -> 202 queued /imports/<job 3>
+GET /imports/<job 3> acme - -> 200 queued
+GET /imports/<job 1> globex - -> 404 NOT_FOUND
+GET /imports/batch acme - -> 404 NOT_FOUND
+DELETE /imports acme - -> 405 METHOD POST
+POST /imports/<job 1> acme - -> 405 METHOD GET
+GET /imports/<job 1> acme - -> 200 succeeded 3
+late claim false: 20 requests, one key -> 1 job(s), 19 replayed
+late claim true: 20 requests, one key -> 20 job(s), 0 replayed
+closed queue: the queue is closed; claims 3 -> 3

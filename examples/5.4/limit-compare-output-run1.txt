@@ -1,0 +1,8 @@
+$ node scripts/run-nest-example.mjs examples/5.4/limit-compare.mts
+(absent)   raw 200:null pipe 200:20  schema 200:20
+5          raw 200:5    pipe 200:5   schema 200:5
+0          raw 200:0    pipe 200:0   schema 400
+101        raw 200:101  pipe 200:101 schema 400
+abc        raw 200:null pipe 400     schema 400
+007        raw 200:7    pipe 200:7   schema 200:7
+1&limit=2  raw 200:null pipe 400     schema 400

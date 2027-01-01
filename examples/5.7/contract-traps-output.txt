@@ -1,0 +1,6 @@
+$ node examples/5.7/contract-traps.mts
+fake: positions 1 2 3 | consecutive: true
+file: positions 1 2 3 | consecutive: true
+sqlite: positions 1 2 4 | consecutive: false
+weak check on an adapter that lists nothing: passed, 0 checked
+strong check (my list holds B-1): false

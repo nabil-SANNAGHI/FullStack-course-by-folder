@@ -1,0 +1,20 @@
+$ node scripts/run-nest-example.mjs examples/5.5/middleware.mts
+forRoutes("{*splat}")
+  GET /health 200 ran
+  GET /nowhere 404 ran
+  POST /health 404 ran
+forRoutes(Orders)
+  GET /health 200 ran
+  GET /nowhere 404 skipped
+  POST /health 404 skipped
+forRoutes({ health, POST })
+  GET /health 200 skipped
+  GET /nowhere 404 skipped
+  POST /health 404 ran
+exclude("health")
+  GET /health 200 skipped
+  GET /nowhere 404 ran
+  POST /health 404 skipped
+class middleware, x-greeting: hi
+forRoutes("*"), counting ConsoleLogger: GET /health 200 ran, 0 warnings
+forRoutes("{*splat}"), counting ConsoleLogger: GET /health 200 ran, 0 warnings

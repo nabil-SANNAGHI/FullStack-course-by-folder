@@ -1,0 +1,45 @@
+// P12: Express settings reach Nest's routes only if set BEFORE Nest creates its router.
+import { Controller, Get, Module } from "@nestjs/common";
+import type { Type } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ExpressAdapter } from "@nestjs/platform-express";
+import express from "express";
+
+@Controller("things")
+class Things {
+  @Get("a") a() { return "x"; }
+}
+@Module({ controllers: [Things] })
+class AppModule {}
+
+async function probe(label: string, make: () => Promise<{
+  listen(p: number, h: string): Promise<unknown>; close(): Promise<void>;
+  getHttpServer(): { address(): { port: number } };
+}>): Promise<void> {
+  const app = await make();
+  await app.listen(0, "127.0.0.1");
+  const url = `http://127.0.0.1:${app.getHttpServer().address().port}`;
+  const seen: string[] = [];
+  for (const p of ["/things/a", "/Things/a", "/things/a/"]) {
+    seen.push(`${p} ${(await fetch(url + p)).status}`);
+  }
+  console.log(`${label}: ${seen.join(" | ")}`);
+  await app.close();
+}
+
+const quiet = { logger: false, abortOnError: false } as const;
+const root: Type<unknown> = AppModule;
+
+await probe("settings after create ", async () => {
+  const app = await NestFactory.create(root, quiet);
+  const instance = app.getHttpAdapter().getInstance() as express.Express;
+  instance.enable("case sensitive routing");
+  instance.enable("strict routing");
+  return app;
+});
+await probe("settings before create", async () => {
+  const instance = express();
+  instance.enable("case sensitive routing");
+  instance.enable("strict routing");
+  return NestFactory.create(root, new ExpressAdapter(instance), quiet);
+});

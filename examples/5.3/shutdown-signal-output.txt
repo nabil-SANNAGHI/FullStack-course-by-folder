@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.3/shutdown-signal.mts
+with-hooks:
+  ready
+  store closed (onModuleDestroy)
+  onApplicationShutdown, signal SIGTERM
+  exit: code null, signal SIGTERM
+no-hooks:
+  ready
+  exit: code null, signal SIGTERM

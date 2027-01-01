@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.3/real-store-leak.mts \
+    | grep -E '^(✔|✖)|!== |ℹ (tests|pass|fail)' | sed -E 's/ \([0-9.]+ms\)//'
+✖ forgot the override: the folder appears
+✔ with the override: no folder
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ forgot the override: the folder appears
+  true !== false

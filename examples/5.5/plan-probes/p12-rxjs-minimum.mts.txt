@@ -1,0 +1,28 @@
+// P12: the RxJS a Nest app needs, on its own (no Nest): cold, subscribe, first and last.
+import {
+  catchError, EMPTY, EmptyError, firstValueFrom, from, lastValueFrom, map, Observable, of,
+  retry, tap, throwError, timeout, TimeoutError,
+} from "rxjs";
+
+let runs = 0;
+const cold = new Observable<number>((subscriber) => {
+  runs += 1;
+  subscriber.next(runs);
+  subscriber.complete();
+});
+console.log(`created, not subscribed: runs=${runs}`);
+console.log(`first subscription: ${await firstValueFrom(cold)}, second: ${await firstValueFrom(cold)} (runs=${runs})`);
+console.log(`of(1, 2, 3): first=${await firstValueFrom(of(1, 2, 3))} last=${await lastValueFrom(of(1, 2, 3))}`);
+console.log(`map and tap: ${await lastValueFrom(of(2).pipe(tap((n) => void n), map((n) => n * 10)))}`);
+try { await firstValueFrom(EMPTY); } catch (e) { console.log(`firstValueFrom(EMPTY) rejects: ${(e as Error).constructor.name} instanceof EmptyError=${e instanceof EmptyError}`); }
+console.log(`firstValueFrom(EMPTY, { defaultValue }): ${await firstValueFrom(EMPTY, { defaultValue: "none" })}`);
+try {
+  await lastValueFrom(throwError(() => new Error("boom")).pipe(catchError((e: Error) => throwError(() => new Error(`mapped: ${e.message}`)))));
+} catch (e) { console.log(`catchError + throwError: ${(e as Error).message}`); }
+console.log(`catchError returning a value: ${await lastValueFrom(throwError(() => new Error("x")).pipe(catchError(() => of("fallback"))))}`);
+let attempts = 0;
+const flaky = new Observable<string>((s) => { attempts += 1; if (attempts < 3) s.error(new Error(`try ${attempts}`)); else { s.next("ok"); s.complete(); } });
+console.log(`retry(2): ${await lastValueFrom(flaky.pipe(retry(2)))} after ${attempts} attempts`);
+const slow = new Observable<number>((s) => { const t = setTimeout(() => { s.next(1); s.complete(); }, 100); return () => clearTimeout(t); });
+try { await lastValueFrom(slow.pipe(timeout(20))); } catch (e) { console.log(`timeout(20): ${(e as Error).name} instanceof TimeoutError=${e instanceof TimeoutError}`); }
+console.log(`from(promise): ${await lastValueFrom(from(Promise.resolve("p")))}`);

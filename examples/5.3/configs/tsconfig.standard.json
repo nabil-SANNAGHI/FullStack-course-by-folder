@@ -1,0 +1,6 @@
+// file: examples/5.3/configs/tsconfig.standard.json
+{
+  "extends": "../../../acme-orders/tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["../hello-app.mts"]
+}

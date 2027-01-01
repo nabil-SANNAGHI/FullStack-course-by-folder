@@ -1,0 +1,22 @@
+# file	line	class	from	to	reason
+tenant-id.mts	27	boolean	*	*	Not covered by an input: the check runs where no .env file exists, so reading one changes nothing.
+tenant-id.mts	36	*	*	*	Not observable: no check looks at whether the context was closed (it holds no server).
+tenant-id.mts	18	message	*	*	Not observable: one key and one rule give one issue per boot, so the de-duplication has nothing to remove.
+tenant-id.mts	20	result	*	*	Not covered by an input: the schema has no transform, so for every id that passes, parsed.data.TENANT_ID and raw.TENANT_ID are the same string.
+tenant-id.mts	14	namespace	*	*	Not observable: boot injects by namespace.KEY, which follows the name.
+tenant-id.mts	27	given	*	*	Not observable: the namespace reads raw, never process.env.
+schema.mts	37	*	*	*	Not observable: no check looks at whether the context was closed (it holds no server).
+schema.mts	41	condition	*	*	Equivalent on the checked state: every key is deleted, then Object.assign puts the saved copy back, so the environment ends the same.
+schema.mts	43	*	*	*	Not covered by an input: no key that was already set is changed by the module (real values win over the file, Section 5.6.4), so there is nothing to put back.
+schema.mts	44	await	*	*	Not observable: the removal still runs, only unawaited, and no check looks at the temporary directory.
+schema.mts	44	boolean	*	*	Not observable: force only silences a missing path, and the directory exists.
+collide.mts	9	*	*	*	Not covered by an input: the listing part of the test catches every variant of cache.mts that this read catches.
+collide.mts	10	*	*	*	Not covered by an input: the first read and the listing catch every variant of cache.mts that this read catches (the check is symmetric, no variant fails only here).
+body-limit.mts	55	boolean	*	*	Not covered by an input: the check runs where no .env file exists, so reading one changes nothing.
+body-limit.mts	73	*	*	*	Not observable: no check looks at whether the context was closed (it holds no server).
+body-limit.mts	30	result	*	*	Not observable: no check writes to the registry it receives.
+break.mts	*	statement deleted	*	*	Not observable here: broken leaks only through list, so these tests pass with or without that put; a leak through get or put would show the difference.
+break.mts	34	leak	*	*	Not covered by an input: no test lists a tenant whose id appears inside another's key but not at its start, the only place includes and startsWith differ.
+principal.mts	22	message	*	*	Not observable: the check reads the 500 status, not a message, and the app runs with logger: false.
+break.mts	43	suite	*	*	Not observable here: broken leaks only through list, so the read test passes with or without its assertion; a leak through get would show the difference.
+break.mts	48	suite	*	*	Not observable here: broken leaks only through list, so the overwrite test passes with or without its assertion; a leak through put would show the difference.

@@ -1,0 +1,61 @@
+redis-server v=7.0.15
+== versions that resolved in the scratch install (pinned, exact)
+@nestjs/core 12.8.0
+@nestjs/microservices 12.8.0
+ioredis 6.2.0
+rxjs 7.8.2
+tslib 2.9.1
+iterare 1.2.1
+== latest on the registry now
+@nestjs/microservices 12.8.0
+ioredis 6.2.0
+kafkajs 2.2.4
+mqtt 5.18.1
+amqplib 2.4.5
+@nats-io/transport-node 3.5.0
+@grpc/grpc-js 1.14.7
+== @nestjs/microservices@12.8.0: engines, type, dependencies, peers
+engines.node= type=module
+{"tslib":"2.9.1","iterare":"1.2.1"}
+{"mqtt":"*","rxjs":"^7.1.0","amqplib":"*","ioredis":"*","kafkajs":"*","@nestjs/core":"^12.0.0","@grpc/grpc-js":"*","@nestjs/common":"^12.0.0","reflect-metadata":"^0.1.12||^0.2.0","@nestjs/websockets":"^12.0.0","@nats-io/transport-node":"*","amqp-connection-manager":"*"}
+-- peers marked optional
+{"mqtt":{"optional":true},"amqplib":{"optional":true},"ioredis":{"optional":true},"kafkajs":{"optional":true},"@grpc/grpc-js":{"optional":true},"@nestjs/websockets":{"optional":true},"@nats-io/transport-node":{"optional":true},"amqp-connection-manager":{"optional":true}}
+== Transport enum (typings)
+exportdeclareenumTransport{TCP=0,REDIS=1,NATS=2,MQTT=3,GRPC=4,RMQ=5,KAFKA=6}
+== TcpOptions: option names (typings)
+host?: port?: retryAttempts?: retryDelay?: serializer?: tlsOptions?: deserializer?: socketClass?: maxBufferSize?: incompleteMessageTimeout?: messageReceiveTimeout?: maxSendBufferSize?: drainTimeout?: maxConcurrentMessages?: gracefulShutdown?: gracePeriod?: 
+== ClientProxy members (typings)
+ get status, abstract connect, abstract close, on, abstract unwrap, send, emit, setOnDispatchHook, protected createPacket, protected createObserver, protected serializeError, protected serializeResponse, protected assignPacketId, protected connect$, protected getOptionsProp, protected getOptionsProp, protected normalizePattern, protected initializeSerializer, protected initializeDeserializer,
+== decorators exported (typings)
+Client Ctx EventPattern GrpcService MessagePattern GrpcMethod GrpcMethod GrpcStreamMethod GrpcStreamMethod GrpcStreamCall GrpcStreamCall createGrpcMethodMetadata Payload Payload Payload Payload Payload 
+== ClientsModule: register and registerAsync (typings)
+ static register(options: ClientsModuleOptions): DynamicModule;
+ static registerAsync(options: ClientsModuleAsyncOptions): DynamicModule;
+== hybrid options (typings)
+/** * @publicApi */export interface NestHybridApplicationOptions { inheritAppConfig?: boolean; deferInitialization?: boolean;}
+== hooks on a microservice (typings)
+ useGlobalFilters(...filters: ExceptionFilter[]): this;
+ useGlobalGuards(...guards: CanActivate[]): this;
+ registerPreRequestHook(...hooks: PreRequestHook[]): this;
+ setOnDispatchHook(hook: (packet: ReadPacket) => void): void;
+== PacketMetadata and ReadPacket (typings)
+export type PacketMetadata = Record<string, string>;
+export interface ReadPacket<T = any> {
+ pattern: any;
+ data: T;
+ metadata?: PacketMetadata;
+}
+== RpcException (typings)
+export declare class RpcException extends Error {
+ private readonly error;
+ constructor(error: string | object);
+ initMessage(): void;
+ getError(): string | object;
+}
+== the default of every transport: host and port constants
+export const TCP_DEFAULT_PORT = 3000;
+export const TCP_DEFAULT_HOST = 'localhost';
+export const REDIS_DEFAULT_PORT = 6379;
+export const REDIS_DEFAULT_HOST = 'localhost';
+== the TCP framing, read from the source: length, '#', JSON
+    delimiter = '#';

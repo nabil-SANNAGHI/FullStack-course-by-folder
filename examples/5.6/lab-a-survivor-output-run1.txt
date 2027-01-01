@@ -1,0 +1,68 @@
+$ bash examples/5.6/probe-lab-a-survivors.sh
+unmutated:
+  TenantBox own keys: 1 keys, plain true
+  TenantSettings own keys: 2 keys, plain true
+  TenantGuard own keys: 3 keys, plain true
+  TenantOrders own keys: 4 keys, plain true
+  OrdersService own keys: 2 keys, plain true
+  TimeoutInterceptor own keys: 2 keys, plain true
+  AppExceptionFilter own keys: 2 keys, plain true
+  overrideProvider(TenantGuard) denying, tok-ana: 403
+  FROM_FILE through ConfigService: undefined
+  FROM_FILE in process.env: undefined
+  rejected row of tok-gus: tenantId t-globex code NOT_FOUND
+  default handler timeout: 10000
+  stub tokens: tok-ana t-acme staff; tok-bo t-acme shopper; tok-gus t-globex staff
+unmutated typecheck exit: 0
+== g57 tenant-context.mts:52 statement deleted: readonly context: TenantContext; => (delet
+  typecheck exit 2: 2 error(s): error TS2339: Property 'context' does not exist 
+  no observation differs
+== g60 tenant-settings.mts:16 statement deleted: readonly known: TenantSettingsMap; => (de
+  typecheck exit 2: 3 error(s): error TS2339: Property 'known' does not exist on
+  no observation differs
+== g61 tenant-settings.mts:17 statement deleted: readonly context: TenantContext; => (dele
+  typecheck exit 2: 2 error(s): error TS2339: Property 'context' does not exist 
+  no observation differs
+== g65 tenant.guard.mts:15 statement deleted: readonly reflector: Reflector; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'reflector' does not exis
+  no observation differs
+== g66 tenant.guard.mts:16 statement deleted: readonly context: TenantContext; => (deleted
+  typecheck exit 2: 2 error(s): error TS2339: Property 'context' does not exist 
+  no observation differs
+== g67 tenant.guard.mts:17 statement deleted: readonly settings: TenantSettings; => (delet
+  typecheck exit 2: 2 error(s): error TS2339: Property 'settings' does not exist
+  no observation differs
+== g92 tenant-orders.mts:22 statement deleted: readonly store: OrderStore; => (deleted)
+  typecheck exit 2: 3 error(s): error TS2339: Property 'store' does not exist on
+  no observation differs
+== g93 tenant-orders.mts:23 statement deleted: readonly lines: ExportLines; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'lines' does not exist on
+  no observation differs
+== g94 tenant-orders.mts:24 statement deleted: readonly context: TenantContext; => (delete
+  typecheck exit 2: 4 error(s): error TS2339: Property 'context' does not exist 
+  no observation differs
+== g95 tenant-orders.mts:25 statement deleted: readonly listing: OrderRepository; => (dele
+  typecheck exit 2: 2 error(s): error TS2339: Property 'listing' does not exist 
+  no observation differs
+== g112 orders.service.mts:20 statement deleted: readonly orders: OrderService; => (delete
+  typecheck exit 2: 5 error(s): error TS2339: Property 'orders' does not exist o
+  no observation differs
+== g113 orders.service.mts:21 statement deleted: readonly logger: Logger; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g125 timeout.interceptor.mts:13 statement deleted: readonly ms: number; => (deleted)
+  typecheck exit 2: 2 error(s): error TS2339: Property 'ms' does not exist on ty
+  no observation differs
+== g126 timeout.interceptor.mts:14 statement deleted: readonly settings: TenantSettings; =
+  typecheck exit 2: 2 error(s): error TS2339: Property 'settings' does not exist
+  no observation differs
+== g131 app-exception.filter.mts:19 statement deleted: readonly logger: Logger; => (delete
+  typecheck exit 2: 2 error(s): error TS2339: Property 'logger' does not exist o
+  no observation differs
+== g132 app-exception.filter.mts:20 statement deleted: readonly tenant: TenantContext; => 
+  typecheck exit 2: 2 error(s): error TS2339: Property 'tenant' does not exist o
+  no observation differs
+== m75 pipeline.module.mts:30 guard binding: useExisting: TenantGuard => useClass: TenantG
+  typecheck exit 0
+  original: overrideProvider(TenantGuard) denying, tok-ana: 403
+  mutant:   overrideProvider(TenantGuard) denying, tok-ana: 404

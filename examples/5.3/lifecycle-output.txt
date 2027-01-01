@@ -1,0 +1,12 @@
+$ node scripts/run-nest-example.mjs examples/5.3/lifecycle.mts
+after create: no hook
+after init:
+  onModuleInit x2
+  onApplicationBootstrap (slow hook done: true) x2
+listening after init: false
+after listen: no hook
+listening after listen: true
+after close:
+  onModuleDestroy x2
+  beforeApplicationShutdown (signal undefined) x2
+  onApplicationShutdown (signal undefined) x2

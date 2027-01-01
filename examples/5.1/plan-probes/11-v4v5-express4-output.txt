@@ -1,0 +1,22 @@
+express 4.22.3
+get('/files/*')                    ok: registered
+get('/orders/:ref?')               ok: registered
+get('/orders/:ref(\\d+)')          ok: registered
+app.del                            ok: function
+app.router                         THROWS: 'app.router' is deprecated!
+Tue, 29 Dec 2026 15:48:35 GMT express deprecated router.param(fn): Refactor to use path params at node_modules/express/lib/application.js:339:16
+app.param(fn)                      ok: accepted
+req.param exists                   ok: function
+query parser default               ok: extended
+urlencoded() extended default      ok: see below
+Tue, 29 Dec 2026 15:48:35 GMT body-parser deprecated undefined extended: provide extended option at file:<scratch>/ex4/11-v4v5.mjs:19:27
+json, wrong content-type           200 {"body":{}}
+json, no body, no type             200 {"body":{}}
+urlencoded a[b]=1                  200 {"body":{"a":{"b":"1"},"c":"2"}}
+query a[b]=1&c=2&c=3               200 {"a":{"b":"1"},"c":["2","3"]}
+Tue, 29 Dec 2026 15:48:35 GMT express deprecated res.send(status, body): Use res.status(status).send(body) instead at file:<scratch>/ex4/11-v4v5.mjs:21:48
+res.send(201,'x')                  201 x
+Tue, 29 Dec 2026 15:48:35 GMT express deprecated res.json(obj, status): Use res.status(status).json(obj) instead at file:<scratch>/ex4/11-v4v5.mjs:22:48
+res.json(obj, 201)                 201 {"a":1}
+Tue, 29 Dec 2026 15:48:35 GMT express deprecated res.status("201"): use res.status(201) instead at file:<scratch>/ex4/11-v4v5.mjs:23:50
+res.status('201')                  201 status('201') ok 201

@@ -1,0 +1,8 @@
+$ node examples/5.3/broken/decorated.mts
+@marked
+SyntaxError: Invalid or unexpected token
+exit 1
+$ node examples/5.3/broken/param-property.mts
+SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]:
+TypeScript parameter property is not supported in strip-only mode
+exit 1

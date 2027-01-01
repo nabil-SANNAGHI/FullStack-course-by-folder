@@ -1,0 +1,183 @@
+$ bash examples/5.8/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 223 ℹ fail 0  processes left: 0, folders left: 0
+generated 299: skipped 53 (47 does not parse, 6 type position: no runtime effect)
+run 246: killed by the module's own test file 130, killed only by another test file
+    11, hung 74, survived 31
+runs that left a process or a temporary folder behind: 23 (tenant-job.mts:19 hung;
+    nightly-export.mts:39 hung; nightly-export.mts:40 hung; nightly-export.mts:41 hung;
+    nightly-export.mts:42 hung; nightly-export.mts:43 hung; nightly-export.mts:50 hung;
+    nightly-export.mts:50 hung; nightly-export.mts:60 hung; nightly-export.mts:77 hung;
+    nightly-export.mts:86 hung; nightly-export.mts:86 hung; nightly-export.mts:86 hung;
+    nightly-export.mts:89 hung; nightly-export.mts:89 hung; job-lock.mts:23 hung;
+    job-lock.mts:23 hung; job-lock.mts:23 hung; tenant-job.mts:18 hung; tenant-job.mts:19
+    hung; nightly-export.mts:58 hung; nightly-export.mts:86 hung; orders.module.mts:11
+    killed)
+by class (run: killed + hung / survived):
+  SQL always takes   1    1 / 0
+  SQL expiry boundary 1    1 / 0
+  SQL holder fixed   1    1 / 0
+  SQL name dropped   1    1 / 0
+  SQL release by anyone 1    1 / 0
+  SQL ttl dropped    1    1 / 0
+  await              18   16 / 2
+  boolean            4    3 / 1
+  box not opened     1    1 / 0
+  close check moved  1    1 / 0
+  condition          34   32 / 2
+  cron changed       1    1 / 0
+  dedupe off         1    1 / 0
+  default tenant     1    1 / 0
+  directory not made 1    1 / 0
+  emit outside afterCommit 1    1 / 0
+  emit removed       1    1 / 0
+  emitter module removed 1    1 / 0
+  empty id accepted  1    1 / 0
+  equality           20   19 / 1
+  error swallowed    1    1 / 0
+  event name         2    2 / 0
+  expiry boundary    1    1 / 0
+  export dir ignored 1    1 / 0
+  file name          1    1 / 0
+  first reason       1    1 / 0
+  first tenant only  1    1 / 0
+  fixed tenant       1    1 / 0
+  gone order accepted 1    1 / 0
+  handler name       1    1 / 0
+  holder fixed       1    1 / 0
+  id sequence        1    1 / 0
+  idle not released on close 1    1 / 0
+  job name           1    1 / 0
+  jobs always on     1    1 / 0
+  jobs never on      1    1 / 0
+  jobs options dropped 1    1 / 0
+  listener removed   1    1 / 0
+  lock always memory 1    1 / 0
+  lock file not closed 1    0 / 1
+  lock name          1    1 / 0
+  logical            2    2 / 0
+  loop count         2    2 / 0
+  name changed       1    1 / 0
+  no handler passes  1    1 / 0
+  number             33   29 / 4
+  option dropped     5    5 / 0
+  optional chain     3    2 / 1
+  options ignored    1    1 / 0
+  payload            1    1 / 0
+  queue default      1    1 / 0
+  queue not closed   1    0 / 1
+  reason dropped     1    1 / 0
+  receipt processor removed 1    1 / 0
+  ref dropped        1    1 / 0
+  relational         6    6 / 0
+  release by anyone  1    1 / 0
+  result dropped     1    1 / 0
+  schedule removed   1    1 / 0
+  snapshot dropped   1    1 / 0
+  statement deleted  61   44 / 17
+  temporary file kept 1    0 / 1
+  tenant box removed 2    2 / 0
+  tenant not resolved 1    1 / 0
+  ttl dropped        1    1 / 0
+  ttl short          1    1 / 0
+  zone dropped       1    1 / 0
+by file:
+  app.module.mts           3    3 / 0
+  job-lock.mts             23   23 / 0
+  jobs.module.mts          32   15 / 17
+  memory-queue.mts         82   82 / 0
+  nightly-export.mts       59   51 / 8
+  order-stored.listener.mts 12   10 / 2
+  orders.module.mts        1    1 / 0
+  orders.service.mts       4    4 / 0
+  receipt.processor.mts    19   15 / 4
+  tenant-job.mts           11   11 / 0
+hung (still running at the 25 s limit, ended by timeout): exit 1 x 1, exit 124 x 73;
+    137 would mean the -k kill was needed
+survivors (31), grouped by reason (count, reason, then file:line, class, change):
+  14x the same behaviour on every input tried (the constructor still assigns the
+      parameter property's value); `tsc -p api-nest` rejects it (TS2339), so the typecheck
+      gate kills it, the tests do not
+    - receipt.processor.mts:22 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - receipt.processor.mts:23 statement deleted: readonly tenants: TenantContext;
+        => (deleted)
+    - receipt.processor.mts:24 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+    - receipt.processor.mts:25 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - order-stored.listener.mts:19 statement deleted: readonly queue: JobQueue; =>
+        (deleted)
+    - order-stored.listener.mts:20 statement deleted: readonly tenants:
+        TenantContext; => (deleted)
+    - nightly-export.mts:24 statement deleted: readonly lock: JobLock; => (deleted)
+    - nightly-export.mts:25 statement deleted: readonly orders: OrdersService; =>
+        (deleted)
+    - nightly-export.mts:26 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - nightly-export.mts:27 statement deleted: readonly settings: TenantSettings; =>
+        (deleted)
+    - nightly-export.mts:28 statement deleted: readonly logger: Logger; => (deleted)
+    - nightly-export.mts:29 statement deleted: readonly dir: string | undefined; =>
+        (deleted)
+    - jobs.module.mts:33 statement deleted: readonly queue: JobQueue; => (deleted)
+    - jobs.module.mts:34 statement deleted: readonly lockDb: DatabaseSync |
+        undefined; => (deleted)
+  1x `run()` ends before the rename: the probe holds the rename and prints `ended
+      first: true` against `false`; after everything settles the files are the same, and
+      Lab A's tests read them only after the `nightly export done` row
+    - nightly-export.mts:90 await: await  => (deleted)
+  1x `tsc -p api-nest` rejects it (TS2564); at run time `onModuleDestroy` throws
+      `Cannot read properties of undefined (reading 'close')`, which Nest logs while
+      `app.close()` still resolves (the probe's `Nest logged` line); a Lab A test closes
+      the app only in `t.after` and reads no log of it
+    - jobs.module.mts:40 statement deleted: this.queue = queue; => (deleted)
+  1x the lock file's handle is never closed by `app.close()`: the probe's `close:
+      handles closed` line prints `0` against `1 2000`; only a test that closes the app
+      and then looks at the handle sees it, and Lab A's tests do not (Lab B's shutdown
+      tests do, Section 5.8.12)
+    - jobs.module.mts:41 statement deleted: this.lockDb = lockDb; => (deleted)
+  2x after `app.close()` the queue still accepts a job: the probe prints `accepts a
+      job` against `refuses: the queue is closed`; Lab A's tests never use the queue after
+      the app closed (Lab B's shutdown tests do, Section 5.8.12)
+    - jobs.module.mts:45 statement deleted: await this.queue.close(); => (deleted)
+    - jobs.module.mts:45 queue not closed: await this.queue.close(); => (deleted)
+  1x `close()` of the app no longer waits for a running job: the probe prints `close
+      ended first: true` against `false`; a Lab A test holds no job while the app closes
+      (Lab B's shutdown tests do, Section 5.8.12)
+    - jobs.module.mts:45 await: await  => (deleted)
+  5x the lock file's handle is not closed by `app.close()` (the probe's `close:
+      handles closed` line: `0` against `1 2000`) or, with no lock file, `onModuleDestroy`
+      throws a TypeError that Nest logs while `close()` still resolves; only a test that
+      closes the app and then looks at the handle sees it, and Lab A's tests do not (Lab
+      B, Section 5.8.12)
+    - jobs.module.mts:46 condition: this.lockDb?.isOpen === true => false
+    - jobs.module.mts:46 condition: this.lockDb?.isOpen === true => true
+    - jobs.module.mts:46 equality: === => !==
+    - jobs.module.mts:46 boolean: true => false
+    - jobs.module.mts:46 lock file not closed: if (this.lockDb?.isOpen === true)
+        this.lockDb.close(); => (deleted)
+  1x `tsc -p api-nest` rejects it (TS2532); with no lock file `onModuleDestroy` throws
+      `Cannot read properties of undefined (reading 'isOpen')`, which Nest logs while
+      `close()` still resolves (the probe's `Nest logged` line); a Lab A test closes the
+      app only in `t.after` and reads no log of it
+    - jobs.module.mts:46 optional chain: ?. => .
+  2x the default cap on a wait is read only by a job that fails six times: the probe's
+      8-try job waits `1600,1999,1999` or `1600,2001,2001` against `1600,2000,2000`; Lab
+      A's default-queue test stops after the waits of 100 and 200 ms
+    - jobs.module.mts:60 number: 2_000 => 1999
+    - jobs.module.mts:60 number: 2_000 => 2001
+  2x the lock file's busy timeout is read only when another process holds a write lock
+      for seconds; the probe reads it from the handle (`1 1999` or `1 2001` against `1
+      2000`), no Lab A test holds a lock that long
+    - jobs.module.mts:68 number: 2_000 => 1999
+    - jobs.module.mts:68 number: 2_000 => 2001
+  1x the file's content after the run is the same; what changes is what a reader sees
+      while the stream is open: the probe prints `t-acme.ndjson` instead of
+      `t-acme.ndjson.tmp` during the write. Lab A's tests read the folder only after the
+      run ended
+    - nightly-export.mts:88 temporary file kept: const partial = `${target}.tmp`; =>
+        const partial = target;
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

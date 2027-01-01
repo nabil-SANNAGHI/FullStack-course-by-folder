@@ -1,0 +1,4 @@
+$ node examples/5.4/schema-or-class.mts
+schema: object rejects: yes
+class: function keeps ref 1
+interface and z.output leave nothing to run: 1 1

@@ -1,0 +1,43 @@
+typecheck api-nest: 0 lines of errors
+shared suite against Nest (29 registered: the 24 and 5 auth cases):
+ℹ tests 29 ℹ pass 29 ℹ fail 0 ℹ skipped 0 
+all Nest tests (the prototype-check file is one of them):
+ℹ tests 84 ℹ pass 84 ℹ fail 0 ℹ skipped 0 
+shared suite against the Part 04 server and the Express app (unchanged counts):
+ℹ tests 21 ℹ pass 21 ℹ fail 0 ℹ skipped 0 
+ℹ tests 24 ℹ pass 24 ℹ fail 0 ℹ skipped 0 
+prototype-check output (request ids, rows, timeout):
+# bad JSON with a token: 400 x-request-id=36 {"error":{"code":"BAD_JSON","message":"the body is not JSON"}}
+#   rows: [{"level":"info","msg":"api-nest ready","app":"api-nest"},{"level":"warn","msg":"request rejected","app":"api-nest","tenantId":"unknown","code":"BAD_JSON","status":400,"requestId":"<uuid>"}]
+# no token: 401 x-request-id=36 {"error":{"code":"UNAUTHENTICATED","message":"Unauthorized"}}
+#   rows: [{"level":"warn","msg":"request rejected","app":"api-nest","tenantId":"unknown","code":"UNAUTHENTICATED","status":401,"requestId":"<uuid>"}]
+# unknown order: 404 x-request-id=36 {"error":{"code":"NOT_FOUND","message":"Not Found"}}
+#   rows: [{"level":"warn","msg":"request rejected","app":"api-nest","tenantId":"unknown","code":"NOT_FOUND","status":404,"requestId":"<uuid>"}]
+# create: 201 x-request-id=36 {"ref":"PO-1"}
+#   rows: [{"level":"info","msg":"order placed","app":"api-nest","ref":"PO-1","requestId":"<uuid>"},{"level":"info","msg":"handled","app":"api-nest","handler":"OrdersController.create","ms":<n>,"requestId":"<uuid>"}]
+# POST /health, bad JSON: 405 x-request-id=36 {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not Allowed"}}
+#   rows: [{"level":"warn","msg":"request rejected","app":"api-nest","tenantId":"unknown","code":"METHOD_NOT_ALLOWED","status":405,"requestId":"<uuid>"}]
+# default parser, POST /health bad JSON: 400 x-request-id=undefined {"error":{"code":"BAD_JSON","message":"the body is not JSON"}}
+#   rows: [{"level":"info","msg":"api-nest ready","app":"api-nest"},{"level":"warn","msg":"request rejected","app":"api-nest","tenantId":"unknown","code":"BAD_JSON","status":400}]
+# slow put, 30 ms deadline: 503 x-request-id=36 {"error":{"code":"TIMEOUT"}}
+#   rows: [{"level":"info","msg":"api-nest ready","app":"api-nest"},{"level":"error","msg":"request failed","app":"api-nest","tenantId":"unknown","code":"TIMEOUT","error":{"name":"HttpError","message":"Service Unavailable","code":"TIMEOUT","stack":"HttpError: Service Unavailable\n    at toKnownNestError (<path>    at AppExceptionFilter.catch (<path>    at ExceptionsHandler.invokeCustomFilters (<path>    at ExceptionsHandler.next (<path>    at <path>
+#   stored after the answer: true
+wrong-method, unknown-path and probe-method answers (token 1 = Bearer tok-ana):
+# GET /health token=0: 200 allow=null {"status":"ok"}
+# HEAD /health token=0: 200 allow=null 
+# OPTIONS /health token=0: 405 allow=GET {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not 
+# POST /health token=0: 405 allow=GET {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not 
+# POST /health token=1: 405 allow=GET {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not 
+# GET /health/ token=0: 404 allow=null {"error":{"code":"NOT_FOUND","message":"Not Found"}}
+# GET /HEALTH token=0: 404 allow=null {"error":{"code":"NOT_FOUND","message":"Not Found"}}
+# GET /nope token=0: 404 allow=null {"error":{"code":"NOT_FOUND","message":"Not Found"}}
+# GET /orders token=1: 200 allow=null {"items":[]}
+# DELETE /orders token=0: 401 allow=null {"error":{"code":"UNAUTHENTICATED","message":"Unauthorized"}
+# DELETE /orders token=1: 405 allow=GET, POST {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not 
+# GET /orders/ token=1: 404 allow=null {"error":{"code":"NOT_FOUND","message":"Not Found"}}
+# POST /orders/PO-1 token=1: 405 allow=GET {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not 
+# POST /orders/PO-1 token=0: 401 allow=null {"error":{"code":"UNAUTHENTICATED","message":"Unauthorized"}
+# POST /orders/export token=1: 405 allow=GET {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not 
+# HEAD /orders/PO-1 token=1: 404 allow=null 
+# OPTIONS /orders token=1: 405 allow=GET, POST {"error":{"code":"METHOD_NOT_ALLOWED","message":"Method Not 
+leftover processes (must print nothing):

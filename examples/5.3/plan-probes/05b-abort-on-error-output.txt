@@ -1,0 +1,3 @@
+[Nest] <pid> - <time> ERROR [ExceptionHandler] InvalidClassScopeException [Error]: Transient is marked as a scoped provider. Request and transient-sco
+    at pluckInstance (file://<tmp>/node_modules/@nestjs/core/injector/abstract-instance-resolver.js:10:23)
+exit 1

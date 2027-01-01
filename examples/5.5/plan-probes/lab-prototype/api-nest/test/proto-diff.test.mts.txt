@@ -1,0 +1,18 @@
+import { test } from "node:test";
+import { openTempStore } from "../../api-contract/store-fixture.mts";
+import { listen } from "../../server/src/http/http-server.mts";
+import { createNestHost } from "../src/nest-host.mts";
+import { TOKEN } from "./helpers.mts";
+test("diff", async () => {
+  const fixture = await openTempStore("normal");
+  const host = createNestHost({ API_TOKEN: TOKEN });
+  const server = await host.createServer(fixture.options);
+  const base = `http://127.0.0.1:${await listen(server)}`;
+  try {
+    for (const [m, p, auth] of [["GET","/health",0],["HEAD","/health",0],["OPTIONS","/health",0],["POST","/health",0],["POST","/health",1],["GET","/health/",0],["GET","/HEALTH",0],["GET","/nope",0],["GET","/orders",1],["DELETE","/orders",0],["DELETE","/orders",1],["GET","/orders/",1],["POST","/orders/PO-1",1],["POST","/orders/PO-1",0],["POST","/orders/export",1],["HEAD","/orders/PO-1",1],["OPTIONS","/orders",1]] as const) {
+      const res = await fetch(`${base}${p}`, { method: m, headers: auth ? { authorization: "Bearer tok-ana" } : {} });
+      const text = await res.text();
+      console.log(`# ${m} ${p} token=${auth}: ${res.status} allow=${res.headers.get("allow")} ${text.slice(0, 60)}`);
+    }
+  } finally { server.closeAllConnections(); server.close(); await host.close(); await fixture.dispose(); }
+});

@@ -1,0 +1,70 @@
+// P3: registerAs, typed injection by KEY, forFeature, dotted paths, load order.
+import { Inject, Injectable, Module } from "@nestjs/common";
+import { ConfigModule, ConfigService, registerAs } from "@nestjs/config";
+import type { ConfigType } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+import { first } from "./h.mts";
+
+const http = registerAs("http", () => ({ port: 3671, bodyLimit: 1_048_576 }));
+const tenants = registerAs("tenants", () => ({
+  "t-acme": { currency: "EUR" },
+  "acme.corp": { currency: "GBP" },
+}));
+let factoryCalls = 0;
+const counted = registerAs("counted", () => { factoryCalls += 1; return { n: factoryCalls }; });
+
+@Injectable()
+class Typed {
+  readonly http: ConfigType<typeof http>;
+  constructor(@Inject(http.KEY) cfg: ConfigType<typeof http>) { this.http = cfg; }
+}
+@Injectable()
+class ViaService {
+  readonly c: ConfigService;
+  constructor(c: ConfigService) { this.c = c; }
+}
+
+@Module({
+  imports: [ConfigModule.forRoot({
+    ignoreEnvFile: true, ignoreEnvVars: true, isGlobal: true,
+    load: [http, tenants, counted],
+  })],
+  providers: [Typed, ViaService],
+})
+class Root {}
+
+const app = await NestFactory.create(Root, { logger: false });
+const typed = app.get(Typed);
+const via = app.get(ViaService);
+console.log("== A: inject by KEY");
+console.log(`  http.KEY: ${String(http.KEY)}`);
+console.log(`  typed.http.port: ${typed.http.port} (typeof ${typeof typed.http.port})`);
+console.log(`  frozen: ${Object.isFrozen(typed.http)}`);
+console.log("== B: ConfigService reads the same namespace by path");
+console.log(`  get("http.port"): ${String(via.c.get("http.port"))}`);
+console.log(`  get("http"): ${JSON.stringify(via.c.get("http"))}`);
+console.log(`  get("http.nope"): ${String(via.c.get("http.nope"))}`);
+console.log("== C: a dotted key breaks the path lookup");
+console.log(`  get("tenants.t-acme.currency"): ${String(via.c.get("tenants.t-acme.currency"))}`);
+console.log(`  get("tenants.acme.corp.currency"): ${String(via.c.get("tenants.acme.corp.currency"))}`);
+console.log(`  get("tenants")["acme.corp"].currency: ${String((via.c.get("tenants") as Record<string, {currency: string}>)["acme.corp"]?.currency)}`);
+console.log("== D: how often the factory runs");
+console.log(`  factory calls after boot and two reads: ${(via.c.get("counted"), via.c.get("counted"), factoryCalls)}`);
+await app.close();
+
+console.log("== E: forFeature in a module that is not global");
+{
+  @Injectable() class F { readonly p: ConfigType<typeof http>; constructor(@Inject(http.KEY) p: ConfigType<typeof http>) { this.p = p; } }
+  @Module({ imports: [ConfigModule.forFeature(http)], providers: [F] }) class FM {}
+  @Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, ignoreEnvVars: true }), FM] }) class R2 {}
+  const a2 = await NestFactory.create(R2, { logger: false });
+  console.log(`  F.p.port: ${a2.select(FM).get(F).p.port}`);
+  await a2.close();
+}
+console.log("== F: a namespace that is not loaded");
+{
+  @Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, ignoreEnvVars: true, isGlobal: true })], providers: [Typed] })
+  class R3 {}
+  try { await NestFactory.create(R3, { logger: false, abortOnError: false }); console.log("  booted"); }
+  catch (e) { console.log(`  ${first(e)}`); }
+}

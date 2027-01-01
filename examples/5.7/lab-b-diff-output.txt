@@ -1,0 +1,98 @@
+$ git diff -U0 16fc600 -- <the three existing test files>
+== acme-orders/api-nest/test/app-module.test.mts
+@@ -9,0 +10 @@ import { AppModule } from "../src/app.module.mts";
++import { TransactionManager } from "../src/data/transaction.mts";
+@@ -43,2 +44,3 @@ test("the build kept the constructor metadata", () => {
+-  // The logger and the repository are interfaces, so both compile to Object.
+-  assert.deepEqual(types, [Object, Object]);
++  // The logger and the repository are interfaces, so both compile to Object; the
++  // transaction manager is a class.
++  assert.deepEqual(types, [Object, Object, TransactionManager]);
+== acme-orders/api-nest/test/orders-service.test.mts
+@@ -13,0 +14,3 @@ import { DataModule } from "../src/data/data.module.mts";
++import { createMemoryAdapter } from "../src/data/memory-adapter.mts";
++import type { OrderRepository } from "../src/data/order-repository.mts";
++import { CurrentUnit, TransactionManager } from "../src/data/transaction.mts";
+@@ -95,0 +99,43 @@ test("a store that fails propagates its error and nothing is 
+logged", async (t)
++test("place inside a unit that fails logs nothing: the row waits for the commit",
++  async (t) => {
++    const { moduleRef, rows, service, inTenant } =
++      await build(t, { dir: await tempDir(t) });
++    const manager = moduleRef.get(TransactionManager);
++    await inTenant("t-acme", async () => {
++      await assert.rejects(manager.run(async () => {
++        await service.place(order("PO-14"));
++        throw new Error("boom");
++      }), /boom/);
++      assert.deepEqual(rows, []);
++      assert.equal(await service.find("PO-14"), undefined);
++    });
++  });
++
++test("placeMany stores every order or none, and logs one row after the commit",
++  async (t) => {
++    const { rows, service, inTenant } = await build(t, { dir: await tempDir(t) });
++    await inTenant("t-acme", async () => {
++      const bad = order(""); // every adapter refuses an empty ref (Section 5.7.6)
++      await assert.rejects(
++        service.placeMany([order("PO-15"), order("PO-16"), bad]),
++        { code: "INVALID_INPUT" });
++      assert.equal(await service.find("PO-15"), undefined);
++      assert.deepEqual(rows, []);
++      await service.placeMany([order("PO-15"), order("PO-16")]);
++      assert.equal((await service.find("PO-16"))?.ref, "PO-16");
++      assert.deepEqual(rows.map((r) => [r["msg"], r["count"]]), [["orders placed", 
+2]]);
++    });
++  });
++
++test("placeMany passes on an error of the repository, and logs nothing", async () => {
++  const { logger, rows } = rowsLogger();
++  const failing: OrderRepository = {
++    ...createMemoryAdapter({ tenant: () => "t-acme" }),
++    put: async () => { throw new Error("disk full"); },
++  };
++  const manager = new TransactionManager(failing, new CurrentUnit());
++  const service = new OrdersService(logger, failing, manager);
++  await assert.rejects(service.placeMany([order("PO-18")]), /disk full/);
++  assert.deepEqual(rows, []);
++});
++
+== acme-orders/api-nest/test/pipeline-order.test.mts
+@@ -2,4 +2,5 @@
+-// The order of Section 5.5.2, recorded on the real elements. Each spy pushes a name
+-// and calls the original, so the production PipelineModule is what is under test:
+-// swap two bindings in it and this test fails. The spies are installed before the
+-// application is built, because Nest binds a filter's `catch` while it builds.
++// The order of Section 5.5.2 (and the unit's place in it, Section 5.7.12), recorded on
++// the real elements. Each spy pushes a name and calls the original, so the production
++// PipelineModule is what is under test: swap two bindings in it and this test fails.
++// The spies are installed before the application is built, because Nest binds a
++// filter's `catch` while it builds.
+@@ -21,0 +23 @@ import { DataModule } from "../src/data/data.module.mts";
++import { TransactionInterceptor } from "../src/data/transactional.mts";
+@@ -53 +55 @@ class RecordedModule implements NestModule {
+-type Intercepting = LoggingInterceptor | TimeoutInterceptor;
++type Intercepting = LoggingInterceptor | TransactionInterceptor | TimeoutInterceptor;
+@@ -72,0 +75 @@ test("a request meets the six elements in the order of Section 5.5.2", 
+limit,
++    spy(t, TransactionInterceptor.prototype, "transaction");
+@@ -116,2 +119,2 @@ test("a request meets the six elements in the order of Section 
+5.5.2", limit,
+-      trace: ["middleware", "guard", "logging in", "timeout in", "pipe", "handler",
+-        "timeout out", "logging out"],
++      trace: ["middleware", "guard", "logging in", "transaction in", "timeout in",
++        "pipe", "handler", "timeout out", "transaction out", "logging out"],
+@@ -123 +126 @@ test("a request meets the six elements in the order of Section 5.5.2", 
+limit,
+-    // Refused by the pipe: the error travels back out through both interceptors.
++    // Refused by the pipe: the error travels back out through the three interceptors.
+@@ -126,2 +129,2 @@ test("a request meets the six elements in the order of Section 
+5.5.2", limit,
+-      trace: ["middleware", "guard", "logging in", "timeout in", "pipe", "timeout 
+error",
+-        "logging error", "filter"],
++      trace: ["middleware", "guard", "logging in", "transaction in", "timeout in", 
+"pipe",
++        "timeout error", "transaction error", "logging error", "filter"],

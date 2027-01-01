@@ -1,0 +1,136 @@
+g1 skipped (type position: no runtime effect) core.module.mts:15 relational: < => <=
+g2 skipped (type position: no runtime effect) core.module.mts:15 relational: < => <=
+g3 skipped (type position: no runtime effect) core.module.mts:15 relational: > => >=
+g4 skipped (type position: no runtime effect) core.module.mts:15 relational: > => >=
+g5 killed (own tests) core.module.mts:28 boolean: true => false
+g6 killed (own tests) core.module.mts:31 equality: === => !==
+g7 survived (other tests) store.module.mts:23 statement deleted: readonly store: OrderStore; => 
+g8 killed (own tests) store.module.mts:26 statement deleted: this.store = store; => 
+g9 skipped (does not parse) store.module.mts:29 relational: < => <=
+g10 skipped (does not parse) store.module.mts:29 relational: > => >=
+g11 killed (own tests) store.module.mts:30 statement deleted: await this.store.close(); => 
+g12 killed (own tests) store.module.mts:30 await: await  => 
+g13 killed (own tests) store.module.mts:39 equality: === => !==
+g14 killed (other tests) store.module.mts:49 boolean: true => false
+g15 survived (other tests) startup-log.service.mts:12 statement deleted: readonly logger: Logger; => 
+g16 killed (own tests) startup-log.service.mts:15 statement deleted: this.logger = logger; => 
+g17 killed (own tests) startup-log.service.mts:19 statement deleted: this.logger.info("api-nest ready"); => 
+g18 killed (own tests) startup-log.service.mts:23 statement deleted: this.logger.info("api-nest stopped", { signal: signal ?? null }); => 
+g19 skipped (type position: no runtime effect) nest-host.mts:14 relational: < => <=
+g20 skipped (type position: no runtime effect) nest-host.mts:14 relational: > => >=
+g21 skipped (type position: no runtime effect) nest-host.mts:15 relational: < => <=
+g22 skipped (type position: no runtime effect) nest-host.mts:15 relational: > => >=
+g23 killed (other tests) nest-host.mts:24 boolean: false => true
+g24 killed (own tests) nest-host.mts:24 boolean: false => true
+g25 killed (own tests) nest-host.mts:25 await: await  => 
+g26 killed (own tests) nest-host.mts:26 statement deleted: await created.init(); => 
+g27 killed (own tests) nest-host.mts:26 await: await  => 
+g28 killed (own tests) nest-host.mts:27 statement deleted: app = created; => 
+g29 killed (own tests) nest-host.mts:30 condition: headersTimeout !== undefined => false
+g30 killed (own tests) nest-host.mts:30 condition: headersTimeout !== undefined => true
+g31 killed (own tests) nest-host.mts:30 equality: !== => ===
+g32 killed (own tests) nest-host.mts:31 condition: requestTimeout !== undefined => false
+g33 killed (own tests) nest-host.mts:31 condition: requestTimeout !== undefined => true
+g34 killed (own tests) nest-host.mts:31 equality: !== => ===
+g35 killed (own tests) nest-host.mts:32 condition: keepAliveTimeout !== undefined => false
+g36 killed (own tests) nest-host.mts:32 condition: keepAliveTimeout !== undefined => true
+g37 killed (own tests) nest-host.mts:32 equality: !== => ===
+g38 killed (own tests) nest-host.mts:37 statement deleted: app = undefined; => 
+g39 killed (own tests) nest-host.mts:38 statement deleted: await open?.close(); => 
+g40 killed (own tests) nest-host.mts:38 await: await  => 
+g41 killed (own tests) nest-host.mts:38 optional chain: ?. => .
+g42 skipped (does not parse) serve-nest.mts:21 relational: < => <=
+g43 skipped (does not parse) serve-nest.mts:21 relational: > => >=
+g44 killed (own tests) serve-nest.mts:22 condition: values.dir !== undefined => false
+g45 killed (own tests) serve-nest.mts:22 condition: values.dir !== undefined => true
+g46 killed (own tests) serve-nest.mts:22 equality: !== => ===
+g47 killed (own tests) serve-nest.mts:23 condition: values.port !== undefined => false
+g48 killed (own tests) serve-nest.mts:23 condition: values.port !== undefined => true
+g49 killed (own tests) serve-nest.mts:23 equality: !== => ===
+g50 killed (own tests) serve-nest.mts:27 condition: !(error instanceof ConfigError) => false
+g51 killed (own tests) serve-nest.mts:27 condition: !(error instanceof ConfigError) => true
+g52 killed (own tests) serve-nest.mts:27 negation: ! => 
+g53 killed (own tests) serve-nest.mts:28 statement deleted: writeSync(2, `${error.message}\n`); => 
+g54 killed (own tests) serve-nest.mts:28 number: 2 => 1
+g55 killed (own tests) serve-nest.mts:28 number: 2 => 3
+g56 killed (own tests) serve-nest.mts:29 statement deleted: process.exit(EXIT_CONFIG); => 
+g57 killed (own tests) serve-nest.mts:33 number: 1 => 0
+g58 killed (own tests) serve-nest.mts:33 number: 1 => 2
+g59 killed (own tests) serve-nest.mts:34 statement deleted: installProcessHandlers({ log: crashLog }); => 
+g60 survived (other tests) serve-nest.mts:37 await: await  => 
+g61 killed (own tests) serve-nest.mts:38 boolean: true => false
+m1 killed (own tests) core.module.mts:28 global: global: true, => (deleted)
+m2 killed (own tests) core.module.mts:30 environment: loadConfig(env) => loadConfig({})
+m3 killed (own tests) core.module.mts:30 token: { provide: CONFIG, useFactory => { provide: LOGGER, useFactory
+m4 killed (own tests) core.module.mts:41 exports: exports: [CONFIG, LOGGER] => exports: [CONFIG]
+m5 killed (own tests) core.module.mts:41 exports: exports: [CONFIG, LOGGER] => exports: [LOGGER]
+m6 killed (own tests) core.module.mts:34 inject: inject: [CONFIG], => (deleted)
+m7 killed (own tests) core.module.mts:36 level: level: config.LOG_LEVEL => level: "info"
+m8 killed (own tests) core.module.mts:37 child: .child({ app: "api-nest" }), => ,
+m9 killed (own tests) core.module.mts:37 field: .child({ app: "api-nest" }), => .child({ app: "api" }),
+m10 killed (own tests) core.module.mts:39 child: useValue: logger.child({ app: "api-nest" }) => useValue: logger
+m11 killed (own tests) core.module.mts:39 field: useValue: logger.child({ app: "api-nest" }) => useValue: logger.child({ app: "api" })
+m12 killed (own tests) core.module.mts:36 default sink: sink: stdoutSink() => sink: () => {}
+m13 killed (other tests) store.module.mts:49 global: global: true, providers => providers
+m14 killed (other tests) store.module.mts:49 exports: exports: [ORDER_STORE] => exports: []
+m15 killed (own tests) store.module.mts:46 owner: StoreCloser, => (deleted)
+m16 killed (own tests) store.module.mts:48 borrowed close: useValue: store }]; => useValue: store }, StoreCloser];
+m17 killed (own tests) store.module.mts:43 inject: inject: [CONFIG], => (deleted)
+m18 killed (own tests) store.module.mts:44 directory: openOrderStore(config.DATA_DIR) => openOrderStore(".dev-orders")
+m19 survived (other tests) store.module.mts:21 decorator: @Injectable() class StoreCloser => class StoreCloser
+m20 killed (own tests) store.module.mts:25 token: @Inject(ORDER_STORE) store: OrderStore => @Inject(CONFIG) store: OrderStore
+m21 killed (own tests) store.module.mts:29 hook: async onModuleDestroy(): Promise<void> {... => async onModuleDestroy(): Promise<void> {}
+m22 killed (own tests) store.module.mts:29 hook name: async onModuleDestroy() => async onModuleInit()
+m23 hung (own tests (timeout, exit 124)) store.module.mts:44 hang: useFactory: async (config: Config) => openOrderStore(conf... => useFactory: async (config: Config) => {...
+m24 killed (own tests) orders.module.mts:10 providers: providers: [OrderParser, OrdersService] => providers: [OrdersService]
+m25 killed (own tests) orders.module.mts:11 exports: exports: [OrdersService] => exports: []
+m26 killed (own tests) health.controller.mts:14 body: { status: "ok" } => { status: "up" }
+m27 killed (own tests) health.controller.mts:10 route: @Controller("health") => @Controller("healthz")
+m28 killed (own tests) health.controller.mts:10 route: @Controller("health") => @Controller()
+m29 killed (own tests) health.controller.mts:12 method: @Get() => @Get("x")
+m30 killed (own tests) health.module.mts:5 controllers: controllers: [HealthController] => controllers: []
+m31 killed (own tests) startup-log.service.mts:19 hook: this.logger.info("api-nest ready"); => (deleted)
+m32 killed (own tests) startup-log.service.mts:23 hook: this.logger.info("api-nest stopped", { signal: signal ?? ... => (deleted)
+m33 killed (own tests) startup-log.service.mts:18 hook name: onApplicationBootstrap(): void { => onModuleInit(): void {
+m34 killed (own tests) startup-log.service.mts:22 hook name: onApplicationShutdown(signal => onModuleDestroy(signal
+m35 killed (own tests) startup-log.service.mts:19 message: "api-nest ready" => "api-nest readyX"
+m36 killed (own tests) startup-log.service.mts:23 signal: { signal: signal ?? null } => { signal }
+m37 survived (other tests) startup-log.service.mts:10 decorator: @Injectable() => (deleted)
+m38 killed (own tests) app.module.mts:28 imports: CoreModule.forRoot({ env, logger }), => (deleted)
+m39 killed (own tests) app.module.mts:29 imports: StoreModule.forRoot({ store }), => (deleted)
+m40 killed (own tests) app.module.mts:30 imports: OrdersModule, => (deleted)
+m41 killed (other tests) app.module.mts:31 imports: HealthModule, => (deleted)
+m42 killed (other tests) app.module.mts:33 providers: providers: [StartupLog] => providers: []
+m43 killed (other tests) app.module.mts:28 options: CoreModule.forRoot({ env, logger }) => CoreModule.forRoot({ env })
+m44 killed (other tests) app.module.mts:29 options: StoreModule.forRoot({ store }) => StoreModule.forRoot()
+m45 killed (own tests) nest-host.mts:30 timeout: if (headersTimeout !== undefined) server.headersTimeout =... => (deleted)
+m46 killed (own tests) nest-host.mts:31 timeout: if (requestTimeout !== undefined) server.requestTimeout =... => (deleted)
+m47 killed (own tests) nest-host.mts:32 timeout: if (keepAliveTimeout !== undefined) server.keepAliveTimeo... => (deleted)
+m48 killed (own tests) nest-host.mts:26 init: await created.init(); => (deleted)
+m49 killed (own tests) nest-host.mts:24 option: abortOnError: false => abortOnError: true
+m50 killed (other tests) nest-host.mts:24 option: logger: false => logger: true
+m51 killed (own tests) nest-host.mts:38 close: await open?.close(); => (deleted)
+m52 killed (own tests) nest-host.mts:37 idempotent: app = undefined; => (deleted)
+m53 killed (own tests) nest-host.mts:27 remember: app = created; => (deleted)
+m54 killed (own tests) nest-host.mts:23 options: AppModule.register({ env, logger, store }) => AppModule.register({ env, logger })
+m55 killed (own tests) nest-host.mts:23 options: AppModule.register({ env, logger, store }) => AppModule.register({ env, store })
+m56 hung (own tests (timeout, exit 124)) nest-host.mts:26 hang: await created.init(); => await new Promise(() => setInterval(() => {}, 1000));
+m57 killed (own tests) serve-nest.mts:40 extra step: extraSteps: [{ name: "nest", run: () => host.close() }], => (deleted)
+m58 killed (own tests) serve-nest.mts:40 extra step: run: () => host.close() => run: () => {}
+m59 killed (own tests) serve-nest.mts:38 signals: signals: true, => signals: false,
+m60 killed (own tests) serve-nest.mts:39 server: createServer: host.createServer, => (deleted)
+m61 killed (own tests) serve-nest.mts:29 exit code: process.exit(EXIT_CONFIG) => process.exit(1)
+m62 killed (own tests) serve-nest.mts:22 flags: if (values.dir !== undefined) env["DATA_DIR"] = values.dir; => (deleted)
+m63 killed (own tests) serve-nest.mts:23 flags: if (values.port !== undefined) env["PORT"] = values.port; => (deleted)
+m64 killed (own tests) serve-nest.mts:34 handlers: installProcessHandlers({ log: crashLog }); => (deleted)
+m65 killed (own tests) serve-nest.mts:28 error stream: writeSync(2, => writeSync(1,
+m66 killed (own tests) scopes.test.mts:17 scope: @Injectable({ scope: Scope.REQUEST }) => @Injectable()
+m67 killed (own tests) scopes.test.mts:31 scope: @Injectable({ scope: Scope.TRANSIENT }) => @Injectable()
+m68 survived (other tests) tokens.mts:4 token name (Lab A): Symbol("CONFIG") => Symbol("CONFIGX")
+m69 survived (other tests) tokens.mts:5 token name (Lab A): Symbol("LOGGER") => Symbol("LOGGERX")
+m70 survived (other tests) orders.service.mts:18 field deleted (Lab A): readonly store: OrderStore; => (deleted)
+m71 survived (other tests) orders.service.mts:19 field deleted (Lab A): readonly logger: Logger; => (deleted)
+m72 survived (other tests) orders.service.mts:20 field deleted (Lab A): readonly parser: OrderParser; => (deleted)
+m73 survived (other tests) orders.service.mts:16 decorator (Lab A): @Injectable() => (deleted)
+m74 survived (other tests) order-parser.mts:9 decorator (Lab A): @Injectable() => (deleted)
+m75 survived (other tests) tsconfig.build.json:8 build (Lab A): "sourceMap": true, => (deleted)

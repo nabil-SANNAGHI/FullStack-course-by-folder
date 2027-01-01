@@ -1,0 +1,32 @@
+== base (the prototype itself)
+tests 30 pass 30 fail 0 
+== P9a: a queue that starts each job from add() runs it inside the producer's context
+tests 11 pass 8 fail 3 
+✖ a job runs in no caller's context: the producer's store is not visible
+✖ a job runs once and keeps its result
+✖ close lets the running job finish, leaves the waiting ones, refuses new ones
+   ... and a processor that forgets runAsTenant still passes the HTTP tests:
+tests 13 pass 13 fail 0 
+   ... while the long-lived worker loops of the prototype find the missing tenant:
+tests 13 pass 6 fail 7 
+✖ 202 with a job id and a Location, then the job is queued or already done
+✖ a 250-row import is read in pages and stores every row
+✖ a retryable failure is retried and the job succeeds on its second try
+✖ the job stores every row in the caller's tenant and reports how many
+✖ the same key and body again: the same job, flagged as a replay, one run
+✖ the same key with another body is a 409 and queues nothing
+✖ twenty requests at once with one key make one job, even on a slow queue
+== P9b: the claim recorded after the await: twenty requests, one key
+tests 13 pass 12 fail 1 
+✖ twenty requests at once with one key make one job, even on a slow queue
+== P9c: drain() that reads two counters between the hand-off (the first draft)
+tests 11 pass 6 fail 5 
+✖ a job runs once and keeps its result
+✖ a job with no handler fails and does not stop the queue
+✖ a retryable error is tried again after the backoff, then the job completes
+✖ an error that is not retryable fails the job at once, with its reason
+✖ when every try fails the job is failed with the last reason
+== P9d: the queue closed in beforeApplicationShutdown, after the database is closed
+tests 2 pass 1 fail 1 
+✖ app.close() waits for a running import: it succeeds against an open sqlite db
+leftover processes (must print nothing):

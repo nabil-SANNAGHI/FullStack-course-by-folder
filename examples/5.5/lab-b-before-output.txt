@@ -1,0 +1,21 @@
+$ # the full suite against the sources of Lab A, in a scratch copy
+build exit: 0
+✖ Nest app: DELETE /orders is 405 with Allow GET, POST
+✖ Nest app: POST /health is 405 with Allow GET
+✖ Nest app: POST /orders/PO-1 is 405 with Allow GET
+✖ Nest app: POST /orders/export is 405 with Allow GET
+✖ Nest app: a declared length over the limit is answered at once
+✖ Nest app: a safe x-request-id is echoed
+✖ Nest app: an unsafe or missing x-request-id becomes a UUID
+ℹ tests 30
+ℹ pass 23
+ℹ fail 7
+ℹ skipped 0
+✖ failing tests:
+✖ Nest app: DELETE /orders is 405 with Allow GET, POST
+✖ Nest app: POST /health is 405 with Allow GET
+✖ Nest app: POST /orders/PO-1 is 405 with Allow GET
+✖ Nest app: POST /orders/export is 405 with Allow GET
+✖ Nest app: a declared length over the limit is answered at once
+✖ Nest app: a safe x-request-id is echoed
+✖ Nest app: an unsafe or missing x-request-id becomes a UUID

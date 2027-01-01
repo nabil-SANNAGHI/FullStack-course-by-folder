@@ -1,0 +1,62 @@
+// P4: mapping rows to domain objects (two tables), the null-prototype row against a
+// plain object in assert, and a tenant filter built by hand against one bound.
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+
+const db = new DatabaseSync(":memory:");
+db.exec(`
+  CREATE TABLE orders (seq INTEGER PRIMARY KEY AUTOINCREMENT, tenant TEXT NOT NULL,
+    ref TEXT NOT NULL, supplier_tenant TEXT NOT NULL, currency TEXT NOT NULL,
+    UNIQUE (tenant, ref)) STRICT;
+  CREATE TABLE order_lines (order_seq INTEGER NOT NULL REFERENCES orders (seq),
+    line_no INTEGER NOT NULL, sku TEXT NOT NULL, quantity INTEGER NOT NULL,
+    unit_price TEXT NOT NULL, PRIMARY KEY (order_seq, line_no)) STRICT;`);
+show("PRAGMA foreign_keys (default)", db.prepare("PRAGMA foreign_keys").get());
+function show(label: string, value: unknown): void {
+  console.log(`${label.padEnd(36)} ${JSON.stringify(value)}`);
+}
+
+interface Line { sku: string; quantity: number; unitPrice: string }
+interface Order { ref: string; tenantId: string; currency: string; lines: readonly Line[] }
+const toOrder = (row: Record<string, unknown>, lines: Record<string, unknown>[]): Order => ({
+  ref: String(row["ref"]), tenantId: String(row["supplier_tenant"]), currency: String(row["currency"]),
+  lines: lines.map((l) => ({ sku: String(l["sku"]), quantity: Number(l["quantity"]), unitPrice: String(l["unit_price"]) })),
+});
+const upsert = db.prepare(`INSERT INTO orders (tenant, ref, supplier_tenant, currency)
+  VALUES (?, ?, ?, ?) ON CONFLICT (tenant, ref) DO UPDATE SET
+  supplier_tenant = excluded.supplier_tenant, currency = excluded.currency
+  RETURNING seq`);
+function put(tenant: string, o: Order): number {
+  const { seq } = upsert.get(tenant, o.ref, o.tenantId, o.currency) as { seq: number };
+  db.prepare("DELETE FROM order_lines WHERE order_seq = ?").run(seq);
+  o.lines.forEach((l, i) => db.prepare("INSERT INTO order_lines VALUES (?, ?, ?, ?, ?)")
+    .run(seq, i + 1, l.sku, l.quantity, l.unitPrice));
+  return seq;
+}
+const order = (ref: string, currency = "EUR"): Order =>
+  ({ ref, tenantId: "t1", currency, lines: [{ sku: "S-1", quantity: 2, unitPrice: "9.99" }] });
+show("seq of first put", put("t-a", order("PO-1")));
+show("seq of PO-2", put("t-a", order("PO-2")));
+show("seq after update of PO-1 (kept)", put("t-a", order("PO-1", "GBP")));
+show("same ref, other tenant", put("t-b", order("PO-1")));
+const row = db.prepare("SELECT * FROM orders WHERE tenant = ? AND ref = ?").get("t-a", "PO-1")!;
+const lines = db.prepare("SELECT * FROM order_lines WHERE order_seq = ? ORDER BY line_no").all(row["seq"] as number);
+show("mapped order", toOrder(row, lines));
+show("orphan line (foreign key off)", (() => {
+  try { db.prepare("INSERT INTO order_lines VALUES (999, 1, 'S', 1, '1')").run(); return "accepted"; } catch (e) { return String(e); }
+})());
+
+// the row object has a null prototype: strict deepEqual against a plain object fails
+const plain = { seq: 1, name: "a" };
+const fromDb = db.prepare("SELECT 1 AS seq, 'a' AS name").get();
+try { assert.deepEqual(fromDb, plain); show("deepEqual(row, plain)", "passes"); }
+catch (e) { show("deepEqual(row, plain)", String((e as Error).message).split("\n")[0]); }
+assert.deepEqual({ ...fromDb }, plain);
+show("deepEqual({ ...row }, plain)", "passes");
+
+// a tenant filter built by string concatenation against a bound one
+const hostile = "x' OR '1'='1";
+const built = db.prepare(`SELECT ref FROM orders WHERE tenant = '${hostile}'`).all();
+const bound = db.prepare("SELECT ref FROM orders WHERE tenant = ?").all(hostile);
+show("concatenated, hostile tenant", built.map((r) => r["ref"]));
+show("bound, hostile tenant", bound.map((r) => r["ref"]));

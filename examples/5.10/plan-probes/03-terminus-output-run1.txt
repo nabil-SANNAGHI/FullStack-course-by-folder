@@ -1,0 +1,20 @@
+== 1. an indicator written with HealthIndicatorService
+GET /health/details -> 200 cache-control: no-cache, no-store, must-revalidate
+  {"status":"ok","info":{"readiness":{"status":"up"}},"error":{},"details":{"readiness":{"status":"up"}}}
+GET /health/details -> 503 cache-control: no-cache, no-store, must-revalidate
+  {"status":"error","info":{},"error":{"readiness":{"reasons":["data directory"],"status":"down"}},"details":{"readiness":{"reasons":["data directory"],"status":"down"}}}
+== 2. a throwing indicator is down, not a crash
+GET /health/broken -> 503 cache-control: no-cache, no-store, must-revalidate
+  {"status":"error","info":{"readiness":{"status":"up"}},"error":{"broken":{"message":"no route to host","responseTime":"<ms>","status":"down"}},"details":{"readiness":{"status":"up"},"broken":{"message":"no route to host","responseTime":"<ms>","status":"down"}}}
+== 3. an indicator held past withTimeout(20)
+GET /health/slow -> 503 cache-control: no-cache, no-store, must-revalidate
+  {"status":"error","info":{},"error":{"slow":{"message":"timeout of 20ms exceeded","responseTime":"<ms>","status":"down"}},"details":{"slow":{"message":"timeout of 20ms exceeded","responseTime":"<ms>","status":"down"}}}
+== 4. what a check says from onApplicationShutdown
+status: shutting_down
+== 5. the legacy API is gone from the exports
+HealthIndicator exported: false
+HealthCheckError exported: false
+HealthIndicatorService exported: true
+HealthCheckStatus: {"ERROR":"error","OK":"ok","DEGRADED":"degraded","SHUTTING_DOWN":"shutting_down"}
+exports: DiskHealthIndicator FetchHealthIndicator GRPCHealthIndicator HealthCheck HealthCheckAttempt HealthCheckService HealthCheckStatus HealthIndicatorService HealthIndicatorStatus HttpHealthIndicator MemoryHealthIndicator MicroserviceHealthIndicator MikroOrmHealthIndicator MongooseHealthIndicator PrismaHealthIndicator SequelizeHealthIndicator TerminusModule TypeOrmHealthIndicator
+exit code 0

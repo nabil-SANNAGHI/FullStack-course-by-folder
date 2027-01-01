@@ -1,0 +1,26 @@
+$ node dist/p03-context-errors.mjs
+== context: ALS started by a middleware
+  guard=r1 interceptor-before=r1 handler-after-await=r1 interceptor-after=r1
+  guard=r1 interceptor-before=r1 pipe=r1 interceptor-after=r1
+  guard=r1 interceptor-before=r1 filter=r1
+== an error in a middleware, with a global @Catch() filter
+  sync-throw: 599 {"kind":"Error mw sync"} | guard ran: false filter ran: true
+  next-error: 599 {"kind":"Error mw next"} | guard ran: false filter ran: true
+  next-http: 599 {"kind":"HttpException 418"} | guard ran: false filter ran: true
+  async-reject: 599 {"kind":"Error mw async"} | guard ran: false filter ran: true
+  throw-string: 599 {"kind":"string a string"} | guard ran: false filter ran: true
+== an error in a middleware, without a global @Catch() filter
+  sync-throw: 500 {"statusCode":500,"message":"Internal server error"} | guard ran: false filter ran: false
+  next-error: 500 {"statusCode":500,"message":"Internal server error"} | guard ran: false filter ran: false
+  next-http: 418 {"statusCode":418,"message":"mw http"} | guard ran: false filter ran: false
+  async-reject: 500 {"statusCode":500,"message":"Internal server error"} | guard ran: false filter ran: false
+  throw-string: 500 {"statusCode":500,"message":"Internal server error"} | guard ran: false filter ran: false
+== order of the Express body parser and a middleware (bodyParser: false)
+  app.use before useBodyParser:no body yet, app.use after useBodyParser:body parsed, consumer:body parsed -> 201 {"type":"object"}
+== an error in an app.use middleware, global filter present
+  sync-throw: 599 {"kind":"Error mw sync"} filter ran: true
+  next-error: 599 {"kind":"Error mw next"} filter ran: true
+  next-http: 599 {"kind":"HttpException 418"} filter ran: true
+  async-reject: 599 {"kind":"Error mw async"} filter ran: true
+  throw-string: 599 {"kind":"string a string"} filter ran: true
+exit 0

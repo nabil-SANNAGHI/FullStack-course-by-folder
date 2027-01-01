@@ -1,0 +1,15 @@
+$ node examples/5.7/clinic.mts
+b. filter joined into the text      2 rows
+b. the adapter's bound filter       0 rows
+c. BEGIN held across an await       []
+c. one synchronous unit each        ["b1"]
+d. header set before the commit     500 Location: /orders/PO-1
+d. the unit's write set             [PO-1]
+d. header in afterCommit            500 Location: null
+d. same, the commit succeeds        201 Location: /orders/PO-1
+e. driver message in the body       400 CHECK constraint failed: length(ref) BETWEEN
+e. mapped                           400 the order breaks a storage rule
+$ npx tsc --noEmit -p examples/5.7/broken/tsconfig.broken.json
+examples/5.7/broken/sync-interface.mts(13,17): error TS2739: Type
+'Promise<SupplierOrder | undefined>' is missing the following properties from type
+'SupplierOrder': ref, tenantId, currency, lines

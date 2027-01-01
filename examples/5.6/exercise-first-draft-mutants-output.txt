@@ -1,0 +1,100 @@
+$ bash examples/5.6/exercises/probe-exercise-mutants.sh
+node v26.14.0
+listed 233: skipped 33 (type position: no runtime effect; does not parse)
+run 200 (119 generated, 81 hand-written):
+  killed by a check 135, killed by the type check only 11,
+  hung 0, survived 54
+  ex-tenant-id: 22 of 33 mutants killed
+  ex-schema: 23 of 32 mutants killed
+  ex-principal: 26 of 27 mutants killed
+  ex-collide: 18 of 29 mutants killed
+  ex-body-limit: 32 of 47 mutants killed
+  ex-break: 25 of 32 mutants killed
+runs that left a process behind (killed by pid): 0
+hung (still running at the 15 s limit): none;
+  137 would mean the -k kill was needed
+survivors (54), grouped by reason (count, reason, then file:line, class, change):
+  54x NO REASON GIVEN
+    - tenant-id.mts:8 number: 9 => 10
+    - tenant-id.mts:8 number: 9 => 8
+    - tenant-id.mts:8 number: 0 => 1
+    - tenant-id.mts:27 boolean: true => false
+    - tenant-id.mts:36 statement deleted: await app.close(); => (deleted)
+    - tenant-id.mts:36 await: await  => (deleted)
+    - schema.mts:37 statement deleted: await app.close(); => (deleted)
+    - schema.mts:37 await: await  => (deleted)
+    - schema.mts:41 condition: !(key in before) => true
+    - schema.mts:43 statement deleted: Object.assign(process.env, before); =>
+        (deleted)
+    - schema.mts:44 await: await  => (deleted)
+    - schema.mts:44 boolean: true => false
+    - collide.mts:9 condition: as("t-acme", () => cache.get("k")) !== "acme" =>
+        false
+    - collide.mts:10 condition: as("t-globex", () => cache.get("k")) !== "globex" =>
+        false
+    - collide.mts:10 boolean: false => true
+    - collide.mts:12 statement deleted: as("t-ab", () => cache.set("only-ab", "2"));
+        => (deleted)
+    - collide.mts:14 logical: && => ||
+    - body-limit.mts:13 number: 9 => 10
+    - body-limit.mts:13 number: 9 => 8
+    - body-limit.mts:13 number: 0 => 1
+    - body-limit.mts:13 number: 31 => 30
+    - body-limit.mts:13 number: 31 => 32
+    - body-limit.mts:15 number: 1 => 0
+    - body-limit.mts:15 number: 60_000 => 59999
+    - body-limit.mts:15 number: 60_000 => 60001
+    - body-limit.mts:55 boolean: true => false
+    - body-limit.mts:73 statement deleted: await app.close(); => (deleted)
+    - body-limit.mts:73 await: await  => (deleted)
+    - break.mts:42 statement deleted: as("t-acme", () => r.put("PO-1", "acme")); =>
+        (deleted)
+    - break.mts:47 statement deleted: as("t-globex", () => r.put("PO-2", "globex"));
+        => (deleted)
+    - break.mts:52 statement deleted: as("t-globex", () => r.put("PO-4", "x")); =>
+        (deleted)
+    - tenant-id.mts:8 regex: /^[a-z][a-z0-9-] => /^[a-zA-Z][a-z0-9-]
+    - tenant-id.mts:18 message: [...new Set(paths)] => paths
+    - tenant-id.mts:20 result: id: parsed.data.TENANT_ID => id: raw["TENANT_ID"] ??
+        ""
+    - tenant-id.mts:14 namespace: registerAs("tenant", () => { =>
+        registerAs("tenants", () => {
+    - tenant-id.mts:27 given: ignoreEnvFile: true, load: [namespace] =>
+        ignoreEnvFile: true, load: [namespace], skipProcessEnv: true
+    - schema.mts:12 schema: z.coerce.number().int() => z.coerce.number()
+    - schema.mts:12 schema: PORT: z.coerce => PORT: z.coerce
+    - schema.mts:43 given: Object.assign(process.env, before); => (deleted)
+    - principal.mts:22 message: "no principal on this request" => "no principal"
+    - collide.mts:12 test: as("t-ab", () => cache.set("only-ab", "2")); => (deleted)
+    - collide.mts:12 test: as("t-ab", () => cache.set("only-ab", "2")); => as("t-b",
+        () => cache.set("only-ab", "2"));
+    - collide.mts:9 test: if (as("t-acme", () => cache.get("k")) !== "acme") return
+        false; => (deleted)
+    - collide.mts:10 test: if (as("t-globex", () => cache.get("k")) !== "globex")
+        return false; => (deleted)
+    - collide.mts:14 test: return mine.length === 1 && mine[0] === "only-a"; =>
+        return mine[0] === "only-a";
+    - collide.mts:14 test: return mine.length === 1 && mine[0] === "only-a"; =>
+        return mine.length === 1;
+    - body-limit.mts:28 message: `invalid configuration: ${[...new
+        Set(paths)].join(", ")}` => `invalid configuration: ${paths[0] ?? ""}`
+    - body-limit.mts:44 lookup: const id = box.getStore(); // peek: a public route
+        has no tenant => const id = box.getStore() ?? "t-acme";
+    - body-limit.mts:30 result: return Object.freeze(parsed.data); => return
+        parsed.data;
+    - body-limit.mts:13 given: const TENANT_ID = /^[a-z][a-z0-9-]{0,31}$/; => const
+        TENANT_ID = /^[a-z][a-z0-9.-]{0,31}$/;
+    - break.mts:34 leak: filter((key) => key.startsWith(current())) => filter((key)
+        => key.includes(current()))
+    - break.mts:43 suite: return as("t-globex", () => r.get("PO-1")) === undefined;
+        => return true;
+    - break.mts:48 suite: return as("t-acme", () => r.get("PO-2")) === "acme"; =>
+        return as("t-acme", () => r.get("PO-2")) !== undefined;
+    - break.mts:13 given: const current = (): string => {   const id =
+        box.getStore();   if (id === undefined) throw new Error("no tenant resolved:
+        fail closed");   return id; }; => const current = (): string => box.getStore()
+        ?? "t-acme";
+processes of the probe left: 0
+real tree unchanged: git status, git diff, file hashes
+strict pgrep after the probe:
+proof of the -k kill: a node that ignores SIGTERM, under timeout -k 1 1: exit 137

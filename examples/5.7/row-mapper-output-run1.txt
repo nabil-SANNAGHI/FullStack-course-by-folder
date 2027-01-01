@@ -1,0 +1,8 @@
+$ node examples/5.7/row-mapper-run.mts
+unit_price in the row: string 9.50
+raw row: Expected values to be strictly deep-equal:
+spread row equals it: true
+mapped equals original: true
+rows arrive as: C-3 A-1 B-2
+toOrder gives: A-1 B-2 C-3
+MapperError: order PO-7: no line 2

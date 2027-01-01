@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.6/quiz/quiz.mts
+1 undefined
+2 Configuration key "PROT" does not exist
+3 UnknownDependenciesException
+4 "3700"
+5 "9999"
+6 0 after boot, 3 after 3 requests
+7 filter sees -
+8 403
+9 [t-a:PO-1 t-ab:PO-9]

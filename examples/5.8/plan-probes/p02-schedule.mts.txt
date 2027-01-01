@@ -1,0 +1,93 @@
+// P2: @nestjs/schedule 12.0.5 on Nest 12.8.0 and Node 26: when a job fires, what overlap
+// does, what the registry shows, what a throwing handler does, what app.close() stops.
+import "reflect-metadata";
+import { Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { Cron, CronExpression, Interval, ScheduleModule, SchedulerRegistry, Timeout } from "@nestjs/schedule";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(46)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+
+let everySecond = 0;
+let overlapNow = 0;
+let overlapMax = 0;
+let overlapRuns = 0;
+let guardedNow = 0;
+let guardedMax = 0;
+let waitNow = 0;
+let waitMax = 0;
+let timeouts = 0;
+let manual = 0;
+let thrown = 0;
+
+@Injectable()
+class Jobs {
+  @Cron(CronExpression.EVERY_SECOND, { name: "every-second" })
+  tick(): void { everySecond += 1; }
+
+  @Cron("0 2 * * *", { name: "nightly", timeZone: "UTC" })
+  nightly(): void { manual += 1; }
+
+  // an interval shorter than the work: do runs overlap?
+  @Interval("overlap", 100)
+  async overlap(): Promise<void> {
+    overlapRuns += 1; overlapNow += 1; overlapMax = Math.max(overlapMax, overlapNow);
+    await sleep(350);
+    overlapNow -= 1;
+  }
+
+  // a cron with waitForCompletion: does the next tick wait?
+  @Cron("* * * * * *", { name: "waits", waitForCompletion: true })
+  async waits(): Promise<void> {
+    waitNow += 1; waitMax = Math.max(waitMax, waitNow);
+    await sleep(1400);
+    waitNow -= 1;
+  }
+
+  @Cron("* * * * * *", { name: "no-wait" })
+  async noWait(): Promise<void> {
+    guardedNow += 1; guardedMax = Math.max(guardedMax, guardedNow);
+    await sleep(1400);
+    guardedNow -= 1;
+  }
+
+  @Timeout("once", 50)
+  once(): void { timeouts += 1; }
+
+  @Cron("* * * * * *", { name: "throws" })
+  async throws(): Promise<void> { thrown += 1; throw new Error("boom from a cron handler"); }
+}
+
+@Module({ imports: [ScheduleModule.forRoot()], providers: [Jobs] })
+class AppModule {}
+
+process.on("unhandledRejection", (e) => show("process unhandledRejection", String(e)));
+process.on("uncaughtException", (e) => show("process uncaughtException", String(e)));
+
+const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
+const registry = app.get(SchedulerRegistry);
+const crons = [...registry.getCronJobs().keys()].sort();
+show("cron job names", crons);
+const nightly = registry.getCronJob("nightly");
+show("nightly source expression", nightly.cronTime.source as string);
+show("nightly next run is in the future", nightly.nextDate().toMillis() > Date.now());
+show("nightly next run at 02:00 UTC", nightly.nextDate().toUTC().toFormat("HH:mm"));
+show("interval names", registry.getIntervals());
+show("timeout names", registry.getTimeouts());
+show("running before fireOnTick", String(nightly.isActive));
+await nightly.fireOnTick();
+show("fireOnTick ran the handler once", manual);
+await sleep(3300);
+show("every-second ticks in 3.3 s (>= 2)", everySecond >= 2);
+show("@Timeout fired once", timeouts);
+show("interval runs overlapped (max concurrent > 1)", overlapMax > 1);
+show("cron without waitForCompletion, max concurrent", guardedMax);
+show("cron with waitForCompletion, max concurrent", waitMax);
+show("throwing handler ran more than once, process alive", thrown >= 2);
+const before = everySecond;
+await app.close();
+const atClose = everySecond;
+await sleep(1500);
+show("ticks after app.close()", everySecond - atClose);
+show("ticks were counted up to close", atClose >= before);

@@ -1,0 +1,25 @@
+$ bash examples/5.8/probe-lab-b-hang.sh
+  g2	exit 1, pass 14 fail 7 cancelled 2, timed out after 30000ms: 2, left 0
+  g19	exit 1, pass 4 fail 17 cancelled 2, timed out after 30000ms: 2, left 0
+  g20	exit 1, pass 4 fail 17 cancelled 2, timed out after 30000ms: 2, left 0
+  g24	exit 1, pass 6 fail 15 cancelled 2, timed out after 30000ms: 2, left 0
+  g25	exit 1, pass 6 fail 15 cancelled 2, timed out after 30000ms: 2, left 0
+  g31	exit 1, pass 6 fail 15 cancelled 2, timed out after 30000ms: 2, left 0
+  g32	exit 1, pass 6 fail 15 cancelled 2, timed out after 30000ms: 2, left 0
+  g52	exit 1, pass 6 fail 15 cancelled 2, timed out after 30000ms: 2, left 0
+  g53	exit 124, pass 5 fail 0 cancelled 5, timed out after 30000ms: 3, left 0
+  g57	exit 1, pass 7 fail 14 cancelled 2, timed out after 30000ms: 2, left 0
+  g58	exit 1, pass 7 fail 14 cancelled 2, timed out after 30000ms: 2, left 0
+  g83	exit 1, pass 11 fail 10 cancelled 2, timed out after 30000ms: 2, left 0
+  g84	exit 1, pass 13 fail 8 cancelled 2, timed out after 30000ms: 2, left 0
+  g85	exit 1, pass 11 fail 10 cancelled 2, timed out after 30000ms: 2, left 0
+  g95	exit 1, pass 13 fail 8 cancelled 2, timed out after 30000ms: 2, left 0
+  g116	exit 1, pass 42 fail 0 cancelled 1, timed out after 30000ms: 1, left 0
+  m29	exit 1, pass 7 fail 14 cancelled 2, timed out after 30000ms: 2, left 0
+  m33	exit 1, pass 14 fail 7 cancelled 2, timed out after 30000ms: 2, left 0
+  m50	exit 1, pass 11 fail 10 cancelled 2, timed out after 30000ms: 2, left 0
+  m52	exit 1, pass 27 fail 14 cancelled 2, timed out after 30000ms: 2, left 0
+  m54	exit 1, pass 31 fail 10 cancelled 2, timed out after 30000ms: 2, left 0
+hung mutants listed: 21
+ended by the 90 s limit or the kill (exit 124 or 137): 1
+processes left now: 0

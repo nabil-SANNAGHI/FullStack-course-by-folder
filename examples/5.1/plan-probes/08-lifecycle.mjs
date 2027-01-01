@@ -1,0 +1,45 @@
+// Probe 8: lifecycle events, headersSent, router.param, mergeParams, trust proxy, static, ETag.
+import express from "express";
+import { mkdtemp, writeFile, rm } from "node:fs/promises";
+import { once } from "node:events";
+import os from "node:os";
+import path from "node:path";
+const dir = await mkdtemp(path.join(os.tmpdir(), "p8-"));
+await writeFile(path.join(dir, "a.txt"), "hello");
+const app = express();
+const events = [];
+app.use((req, res, next) => {
+  for (const e of ["finish", "close"]) { res.on(e, () => events.push(`res:${e} headersSent=${res.headersSent}`)); }
+  req.on("close", () => events.push("req:close"));
+  next();
+});
+app.use("/static", express.static(dir));
+const r = express.Router({ mergeParams: true });
+r.get("/lines/:n", (req, res) => res.json({ ...req.params }));
+app.use("/orders/:ref", r);
+const plain = express.Router();
+plain.get("/lines/:n", (req, res) => res.json({ ...req.params }));
+app.use("/plain/:ref", plain);
+const byParam = express.Router();
+byParam.param("ref", (req, res, next, value, name) => { req.loaded = `${name}=${value}`; next(); });
+byParam.get("/:ref", (req, res) => res.json({ loaded: req.loaded }));
+app.use("/p", byParam);
+app.get("/late-error", (req, res, next) => { res.write("partial"); next(new Error("after write")); });
+app.get("/ip", (req, res) => res.json({ ip: req.ip, proto: req.protocol, ips: req.ips }));
+app.get("/trace", (req, res) => { res.json({ headersSentBefore: res.headersSent }); });
+const server = app.listen(0, "127.0.0.1"); await once(server, "listening");
+const base = `http://127.0.0.1:${server.address().port}`;
+const show = async (label, u, init) => { events.length = 0; let x; try { x = await fetch(base + u, init); } catch (e) { await new Promise((r) => setTimeout(r, 50)); console.log(label.padEnd(22), "fetch failed:", e.cause?.message, "| events:", events.join(", ")); return; } let t; try { t = (await x.text()).slice(0, 80).replace(/\s+/g, " "); } catch (e) { t = "body error: " + e.cause?.code; } await new Promise((r) => setTimeout(r, 50)); console.log(label.padEnd(22), x.status, t, "| events:", events.join(", ")); };
+await show("trace", "/trace");
+await show("static file", "/static/a.txt");
+const tag = (await fetch(base + "/static/a.txt")).headers.get("etag");
+const h = await import("node:http"); await new Promise((res) => h.get(base + "/static/a.txt", { headers: { "if-none-match": tag } }, (x) => { x.resume(); x.on("end", () => { console.log("static revalidate".padEnd(22), x.statusCode, "etag", tag); res(); }); }));
+await show("static traversal", "/static/..%2f..%2fetc/passwd");
+await show("mergeParams true", "/orders/PO-1/lines/2");
+await show("mergeParams false", "/plain/PO-1/lines/2");
+await show("router.param", "/p/PO-9");
+await show("late error", "/late-error");
+await show("ip, no trust proxy", "/ip", { headers: { "x-forwarded-for": "9.9.9.9", "x-forwarded-proto": "https" } });
+app.set("trust proxy", true);
+await show("ip, trust proxy true", "/ip", { headers: { "x-forwarded-for": "9.9.9.9", "x-forwarded-proto": "https" } });
+server.close(); await rm(dir, { recursive: true });

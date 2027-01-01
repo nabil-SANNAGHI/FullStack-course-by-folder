@@ -1,0 +1,127 @@
+$ bash examples/5.10/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 317 ℹ fail 0  processes left: 0, folders left: 0
+generated 152: skipped 6 (4 does not parse, 2 type position: no runtime effect)
+run 146: killed by the module's own test file 123, killed only by another test file 0,
+    hung 1, survived 22
+runs that left a process or a temporary folder behind: 0
+by class (run: killed + hung / survived):
+  allow header       1    1 / 0
+  always registered  1    1 / 0
+  always up          1    1 / 0
+  attach removed     1    1 / 0
+  await              2    2 / 0
+  boolean            3    2 / 1
+  boot context removed 5    5 / 0
+  boot contexts      1    1 / 0
+  boot level         2    2 / 0
+  check key          1    1 / 0
+  close skipped      1    1 / 0
+  closes twice       1    1 / 0
+  condition          14   10 / 4
+  context dropped    1    1 / 0
+  controller removed 1    1 / 0
+  debug level        1    1 / 0
+  equality           10   9 / 1
+  error level        1    1 / 0
+  error log style    1    1 / 0
+  error message      2    2 / 0
+  error stack dropped 1    1 / 0
+  fallback removed   1    1 / 0
+  fatal flag         1    1 / 0
+  fatal level        1    1 / 0
+  fatal stack        1    0 / 1
+  field name         2    2 / 0
+  graceful timeout   1    1 / 0
+  health never attached 1    1 / 0
+  healthcheck decorator 1    1 / 0
+  indicator removed  1    1 / 0
+  inverted           2    2 / 0
+  key ignored        1    1 / 0
+  logger before init 1    1 / 0
+  logger not exported 1    0 / 1
+  logger not installed 1    1 / 0
+  logger not provided 1    1 / 0
+  logical            2    2 / 0
+  logs not buffered  1    1 / 0
+  negation           1    1 / 0
+  never registered   1    1 / 0
+  number             14   13 / 1
+  object label       1    1 / 0
+  object message     1    1 / 0
+  one string         1    1 / 0
+  option dropped     1    1 / 0
+  params dropped     1    1 / 0
+  readiness ignores health 1    1 / 0
+  ready field        2    2 / 0
+  reasons dropped    1    1 / 0
+  relational         2    1 / 1
+  rethrow all        1    1 / 0
+  roles dropped      1    1 / 0
+  roles widened      1    1 / 0
+  route              1    1 / 0
+  signal             1    1 / 0
+  source dropped     1    1 / 0
+  stack pattern      3    1 / 2
+  starting is ready  1    1 / 0
+  starting state     1    1 / 0
+  state dropped      1    1 / 0
+  statement deleted  28   19 / 9
+  status changed     1    1 / 0
+  status dropped     1    1 / 0
+  swallow all        1    0 / 1
+  two strings swapped 1    1 / 0
+  verbose dropped    1    1 / 0
+  verbose level      1    1 / 0
+  warn level         1    1 / 0
+by file:
+  app.module.mts           3    3 / 0
+  core.module.mts          2    1 / 1
+  health-details.controller.mts 23   19 / 4
+  nest-host.mts            10   10 / 0
+  nest-logger.mts          83   69 / 14
+  observability.module.mts 6    6 / 0
+  readiness.indicator.mts  12   10 / 2
+  serve-nest.mts           1    1 / 0
+  startup-log.service.mts  6    5 / 1
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 1; 137 would mean
+    the -k kill was needed
+survivors (22), grouped by reason (count, reason, then file:line, class, change):
+  22x NO REASON GIVEN
+    - nest-logger.mts:30 condition: strings.length >= 2 => true
+    - nest-logger.mts:30 number: 2 => 1
+    - nest-logger.mts:38 statement deleted: readonly logger: Logger; => (deleted)
+    - nest-logger.mts:20 statement deleted: readonly context: string | undefined; =>
+        (deleted)
+    - nest-logger.mts:71 equality: === => !==
+    - nest-logger.mts:71 boolean: true => false
+    - nest-logger.mts:21 statement deleted: readonly stack: string | undefined; =>
+        (deleted)
+    - nest-logger.mts:83 condition: context !== undefined => true
+    - nest-logger.mts:84 condition: values.length > 0 => true
+    - nest-logger.mts:84 relational: > => >=
+    - nest-logger.mts:22 statement deleted: readonly values: readonly unknown[]; =>
+        (deleted)
+    - readiness.indicator.mts:17 statement deleted: readonly indicators:
+        HealthIndicatorService; => (deleted)
+    - readiness.indicator.mts:18 statement deleted: readonly source:
+        ReadinessSource; => (deleted)
+    - health-details.controller.mts:17 statement deleted: readonly health:
+        HealthCheckService; => (deleted)
+    - health-details.controller.mts:18 statement deleted: readonly readiness:
+        ReadinessIndicator; => (deleted)
+    - health-details.controller.mts:31 condition: !(error instanceof
+        ServiceUnavailableException) => false
+    - startup-log.service.mts:12 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - nest-logger.mts:15 stack pattern: /\n\s+at / => /\n\s*at /
+    - nest-logger.mts:15 stack pattern: /\n\s+at / => /\s+at /
+    - nest-logger.mts:71 fatal stack: { fatal: true } : { fatal: true, stack } => {
+        fatal: true } : { fatal: true }
+    - health-details.controller.mts:31 swallow all: if (!(error instanceof
+        ServiceUnavailableException)) thro... => (deleted)
+    - core.module.mts:49 logger not exported: exports: [CONFIG, LOGGER, NestLogger],
+        => exports: [CONFIG, LOGGER],
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

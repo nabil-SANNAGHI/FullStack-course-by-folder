@@ -1,0 +1,8 @@
+$ node dist/p04-config-expand.mjs
+default (no expandVariables): URL=http://${HOST}:${PORT} | PLAIN=$HOST
+expandVariables: true: URL=http://localhost:3000 | PLAIN=localhost | KEEP=price-$5
+real env PORT=9999 beats the file: PORT=9999 | URL=http://localhost:9999
+override: true (the file wins): PORT=3000 | URL=http://localhost:3000
+ignoreEnvFile: true: HOST=undefined
+missing file is not an error: HOST=undefined
+exit 0

@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-delete: 10 of 10 runs passed
+ex-latency: 10 of 10 runs passed
+ex-currency: 10 of 10 runs passed
+ex-tenant-test: 10 of 10 runs passed
+ex-after-commit: 10 of 10 runs passed
+ex-break: 10 of 10 runs passed

@@ -1,0 +1,69 @@
+// P5: context across a process boundary. AsyncLocalStorage (Section 4.6.7) does not travel
+// with a message, not even when the "other process" is in the same Node process. Three
+// ways to carry the tenant and a request id: in the data (an envelope), in the packet's
+// metadata (setOnDispatchHook on the client, registerPreRequestHook on the server), and
+// the failure when the envelope has no tenant.
+import "reflect-metadata";
+import { AsyncLocalStorage } from "node:async_hooks";
+import * as net from "node:net";
+import { Controller, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { ClientProxyFactory, Ctx, MessagePattern, Payload, RpcException, Transport } from "@nestjs/microservices";
+import type { MicroserviceOptions, TcpContext } from "@nestjs/microservices";
+import { Observable, firstValueFrom } from "rxjs";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(50)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+interface Ids { tenant: string; requestId: string }
+const als = new AsyncLocalStorage<Ids>();
+
+@Controller()
+class Svc5 {
+  @MessagePattern("whoami")
+  whoami() { return { store: als.getStore() ?? null }; }
+  @MessagePattern("enveloped")
+  enveloped(@Payload() env: { meta?: Partial<Ids>; payload: unknown }) {
+    const { tenant, requestId } = env.meta ?? {};
+    if (typeof tenant !== "string" || tenant === "") throw new RpcException({ code: "NO_TENANT", message: "the envelope carries no tenant" });
+    return als.run({ tenant, requestId: requestId ?? "none" }, () => ({ inside: als.getStore(), payload: env.payload }));
+  }
+  @MessagePattern("meta")
+  meta(@Ctx() ctx: TcpContext) { return { metadata: ctx.getMetadata() ?? null, store: als.getStore() ?? null }; }
+}
+@Module({ controllers: [Svc5] })
+class Mod {}
+
+const app = await NestFactory.createMicroservice<MicroserviceOptions>(Mod, {
+  transport: Transport.TCP, options: { host: "127.0.0.1", port: 0 }, logger: false,
+});
+// the server side of the metadata form: re-enter the store before guards and handlers
+app.registerPreRequestHook((context, next) => {
+  const md = context.switchToRpc().getContext<TcpContext>().getMetadata();
+  if (md === undefined || md["tenant"] === undefined) return next();
+  const ids: Ids = { tenant: md["tenant"], requestId: md["requestId"] ?? "none" };
+  return new Observable((subscriber) => als.run(ids, () => next().subscribe(subscriber)));
+});
+await app.listen();
+const port = (app.unwrap<net.Server>().address() as net.AddressInfo).port;
+const client = ClientProxyFactory.create({ transport: Transport.TCP, options: { host: "127.0.0.1", port } });
+await client.connect();
+try {
+  // A. the caller's store does not reach the handler
+  const sent = await als.run({ tenant: "acme", requestId: "r-1" }, () => firstValueFrom(client.send("whoami", {})));
+  show("A. caller store {acme, r-1}; handler sees", sent);
+  // B. an envelope in the data
+  const ids = { tenant: "acme", requestId: "r-2" };
+  show("B. envelope with a tenant", await firstValueFrom(client.send("enveloped", { meta: ids, payload: { n: 1 } })));
+  try { await firstValueFrom(client.send("enveloped", { payload: { n: 1 } })); } catch (e) { show("B. envelope without a tenant fails with", e as object); }
+  // C. metadata: the client copies the caller's store into the packet when it dispatches
+  client.setOnDispatchHook((packet) => {
+    const store = als.getStore();
+    if (store !== undefined) packet.metadata = { tenant: store.tenant, requestId: store.requestId };
+  });
+  const viaHooks = await als.run({ tenant: "bo", requestId: "r-3" }, () => firstValueFrom(client.send("meta", {})));
+  show("C. dispatch hook + pre-request hook", viaHooks);
+  show("C. a caller with no store", await firstValueFrom(client.send("meta", {})));
+} finally {
+  client.close();
+  await app.close();
+}

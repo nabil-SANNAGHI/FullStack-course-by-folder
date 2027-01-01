@@ -1,0 +1,33 @@
+// file: acme-orders/api-nest/test/shutdown-owner.test.mts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { startHosted } from "./hosted-helpers.mts";
+
+const limit = { timeout: 30_000 };
+const SIGNALS = ["SIGTERM", "SIGINT"] as const;
+const counts = () => SIGNALS.map((s) => process.listenerCount(s));
+
+test("Nest adds no signal listener: the coordinator is the only owner", limit, async (t) => {
+  const before = counts();
+  await startHosted(t);
+  assert.deepEqual(counts(), before);
+});
+
+test("with signals on, the coordinator adds exactly one listener per signal", limit,
+  async (t) => {
+    const before = counts();
+    const { app } = await startHosted(t, {}, { signals: true });
+    assert.deepEqual(counts(), before.map((n) => n + 1));
+    assert.equal(await app.shutdown.run("test"), 0);
+  });
+
+test("the hooks run inside the coordinator's step, with no signal name", limit,
+  async (t) => {
+    const { app, rows } = await startHosted(t);
+    await app.shutdown.run("test");
+    const stopped = rows.find((r) => r["msg"] === "api-nest stopped");
+    assert.equal(stopped?.["signal"], null);
+    const order = rows.flatMap((r) =>
+      r["msg"] === "shutdown step" ? [String(r["step"])] : r["msg"] === "api-nest stopped" ? ["hooks"] : []);
+    assert.deepEqual(order, ["not ready", "drain", "store", "hooks", "nest"]);
+  });

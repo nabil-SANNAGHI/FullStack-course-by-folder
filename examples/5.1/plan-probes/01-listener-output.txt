@@ -1,0 +1,7 @@
+typeof app: function length: 3
+request listeners: 1 keepAlive: 1234
+200 hi connection=keep-alive; content-length=2; content-type=text/html; charset=utf-8; date=Tue, 29 Dec 2026 15:48:28 GMT; etag=W/"2-witfkXg0JglCjW9RssWvTAveakI"; keep-alive=timeout=1; x-powered-by=Express
+app.listen returns http.Server: true listeners: 1
+Object.keys(app).slice(0,6): _events,_eventsCount,_maxListeners,setMaxListeners,getMaxListeners,emit
+app.settings: {"x-powered-by":true,"etag":"weak","env":"development","query parser":"simple","subdomain offset":2,"trust proxy":false,"views":"<scratch>/ex/views","jsonp callback name":"callback"}
+app.router.stack.length before use: 1

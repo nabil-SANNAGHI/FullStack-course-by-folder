@@ -1,0 +1,38 @@
+// file: examples/5.8/solutions/ex-renew/renewable-lock.mts
+// Solution of examples/5.8/exercises/ex-renew/renewable-lock.mts: `renew` extends the
+// lease only while it is this holder's and unexpired.
+import { randomUUID } from "node:crypto";
+import type {
+  JobLock, Lease,
+} from "../../../../acme-orders/api-nest/src/jobs/job-lock.mts";
+
+export interface RenewableLease extends Lease {
+  renew(ttlMs: number): Promise<boolean>;
+}
+
+export interface RenewableLock extends JobLock {
+  acquire(name: string, ttlMs: number): Promise<RenewableLease | undefined>;
+}
+
+export function createRenewableLock(now: () => number = Date.now): RenewableLock {
+  const held = new Map<string, { holder: string; expiresAt: number }>();
+  return {
+    async acquire(name, ttlMs) {
+      const current = held.get(name);
+      if (current !== undefined && current.expiresAt > now()) return undefined;
+      const holder = randomUUID();
+      held.set(name, { holder, expiresAt: now() + ttlMs });
+      return {
+        async release() {
+          if (held.get(name)?.holder === holder) held.delete(name);
+        },
+        async renew(extraMs) {
+          const current = held.get(name);
+          if (current?.holder !== holder || current.expiresAt <= now()) return false;
+          current.expiresAt = now() + extraMs;
+          return true;
+        },
+      };
+    },
+  };
+}

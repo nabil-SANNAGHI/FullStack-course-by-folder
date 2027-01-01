@@ -1,0 +1,4 @@
+express resolved from the adapter: 5.3.0
+express resolved from the app     : 5.3.0
+adapter dependencies: cors, express, multer, path-to-regexp, tslib
+exit 0

@@ -1,0 +1,4 @@
+$ node scripts/run-nest-example.mjs examples/5.4/res-interceptor.mts
+plain 200 {"wrapped":{"a":1}} log: before,after
+res   202 {"own":true} log: before,after
+pass  202 {"wrapped":{"a":1}} log: before,after

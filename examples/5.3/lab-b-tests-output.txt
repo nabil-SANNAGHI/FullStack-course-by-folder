@@ -1,0 +1,38 @@
+$ cd acme-orders && npm run test:nest
+✔ AppModule compiles with a valid environment
+✔ get(OrdersService) twice is one instance
+✔ the store is not in the root module: strict get fails
+✔ the build kept the constructor metadata
+✔ forRoot validates the environment and never echoes a value
+✔ a module that imports nothing still receives CONFIG and LOGGER
+✔ two apps with two forRoot options hold two loggers
+✔ without a logger option the row goes to stdout at LOG_LEVEL
+✔ nothing runs at create; StartupLog runs in its phases
+✔ the phases run in order; the order inside a phase is not asserted
+✔ a throwing onModuleInit rejects init(); close() still destroys
+✔ /health answers in Nest, the probes in front of it
+✔ the timeouts of the environment are on Nest's server
+✔ shutdown: the store step, then the hooks; no hooks without the step
+✔ createServer lends Nest the store it was given
+✔ a bad environment rejects createServer instead of ending the process
+✔ createServer returns only after init() has finished
+✔ timeouts that are not given stay at Node's defaults
+✔ a valid order is stored and found
+✔ an invalid order returns the core's message and stores nothing
+✔ find of an unknown ref is undefined
+✔ one order placed row per order, with the ref
+✔ a store that fails propagates its error and nothing is logged
+✔ a borrowed store never touches the disk
+✔ a DEFAULT provider is built once for three requests
+✔ a REQUEST provider and its consumer are built per request
+✔ a TRANSIENT provider is built once per consumer
+✔ flags beat the environment; /health answers; SIGTERM ends 0
+✔ without flags the environment decides; the hooks run at the stop
+✔ a bad configuration exits 2, a crash at start exits 1
+✔ owning: opens the store from DATA_DIR and close() closes it
+✔ borrowed: the given store is used and close() leaves it open
+✔ owning: a DATA_DIR that is a file makes compile() reject
+✔ owning: close() waits until the store has closed
+ℹ tests 34
+ℹ pass 34
+ℹ fail 0

@@ -1,0 +1,17 @@
+$ node dist/p06-class-validator.mjs
+[Nest] <pid> - <time> WARN [ValidationPipe] The "forbidNonWhitelisted" option has no effect without "whitelist: true", so properties without a validation decorator are accepted. Set "whitelist: true" as well to reject them.
+default, good           -> 201 content-type=application/json; charset=utf-8 body={"isInstance":false,"keys":["ref","currency","lines"]}
+default, bad            -> 400 content-type=application/json; charset=utf-8 body={"message":["ref must be longer than or equal to 1 characters","currency must be shorter than or equal to 3 characters","lines.0.sku must be longer than or equal to 1 characters","lines.0.quantity must not be less than 1","lines.0.unitPrice must be a string"],"error":"Bad Request","statusCode":400}
+transform, good+extra   -> 201 content-type=application/json; charset=utf-8 body={"isInstance":true,"line":true,"keys":["ref","currency","lines","extra"]}
+transform, query        -> 200 content-type=application/json; charset=utf-8 body={"limit":5,"type":"number"}
+transform, query bad    -> 400 content-type=application/json; charset=utf-8 body={"message":["limit must not be greater than 100","limit must not be less than 1","limit must be an integer number"],"error":"Bad Request","statusCode":400}
+whitelist, good+extra   -> 201 content-type=application/json; charset=utf-8 body={"keys":["ref","currency","lines"]}
+forbid, good+extra      -> 400 content-type=application/json; charset=utf-8 body={"message":["property extra should not exist"],"error":"Bad Request","statusCode":400}
+forbid without whitelist -> 201 content-type=application/json; charset=utf-8 body={"keys":["ref","currency","lines","extra"]}
+empty body              -> 400 content-type=application/json; charset=utf-8 body={"message":["ref must be longer than or equal to 1 characters","ref must be a string","currency must be longer than or equal to 3 characters","currency must be a string","lines must contain at least 1 elements","lines must be an array"],"error":"Bad Request","statusCode":400}
+exit 0
+$ node dist/p06b-import-type.mjs
+paramtypes value: [ 'ThingDto' ] type: [ 'Function' ]
+value import  -> 400 content-type=application/json; charset=utf-8 body={"message":["name must be a string","qty must not be less than 1"],"error":"Bad Request","statusCode":400}
+type import   -> 201 content-type=application/json; charset=utf-8 body={"ok":true,"b":{"name":1,"qty":0}}
+exit 0

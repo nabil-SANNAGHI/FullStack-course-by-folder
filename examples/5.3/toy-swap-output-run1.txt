@@ -1,0 +1,2 @@
+$ node examples/5.3/toy-swap.mts
+1000 charged 750

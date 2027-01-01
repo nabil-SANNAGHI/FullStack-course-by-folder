@@ -1,0 +1,90 @@
+// P15: one --cpu-prof of the lab's Nest service under the course's load script (Section
+// 4.9.9). The service is a CHILD (this file forks itself with --cpu-prof): startApp with
+// Nest as its server, signals on; the parent drives GET /health with loadRun, signals the
+// child by its pid (the coordinator exits 0, the profile is written at exit), reads the
+// .cpuprofile and groups self time by package, leaving the idle time out (the share is of busy time). Printed: what must not vary. Numbers go to
+// the file named by SAMPLES. No port, pid or path is printed.
+import { spawn } from "node:child_process";
+import { appendFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { createInterface } from "node:readline";
+import { startApp } from "../../server/src/app/start-app.mts";
+import { loadRun } from "../../server/bin/load.mts";
+import { createNestHost } from "../src/nest-host.mts";
+
+const [, , role] = process.argv;
+
+if (role === "child") {
+  const env = {
+    API_TOKEN: "a-test-token-of-20-chars-or-more",
+    DATA_DIR: process.env["P15_DIR"] as string,
+    READINESS_GRACE_MS: "0",
+    LOG_LEVEL: "warn", // the request rows are info: this run measures the app, not the sink
+  };
+  const host = createNestHost(env);
+  const app = await startApp(env, {
+    port: 0, diag: false, signals: true,
+    createServer: host.createServer,
+    sink: (line) => void process.stdout.write(`${line}\n`),
+    extraSteps: [{ name: "nest", run: () => host.close() }],
+  });
+  host.attach(app.health);
+  process.stdout.write(`READY ${app.port}\n`);
+} else {
+  const data = mkdtempSync(path.join(tmpdir(), "p15-data-"));
+  const prof = mkdtempSync(path.join(tmpdir(), "p15-prof-"));
+  try {
+    const child = spawn(process.execPath,
+      ["--cpu-prof", `--cpu-prof-dir=${prof}`, process.argv[1] as string, "child"],
+      { stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, P15_DIR: data } });
+    const ended = new Promise<string>((resolve) =>
+      child.on("exit", (code, signal) => resolve(`exit code=${code} signal=${signal}`)));
+    const rl = createInterface({ input: child.stdout as NodeJS.ReadableStream });
+    const closed = new Promise<void>((resolve) => rl.once("close", () => resolve()));
+    const port = await new Promise<number>((resolve) => {
+      rl.on("line", (line) => { if (line.startsWith("READY ")) resolve(Number(line.slice(6))); });
+    });
+    const url = `http://127.0.0.1:${port}/health`;
+    await loadRun(url, { requests: 300, concurrency: 16 }); // warm-up
+    const report = await loadRun(url, { requests: 5000, concurrency: 16 });
+    console.log(`load: ${report.requests} requests, ${report.failed} failed`);
+    child.kill("SIGTERM");
+    console.log(await ended);
+    await closed;
+    const file = readdirSync(prof).find((f) => f.endsWith(".cpuprofile"));
+    console.log(`profile written at exit: ${file !== undefined}`);
+    const profile = JSON.parse(readFileSync(path.join(prof, file as string), "utf8")) as {
+      nodes: { id: number; callFrame: { url: string; functionName: string } }[]; samples: number[]; timeDeltas: number[];
+    };
+    const byId = new Map(profile.nodes.map((n) => [n.id, n] as const));
+    const bucket = (url: string): string => {
+      const m = /node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(url);
+      if (m !== null) return m[1] as string;
+      if (url.startsWith("node:")) return "node internals";
+      if (url.includes("/dist/server/")) return "server (Part 04 code)";
+      if (url.includes("/api-nest/dist/")) return "api-nest (this chapter's app)";
+      if (url === "") return "(native code and the collector)";
+      return "other";
+    };
+    const total = new Map<string, number>();
+    profile.samples.forEach((id, i) => {
+      const frame = byId.get(id)?.callFrame;
+      if (frame?.functionName === "(idle)" || frame?.functionName === "(root)") return; // not CPU
+      const b = bucket(frame?.url ?? "");
+      total.set(b, (total.get(b) ?? 0) + (profile.timeDeltas[i] ?? 0));
+    });
+    const ranked = [...total.entries()].sort((a, b) => b[1] - a[1]);
+    const sum = ranked.reduce((s, [, t]) => s + t, 0);
+    const wanted = ["express", "@nestjs/core", "api-nest (this chapter's app)", "server (Part 04 code)"];
+    console.log(`packages seen in the profile: ${wanted.filter((b) => total.has(b)).join(", ")}`);
+    const samples = process.env["SAMPLES"];
+    if (samples !== undefined) {
+      appendFileSync(samples, `profile shares %: ${ranked.slice(0, 8)
+        .map(([b, t]) => `${b} ${Math.round((t / sum) * 100)}`).join(", ")}\n`);
+    }
+  } finally {
+    rmSync(data, { recursive: true, force: true });
+    rmSync(prof, { recursive: true, force: true });
+  }
+}

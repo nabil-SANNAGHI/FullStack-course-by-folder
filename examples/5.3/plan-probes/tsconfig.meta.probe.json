@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "experimentalDecorators": false },
+  "include": ["src/p01-greeting.service.mts"], "exclude": []
+}

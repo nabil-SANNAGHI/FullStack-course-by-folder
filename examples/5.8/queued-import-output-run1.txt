@@ -1,0 +1,6 @@
+$ node scripts/run-nest-example.mjs examples/5.8/queued-import.mts
+POST 1: 202 {"id":"feed-7","state":"waiting"} saved: 0
+POST 2: 202 {"id":"feed-7","state":"active"} saved: 0
+GET /imports/feed-7: 200 {"state":"completed","result":"imported 3"}
+saved: PO-1,PO-2,PO-3
+events: accepted feed-7, ran feed-7, accepted feed-7

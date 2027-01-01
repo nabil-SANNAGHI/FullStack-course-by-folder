@@ -1,0 +1,155 @@
+$ bash examples/5.7/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/5.7/exercises/ex-delete/check-delete.mjs
+FAIL fake: delete answers true for a stored order, false for the rest
+FAIL fake: a deleted order is gone from get, list and the export
+FAIL fake: other orders keep their positions, new ones come last
+FAIL fake: an update after a delete keeps the order's place
+FAIL fake: an order stored again after a delete goes last
+FAIL fake: a tenant deletes only its own order of that ref
+ok   fake: an id that starts with another's deletes nothing
+FAIL sql: delete answers true for a stored order, false for the rest
+FAIL sql: a deleted order is gone from get, list and the export
+FAIL sql: other orders keep their positions, new ones come last
+FAIL sql: an update after a delete keeps the order's place
+FAIL sql: an order stored again after a delete goes last
+FAIL sql: a tenant deletes only its own order of that ref
+ok   sql: an id that starts with another's deletes nothing
+FAIL sql: the order's lines are deleted with it
+FAIL sql: a failure inside delete leaves the order and its lines
+FAIL: ex-delete: add delete(ref) to the fake and the SQL adapter
+exit 1
+$ node examples/5.7/exercises/ex-latency/check-latency.mjs
+✔ fake with latency: an order is stored and read back equal
+✔ fake with latency: an update replaces the order and keeps its place
+✔ fake with latency: list pages by position and says when more remain
+✔ fake with latency: the same ref in two tenants is two orders
+✔ fake with latency: list and export hold only my orders, and are not empty
+✔ fake with latency: a tenant id that starts with another's is another tenant
+✔ fake with latency: putAll stores all of its orders, or none
+✔ fake with latency: the export has one JSON line per order, the last line wins
+✔ fake with latency: outside a tenant every call fails closed
+✖ each call waits at least the latency
+✔ the wrapper returns before the wait ends; the waits do not stack
+✔ every argument reaches the wrapped adapter once, in the order called
+✔ a rejection of the wrapped adapter reaches the caller
+ℹ tests 13
+ℹ pass 12
+ℹ fail 1
+FAIL: ex-latency: make every call wait, and keep the contract
+exit 1
+$ node examples/5.7/exercises/ex-currency/check-currency.mjs
+ok   three capital letters are stored
+FAIL two, four or no letters are refused
+FAIL a digit, a lowercase letter or a space in the code is refused
+FAIL a missing currency (NULL) is refused too
+FAIL the refusal is INVALID_INPUT with fixed text, no engine text
+FAIL the driver's error is kept as the cause (CHECK, code 275)
+FAIL a failure that is not a rule is not mapped to INVALID_INPUT
+ok   the rest of your schema is the adapter's: columns, keys, STRICT
+ok   the ref rule holds at the table: 1 to 64 characters
+ok   the adapter still works on your tables; its other rule holds
+FAIL: ex-currency: add the CHECK to SCHEMA and map the engine's error in insertHead
+exit 1
+$ node examples/5.7/exercises/ex-tenant-test/check-tenant-test.mjs
+ok   the correct adapter passes
+FAIL leakyGet is caught
+FAIL leakyList is caught
+FAIL leakyExport is caught
+FAIL prefixList is caught
+FAIL a second run of the test gives the same answers
+FAIL: ex-tenant-test: write isolated(make): true for correct, false for each leak
+exit 1
+$ node examples/5.7/exercises/ex-after-commit/check-after-commit.mjs
+FAIL a good request stores two orders and sends one event, after the commit
+FAIL a refused second order: 400, nothing stored, no event
+FAIL a refusal does not stop the next good request from sending its event
+FAIL two good requests send two events
+FAIL: ex-after-commit: send the event with afterCommit, not inside the handler
+exit 1
+$ node examples/5.7/exercises/ex-break/check-break.mjs
+ok   the live UnitRepository passes all five tests
+FAIL the broken repository makes at least one test fail
+FAIL exactly one test fails; the other four still pass
+FAIL the one that fails is the late write
+the test that dies: none
+FAIL: ex-break: change the copy so that only the late-write test fails
+exit 1
+=== solutions
+$ node examples/5.7/exercises/ex-delete/check-delete.mjs
+ok   fake: delete answers true for a stored order, false for the rest
+ok   fake: a deleted order is gone from get, list and the export
+ok   fake: other orders keep their positions, new ones come last
+ok   fake: an update after a delete keeps the order's place
+ok   fake: an order stored again after a delete goes last
+ok   fake: a tenant deletes only its own order of that ref
+ok   fake: an id that starts with another's deletes nothing
+ok   sql: delete answers true for a stored order, false for the rest
+ok   sql: a deleted order is gone from get, list and the export
+ok   sql: other orders keep their positions, new ones come last
+ok   sql: an update after a delete keeps the order's place
+ok   sql: an order stored again after a delete goes last
+ok   sql: a tenant deletes only its own order of that ref
+ok   sql: an id that starts with another's deletes nothing
+ok   sql: the order's lines are deleted with it
+ok   sql: a failure inside delete leaves the order and its lines
+PASS: delete works on the fake and the SQL adapter, tenants apart
+exit 0
+$ node examples/5.7/exercises/ex-latency/check-latency.mjs
+✔ fake with latency: an order is stored and read back equal
+✔ fake with latency: an update replaces the order and keeps its place
+✔ fake with latency: list pages by position and says when more remain
+✔ fake with latency: the same ref in two tenants is two orders
+✔ fake with latency: list and export hold only my orders, and are not empty
+✔ fake with latency: a tenant id that starts with another's is another tenant
+✔ fake with latency: putAll stores all of its orders, or none
+✔ fake with latency: the export has one JSON line per order, the last line wins
+✔ fake with latency: outside a tenant every call fails closed
+✔ each call waits at least the latency
+✔ the wrapper returns before the wait ends; the waits do not stack
+✔ every argument reaches the wrapped adapter once, in the order called
+✔ a rejection of the wrapped adapter reaches the caller
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+PASS: the wrapped fake passes the contract suite and every call waits
+exit 0
+$ node examples/5.7/exercises/ex-currency/check-currency.mjs
+ok   three capital letters are stored
+ok   two, four or no letters are refused
+ok   a digit, a lowercase letter or a space in the code is refused
+ok   a missing currency (NULL) is refused too
+ok   the refusal is INVALID_INPUT with fixed text, no engine text
+ok   the driver's error is kept as the cause (CHECK, code 275)
+ok   a failure that is not a rule is not mapped to INVALID_INPUT
+ok   the rest of your schema is the adapter's: columns, keys, STRICT
+ok   the ref rule holds at the table: 1 to 64 characters
+ok   the adapter still works on your tables; its other rule holds
+PASS: a bad currency stops at the table and arrives as INVALID_INPUT
+exit 0
+$ node examples/5.7/exercises/ex-tenant-test/check-tenant-test.mjs
+ok   the correct adapter passes
+ok   leakyGet is caught
+ok   leakyList is caught
+ok   leakyExport is caught
+ok   prefixList is caught
+ok   a second run of the test gives the same answers
+PASS: one test passes the correct adapter and kills all four leaks (4)
+exit 0
+$ node examples/5.7/exercises/ex-after-commit/check-after-commit.mjs
+ok   a good request stores two orders and sends one event, after the commit
+ok   a refused second order: 400, nothing stored, no event
+ok   a refusal does not stop the next good request from sending its event
+ok   two good requests send two events
+PASS: the event leaves after the commit, once per unit, and never for a failed one
+exit 0
+$ node examples/5.7/exercises/ex-break/check-break.mjs
+ok   the live UnitRepository passes all five tests
+ok   the broken repository makes at least one test fail
+ok   exactly one test fails; the other four still pass
+ok   the one that fails is the late write
+the test that dies: a write after the unit ended is refused
+PASS: the dropped check fails one test only (a write after the unit ended is refused)
+exit 0
+children left alive: 0

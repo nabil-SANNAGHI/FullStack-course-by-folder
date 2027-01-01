@@ -1,0 +1,215 @@
+g1	killed	own tests	api-nest/Dockerfile	6	instruction deleted	ARG NODE_VERSION=26.14.0	
+g10	survived	other tests	api-nest/Dockerfile	11	instruction deleted	WORKDIR /app	
+g100	killed	own tests	package.json	64	range loosened	"@nestjs/terminus": "12.2.1"	"@nestjs/terminus": "^12.2.1"
+g101	killed	own tests	package.json	64	version changed	"@nestjs/terminus": "12.2.1"	"@nestjs/terminus": "12.2.2"
+g102	killed	own tests	package.json	66	dependency deleted	"express": "5.3.0"	(deleted)
+g103	killed	own tests	package.json	66	dependency moved	dependencies: "express"	devDependencies: "express"
+g104	killed	own tests	package.json	66	range loosened	"express": "5.3.0"	"express": "^5.3.0"
+g105	killed	own tests	package.json	66	version changed	"express": "5.3.0"	"express": "5.3.1"
+g106	killed	own tests	package.json	70	dependency deleted	"rxjs": "7.8.2"	(deleted)
+g107	killed	own tests	package.json	70	dependency moved	dependencies: "rxjs"	devDependencies: "rxjs"
+g108	killed	own tests	package.json	70	range loosened	"rxjs": "7.8.2"	"rxjs": "^7.8.2"
+g109	killed	own tests	package.json	70	version changed	"rxjs": "7.8.2"	"rxjs": "7.8.3"
+g11	survived	other tests	api-nest/Dockerfile	12	instruction deleted	COPY package.json package-lock.json ./	
+g110	killed	own tests	package.json	71	dependency deleted	"zod": "4.6.7"	(deleted)
+g111	killed	own tests	package.json	71	dependency moved	dependencies: "zod"	devDependencies: "zod"
+g112	killed	own tests	package.json	71	range loosened	"zod": "4.6.7"	"zod": "^4.6.7"
+g113	killed	own tests	package.json	71	version changed	"zod": "4.6.7"	"zod": "4.6.8"
+g114	killed	own tests	package.json	40	dependency deleted	"@nestjs/platform-fastify": "12.8.0"	(deleted)
+g115	killed	own tests	package.json	40	dependency moved	devDependencies: "@nestjs/platform-fastify"	dependencies: "@nestjs/platform-fastify"
+g116	killed	own tests	package.json	40	range loosened	"@nestjs/platform-fastify": "12.8.0"	"@nestjs/platform-fastify": "^12.8.0"
+g117	killed	own tests	package.json	40	version changed	"@nestjs/platform-fastify": "12.8.0"	"@nestjs/platform-fastify": "12.8.1"
+g118	killed	own tests	package.json	41	dependency deleted	"@nestjs/testing": "12.8.0"	(deleted)
+g119	killed	own tests	package.json	41	dependency moved	devDependencies: "@nestjs/testing"	dependencies: "@nestjs/testing"
+g12	survived	other tests	api-nest/Dockerfile	13	instruction deleted	RUN npm ci --ignore-scripts	
+g120	killed	own tests	package.json	41	range loosened	"@nestjs/testing": "12.8.0"	"@nestjs/testing": "^12.8.0"
+g121	killed	own tests	package.json	41	version changed	"@nestjs/testing": "12.8.0"	"@nestjs/testing": "12.8.1"
+g122	killed	own tests	package.json	51	dependency deleted	"fastify": "5.12.10"	(deleted)
+g123	killed	own tests	package.json	51	dependency moved	devDependencies: "fastify"	dependencies: "fastify"
+g124	killed	own tests	package.json	51	range loosened	"fastify": "5.12.10"	"fastify": "^5.12.10"
+g125	killed	own tests	package.json	51	version changed	"fastify": "5.12.10"	"fastify": "5.12.11"
+g126	killed	own tests	package.json	53	dependency deleted	"typescript": "6.0.3"	(deleted)
+g127	killed	own tests	package.json	53	dependency moved	devDependencies: "typescript"	dependencies: "typescript"
+g128	killed	own tests	package.json	53	range loosened	"typescript": "6.0.3"	"typescript": "^6.0.3"
+g129	killed	own tests	package.json	53	version changed	"typescript": "6.0.3"	"typescript": "6.0.4"
+g13	survived	other tests	api-nest/Dockerfile	13	flag removed	 --ignore-scripts	
+g130	killed	own tests	package-lock.json	11	dependency deleted	"@nestjs/common": "12.8.0"	(deleted)
+g131	killed	own tests	package-lock.json	11	dependency moved	dependencies: "@nestjs/common"	devDependencies: "@nestjs/common"
+g132	killed	own tests	package-lock.json	11	range loosened	"@nestjs/common": "12.8.0"	"@nestjs/common": "^12.8.0"
+g133	killed	own tests	package-lock.json	11	version changed	"@nestjs/common": "12.8.0"	"@nestjs/common": "12.8.1"
+g134	killed	own tests	package-lock.json	12	dependency deleted	"@nestjs/config": "12.1.2"	(deleted)
+g135	killed	own tests	package-lock.json	12	dependency moved	dependencies: "@nestjs/config"	devDependencies: "@nestjs/config"
+g136	killed	own tests	package-lock.json	12	range loosened	"@nestjs/config": "12.1.2"	"@nestjs/config": "^12.1.2"
+g137	killed	own tests	package-lock.json	12	version changed	"@nestjs/config": "12.1.2"	"@nestjs/config": "12.1.3"
+g138	killed	own tests	package-lock.json	13	dependency deleted	"@nestjs/core": "12.8.0"	(deleted)
+g139	killed	own tests	package-lock.json	13	dependency moved	dependencies: "@nestjs/core"	devDependencies: "@nestjs/core"
+g14	survived	other tests	api-nest/Dockerfile	14	instruction deleted	COPY tsconfig.json ./	
+g140	killed	own tests	package-lock.json	13	range loosened	"@nestjs/core": "12.8.0"	"@nestjs/core": "^12.8.0"
+g141	killed	own tests	package-lock.json	13	version changed	"@nestjs/core": "12.8.0"	"@nestjs/core": "12.8.1"
+g142	killed	own tests	package-lock.json	14	dependency deleted	"@nestjs/event-emitter": "12.0.4"	(deleted)
+g143	killed	own tests	package-lock.json	14	dependency moved	dependencies: "@nestjs/event-emitter"	devDependencies: "@nestjs/event-emitter"
+g144	killed	own tests	package-lock.json	14	range loosened	"@nestjs/event-emitter": "12.0.4"	"@nestjs/event-emitter": "^12.0.4"
+g145	killed	own tests	package-lock.json	14	version changed	"@nestjs/event-emitter": "12.0.4"	"@nestjs/event-emitter": "12.0.5"
+g146	killed	own tests	package-lock.json	15	dependency deleted	"@nestjs/microservices": "12.8.0"	(deleted)
+g147	killed	own tests	package-lock.json	15	dependency moved	dependencies: "@nestjs/microservices"	devDependencies: "@nestjs/microservices"
+g148	killed	own tests	package-lock.json	15	range loosened	"@nestjs/microservices": "12.8.0"	"@nestjs/microservices": "^12.8.0"
+g149	killed	own tests	package-lock.json	15	version changed	"@nestjs/microservices": "12.8.0"	"@nestjs/microservices": "12.8.1"
+g15	survived	other tests	api-nest/Dockerfile	15	instruction deleted	COPY src ./src	
+g150	killed	own tests	package-lock.json	16	dependency deleted	"@nestjs/platform-express": "12.8.0"	(deleted)
+g151	killed	own tests	package-lock.json	16	dependency moved	dependencies: "@nestjs/platform-express"	devDependencies: "@nestjs/platform-express"
+g152	killed	own tests	package-lock.json	16	range loosened	"@nestjs/platform-express": "12.8.0"	"@nestjs/platform-express": "^12.8.0"
+g153	killed	own tests	package-lock.json	16	version changed	"@nestjs/platform-express": "12.8.0"	"@nestjs/platform-express": "12.8.1"
+g154	killed	own tests	package-lock.json	17	dependency deleted	"@nestjs/schedule": "12.0.5"	(deleted)
+g155	killed	own tests	package-lock.json	17	dependency moved	dependencies: "@nestjs/schedule"	devDependencies: "@nestjs/schedule"
+g156	killed	own tests	package-lock.json	17	range loosened	"@nestjs/schedule": "12.0.5"	"@nestjs/schedule": "^12.0.5"
+g157	killed	own tests	package-lock.json	17	version changed	"@nestjs/schedule": "12.0.5"	"@nestjs/schedule": "12.0.6"
+g158	killed	own tests	package-lock.json	18	dependency deleted	"@nestjs/terminus": "12.2.1"	(deleted)
+g159	killed	own tests	package-lock.json	18	dependency moved	dependencies: "@nestjs/terminus"	devDependencies: "@nestjs/terminus"
+g16	survived	other tests	api-nest/Dockerfile	16	instruction deleted	COPY server ./server	
+g160	killed	own tests	package-lock.json	18	range loosened	"@nestjs/terminus": "12.2.1"	"@nestjs/terminus": "^12.2.1"
+g161	killed	own tests	package-lock.json	18	version changed	"@nestjs/terminus": "12.2.1"	"@nestjs/terminus": "12.2.2"
+g162	killed	own tests	package-lock.json	20	dependency deleted	"express": "5.3.0"	(deleted)
+g163	killed	own tests	package-lock.json	20	dependency moved	dependencies: "express"	devDependencies: "express"
+g164	killed	own tests	package-lock.json	20	range loosened	"express": "5.3.0"	"express": "^5.3.0"
+g165	killed	own tests	package-lock.json	20	version changed	"express": "5.3.0"	"express": "5.3.1"
+g166	killed	own tests	package-lock.json	24	dependency deleted	"rxjs": "7.8.2"	(deleted)
+g167	killed	own tests	package-lock.json	24	dependency moved	dependencies: "rxjs"	devDependencies: "rxjs"
+g168	killed	own tests	package-lock.json	24	range loosened	"rxjs": "7.8.2"	"rxjs": "^7.8.2"
+g169	killed	own tests	package-lock.json	24	version changed	"rxjs": "7.8.2"	"rxjs": "7.8.3"
+g17	survived	other tests	api-nest/Dockerfile	17	instruction deleted	COPY api-express ./api-express	
+g170	killed	own tests	package-lock.json	25	dependency deleted	"zod": "4.6.7"	(deleted)
+g171	killed	own tests	package-lock.json	25	dependency moved	dependencies: "zod"	devDependencies: "zod"
+g172	killed	own tests	package-lock.json	25	range loosened	"zod": "4.6.7"	"zod": "^4.6.7"
+g173	killed	own tests	package-lock.json	25	version changed	"zod": "4.6.7"	"zod": "4.6.8"
+g174	killed	own tests	package-lock.json	33	dependency deleted	"@nestjs/platform-fastify": "12.8.0"	(deleted)
+g175	killed	own tests	package-lock.json	33	dependency moved	devDependencies: "@nestjs/platform-fastify"	dependencies: "@nestjs/platform-fastify"
+g176	killed	own tests	package-lock.json	33	range loosened	"@nestjs/platform-fastify": "12.8.0"	"@nestjs/platform-fastify": "^12.8.0"
+g177	killed	own tests	package-lock.json	33	version changed	"@nestjs/platform-fastify": "12.8.0"	"@nestjs/platform-fastify": "12.8.1"
+g178	killed	own tests	package-lock.json	34	dependency deleted	"@nestjs/testing": "12.8.0"	(deleted)
+g179	killed	own tests	package-lock.json	34	dependency moved	devDependencies: "@nestjs/testing"	dependencies: "@nestjs/testing"
+g18	survived	other tests	api-nest/Dockerfile	18	instruction deleted	COPY api-nest ./api-nest	
+g180	killed	own tests	package-lock.json	34	range loosened	"@nestjs/testing": "12.8.0"	"@nestjs/testing": "^12.8.0"
+g181	killed	own tests	package-lock.json	34	version changed	"@nestjs/testing": "12.8.0"	"@nestjs/testing": "12.8.1"
+g182	killed	own tests	package-lock.json	44	dependency deleted	"fastify": "5.12.10"	(deleted)
+g183	killed	own tests	package-lock.json	44	dependency moved	devDependencies: "fastify"	dependencies: "fastify"
+g184	killed	own tests	package-lock.json	44	range loosened	"fastify": "5.12.10"	"fastify": "^5.12.10"
+g185	killed	own tests	package-lock.json	44	version changed	"fastify": "5.12.10"	"fastify": "5.12.11"
+g186	killed	own tests	package-lock.json	46	dependency deleted	"typescript": "6.0.3"	(deleted)
+g187	killed	own tests	package-lock.json	46	dependency moved	devDependencies: "typescript"	dependencies: "typescript"
+g188	killed	own tests	package-lock.json	46	range loosened	"typescript": "6.0.3"	"typescript": "^6.0.3"
+g189	killed	own tests	package-lock.json	46	version changed	"typescript": "6.0.3"	"typescript": "6.0.4"
+g19	survived	other tests	api-nest/Dockerfile	19	instruction deleted	RUN npm run build:nest	
+g2	killed	own tests	api-nest/Dockerfile	6	node version changed	6.14.0	26.14.1
+g20	killed	own tests	api-nest/Dockerfile	21	instruction deleted	FROM ${BASE_IMAGE} AS deps	
+g21	killed	own tests	api-nest/Dockerfile	21	stage alias renamed	deps	depsx
+g22	killed	own tests	api-nest/Dockerfile	21	base image floating	${BASE_IMAGE}	node:latest
+g23	survived	other tests	api-nest/Dockerfile	22	instruction deleted	WORKDIR /app	
+g24	survived	other tests	api-nest/Dockerfile	23	instruction deleted	COPY package.json package-lock.json ./	
+g25	killed	own tests	api-nest/Dockerfile	24	instruction deleted	RUN npm ci --omit=dev --ignore-scripts	
+g26	killed	own tests	api-nest/Dockerfile	24	flag removed	 --omit=dev	
+g27	killed	own tests	api-nest/Dockerfile	24	flag removed	 --ignore-scripts	
+g28	killed	own tests	api-nest/Dockerfile	26	instruction deleted	FROM ${BASE_IMAGE} AS runner	
+g29	killed	own tests	api-nest/Dockerfile	26	stage alias renamed	runner	runnerx
+g3	killed	own tests	api-nest/Dockerfile	7	instruction deleted	ARG DIGEST=sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c	
+g30	killed	own tests	api-nest/Dockerfile	26	base image floating	${BASE_IMAGE}	node:latest
+g31	survived	other tests	api-nest/Dockerfile	27	instruction deleted	WORKDIR /app	
+g32	killed	own tests	api-nest/Dockerfile	28	instruction deleted	ENV DATA_DIR=/data PORT=3000 HOST=0.0.0.0	
+g33	killed	own tests	api-nest/Dockerfile	28	number changed	3000	3001
+g34	killed	own tests	api-nest/Dockerfile	28	environment value changed	/data	/datax
+g35	killed	own tests	api-nest/Dockerfile	28	environment value changed	3000	3000x
+g36	killed	own tests	api-nest/Dockerfile	28	environment value changed	0.0.0.0	0.0.0.0x
+g37	killed	own tests	api-nest/Dockerfile	29	instruction deleted	COPY --from=deps /app/node_modules ./node_modules	
+g38	killed	own tests	api-nest/Dockerfile	29	flag removed	 --from=deps	
+g39	killed	own tests	api-nest/Dockerfile	29	stage reference renamed	deps	depsx
+g4	killed	own tests	api-nest/Dockerfile	7	digest changed	c	0
+g40	survived	other tests	api-nest/Dockerfile	30	instruction deleted	COPY package.json ./	
+g41	survived	other tests	api-nest/Dockerfile	31	instruction deleted	COPY src ./src	
+g42	killed	own tests	api-nest/Dockerfile	32	instruction deleted	COPY --from=build /app/api-nest/dist ./api-nest/dist	
+g43	killed	own tests	api-nest/Dockerfile	32	flag removed	 --from=build	
+g44	killed	own tests	api-nest/Dockerfile	32	stage reference renamed	build	buildx
+g45	survived	other tests	api-nest/Dockerfile	33	instruction deleted	RUN mkdir /data && chown node:node /data	
+g46	killed	own tests	api-nest/Dockerfile	34	instruction deleted	USER node	
+g47	killed	own tests	api-nest/Dockerfile	34	user changed	node	root
+g48	killed	own tests	api-nest/Dockerfile	35	instruction deleted	EXPOSE 3000	
+g49	killed	own tests	api-nest/Dockerfile	35	number changed	3000	3001
+g5	killed	own tests	api-nest/Dockerfile	8	instruction deleted	ARG BASE_IMAGE=node:${NODE_VERSION}-bookworm-slim@${DIGEST}	
+g50	killed	own tests	api-nest/Dockerfile	36	instruction deleted	HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \   CMD ["node", "-e", \   "fetch(`http://127.0.0.1:${process.env.PORT}/livez`).then(r=>process.exit(+!r.ok))"]	
+g51	survived	other tests	api-nest/Dockerfile	36	flag removed	 --interval=10s	
+g52	survived	other tests	api-nest/Dockerfile	36	flag removed	 --timeout=3s	
+g53	survived	other tests	api-nest/Dockerfile	36	flag removed	 --start-period=5s	
+g54	survived	other tests	api-nest/Dockerfile	36	flag removed	 --retries=3	
+g55	survived	other tests	api-nest/Dockerfile	36	number changed	10	11
+g56	survived	other tests	api-nest/Dockerfile	36	number changed	3	4
+g57	survived	other tests	api-nest/Dockerfile	36	number changed	5	6
+g58	survived	other tests	api-nest/Dockerfile	36	number changed	3	4
+g59	killed	own tests	api-nest/Dockerfile	39	instruction deleted	CMD ["node", "--max-old-space-size-percentage=75", \   "api-nest/dist/api-nest/bin/serve-nest.mjs"]	
+g6	killed	own tests	api-nest/Dockerfile	8	base image floating	@${DIGEST}	
+g60	killed	own tests	api-nest/Dockerfile	39	number changed	75	76
+g61	killed	own tests	api-nest/Dockerfile.dockerignore	3	entry deleted	node_modules	
+g62	killed	own tests	api-nest/Dockerfile.dockerignore	4	entry deleted	web	
+g63	killed	own tests	api-nest/Dockerfile.dockerignore	5	entry deleted	web-next	
+g64	survived	other tests	api-nest/Dockerfile.dockerignore	6	entry deleted	dist	
+g65	killed	own tests	api-nest/Dockerfile.dockerignore	7	entry deleted	.git	
+g66	killed	own tests	api-nest/Dockerfile.dockerignore	8	entry deleted	.env*	
+g67	survived	other tests	api-nest/Dockerfile.dockerignore	9	entry deleted	.dev-orders	
+g68	survived	other tests	api-nest/Dockerfile.dockerignore	10	entry deleted	**/*.test.mts	
+g69	killed	own tests	api-nest/Dockerfile.dockerignore	11	entry deleted	**/test	
+g7	killed	own tests	api-nest/Dockerfile	10	instruction deleted	FROM ${BASE_IMAGE} AS build	
+g70	killed	own tests	package.json	57	dependency deleted	"@nestjs/common": "12.8.0"	(deleted)
+g71	killed	own tests	package.json	57	dependency moved	dependencies: "@nestjs/common"	devDependencies: "@nestjs/common"
+g72	killed	own tests	package.json	57	range loosened	"@nestjs/common": "12.8.0"	"@nestjs/common": "^12.8.0"
+g73	killed	own tests	package.json	57	version changed	"@nestjs/common": "12.8.0"	"@nestjs/common": "12.8.1"
+g74	killed	own tests	package.json	58	dependency deleted	"@nestjs/config": "12.1.2"	(deleted)
+g75	killed	own tests	package.json	58	dependency moved	dependencies: "@nestjs/config"	devDependencies: "@nestjs/config"
+g76	killed	own tests	package.json	58	range loosened	"@nestjs/config": "12.1.2"	"@nestjs/config": "^12.1.2"
+g77	killed	own tests	package.json	58	version changed	"@nestjs/config": "12.1.2"	"@nestjs/config": "12.1.3"
+g78	killed	own tests	package.json	59	dependency deleted	"@nestjs/core": "12.8.0"	(deleted)
+g79	killed	own tests	package.json	59	dependency moved	dependencies: "@nestjs/core"	devDependencies: "@nestjs/core"
+g8	killed	own tests	api-nest/Dockerfile	10	stage alias renamed	build	buildx
+g80	killed	own tests	package.json	59	range loosened	"@nestjs/core": "12.8.0"	"@nestjs/core": "^12.8.0"
+g81	killed	own tests	package.json	59	version changed	"@nestjs/core": "12.8.0"	"@nestjs/core": "12.8.1"
+g82	killed	own tests	package.json	60	dependency deleted	"@nestjs/event-emitter": "12.0.4"	(deleted)
+g83	killed	own tests	package.json	60	dependency moved	dependencies: "@nestjs/event-emitter"	devDependencies: "@nestjs/event-emitter"
+g84	killed	own tests	package.json	60	range loosened	"@nestjs/event-emitter": "12.0.4"	"@nestjs/event-emitter": "^12.0.4"
+g85	killed	own tests	package.json	60	version changed	"@nestjs/event-emitter": "12.0.4"	"@nestjs/event-emitter": "12.0.5"
+g86	killed	own tests	package.json	61	dependency deleted	"@nestjs/microservices": "12.8.0"	(deleted)
+g87	killed	own tests	package.json	61	dependency moved	dependencies: "@nestjs/microservices"	devDependencies: "@nestjs/microservices"
+g88	killed	own tests	package.json	61	range loosened	"@nestjs/microservices": "12.8.0"	"@nestjs/microservices": "^12.8.0"
+g89	killed	own tests	package.json	61	version changed	"@nestjs/microservices": "12.8.0"	"@nestjs/microservices": "12.8.1"
+g9	killed	own tests	api-nest/Dockerfile	10	base image floating	${BASE_IMAGE}	node:latest
+g90	killed	own tests	package.json	62	dependency deleted	"@nestjs/platform-express": "12.8.0"	(deleted)
+g91	killed	own tests	package.json	62	dependency moved	dependencies: "@nestjs/platform-express"	devDependencies: "@nestjs/platform-express"
+g92	killed	own tests	package.json	62	range loosened	"@nestjs/platform-express": "12.8.0"	"@nestjs/platform-express": "^12.8.0"
+g93	killed	own tests	package.json	62	version changed	"@nestjs/platform-express": "12.8.0"	"@nestjs/platform-express": "12.8.1"
+g94	killed	own tests	package.json	63	dependency deleted	"@nestjs/schedule": "12.0.5"	(deleted)
+g95	killed	own tests	package.json	63	dependency moved	dependencies: "@nestjs/schedule"	devDependencies: "@nestjs/schedule"
+g96	killed	own tests	package.json	63	range loosened	"@nestjs/schedule": "12.0.5"	"@nestjs/schedule": "^12.0.5"
+g97	killed	own tests	package.json	63	version changed	"@nestjs/schedule": "12.0.5"	"@nestjs/schedule": "12.0.6"
+g98	killed	own tests	package.json	64	dependency deleted	"@nestjs/terminus": "12.2.1"	(deleted)
+g99	killed	own tests	package.json	64	dependency moved	dependencies: "@nestjs/terminus"	devDependencies: "@nestjs/terminus"
+m1	killed	own tests	api-nest/Dockerfile	36	probe commented out	HEALTHCHECK --interval	# HEALTHCHECK --interval
+m10	killed	own tests	package.json	53	typescript 7	"typescript": "6.0.3"	"typescript": "7.1.2"
+m11	killed	own tests	package.json	64	terminus drifts	"@nestjs/terminus": "12.2.1"	"@nestjs/terminus": "12.2.0"
+m12	killed	own tests	package.json	59	core range	"@nestjs/core": "12.8.0"	"@nestjs/core": "^12.8.0"
+m13	killed	own tests	package.json	61	microservices back in devDependencies	"@nestjs/microservices": "12.8.0",...	"@nestjs/platform-express"
+m14	survived	other tests	api-nest/src/audit/audit.handler.mts	5	source imports typescript	import { EventPattern, Payload } from "@nestjs/microservi...	import { EventPattern, Payload } from "@nestjs/microservi...
+m15	survived	other tests	api-nest/src/audit/audit.handler.mts	5	source imports a test package	import { EventPattern, Payload } from "@nestjs/microservi...	import { EventPattern, Payload } from "@nestjs/microservi...
+m16	survived	other tests	api-nest/src/audit/audit.handler.mts	5	source imports the fastify adapter	import { EventPattern, Payload } from "@nestjs/microservi...	import { EventPattern, Payload } from "@nestjs/microservi...
+m17	survived	other tests	api-nest/src/audit/audit.handler.mts	5	source imports a package the list lacks	import { EventPattern, Payload } from "@nestjs/microservi...	import { EventPattern, Payload } from "@nestjs/microservi...
+m18	killed	own tests	../course/versions.md	14	core row drifts	| NestJS (@nestjs/core) | 12.8.0 |	| NestJS (@nestjs/core) | 12.7.6 |
+m19	killed	own tests	../course/versions.md	10	typescript row drifts	| TypeScript | 6.0.3 |	| TypeScript | 6.0.2 |
+m2	killed	own tests	api-nest/Dockerfile	38	probe route	/livez`).then	/readyz`).then
+m20	killed	own tests	../course/versions.md	547	terminus rows drift	| @nestjs/terminus | 12.2.1 |	| @nestjs/terminus | 12.2.0 |
+m21	survived	other tests	../course/versions.md	547	terminus row one of two drifts	| @nestjs/terminus | 12.2.1 |	| @nestjs/terminus | 12.2.0 |
+m22	survived	other tests	server/bin/load.mts	51	failures not counted	if (!res.ok) failed++;	(deleted)
+m23	survived	other tests	server/bin/load.mts	45	one request too many	while (started < options.requests)	while (started <= options.requests)
+m24	killed	own tests	server/bin/load.mts	64	throughput zero	throughput: Math.round(options.requests / seconds)	throughput: 0
+m25	killed	own tests	server/bin/load.mts	29	percentiles unsorted	sort((a, b) => a - b)	sort((a, b) => b - a)
+m26	killed	own tests	server/bin/load.mts	55	samples dropped	times.push(performance.now() - begin);	(deleted)
+m3	survived	other tests	api-nest/Dockerfile	38	probe answer inverted	/livez`).then(r=>process.exit(+!r.ok))	/livez`).then(r=>process.exit(+r.ok))
+m4	survived	other tests	api-nest/Dockerfile	38	probe port	${process.env.PORT}/livez	${process.env.PORT}1/livez
+m5	killed	own tests	api-nest/Dockerfile	39	shell-form command	CMD ["node", "--max-old-space-size-percentage=75", \...	CMD node --max-old-space-size-percentage=75 api-nest/dist...
+m6	survived	other tests	api-nest/Dockerfile	33	data directory owner	mkdir /data && chown node:node /data	mkdir /data
+m7	survived	other tests	api-nest/Dockerfile	33	data directory	mkdir /data &&	mkdir /datax &&
+m8	killed	own tests	api-nest/Dockerfile	21	dev dependencies shipped	FROM ${BASE_IMAGE} AS deps...	FROM ${BASE_IMAGE} AS deps...
+m9	killed	own tests	api-nest/Dockerfile	33	runner builds	RUN mkdir /data	RUN npm run build:nest RUN mkdir /data

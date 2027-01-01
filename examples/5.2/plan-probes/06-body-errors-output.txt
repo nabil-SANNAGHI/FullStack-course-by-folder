@@ -1,0 +1,12 @@
+too big: 413
+bad json: 400
+strict top-level string: 400
+charset: 400
+encoding: 400
+{"name":"PayloadTooLargeError","ctor":"PayloadTooLargeError","status":413,"statusCode":413,"type":"entity.too.large","expose":true,"hasBody":false,"msg":"request entity too large"}
+{"name":"SyntaxError","ctor":"SyntaxError","status":400,"statusCode":400,"type":"entity.parse.failed","expose":true,"hasBody":true,"msg":"Expected property name or '}' in JSON at position 1 (line 1 "}
+{"name":"SyntaxError","ctor":"SyntaxError","status":400,"statusCode":400,"type":"entity.parse.failed","expose":true,"hasBody":true,"msg":"Unexpected token '\"', \"\"hi\"\" is not valid JSON"}
+{"name":"SyntaxError","ctor":"SyntaxError","status":400,"statusCode":400,"type":"entity.parse.failed","expose":true,"hasBody":true,"msg":"Unexpected token '�', \"�\" is not valid JSON"}
+{"name":"Error","ctor":"Error","status":400,"statusCode":400,"expose":true,"hasBody":false,"msg":"Decompression failed"}
+declared 1000, sent 0, with error handler: no status line within 1500 ms
+declared 1000, sent 0, default final handler: no status line within 1500 ms (default final handler)

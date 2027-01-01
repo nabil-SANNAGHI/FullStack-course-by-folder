@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.4/quiz/quiz.mts
+1 201
+2 text/html; charset=utf-8
+3 one export
+4 string
+5 201
+6 7
+7 limit 101
+8 ref,extra
+9 {"id":"u1","passwordHash":"s3"}

@@ -1,0 +1,16 @@
+$ node scripts/run-nest-example.mjs examples/5.6/tenant-provider-config.mts
+raw keys: t-acme:PO-1 t-acme:PO-2 t-globex:PO-1 t-acme:PO-3
+t-acme PO-3 body says: t-globex
+t-globex get PO-3: none
+t-acme list: [PO-1 PO-2 PO-3]
+t-globex list: [PO-1]
+eager t-acme: [] (unfinished after 200 ms)
+no tenant: no tenant resolved: fail closed
+public route: 10000
+t-acme: 10000
+t-globex: 25000
+t-other: unknown tenant t-other
+constructor: unknown tenant constructor
+dotted id: invalid configuration: tenants.acme.corp
+path id: invalid configuration: tenants.../etc
+timeout 999999: invalid configuration: tenants.t-acme.timeoutMs

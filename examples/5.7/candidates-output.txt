@@ -1,0 +1,67 @@
+$ VARIANT=cache-ref node --test --test-reporter=spec examples/5.7/candidates.test.mts
+✔ cache-ref: an order is stored and read back equal
+✔ cache-ref: an update replaces the order and keeps its place
+✔ cache-ref: list pages by position and says when more remain
+✔ cache-ref: a page that is exactly full says more: false
+✔ cache-ref: the export has one line per order, the last line wins
+✖ cache-ref: the same ref in two tenants is two orders
+✖ cache-ref: a tenant id that starts with another's is another
+✔ cache-ref: outside a tenant every call fails closed
+✔ cache-ref: putAll stores all of its orders, or none
+ℹ tests 9
+ℹ pass 7
+ℹ fail 2
+$ VARIANT=cache-tenant-ref node --test --test-reporter=spec examples/5.7/candidates.test.mts
+✔ cache-tenant-ref: an order is stored and read back equal
+✔ cache-tenant-ref: an update replaces the order and keeps its place
+✔ cache-tenant-ref: list pages by position and says when more remain
+✔ cache-tenant-ref: a page that is exactly full says more: false
+✔ cache-tenant-ref: the export has one line per order, the last line wins
+✔ cache-tenant-ref: the same ref in two tenants is two orders
+✔ cache-tenant-ref: a tenant id that starts with another's is another
+✔ cache-tenant-ref: outside a tenant every call fails closed
+✔ cache-tenant-ref: putAll stores all of its orders, or none
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+$ VARIANT=empty-list node --test --test-reporter=spec examples/5.7/candidates.test.mts
+✔ empty-list: an order is stored and read back equal
+✖ empty-list: an update replaces the order and keeps its place
+✖ empty-list: list pages by position and says when more remain
+✖ empty-list: a page that is exactly full says more: false
+✔ empty-list: the export has one line per order, the last line wins
+✖ empty-list: the same ref in two tenants is two orders
+✖ empty-list: a tenant id that starts with another's is another
+✖ empty-list: outside a tenant every call fails closed
+✖ empty-list: putAll stores all of its orders, or none
+ℹ tests 9
+ℹ pass 2
+ℹ fail 7
+$ VARIANT=sqlite node --test --test-reporter=spec examples/5.7/candidates.test.mts
+✔ sqlite: an order is stored and read back equal
+✔ sqlite: an update replaces the order and keeps its place
+✔ sqlite: list pages by position and says when more remain
+✔ sqlite: a page that is exactly full says more: false
+✔ sqlite: the export has one line per order, the last line wins
+✔ sqlite: the same ref in two tenants is two orders
+✔ sqlite: a tenant id that starts with another's is another
+✔ sqlite: outside a tenant every call fails closed
+✔ sqlite: putAll stores all of its orders, or none
+✔ sqlite: the adapter's own rule, a 65-character ref is refused
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+$ VARIANT=wide-check node --test --test-reporter=spec examples/5.7/candidates.test.mts
+✔ wide-check: an order is stored and read back equal
+✔ wide-check: an update replaces the order and keeps its place
+✔ wide-check: list pages by position and says when more remain
+✔ wide-check: a page that is exactly full says more: false
+✔ wide-check: the export has one line per order, the last line wins
+✔ wide-check: the same ref in two tenants is two orders
+✔ wide-check: a tenant id that starts with another's is another
+✔ wide-check: outside a tenant every call fails closed
+✔ wide-check: putAll stores all of its orders, or none
+✖ wide-check: the adapter's own rule, a 65-character ref is refused
+ℹ tests 10
+ℹ pass 9
+ℹ fail 1

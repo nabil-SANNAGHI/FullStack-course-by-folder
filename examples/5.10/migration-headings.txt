@@ -1,0 +1,31 @@
+# Headings of the Nest 11 to 12 migration guide (quoted by Section 5.10.9)
+# URL: https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/migration.md
+# Ref: branch master, fetched 2027-01-01 (HTTP 200); the commit id was not readable (the GitHub API is not enabled for this session).
+# sha256 of the fetched file: fa27c48f9ec8010daf77124bdf58783d05434690904c9daa8d0d040df374f641
+# Only these headings and names are quoted in the book.
+Upgrading packages
+Node.js requirements
+ESM packages
+New project defaults
+Testing stack
+Linting defaults
+Route decorator schemas
+Standard Schema serialization
+GraphQL IDE configuration
+GraphQL subscriptions transport
+NATS v3
+Fastify plugins
+Lifecycle hook ordering
+`@Optional()` is no longer inherited by a redeclared constructor
+class-validator and class-transformer
+Config module
+Terminus module
+Webpack deprecation in CLI workflows
+New CLI commands and flags
+Route conflict diagnostics
+Machine-readable error codes
+Structured logging params
+Native observability support
+Other notable release changes
+Switching your project to ESM
+Moving your own code to ESM

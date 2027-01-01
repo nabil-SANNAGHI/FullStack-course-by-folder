@@ -1,0 +1,32 @@
+$ node dist/p04-stream.mjs
+ok        -> 200 content-type=application/x-ndjson body={"a":1}
+{"a":2}
+
+default   -> 200 content-type=application/octet-stream body=x
+
+buffer    -> 200 content-type=application/octet-stream content-disposition=attachment; filename="a.txt" content-length=5 body=hello
+raw Readable -> 200 content-type=text/plain; charset=utf-8 body=x
+
+early err -> 400 content-type=text/plain; charset=utf-8 body=Bad Request
+fails: status 200 content-type application/x-ndjson
+fails: first "{\"ref\":\"PO-1\"}\n"
+fails: body error: TypeError
+health after -> 200 content-type=application/x-ndjson body={"a":1}
+{"a":2}
+
+slow: before abort destroyed = false
+slow: after abort destroyed = true
+exit 0
+$ node dist/p04b-streaming-body.mjs
+objects       -> 200 content-type=application/x-ndjson body={"n":1}
+{"n":2}
+
+strings       -> 200 content-type=text/plain; charset=utf-8 body=a
+b
+
+buffers       -> 200 content-type=application/octet-stream body=x
+y
+
+file-buffers  -> 200 content-type=application/x-ndjson body=x
+
+exit 0

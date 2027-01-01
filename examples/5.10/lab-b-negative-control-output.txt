@@ -1,0 +1,29 @@
+$ the same test, four package.json and lock files in turn (cwd is a scratch folder)
+1. the files of Lab B:
+✔ every package the app imports is a production dependency
+✔ the test-only packages stay out of the production list
+✔ the lock file records the same two lists as package.json
+ℹ pass 3
+ℹ fail 0
+2. the files of Section 5.10.11 (microservices in devDependencies):
+✖ every package the app imports is a production dependency
+✖ the test-only packages stay out of the production list
+✔ the lock file records the same two lists as package.json
+ℹ pass 1
+ℹ fail 2
+  +   '@nestjs/microservices'
+3. Lab B's files with only microservices moved back, package.json and lock:
+✖ every package the app imports is a production dependency
+✔ the test-only packages stay out of the production list
+✔ the lock file records the same two lists as package.json
+ℹ pass 2
+ℹ fail 1
+  +   '@nestjs/microservices'
+4. Lab B's package.json with the lock left behind:
+✖ every package the app imports is a production dependency
+✔ the test-only packages stay out of the production list
+✖ the lock file records the same two lists as package.json
+ℹ pass 1
+ℹ fail 2
+  +   '@nestjs/microservices'
+  +   '@nestjs/microservices': '12.8.0',

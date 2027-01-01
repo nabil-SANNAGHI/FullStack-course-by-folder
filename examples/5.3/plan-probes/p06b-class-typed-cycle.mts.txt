@@ -1,0 +1,19 @@
+// Probe 06b (expected to FAIL before Nest runs): class-typed parameters in a cycle.
+import "reflect-metadata";
+import { Injectable } from "@nestjs/common";
+
+@Injectable()
+class Orders {
+  readonly invoices: Invoices;
+  constructor(invoices: Invoices) {
+    this.invoices = invoices;
+  }
+}
+@Injectable()
+class Invoices {
+  readonly orders: Orders;
+  constructor(orders: Orders) {
+    this.orders = orders;
+  }
+}
+console.log(Orders.name, Invoices.name);

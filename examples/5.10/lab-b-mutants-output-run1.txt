@@ -1,0 +1,79 @@
+$ bash examples/5.10/probe-lab-b-mutants.sh
+scratch baseline: ℹ pass 336 ℹ fail 0  processes left: 0, folders left: 0
+generated 216: skipped 0 ()
+run 216: killed by the module's own test file 210, killed only by another test file 0,
+    hung 1, survived 5
+runs that left a process or a temporary folder behind: 0
+by class (run: killed + hung / survived):
+  base image floating 4    4 / 0
+  core range         1    1 / 0
+  core row drifts    1    1 / 0
+  data directory owner 1    1 / 0
+  data directory     1    1 / 0
+  dependency deleted 30   30 / 0
+  dependency moved   30   30 / 0
+  dev dependencies shipped 1    1 / 0
+  digest changed     1    1 / 0
+  entry deleted      9    9 / 0
+  environment value changed 3    3 / 0
+  failures not counted 1    1 / 0
+  flag removed       9    9 / 0
+  instruction deleted 29   24 / 5
+  loop never ends    1    1 / 0
+  microservices back in devDependencies 1    1 / 0
+  node version changed 1    1 / 0
+  number changed     7    7 / 0
+  one request too many 1    1 / 0
+  percentiles unsorted 1    1 / 0
+  probe answer inverted 1    1 / 0
+  probe commented out 1    1 / 0
+  probe port         1    1 / 0
+  probe route        1    1 / 0
+  range loosened     30   30 / 0
+  runner builds      1    1 / 0
+  samples dropped    1    1 / 0
+  shell-form command 1    1 / 0
+  source imports a package the list lacks 1    1 / 0
+  source imports a test package 1    1 / 0
+  source imports the fastify adapter 1    1 / 0
+  source imports typescript 1    1 / 0
+  stage alias renamed 3    3 / 0
+  stage reference renamed 2    2 / 0
+  terminus drifts    1    1 / 0
+  terminus row one of two drifts 1    1 / 0
+  terminus rows drift 1    1 / 0
+  throughput zero    1    1 / 0
+  typescript 7       1    1 / 0
+  typescript row drifts 1    1 / 0
+  user changed       1    1 / 0
+  version changed    30   30 / 0
+by file:
+  Dockerfile               69   64 / 5
+  Dockerfile.dockerignore  9    9 / 0
+  audit.handler.mts        4    4 / 0
+  load.mts                 6    6 / 0
+  package-lock.json        60   60 / 0
+  package.json             64   64 / 0
+  versions.md              4    4 / 0
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 1; 137 would mean
+    the -k kill was needed
+survivors (5), grouped by reason (count, reason, then file:line, class, change):
+  1x no lab test reads what the build stage copies, and one could; the image build
+      fails in `npm run build:nest` (tsc TS5083: no /app/tsconfig.json), confirmed by
+      probe-lab-b-survivors.sh
+    - Dockerfile:14 instruction deleted: COPY tsconfig.json ./ => (deleted)
+  3x no lab test reads what the build stage copies, and one could; the image BUILDS
+      (`tsc --noCheck` does not fail on a missing source tree) and the container exits 1
+      with ERR_MODULE_NOT_FOUND, so only a run of the image sees it
+      (probe-lab-b-survivors.sh)
+    - Dockerfile:15 instruction deleted: COPY src ./src => (deleted)
+    - Dockerfile:16 instruction deleted: COPY server ./server => (deleted)
+    - Dockerfile:17 instruction deleted: COPY api-express ./api-express => (deleted)
+  1x no lab test reads what the build stage copies, and one could; the image build
+      fails in `npm run build:nest` (tsc TS5058: no api-nest/tsconfig.build.json),
+      confirmed by probe-lab-b-survivors.sh
+    - Dockerfile:18 instruction deleted: COPY api-nest ./api-nest => (deleted)
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

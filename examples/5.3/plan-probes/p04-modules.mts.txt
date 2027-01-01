@@ -1,0 +1,90 @@
+// Probe 04: encapsulation (not exported), exports, re-export, @Global, ModuleRef.
+import "reflect-metadata";
+import { Global, Injectable, Module } from "@nestjs/common";
+import { ModuleRef, NestFactory } from "@nestjs/core";
+
+@Injectable()
+class Prices {
+  quote(): number {
+    return 42;
+  }
+}
+
+@Injectable()
+class Clock {
+  tick(): number {
+    return 1;
+  }
+}
+
+@Injectable()
+class Checkout {
+  readonly prices: Prices;
+  constructor(prices: Prices) {
+    this.prices = prices;
+  }
+}
+
+@Module({ providers: [Prices] }) // Prices is private to PricingModule
+class PricingModule {}
+@Module({ imports: [PricingModule], providers: [Checkout] })
+class HiddenApp {}
+
+@Module({ providers: [Prices], exports: [Prices] })
+class OpenPricingModule {}
+@Module({ imports: [OpenPricingModule], providers: [Checkout] })
+class ExportedApp {}
+
+@Module({ imports: [OpenPricingModule], exports: [OpenPricingModule] }) // re-export
+class ReexportModule {}
+@Module({ imports: [ReexportModule], providers: [Checkout] })
+class ReexportApp {}
+
+@Global()
+@Module({ providers: [Clock], exports: [Clock] })
+class ClockModule {}
+@Injectable()
+class Ticker {
+  readonly clock: Clock;
+  constructor(clock: Clock) {
+    this.clock = clock;
+  }
+}
+@Module({ providers: [Ticker] })
+class TickerModule {} // imports nothing
+@Module({ imports: [ClockModule, TickerModule] })
+class GlobalApp {}
+@Module({ imports: [TickerModule] }) // no ClockModule anywhere
+class NoGlobalApp {}
+
+async function boot(label: string, module: new () => unknown): Promise<void> {
+  try {
+    const app = await NestFactory.create(module, { logger: false, abortOnError: false });
+    await app.init();
+    console.log(`${label}: ok`);
+    await app.close();
+  } catch (error) {
+    console.log(`${label}: ${(error as Error).message.split("\n")[0]}`);
+  }
+}
+await boot("provider not exported", HiddenApp);
+await boot("provider exported", ExportedApp);
+await boot("exported through a re-export", ReexportApp);
+await boot("global module", GlobalApp);
+await boot("no global module", NoGlobalApp);
+
+// Lookup from outside the DI graph: get() is not bound by exports unless strict is true.
+@Module({ imports: [PricingModule] })
+class Root {}
+const app = await NestFactory.create(Root, { logger: false, abortOnError: false });
+const ref = app.get(ModuleRef);
+console.log("app.get(Prices) (default, strict false):", app.get(Prices).quote());
+console.log("ModuleRef.get(Prices) (default):", ref.get(Prices).quote());
+try {
+  app.get(Prices, { strict: true });
+} catch (error) {
+  console.log("app.get(Prices, { strict: true }):", (error as Error).message.split("\n")[0]);
+}
+console.log("app.select(PricingModule).get(Prices, { strict: true }):",
+  app.select(PricingModule).get(Prices, { strict: true }).quote());
+await app.close();

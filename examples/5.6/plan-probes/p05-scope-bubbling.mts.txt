@@ -1,0 +1,119 @@
+// P5: Scope.REQUEST: what is built per request, what bubbles, and what the scope removes.
+import { Controller, Get, Inject, Injectable, Module, Scope } from "@nestjs/common";
+import type { CanActivate, ExecutionContext, NestInterceptor, CallHandler, OnModuleInit } from "@nestjs/common";
+import { APP_GUARD, APP_INTERCEPTOR, REQUEST } from "@nestjs/core";
+import type { Request } from "express";
+import { first, hit, start } from "./h.mts";
+
+const made: Record<string, number> = {};
+const bump = (name: string): void => { made[name] = (made[name] ?? 0) + 1; };
+const reset = (): void => { for (const k of Object.keys(made)) delete made[k]; };
+const line = (): string => Object.entries(made).map(([k, v]) => `${k}=${v}`).join(" ") || "(none)";
+
+@Injectable({ scope: Scope.REQUEST })
+class Tenant {
+  readonly id: string;
+  constructor(@Inject(REQUEST) req: Request) { bump("Tenant"); this.id = String(req.headers["x-tenant-id"] ?? "none"); }
+}
+@Injectable() class Repo { readonly t: Tenant; constructor(t: Tenant) { bump("Repo"); this.t = t; } }
+@Injectable() class Service { readonly r: Repo; constructor(r: Repo) { bump("Service"); this.r = r; } }
+@Injectable() class Unrelated { constructor() { bump("Unrelated"); } }
+@Injectable() class Hooked implements OnModuleInit {
+  readonly t: Tenant; constructor(t: Tenant) { this.t = t; }
+  onModuleInit(): void { bump("Hooked.onModuleInit"); }
+}
+
+@Controller("deep") class Deep {
+  readonly s: Service; constructor(s: Service) { bump("Deep"); this.s = s; }
+  @Get() get(): string { return this.s.r.t.id; }
+}
+@Controller("plain") class Plain {
+  constructor(_u: Unrelated) { bump("Plain"); }
+  @Get() get(): string { return "plain"; }
+}
+@Controller("hooked") class HookedC { constructor(_h: Hooked) {} @Get() get(): string { return "h"; } }
+
+@Module({ controllers: [Deep, Plain], providers: [Tenant, Repo, Service, Unrelated] })
+class Basic {}
+
+console.log("== A: a request-scoped provider, a chain above it, an unrelated controller");
+{
+  const { app, url } = await start(Basic);
+  console.log(`  after boot: ${line()}`);
+  reset();
+  for (let i = 0; i < 3; i++) await hit(`${url}/deep`, "GET", undefined, { "x-tenant-id": `t${i}` });
+  console.log(`  after 3 GET /deep: ${line()}`);
+  reset();
+  for (let i = 0; i < 3; i++) await hit(`${url}/plain`);
+  console.log(`  after 3 GET /plain: ${line()}`);
+  const r = await hit(`${url}/deep`, "GET", undefined, { "x-tenant-id": "t-seen" });
+  console.log(`  GET /deep with x-tenant-id t-seen -> ${r.text}`);
+  await app.close();
+}
+
+console.log("== B: a global guard and interceptor that inject the request-scoped provider");
+{
+  @Injectable() class G implements CanActivate {
+    readonly t: Tenant; constructor(t: Tenant) { bump("Guard"); this.t = t; }
+    canActivate(_c: ExecutionContext): boolean { return this.t.id !== "deny"; }
+  }
+  @Module({ controllers: [Plain], providers: [Tenant, Unrelated, { provide: APP_GUARD, useClass: G }] })
+  class Bad {}
+  try { await start(Bad); console.log("  booted"); }
+  catch (e) { console.log(`  default scope: ${first(e)}`); }
+
+  @Injectable({ scope: Scope.REQUEST }) class GR implements CanActivate {
+    readonly t: Tenant; constructor(t: Tenant) { bump("Guard"); this.t = t; }
+    canActivate(_c: ExecutionContext): boolean { return this.t.id !== "deny"; }
+  }
+  @Injectable({ scope: Scope.REQUEST }) class IR implements NestInterceptor {
+    readonly t: Tenant; constructor(t: Tenant) { bump("Interceptor"); this.t = t; }
+    intercept(_c: ExecutionContext, next: CallHandler) { return next.handle(); }
+  }
+  @Module({
+    controllers: [Plain], providers: [Tenant, Unrelated,
+      { provide: APP_GUARD, useClass: GR }, { provide: APP_INTERCEPTOR, useClass: IR }],
+  })
+  class M {}
+  reset();
+  const { app, url } = await start(M);
+  console.log(`  after boot: ${line()}`);
+  reset();
+  const ok = await hit(`${url}/plain`, "GET", undefined, { "x-tenant-id": "t1" });
+  const no = await hit(`${url}/plain`, "GET", undefined, { "x-tenant-id": "deny" });
+  console.log(`  Scope.REQUEST on both: 2 requests (one denied) -> ${ok.status} ${no.status}; built: ${line()}`);
+  await app.close();
+}
+
+console.log("== C: lifecycle hook of a provider that depends on a request-scoped one");
+{
+  @Module({ controllers: [HookedC], providers: [Tenant, Hooked] }) class M {}
+  reset();
+  const { app, url } = await start(M);
+  await hit(`${url}/hooked`, "GET", undefined, { "x-tenant-id": "t1" });
+  console.log(`  after boot and one request: ${line()}`);
+  await app.close();
+}
+
+console.log("== D: when a request-scoped provider is built, against the guard");
+{
+  const steps: string[] = [];
+  @Injectable({ scope: Scope.REQUEST })
+  class Late {
+    readonly req: Request & { who?: string };
+    constructor(@Inject(REQUEST) req: Request & { who?: string }) { steps.push(`constructor sees who=${req.who ?? "-"}`); this.req = req; }
+    now(): string { return String(this.req.who ?? "-"); }
+  }
+  @Injectable() class Marks implements CanActivate {
+    canActivate(c: ExecutionContext): boolean { steps.push("guard sets who=t-acme"); c.switchToHttp().getRequest<Request & { who?: string }>().who = "t-acme"; return true; }
+  }
+  @Controller("late") class LateC {
+    readonly l: Late; constructor(l: Late) { this.l = l; }
+    @Get() get(): string { steps.push(`handler reads ${this.l.now()}`); return "ok"; }
+  }
+  @Module({ controllers: [LateC], providers: [Late, { provide: APP_GUARD, useClass: Marks }] }) class M {}
+  const { app, url } = await start(M);
+  await hit(`${url}/late`);
+  for (const s of steps) console.log(`  ${s}`);
+  await app.close();
+}

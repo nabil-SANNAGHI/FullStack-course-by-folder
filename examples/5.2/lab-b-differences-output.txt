@@ -1,0 +1,19 @@
+$ node examples/5.2/lab-a-differences.mts
+content-type of GET /health: Part 04 "application/json"
+                           Express "application/json; charset=utf-8"
+request                        Part 04 server           Express app
+HEAD /orders/PO-1              405 Allow GET            200                      DIFF
+HEAD /health                   405 Allow GET            200                      DIFF
+OPTIONS /orders                405 Allow POST           405 Allow GET, POST      DIFF
+GET /orders/                   404 NOT_FOUND            404 NOT_FOUND            same
+GET /ORDERS/PO-1               404 NOT_FOUND            404 NOT_FOUND            same
+GET /nope                      404 NOT_FOUND            404 NOT_FOUND            same
+POST /orders, body {           400 BAD_JSON             400 BAD_JSON             same
+POST /orders, empty body       400 BAD_JSON             400 INVALID_ORDER        DIFF
+POST /orders, 2000 bytes       413 BODY_TOO_LARGE       413 BODY_TOO_LARGE       same
+POST /orders, text/plain       201                      400 INVALID_ORDER        DIFF
+GET /orders/%E0%A4%A           400 BAD_URL              400 BAD_URL              same
+GET /health + x-request-id     200 id r1                200 id r1                same
+GET /orders                    405 Allow POST           200                      DIFF
+GET /orders?limit=0            405 Allow POST           400 INVALID_QUERY        DIFF
+DELETE /orders                 405 Allow POST           405 Allow GET, POST      DIFF

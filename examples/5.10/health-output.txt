@@ -1,0 +1,30 @@
+$ node scripts/run-nest-example.mjs examples/5.10/health.mts
+== 1. one source, two routes
+GET /readyz -> 200
+  {"status":"ready"}
+GET /health/details -> 200
+  status "ok"
+  info   {"readiness":{"state":"ready","status":"up"}}
+  error  {}
+GET /readyz -> 503
+  {"status":"not ready"}
+GET /health/details -> 503
+  status "error"
+  info   {}
+  error  {"readiness":{"state":"ready","reasons":["data directory"],"status":"down"}}
+== 2. a check that throws, a check held past withTimeout(20)
+GET /health/broken -> 503
+  status "error"
+  info   {}
+  error  {"broken":{"message":"no route to host","status":"down"}}
+GET /health/slow -> 503
+  status "error"
+  info   {}
+  error  {"slow":{"message":"timeout of 20ms exceeded","status":"down"}}
+== 3. the first draft, without the catch
+GET /health/draft -> 503
+  {"error":{"code":"INTERNAL"}}
+== 4. the v11 API is not exported
+HealthIndicator: false
+HealthCheckError: false
+HealthIndicatorService: true

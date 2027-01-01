@@ -1,0 +1,5 @@
+$ node scripts/run-nest-example.mjs examples/5.3/injectable-probe.mts
+Billing paramtypes: ["Clock"]
+Billing __injectable__: undefined
+Clock __injectable__: true
+Billing gets the shared Clock: true

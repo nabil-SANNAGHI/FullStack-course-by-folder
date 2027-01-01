@@ -1,0 +1,71 @@
+$ bash examples/5.9/probe-lab-a-hang.sh
+  g18	plain: exit 1, fail 9, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 9, first: a stored order reaches the audit service with its 
+  g19	plain: exit 1, fail 11, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 11, first: a stored order reaches the audit service with its 
+  g21	plain: exit 1, fail 10, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 10, first: a stored order reaches the audit service with its 
+  g24	plain: exit 1, fail 1, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 1, first: a stored order reaches the audit service with its 
+  g96	plain: exit 124, ended by the limit, left 0
+  	forced: exit 1
+  g100	plain: exit 124, ended by the limit, left 0
+  	forced: exit 1
+  g107	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g108	plain: exit 1, fail 0, cancelled 3, 30 s timeouts 3, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g113	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g115	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g116	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g119	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g120	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g131	plain: exit 1, fail 0, cancelled 2, 30 s timeouts 2, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g132	plain: exit 1, fail 1, cancelled 3, 30 s timeouts 3, left 0
+  	forced: exit 1, fail 1, first: a stored order reaches the audit service with its 
+  g133	plain: exit 1, fail 0, cancelled 1, 30 s timeouts 1, left 0
+  	forced: exit 1, fail 0, first: an audit service that is down: the order stands, t
+  g137	plain: exit 1, fail 0, cancelled 3, 30 s timeouts 3, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  g139	plain: exit 1, fail 0, cancelled 1, 30 s timeouts 1, left 0
+  	forced: exit 1, fail 0, first: an audit service that is down: the order stands, t
+  m3	plain: exit 1, fail 1, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 1, first: a stored order reaches the audit service with its 
+  m10	plain: exit 1, fail 9, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 9, first: a stored order reaches the audit service with its 
+  m12	plain: exit 124, ended by the limit, left 0
+  	forced: exit 1
+  m13	plain: exit 0, fail 0, cancelled 0, 30 s timeouts 0, left 0
+  	forced: exit 1, fail 0, first: no answer within the deadline is SUPPLIER_UNAVAILA
+  m53	plain: exit 1, fail 0, cancelled 3, 30 s timeouts 3, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  m54	plain: exit 1, fail 0, cancelled 2, 30 s timeouts 2, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  m55	plain: exit 1, fail 0, cancelled 1, 30 s timeouts 1, left 0
+  	forced: exit 1, fail 0, first: an audit service that is down: the order stands, t
+  m56	plain: exit 1, fail 0, cancelled 1, 30 s timeouts 1, left 0
+  	forced: exit 1, fail 0, first: an audit service that is down: the order stands, t
+  m61	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  m66	plain: exit 1, fail 0, cancelled 3, 30 s timeouts 3, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  m67	plain: exit 124, ended by the limit, left 0
+  	forced: exit 1
+  m75	plain: exit 1, fail 0, cancelled 4, 30 s timeouts 4, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  m76	plain: exit 1, fail 0, cancelled 5, 30 s timeouts 5, left 0
+  	forced: exit 1, fail 0, first: a stored order reaches the audit service with its 
+  m80	plain: exit 1, fail 10, cancelled 3, 30 s timeouts 3, left 0
+  	forced: exit 1, fail 10, first: a stored order reaches the audit service with its 
+  m82	plain: exit 1, fail 5, cancelled 3, 30 s timeouts 3, left 0
+  	forced: exit 1, fail 5, first: a stored order reaches the audit service with its 
+mutants listed: 33
+plain runs that exit 0 (a pass: the mutant is not detected without the harness limit): 1
+plain runs ended by the 300 s limit or the kill (exit 124 or 137): 4
+processes left now: 0

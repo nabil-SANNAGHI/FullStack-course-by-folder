@@ -1,0 +1,126 @@
+$ bash examples/5.7/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 161 ℹ fail 0  processes left: 0, folders left: 0
+generated 181: skipped 25 (23 does not parse, 2 type position: no runtime effect)
+run 156: killed by the module's own test file 133, killed only by another test file 0,
+    hung 0, survived 23
+runs that left a process or a temporary folder behind: 1 (app.module.mts:59 killed)
+by class (run: killed + hung / survived):
+  adapter default    1    1 / 0
+  await removed      1    1 / 0
+  await              4    4 / 0
+  binding removed    1    1 / 0
+  boolean            1    1 / 0
+  branch swapped     1    1 / 0
+  cause dropped      2    2 / 0
+  close removed      1    1 / 0
+  code swapped       1    1 / 0
+  condition          24   21 / 3
+  cursor id not compared 1    1 / 0
+  data module removed 1    1 / 0
+  driver message shown 2    2 / 0
+  eager reader       1    1 / 0
+  equality           10   10 / 0
+  error not translated on read 1    0 / 1
+  error not translated 1    1 / 0
+  export error not translated 1    0 / 1
+  export line without newline 1    1 / 0
+  export of all tenants 1    1 / 0
+  exports removed    1    1 / 0
+  fail open          1    1 / 0
+  filename dropped   1    0 / 1
+  filename ignored   1    0 / 1
+  filter forced      1    1 / 0
+  gap accepted       1    1 / 0
+  global removed     1    1 / 0
+  head columns swapped 1    1 / 0
+  limit plus one     1    1 / 0
+  line numbers from zero 1    1 / 0
+  list over the shared log 1    1 / 0
+  log before the write 1    1 / 0
+  logical            4    3 / 1
+  mask dropped       1    1 / 0
+  message changed    1    0 / 1
+  negation           2    2 / 0
+  next after the page 1    1 / 0
+  no sort            1    1 / 0
+  number             22   17 / 5
+  optional chain     3    2 / 1
+  order by removed   1    1 / 0
+  parsed value dropped 1    0 / 1
+  position base      1    1 / 0
+  prefix kept on export 1    1 / 0
+  prefix kept on read 1    1 / 0
+  prefix removed     2    2 / 0
+  price coerced      1    1 / 0
+  quantity as text   1    1 / 0
+  ref check removed  1    1 / 0
+  relational         4    3 / 1
+  rollback removed   1    1 / 0
+  rollback unconditional 1    0 / 1
+  schema error not translated 1    0 / 1
+  separator dropped  3    3 / 0
+  statement deleted  17   14 / 3
+  store always imported 1    0 / 1
+  tenant condition dropped 3    3 / 0
+  tenant ignored     1    1 / 0
+  tenant joined into the text 1    1 / 0
+  tenant module removed 1    1 / 0
+  tenant source      1    1 / 0
+  unique removed     1    1 / 0
+  update moves       1    1 / 0
+  upsert does nothing 1    1 / 0
+  validate all first dropped 1    1 / 0
+  validation removed 2    2 / 0
+  wrong column       1    1 / 0
+by file:
+  app.module.mts           4    2 / 2
+  data.module.mts          13   10 / 3
+  file-adapter.mts         18   18 / 0
+  memory-adapter.mts       20   19 / 1
+  order-lines.mts          6    4 / 2
+  order-rows.mts           16   16 / 0
+  orders.controller.mts    1    1 / 0
+  orders.service.mts       37   30 / 7
+  sqlite-adapter.mts       25   19 / 6
+  sqlite-errors.mts        16   14 / 2
+hung (still running at the 60 s limit, ended by timeout): ; 137 would mean the -k kill
+    was needed
+survivors (23), grouped by reason (count, reason, then file:line, class, change):
+  23x NO REASON GIVEN
+    - memory-adapter.mts:29 number: 1 => 2
+    - sqlite-adapter.mts:55 condition: db.isTransaction => true
+    - sqlite-adapter.mts:78 number: 1 => 2
+    - sqlite-errors.mts:15 logical: && => ||
+    - sqlite-errors.mts:18 condition: error instanceof AppError => false
+    - data.module.mts:32 statement deleted: readonly db: DatabaseSync; => (deleted)
+    - data.module.mts:39 condition: this.db.isOpen => true
+    - orders.service.mts:17 statement deleted: readonly logger: Logger; => (deleted)
+    - orders.service.mts:18 statement deleted: readonly repository: OrderRepository;
+        => (deleted)
+    - orders.service.mts:41 number: 1 => 2
+    - orders.service.mts:42 relational: < => <=
+    - orders.service.mts:42 number: 1 => 0
+    - orders.service.mts:42 number: 1 => 2
+    - orders.service.mts:42 optional chain: ?. => .
+    - sqlite-adapter.mts:55 rollback unconditional: if (db.isTransaction)
+        db.exec("ROLLBACK"); => db.exec("ROLLBACK");
+    - sqlite-adapter.mts:68 error not translated on read: return guarded(() => {    
+        const head => return (() => {         const head
+    - sqlite-adapter.mts:92 export error not translated: throw toDataError(error);
+        => throw error;
+    - sqlite-adapter.mts:24 schema error not translated: guarded(() =>
+        db.exec(SCHEMA)); => db.exec(SCHEMA);
+    - order-lines.mts:12 parsed value dropped: return parsed.value; => return order;
+    - order-lines.mts:11 message changed: "the order is not valid" =>
+        parsed.error.message
+    - data.module.mts:65 filename ignored: new DatabaseSync(options.filename ??
+        ":memory:") => new DatabaseSync(":memory:")
+    - app.module.mts:58 store always imported: ...(adapter === "file" ?
+        [StoreModule.forRoot({ store, ex... => StoreModule.forRoot({ store,
+        exportLines }),
+    - app.module.mts:59 filename dropped: DataModule.register({ adapter, filename:
+        sqliteFile }), => DataModule.register({ adapter }),
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

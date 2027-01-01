@@ -1,0 +1,9 @@
+$ node examples/5.6/lab-b-scope-cost.mts
+order of the median, fastest first: lab < request-5 < request-1 < request-20
+  request-1  median 1.2 x lab
+  request-5  median 1.1 x lab
+  request-20 median 1.2 x lab
+rounds (of 5) where lab beat request-1: 5
+rounds where request-1 beat request-5: 1
+rounds where request-5 beat request-20: 4
+load.mts, 16 at a time: failed 0 and 0; lab 2.6 x the throughput of request-20

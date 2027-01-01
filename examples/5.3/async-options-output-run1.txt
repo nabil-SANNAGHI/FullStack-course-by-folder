@@ -1,0 +1,2 @@
+$ node scripts/run-nest-example.mjs examples/5.3/async-options.mts
+store dir: /var/orders

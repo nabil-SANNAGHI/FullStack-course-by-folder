@@ -1,0 +1,10 @@
+$ node examples/5.8/lease-run.mts
+none: started 2, skipped 0, alive together 2
+lease: started 1, skipped 1, alive together 1
+A takes the lease                            true
+A asks again (not re-entrant)                false
+B while A holds                              false
+B after the lease expired, A still working   true
+A after its own late release                 false
+A after B released                           true
+one memory lock for both callers, same answers: true

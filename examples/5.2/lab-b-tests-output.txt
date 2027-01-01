@@ -1,0 +1,69 @@
+$ cd acme-orders && node --test --test-concurrency=1 \
+    api-express/test/{repository,service,create-app,orders-router,\
+    contract}.test.mts server/test/contract.test.mts
+✔ Express app: GET /health is 200 {"status":"ok"}
+✔ Express app: POST /orders is 201 with Location and { ref }
+✔ Express app: POST then GET returns the stored order
+✔ Express app: an invalid order is 400 INVALID_ORDER
+✔ Express app: an unknown ref is 404 NOT_FOUND
+✔ Express app: a ref with %2F round-trips
+✔ Express app: GET /orders/export is NDJSON of every order
+✔ Express app: DELETE /orders is 405 with Allow GET, POST
+✔ Express app: POST /health is 405 with Allow GET
+✔ Express app: POST /orders/PO-1 is 405 with Allow GET
+✔ Express app: POST /orders/export is 405 with Allow GET
+✔ Express app: a body that is not JSON is 400 BAD_JSON
+✔ Express app: a body over the limit is 413 BODY_TOO_LARGE
+✔ Express app: a declared length over the limit is answered at once
+✔ Express app: a bad %-escape in the path is 400 BAD_URL
+✔ Express app: a failing store is 500 INTERNAL with no message
+✔ Express app: a failing export ends the body, the server lives
+✔ Express app: GET /orders pages in order, an update keeps its place
+✔ Express app: a bad limit or cursor is 400 INVALID_QUERY
+✔ Express app: a page has at most 20 orders by default
+✔ Express app: an unknown path is 404 NOT_FOUND
+✔ Express app: a trailing slash or another case is 404
+✔ Express app: a safe x-request-id is echoed
+✔ Express app: an unsafe or missing x-request-id becomes a UUID
+✔ the prefix is a mount: /v1/orders answers, /orders and /V1/orders are 404
+✔ /health stays outside the prefix
+✔ createApp refuses a bad prefix at start, and accepts the good ones
+✔ two apps in one process answer their own data
+✔ HEAD is answered by the GET handler and OPTIONS is 405: the documented differences
+✔ GET /orders?limit=1 pages through the fake, and a forged cursor is 400
+✔ /orders/export is not captured by :ref
+✔ a body over the limit is 413: declared, chunked and by default
+✔ a wrong content-type leaves req.body unset: 400
+✔ a rejecting put is 500 INTERNAL, with no try/catch
+✔ HEAD /orders/PO-1 is 200: Express answers it from the GET
+✔ a page holds limit orders, from position 1, and says more remain
+✔ an update keeps its first position; a bad line is skipped
+✔ afterPosition skips the orders up to and including that position
+✔ an empty log is an empty page with nothing more
+✔ list pages through: the next cursor leads to the rest
+✔ a cursor whose id is not the ref at its position is INVALID_INPUT
+✔ find returns the order, or undefined for an unknown ref
+✔ Part 04 server: GET /health is 200 {"status":"ok"}
+✔ Part 04 server: POST /orders is 201 with Location and { ref }
+✔ Part 04 server: POST then GET returns the stored order
+✔ Part 04 server: an invalid order is 400 INVALID_ORDER
+✔ Part 04 server: an unknown ref is 404 NOT_FOUND
+✔ Part 04 server: a ref with %2F round-trips
+✔ Part 04 server: GET /orders/export is NDJSON of every order
+✔ Part 04 server: GET /orders is 405 with Allow POST
+✔ Part 04 server: POST /health is 405 with Allow GET
+✔ Part 04 server: POST /orders/PO-1 is 405 with Allow GET
+✔ Part 04 server: POST /orders/export is 405 with Allow GET
+✔ Part 04 server: a body that is not JSON is 400 BAD_JSON
+✔ Part 04 server: a body over the limit is 413 BODY_TOO_LARGE
+✔ Part 04 server: a declared length over the limit is answered at once
+✔ Part 04 server: a bad %-escape in the path is 400 BAD_URL
+✔ Part 04 server: a failing store is 500 INTERNAL with no message
+✔ Part 04 server: a failing export ends the body, the server lives
+✔ Part 04 server: an unknown path is 404 NOT_FOUND
+✔ Part 04 server: a trailing slash or another case is 404
+✔ Part 04 server: a safe x-request-id is echoed
+✔ Part 04 server: an unsafe or missing x-request-id becomes a UUID
+ℹ tests 63
+ℹ pass 63
+ℹ fail 0

@@ -1,0 +1,53 @@
+import { createReadStream } from "node:fs";
+import path from "node:path";
+import type { Readable } from "node:stream";
+import { Inject, Injectable, Module } from "@nestjs/common";
+import type { DynamicModule, OnModuleDestroy, Provider } from "@nestjs/common";
+import { LOG_NAME, openOrderStore } from "../../../server/src/store/file-store.mts";
+import type { OrderStore } from "../../../server/src/store/file-store.mts";
+import type { Config } from "../../../server/src/config.mts";
+import { CONFIG, EXPORT_LINES, ORDER_STORE } from "../tokens.mts";
+
+export interface StoreOptions {
+  readonly store?: OrderStore;
+  readonly exportLines?: () => Readable;
+}
+
+@Injectable()
+class StoreCloser implements OnModuleDestroy {
+  readonly store: OrderStore;
+  constructor(@Inject(ORDER_STORE) store: OrderStore) {
+    this.store = store;
+  }
+  async onModuleDestroy(): Promise<void> {
+    await this.store.close();
+  }
+}
+
+@Module({})
+export class StoreModule {
+  static forRoot(options: StoreOptions = {}): DynamicModule {
+    const { store, exportLines } = options;
+    const providers: Provider[] =
+      store === undefined
+        ? [
+            {
+              provide: ORDER_STORE,
+              inject: [CONFIG],
+              useFactory: async (config: Config) => openOrderStore(config.DATA_DIR),
+            },
+            {
+              provide: EXPORT_LINES,
+              inject: [CONFIG],
+              useFactory: (config: Config) => () =>
+                createReadStream(path.join(config.DATA_DIR, LOG_NAME)),
+            },
+            StoreCloser,
+          ]
+        : [
+            { provide: ORDER_STORE, useValue: store },
+            { provide: EXPORT_LINES, useValue: exportLines },
+          ];
+    return { module: StoreModule, global: true, providers, exports: [ORDER_STORE, EXPORT_LINES] };
+  }
+}

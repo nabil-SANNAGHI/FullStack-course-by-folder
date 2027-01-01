@@ -1,0 +1,38 @@
+typecheck api-nest: 0 lines of errors
+all Nest tests:
+ℹ tests 179 ℹ pass 179 ℹ fail 0 ℹ skipped 0 
+tests per file:
+  app-exception-filter 6
+  app-module 4
+  bearer-guard 4
+  binding 3
+  config-module 6
+  contract-pipe 2
+  contract 30
+  core-module 4
+  data-module 6
+  host-settings 5
+  interceptors 3
+  lifecycle 3
+  nest-host 7
+  order-repository.contract 27
+  orders-batch 7
+  orders-controller 8
+  orders-service 9
+  pipeline-order 1
+  request-id 1
+  scoped-variant 2
+  scopes 3
+  serve-nest 3
+  sqlite-adapter 5
+  store-exports 2
+  store-module 4
+  tenant-guard 7
+  tenant-isolation 5
+  tenant-settings 2
+  transaction 7
+  transactional 3
+shared suite against the Part 04 server and the Express app (unchanged counts):
+ℹ tests 21 ℹ pass 21 ℹ fail 0 ℹ skipped 0 
+ℹ tests 24 ℹ pass 24 ℹ fail 0 ℹ skipped 0 
+leftover processes (must print nothing):

@@ -1,0 +1,64 @@
+// P6: @nestjs/bullmq 12.1.0 on Nest 12.8.0 (ESM, decorators compiled by tsc) against a
+// throwaway redis-server: BullModule.forRoot / registerQueue, @Processor with WorkerHost,
+// @InjectQueue, @OnWorkerEvent, and what app.close() does to a job that is running.
+import "reflect-metadata";
+import { InjectQueue, OnWorkerEvent, Processor, WorkerHost, BullModule } from "@nestjs/bullmq";
+import { Inject, Injectable, Module } from "@nestjs/common";
+import type { OnApplicationShutdown } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import type { Job, Queue } from "bullmq";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const show = (label: string, value: unknown): void =>
+  console.log(`${label.padEnd(54)} ${typeof value === "string" ? value : JSON.stringify(value)}`);
+const connection = { host: "127.0.0.1", port: Number(process.env["REDIS_PORT"]) };
+const QUEUE = `imports-p06-${process.pid}`;
+const events: string[] = [];
+let finished = false;
+
+@Processor(QUEUE, { concurrency: 2 })
+class ImportProcessor extends WorkerHost {
+  async process(job: Job<{ tenant: string; slow?: boolean }>): Promise<{ stored: number }> {
+    events.push(`process ${job.name} tenant=${job.data.tenant}`);
+    if (job.data.slow === true) { await sleep(400); finished = true; }
+    return { stored: 3 };
+  }
+
+  @OnWorkerEvent("completed")
+  onCompleted(job: Job): void { events.push(`completed ${job.name}`); }
+}
+
+@Injectable()
+class Producer {
+  readonly queue: Queue;
+  constructor(@InjectQueue(QUEUE) queue: Queue) { this.queue = queue; }
+}
+
+@Injectable()
+class ShutdownProbe implements OnApplicationShutdown {
+  readonly producer: Producer;
+  constructor(@Inject(Producer) producer: Producer) { this.producer = producer; }
+  onApplicationShutdown(): void { events.push("onApplicationShutdown"); }
+}
+
+@Module({
+  imports: [BullModule.forRoot({ connection }), BullModule.registerQueue({ name: QUEUE })],
+  providers: [ImportProcessor, Producer, ShutdownProbe],
+})
+class AppModule {}
+
+const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
+const { queue } = app.get(Producer);
+const job = await queue.add("import", { tenant: "t-acme" });
+await sleep(250);
+show("events", events);
+show("returnvalue", (await queue.getJob(job.id as string))?.returnvalue);
+show("queue name has no prefix problem", queue.name === QUEUE);
+
+await queue.add("slow-import", { tenant: "t-acme", slow: true });
+await sleep(100);
+const t0 = Date.now();
+await app.close();
+show("app.close() waited for the running job", [finished, Date.now() - t0 >= 150]);
+show("hooks seen", events.filter((e) => e === "onApplicationShutdown"));
+process.exit(0);

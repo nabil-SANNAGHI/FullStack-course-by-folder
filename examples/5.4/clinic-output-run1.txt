@@ -1,0 +1,8 @@
+$ node scripts/run-nest-example.mjs examples/5.4/clinic.mts
+a. bad body       201 application/json {"ref":"","qty":0,"name":1}
+b. /export        200 application/json {"ref":"export"}
+c. /c/hang        no answer in 400 ms (TimeoutError)
+d. bad body       201 application/json {"ref":"","qty":0,"name":1}
+e. /e/leak        200 application/json {"id":"u1","passwordHash":"x9f-not-real"}
+ROUTE_ARGS_METADATA a 3:0: schema=true pipes=0
+design:paramtypes d:   ["Function"]

@@ -1,0 +1,15 @@
+$ # pipeline.module.mts: bind TimeoutInterceptor before TransactionInterceptor
+{ provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
+{ provide: APP_INTERCEPTOR, useClass: TimeoutInterceptor },
+{ provide: APP_INTERCEPTOR, useClass: TransactionInterceptor },
+$ npx tsc -p api-nest --noEmit; echo $?
+0
+$ npm run build:nest && node --test api-nest/dist/api-nest/test/*.test.mjs
+build exit: 0
+✖ a request meets the six elements in the order of Section 5.5.2
+✖ a handler that outlives its 503 cannot store its late write
+ℹ tests 189
+ℹ pass 187
+ℹ fail 2
+ℹ skipped 0
+the live module is unchanged: yes

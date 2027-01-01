@@ -1,0 +1,137 @@
+$ git diff -U0 24f0be9 -- <the nine files below>
+== acme-orders/api-contract/order-api.suite.mts
+@@ -29,0 +30,3 @@ export interface ApiFeatures {
++  // Headers every request of the suite carries: the stub token of an app whose routes
++  // are guarded (Section 5.5.11). Absent: none, as for the two servers.
++  readonly headers?: Readonly<Record<string, string>>;
+@@ -41,2 +44,4 @@ const order = (ref: string) => ({
+-const post = (url: string, body: unknown) =>
+-  fetch(`${url}/orders`, {
++type Send = (url: string, init?: RequestInit) => Promise<Response>;
++
++const postWith = (send: Send) => (url: string, body: unknown) =>
++  send(`${url}/orders`, {
+@@ -55,0 +61,6 @@ export function describeOrderApi(
++  const base = features.headers ?? {};
++  const fetch: Send = (url, init = {}) => globalThis.fetch(url, {
++    ...init,
++    headers: { ...base, ...(init.headers as Record<string, string> | undefined) },
++  });
++  const post = postWith(fetch);
+@@ -175 +186,2 @@ export function describeOrderApi(
+-        + "content-type: application/json\r\ncontent-length: 1000\r\n\r\n");
++        + "content-type: application/json\r\ncontent-length: 1000\r\n"
++        + Object.entries(base).map(([k, v]) => `${k}: ${v}\r\n`).join("") + "\r\n");
+== acme-orders/api-nest/src/app.module.mts
+@@ -11,0 +12 @@ import { OrdersModule } from "./orders/orders.module.mts";
++import { PipelineModule } from "./pipeline/pipeline.module.mts";
+@@ -33,0 +35 @@ export class AppModule {
++        PipelineModule,
+== acme-orders/api-nest/src/health/health.controller.mts
+@@ -3 +3,2 @@
+-// the contract's bytes, {"status":"ok"}. A controller class and one @Get() method.
++// the contract's bytes, {"status":"ok"}. A controller class and one @Get() method;
++// @Public() opens it to a caller with no token (Section 5.5.4).
+@@ -4,0 +6 @@ import { Controller, Get } from "@nestjs/common";
++import { Public } from "../auth/metadata.mts";
+@@ -9,0 +12 @@ export interface HealthBody {
++@Public()
+== acme-orders/api-nest/src/tokens.mts
+@@ -10,0 +11,2 @@ export const EXPORT_LINES = Symbol("EXPORT_LINES");
++// How long a handler may run before the timeout interceptor answers 503 (Section 
+5.5.7).
++export const HANDLER_TIMEOUT_MS = Symbol("HANDLER_TIMEOUT_MS");
+== acme-orders/api-nest/test/binding.test.mts
+@@ -3,2 +3,3 @@
+-// and no pipe validates nothing (Section 5.4.7), and a route declared after `:ref`
+-// never answers (Section 5.4.2); both fail silently at run time, so a test reads them.
++// and no pipe validates nothing (Section 5.4.7) unless a global APP_PIPE is bound
++// (Section 5.5.10), and a route declared after `:ref` never answers (Section 5.4.2);
++// both fail silently at run time, so a test reads them.
+@@ -11,0 +13 @@ import {
++import { APP_PIPE } from "@nestjs/core";
+@@ -14,0 +17 @@ import { OrdersService } from "../src/orders/orders.service.mts";
++import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
+@@ -71,2 +74,7 @@ class Shadowed {
+-test("every parameter with a schema also has a pipe", () => {
+-  assert.deepEqual(unbound(OrdersController), []);
++// A schema is enforced by a pipe on the parameter or by a global APP_PIPE.
++const hasGlobalPipe = (module: object): boolean =>
++  (Reflect.getMetadata("providers", module) as { provide?: unknown }[])
++    .some((provider) => provider.provide === APP_PIPE);
++
++test("every parameter with a schema is covered by a pipe", () => {
++  assert.ok(unbound(OrdersController).length === 0 || hasGlobalPipe(PipelineModule));
+== acme-orders/api-nest/test/contract.test.mts
+@@ -6,0 +7 @@ import { TOKEN } from "./helpers.mts";
++import { bearer } from "./pipeline-helpers.mts";
+@@ -9 +10,2 @@ import { TOKEN } from "./helpers.mts";
+-// the request pipeline of Chapter 5.5 are skipped, each with its reason.
++// the request pipeline of Chapter 5.5 are skipped, each with its reason. The routes
++// are guarded now (Section 5.5.11), so every request carries the stub token.
+@@ -24 +26 @@ describeOrderApi("Nest app", async (scenario) => {
+-}, { list: true, pipeline: false });
++}, { list: true, pipeline: false, headers: bearer });
+== acme-orders/api-nest/test/host-settings.test.mts
+@@ -10 +10,2 @@ import { createNestHost } from "../src/nest-host.mts";
+-import { TOKEN, order } from "./helpers.mts";
++import { TOKEN, order, rowsLogger } from "./helpers.mts";
++import { bearer, shopper } from "./pipeline-helpers.mts";
+@@ -36 +37 @@ const post = (url: string, body: string) =>
+-  fetch(`${url}/orders`, { method: "POST", headers: json, body });
++  fetch(`${url}/orders`, { method: "POST", headers: { ...json, ...bearer }, body });
+@@ -42 +43 @@ test("the export streams the orders as NDJSON, ahead of :ref", limit, 
+async (t)
+-  const res = await fetch(`${url}/orders/export`);
++  const res = await fetch(`${url}/orders/export`, { headers: bearer });
+@@ -47,0 +49,2 @@ test("the export streams the orders as NDJSON, ahead of :ref", limit, 
+async (t)
++  const refused = await fetch(`${url}/orders/export`, { headers: shopper });
++  assert.equal(refused.status, 403); // the export is for staff
+@@ -64 +67 @@ test("the path is case and slash sensitive; a ref's case is data", limit, 
+async
+-    const res = await fetch(`${url}/orders/${ref}`);
++    const res = await fetch(`${url}/orders/${ref}`, { headers: bearer });
+@@ -69 +72,2 @@ test("the path is case and slash sensitive; a ref's case is data", 
+limit, async
+-    assert.equal((await fetch(`${url}${path}`)).status, 404, path);
++    const res = await fetch(`${url}${path}`, { headers: bearer });
++    assert.equal(res.status, 404, path);
+@@ -77 +81 @@ test("x-powered-by and etag are not sent, not even on a 500", limit, 
+async (t) =
+-    const res = await fetch(`${url}${path}`);
++    const res = await fetch(`${url}${path}`, { headers: bearer });
+@@ -82 +86,2 @@ test("x-powered-by and etag are not sent, not even on a 500", limit, 
+async (t) =
+-  const failing = await start(t, "failing-put"); // the store's put rejects: status 
+only
++  // The store's put rejects: status only. The filter logs the failure, into rows.
++  const failing = await start(t, "failing-put", { logger: rowsLogger().logger });
+== acme-orders/api-nest/test/nest-host.test.mts
+@@ -61 +61 @@ test("/health answers in Nest, the probes in front of it", limit, async 
+(t) => {
+-  assert.deepEqual(ready, ["api-nest ready", "listening"]);
++  assert.deepEqual(ready, ["api-nest ready", "listening", "handled"]);
+== acme-orders/api-nest/test/orders-controller.test.mts
+@@ -9,0 +10 @@ import { OrdersModule } from "../src/orders/orders.module.mts";
++import { PipelineModule } from "../src/pipeline/pipeline.module.mts";
+@@ -12,0 +14 @@ import { TOKEN, order, rowsLogger, tempDir } from "./helpers.mts";
++import { bearer } from "./pipeline-helpers.mts";
+@@ -18 +20,2 @@ const limit = { timeout: 30_000 };
+-// store; the folder is removed by tempDir.
++// store; the folder is removed by tempDir. PipelineModule is in the list: without it
++// there is no global pipe, and a bad body would be stored and answered 201.
+@@ -23 +26,2 @@ async function start(t: TestContext) {
+-    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(), 
+OrdersModule],
++    imports: [CoreModule.forRoot({ env, logger }), StoreModule.forRoot(), OrdersModule,
++      PipelineModule],
+@@ -36,2 +40,2 @@ function call(url: string, body?: unknown): Promise<Response> {
+-  if (body === undefined) return fetch(url, { signal });
+-  const headers = { "content-type": "application/json" };
++  if (body === undefined) return fetch(url, { headers: bearer, signal });
++  const headers = { "content-type": "application/json", ...bearer };
+@@ -88 +92,2 @@ test("an unknown ref is 404 NOT_FOUND", limit, async (t) => {
+-  assert.deepEqual(await res.json(), { error: { code: "NOT_FOUND" } });
++  const expected = { error: { code: "NOT_FOUND", message: "Not Found" } };
++  assert.deepEqual(await res.json(), expected);

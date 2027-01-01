@@ -1,0 +1,9 @@
+$ node scripts/run-nest-example.mjs examples/5.9/first-service.mts
+quote, in process        {"subtotalMinor":2000,"totalMinor":2500}
+quote, over TCP          {"subtotalMinor":2000,"totalMinor":2500}
+raw: 81#{"response":{"subtotalMinor":2000,"totalMinor":2500},"isDisposed":true,"id":"r1"}
+types, back              {"at":"1970-01-01T00:00:00.000Z","map":{},"nan":null}
+typeof at                string
+JSON.stringify says      Do not know how to serialize a BigInt
+big, caller hears        {"status":"error","message":"Internal server error"}
+big.fixed                {"big":"1"}

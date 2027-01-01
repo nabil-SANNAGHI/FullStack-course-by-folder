@@ -1,0 +1,7 @@
+load: 4 CPU burners
+ex-tenant-id: 10 of 10 runs passed
+ex-schema: 10 of 10 runs passed
+ex-principal: 10 of 10 runs passed
+ex-collide: 10 of 10 runs passed
+ex-body-limit: 10 of 10 runs passed
+ex-break: 10 of 10 runs passed

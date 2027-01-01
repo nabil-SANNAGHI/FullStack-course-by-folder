@@ -1,0 +1,9 @@
+$ cd acme-orders && npx tsc -p api-nest/tsconfig.build.json --outDir <temp>
+exit code: 2
+TS2877 lines: 21, other error lines: 0
+src/domain/ids.mts(9,33): error TS2877
+files emitted: 78
+$ cd acme-orders && npx tsc -p api-nest/tsconfig.build.json --noCheck \
+    --outDir <temp>
+exit code: 0
+files emitted: 78

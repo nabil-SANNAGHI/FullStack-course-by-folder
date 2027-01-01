@@ -1,0 +1,8 @@
+node:http: GET /items/42 -> 200 {"id":"42"}; 3000 requests, 0 failed, percentiles ordered true, throughput positive true
+express: GET /items/42 -> 200 {"id":"42"}; 3000 requests, 0 failed, percentiles ordered true, throughput positive true
+fastify: GET /items/42 -> 200 {"id":"42"}; 3000 requests, 0 failed, percentiles ordered true, throughput positive true
+nest+express (no pipeline): GET /items/42 -> 200 {"id":"42"}; 3000 requests, 0 failed, percentiles ordered true, throughput positive true
+nest+express (pipeline): GET /items/42 -> 200 {"id":"42"}; 3000 requests, 0 failed, percentiles ordered true, throughput positive true
+nest+fastify (no pipeline): GET /items/42 -> 200 {"id":"42"}; 3000 requests, 0 failed, percentiles ordered true, throughput positive true
+nest+fastify (pipeline): GET /items/42 -> 200 {"id":"42"}; 3000 requests, 0 failed, percentiles ordered true, throughput positive true
+exit code 0

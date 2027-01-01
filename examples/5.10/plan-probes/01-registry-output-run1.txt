@@ -1,0 +1,58 @@
+== versions that resolved in the scratch install (pinned, exact)
+@nestjs/core 12.8.0
+@nestjs/platform-express 12.8.0
+@nestjs/platform-fastify 12.8.0
+@nestjs/terminus 12.2.1
+fastify 5.12.10
+express 5.3.0
+typescript 6.0.3
+@swc/core 1.16.32
+hono 5.0.7
+== latest on the registry now
+@nestjs/core 12.8.0
+@nestjs/terminus 12.2.1
+@nestjs/platform-fastify 12.8.0
+fastify 5.12.10
+@swc/core 1.16.32
+@swc/cli 0.8.2
+@nestjs/cli 12.1.0
+hono 5.0.7
+== @nestjs/terminus@12.2.1: type, engines, dependencies, peers, optional peers
+type=module engines={"node":"^20.19.0||^22.12.0||>=24.0.0"}
+dependencies: 
+peers: {"rxjs":"^7.1.0","typeorm":"*","mongoose":"*","sequelize":"*","@nestjs/core":"^11.0.0||^12.0.0","@grpc/grpc-js":"*","@nestjs/axios":"^4.0.0||^12.0.0","@nestjs/common":"^11.0.0||^12.0.0","@prisma/client":"*","@mikro-orm/core":"*","@nestjs/swagger":"^11.0.0||^12.0.0","@nestjs/typeorm":"^11.0.0||^12.0.0","@nestjs/mongoose":"^11.0.0||^12.0.0","reflect-metadata":"^0.1.12||^0.2.0","@mikro-orm/nestjs":"*","@nestjs/sequelize":"^11.0.0||^12.0.0","@grpc/proto-loader":"*","@nestjs/microservices":"^11.0.0||^12.0.0"}
+peers marked optional: 14 of them
+== @nestjs/platform-fastify@12.8.0: dependencies and peers
+{"tslib":"2.9.1","fastify":"5.12.10","mime-types":"3.0.2","find-my-way":"9.10.2","@fastify/cors":"11.4.3","path-to-regexp":"8.4.2","@fastify/middie":"9.4.0","fast-querystring":"1.1.2","light-my-request":"6.8.4","@fastify/formbody":"9.0.2"}
+{"rxjs":"^7.1.0","@nestjs/core":"^12.0.0","@fastify/view":"^10.0.0||^11.0.0||^12.0.0","@nestjs/common":"^12.0.0","@fastify/static":"^10.1.10","@fastify/multipart":"^10.1.0"}
+== LoggerService (typings)
+log error warn debug? verbose? fatal? setLogLevels? 
+== ConsoleLoggerOptions (typings)
+logLevels? timestamp? prefix? json? colors? context? forceConsole? compact? maxArrayLength? maxStringLength? sorted? depth? showHidden? breakLength? structuredParams? flattenParams? redact? 
+== NestApplicationOptions: the ones this chapter uses (typings)
+logger: yes
+bufferLogs: yes
+abortOnError: yes
+autoFlushLogs: yes
+forceCloseConnections: yes
+return503OnClosing: yes
+bodyParser: yes
+instrument: yes
+preview: yes
+snapshot: yes
+== enableShutdownHooks() with no list listens to every ShutdownSignal (source line)
+ signals = Object.values(ShutdownSignal);
+== ShutdownHooksOptions and ShutdownSignal (typings)
+useProcessExit? 
+/***Systemsignalswhichshutdownaprocess*/exportdeclareenumShutdownSignal{SIGHUP="SIGHUP",SIGINT="SIGINT",SIGQUIT="SIGQUIT",SIGILL="SIGILL",SIGTRAP="SIGTRAP",SIGABRT="SIGABRT",SIGBUS="SIGBUS",SIGFPE="SIGFPE",SIGSEGV="SIGSEGV",SIGUSR2="SIGUSR2",SIGTERM="SIGTERM"}
+== enableShutdownHooks (typings)
+ enableShutdownHooks(signals?: ShutdownSignal[] | string[], options?: ShutdownHooksOptions): this;
+== TerminusModuleOptions (typings)
+errorLogStyle? logger? gracefulShutdownTimeoutMs? 
+== HealthIndicatorSession and HealthCheckAttempt methods (typings)
+attempt degraded down up 
+withTimeout withData withSuccessData withSuccessData withFailureData withFailureData cacheFor degradedAfter degradedOnFailure 
+== HttpAdapter methods the neutral filter uses (typings)
+getRequestMethod getRequestUrl isHeadersSent reply setHeader status 
+== Logger.flush and attachBuffer exist as static methods (typings)
+3

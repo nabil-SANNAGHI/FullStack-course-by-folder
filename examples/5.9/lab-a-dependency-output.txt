@@ -1,0 +1,13 @@
+$ git diff --stat 6f09e8d -- acme-orders/package.json acme-orders/package-lock.json
+ acme-orders/package-lock.json | 56 +++++++++++++++++++++++++++++++++++++++++++
+ acme-orders/package.json      |  1 +
+ 2 files changed, 57 insertions(+)
+$ git diff -U0 6f09e8d -- acme-orders/package.json | grep '^[+-] '
++    "@nestjs/microservices": "12.8.0",
+$ cd acme-orders && npm ls @nestjs/microservices | sed -E '1s# /.*$##; /^$/d'
+acme-orders@0.1.0
++-- @nestjs/core@12.8.0
+| `-- @nestjs/microservices@12.8.0 deduped
++-- @nestjs/microservices@12.8.0
+`-- @nestjs/testing@12.8.0
+  `-- @nestjs/microservices@12.8.0 deduped

@@ -20,6 +20,7 @@ import { createSnapshotTrigger } from "../diag/snapshot-trigger.mts";
 import { ServerEvents, withEvents } from "../events/server-events.mts";
 import { drainServer } from "../http/drain.mts";
 import { createOrderServer, listen } from "../http/http-server.mts";
+import type { OrderServerOptions } from "../http/http-server.mts";
 import { createHealth, withProbes } from "../http/probes.mts";
 import type { Health } from "../http/probes.mts";
 import { startLoopProbe } from "../loop-probe.mts";
@@ -41,6 +42,8 @@ export interface StartOptions {
   readonly extraSteps?: readonly Step[]; // run after the store, before the flush
   readonly setSampleTimer?: SetTimer; // the memory sampler's timer; a test passes one
   readonly startLoop?: () => LoopProbe; // the event-loop probe; a test passes a stub
+  // default createOrderServer; Part 05 passes an Express or Nest server
+  readonly createServer?: (options: OrderServerOptions) => Server | Promise<Server>;
 }
 
 export interface App {
@@ -91,7 +94,7 @@ export async function startApp(
   const events = new ServerEvents();
   events.on("order.stored", (e) => log.info("order stored", { ref: e.ref }));
   const store = withEvents(await openOrderStore(app.DATA_DIR), events);
-  const server = createOrderServer({
+  const server = await (options.createServer ?? createOrderServer)({
     store,
     exportLines: () => createReadStream(path.join(app.DATA_DIR, LOG_NAME)),
     logger: log,

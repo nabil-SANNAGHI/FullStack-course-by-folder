@@ -1,0 +1,3 @@
+$ node scripts/run-nest-example.mjs examples/5.4/abort.mts
+before abort: source.destroyed = false
+after abort: source.destroyed = true

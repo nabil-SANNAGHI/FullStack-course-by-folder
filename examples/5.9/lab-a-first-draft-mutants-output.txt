@@ -1,0 +1,183 @@
+$ bash examples/5.9/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 277 ℹ fail 0  processes left: 0, folders left: 0
+generated 221: skipped 42 (4 type position: no runtime effect, 38 does not parse)
+run 179: killed by the module's own test file 94, killed only by another test file 0,
+    hung 31, survived 54
+runs that left a process or a temporary folder behind: 1 (app.module.mts:76 killed)
+by class (run: killed + hung / survived):
+  allow header       1    1 / 0
+  async dropped      1    1 / 0
+  await dropped      1    1 / 0
+  await              4    4 / 0
+  bind address       1    0 / 1
+  body parser route removed 1    1 / 0
+  boolean            5    3 / 2
+  bug hidden         1    1 / 0
+  catch rethrows     1    1 / 0
+  cause dropped      1    0 / 1
+  client address     2    0 / 2
+  closed only        1    1 / 0
+  code changed       2    2 / 0
+  condition          14   12 / 2
+  context tenant dropped 1    0 / 1
+  controller removed 1    1 / 0
+  deadline dropped   1    1 / 0
+  deadline ignored   1    1 / 0
+  default deadline   1    1 / 0
+  default host       1    0 / 1
+  default request id 3    1 / 2
+  empty tenant accepted 1    1 / 0
+  equality           7    7 / 0
+  event name         2    2 / 0
+  export removed     1    0 / 1
+  fallback removed   1    1 / 0
+  graceful default   1    0 / 1
+  guard removed      1    1 / 0
+  handler removed    2    2 / 0
+  invalid input message 1    1 / 0
+  issue message dropped 1    0 / 1
+  limit              9    2 / 7
+  log message        1    1 / 0
+  logical            7    4 / 3
+  negation           1    1 / 0
+  no envelope        1    1 / 0
+  no request context 1    1 / 0
+  not retryable      2    2 / 0
+  number             15   7 / 8
+  optional chain     7    3 / 4
+  pattern changed    2    2 / 0
+  pattern name       2    2 / 0
+  payload dropped    2    2 / 0
+  ping answer        1    1 / 0
+  policy number      6    5 / 1
+  port               1    1 / 0
+  publisher removed  1    1 / 0
+  quotes always on   1    1 / 0
+  quotes never on    1    1 / 0
+  quotes options dropped 1    1 / 0
+  range error unmapped 1    0 / 1
+  refused only       1    1 / 0
+  relational         7    7 / 0
+  request id dropped 3    3 / 0
+  row field          3    3 / 0
+  schema removed     1    0 / 1
+  seal moved after await 1    0 / 1
+  statement deleted  30   18 / 12
+  status code        1    1 / 0
+  tenant fixed       1    1 / 0
+  tenant not resolved 1    1 / 0
+  timeout name       1    1 / 0
+  unparsed payload used 1    0 / 1
+  validation removed 1    1 / 0
+  wake removed       1    1 / 0
+by file:
+  app.module.mts           4    4 / 0
+  audit-log.mts            8    8 / 0
+  audit.handler.mts        10   6 / 4
+  envelope.mts             21   18 / 3
+  order-audit.publisher.mts 18   13 / 5
+  quote-client.mts         42   35 / 7
+  quote.dto.mts            9    2 / 7
+  quote.handler.mts        21   12 / 9
+  quote.modules.mts        9    5 / 4
+  quote.service.mts        19   10 / 9
+  quotes.controller.mts    6    4 / 2
+  service.mts              12   8 / 4
+hung (still running at the 25 s limit, ended by timeout): exit 124 x 31; 137 would
+    mean the -k kill was needed
+survivors (54), grouped by reason (count, reason, then file:line, class, change):
+  54x NO REASON GIVEN
+    - audit.handler.mts:14 statement deleted: readonly log: AuditLog; => (deleted)
+    - audit.handler.mts:15 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - audit.handler.mts:27 optional chain: ?. => .
+    - order-audit.publisher.mts:17 statement deleted: readonly client: ClientProxy;
+        => (deleted)
+    - order-audit.publisher.mts:18 statement deleted: readonly tenants:
+        TenantContext; => (deleted)
+    - order-audit.publisher.mts:19 statement deleted: readonly logger: Logger; =>
+        (deleted)
+    - order-audit.publisher.mts:34 optional chain: ?. => .
+    - envelope.mts:41 optional chain: ?. => .
+    - quote-client.mts:16 logical: && => ||
+    - quote-client.mts:16 logical: && => ||
+    - quote-client.mts:16 logical: && => ||
+    - quote-client.mts:20 statement deleted: readonly client: ClientProxy; =>
+        (deleted)
+    - quote-client.mts:21 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - quote-client.mts:22 statement deleted: readonly deadlineMs: number; =>
+        (deleted)
+    - quote.handler.mts:16 statement deleted: readonly service: QuoteService; =>
+        (deleted)
+    - quote.handler.mts:17 statement deleted: readonly tenants: TenantContext; =>
+        (deleted)
+    - quote.handler.mts:31 number: 0 => 1
+    - quote.handler.mts:31 optional chain: ?. => .
+    - quote.handler.mts:37 condition: error instanceof RangeError => false
+    - quote.handler.mts:37 condition: error instanceof RangeError => true
+    - quote.service.mts:15 number: 5_000 => 4999
+    - quote.service.mts:15 number: 5_000 => 5001
+    - quote.service.mts:16 number: 0 => 1
+    - quote.service.mts:16 number: 4_000_000_000_000 => 3999999999999
+    - quote.service.mts:16 number: 4_000_000_000_000 => 4000000000001
+    - quote.service.mts:19 number: 10_000 => 10001
+    - quote.service.mts:19 number: 10_000 => 9999
+    - quote.service.mts:24 statement deleted: readonly pricer: Pricer; => (deleted)
+    - quotes.controller.mts:12 statement deleted: readonly quotes: QuoteClient; =>
+        (deleted)
+    - service.mts:34 boolean: false => true
+    - service.mts:36 boolean: false => true
+    - quote-client.mts:52 cause dropped: "the quote service is unavailable", {
+        retryable: true, ca... => "the quote service is unavailable", { retryable:
+        true });
+    - quote.handler.mts:31 issue message dropped: parsed.error.issues[0]?.message ??
+        "bad quote" => "bad quote"
+    - quote.handler.mts:35 unparsed payload used: this.service.price(parsed.data) =>
+        this.service.price(payload as QuoteBodyDto)
+    - quote.handler.mts:37 range error unmapped: if (error instanceof RangeError) {
+        => if (false as boolean) {
+    - quote.dto.mts:11 limit: .min(1).max(100) => .min(1).max(101)
+    - quote.dto.mts:9 limit: quantity: z.number().int().min(0).max(10_000) =>
+        quantity: z.number().int().max(10_000)
+    - quote.dto.mts:9 limit: quantity: z.number().int().min(0).max(10_000) =>
+        quantity: z.number().int().min(0).max(10_001)
+    - quote.dto.mts:9 limit: quantity: z.number().int().min(0).max(10_000) =>
+        quantity: z.number().min(0).max(10_000)
+    - quote.dto.mts:10 limit: unitPriceMinor:
+        z.number().int().min(0).max(100_000_000) => unitPriceMinor:
+        z.number().int().max(100_000_000)
+    - quote.dto.mts:10 limit: unitPriceMinor:
+        z.number().int().min(0).max(100_000_000) => unitPriceMinor:
+        z.number().int().min(0).max(100_000_001)
+    - quote.dto.mts:8 limit: sku: z.string().min(1).max(32) => sku:
+        z.string().min(1).max(33)
+    - quote.service.mts:19 policy number: freeShippingFromMinor: 10_000 =>
+        freeShippingFromMinor: 10_001
+    - envelope.mts:45 context tenant dropped: { requestId, tenantId: tenant } => {
+        requestId, tenantId: "" }
+    - quotes.controller.mts:20 schema removed: @Body({ schema: quoteBody }) body =>
+        @Body() body
+    - order-audit.publisher.mts:34 seal moved after await: const message =
+        seal(this.tenants, getContext()?.requestI... => try {...
+    - envelope.mts:41 default request id: : "none";   const payload => : "x";  
+        const payload
+    - audit.handler.mts:27 default request id: getContext()?.requestId ?? "none" =>
+        getContext()?.requestId ?? "x"
+    - service.mts:34 graceful default: gracefulShutdown: options.gracefulShutdown ??
+        false => gracefulShutdown: options.gracefulShutdown ?? true
+    - service.mts:32 bind address: host: "127.0.0.1",       port: options.port =>
+        host: "0.0.0.0",       port: options.port
+    - quote.modules.mts:39 client address: { name: AUDIT_CLIENT,
+        ...tcp(options.auditService) }, => { name: AUDIT_CLIENT,
+        ...tcp(options.quoteService) },
+    - quote.modules.mts:38 client address: { name: QUOTE_CLIENT,
+        ...tcp(options.quoteService) }, => { name: QUOTE_CLIENT,
+        ...tcp(options.auditService) },
+    - quote.modules.mts:29 default host: host: a.host ?? "127.0.0.1" => host: a.host
+        ?? "localhost"
+    - quote.modules.mts:56 export removed: exports: [AuditLog], => (deleted)
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0

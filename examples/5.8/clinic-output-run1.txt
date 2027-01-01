@@ -1,0 +1,9 @@
+$ node examples/5.8/clinic.mts
+a. handler forgets                  failed: no tenant in this context: fail closed
+a. runAsTenant                      completed: result acme
+b. await before the claim           20 job(s) from 20 requests
+b. claim, then await                1 job(s) from 20 requests
+c. lease 100, work 150              second run starts: true
+c. lease 1000, work 150             second run starts: false
+d. jobId with a colon               Custom Id cannot contain :
+d. the adapter's hashed id          stored under the hash: true

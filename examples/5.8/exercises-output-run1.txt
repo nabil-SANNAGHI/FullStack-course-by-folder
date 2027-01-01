@@ -1,0 +1,149 @@
+$ bash examples/5.8/exercises/run-all.sh
+node v26.14.0
+=== starters (each must fail)
+$ node examples/5.8/exercises/ex-cap/check-cap.mjs
+ok   jobs up to the cap wait; the running job does not count
+FAIL the add that does not fit is refused with QueueFullError
+FAIL a refused job is stored nowhere and never runs
+ok   a job id that exists is returned, not refused, when full
+ok   room comes back when a job leaves the list
+ok   without maxWaiting there is no cap
+FAIL a refused add does not use up a generated id
+ok   a closed queue says it is closed, not that it is full
+FAIL: ex-cap: refuse a new job when maxWaiting jobs are waiting
+exit 1
+$ node examples/5.8/exercises/ex-priority/check-priority.mjs
+ok   without priorities the order is the order of the adds
+FAIL a smaller number runs first; equal numbers keep their order
+FAIL six jobs of two priorities keep the order of the adds in each
+FAIL a job without a priority counts as 0, ahead of 1 and 3
+FAIL a job id that exists is the same job, not a second one
+FAIL a negative number is ahead of 0
+ok   a job that is running is not taken back by a later urgent one
+FAIL a later job of a smaller number jumps ahead of every waiting job
+FAIL: ex-priority: take a smaller priority number first, equals in order
+exit 1
+$ node examples/5.8/exercises/ex-renew/check-renew.mjs
+FAIL a renewal before the expiry moves the expiry
+FAIL a renewal counts from now, and from its own time to live
+FAIL a long renewal is longer than the first time to live
+ok   a lease whose time ran out cannot be renewed, even unclaimed
+ok   a lease taken over answers false and leaves the new holder alone
+ok   a released lease cannot be renewed
+ok   a renewal keeps the lock held until release frees it
+FAIL a renewal may also shorten the time that is left
+ok   release by a lease that was taken over frees nothing
+FAIL renewing one name does not renew another
+FAIL: ex-renew: write renew(ttlMs) on the lease
+exit 1
+$ node examples/5.8/exercises/ex-tick/check-tick.mjs
+FAIL guard: a call during a run does nothing and resolves at once
+ok   guard: after a run ends the next call runs
+FAIL guard: a rejection goes to onError and the tick resolves (boom)
+FAIL guard: after a rejection the next call runs again (boom)
+FAIL guard: a function that throws before it returns a promise is caught (sync)
+FAIL interval: `poll` is registered by name and goes through the guard
+FAIL interval: a poll that throws is kept in `errors`, not thrown (boom)
+FAIL cron: two ticks fired by hand, one report running at a time
+ok   cron: the report is named, and its next run is at 02:00 UTC
+ok   cron: after a report that throws, the next tick still runs
+FAIL: ex-tick: guardTick, and waitForCompletion on the report cron
+exit 1
+$ node examples/5.8/exercises/ex-failed-page/check-failed-page.mjs
+FAIL the first page has `limit` jobs and the cursor of its last
+FAIL the cursor walks the list; the last page has no `next` key
+FAIL a page that ends exactly at the last job has no `next`
+ok   a limit larger than the list gives every job and no `next`
+ok   an empty list gives an empty page
+FAIL the order is the order of failed(), not the order of the ids
+FAIL the cursor is an id: a job that fails earlier does not shift a page
+FAIL the cursor of the last job gives an empty page
+FAIL a limit that is not a whole number from 1 to 100 is INVALID_INPUT
+FAIL a cursor that names no failed job is INVALID_INPUT
+FAIL: ex-failed-page: page the failed jobs with a cursor
+exit 1
+$ node examples/5.8/exercises/ex-replay/check-replay.mjs
+ok   a new import is 202 queued, with Location, and reads no status
+FAIL a replay of a succeeded import is 200 with the stored count
+FAIL a stored count of 0 is still sent
+FAIL a replay of a failed import is 200 with the error
+FAIL a replay of a running import is 202 with its status
+ok   a replay of a queued import is 202 queued
+FAIL a replay whose job is not found is 202 queued
+ok   a refusal of the service reaches the caller before the response is used
+FAIL: ex-replay: answer a replayed import with what the job is now
+exit 1
+=== solutions
+$ node examples/5.8/exercises/ex-cap/check-cap.mjs
+ok   jobs up to the cap wait; the running job does not count
+ok   the add that does not fit is refused with QueueFullError
+ok   a refused job is stored nowhere and never runs
+ok   a job id that exists is returned, not refused, when full
+ok   room comes back when a job leaves the list
+ok   without maxWaiting there is no cap
+ok   a refused add does not use up a generated id
+ok   a closed queue says it is closed, not that it is full
+PASS: the queue refuses the add that does not fit, and nothing else
+exit 0
+$ node examples/5.8/exercises/ex-priority/check-priority.mjs
+ok   without priorities the order is the order of the adds
+ok   a smaller number runs first; equal numbers keep their order
+ok   six jobs of two priorities keep the order of the adds in each
+ok   a job without a priority counts as 0, ahead of 1 and 3
+ok   a job id that exists is the same job, not a second one
+ok   a negative number is ahead of 0
+ok   a job that is running is not taken back by a later urgent one
+ok   a later job of a smaller number jumps ahead of every waiting job
+PASS: the waiting list is kept in priority order
+exit 0
+$ node examples/5.8/exercises/ex-renew/check-renew.mjs
+ok   a renewal before the expiry moves the expiry
+ok   a renewal counts from now, and from its own time to live
+ok   a long renewal is longer than the first time to live
+ok   a lease whose time ran out cannot be renewed, even unclaimed
+ok   a lease taken over answers false and leaves the new holder alone
+ok   a released lease cannot be renewed
+ok   a renewal keeps the lock held until release frees it
+ok   a renewal may also shorten the time that is left
+ok   release by a lease that was taken over frees nothing
+ok   renewing one name does not renew another
+PASS: a lease is renewed only by its holder, before it expires
+exit 0
+$ node examples/5.8/exercises/ex-tick/check-tick.mjs
+ok   guard: a call during a run does nothing and resolves at once
+ok   guard: after a run ends the next call runs
+ok   guard: a rejection goes to onError and the tick resolves
+ok   guard: after a rejection the next call runs again
+ok   guard: a function that throws before it returns a promise is caught
+ok   interval: `poll` is registered by name and goes through the guard
+ok   interval: a poll that throws is kept in `errors`, not thrown
+ok   cron: two ticks fired by hand, one report running at a time
+ok   cron: the report is named, and its next run is at 02:00 UTC
+ok   cron: after a report that throws, the next tick still runs
+PASS: the guard skips an overlap and survives an error; the cron waits
+exit 0
+$ node examples/5.8/exercises/ex-failed-page/check-failed-page.mjs
+ok   the first page has `limit` jobs and the cursor of its last
+ok   the cursor walks the list; the last page has no `next` key
+ok   a page that ends exactly at the last job has no `next`
+ok   a limit larger than the list gives every job and no `next`
+ok   an empty list gives an empty page
+ok   the order is the order of failed(), not the order of the ids
+ok   the cursor is an id: a job that fails earlier does not shift a page
+ok   the cursor of the last job gives an empty page
+ok   a limit that is not a whole number from 1 to 100 is INVALID_INPUT
+ok   a cursor that names no failed job is INVALID_INPUT
+PASS: the failed jobs are paged by an id cursor
+exit 0
+$ node examples/5.8/exercises/ex-replay/check-replay.mjs
+ok   a new import is 202 queued, with Location, and reads no status
+ok   a replay of a succeeded import is 200 with the stored count
+ok   a stored count of 0 is still sent
+ok   a replay of a failed import is 200 with the error
+ok   a replay of a running import is 202 with its status
+ok   a replay of a queued import is 202 queued
+ok   a replay whose job is not found is 202 queued
+ok   a refusal of the service reaches the caller before the response is used
+PASS: a replay of a finished import answers 200 with its outcome
+exit 0
+children left alive: 0

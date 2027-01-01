@@ -1,0 +1,183 @@
+g1 skipped (does not parse) public.mts:4 statement deleted: from "@nestjs/common"; => 
+g2 killed (ex-public, exit 1) public.mts:10 boolean: true => false
+g3 skipped (does not parse) public.mts:12 relational: < => <=
+g4 skipped (does not parse) public.mts:12 relational: > => >=
+g5 typed (ex-public, exit 0) public.mts:16 statement deleted: readonly reflector: Reflector; => 
+g6 killed (ex-public, exit 1) public.mts:18 statement deleted: this.reflector = reflector; => 
+g7 killed (ex-public, exit 1) public.mts:22 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => false
+g8 killed (ex-public, exit 1) public.mts:22 condition: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => true
+g9 killed (ex-public, exit 1) public.mts:22 relational: < => <=
+g10 killed (ex-public, exit 1) public.mts:22 relational: > => >=
+g11 killed (ex-public, exit 1) public.mts:23 boolean: true => false
+g12 skipped (does not parse) public.mts:25 relational: < => <=
+g13 typed (ex-public, exit 0) public.mts:26 statement deleted: headers: Record<string, string | undefined>; => 
+g14 skipped (does not parse) public.mts:26 relational: < => <=
+g15 skipped (does not parse) public.mts:26 relational: > => >=
+g16 skipped (does not parse) public.mts:27 relational: > => >=
+g17 killed (ex-public, exit 1) public.mts:30 condition: !TOKENS.has(token) => false
+g18 killed (ex-public, exit 1) public.mts:30 condition: !TOKENS.has(token) => true
+g19 killed (ex-public, exit 1) public.mts:30 negation: ! => 
+g20 killed (ex-public, exit 1) public.mts:33 boolean: true => false
+g21 killed (ex-public, exit 1) public.mts:41 boolean: true => false
+g22 killed (ex-public, exit 1) public.mts:49 boolean: true => false
+g23 killed (ex-public, exit 1) public.mts:51 boolean: false => true
+g24 killed (ex-public, exit 1) public.mts:52 boolean: true => false
+g25 killed (ex-public, exit 1) public.mts:59 boolean: true => false
+g26 killed (ex-public, exit 1) public.mts:62 boolean: true => false
+g27 killed (ex-order, exit 1) order.mts:16 statement deleted: calls.push(name); => 
+g28 killed (ex-order, exit 1) order.mts:23 statement deleted: note("G1"); => 
+g29 killed (ex-order, exit 1) order.mts:24 boolean: true => false
+g30 killed (ex-order, exit 1) order.mts:29 statement deleted: note("G2"); => 
+g31 killed (ex-order, exit 1) order.mts:30 negation: ! => 
+g32 skipped (does not parse) order.mts:30 relational: < => <=
+g33 skipped (does not parse) order.mts:30 relational: > => >=
+g34 killed (ex-order, exit 1) order.mts:35 statement deleted: note(`${name}:in`); => 
+g35 killed (ex-order, exit 1) order.mts:42 statement deleted: intercept = watch("I1"); => 
+g36 killed (ex-order, exit 1) order.mts:45 statement deleted: intercept = watch("I2"); => 
+g37 killed (ex-order, exit 1) order.mts:49 statement deleted: note(`P:${metadata.type}`); => 
+g38 killed (ex-order, exit 1) order.mts:50 condition: value === "bad" => false
+g39 killed (ex-order, exit 1) order.mts:50 condition: value === "bad" => true
+g40 killed (ex-order, exit 1) order.mts:50 equality: === => !==
+g41 killed (ex-order, exit 1) order.mts:56 statement deleted: note("F"); => 
+g42 skipped (does not parse) order.mts:57 relational: < => <=
+g43 skipped (does not parse) order.mts:57 relational: > => >=
+g44 survived (ex-order, exit 0) order.mts:58 number: 400 => 399
+g45 survived (ex-order, exit 0) order.mts:58 number: 400 => 401
+g46 killed (ex-order, exit 1) order.mts:75 statement deleted: note("handler"); => 
+g47 skipped (does not parse) envelope.mts:11 relational: < => <=
+g48 skipped (does not parse) envelope.mts:11 relational: > => >=
+g49 skipped (does not parse) envelope.mts:20 relational: < => <=
+g50 skipped (does not parse) envelope.mts:20 relational: > => >=
+g51 skipped (does not parse) envelope.mts:21 relational: < => <=
+g52 typed (ex-envelope, exit 0) envelope.mts:22 statement deleted: headers: Record<string, string | undefined>; => 
+g53 skipped (does not parse) envelope.mts:22 relational: < => <=
+g54 skipped (does not parse) envelope.mts:22 relational: > => >=
+g55 skipped (does not parse) envelope.mts:23 relational: > => >=
+g56 killed (ex-envelope, exit 1) envelope.mts:24 equality: === => !==
+g57 killed (ex-envelope, exit 1) envelope.mts:24 boolean: true => false
+g58 survived (ex-envelope, exit 0) envelope.mts:28 number: 0 => 1
+g59 killed (ex-envelope, exit 1) envelope.mts:35 statement deleted: handled.calls += 1; => 
+g60 killed (ex-envelope, exit 1) envelope.mts:35 number: 1 => 0
+g61 killed (ex-envelope, exit 1) envelope.mts:35 number: 1 => 2
+g62 killed (ex-refpipe, exit 1) ref-pipe.mts:9 equality: === => !==
+g63 killed (ex-refpipe, exit 1) ref-pipe.mts:10 condition: !/^PO-\d{1,6}$/.test(ref) => false
+g64 killed (ex-refpipe, exit 1) ref-pipe.mts:10 condition: !/^PO-\d{1,6}$/.test(ref) => true
+g65 killed (ex-refpipe, exit 1) ref-pipe.mts:10 negation: ! => 
+g66 killed (ex-refpipe, exit 1) ref-pipe.mts:10 number: 1 => 0
+g67 killed (ex-refpipe, exit 1) ref-pipe.mts:10 number: 1 => 2
+g68 killed (ex-refpipe, exit 1) ref-pipe.mts:10 number: 6 => 5
+g69 killed (ex-refpipe, exit 1) ref-pipe.mts:10 number: 6 => 7
+g70 typed (ex-domain, exit 0) domain.mts:10 statement deleted: readonly sku: string; => 
+g71 killed (ex-domain, exit 1) domain.mts:12 statement deleted: super(`no stock for ${sku}`); => 
+g72 survived (ex-domain, exit 0) domain.mts:13 statement deleted: this.name = "OutOfStock"; => 
+g73 typed (ex-domain, exit 0) domain.mts:14 statement deleted: this.sku = sku; => 
+g74 skipped (does not parse) domain.mts:19 relational: < => <=
+g75 skipped (does not parse) domain.mts:19 relational: > => >=
+g76 skipped (does not parse) domain.mts:21 relational: < => <=
+g77 skipped (does not parse) domain.mts:21 relational: > => >=
+g78 killed (ex-domain, exit 1) domain.mts:21 number: 409 => 408
+g79 killed (ex-domain, exit 1) domain.mts:21 number: 409 => 410
+g80 skipped (does not parse) deadline.mts:14 relational: < => <=
+g81 skipped (does not parse) deadline.mts:14 relational: > => >=
+g82 survived (ex-deadline, exit 0) deadline.mts:16 number: 30 => 29
+g83 survived (ex-deadline, exit 0) deadline.mts:16 number: 30 => 31
+g84 survived (ex-deadline, exit 0) deadline.mts:26 number: 0 => 1
+g85 survived (ex-deadline, exit 0) deadline.mts:26 number: 0 => 1
+g86 skipped (does not parse) deadline.mts:31 relational: < => <=
+g87 skipped (does not parse) deadline.mts:31 relational: > => >=
+g88 killed (ex-deadline, exit 1) deadline.mts:32 statement deleted: work.started += 1; => 
+g89 killed (ex-deadline, exit 1) deadline.mts:32 number: 1 => 0
+g90 killed (ex-deadline, exit 1) deadline.mts:32 number: 1 => 2
+g91 killed (ex-deadline, exit 1) deadline.mts:33 statement deleted: await sleep(150); => 
+g92 killed (ex-deadline, exit 1) deadline.mts:33 await: await  => 
+g93 survived (ex-deadline, exit 0) deadline.mts:33 number: 150 => 149
+g94 survived (ex-deadline, exit 0) deadline.mts:33 number: 150 => 151
+g95 killed (ex-deadline, exit 1) deadline.mts:34 statement deleted: work.finished += 1; => 
+g96 killed (ex-deadline, exit 1) deadline.mts:34 number: 1 => 0
+g97 killed (ex-deadline, exit 1) deadline.mts:34 number: 1 => 2
+g98 survived (ex-deadline, exit 0) deadline.mts:35 boolean: true => false
+g99 skipped (does not parse) deadline.mts:37 relational: < => <=
+g100 skipped (does not parse) deadline.mts:37 relational: > => >=
+g101 killed (ex-deadline, exit 1) deadline.mts:38 statement deleted: await sleep(60); => 
+g102 killed (ex-deadline, exit 1) deadline.mts:38 await: await  => 
+g103 survived (ex-deadline, exit 0) deadline.mts:38 number: 60 => 59
+g104 survived (ex-deadline, exit 0) deadline.mts:38 number: 60 => 61
+g105 survived (ex-deadline, exit 0) deadline.mts:39 boolean: true => false
+g106 killed (ex-deadline, exit 1) deadline.mts:42 boolean: true => false
+m1 killed (ex-public, exit 1) public.mts:22 reflector: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => this.reflector.get<boolean | undefined>(IS_PUBLIC, context.getHandler())
+m2 killed (ex-public, exit 1) public.mts:22 reflector: this.reflector.getAllAndOverride<boolean | undefined>(IS_PUBLIC, where) => this.reflector.get<boolean | undefined>(IS_PUBLIC, context.getClass())
+m3 killed (ex-public, exit 1) public.mts:22 reflector: getAllAndOverride<boolean | undefined> => getAllAndMerge<boolean | undefined>
+m4 killed (ex-public, exit 1) public.mts:21 targets: [context.getHandler(), context.getClass()] => [context.getClass(), context.getHandler()]
+m5 killed (ex-public, exit 1) public.mts:21 targets: [context.getHandler(), context.getClass()] => [context.getHandler()]
+m6 killed (ex-public, exit 1) public.mts:29 prefix: header.startsWith("Bearer ") => header.startsWith("Bearer")
+m7 killed (ex-public, exit 1) public.mts:29 prefix: : "";     if (!TOKENS => : header;     if (!TOKENS
+m8 killed (ex-public, exit 1) public.mts:28 header: request.headers["authorization"] ?? "" => request.headers["x-authorization"] ?? ""
+m9 killed (ex-public, exit 1) public.mts:28 header: request.headers["authorization"] ?? "" => request.headers["authorization"] ?? "Bearer tok-ana"
+m10 killed (ex-public, exit 1) public.mts:31 code: code: "UNAUTHENTICATED" => code: "UNAUTHORIZED"
+m11 killed (ex-public, exit 1) public.mts:31 throw: throw new UnauthorizedException( => throw new ForbiddenException(
+m12 killed (ex-public, exit 1) public.mts:33 result: return true;   } }  // Given => return false;   } }  // Given
+m13 killed (ex-public, exit 1) public.mts:12 tokens: new Set(["tok-ana", "tok-bo"]) => new Set(["tok-ana"])
+m14 killed (ex-public, exit 1) public.mts:51 routes: @SetMetadata(IS_PUBLIC, false) @Get("closed") => @Get("closed")
+m15 killed (ex-public, exit 1) public.mts:45 routes: @Public() @Controller("open") => @Controller("open")
+m16 killed (ex-order, exit 1) order.mts:81 prediction: "G1", "G2", "I1:in", "I2:in", "P:query", "handler", "I2:out", "I1:out", => "G2", "G1", "I1:in", "I2:in", "P:query", "handler", "I2:out", "I1:out",
+m17 killed (ex-order, exit 1) order.mts:81 prediction: "handler", "I2:out", "I1:out", => "handler", "I1:out", "I2:out",
+m18 killed (ex-order, exit 1) order.mts:81 prediction: "I2:in", "P:query", "handler" => "I2:in", "handler"
+m19 killed (ex-order, exit 1) order.mts:81 prediction: "I1:in", "I2:in", "P:query", "handler" => "I2:in", "I1:in", "P:query", "handler"
+m20 killed (ex-order, exit 1) order.mts:83 prediction: ["G1", "G2", "F"] => ["G1", "G2", "I1:in", "F"]
+m21 killed (ex-order, exit 1) order.mts:83 prediction: ["G1", "G2", "F"] => ["G2", "F"]
+m22 killed (ex-order, exit 1) order.mts:85 prediction: "I2:error", "I1:error", "F" => "I1:error", "I2:error", "F"
+m23 killed (ex-order, exit 1) order.mts:85 prediction: "I2:error", "I1:error", "F" => "I2:error", "I1:error"
+m24 killed (ex-order, exit 1) order.mts:85 prediction: "P:query", "I2:error" => "P:body", "I2:error"
+m25 killed (ex-order, exit 1) order.mts:85 prediction: "P:query", "I2:error" => "P:query", "handler", "I2:error"
+m26 killed (ex-order, exit 1) order.mts:30 guard: return !("x-deny" in => return ("x-deny" in
+m27 killed (ex-order, exit 1) order.mts:29 guard: note("G2"); => (deleted)
+m28 killed (ex-order, exit 1) order.mts:50 pipe: if (value === "bad") throw => if (value === "good") throw
+m29 killed (ex-order, exit 1) order.mts:38 interceptor: error: () => note(`${name}:error`), => (deleted)
+m30 killed (ex-order, exit 1) order.mts:37 interceptor: next: () => note(`${name}:out`), => (deleted)
+m31 killed (ex-order, exit 1) order.mts:71 binding: @UseGuards(G2) => (deleted)
+m32 killed (ex-order, exit 1) order.mts:67 binding: { provide: APP_PIPE, useClass: P }, => (deleted)
+m33 killed (ex-order, exit 1) order.mts:68 binding: { provide: APP_FILTER, useClass: F }, => (deleted)
+m34 killed (ex-order, exit 1) order.mts:74 binding: @UseInterceptors(I2) @Get() => @Get()
+m35 survived (ex-order, exit 0) order.mts:65 binding: { provide: APP_GUARD, useClass: G1 },   { provide: APP_INTERCEPTOR, useClass: I1 }, => { provide: APP_INTERCEPTOR, useClass: I1 },   { provide: APP_GUARD, useClass: G1 },
+m36 survived (ex-order, exit 0) order.mts:58 answer: .status(400).json({ by: "F" }) => .status(500).json({ by: "F" })
+m37 killed (ex-envelope, exit 1) envelope.mts:12 envelope: map((data) => ({ data })) => map((data) => data)
+m38 killed (ex-envelope, exit 1) envelope.mts:12 envelope: map((data) => ({ data })) => map((data) => ({ data: [data] }))
+m39 killed (ex-envelope, exit 1) envelope.mts:24 header: request.headers["x-cache-only"] === "1" => request.headers["x-cache-only"] === "2"
+m40 killed (ex-envelope, exit 1) envelope.mts:24 header: request.headers["x-cache-only"] === "1" => request.headers["x-cache-only"] !== undefined
+m41 killed (ex-envelope, exit 1) envelope.mts:24 header: request.headers["x-cache-only"] => request.headers["x-cache"]
+m42 killed (ex-envelope, exit 1) envelope.mts:24 stale: of({ stale: true }) => of({ stale: false })
+m43 killed (ex-envelope, exit 1) envelope.mts:24 stale: : next.handle();   } }  export const handled => : of({ stale: false });   } }  export const handled
+m44 killed (ex-envelope, exit 1) envelope.mts:31 order: @UseInterceptors(Stale, Envelope) => @UseInterceptors(Envelope, Stale)
+m45 killed (ex-envelope, exit 1) envelope.mts:35 count: handled.calls += 1; => handled.calls += 2;
+m46 killed (ex-refpipe, exit 1) ref-pipe.mts:9 normalise: value.trim().toUpperCase() => value.toUpperCase()
+m47 killed (ex-refpipe, exit 1) ref-pipe.mts:9 normalise: value.trim().toUpperCase() => value.trim()
+m48 killed (ex-refpipe, exit 1) ref-pipe.mts:14 normalise: return ref;   } => return value as string;   }
+m49 killed (ex-refpipe, exit 1) ref-pipe.mts:10 regex: /^PO-\d{1,6}$/ => /^PO-\d{1,7}$/
+m50 killed (ex-refpipe, exit 1) ref-pipe.mts:10 regex: /^PO-\d{1,6}$/ => /^PO-\d{2,6}$/
+m51 killed (ex-refpipe, exit 1) ref-pipe.mts:10 regex: /^PO-\d{1,6}$/ => /PO-\d{1,6}$/
+m52 killed (ex-refpipe, exit 1) ref-pipe.mts:10 regex: /^PO-\d{1,6}$/ => /^PO-\d{1,6}/
+m53 killed (ex-refpipe, exit 1) ref-pipe.mts:10 regex: /^PO-\d{1,6}$/ => /^PO-\d*$/
+m54 survived (ex-refpipe, exit 0) ref-pipe.mts:10 regex: /^PO-\d{1,6}$/ => /^PO-[0-9a-z]{1,6}$/
+m55 killed (ex-refpipe, exit 1) ref-pipe.mts:9 type: typeof value === "string" ? => typeof value !== "string" ?
+m56 killed (ex-refpipe, exit 1) ref-pipe.mts:9 type: value.trim().toUpperCase() : "" => value.trim().toUpperCase() : String(value)
+m57 killed (ex-refpipe, exit 1) ref-pipe.mts:12 code: code: "INVALID_REF" => code: "INVALID"
+m58 killed (ex-refpipe, exit 1) ref-pipe.mts:11 status: throw new BadRequestException( => throw new NotFoundException(
+m59 killed (ex-refpipe, exit 1) ref-pipe.mts:21 route: @Param("ref", RefPipe) => @Param("ref")
+m60 killed (ex-domain, exit 1) domain.mts:18 catch: @Catch(OutOfStock) => @Catch()
+m61 killed (ex-domain, exit 1) domain.mts:18 catch: @Catch(OutOfStock) => @Catch(Error)
+m62 killed (ex-domain, exit 1) domain.mts:21 status: .status(409) => .status(400)
+m63 killed (ex-domain, exit 1) domain.mts:22 code: code: "OUT_OF_STOCK" => code: "OUT_OF_STOCKS"
+m64 killed (ex-domain, exit 1) domain.mts:22 body: .json({ error: { code: "OUT_OF_STOCK" } }) => .json({ error: { code: "OUT_OF_STOCK", sku: "S-1" } })
+m65 killed (ex-domain, exit 1) domain.mts:22 body: .json({ error: { code: "OUT_OF_STOCK" } }) => .json({ error: { code: "OUT_OF_STOCK", message: _error.message } })
+m66 killed (ex-domain, exit 1) domain.mts:27 binding: @UseFilters(StockFilter) => (deleted)
+m67 killed (ex-deadline, exit 1) deadline.mts:16 deadline: timeout(30) => timeout(300)
+m68 killed (ex-deadline, exit 1) deadline.mts:16 deadline: timeout(30) => timeout(100)
+m69 killed (ex-deadline, exit 1) deadline.mts:16 deadline: timeout(30) => timeout(10_000)
+m70 killed (ex-deadline, exit 1) deadline.mts:17 rethrow: error instanceof TimeoutError => true
+m71 killed (ex-deadline, exit 1) deadline.mts:17 rethrow: error instanceof TimeoutError => !(error instanceof TimeoutError)
+m72 killed (ex-deadline, exit 1) deadline.mts:18 code: code: "TIMEOUT" => code: "DEADLINE"
+m73 killed (ex-deadline, exit 1) deadline.mts:18 status: new ServiceUnavailableException( => new NotFoundException(
+m74 killed (ex-deadline, exit 1) deadline.mts:28 binding: @UseInterceptors(Deadline) => (deleted)
+m75 killed (ex-deadline, exit 1) deadline.mts:33 handler: await sleep(150); => await sleep(10);
+m76 killed (ex-deadline, exit 1) deadline.mts:34 handler: work.finished += 1; => (deleted)
+m77 killed (ex-deadline, exit 1) deadline.mts:32 handler: work.started += 1; => (deleted)

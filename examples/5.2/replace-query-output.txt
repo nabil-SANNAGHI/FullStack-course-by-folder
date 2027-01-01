@@ -1,0 +1,5 @@
+$ node examples/5.2/replace-query.mts
+assign query -> Cannot set property query of #<IncomingMessage> which has only a getter
+query after assignment: {"limit":"1"}
+query after defineProperty: {"limit":9}
+response: {"params":{"ref":"REPLACED"},"query":{"limit":9}}

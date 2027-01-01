@@ -1,0 +1,4 @@
+[Nest] <pid> - <time> ERROR [ExceptionHandler] UnknownDependenciesException [Error]: Nest can't resolve dependencies of the Notifier (?). Please make 
+
+exit event, code 1
+exit 1

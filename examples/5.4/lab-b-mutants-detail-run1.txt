@@ -1,0 +1,122 @@
+g1 survived (all tests) orders.controller.mts:26 statement deleted: readonly orders: OrdersService; => 
+g2 killed (own tests) orders.controller.mts:29 statement deleted: this.orders = orders; => 
+g3 hung (own tests (timeout, exit 124), LEFT 2 folder(s)) orders.controller.mts:36 boolean: true => false
+g4 skipped (does not parse) orders.controller.mts:37 relational: < => <=
+g5 skipped (does not parse) orders.controller.mts:37 relational: > => >=
+g6 killed (own tests) orders.controller.mts:38 statement deleted: await this.orders.place(order); => 
+g7 killed (own tests) orders.controller.mts:38 await: await  => 
+g8 killed (own tests) orders.controller.mts:39 statement deleted: res.location(`/orders/${encodeURIComponent(order.ref)}`); => 
+g9 skipped (does not parse) orders.controller.mts:46 relational: < => <=
+g10 skipped (does not parse) orders.controller.mts:46 relational: > => >=
+g11 killed (own tests) orders.controller.mts:61 condition: order === undefined => false
+g12 killed (own tests) orders.controller.mts:61 condition: order === undefined => true
+g13 killed (own tests) orders.controller.mts:61 equality: === => !==
+g14 survived (all tests) orders.service.mts:22 statement deleted: readonly orders: OrderService; => 
+g15 survived (all tests) orders.service.mts:23 statement deleted: readonly logger: Logger; => 
+g16 killed (own tests) orders.service.mts:30 statement deleted: this.orders = createOrderService(storeRepository(store, lines)); => 
+g17 killed (own tests) orders.service.mts:31 statement deleted: this.logger = logger; => 
+g18 skipped (does not parse) orders.service.mts:34 relational: < => <=
+g19 skipped (does not parse) orders.service.mts:34 relational: > => >=
+g20 killed (own tests) orders.service.mts:35 statement deleted: await this.orders.place(order); => 
+g21 killed (own tests) orders.service.mts:35 await: await  => 
+g22 killed (own tests) orders.service.mts:36 statement deleted: this.logger.info("order placed", { ref: order.ref }); => 
+g23 skipped (does not parse) orders.service.mts:43 relational: < => <=
+g24 skipped (does not parse) orders.service.mts:43 relational: > => >=
+g25 skipped (does not parse) orders.service.mts:47 relational: < => <=
+g26 skipped (does not parse) orders.service.mts:47 relational: > => >=
+g27 survived (all tests) store.module.mts:35 statement deleted: readonly store: OrderStore; => 
+g28 killed (own tests) store.module.mts:38 statement deleted: this.store = store; => 
+g29 skipped (does not parse) store.module.mts:41 relational: < => <=
+g30 skipped (does not parse) store.module.mts:41 relational: > => >=
+g31 killed (own tests) store.module.mts:42 statement deleted: await this.store.close(); => 
+g32 killed (own tests) store.module.mts:42 await: await  => 
+g33 killed (own tests) store.module.mts:51 equality: === => !==
+g34 killed (other tests, LEFT 16 folder(s)) store.module.mts:72 boolean: true => false
+g35 skipped (type position: no runtime effect) nest-host.mts:18 relational: < => <=
+g36 skipped (type position: no runtime effect) nest-host.mts:18 relational: > => >=
+g37 skipped (type position: no runtime effect) nest-host.mts:19 relational: < => <=
+g38 skipped (type position: no runtime effect) nest-host.mts:19 relational: > => >=
+g39 killed (own tests) nest-host.mts:26 number: 1_048_576 => 1048575
+g40 killed (own tests) nest-host.mts:26 number: 1_048_576 => 1048577
+g41 killed (own tests) nest-host.mts:29 statement deleted: settings.disable("x-powered-by"); => 
+g42 killed (own tests) nest-host.mts:30 statement deleted: settings.set("etag", false); => 
+g43 killed (own tests) nest-host.mts:30 boolean: false => true
+g44 killed (own tests) nest-host.mts:31 statement deleted: settings.enable("case sensitive routing"); => 
+g45 killed (own tests) nest-host.mts:32 statement deleted: settings.enable("strict routing"); => 
+g46 killed (other tests) nest-host.mts:33 boolean: false => true
+g47 killed (own tests) nest-host.mts:33 boolean: false => true
+g48 survived (all tests) nest-host.mts:33 boolean: false => true
+g49 killed (own tests, LEFT 16 folder(s)) nest-host.mts:34 await: await  => 
+g50 killed (own tests) nest-host.mts:36 await: await  => 
+g51 killed (own tests) nest-host.mts:37 statement deleted: app = created; => 
+g52 killed (own tests) nest-host.mts:40 condition: headersTimeout !== undefined => false
+g53 killed (own tests) nest-host.mts:40 condition: headersTimeout !== undefined => true
+g54 killed (own tests) nest-host.mts:40 equality: !== => ===
+g55 killed (own tests) nest-host.mts:41 condition: requestTimeout !== undefined => false
+g56 killed (own tests) nest-host.mts:41 condition: requestTimeout !== undefined => true
+g57 killed (own tests) nest-host.mts:41 equality: !== => ===
+g58 killed (own tests) nest-host.mts:42 condition: keepAliveTimeout !== undefined => false
+g59 killed (own tests) nest-host.mts:42 condition: keepAliveTimeout !== undefined => true
+g60 killed (own tests) nest-host.mts:42 equality: !== => ===
+g61 killed (own tests) nest-host.mts:47 statement deleted: app = undefined; => 
+g62 killed (own tests) nest-host.mts:48 statement deleted: await open?.close(); => 
+g63 killed (own tests) nest-host.mts:48 await: await  => 
+g64 killed (own tests) nest-host.mts:48 optional chain: ?. => .
+m1 killed (own tests) orders.controller.mts:50 route order: // Declared before ":ref": "export" would otherwise be re... => @Get(":ref")...
+m2 killed (own tests) orders.controller.mts:51 export path: @Get("export") => @Get("exports")
+m3 killed (own tests) orders.controller.mts:54 export type: type: "application/x-ndjson" => type: "application/json"
+m4 killed (own tests) orders.controller.mts:53 export type: this.orders.exportLines(), {... => this.orders.exportLines())
+m5 killed (own tests) orders.controller.mts:53 export body: return new StreamableFile(this.orders.exportLines(), {... => return [] as never;
+m6 survived (all tests) orders.controller.mts:21 factory: .join("; ") => .join(", ")
+m7 survived (all tests) orders.controller.mts:21 factory: issues.map((issue) => issue.message) => issues.slice(0, 1).map((issue) => issue.message)
+m8 killed (own tests) orders.controller.mts:33 status: @HttpCode(HttpStatus.CREATED) => @HttpCode(HttpStatus.OK)
+m9 survived (all tests) orders.controller.mts:33 status: @HttpCode(HttpStatus.CREATED) => (deleted)
+m10 survived (all tests) orders.controller.mts:32 decorator order: @Post()   @HttpCode(HttpStatus.CREATED) => @HttpCode(HttpStatus.CREATED)   @Post()
+m11 killed (own tests) orders.controller.mts:60 find forwarding: this.orders.find(ref) => this.orders.find(ref.toUpperCase())
+m12 survived (all tests) orders.service.mts:20 decorator: @Injectable() => (deleted)
+m13 survived (all tests) orders.service.mts:48 export: return this.orders.exportLines(); => return this.orders.exportLines().pause();
+m14 killed (own tests) orders.service.mts:28 token: @Inject(EXPORT_LINES) lines: ExportLines, => @Inject(LOGGER) lines: ExportLines,
+m15 killed (own tests) store.module.mts:62 log name: path.join(config.DATA_DIR, LOG_NAME) => path.join(config.DATA_DIR, "orders.log")
+m16 killed (own tests) store.module.mts:62 log folder: path.join(config.DATA_DIR, LOG_NAME) => path.join(".", LOG_NAME)
+m17 killed (own tests) store.module.mts:68 borrowed export: { provide: EXPORT_LINES, useValue: exportLines } => { provide: EXPORT_LINES, useValue: noExport }
+m18 killed (own tests) store.module.mts:68 provider removed: { provide: EXPORT_LINES, useValue: exportLines },... => (deleted)
+m19 killed (own tests) store.module.mts:58 provider removed: {... => (deleted)
+m20 killed (other tests, LEFT 16 folder(s)) store.module.mts:74 exports: exports: [ORDER_STORE, EXPORT_LINES] => exports: [ORDER_STORE]
+m21 killed (own tests) store.module.mts:49 default: const { store, exportLines = noExport } = options; => const { store, exportLines } = options;
+m22 killed (own tests) store.module.mts:28 default: throw new Error("a borrowed store needs exportLines to ex... => return undefined as never;
+m23 killed (own tests) store.module.mts:60 inject removed: inject: [CONFIG],... => inject: [],...
+m24 killed (other tests) app.module.mts:31 not forwarded: StoreModule.forRoot({ store, exportLines }) => StoreModule.forRoot({ store })
+m25 killed (own tests) nest-host.mts:27 not forwarded: AppModule.register({ env, logger, store, exportLines }) => AppModule.register({ env, logger, store })
+m26 killed (own tests) nest-host.mts:30 setting: settings.set("etag", false) => settings.set("etag", "weak")
+m27 killed (own tests) nest-host.mts:32 setting: settings.enable("strict routing") => settings.disable("strict routing")
+m28 killed (own tests) nest-host.mts:31 setting: settings.enable("case sensitive routing") => settings.disable("case sensitive routing")
+m29 killed (own tests) nest-host.mts:29 setting: settings.disable("x-powered-by") => settings.enable("x-powered-by")
+m30 killed (own tests) nest-host.mts:34 adapter: new ExpressAdapter(settings) => new ExpressAdapter()
+m31 killed (own tests) nest-host.mts:34 adapter: NestFactory.create(root, new ExpressAdapter(settings), qu... => NestFactory.create(root, quiet)
+m32 survived (all tests) nest-host.mts:33 body parser flag: bodyParser: false => bodyParser: true
+m33 survived (all tests) nest-host.mts:33 body parser flag: , bodyParser: false } => }
+m34 killed (own tests) nest-host.mts:35 body parser: created.useBodyParser("json", { limit: bodyLimit }); // b... => (deleted)
+m35 killed (own tests) nest-host.mts:35 body parser: useBodyParser("json" => useBodyParser("urlencoded"
+m36 killed (own tests) nest-host.mts:35 limit: { limit: bodyLimit } => {}
+m37 killed (own tests) nest-host.mts:35 limit: { limit: bodyLimit } => { limit: 1_048_576 }
+m38 killed (own tests) nest-host.mts:26 limit: bodyLimit = 1_048_576 } => bodyLimit }
+m39 killed (own tests) nest-host.mts:35 order: created.useBodyParser("json", { limit: bodyLimit }); // b... => await created.init();...
+m40 killed (own tests) order-api.suite.mts:59 gate: features.pipeline === false => features.pipeline !== false
+m41 killed (own tests) order-api.suite.mts:59 gate: features.pipeline === false => features.pipeline === true
+m42 killed (own tests) order-api.suite.mts:60 gate: { ...always, skip: "needs the request pipeline (Chapter 5... => { ...always }
+m43 killed (own tests) order-api.suite.mts:59 gate: const limit = features.pipeline === false... => const limit = always;
+m44 survived (all tests) order-api.suite.mts:60 gate reason: skip: "needs the request pipeline (Chapter 5.5)" => skip: "x"
+m45 killed (own tests) order-api.suite.mts:147 case gated: a body that is not JSON is 400 BAD_JSON`, limit => a body that is not JSON is 400 BAD_JSON`, always
+m46 killed (own tests) order-api.suite.mts:136 case gated: ${method} ${path} is 405 with Allow ${allow}`, limit => ${method} ${path} is 405 with Allow ${allow}`, always
+m47 killed (own tests) order-api.suite.mts:186 case gated: a failing store is 500 INTERNAL with no message`, limit => a failing store is 500 INTERNAL with no message`, always
+m48 survived (all tests, counts only: pass 11 -> 10, skipped 13 -> 14) order-api.suite.mts:69 case ungated: GET /health is 200 {"status":"ok"}`, always => GET /health is 200 {"status":"ok"}`, limit
+m49 survived (all tests, counts only: pass 11 -> 10, skipped 13 -> 14) order-api.suite.mts:193 case ungated: a failing export ends the body, the server lives`, always => a failing export ends the body, the server lives`, limit
+m50 survived (all tests, counts only: pass 11 -> 10, skipped 13 -> 14) order-api.suite.mts:117 case ungated: GET /orders/export is NDJSON of every order`, always => GET /orders/export is NDJSON of every order`, limit
+m51 killed (own tests) contract.test.mts:24 argument: { list: true, pipeline: false } => { list: true }
+m52 survived (all tests, counts only: pass 11 -> 8, skipped 13 -> 13) contract.test.mts:24 argument: { list: true, pipeline: false } => { pipeline: false }
+m53 killed (own tests) contract.test.mts:11 argument: openTempStore(scenario) => openTempStore()
+m54 survived (all tests) contract.test.mts:20 cleanup: await host.close(); => (deleted)
+m55 survived (all tests, LEFT 11 folder(s)) contract.test.mts:21 cleanup: await fixture.dispose(); => (deleted)
+m56 survived (all tests) contract.test.mts:18 cleanup: server.closeAllConnections(); => (deleted)
+m57 survived (all tests) host-settings.test.mts:91 argument: { bodyLimit: size } => { bodyLimit: size + 1 }
+m58 killed (own tests) host-settings.test.mts:82 argument: start(t, "failing-put") => start(t, "normal")

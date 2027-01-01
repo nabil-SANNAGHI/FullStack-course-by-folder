@@ -1,0 +1,6 @@
+express 4.22.3
+/sync-throw 500 handled: sync boom
+  [process] unhandledRejection: async boom
+/async-throw no answer: TimeoutError
+  [process] unhandledRejection: undefined
+/async-reject-undefined no answer: TimeoutError

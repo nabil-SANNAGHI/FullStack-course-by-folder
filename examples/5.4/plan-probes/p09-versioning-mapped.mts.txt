@@ -1,0 +1,37 @@
+// P9: URI versioning (the mechanism) and @nestjs/mapped-types 12.0.2 with class-validator.
+import { Controller, Get, Module, Post, VersioningType, Body, ValidationPipe } from "@nestjs/common";
+import { OmitType, PartialType } from "@nestjs/mapped-types";
+import { IsInt, IsOptional, IsString, Min } from "class-validator";
+import { hit, show, start } from "./h.mts";
+
+class CreateDto { @IsString() name!: string; @IsInt() @Min(1) qty!: number; }
+class UpdateDto extends PartialType(CreateDto) {}
+class NameOnlyDto extends OmitType(CreateDto, ["qty"] as const) {}
+class Opt { @IsOptional() @IsString() note?: string; }
+
+@Controller({ path: "orders", version: "1" })
+class OrdersV1 { @Get() list() { return { v: 1 }; } }
+@Controller({ path: "orders", version: "2" })
+class OrdersV2 {
+  @Get() list() { return { v: 2 }; }
+  @Post("u") u(@Body(new ValidationPipe({ transform: true })) b: UpdateDto) {
+    return { keys: Object.keys(b), isUpdate: b instanceof UpdateDto };
+  }
+  @Post("n") n(@Body(new ValidationPipe()) b: NameOnlyDto) { return { b }; }
+  @Post("o") o(@Body(new ValidationPipe()) b: Opt) { return { b }; }
+}
+
+@Module({ controllers: [OrdersV1, OrdersV2] })
+class AppModule {}
+
+const { app, url } = await start(AppModule, (a) => a.enableVersioning({ type: VersioningType.URI }));
+try {
+  show("GET /v1/orders  ", await hit(`${url}/v1/orders`));
+  show("GET /v2/orders  ", await hit(`${url}/v2/orders`));
+  show("GET /orders     ", await hit(`${url}/orders`));
+  show("PartialType ok  ", await hit(`${url}/v2/orders/u`, "POST", '{"name":"x"}'));
+  show("PartialType bad ", await hit(`${url}/v2/orders/u`, "POST", '{"qty":0}'));
+  show("OmitType        ", await hit(`${url}/v2/orders/n`, "POST", '{"name":"x"}'));
+} finally {
+  await app.close();
+}

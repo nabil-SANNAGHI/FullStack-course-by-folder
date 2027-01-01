@@ -1,0 +1,11 @@
+$ node examples/5.1/strictness.mts
+default router:
+  GET /orders/PO-1 -> 200
+  GET /ORDERS/PO-1 -> 200
+  GET /orders/PO-1/ -> 200
+  GET /orders/export/ -> 200
+strict + caseSensitive:
+  GET /orders/PO-1 -> 200
+  GET /ORDERS/PO-1 -> 404
+  GET /orders/PO-1/ -> 404
+  GET /orders/export/ -> 404

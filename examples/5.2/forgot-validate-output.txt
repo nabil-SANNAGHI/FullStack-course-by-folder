@@ -1,0 +1,3 @@
+$ node examples/5.2/forgot-validate.mts
+POST /v1/orders   400 {"error":{"code":"INVALID_ORDER","message":"qty: not an integer"}}
+POST /v1/returns  201 {"type":"string","plusOne":"21"}

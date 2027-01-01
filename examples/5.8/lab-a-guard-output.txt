@@ -1,0 +1,14 @@
+$ sed -i 's/current.expiresAt > now()/current.expiresAt >= now()/' \
+    api-nest/src/jobs/job-lock.mts
+changed lines: 1
+$ npx tsc -p api-nest --noEmit; echo $?
+0
+$ npm run build:nest && node --test \
+    api-nest/dist/api-nest/test/job-lock.test.mjs
+build exit: 0
+✖ memory: a lease expires at its exact millisecond; the old holder cannot release
+ℹ tests 6
+ℹ pass 5
+ℹ fail 1
+ℹ skipped 0
+the live lock is unchanged: yes

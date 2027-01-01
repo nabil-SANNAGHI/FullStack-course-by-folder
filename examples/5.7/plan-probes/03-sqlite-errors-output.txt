@@ -1,0 +1,17 @@
+$ node dist/03-sqlite-errors.mjs
+duplicate primary key    Error code=ERR_SQLITE_ERROR errcode=1555 errstr="constraint failed"
+                         message: UNIQUE constraint failed: o.tenant, o.ref
+CHECK violated           Error code=ERR_SQLITE_ERROR errcode=275 errstr="constraint failed"
+                         message: CHECK constraint failed: total >= 0
+NOT NULL violated        Error code=ERR_SQLITE_ERROR errcode=1299 errstr="constraint failed"
+                         message: NOT NULL constraint failed: o.total
+no such table            Error code=ERR_SQLITE_ERROR errcode=1 errstr="SQL logic error"
+                         message: no such table: nope
+syntax error             Error code=ERR_SQLITE_ERROR errcode=1 errstr="SQL logic error"
+                         message: near "SELEC": syntax error
+wrong type, STRICT       Error code=ERR_SQLITE_ERROR errcode=3091 errstr="constraint failed"
+                         message: cannot store TEXT value in INTEGER column o.total
+second writer, busy      Error code=ERR_SQLITE_ERROR errcode=5 errstr="database is locked"
+                         message: database is locked
+temporary folder removed
+exit 0

@@ -1,0 +1,40 @@
+$ bash examples/5.10/exercises/probe-exercise-survivors.sh
+node v26.15.1
+--- profile.mts:26, the tie-break of the sort
+a[0] <= b[0] ? -1 : 1: 300 inputs, same lines as the solution
+a[0] < b[0] ? -2 : 1: 300 inputs, same lines as the solution
+a[0] < b[0] ? -1 : 2: 300 inputs, same lines as the solution
+a[0] < b[0] ? -1 : 0: 300 inputs, same lines as the solution
+--- peers.mts:7 and :8, the parts compared
+i <= 3, versions of three parts: 300 inputs, same lines as the solution
+i < 4, versions of three parts: 300 inputs, same lines as the solution
+a[i] ?? 1, versions of three parts: 300 inputs, same lines as the solution
+a[i] ?? 1, versions of one to three parts: DIFFERENT, the first pair of lines:
+  < >=1.2.1 1.2 false
+  > >=1.2.1 1.2 true
+  lines that differ: 1
+b[i] ?? 1, versions of three parts: 300 inputs, same lines as the solution
+--- split.mts:14, the parameter reassigned
+params = [] after the filters: 300 inputs, same lines as the solution
+--- profile.mts:13, the g flag
+the g flag on the literal: 300 inputs, same lines as the solution
+--- profile.mts:14, match before node:, or node: before match
+node: checked first, urls Node produces: 300 inputs, same lines as the solution
+node: checked first, with a node: url that holds node_modules/x/: DIFFERENT, the first pair of lines:
+  < [["this program",8],["(native, gc, idle)",3],["node internals",3],["a",2],["@nestjs/core",1]] culp
+  > [["this program",8],["node internals",5],["(native, gc, idle)",3],["@nestjs/core",1]] culprit @nes
+  lines that differ: 129
+--- controls: a real bug must be told apart by the same drivers
+control, ties in the other order: DIFFERENT, the first pair of lines:
+  < [["this program",10],["(native, gc, idle)",3],["pino",3],["@nestjs/core",1]] culprit pino
+  ---
+  lines that differ: 135
+control, < accepts its base: DIFFERENT, the first pair of lines:
+  < >=1.2.0 <1.4.0 1.4.0 false
+  > >=1.2.0 <1.4.0 1.4.0 true
+  lines that differ: 3
+control, the first string is the stack: DIFFERENT, the first pair of lines:
+  < {"context":"","stack":"two\nlines","values":[[2],"undefined"]} input kept
+  > {"context":"","stack":"Error: x\n    at pay (o:1:1)","values":[[2],"undefined"]} input kept
+  lines that differ: 44
+real tree unchanged: file hashes of exercises and solutions

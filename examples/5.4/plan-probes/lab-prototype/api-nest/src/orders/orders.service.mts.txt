@@ -1,0 +1,39 @@
+import type { Readable } from "node:stream";
+import { Inject, Injectable } from "@nestjs/common";
+import type { SupplierOrder } from "acme-orders";
+import type { OrderStore } from "../../../server/src/store/file-store.mts";
+import type { Logger } from "../../../server/src/log/logger.mts";
+import { storeRepository } from "../../../api-express/src/orders/repository.mts";
+import { createOrderService } from "../../../api-express/src/orders/service.mts";
+import type { OrderPage, OrderService } from "../../../api-express/src/orders/service.mts";
+import type { Cursor } from "../../../server/src/codec/cursor.mts";
+import { EXPORT_LINES, LOGGER, ORDER_STORE } from "../tokens.mts";
+
+@Injectable()
+export class OrdersService {
+  readonly logger: Logger;
+  readonly inner: OrderService;
+
+  constructor(
+    @Inject(ORDER_STORE) store: OrderStore,
+    @Inject(LOGGER) logger: Logger,
+    @Inject(EXPORT_LINES) exportLines: () => Readable,
+  ) {
+    this.logger = logger;
+    this.inner = createOrderService(storeRepository(store, exportLines));
+  }
+
+  async place(order: SupplierOrder): Promise<void> {
+    await this.inner.place(order);
+    this.logger.info("order placed", { ref: order.ref });
+  }
+  find(ref: string): SupplierOrder | undefined {
+    return this.inner.find(ref);
+  }
+  list(query: { cursor?: Cursor | undefined; limit: number }): Promise<OrderPage> {
+    return this.inner.list(query);
+  }
+  exportLines(): Readable {
+    return this.inner.exportLines();
+  }
+}

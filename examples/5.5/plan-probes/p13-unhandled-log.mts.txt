@@ -1,0 +1,21 @@
+// P13: who logs a bug when no filter of ours exists: Nest's built-in filter and logger.
+import { BadRequestException, Controller, Get, Module } from "@nestjs/common";
+import { hit, start } from "./h.mts";
+
+@Controller("t")
+class T {
+  @Get("bug") bug(): never { throw new Error("secret detail"); }
+  @Get("bad") bad(): never { throw new BadRequestException("nope"); }
+}
+@Module({ controllers: [T] }) class M {}
+
+for (const [label, logger] of [["logger: ['error']", ["error" as const]], ["logger: false", false as const]] as const) {
+  console.log(`== ${label}`);
+  const { app, url } = await start(M, undefined, { logger: logger as never });
+  try {
+    for (const p of ["bug", "bad"]) {
+      const r = await hit(`${url}/t/${p}`);
+      console.log(`  GET /t/${p} -> ${r.status} ${r.text}`);
+    }
+  } finally { await app.close(); }
+}

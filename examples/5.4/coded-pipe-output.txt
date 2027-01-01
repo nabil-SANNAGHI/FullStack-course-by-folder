@@ -1,0 +1,3 @@
+$ node scripts/run-nest-example.mjs examples/5.4/coded-pipe.mts
+body  400 {"error":{"code":"INVALID_ORDER","message":"ref is required"}}
+query 400 {"error":{"code":"INVALID_QUERY","message":"limit must be 1 to 100"}}

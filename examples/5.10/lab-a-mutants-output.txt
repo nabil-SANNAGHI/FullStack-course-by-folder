@@ -1,0 +1,130 @@
+$ bash examples/5.10/probe-lab-a-mutants.sh
+scratch baseline: ℹ pass 320 ℹ fail 0  processes left: 0, folders left: 0
+generated 152: skipped 6 (4 does not parse, 2 type position: no runtime effect)
+run 146: killed by the module's own test file 133, killed only by another test file 0,
+    hung 1, survived 12
+runs that left a process or a temporary folder behind: 0
+by class (run: killed + hung / survived):
+  allow header       1    1 / 0
+  always registered  1    1 / 0
+  always up          1    1 / 0
+  attach removed     1    1 / 0
+  await              2    2 / 0
+  boolean            3    3 / 0
+  boot context removed 5    5 / 0
+  boot contexts      1    1 / 0
+  boot level         2    2 / 0
+  check key          1    1 / 0
+  close skipped      1    1 / 0
+  closes twice       1    1 / 0
+  condition          14   13 / 1
+  context dropped    1    1 / 0
+  controller removed 1    1 / 0
+  debug level        1    1 / 0
+  equality           10   10 / 0
+  error level        1    1 / 0
+  error log style    1    1 / 0
+  error message      2    2 / 0
+  error stack dropped 1    1 / 0
+  fallback removed   1    1 / 0
+  fatal flag         1    1 / 0
+  fatal level        1    1 / 0
+  fatal stack        1    1 / 0
+  field name         2    2 / 0
+  graceful timeout   1    1 / 0
+  health never attached 1    1 / 0
+  healthcheck decorator 1    1 / 0
+  indicator removed  1    1 / 0
+  inverted           2    2 / 0
+  key ignored        1    1 / 0
+  logger before init 1    1 / 0
+  logger not exported 1    1 / 0
+  logger not installed 1    1 / 0
+  logger not provided 1    1 / 0
+  logical            2    2 / 0
+  logs not buffered  1    1 / 0
+  negation           1    1 / 0
+  never registered   1    1 / 0
+  number             14   13 / 1
+  object label       1    1 / 0
+  object message     1    1 / 0
+  one string         1    1 / 0
+  option dropped     1    1 / 0
+  params dropped     1    1 / 0
+  readiness ignores health 1    1 / 0
+  ready field        2    2 / 0
+  reasons dropped    1    1 / 0
+  relational         2    2 / 0
+  rethrow all        1    1 / 0
+  roles dropped      1    1 / 0
+  roles widened      1    1 / 0
+  route              1    1 / 0
+  signal             1    1 / 0
+  source dropped     1    1 / 0
+  stack pattern      3    2 / 1
+  starting is ready  1    1 / 0
+  starting state     1    1 / 0
+  state dropped      1    1 / 0
+  statement deleted  28   19 / 9
+  status changed     1    1 / 0
+  status dropped     1    1 / 0
+  swallow all        1    1 / 0
+  two strings swapped 1    1 / 0
+  verbose dropped    1    1 / 0
+  verbose level      1    1 / 0
+  warn level         1    1 / 0
+by file:
+  app.module.mts           3    3 / 0
+  core.module.mts          2    2 / 0
+  health-details.controller.mts 23   21 / 2
+  nest-host.mts            10   10 / 0
+  nest-logger.mts          83   76 / 7
+  observability.module.mts 6    6 / 0
+  readiness.indicator.mts  12   10 / 2
+  serve-nest.mts           1    1 / 0
+  startup-log.service.mts  6    5 / 1
+hung (still running at the 60 s limit, ended by timeout): exit 124 x 1; 137 would mean
+    the -k kill was needed
+survivors (12), grouped by reason (count, reason, then file:line, class, change):
+  1x equivalent, by proof: with no string, or one string that is not a stack, both
+      branches of `split` return `{ context: only, stack: undefined, values }`
+      (`strings.at(-1)` is `only` or `undefined`, `strings.at(-2)` is `undefined`); a
+      string that looks like a stack never reaches the line; the probe agrees (`none` and
+      `plain string` print the same in the mutant)
+    - nest-logger.mts:30 condition: strings.length >= 2 => true
+  1x equivalent, by the same proof: at `>= 1` the only new case is exactly one plain
+      string, where `at(-1)` is `only` and `at(-2)` is `undefined`, the object the last
+      line returns
+    - nest-logger.mts:30 number: 2 => 1
+  4x a declared member is deleted (a class field, or a member of the return type of
+      `split`); the constructor still assigns it and the body still returns it, so run
+      time is the same on every input tried; `tsc -p api-nest` rejects it (TS2339,
+      TS2353), so the typecheck gate kills it, the tests do not
+    - nest-logger.mts:38 statement deleted: readonly logger: Logger; => (deleted)
+    - nest-logger.mts:20 statement deleted: readonly context: string | undefined; =>
+        (deleted)
+    - nest-logger.mts:21 statement deleted: readonly stack: string | undefined; =>
+        (deleted)
+    - nest-logger.mts:22 statement deleted: readonly values: readonly unknown[]; =>
+        (deleted)
+  5x the constructor still assigns the property, so run time behaves the same; `tsc -p
+      api-nest` rejects it (TS2339), so the typecheck gate kills it, the tests do not
+    - readiness.indicator.mts:17 statement deleted: readonly indicators:
+        HealthIndicatorService; => (deleted)
+    - readiness.indicator.mts:18 statement deleted: readonly source:
+        ReadinessSource; => (deleted)
+    - health-details.controller.mts:17 statement deleted: readonly health:
+        HealthCheckService; => (deleted)
+    - health-details.controller.mts:18 statement deleted: readonly readiness:
+        ReadinessIndicator; => (deleted)
+    - startup-log.service.mts:12 statement deleted: readonly logger: Logger; =>
+        (deleted)
+  1x no lab test feeds a line that is not indented, and a test could: every frame of a
+      real V8 stack has spaces before `at`, so both patterns accept a real stack (probe:
+      `real stack` is the same in the mutant); only `Error: x\nat here` differs, and the
+      probe shows it
+    - nest-logger.mts:15 stack pattern: /\n\s+at / => /\n\s*at /
+temporary folders the scratch run left in its TMPDIR: 0
+lab files in the repository unchanged: yes
+git status and diff of acme-orders unchanged: yes
+processes left now: 0
