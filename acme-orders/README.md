@@ -1,11 +1,12 @@
 # Acme Orders
 
 The running project of the course: a multi-tenant ordering platform. Each chapter's
-guided lab extends it. It has a health check (src/), a Vite + React web app (web/) and a
-Next.js 16 app (web-next/, Part 03).
+guided lab extends it. It has a health check (src/), a Vite + React web app (web/), a
+Next.js 16 app (web-next/, Part 03), the Node.js order service (server/, Part 04) and the
+same API as an Express 5 app (api-express/) and as NestJS modules (api-nest/, Part 05).
 
-- `npm test` runs the node:test suite (`src/`, `web/`, `web-next/test` and `server/` tests) through tsx.
-- `npm run typecheck` runs `tsc` on src/, `tsc -p web`, `tsc -p web-next` and `tsc -p server`.
+- `npm test` runs the node:test suite (`src/`, `web/`, `web-next/test`, `server/`, `api-express/` and `api-contract/` tests) through tsx, then `npm run test:nest` (669 tests, then 336 Nest tests, at the end of Part 05).
+- `npm run typecheck` runs `tsc` on src/, `tsc -p web`, `tsc -p web-next`, `tsc -p server`, `tsc -p api-express` and `tsc -p api-nest`.
 - `npm run dev:web` starts the Vite dev server; `npm run build:web` builds web/dist/.
 - `npm run dev:server` starts the order HTTP server (Chapter 4.7) on port 3671 (needs API_TOKEN: Section 4.8.12).
 - `node server/bin/serve-cluster.mts` runs the server as a cluster with a restart policy (Section 4.9.12): one worker, or `WORKERS=n` for more (the store is per process).

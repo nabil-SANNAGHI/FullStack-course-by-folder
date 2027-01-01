@@ -1,6 +1,6 @@
 # Progress
 
-Next: Review Part 05
+Next: Part 06 planning (Part 05 is complete)
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2027-01-01 | Part 05 fix pass | reviews/part-05.md (Resolutions), book/05-express-nestjs/5.2.02, 5.4.05, 5.6.07 (marker), 5.7.06, 5.10.04, 5.10.10 and 5.10.16 (generated), examples/5.10/{drain-room.mts,drain-room-output(-run1).txt,probe-drain-room.sh,templates/,key-template.md}, examples/{5.2,5.4,5.6,5.7}/templates/, examples/tsconfig.nest.build.json, acme-orders/README.md, GUIDE.md, course/{glossary (sorted),outline,versions,decisions (D479-D483),progress,plans/part-05}.md | Node v26.15.1. All 15 findings handled (M-1 checked by a run: the claim was narrower than stated, see D479). Gates: npm test 669 + 336, typecheck, site 14, check-book, check-refs, typecheck:examples, build/key/check-blocks 5.1-5.10 green. Part 05: 63,701 prose words. |
 | 2027-01-01 | 5.10 review fixes | reviews/chapter-5.10.md (Resolutions), book/05-express-nestjs/5.10.01 to .06, .08 to .13 and .16 (generated), examples/5.10/{templates/,key-template.md,upgrade.mts,probe-upgrade.sh,upgrade-output(-run1).txt,express-by-nest-version.txt,clinic.mts,nest-logger-cut.mts,request-cost.mts}, acme-orders/api-nest/test/{adapters,production-deps}.test.mts (comments only, same line counts), course/{glossary,decisions (D473-D478),progress}.md | Node v26.15.1. All 21 findings handled: 20 fixed (2 major, 14 minor, 4 nit), F-21 left (optional). Author decisions taken by standing delegation at the reviewer's recommendation: F-01 reword to what was observed (D473), F-02 two sentences and a cross-reference to 5.9.7, no wiring (D474), F-12 keep D472 and lengthen further reading (D475); F-13 scope stated, not widened (D476). One printed output changed (upgrade owner names, D477), run twice, identical. No new test or mutant: 669 + 336 tests, Lab A 146, Lab B 216, exercises 232. Prose 6,441 words (cap 6,950); sections 5.10.3 409/410, 5.10.6 366/367, 5.10.8 378/378, 5.10.11 410/410, 5.10.12 400/400, 5.10.16 1,446/1,450; 5.10.10 is 327 (log row updated). |
 | 2027-01-01 | 5.10.16 Summary, cheat sheet, further reading, answer key | book/05-express-nestjs/5.10.16-summary-answer-key.md (generated), examples/5.10/key-template.md, course/{decisions (D471-D472),progress}.md | Node v26.15.1. Built by `node examples/5.10/build-key.mjs` from saved files only; no new run, no new example, no glossary row (no new term). Summary (one sentence per core section and both labs, 669 + 336 tests, through-line, forward to Part 06), a checklist, ten interview answers (each cited to its section, with follow-up, trade-off and failure mode), quiz answers 1-9 (nine `@@evidence@@` rows `quiz-output.txt :: ^N `: `["failed","Ctx"]`; `{"apiKey":"[REDACTED]"}`; HealthIndicator false, HealthIndicatorService true; 0, 1, 0; `status code`; `.cpuprofile`; 0 errors reported, emitted `export const n = "x";`; 0 and 1; fastify 15, hono 0), six solutions with their saved check slices, what the mutants mean (Lab A 146 run, 133 killed, 1 hung, 12 survived, `m10` the one real gap; Lab B 216 run, 210 killed, 1 hung, 5 survived, deleted `COPY` lines; exercises 232 run, 12 survived, all equivalent or unreachable), the `::: version` box, a not-verified list and two recalled Nest pages. 1,415 prose words by `word-count.mjs --sections` (plan 1,400, hard stop 1,450); chapter 6,215 (cap 6,300 before review). `acme-orders`, `server/src`, `api-express/src` untouched. Gates: check-book, check-refs (0 broken), `--check` of sections and keys 5.1 to 5.10 equal, check-blocks 0 problems, typecheck:examples, site `npm test` 14 pass, acme-orders typecheck 0 and `npm test` 669 + 336. Chapter 5.10 written, awaiting review. Next: Review Chapter 5.10 |
 | 2027-01-01 | 5.10.15 Interview and quiz | book/05-express-nestjs/5.10.15-interview-quiz.md (generated), examples/5.10/{quiz.mts,probe-quiz.sh,quiz-output(-run1).txt,templates/5.10.15-interview-quiz.md}, course/{decisions (D469-D470),progress}.md | Node v26.15.1. 251 prose words (target 250, ceiling 270). Ten interview questions citing 5.10.2 to 5.10.10; nine quiz items in one program run as `node examples/5.10/quiz.mts` (no Nest decorators, no server, no port, pid, path or clock; two runs identical, no leftover process). Run: 1 `["failed","Ctx"]`; 2 `{"apiKey":"[REDACTED]"}`; 3 HealthIndicator false, HealthIndicatorService true; 4 SIGTERM listeners 0, 1, 0; 5 Fastify reply has `status code` (no `json`, `set`); 6 `.cpuprofile`; 7 0 errors reported, emitted `export const n = "x";`; 8 exit 0 and 1; 9 fastify 15, hono 0. **key-template.md (5.10.16) must draw from:** `examples/5.10/quiz-output.txt` by `@@evidence@@` rows `quiz-output.txt :: ^N ` for N = 1 to 9 (the section prints the code, not the output, as 5.9.15), plus the ten interview answers from the cited sections. No glossary row (no new term). `acme-orders`, `server/src`, `api-express/src` untouched. Deviations: D469-D470. Next: 5.10.16 |
@@ -976,7 +977,8 @@ Part review: complete (2026-12-23), reviews/part-04.md (Resolution table: all 13
 
 Part plan: course/plans/part-05.md (Status: approved, automatic, 2026-12-29)
 Chapter plans: approved automatically (2026-12-29)
-Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000 prose words (ceiling 70,000); lab dirs `acme-orders/api-express/`, `api-nest/`, `api-contract/`; baseline `npm test` 569 (263 in server/).
+Part status: complete (2027-01-01) — 10 chapters, 160 section files, 63,701 prose words (budget 64,000, ceiling 70,000); lab dirs `acme-orders/api-express/`, `api-nest/`, `api-contract/`; `npm test` ends at 669 tests plus 336 in `test:nest`; review in reviews/part-05.md
+Part review: complete (2027-01-01), reviews/part-05.md (Resolutions: all 15 findings resolved).
 
 | Chapter | Title | Status |
 | --- | --- | --- |
@@ -989,7 +991,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 | 5.7 | Data Access in NestJS | complete |
 | 5.8 | Background Jobs, Scheduling & Queues | complete |
 | 5.9 | Microservices & Transports | complete |
-| 5.10 | NestJS in Production: Observability, Performance & Upgrades | complete (reviewed and fixed) |
+| 5.10 | NestJS in Production: Observability, Performance & Upgrades | complete |
 
 ### Part 06 — Databases, Caching & Data Modeling
 

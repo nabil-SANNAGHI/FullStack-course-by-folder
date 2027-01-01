@@ -222,6 +222,7 @@ that. Output saved in `examples/3.11/versions-output.txt`.
 | Tool | Pinned | Notes | Source command |
 | --- | --- | --- | --- |
 | Docker Engine and CLI | 29.9.3 (API 1.56, build 5457199) | Chapter 3.11 image and container runs | `docker version --format '{{.Server.Version}}'` printed `29.9.3` |
+| Docker Engine and CLI (Chapter 5.10) | 29.10.2 (build 57d3ebd) | Used by Section 5.10.12's image build and run; 29.9.3 above remains the Chapter 3.11 and 4.11 row. The base image is still the 4.11 pin below | `docker --version` printed `Docker version 29.10.2, build 57d3ebd` (checked 2027-01-01) |
 | Docker Buildx (BuildKit) | 0.39.0 | `ARG` versus secret mounts, layer cache | `docker buildx version` printed `github.com/docker/buildx v0.39.0 360040a...` |
 | `node:26.14.0-bookworm-slim` | digest `sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c`; Node v26.14.0, npm 11.21.3, Debian 12.15, user `node` uid 1000 | The floating `node:26-bookworm-slim` printed v26.15.0 on 2026-12-16, so the book pins the full tag | `docker image inspect --format '{{index .RepoDigests 0}}'`; `docker run --rm IMAGE node -v` |
 | nginx | 1.30.9 (`nginx:stable-alpine`, digest `sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce`) | Used only in Section 3.11.9 | `docker run --rm nginx:stable-alpine nginx -v` printed `nginx version: nginx/1.30.9` |

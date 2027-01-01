@@ -431,6 +431,30 @@ chapter plan and decisions.md as Part 03's final review recorded 3.6 (do not sil
 drop files). Labs are guided like Part 04's: one run, real output, tests that `npm test`
 runs.
 
+**As built (2027-01-01, final review m-3, N-4).** The table above is the plan; it is not
+amended, and the next Part plan reads the real structure. Recorded in decisions.md and
+the chapter plans: (1) the Part has 160 section files, not 164 (5.3, 5.5, 5.8 and 5.10
+have 16 files each, 5.8 to 5.10 with nine core sections; D317, D371 and D430, the chapter plans for 5.3 and 5.5). (2) Files
+that moved or split: `store/tokens.mts`, `config/config.provider.mts`,
+`log/logger.provider.mts` and `orders/orders.service.mts` with `tenant-store.mts` became
+`src/tokens.mts`, `core/core.module.mts`, `config/namespaces.mts` and the `data/*`
+adapters and unit of work (`data/` has ten files); 5.8's `jobs/nightly-export.mts` and
+`import.processor.mts` became twelve files in `jobs/` (with `job-lock.mts`,
+`tenant-job.mts`, `receipt.processor.mts`). (3) The plan's examples-only `@nestjs/config`
+became a real module in Lab 5.6. (4) Final tree: `api-express/` (`bin`, `src/{errors,
+health,middleware,orders,validation}`, `create-app.mts`, 15 test files), `api-nest/`
+(`bin`, `src/{audit,auth,config,core,data,health,jobs,observability,orders,pipeline,quote,
+startup,store,tenant}`, 62 test files, `Dockerfile`) and `api-contract/` (the shared
+suite); `server/` changed in one seam only (`createServer` in `start-app.mts`) plus two
+tests. `npm test` counts: 596 then 620 (5.1), 656 then 669 (5.2), then 669 plus
+`test:nest` 34, 64, 100, 125, 189, 246, 293 and 336 at the end of 5.3 to 5.10; the plan's
+targets (601 to 859, "two runner summaries") added the Nest tests to the root count and
+were not kept. (5) The Nest CLI (`nest new`, `nest generate`) is not run in a temporary
+folder as section 4 planned: 5.3.4 prints the CLI's `package.json` scripts and names
+`nest start` and `nest build`, and 5.3.16 says `nest build` is not run (deviation N-4).
+(6) 5.10's "security pointers" are one paragraph in 5.10.10 (`enableCors`, `helmet`,
+`@nestjs/throttler`, `@nestjs/swagger`: recalled, not run), added in the final fix pass.
+
 ## 7. Word budget (prose words)
 
 Target 6,400 prose words per chapter on average; each chapter lands within 5,500-7,000

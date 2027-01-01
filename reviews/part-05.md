@@ -381,3 +381,37 @@ Everything else (m-1, m-2, m-5, m-6, N-1 to N-6) is a meaning-preserving fix the
 can apply without a decision: m-1 README/GUIDE lines, m-2 progress.md, m-5 one
 versions.md row, m-6 the glossary sort script, N-1 one clause, N-2 one clause, N-3 16
 outline titles or nothing, N-6 one template line. Nothing found blocks starting Part 06.
+
+## Resolutions (2027-01-01, Part 05 fix pass)
+
+The four author decisions of section 8 were taken as the reviewer recommended (standing
+delegation; D479 to D483 in course/decisions.md). Node.js 26.15.1.
+
+| Finding | Status | Resolution |
+| --- | --- | --- |
+| M-1 | fixed, narrower than stated | Verified by a saved, run example (`examples/5.10/drain-room.mts`, `probe-drain-room.sh`, two identical runs): with the timeouts scaled to 2,000 and 1,000 ms, a 1,600 ms request in flight at the signal finished (200, exit 0); the same request sent 900 ms after the signal, inside the grace wait, was cut (exit 1, forced line); a 2,600 ms request in flight was cut. So the claim "a request in flight at SIGTERM and longer than 5 s is cut" was wrong as written: an in-flight request has the whole `SHUTDOWN_TIMEOUT_MS`; `SHUTDOWN_TIMEOUT_MS - READINESS_GRACE_MS` is the room of a request that arrives at the end of the grace (the server keeps accepting then). The true risk remains (a 10,000 ms handler arriving late in the grace is cut at the defaults). 5.10.4 now has the run and the rule "keep `HANDLER_TIMEOUT_MS` at or below `SHUTDOWN_TIMEOUT_MS - READINESS_GRACE_MS`, or raise the timeout"; 5.10.16 answer 3 has one clause. Defaults, tests and Section 4.11.10 unchanged (D479). |
+| m-1 | fixed | README intro and the `npm test` and `npm run typecheck` lines name server/, api-express/, api-contract/, api-nest/ and `test:nest`; GUIDE.md has `dev:express`, `dev:nest`, `build:nest`, `test:nest`, the Nest Dockerfile build, the final counts and a paragraph on the throwaway `redis-server` (5.8, 5.9) and the optional Docker build (5.10.12). |
+| m-2 | fixed | progress.md: Part status complete (63,701 words), Part review line, chapter statuses all `complete`, Next: Part 06 planning, Part-level decisions entry D483. |
+| m-3 | decided | "As built (2027-01-01)" paragraph appended to course/plans/part-05.md section 6 (D480). |
+| m-4 | fixed | 5.4.5: one sentence pointing to Sections 5.5.6 and 5.5.7; 5.4.5 ends at 362 (ceiling 367) after two cuts (D481). |
+| m-5 | fixed | versions.md row "Docker Engine and CLI (Chapter 5.10) 29.10.2", source `docker --version` printed `Docker version 29.10.2, build 57d3ebd`; 29.9.3 stays the 3.11 row. |
+| m-6 | fixed | Glossary sorted by lower-cased term with backticks and asterisks stripped: 0 out-of-order pairs, 1,353 rows unchanged (the site sorts by itself, so its tests do not depend on file order). |
+| m-7 | decided | 5.10.10 names `app.enableCors()`, `helmet`, `@nestjs/throttler`, `@nestjs/swagger` with Chapter 8.4, 7.11 and 7.4, marked "recalled, verify at" two docs.nestjs.com pages, not run; 346 words (ceiling 356) (D481). |
+| m-8 | decided | Commit ids kept; merge `claude/part-05` without squash or rebase; recorded in D482 and GUIDE.md. |
+| N-1 | fixed | 5.2.2: the error-handling middleware is "the request boundary of Section 1.7.3" (361 words, ceiling 378); 5.5.9 not touched (no need). |
+| N-2 | fixed | 5.7.6 text and the glossary row: "not the HTTP suite of Section 5.1.11" (384, ceiling 410). |
+| N-3 | fixed | 19 outline titles (not 16: the headings of the ten "Summary ... Answer Key" entries included) aligned to the book headings. |
+| N-4 | recorded | Deviation in the plan's As built paragraph: the Nest CLI is not run in a temporary folder (5.3.4 prints its scripts). |
+| N-5 | no action | As the review said. |
+| N-6 | fixed | `@@generated@@` is the first line of the 5.6.7 template; rebuilt; the marker comment adds 7 counted words to 5.6 (6,344 to 6,351). |
+
+Other changes: `examples/tsconfig.nest.build.json` excludes `5.10/drain-room.mts` (it imports
+`acme-orders/server` and runs as plain `node`). 5.10.4 ends at 421 (ceiling 421) and 5.10.16
+at 1,446 (hard stop 1,450): both were cut inside themselves to fit.
+
+Gates after the fixes: `acme-orders` typecheck exit 0; `npm test` 669 pass then `test:nest`
+336 pass (no test added); `site` 14 pass; check-book 806 files, no problems; check-refs 4,952
+references, 0 broken, 169 forward; typecheck:examples four configs ok; build-section and
+build-key `--check` 5.1 to 5.10 all equal; check-blocks 0 problems in all ten. Part 05 prose:
+5.1 6,816; 5.2 5,992; 5.3 6,667; 5.4 6,112; 5.5 6,170; 5.6 6,351; 5.7 6,472; 5.8 6,423; 5.9
+6,213; 5.10 6,485; total 63,701 (budget 64,000, ceiling 70,000).

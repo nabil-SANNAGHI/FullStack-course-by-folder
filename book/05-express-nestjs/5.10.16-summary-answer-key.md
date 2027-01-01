@@ -21,8 +21,8 @@ SLOs are Chapter 9.7; Part 06 takes the service to its first database.
 
 Keep two habits from this chapter. First, print what the library does before you trust
 a claim about it: which methods a reply has, how many listeners exist, what `tsc`
-reported. Second, when two things must agree, give them one source, as the health
-routes and the signal owner show.
+reported. Second, give two things that must agree one source, as the health
+routes show.
 
 When production behaves oddly, ask in this order. Who owns the signal (Section
 5.10.4)? Which logger wrote the line (Section 5.10.2)? Does the route read the one
@@ -47,7 +47,8 @@ staff token (Section 5.10.11). Failure mode: the details route without its catch
 (Section 5.10.4). Follow-up: Nest ignored a second `SIGTERM` while a hook was stuck;
 the coordinator exited 1. Trade-off: the hooks run in the `nest` step with no signal
 name. Failure mode: two owners left two listeners, and the exit
-code was not the coordinator's alone.
+code was not the coordinator's alone. Keep `HANDLER_TIMEOUT_MS` within
+`SHUTDOWN_TIMEOUT_MS - READINESS_GRACE_MS`.
 
 **4. Why did the filter answer 500 on Fastify?** Its reply has `code`, not `json` or
 `set`, so the Express calls threw (Section 5.10.5). Follow-up: a neutral filter,

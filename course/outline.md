@@ -726,13 +726,13 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.1.12 Guided lab B: the middleware stack, the server and the seam (guided lab) -> 5.1.12-lab-stack-seam.md
   - 5.1.13 Common mistakes and debugging clinic (debugging clinic) -> 5.1.13-common-mistakes.md
   - 5.1.14 Exercises (exercises) -> 5.1.14-exercises.md
-  - 5.1.15 Interview questions and self-check quiz (interview) -> 5.1.15-interview-quiz.md
-  - 5.1.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.1.16-summary-answer-key.md
+  - 5.1.15 Interview questions and quiz (interview) -> 5.1.15-interview-quiz.md
+  - 5.1.16 Summary, cheat sheet, further reading and answer key (summary) -> 5.1.16-summary-answer-key.md
 - 5.2 Express Error Handling, Validation & Project Structure
   - 5.2.1 Why this matters, objectives and prerequisites -> 5.2.01-why-this-matters.md
   - 5.2.2 Error-handling middleware and the catch-all 404 (core) -> 5.2.02-error-middleware.md
-  - 5.2.3 The paths that skip the handler: final handler, headers sent, a client that left (core) -> 5.2.03-failure-paths.md
-  - 5.2.4 The query string: parsers, arrays and coercion (core) -> 5.2.04-query-string.md
+  - 5.2.3 The paths that skip the handler (core) -> 5.2.03-failure-paths.md
+  - 5.2.4 The query string (core) -> 5.2.04-query-string.md
   - 5.2.5 Validation middleware and typed requests (core) -> 5.2.05-validation-middleware.md
   - 5.2.6 Structure by hand: layers and feature folders (core) -> 5.2.06-layers-feature-folders.md
   - 5.2.7 The composition root: `createApp(deps)` (core) -> 5.2.07-composition-root.md
@@ -743,8 +743,8 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.2.12 Guided lab B: feature folders and the composition root (guided lab) -> 5.2.12-lab-structure-root.md
   - 5.2.13 Common mistakes and debugging clinic (debugging clinic) -> 5.2.13-common-mistakes.md
   - 5.2.14 Exercises (exercises) -> 5.2.14-exercises.md
-  - 5.2.15 Interview questions and self-check quiz (interview) -> 5.2.15-interview-quiz.md
-  - 5.2.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.2.16-summary-answer-key.md
+  - 5.2.15 Interview questions and quiz (interview) -> 5.2.15-interview-quiz.md
+  - 5.2.16 Summary, cheat sheet, further reading and answer key (summary) -> 5.2.16-summary-answer-key.md
 - 5.3 NestJS Architecture: Modules, Providers & Dependency Injection
   - 5.3.1 Why this matters, objectives and prerequisites -> 5.3.01-why-this-matters.md
   - 5.3.2 Dependency injection and the container, by hand (core) -> 5.3.02-di-container.md
@@ -761,7 +761,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.3.13 Common mistakes and debugging clinic (debugging clinic) -> 5.3.13-common-mistakes.md
   - 5.3.14 Exercises (exercises) -> 5.3.14-exercises.md
   - 5.3.15 Interview questions and quiz (interview) -> 5.3.15-interview-quiz.md
-  - 5.3.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.3.16-summary-answer-key.md
+  - 5.3.16 Summary, cheat sheet, further reading and answer key (summary) -> 5.3.16-summary-answer-key.md
 - 5.4 Controllers, DTOs & Validation with Standard Schema
   - 5.4.1 Why this matters, objectives and prerequisites -> 5.4.01-why-this-matters.md
   - 5.4.2 Controllers and routes (core) -> 5.4.02-controllers-routes.md
@@ -778,7 +778,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.4.13 Common mistakes and debugging clinic (debugging clinic) -> 5.4.13-common-mistakes.md
   - 5.4.14 Exercises (exercises) -> 5.4.14-exercises.md
   - 5.4.15 Interview questions and quiz (interview) -> 5.4.15-interview-quiz.md
-  - 5.4.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.4.16-summary-answer-key.md
+  - 5.4.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.4.16-summary-answer-key.md
 - 5.5 The Request Pipeline: Middleware, Guards, Interceptors, Pipes & Filters
   - 5.5.1 Why this matters, objectives and prerequisites -> 5.5.01-why-this-matters.md
   - 5.5.2 The request pipeline: six elements and their order (core) -> 5.5.02-pipeline-order.md
@@ -795,7 +795,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.5.13 Common mistakes and debugging clinic (debugging clinic) -> 5.5.13-common-mistakes.md
   - 5.5.14 Exercises (exercises) -> 5.5.14-exercises.md
   - 5.5.15 Interview questions and quiz (interview) -> 5.5.15-interview-quiz.md
-  - 5.5.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.5.16-summary-answer-key.md
+  - 5.5.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.5.16-summary-answer-key.md
 - 5.6 Configuration, Request Context & Multi-Tenancy in NestJS
   - 5.6.1 Why this matters, objectives and prerequisites -> 5.6.01-why-this-matters.md
   - 5.6.2 `@nestjs/config`: `forRoot`, `ConfigService` and failing at start (core) -> 5.6.02-config-module.md
@@ -812,7 +812,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.6.13 Common mistakes and debugging clinic (debugging clinic) -> 5.6.13-common-mistakes.md
   - 5.6.14 Exercises (exercises) -> 5.6.14-exercises.md
   - 5.6.15 Interview questions and quiz (interview) -> 5.6.15-interview-quiz.md
-  - 5.6.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.6.16-summary-answer-key.md
+  - 5.6.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.6.16-summary-answer-key.md
 - 5.7 Data Access in NestJS
   - 5.7.1 Why this matters, objectives and prerequisites -> 5.7.01-why-this-matters.md
   - 5.7.2 The repository and the port (core) -> 5.7.02-repository-port.md
@@ -829,7 +829,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.7.13 Common mistakes and debugging clinic (debugging clinic) -> 5.7.13-common-mistakes.md
   - 5.7.14 Exercises (exercises) -> 5.7.14-exercises.md
   - 5.7.15 Interview questions and quiz (interview) -> 5.7.15-interview-quiz.md
-  - 5.7.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.7.16-summary-answer-key.md
+  - 5.7.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.7.16-summary-answer-key.md
 - 5.8 Background Jobs, Scheduling & Queues
   - 5.8.1 Why this matters, objectives and prerequisites -> 5.8.01-why-this-matters.md
   - 5.8.2 Background jobs and the `JobQueue` port (core) -> 5.8.02-job-queue-port.md
@@ -839,14 +839,14 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.8.6 Many instances: a lease so one runs the tick (core) -> 5.8.06-many-instances-lock.md
   - 5.8.7 In-process events with `@OnEvent` (core) -> 5.8.07-in-process-events.md
   - 5.8.8 The asynchronous API: `202`, the job resource, idempotency by key (core) -> 5.8.08-async-api-imports.md
-  - 5.8.9 BullMQ on Redis, examples only (core) -> 5.8.09-bullmq-redis.md
+  - 5.8.9 BullMQ on Redis (examples only) (core) -> 5.8.09-bullmq-redis.md
   - 5.8.10 Shutting a queue down (core) -> 5.8.10-shutting-down-queue.md
   - 5.8.11 Guided lab A: the queue, the tenant, the nightly export, the event (guided lab) -> 5.8.11-lab-queue-schedule-events.md
   - 5.8.12 Guided lab B: the imports API, idempotency, shutdown and the mutants (guided lab) -> 5.8.12-lab-imports-mutants.md
   - 5.8.13 Common mistakes and debugging clinic (debugging clinic) -> 5.8.13-common-mistakes.md
   - 5.8.14 Exercises (exercises) -> 5.8.14-exercises.md
   - 5.8.15 Interview questions and quiz (interview) -> 5.8.15-interview-quiz.md
-  - 5.8.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.8.16-summary-answer-key.md
+  - 5.8.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.8.16-summary-answer-key.md
 - 5.9 Microservices & Transports
   - 5.9.1 Why this matters, objectives and prerequisites -> 5.9.01-why-this-matters.md
   - 5.9.2 From a function call to a message: the first service on TCP (core) -> 5.9.02-call-to-message.md
@@ -854,7 +854,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.9.4 The client: `ClientProxy`, `ClientsModule`, timeouts and retries (core) -> 5.9.04-client-timeouts-retries.md
   - 5.9.5 Errors across the wire: `RpcException` and the caller (core) -> 5.9.05-errors-across-the-wire.md
   - 5.9.6 Context across a process: the envelope (core) -> 5.9.06-context-across-processes.md
-  - 5.9.7 Is the other service alive? Status, a ping and a close (core) -> 5.9.07-is-it-alive.md
+  - 5.9.7 Is it alive? Status, ping, close (core) -> 5.9.07-is-it-alive.md
   - 5.9.8 The hybrid application (core) -> 5.9.08-hybrid-application.md
   - 5.9.9 Redis and the other transports (core) -> 5.9.09-redis-and-other-transports.md
   - 5.9.10 Testing a microservice, and when not to split (core) -> 5.9.10-testing-and-when-not-to-split.md
@@ -863,12 +863,12 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.9.13 Common mistakes and debugging clinic (debugging clinic) -> 5.9.13-common-mistakes.md
   - 5.9.14 Exercises (exercises) -> 5.9.14-exercises.md
   - 5.9.15 Interview questions and quiz (interview) -> 5.9.15-interview-quiz.md
-  - 5.9.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.9.16-summary-answer-key.md
+  - 5.9.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.9.16-summary-answer-key.md
 - 5.10 NestJS in Production: Observability, Performance & Upgrades
   - 5.10.1 Why this matters, objectives and prerequisites -> 5.10.01-why-this-matters.md
-  - 5.10.2 What the process says: `Logger`, `LoggerService`, `bufferLogs` and an adapter (core) -> 5.10.02-logging-in-nest.md
-  - 5.10.3 Is it alive and ready: Terminus over the Part 04 probes (core) -> 5.10.03-health-with-terminus.md
-  - 5.10.4 How it stops: `enableShutdownHooks`, `app.close()` and the coordinator (core) -> 5.10.04-shutdown-in-nest.md
+  - 5.10.2 Logging in Nest (Logger, LoggerService, bufferLogs, adapter) (core) -> 5.10.02-logging-in-nest.md
+  - 5.10.3 Health with Terminus (core) -> 5.10.03-health-with-terminus.md
+  - 5.10.4 Shutdown: enableShutdownHooks, app.close(), the coordinator (core) -> 5.10.04-shutdown-in-nest.md
   - 5.10.5 Express or Fastify adapter, and the filter that breaks (core) -> 5.10.05-express-or-fastify-adapter.md
   - 5.10.6 What a request costs: the pipeline, measured (core) -> 5.10.06-what-a-request-costs.md
   - 5.10.7 What starting costs, and one profile (core) -> 5.10.07-startup-cost-and-profiling.md
@@ -880,7 +880,7 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.10.13 Common mistakes and debugging clinic (debugging clinic) -> 5.10.13-common-mistakes.md
   - 5.10.14 Exercises (exercises) -> 5.10.14-exercises.md
   - 5.10.15 Interview questions and quiz (interview) -> 5.10.15-interview-quiz.md
-  - 5.10.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.10.16-summary-answer-key.md
+  - 5.10.16 Summary, cheat sheet, further reading, answer key (summary) -> 5.10.16-summary-answer-key.md
 
 ## Part 06 — Databases, Caching & Data Modeling (book/06-databases-caching/)
 
