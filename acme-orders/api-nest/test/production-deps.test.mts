@@ -1,7 +1,7 @@
 // file: acme-orders/api-nest/test/production-deps.test.mts
 // A package that api-nest/src imports is needed when the image runs `npm ci --omit=dev`
-// (Section 5.10.8), so it must be a dependency, not a devDependency. The quote module
-// imports @nestjs/microservices when it loads, even with no quote service configured.
+// (Section 5.10.8), so it must be a dependency, not a devDependency. Only api-nest/src
+// is scanned; server/src and src, which the image also runs, are not.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { builtinModules } from "node:module";

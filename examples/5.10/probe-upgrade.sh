@@ -14,8 +14,8 @@ for r in "" "-run1"; do
   } > $out/upgrade-output$r.txt
 done
 # The Nest 11 line is read from the planning-day registry probe (nothing installed).
-{ echo "\$ grep express (plan-probes/10-upgrade-output.txt, npm view, read 2027-01-01)"
-  grep --no-group-separator -B1 '"express"' $out/plan-probes/10-upgrade-output.txt \
+# (The book prints these four lines under a prose caption, not a `$` line.)
+{ grep --no-group-separator -B1 '"express"' $out/plan-probes/10-upgrade-output.txt \
     | sed -E 's/.*(platform-express@[0-9.]+).*/\1/; s/.*"express":"([0-9.]+)".*/  express \1/'
 } > $out/express-by-nest-version.txt
 diff $out/upgrade-output.txt $out/upgrade-output-run1.txt \

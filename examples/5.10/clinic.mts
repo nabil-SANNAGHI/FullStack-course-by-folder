@@ -297,6 +297,9 @@ else if (mode === "server-http" || mode === "server-nest") {
   const { loadRun } = (await import(loadFile)) as { loadRun: Load };
   const plain = await measure("http", loadRun);
   const nest = await measure("nest", loadRun);
+  // Margins in the two saved runs of request-cost.mts: the throughput ratio of Nest on
+  // Express over node:http is 1.29 and 1.32 (limit 1.5); the CPU ratio is 1.95 and 2.0
+  // (limit 1.5). Nest on Fastify would sit at 1.45 and 1.50 and flip the second line.
   const ratio = nest.throughput / plain.throughput;
   console.log(`  client throughput of Nest within 1.5x of node:http: `
     + `${ratio > 1 / 1.5 && ratio < 1.5}`);

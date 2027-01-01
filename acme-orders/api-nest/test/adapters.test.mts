@@ -1,7 +1,7 @@
 // file: acme-orders/api-nest/test/adapters.test.mts
 // One module on the Express adapter and on the Fastify adapter (Section 5.10.5): the
 // filter of Section 5.5.9 is written for Express and fails on Fastify, a filter that asks
-// HttpAdapterHost to reply works on both, and the load script of Section 4.9.9 reports
+// HttpAdapterHost to reply works on both, and the load script of Section 4.9.12 reports
 // the same shape from both. Shape only: a comparison of two timings is not a test.
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";

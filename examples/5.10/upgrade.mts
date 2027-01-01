@@ -70,13 +70,20 @@ const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).fl
     : e.name.endsWith(".d.ts") ? [join(d, e.name)] : []);
 const body = "(?:(?!\\*/)[\\s\\S])*?";
 const marked = new RegExp(`/\\*\\*${body}@deprecated${body}\\*/\\s*([^\\n]*)`, "g");
+// A member is named with the class, interface or type that holds it.
+const OWNER = /^(?:export )?(?:declare )?(?:abstract )?(?:class|interface|type) (\w+)/gm;
 const names = new Set<string>();
 for (const pkg of ["common", "core"]) {
   for (const file of walk(join(modules, "@nestjs", pkg))) {
-    for (const m of readFileSync(file, "utf8").matchAll(marked)) {
-      const name = (m[1] ?? "").trim().replace(/[({<:;=].*$/, "")
+    const text = readFileSync(file, "utf8");
+    for (const m of text.matchAll(marked)) {
+      const line = m[1] ?? "";
+      const name = line.trim().replace(/[({<:;=].*$/, "")
         .replace(/^((export|declare|static|abstract|readonly|get|set|class|type) )+/, "");
-      names.add(`${pkg}: ${name.trim()}`);
+      const owners = [...text.slice(0, m.index).matchAll(OWNER)];
+      const indented = /[ \t]/.test(text[(m.index ?? 0) - 1] ?? "");
+      const owner = indented ? owners.at(-1)?.[1] : undefined;
+      names.add(`${pkg}: ${owner ? `${owner}.` : ""}${name.trim()}`);
     }
   }
 }

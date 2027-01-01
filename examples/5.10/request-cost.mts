@@ -4,7 +4,7 @@
 // each bare and with a pipeline of 2 guards, 3 interceptors and 1 pipe that do nothing.
 // Each server is a child process (this compiled file, run with the argument "server"), so
 // the server and the load generator do not share an event loop. The parent runs
-// acme-orders/server/bin/load.mts (Section 4.9.9) against it and asks the child for its
+// acme-orders/server/bin/load.mts (Section 4.9.12) against it and asks the child for its
 // own CPU time (process.cpuUsage, user plus system) before and after the measured run.
 // The output has only what never varies. The numbers go to the file named by SAMPLES
 // (two saved runs, quoted through examples/5.10/samples.mjs). Port 0; nothing printed.

@@ -429,3 +429,77 @@ and bookkeeping (F-03 to F-16) plus one test-scope decision (F-13) and one anato
 template edits, and re-save any output that a template change makes stale (none of F-01 to
 F-16 changes a printed run; F-13 would add one mutant and a re-run of `probe-lab-b-mutants.sh`
 only if the scan is widened).
+
+## Resolutions
+
+Fix pass 2027-01-01 on `claude/part-05` (Node.js 26.15.1, `source /opt/nvm/nvm.sh && nvm use
+26`). All 21 findings are handled: 20 fixed (2 major, 14 minor, 4 nit) and 1 nit left (F-21,
+optional, reason below). The three author decisions were taken by standing delegation at the
+reviewer's recommendation (D473, D474, D475); F-13 was taken at the cheaper of the reviewer's
+two options (D476). Generated sections were edited only in `examples/5.10/templates/` and
+`examples/5.10/key-template.md`, then rebuilt (`build-section.mjs --check` and
+`build-key.mjs --check` equal; `check-blocks` 0 problems for 5.1 to 5.10). One printed output
+changed (`upgrade-output.txt`, F-20c); it was re-run twice (`probe-upgrade.sh`), identical,
+both files re-saved. `clinic` and `logging` were re-run after comment edits: equal to their
+saved outputs. No lab test, mutant or mutation run was added or re-run: `acme-orders` gives
+669 + 336 tests as before, Lab A 146 (133 + 1 + 12), Lab B 216 (210 + 1 + 5), exercises 232.
+Chapter prose **6,441** words (cap after the fix pass 6,950); every section within its
+ceiling (5.10.1 203/205, 5.10.3 409/410, 5.10.6 366/367, 5.10.8 378/378, 5.10.11 410/410,
+5.10.12 400/400, 5.10.16 1,446/1,450).
+
+- **F-01** fixed (D473): 5.10.6, 5.10.10, 5.10.13 case 5, key answer 5 and the glossary say
+  only that client throughput did not follow server CPU and that the cause was not found.
+- **F-02** fixed (D474): 5.10.3 says `checkQuotes` (Section 5.9.7) is not wired, why, and that
+  a remote dependency would be one more indicator and never belongs in `/livez`.
+- **F-03** fixed: "the exit code is a race" is gone from 5.10.4, 5.10.13 and the key; they say
+  the coordinator's steps and Nest's hooks both run and the code is not the coordinator's
+  alone (run 8 shows only that it ended by itself). The `ex-hooks` exercise keeps its own
+  `race` flag (a listener-count model, not a claim about an exit code).
+- **F-04** fixed: the key's mutant paragraph says 29 survivors: 14 equivalent or unreachable,
+  nine declarations only the type check rejects, six missing tests; a build fails on two of
+  Lab B's five and a run on three.
+- **F-05** fixed: 5.10.11 says no new test file names a port or waits for a clock and that
+  the test added to `serve-nest.test.mts` starts a child on a probed port and polls; the
+  key's "every test uses port 0" sentence is dropped.
+- **F-06** fixed: 5.10.9 marks "recalled:" on the `require(esm)` and Jest floors; 22.22.3
+  stays unmarked (read in registry probe 10).
+- **F-07** fixed: (a) 5.10.8 says the `npm pkg get` block is the tree before Lab B (commit
+  `ba2a8c0`); (b) the `$ grep express` line is not printed, the registry probe is named in
+  prose (`probe-upgrade.sh` and the saved file changed); (c) 5.10.8 names
+  `plan-probes/p09-build.mts.txt` as the program and says SWC is not installed. Words made
+  room by trimming the hook.
+- **F-08** fixed: 5.10.11 says `g69` turns `passthrough: true` into `false`, so Nest waits for
+  a reply the handler never sends and the process never ends.
+- **F-09** fixed: the prerequisites list of 5.10.1 is regenerated from what 5.10.2 to 5.10.15
+  cite (3.11.3, 4.2.15, 4.8 to 4.10, 4.11.6, 4.11.8, 4.11.10 to 4.11.12, 5.1.2, 5.1.11,
+  5.3.2 to 5.3.4, 5.3.9, 5.3.12, 5.4.10, 5.5.4 to 5.5.9, 5.5.12, 5.9.7).
+- **F-10** fixed (D478): the key names Chapter 9.7 for metrics, traces and SLOs and lists
+  `@nestjs/observe` and OpenTelemetry (registry facts only) under "What we did not verify".
+- **F-11** fixed: 5.10.6's box and text and `request-cost.mts` cite Section 4.9.12 for
+  `load.mts` and its shared-CPU header; the comment in `adapters.test.mts` likewise (same
+  line count, so the saved checkpoint diff stat stays true).
+- **F-12** fixed (D475, option 1): D472 kept; further reading lists seven recalled pages and
+  the two Node pages that were read.
+- **F-13** fixed by scope (D476): not widened; the test comment and 5.10.12 say only
+  `api-nest/src` is scanned, and that `upgrade-checklist` reads `course/versions.md`. No new
+  test or mutant.
+- **F-14** fixed: 5.10.2 reads the first `bufferLogs` row (recorder 3, default 2 without the
+  buffer; all five reach the adapter with it).
+- **F-15** fixed: glossary rows "pipeline (request, Nest sense)" and "survivor (mutant)";
+  5.10.11 and 5.10.12 cross-reference Sections 4.2.15 and 5.10.16 for mutant, survivor
+  and hang before using them.
+- **F-16** fixed: 5.10.12 says one more mutant (`m27`, the dropped load sample) was added
+  with the fixes (215 to 216).
+- **F-17** left as a note (a soft rule, ceilings hold); the progress log row for 5.10.10 now
+  reads 327 words (it was 317, then 324 before these fixes).
+- **F-18** fixed (comment only, output unchanged): `clinic.mts` names the margins of the two
+  yes/no lines and says Nest on Fastify would flip the second.
+- **F-19** fixed: 5.10.6's box says a later run moved the figures by up to 40 percent, so
+  compare rows within a run.
+- **F-20** fixed: (a) `nest-logger-cut.mts` says the lab's `split` tests the same cases in a
+  different order; (b) 5.10.8's hook rewritten; (c) `upgrade.mts` prints the owning name
+  (D477); (d) 5.10.5's box names the third optional peer `@fastify/view`; (e) the 5.10.3
+  paragraph is reflowed; (f) the key's first sentence says "its own logger and its own
+  shutdown".
+- **F-21** left (D478): optional; the two commit ids exist in this history and the fix would
+  re-run both lab probes and rewrite saved records.

@@ -3,7 +3,8 @@
 // acme-orders/server/src/log/logger.mts (Sections 4.8.5 to 4.8.7) without `child`,
 // `flush` and the request id: one JSON line per event, a level, a deny-list redaction.
 // The second is the lab's `NestLogger`, a `LoggerService` over it; Lab A (Section
-// 5.10.11) adds `@Injectable()` and the `LOGGER` token and keeps the rest.
+// 5.10.11) adds `@Injectable()` and the `LOGGER` token; its `split` tests the same cases
+// in a different order.
 import type { LoggerService } from "@nestjs/common";
 
 export type Level = "debug" | "info" | "warn" | "error";
