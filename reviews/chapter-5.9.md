@@ -389,5 +389,75 @@ acme-orders typecheck and `npm test` (669 then 293), `site` `npm test`.
 
 ## Resolutions
 
-(Filled in by the fix pass, one line per finding: fixed in <files>, or declined with a
+Fix pass 2026-12-31 on `claude/part-05` (Node.js 26.15.1, `source /opt/nvm/nvm.sh && nvm use
+26`). All 24 findings are fixed (3 major, 13 minor, 8 nit), none declined; the four author
+decisions were taken at the reviewer's recommendation or, where none was given, at the
+cheaper option that keeps the plan's ceilings (D418 to D421). Generated sections were edited
+only in `examples/5.9/templates/` and `examples/5.9/key-template.md`, then rebuilt
+(`build-section.mjs --check` and `build-key.mjs --check` equal). `acme-orders`, `server/src`
+and `api-express/src` are untouched (no closed-section file changed, so no chapter-state copy
+was needed). Re-run and re-saved, each twice and identical: `probe-patterns.sh`,
+`probe-errors.sh`, `probe-clinic.sh` (output unchanged), `probe-redis.sh` (throwaway server
+stopped by pid), and the two hang scripts once each with the corrected exit code and the
+deterministic row format (D423). Chapter prose **6,213** words (cap after the fix pass
+6,950; rule before review 6,300), 5.9.16 1,346; every section is within its ceiling.
+Mutant evidence: Lab A **23 of 179** survive (was 22; 32 hung, 124 killed by their own
+tests), Lab B **25 of 209** (was 24; 183 + 1 killed, 30 of them at a test's own timeout).
+
+- **F-01** fixed (D418, D423; decisions 1 and 2): `m13` is reclassified as a survivor with
+  the reason "a slow pass" in both labs (detail `.tsv` and `.txt`, both runs, reports
+  regenerated from the verdict files, first-draft files kept as history); both hang
+  scripts capture the plain exit code (`plain_code`) and were re-run. The corrected runs
+  show what the bug hid: four Lab A mutants (`g96`, `g100`, `m12`, `m67`) and two Lab B
+  mutants (`g148`, `m12`) end their plain run at the 300 s and 420 s limits (real hangs,
+  still counted as kills, each forced run ends by a failed test, no process left), and only
+  `m13` passes plain in both labs. 5.9.11 step 7, 5.9.12 step 3, the cheat-sheet row of
+  5.9.16 (A 23 of 179, B 25 of 209), the glossary ("slow pass (mutant)") and the
+  decisions say so; 5.9.11 states that Lab A's 25 s harness is the unstable one of D406.
+  5.9.12 stays within its ceiling (397 of 400) by trimming step 3.
+- **F-02** fixed (D424): `patterns.mts` row `log when the barrier answered []`; 5.9.3 limits
+  the barrier to a handler that does not await and points to 5.9.13 c; the glossary row
+  "barrier" likewise.
+- **F-03** fixed (D425): 5.9.6 gives the mechanism (a box follows the calls made from inside
+  `run`; the handler is called from the socket); key quiz answer 5 and interview note 5
+  rewritten; the glossary row "message envelope" too.
+- **F-04** fixed (D426): `errors.mts` prints `RpcException string`; 5.9.5 and the glossary
+  say an object arrives as it is and a string as `{status, message}`.
+- **F-05** fixed (D420, D424): two rows in `patterns.mts` and a paragraph in 5.9.3 (`send` is
+  cold, `emit` eager; observed, recalled-verify flag kept); glossary rows.
+- **F-06** fixed (D427): `gracePeriod` (typed, default 10000 ms, not run) in the 5.9.7 box
+  and text, and the glossary row "graceful close".
+- **F-07** fixed (D426): `clinic.mts` case a races the call against a `barrier` request;
+  output unchanged, twice.
+- **F-08** fixed (D427): reason reworded in both labs' `-mutant-reasons.tsv` and the
+  regenerated reports; "defaults" replaced by "changes no lab test separates" in 5.9.11 and
+  5.9.12; the missing test is left as a known gap (no acme-orders change, D407's reasoning).
+- **F-09** fixed (D428): the ten-run loop, the busy-loop block and the `npm ls` block print
+  commands that produce their lines (saved headers and both `probe-lab-?.sh` scripts
+  changed, the printed loop run once to check it prints `run 1: pass 287 fail 0 skipped 0`);
+  5.9.11 says the diff stat is Lab A's.
+- **F-10** fixed (D426): `translate` in `errors.mts` matches `Connection closed`, with the row
+  `wrapper, cut mid-call`; 5.9.5 names it and warns that the call may have run.
+- **F-11** fixed by text (D427): 5.9.11 says the slow-service test asserts the 503 only and
+  that `quote-client` tests the deadline; the test name stays (D407).
+- **F-12** fixed (D422): boxes of 5.9.1, 5.9.9 and 5.9.16, `versions.md` (Node row note,
+  microservices row: devDependency).
+- **F-13** fixed (D428): the six section file names are gone from 5.9.7, 5.9.8, 5.9.9, 5.9.10.
+- **F-14** fixed (D428): 3745 to 3749 removed from 5.9.10.
+- **F-15** fixed (D428): "Further reading" is a link list marked not re-read; no status-code
+  block.
+- **F-16** fixed (D427): `redis-transport.mts` prints `"by":"A or B"`; the unsupported claims
+  are gone from 5.9.9.
+- **F-17** fixed (D429): "Which two test levels need no socket" (5.9.15 and the key).
+- **F-18** fixed (D429): channel and broker defined in place (glossary rows); failure
+  domain cross-referenced to Section 5.6.9, where it is already defined.
+- **F-19** fixed (D429): one sentence in 5.9.10 (a network and a JSON round trip per call;
+  no timing measured).
+- **F-20** fixed (D429): "What if the reply holds a `Date` or a `Map`?" in 5.9.2.
+- **F-21** fixed (D429): all prose paragraphs of the templates wrapped at 88 columns, the
+  stray capital in 5.9.11 is gone (and the sentence now points to 5.9.12 for the cause).
+- **F-22** fixed (D429): 5.9.16 stated as 1,285 words by the script (headings count); now 1,346.
+- **F-23** fixed (D429): glossary row "two doors rule".
+- **F-24** declined, logged (D421; decision 4): the duplicate test stays, counts stay 287 and
+  293.
 reason and a decision number.)

@@ -2,7 +2,7 @@ $ bash examples/5.9/probe-lab-a-mutants.sh
 scratch baseline: ℹ pass 287 ℹ fail 0  processes left: 0, folders left: 0
 generated 221: skipped 42 (4 type position: no runtime effect, 38 does not parse)
 run 179: killed by the module's own test file 124, killed only by another test file 0,
-    hung 33, survived 22
+    hung 32, survived 23
 runs that left a process or a temporary folder behind: 1 (app.module.mts:76 killed)
 by class (run: killed + hung / survived):
   allow header       1    1 / 0
@@ -22,7 +22,7 @@ by class (run: killed + hung / survived):
   context tenant dropped 1    1 / 0
   controller removed 1    1 / 0
   deadline dropped   1    1 / 0
-  deadline ignored   1    1 / 0
+  deadline ignored   1    0 / 1
   default deadline   1    1 / 0
   default host       1    0 / 1
   default request id 3    2 / 1
@@ -76,16 +76,16 @@ by file:
   audit.handler.mts        10   6 / 4
   envelope.mts             21   20 / 1
   order-audit.publisher.mts 18   15 / 3
-  quote-client.mts         42   39 / 3
+  quote-client.mts         42   38 / 4
   quote.dto.mts            9    9 / 0
   quote.handler.mts        21   17 / 4
   quote.modules.mts        9    7 / 2
   quote.service.mts        19   18 / 1
   quotes.controller.mts    6    5 / 1
   service.mts              12   9 / 3
-hung (still running at the 25 s limit, ended by timeout): exit 124 x 33; 137 would
+hung (still running at the 25 s limit, ended by timeout): exit 124 x 32; 137 would
     mean the -k kill was needed
-survivors (22), grouped by reason (count, reason, then file:line, class, change):
+survivors (23), grouped by reason (count, reason, then file:line, class, change):
   12x the constructor still assigns the property, so run time behaves the same on
       every input tried; `tsc -p api-nest` rejects it (TS2339 or TS6196), so the typecheck
       gate kills it, the tests do not
@@ -123,14 +123,21 @@ survivors (22), grouped by reason (count, reason, then file:line, class, change)
       one); `tsc -p api-nest` rejects `.` (TS2532), so the typecheck gate kills it, the
       tests do not
     - quote.handler.mts:31 optional chain: ?. => .
-  1x the probe shows no difference: a close with a client still connected returns the
-      same either way, and the service's handlers hold no request open at close; what the
-      option does is recalled, verify at docs.nestjs.com/microservices
+  1x no lab test closes the service while a handler holds a request open, and the
+      probe's close has none (same either way); 5.9.7's run tells them apart, a held
+      request ends `Connection closed` against `finished`; what the option does is
+      recalled, verify at docs.nestjs.com/microservices
     - service.mts:36 boolean: false => true
   1x `logger: false` to `true` only adds Nest's own lines to the console (probe:
       `console lines from the service: some`), and no test reads the console; `tsc -p
       api-nest` rejects it (TS2322), so the typecheck gate kills it, the tests do not
     - service.mts:38 boolean: false => true
+  1x a slow pass: the only test of the deadline gives the client a deadline of 5 and a
+      peer that never answers, so with `timeout(60_000)` it still passes, after 60 s; no
+      assertion bounds the time (`probe-lab-a-hang.sh`: the plain run exits 0, fail 0);
+      the harness limit had counted it as a kill
+    - quote-client.mts:39 deadline ignored: .pipe(timeout(this.deadlineMs)) =>
+        .pipe(timeout(60_000))
   1x the pricer reads three named fields per line, so an extra key changes nothing
       (probe: `quote with an extra key: same quote`); the parsed and the raw body price
       alike for the bodies tried
@@ -142,7 +149,8 @@ survivors (22), grouped by reason (count, reason, then file:line, class, change)
     - audit.handler.mts:27 default request id: getContext()?.requestId ?? "none" =>
         getContext()?.requestId ?? "x"
   1x the same change as the generated one at line 36 (the manual list names it, the
-      generator finds it too): no probe input tells true from false
+      generator finds it too), so the same gap: no lab test closes the service with a
+      request in flight
     - service.mts:36 graceful default: gracefulShutdown: options.gracefulShutdown ??
         false => gracefulShutdown: options.gracefulShutdown ?? true
   1x `localhost` resolves to an IPv4 address first in this sandbox (probe: true), so

@@ -40,6 +40,9 @@ class Handlers {
   @EventPattern("audit")
   async audit(): Promise<void> { await auditGate; log.push("audit written"); done(); }
 
+  @MessagePattern("barrier")
+  barrier(): string { return "barrier"; }
+
   @MessagePattern("who")
   who(): { tenant: string } {
     const ids = box.getStore();
@@ -90,7 +93,10 @@ const fail = (call: Promise<unknown>): Promise<unknown> => call.catch((e: unknow
 try {
   // a. A call with no deadline, against one with a deadline.
   const forever = ask<string>("slow");
-  const first = await Promise.race([forever, Promise.resolve("still pending")]);
+  // a request that needs a round trip answers while `forever` is still unanswered
+  const first = await Promise.race([
+    forever, ask<string>("barrier").then(() => "still pending"),
+  ]);
   row("a. no deadline", first);
   const limited = await fail(firstValueFrom(client.send("slow", {}).pipe(timeout(5))));
   row("a. with a deadline", (limited as Error).name);

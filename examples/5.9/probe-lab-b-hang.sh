@@ -10,7 +10,9 @@
 # test that waits for something the mutant never delivers ends at its own 30 s timeout:
 # the plain run exits 1 with a failed test, so the mutant is detected, only slowly.
 # Several waiting tests add up (each waits out its own 30 s), hence the limit of 420 s;
-# a run that exits 124 (the limit) or 137 (killed) would be a real hang. After each run
+# a plain run that exits 124 (the limit) or 137 (killed) is a real hang: nothing ends it but
+# the limit, and only the forced run ends by a failed test. A plain run that exits 0 is a
+# mutant the suite does not detect at all (a slow pass: `m13`). After each run
 # the script lists the processes left in that scratch copy and kills them by pid. Four
 # mutants at once. It reads the LIVE tree and edits only scratch copies. Usage
 # (repository root):
@@ -46,12 +48,13 @@ one() { # one mutant id (g12 or m3): its own scratch copy
     code=$?
   }
   count() { grep -E "^ℹ $2 " "$1" | grep -oE '[0-9]+$'; }
-  local code pass fail cancelled timed left="" code2 fail2 first
+  local code plain_code pass fail cancelled timed left="" code2 fail2 first
   run "" "$S/$id/out.txt"
   pass=$(count "$S/$id/out.txt" pass); fail=$(count "$S/$id/out.txt" fail)
   cancelled=$(count "$S/$id/out.txt" cancelled)
   timed=$(grep -c 'timed out after 30000ms' "$S/$id/out.txt")
   grep -q 'heap out of memory' "$S/$id/out.txt" && code="$code (heap cap)"
+  plain_code=$code # the forced run below overwrites $code
   run "--test-force-exit --test-timeout=20000" "$S/$id/out2.txt"
   code2=$code
   fail2=$(count "$S/$id/out2.txt" fail)
@@ -60,10 +63,19 @@ one() { # one mutant id (g12 or m3): its own scratch copy
     [ "$(readlink /proc/$pid/cwd 2>/dev/null)" = "$sc" ] && left="$left $pid"
   done
   [ -n "$left" ] && kill -9 $left
-  printf '%s\tplain: exit %s, fail %s, cancelled %s, 30 s timeouts %s, left %s\n' \
-    "$id" "$code" "${fail:-0}" "${cancelled:-0}" "$timed" "$(echo $left | wc -w)" > "$S/$id/result.txt"
-  printf '\tforced: exit %s, fail %s, first: %s\n' \
-    "$code2" "${fail2:-0}" "${first:-none}" >> "$S/$id/result.txt"
+  case $plain_code in
+    124* | 137*) # ended by the limit: the counts of a run that was cut short vary, so
+      # they are not printed (which test was waiting when `timeout` sent TERM is chance)
+      printf '%s\tplain: exit %s, ended by the limit, left %s\n' \
+        "$id" "$plain_code" "$(echo $left | wc -w)" > "$S/$id/result.txt"
+      printf '\tforced: exit %s\n' "$code2" >> "$S/$id/result.txt" ;;
+    *)
+      printf '%s\tplain: exit %s, fail %s, cancelled %s, 30 s timeouts %s, left %s\n' \
+        "$id" "$plain_code" "${fail:-0}" "${cancelled:-0}" "$timed" \
+        "$(echo $left | wc -w)" > "$S/$id/result.txt"
+      printf '\tforced: exit %s, fail %s, first: %s\n' \
+        "$code2" "${fail2:-0}" "${first:-none}" >> "$S/$id/result.txt" ;;
+  esac
 }
 export -f one
 own() { # the test files of the area a mutated file belongs to
@@ -95,7 +107,8 @@ echo '$ bash examples/5.9/probe-lab-b-hang.sh'
 jobs=()
 while IFS=$'\t' read -r id verdict how file rest; do
   # a mutant the run called hung, or killed by a test that ended at its own timeout
-  if [ "$verdict" = hung ] || [[ "$how" == *"timed out"* ]]; then
+  if [ "$verdict" = hung ] || [[ "$how" == *"timed out"* ]] \
+     || [[ "$how" == *"slow pass"* ]]; then
     jobs+=("$id $(own "$file" | tr '\n' ' ' | sed 's/ *$//')")
   fi
 done < "$tsv"
@@ -103,7 +116,9 @@ printf '%s\n' "${jobs[@]}" | xargs -P 4 -L 1 bash -c 'one "$1" "${*:2}"' _
 for r in $(ls "$S"/*/result.txt | sed -E 's|.*/(.*)/result.txt|\1|' | sort -V); do
   sed -E 's/^/  /' "$S/$r/result.txt"
 done
-echo "hung mutants listed: ${#jobs[@]}"
-echo "ended by the 420 s limit or the kill (exit 124 or 137): \
-$(grep -lE 'exit (124|137),' "$S"/*/result.txt | wc -l)"
+echo "mutants listed: ${#jobs[@]}"
+echo "plain runs that exit 0 (a pass: the mutant is not detected without the harness \
+limit): $(grep -c 'plain: exit 0,' "$S"/*/result.txt | awk -F: '{s+=$2} END {print s+0}')"
+echo "plain runs ended by the 420 s limit or the kill (exit 124 or 137): \
+$(grep -lE 'plain: exit (124|137)' "$S"/*/result.txt | wc -l)"
 echo "processes left now: $(pgrep -fc 'api-nest/dist/.*\.test\.mjs')"

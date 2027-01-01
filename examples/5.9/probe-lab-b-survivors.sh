@@ -42,6 +42,7 @@ echo "unmutated:"; sed 's/^/  /' $S/base.txt
 echo "unmutated typecheck exit: $?"
 while IFS=$'\t' read -r id verdict how file line cls from to; do
   [ "$verdict" = survived ] || continue
+  [[ "$how" == *"slow pass"* ]] && continue # shown by the hang script, not by an input
   tool=${id:0:1}; n=${id:1}
   if [ $tool = g ]; then $gen apply "$real" "$sc" "$n" > /dev/null
   else $man apply "$real" "$sc" "$n" > /dev/null; fi

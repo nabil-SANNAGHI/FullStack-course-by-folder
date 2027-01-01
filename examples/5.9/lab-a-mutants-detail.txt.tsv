@@ -141,7 +141,7 @@ m1	killed	own tests	api-nest/src/quote/envelope.mts	36	guard removed	if (typeof 
 m10	hung	own tests (timeout, exit 124)	api-nest/src/quote/envelope.mts	42	payload dropped	const payload = (message as { payload: T }).payload;	const payload = undefined as T;
 m11	killed	own tests	api-nest/src/quote/envelope.mts	29	async dropped	export async function open<T, R>(	export function open<T, R>(
 m12	hung	own tests (timeout, exit 124)	api-nest/src/quote/quote-client.mts	39	deadline dropped	.pipe(timeout(this.deadlineMs))	.pipe()
-m13	hung	own tests (timeout, exit 124)	api-nest/src/quote/quote-client.mts	39	deadline ignored	.pipe(timeout(this.deadlineMs))	.pipe(timeout(60_000))
+m13	survived	own tests, a slow pass (ended at the 25 s limit)	api-nest/src/quote/quote-client.mts	39	deadline ignored	.pipe(timeout(this.deadlineMs))	.pipe(timeout(60_000))
 m14	killed	own tests	api-nest/src/quote/quote-client.mts	42	code changed	error.code === "INVALID_INPUT"	error.code === "INVALID"
 m15	killed	own tests	api-nest/src/quote/quote-client.mts	43	invalid input message	throw new AppError("INVALID_INPUT", error.message);	throw new AppError("INVALID_INPUT", "bad");
 m16	killed	own tests	api-nest/src/quote/quote-client.mts	45	timeout name	error.name === "TimeoutError"	error.name === "Timeout"

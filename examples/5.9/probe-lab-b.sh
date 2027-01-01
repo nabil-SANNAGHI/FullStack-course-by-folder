@@ -32,8 +32,9 @@ for r in "" "-run1"; do
 done
 diff $out/lab-b-tests-output.txt $out/lab-b-tests-output-run1.txt && echo "tests identical"
 {
-  echo "\$ cd acme-orders && for i in \$(seq 1 10); do node --enable-source-maps \\"
-  echo "    --test $D/*.test.mjs; done"
+  echo '$ cd acme-orders && for i in $(seq 1 10); do echo "run $i: $(node \'
+  echo "    --enable-source-maps --test $D/*.test.mjs 2>&1 \\"
+  echo "    | grep -E '^ℹ (pass|fail|skipped) ' | tr '\\n' ' ' | sed -E 's/ℹ //g; s/ \$//')\"; done"
   for i in $(seq 1 10); do
     echo "run $i: $( (cd acme-orders && timeout 120 node --enable-source-maps --test $D/*.test.mjs \
       2>&1) | counts)"
@@ -43,7 +44,10 @@ diff $out/lab-b-tests-output.txt $out/lab-b-tests-output-run1.txt && echo "tests
 busy=()
 for i in 1 2 3 4 5 6 7 8; do timeout 600 node -e 'for(;;){}' & busy+=($!); done
 {
-  echo "\$ # the same ten runs while eight busy processes share $(nproc) CPUs"
+  echo "\$ for i in 1 2 3 4 5 6 7 8; do node -e 'for(;;){}' & done   # 8 busy loops, $(nproc) CPUs"
+  echo '$ cd acme-orders && for i in $(seq 1 10); do echo "run $i: $(node \'
+  echo "    --enable-source-maps --test $D/*.test.mjs 2>&1 \\"
+  echo "    | grep -E '^ℹ (pass|fail|skipped) ' | tr '\\n' ' ' | sed -E 's/ℹ //g; s/ \$//')\"; done"
   for i in $(seq 1 10); do
     echo "run $i: $( (cd acme-orders && timeout 120 node --enable-source-maps --test $D/*.test.mjs \
       2>&1) | counts)"

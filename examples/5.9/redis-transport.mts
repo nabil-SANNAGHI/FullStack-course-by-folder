@@ -99,9 +99,13 @@ try {
   const b = await startService("B");
   handled.length = 0;
   const both = Promise.all([nextHandled(), nextHandled()]);
-  const first = await firstValueFrom(client.send<{ total: number }>("quote", { n: 4 }));
+  const first = await firstValueFrom(
+    client.send<{ total: number; by: string }>("quote", { n: 4 }),
+  );
   await both;
-  show("two services: the caller gets", { total: first.total });
+  // which service answered first is not fixed, so the row names the pair, not the winner
+  const winner = first.by === "A" || first.by === "B" ? "A or B" : first.by;
+  show("two services: the caller gets", { total: first.total, by: winner });
   show("two services: handled by", [...handled].sort());
   await a.close();
   await b.close();

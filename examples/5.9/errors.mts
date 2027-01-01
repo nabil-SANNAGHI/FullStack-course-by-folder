@@ -1,5 +1,5 @@
 // file: examples/5.9/errors.mts
-// Errors across the wire (Section 5.9.5). One service whose handlers fail four ways, a
+// Errors across the wire (Section 5.9.5). One service whose handlers fail six ways, a
 // filter that turns an application error into an object that crosses, a guard that
 // reads the RPC context, and a client wrapper that translates what comes back. Port 0,
 // nothing printed of a port or an address; no clock.
@@ -37,6 +37,11 @@ class AppError extends Error {
   }
 }
 
+let entered!: () => void;
+const inside = new Promise<void>((resolve) => { entered = resolve; });
+let release!: () => void;
+const hold = new Promise<void>((resolve) => { release = resolve; });
+
 @Catch(AppError)
 class AppErrorToRpc implements ExceptionFilter {
   catch(error: AppError, host: ArgumentsHost) {
@@ -69,6 +74,18 @@ class Handlers {
     throw new RpcException({ code: "INVALID_INPUT", message: "sku is unknown" });
   }
 
+  @MessagePattern("text")
+  text(): never {
+    throw new RpcException("sku is unknown");
+  }
+
+  @MessagePattern("held")
+  async held(): Promise<string> {
+    entered(); // the handler is running
+    await hold;
+    return "late";
+  }
+
   @MessagePattern("app")
   app(): never {
     throw new AppError("NOT_FOUND", "no order");
@@ -85,13 +102,13 @@ class Handlers {
 class ServiceModule {}
 
 // The wrapper of Section 5.9.4, now translating: a coded object becomes an AppError,
-// a refused connection is retryable, anything else is a bug, rethrown.
+// a refused or cut connection is retryable, anything else is a bug, rethrown.
 const translate = (e: unknown): unknown => {
   const wire = e as { code?: Code; message?: string };
   if (wire.code === "INVALID_INPUT" || wire.code === "NOT_FOUND") {
     return new AppError(wire.code, String(wire.message));
   }
-  if (e instanceof Error && /ECONNREFUSED/.test(e.message)) {
+  if (e instanceof Error && /ECONNREFUSED|Connection closed/.test(e.message)) {
     return new AppError("SUPPLIER_UNAVAILABLE", "quote service is down", true);
   }
   return e;
@@ -126,10 +143,12 @@ const open = (p: number): ClientProxy => ClientProxyFactory.create({
   transport: Transport.TCP, options: { host: "127.0.0.1", port: p },
 });
 const client = open(port);
+let closed = false;
 try {
   await client.connect();
   show("plain Error", await raw(client, "plain"));
   show("RpcException coded", await raw(client, "coded"));
+  show("RpcException string", await raw(client, "text"));
   show("AppError + filter", await raw(client, "app"));
   show("guard returns false", await raw(client, "guarded", { allow: false }));
   show("guard returns true", await raw(client, "guarded", { allow: true }));
@@ -143,9 +162,17 @@ try {
 
   show("wrapper, coded", await wrapped(client, "coded"));
   show("wrapper, plain", await wrapped(client, "plain"));
-} finally {
-  client.close();
+
+  // the service closes while a request is in flight: the caller hears "Connection closed"
+  const pending = wrapped(client, "held");
+  await inside;
   await service.close();
+  closed = true;
+  show("wrapper, cut mid-call", await pending);
+} finally {
+  release();
+  client.close();
+  if (!closed) await service.close();
 }
 // a service that is down: the port the closed service had
 const down = open(port);

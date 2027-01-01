@@ -25,8 +25,8 @@ counts() { grep -E '^ℹ (pass|fail|skipped) ' | tr '\n' ' ' | sed -E 's/ℹ //g
   git diff --stat $BASE -- acme-orders/package.json acme-orders/package-lock.json
   echo "\$ git diff -U0 $BASE -- acme-orders/package.json | grep '^[+-] '"
   git diff -U0 $BASE -- acme-orders/package.json | grep '^[+-] '
-  echo '$ cd acme-orders && npm ls @nestjs/microservices'
-  (cd acme-orders && npm ls @nestjs/microservices 2>&1)
+  echo "\$ cd acme-orders && npm ls @nestjs/microservices | sed -E '1s# /.*\$##; /^\$/d'"
+  (cd acme-orders && npm ls @nestjs/microservices 2>&1 | sed -E '1s# /.*$##; /^$/d')
 } > $out/lab-a-dependency-output.txt
 for r in "" "-run1"; do
   { echo '$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "'
@@ -44,8 +44,9 @@ done
 diff $out/lab-a-tests-output.txt $out/lab-a-tests-output-run1.txt && echo "tests identical"
 diff $out/lab-a-demo-output.txt $out/lab-a-demo-output-run1.txt && echo "demo identical"
 {
-  echo "\$ cd acme-orders && for i in \$(seq 1 10); do node --enable-source-maps \\"
-  echo "    --test $D/*.test.mjs; done"
+  echo '$ cd acme-orders && for i in $(seq 1 10); do echo "run $i: $(node \'
+  echo "    --enable-source-maps --test $D/*.test.mjs 2>&1 \\"
+  echo "    | grep -E '^ℹ (pass|fail|skipped) ' | tr '\\n' ' ' | sed -E 's/ℹ //g; s/ \$//')\"; done"
   for i in $(seq 1 10); do
     echo "run $i: $( (cd acme-orders && timeout 120 node --enable-source-maps --test $D/*.test.mjs \
       2>&1) | counts)"
@@ -55,7 +56,10 @@ diff $out/lab-a-demo-output.txt $out/lab-a-demo-output-run1.txt && echo "demo id
 busy=()
 for i in 1 2 3 4 5 6 7 8; do timeout 600 node -e 'for(;;){}' & busy+=($!); done
 {
-  echo "\$ # the same ten runs while eight busy processes share $(nproc) CPUs"
+  echo "\$ for i in 1 2 3 4 5 6 7 8; do node -e 'for(;;){}' & done   # 8 busy loops, $(nproc) CPUs"
+  echo '$ cd acme-orders && for i in $(seq 1 10); do echo "run $i: $(node \'
+  echo "    --enable-source-maps --test $D/*.test.mjs 2>&1 \\"
+  echo "    | grep -E '^ℹ (pass|fail|skipped) ' | tr '\\n' ' ' | sed -E 's/ℹ //g; s/ \$//')\"; done"
   for i in $(seq 1 10); do
     echo "run $i: $( (cd acme-orders && timeout 120 node --enable-source-maps --test $D/*.test.mjs \
       2>&1) | counts)"

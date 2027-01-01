@@ -2,7 +2,8 @@
 // Message patterns and event patterns (Section 5.9.3). One service, ports 0, nothing
 // printed of a port. A gate (Section 5.8.2) holds `slow.event` so the order of events
 // is read from the program, not from a clock; `barrier` is a request sent after an
-// event on the same connection.
+// event on the same connection (it waits for a handler that does not await, not for one
+// that does). `send` is cold and `emit` eager: neither is subscribed to below.
 import "reflect-metadata";
 import * as net from "node:net";
 import { Controller, Module } from "@nestjs/common";
@@ -60,6 +61,17 @@ class AuditHandler {
     log.push("event handler of same");
   }
 
+  @EventPattern("eager.event")
+  eager(): void {
+    log.push("eager event ran");
+  }
+
+  @MessagePattern("cold.message")
+  cold(): string {
+    log.push("cold message ran");
+    return "cold";
+  }
+
   @MessagePattern("barrier")
   barrier(): string {
     return "barrier";
@@ -88,6 +100,8 @@ try {
   const result = await firstValueFrom(client.emit("slow.event", { ref: "o-1" }));
   show("emit resolved with", result === undefined ? "undefined" : result);
   show("log right after emit", log);
+  await barrier();
+  show("log when the barrier answered", log);
   release();
   await slowDone;
   show("log after the gate opened", log);
@@ -112,6 +126,13 @@ try {
   await firstValueFrom(client.emit("same", {}));
   await barrier();
   show("same string, emit ran the event", log.includes("event handler of same"));
+
+  // nobody subscribes to either result
+  client.emit("eager.event", {});
+  client.send("cold.message", {});
+  await barrier();
+  show("emit, never subscribed, ran", log.includes("eager event ran"));
+  show("send, never subscribed, ran", log.includes("cold message ran"));
 } finally {
   client.close();
   await app.close();

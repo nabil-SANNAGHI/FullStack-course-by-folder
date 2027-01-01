@@ -7,6 +7,6 @@ send quote to one service                    {"total":8,"by":"A"}
 what a spy saw (send):
   quote {"pattern":"quote","data":{"n":4},"id":"<id>"}
   quote.reply {"response":{"total":8,"by":"A"},"isDisposed":true,"id":"<id>"}
-two services: the caller gets                {"total":8}
+two services: the caller gets                {"total":8,"by":"A or B"}
 two services: handled by                     ["A quote","B quote"]
 send with no service, timeout(30)            TimeoutError
