@@ -1,0 +1,20 @@
+$ node scripts/run-nest-example.mjs examples/5.10/adapters.mts
+express + express-form
+  GET /ping: 200 {"ok":true} [x-powered-by: Express]
+  GET /teapot: 418 {"error":{"code":"CUT"}} [x-powered-by: Express; x-by: express-form]
+  GET /nope: 404 {"error":{"code":"CUT"}} [x-powered-by: Express; x-by: express-form]
+express + neutral
+  GET /ping: 200 {"ok":true} [x-powered-by: Express]
+  GET /teapot: 418 {"error":{"code":"CUT"}} [x-powered-by: Express; x-by: neutral]
+  GET /nope: 404 {"error":{"code":"CUT"}} [x-powered-by: Express; x-by: neutral]
+express response has: 200 {"has":"status:true json:true set:true code:false send:true"}
+fastify + express-form
+  GET /ping: 200 {"ok":true}
+  GET /teapot: 500 {"statusCode":500,"message":"Internal server error"}
+  GET /nope: 500 {"statusCode":500,"message":"Internal server error"}
+fastify + neutral
+  GET /ping: 200 {"ok":true}
+  GET /teapot: 418 {"error":{"code":"CUT"}} [x-by: neutral]
+  GET /nope: 404 {"error":{"code":"CUT"}} [x-by: neutral]
+fastify response has: 200 {"has":"status:true json:false set:false code:true send:true"}
+neutral filter, same status and body on both: true true true
