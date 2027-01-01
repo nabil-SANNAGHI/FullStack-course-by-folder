@@ -1,0 +1,10 @@
+$ node scripts/run-nest-example.mjs examples/5.9/quiz.mts
+1 []
+2 string
+3 Internal server error
+4 INVALID_INPUT
+5 nothing
+6 rpc
+7 EADDRINUSE
+8 3 tries, 3 side effects
+9 ECONNREFUSED
