@@ -13,27 +13,43 @@ import { ExpressAdapter } from "@nestjs/platform-express";
 import express from "express";
 import type { Server } from "node:http";
 import type { OrderServerOptions } from "../../server/src/http/http-server.mts";
+import type { Health } from "../../server/src/http/probes.mts";
 import { AppModule } from "./app.module.mts";
 import type { Env } from "./core/core.module.mts";
+import { NestLogger } from "./observability/nest-logger.mts";
 
 export interface NestHost {
   createServer(options: OrderServerOptions): Promise<Server>;
+  attach(health: Pick<Health, "snapshot">): void; // startApp's Health, once it exists
   close(): Promise<void>; // runs the shutdown hooks; a second call does nothing
 }
 
 export function createNestHost(env: Env): NestHost {
   let app: INestApplication | undefined;
+  // startApp makes its Health after it has made the server, so the details route reads
+  // it through this box: "starting" until the host attaches the real one.
+  let health: Pick<Health, "snapshot"> | undefined;
+  const readiness = async () =>
+    health?.snapshot() ?? { state: "starting", reasons: ["starting"] };
   return {
+    attach(attached) {
+      health = attached;
+    },
     async createServer(options) {
       const { logger, store, exportLines, bodyLimit = 1_048_576 } = options;
-      const root = AppModule.register({ env, logger, store, exportLines, bodyLimit });
+      const root = AppModule.register({
+        env, logger, store, exportLines, bodyLimit, observability: { readiness },
+      });
       const settings = express();
       settings.disable("x-powered-by");
       settings.set("etag", false);
       settings.enable("case sensitive routing");
       settings.enable("strict routing");
-      const quiet = { logger: false, abortOnError: false, bodyParser: false } as const;
+      // bufferLogs holds what Nest writes while the container is built; the logger is a
+      // provider of that container, so it is installed once the container exists
+      const quiet = { bufferLogs: true, abortOnError: false, bodyParser: false } as const;
       const created = await NestFactory.create(root, new ExpressAdapter(settings), quiet);
+      created.useLogger(created.get(NestLogger));
       await created.init();
       app = created;
       const server: Server = created.getHttpAdapter().getHttpServer();

@@ -16,7 +16,8 @@ export class StartupLog implements OnApplicationBootstrap, OnApplicationShutdown
   }
 
   onApplicationBootstrap(): void {
-    this.logger.info("api-nest ready");
+    // milliseconds since the process began: loading the code and booting Nest together
+    this.logger.info("api-nest ready", { sinceStartMs: Math.round(performance.now()) });
   }
 
   onApplicationShutdown(signal?: string): void {

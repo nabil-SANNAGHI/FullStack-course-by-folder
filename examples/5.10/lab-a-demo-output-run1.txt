@@ -1,0 +1,31 @@
+$ node examples/5.10/lab-a-demo.mjs
+== the boot, at LOG_LEVEL=debug
+  first row                   debug NestFactory: Starting Nest application...
+    NestFactory               1 row(s)
+    InstanceLoader            15 row(s)
+    RoutesResolver            3 row(s)
+    RouterExplorer            13 row(s)
+    NestApplication           1 row(s)
+  Nest rows that are debug    33 of 33
+  ready row has sinceStartMs  true
+  last row before listening   listening
+== the three routes
+  GET /livez                  200
+  GET /readyz                 200
+  GET /health/details         200
+    its details               {"readiness":{"state":"ready","status":"up"}}
+    without a token           401
+== SIGTERM
+  the process ended           exit code 0, signal null
+  the stop, in order          not ready, drain, store, (hooks, signal null), nest
+  rows after the signal       7
+                              shutdown started
+                              shutdown step [not ready]
+                              drained
+                              shutdown step [drain]
+                              shutdown step [store]
+                              api-nest stopped
+                              shutdown step [nest]
+exit: 0
+after: 000 (000: nothing listens)
+demo processes left: 0

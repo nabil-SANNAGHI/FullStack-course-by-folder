@@ -1,0 +1,152 @@
+g1	skipped	does not parse	api-nest/src/observability/nest-logger.mts	12	relational	<	<=
+g10	killed	own tests	api-nest/src/observability/nest-logger.mts	26	number	1	2
+g11	killed	own tests	api-nest/src/observability/nest-logger.mts	26	number	0	1
+g12	killed	own tests	api-nest/src/observability/nest-logger.mts	27	condition	only !== undefined && LOOKS_LIKE_STACK.test(only)	false
+g13	killed	own tests	api-nest/src/observability/nest-logger.mts	27	condition	only !== undefined && LOOKS_LIKE_STACK.test(only)	true
+g14	killed	own tests	api-nest/src/observability/nest-logger.mts	27	equality	!==	===
+g15	killed	own tests	api-nest/src/observability/nest-logger.mts	27	logical	&&	||
+g16	killed	own tests	api-nest/src/observability/nest-logger.mts	30	condition	strings.length >= 2	false
+g17	survived	other tests	api-nest/src/observability/nest-logger.mts	30	condition	strings.length >= 2	true
+g18	killed	own tests	api-nest/src/observability/nest-logger.mts	30	relational	>=	>
+g19	survived	other tests	api-nest/src/observability/nest-logger.mts	30	number	2	1
+g2	skipped	does not parse	api-nest/src/observability/nest-logger.mts	12	relational	>	>=
+g20	killed	own tests	api-nest/src/observability/nest-logger.mts	30	number	2	3
+g21	killed	own tests	api-nest/src/observability/nest-logger.mts	31	number	1	0
+g22	killed	own tests	api-nest/src/observability/nest-logger.mts	31	number	1	2
+g23	killed	own tests	api-nest/src/observability/nest-logger.mts	31	number	2	1
+g24	killed	own tests	api-nest/src/observability/nest-logger.mts	31	number	2	3
+g25	survived	other tests	api-nest/src/observability/nest-logger.mts	38	statement deleted	readonly logger: Logger;	
+g26	killed	own tests	api-nest/src/observability/nest-logger.mts	41	statement deleted	this.logger = logger;	
+g27	killed	own tests	api-nest/src/observability/nest-logger.mts	46	equality	!==	===
+g28	killed	own tests	api-nest/src/observability/nest-logger.mts	46	logical	&&	||
+g29	killed	own tests	api-nest/src/observability/nest-logger.mts	47	statement deleted	this.write(level, message, context, values);	
+g3	survived	other tests	api-nest/src/observability/nest-logger.mts	20	statement deleted	readonly context: string | undefined;	
+g30	killed	own tests	api-nest/src/observability/nest-logger.mts	52	statement deleted	this.write("error", message, context, values, stack === undefined ? {} : { stack });	
+g31	killed	own tests	api-nest/src/observability/nest-logger.mts	52	equality	===	!==
+g32	killed	own tests	api-nest/src/observability/nest-logger.mts	57	statement deleted	this.write("warn", message, context, values);	
+g33	killed	own tests	api-nest/src/observability/nest-logger.mts	62	statement deleted	this.write("debug", message, context, values);	
+g34	killed	own tests	api-nest/src/observability/nest-logger.mts	66	statement deleted	this.debug(message, ...params);	
+g35	killed	own tests	api-nest/src/observability/nest-logger.mts	71	equality	===	!==
+g36	killed	own tests	api-nest/src/observability/nest-logger.mts	71	boolean	true	false
+g37	killed	own tests	api-nest/src/observability/nest-logger.mts	71	boolean	true	false
+g38	killed	own tests	api-nest/src/observability/nest-logger.mts	72	statement deleted	this.write("error", message, context, values, extra);	
+g39	killed	own tests	api-nest/src/observability/nest-logger.mts	83	condition	context !== undefined	false
+g4	survived	other tests	api-nest/src/observability/nest-logger.mts	21	statement deleted	readonly stack: string | undefined;	
+g40	killed	own tests	api-nest/src/observability/nest-logger.mts	83	condition	context !== undefined	true
+g41	killed	own tests	api-nest/src/observability/nest-logger.mts	83	equality	!==	===
+g42	killed	own tests	api-nest/src/observability/nest-logger.mts	84	condition	values.length > 0	false
+g43	killed	own tests	api-nest/src/observability/nest-logger.mts	84	condition	values.length > 0	true
+g44	killed	own tests	api-nest/src/observability/nest-logger.mts	84	relational	>	>=
+g45	killed	own tests	api-nest/src/observability/nest-logger.mts	84	number	0	1
+g46	killed	own tests	api-nest/src/observability/nest-logger.mts	85	condition	Error.isError(message)	false
+g47	killed	own tests	api-nest/src/observability/nest-logger.mts	85	condition	Error.isError(message)	true
+g48	killed	own tests	api-nest/src/observability/nest-logger.mts	86	statement deleted	fields["err"] = message;	
+g49	killed	own tests	api-nest/src/observability/nest-logger.mts	87	statement deleted	this.logger[level](message.message, fields);	
+g5	survived	other tests	api-nest/src/observability/nest-logger.mts	22	statement deleted	readonly values: readonly unknown[];	
+g50	killed	own tests	api-nest/src/observability/nest-logger.mts	88	condition	typeof message === "string"	false
+g51	killed	own tests	api-nest/src/observability/nest-logger.mts	88	condition	typeof message === "string"	true
+g52	killed	own tests	api-nest/src/observability/nest-logger.mts	88	equality	===	!==
+g53	killed	own tests	api-nest/src/observability/nest-logger.mts	89	statement deleted	this.logger[level](message, fields);	
+g54	killed	own tests	api-nest/src/observability/nest-logger.mts	91	statement deleted	fields["message"] = message;	
+g55	killed	own tests	api-nest/src/observability/nest-logger.mts	92	statement deleted	this.logger[level]("(object)", fields);	
+g56	skipped	type position: no runtime effect	api-nest/src/observability/readiness.indicator.mts	13	relational	<	<=
+g57	skipped	type position: no runtime effect	api-nest/src/observability/readiness.indicator.mts	13	relational	>	>=
+g58	survived	other tests	api-nest/src/observability/readiness.indicator.mts	17	statement deleted	readonly indicators: HealthIndicatorService;	
+g59	survived	other tests	api-nest/src/observability/readiness.indicator.mts	18	statement deleted	readonly source: ReadinessSource;	
+g6	killed	own tests	api-nest/src/observability/nest-logger.mts	24	equality	===	!==
+g60	killed	own tests	api-nest/src/observability/readiness.indicator.mts	24	statement deleted	this.indicators = indicators;	
+g61	killed	own tests	api-nest/src/observability/readiness.indicator.mts	25	statement deleted	this.source = source;	
+g62	killed	own tests	api-nest/src/observability/readiness.indicator.mts	30	await	await 	
+g63	killed	own tests	api-nest/src/observability/readiness.indicator.mts	31	equality	===	!==
+g64	killed	own tests	api-nest/src/observability/readiness.indicator.mts	31	number	0	1
+g65	survived	other tests	api-nest/src/observability/health-details.controller.mts	17	statement deleted	readonly health: HealthCheckService;	
+g66	survived	other tests	api-nest/src/observability/health-details.controller.mts	18	statement deleted	readonly readiness: ReadinessIndicator;	
+g67	killed	own tests	api-nest/src/observability/health-details.controller.mts	21	statement deleted	this.health = health;	
+g68	killed	own tests	api-nest/src/observability/health-details.controller.mts	22	statement deleted	this.readiness = readiness;	
+g69	hung	own tests (timeout, exit 124)	api-nest/src/observability/health-details.controller.mts	27	boolean	true	false
+g7	killed	own tests	api-nest/src/observability/nest-logger.mts	25	equality	!==	===
+g70	skipped	does not parse	api-nest/src/observability/health-details.controller.mts	27	relational	<	<=
+g71	skipped	does not parse	api-nest/src/observability/health-details.controller.mts	27	relational	>	>=
+g72	killed	own tests	api-nest/src/observability/health-details.controller.mts	29	await	await 	
+g73	killed	own tests	api-nest/src/observability/health-details.controller.mts	31	condition	!(error instanceof ServiceUnavailableException)	false
+g74	killed	own tests	api-nest/src/observability/health-details.controller.mts	31	condition	!(error instanceof ServiceUnavailableException)	true
+g75	killed	own tests	api-nest/src/observability/health-details.controller.mts	31	negation	!	
+g76	killed	own tests	api-nest/src/observability/health-details.controller.mts	32	statement deleted	res.status(503);	
+g77	killed	own tests	api-nest/src/observability/health-details.controller.mts	32	number	503	502
+g78	killed	own tests	api-nest/src/observability/health-details.controller.mts	32	number	503	504
+g79	killed	own tests	api-nest/src/observability/observability.module.mts	23	number	0	1
+g8	killed	own tests	api-nest/src/observability/nest-logger.mts	26	equality	===	!==
+g80	survived	other tests	api-nest/src/startup/startup-log.service.mts	12	statement deleted	readonly logger: Logger;	
+g81	killed	own tests	api-nest/src/startup/startup-log.service.mts	15	statement deleted	this.logger = logger;	
+g82	killed	own tests	api-nest/src/startup/startup-log.service.mts	24	statement deleted	this.logger.info("api-nest stopped", { signal: signal ?? null });	
+g9	killed	own tests	api-nest/src/observability/nest-logger.mts	26	number	1	0
+m1	killed	own tests	api-nest/src/observability/nest-logger.mts	13	boot contexts	"NestFactory", "InstanceLoader", "RoutesResolver", "Route...	"Unused",
+m10	survived	other tests	api-nest/src/observability/nest-logger.mts	15	stack pattern	/\n\s+at /	/\n\s*at /
+m11	killed	own tests	api-nest/src/observability/nest-logger.mts	15	stack pattern	/\n\s+at /	/\s+at /
+m12	killed	own tests	api-nest/src/observability/nest-logger.mts	31	two strings swapped	return { context: strings.at(-1), stack: strings.at(-2), ...	return { context: strings.at(-2), stack: strings.at(-1), ...
+m13	killed	own tests	api-nest/src/observability/nest-logger.mts	26	one string	const only = strings.length === 1 ? strings[0] : undefined;	const only = strings[0];
+m14	killed	own tests	api-nest/src/observability/nest-logger.mts	83	context dropped	if (context !== undefined) fields["context"] = context;	(deleted)
+m15	killed	own tests	api-nest/src/observability/nest-logger.mts	84	params dropped	if (values.length > 0) fields["params"] = values;	(deleted)
+m16	killed	own tests	api-nest/src/observability/nest-logger.mts	84	field name	fields["params"] = values	fields["values"] = values
+m17	killed	own tests	api-nest/src/observability/nest-logger.mts	83	field name	fields["context"] = context	fields["ctx"] = context
+m18	killed	own tests	api-nest/src/observability/nest-logger.mts	52	error level	this.write("error", message, context, values, stack === u...	this.write("info", message, context, values, stack === un...
+m19	killed	own tests	api-nest/src/observability/nest-logger.mts	52	error stack dropped	this.write("error", message, context, values, stack === u...	this.write("error", message, context, values, {});
+m2	killed	own tests	api-nest/src/observability/nest-logger.mts	13	boot context removed	"NestFactory", "InstanceLoader"	"InstanceLoader"
+m20	killed	own tests	api-nest/src/observability/nest-logger.mts	57	warn level	this.write("warn", message, context, values);	this.write("info", message, context, values);
+m21	killed	own tests	api-nest/src/observability/nest-logger.mts	62	debug level	this.write("debug", message, context, values);	this.write("info", message, context, values);
+m22	killed	own tests	api-nest/src/observability/nest-logger.mts	66	verbose dropped	this.debug(message, ...params);	(deleted)
+m23	killed	own tests	api-nest/src/observability/nest-logger.mts	66	verbose level	this.debug(message, ...params);	this.log(message, ...params);
+m24	killed	own tests	api-nest/src/observability/nest-logger.mts	71	fatal flag	{ fatal: true } : { fatal: true, stack }	{} : { stack }
+m25	killed	own tests	api-nest/src/observability/nest-logger.mts	72	fatal level	this.write("error", message, context, values, extra);	this.write("warn", message, context, values, extra);
+m26	killed	own tests	api-nest/src/observability/nest-logger.mts	71	fatal stack	{ fatal: true } : { fatal: true, stack }	{ fatal: true } : { fatal: true }
+m27	killed	own tests	api-nest/src/observability/nest-logger.mts	86	error message	fields["err"] = message;...	this.logger[level](message.message, fields);
+m28	killed	own tests	api-nest/src/observability/nest-logger.mts	87	error message	this.logger[level](message.message, fields);	this.logger[level](String(message), fields);
+m29	killed	own tests	api-nest/src/observability/nest-logger.mts	91	object message	fields["message"] = message;	(deleted)
+m3	killed	own tests	api-nest/src/observability/nest-logger.mts	13	boot context removed	"InstanceLoader", "RoutesResolver"	"RoutesResolver"
+m30	killed	own tests	api-nest/src/observability/nest-logger.mts	92	object label	this.logger[level]("(object)", fields);	this.logger[level]("object", fields);
+m31	killed	own tests	api-nest/src/observability/readiness.indicator.mts	31	always up	reasons.length === 0...	session.up({ state });
+m32	killed	own tests	api-nest/src/observability/readiness.indicator.mts	31	inverted	reasons.length === 0	reasons.length > 0
+m33	killed	own tests	api-nest/src/observability/readiness.indicator.mts	32	reasons dropped	session.down({ state, reasons })	session.down({ state })
+m34	killed	own tests	api-nest/src/observability/readiness.indicator.mts	32	state dropped	session.up({ state })	session.up()
+m35	killed	own tests	api-nest/src/observability/readiness.indicator.mts	29	key ignored	this.indicators.check(key)	this.indicators.check("x")
+m36	killed	own tests	api-nest/src/observability/health-details.controller.mts	14	roles dropped	@Roles(["staff"])	(deleted)
+m37	killed	own tests	api-nest/src/observability/health-details.controller.mts	14	roles widened	@Roles(["staff"])	@Roles(["staff", "shopper"])
+m38	killed	own tests	api-nest/src/observability/health-details.controller.mts	32	status dropped	res.status(503);	(deleted)
+m39	killed	own tests	api-nest/src/observability/health-details.controller.mts	32	status changed	res.status(503);	res.status(500);
+m4	killed	own tests	api-nest/src/observability/nest-logger.mts	13	boot context removed	"RoutesResolver", "RouterExplorer"	"RouterExplorer"
+m40	killed	own tests	api-nest/src/observability/health-details.controller.mts	31	rethrow all	if (!(error instanceof ServiceUnavailableException)) thro...	throw error;
+m41	killed	own tests	api-nest/src/observability/health-details.controller.mts	31	swallow all	if (!(error instanceof ServiceUnavailableException)) thro...	(deleted)
+m42	killed	own tests	api-nest/src/observability/health-details.controller.mts	37	fallback removed	@All()...	(deleted)
+m43	killed	own tests	api-nest/src/observability/health-details.controller.mts	39	allow header	new MethodNotAllowed("GET")	new MethodNotAllowed("POST")
+m44	killed	own tests	api-nest/src/observability/health-details.controller.mts	26	healthcheck decorator	@HealthCheck()	(deleted)
+m45	killed	own tests	api-nest/src/observability/health-details.controller.mts	15	route	@Controller("health/details")	@Controller("health/detail")
+m46	killed	own tests	api-nest/src/observability/health-details.controller.mts	29	check key	this.readiness.check("readiness")	this.readiness.check("ready")
+m47	killed	own tests	api-nest/src/observability/observability.module.mts	23	graceful timeout	gracefulShutdownTimeoutMs: 0,	gracefulShutdownTimeoutMs: 1,
+m48	killed	own tests	api-nest/src/observability/observability.module.mts	23	error log style	errorLogStyle: "json",	errorLogStyle: "pretty",
+m49	killed	own tests	api-nest/src/observability/observability.module.mts	25	controller removed	controllers: [HealthDetailsController],	controllers: [],
+m5	killed	own tests	api-nest/src/observability/nest-logger.mts	13	boot context removed	"RouterExplorer", "NestApplication"	"NestApplication"
+m50	killed	own tests	api-nest/src/observability/observability.module.mts	27	indicator removed	ReadinessIndicator, { provide: READINESS, useValue: optio...	{ provide: READINESS, useValue: options.readiness },
+m51	killed	own tests	api-nest/src/observability/observability.module.mts	27	source dropped	useValue: options.readiness	useValue: async () => ({ state: "ready", reasons: [] })
+m52	killed	own tests	api-nest/src/nest-host.mts	52	logger not installed	created.useLogger(created.get(NestLogger));	(deleted)
+m53	killed	own tests	api-nest/src/nest-host.mts	50	logs not buffered	bufferLogs: true,	bufferLogs: false,
+m54	killed	own tests	api-nest/src/nest-host.mts	52	logger before init	created.useLogger(created.get(NestLogger));...	await created.init();...
+m55	killed	own tests	api-nest/src/nest-host.mts	36	health never attached	health = attached;	(deleted)
+m56	killed	own tests	api-nest/src/nest-host.mts	33	starting is ready	reasons: ["starting"] }	reasons: [] }
+m57	killed	own tests	api-nest/src/nest-host.mts	33	starting state	{ state: "starting", reasons: ["starting"] }	{ state: "ready", reasons: ["starting"] }
+m58	killed	own tests	api-nest/src/nest-host.mts	33	readiness ignores health	health?.snapshot() ??	undefined ??
+m59	killed	own tests	api-nest/src/nest-host.mts	41	option dropped	bodyLimit, observability: { readiness },	bodyLimit,
+m6	killed	own tests	api-nest/src/observability/nest-logger.mts	13	boot context removed	"RouterExplorer", "NestApplication",	"RouterExplorer",
+m60	killed	own tests	api-nest/src/nest-host.mts	64	closes twice	app = undefined;	(deleted)
+m61	killed	own tests	api-nest/src/nest-host.mts	65	close skipped	await open?.close();	(deleted)
+m62	killed	own tests	api-nest/src/app.module.mts	82	never registered	...(observability === undefined...	(deleted)
+m63	killed	own tests	api-nest/src/app.module.mts	82	always registered	...(observability === undefined...	ObservabilityModule.register(observability as never),
+m64	killed	own tests	api-nest/src/app.module.mts	82	inverted	observability === undefined           ? []	observability !== undefined           ? []
+m65	killed	own tests	api-nest/src/core/core.module.mts	47	logger not provided	NestLogger,	(deleted)
+m66	killed	own tests	api-nest/src/core/core.module.mts	49	logger not exported	exports: [CONFIG, LOGGER, NestLogger],	exports: [CONFIG, LOGGER],
+m67	killed	own tests	api-nest/src/startup/startup-log.service.mts	24	signal	signal: signal ?? null	signal: null
+m68	killed	own tests	api-nest/src/startup/startup-log.service.mts	20	ready field	, { sinceStartMs: Math.round(performance.now()) }	(deleted)
+m69	killed	own tests	api-nest/src/startup/startup-log.service.mts	20	ready field	{ sinceStartMs: Math.round(performance.now()) }	{ sinceStartMs: 0 }
+m7	killed	own tests	api-nest/src/observability/nest-logger.mts	46	boot level	BOOT_CONTEXTS.has(context) ? "debug" : "info"	BOOT_CONTEXTS.has(context) ? "info" : "info"
+m70	killed	own tests	api-nest/bin/serve-nest.mts	42	attach removed	host.attach(app.health);	(deleted)
+m8	killed	own tests	api-nest/src/observability/nest-logger.mts	46	boot level	BOOT_CONTEXTS.has(context) ? "debug" : "info"	"debug"
+m9	killed	own tests	api-nest/src/observability/nest-logger.mts	15	stack pattern	/\n\s+at /	/ZZZ/

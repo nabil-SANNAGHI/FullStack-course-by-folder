@@ -11,6 +11,7 @@ import { createLogger, stdoutSink } from "../../../server/src/log/logger.mts";
 import type { Logger } from "../../../server/src/log/logger.mts";
 import type { Config } from "../../../server/src/config.mts";
 import { namespaces } from "../config/namespaces.mts";
+import { NestLogger } from "../observability/nest-logger.mts";
 import type { Env } from "../config/namespaces.mts";
 import { CONFIG, LOGGER } from "../tokens.mts";
 
@@ -43,8 +44,9 @@ export class CoreModule {
                   .child({ app: "api-nest" }),
             }
           : { provide: LOGGER, useValue: logger.child({ app: "api-nest" }) },
+        NestLogger,
       ],
-      exports: [CONFIG, LOGGER],
+      exports: [CONFIG, LOGGER, NestLogger],
     };
   }
 }

@@ -1,0 +1,7 @@
+$ bash examples/5.10/probe-lab-a-hang.sh
+  g69	plain: exit 124, ended by the limit, left 0
+  	forced: exit 1
+mutants listed: 1
+plain runs that exit 0 (a pass: the mutant SURVIVES, slowly or not): 0
+plain runs ended by the 300 s limit or the kill (exit 124 or 137): 1
+processes left now: 0

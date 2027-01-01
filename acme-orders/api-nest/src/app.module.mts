@@ -15,6 +15,8 @@ import type { AdapterName } from "./data/data.module.mts";
 import { HealthModule } from "./health/health.module.mts";
 import { JobsModule } from "./jobs/jobs.module.mts";
 import type { JobsOptions } from "./jobs/jobs.module.mts";
+import { ObservabilityModule } from "./observability/observability.module.mts";
+import type { ObservabilityOptions } from "./observability/observability.module.mts";
 import { OrdersModule } from "./orders/orders.module.mts";
 import { PipelineModule } from "./pipeline/pipeline.module.mts";
 import { QuotesModule } from "./quote/quote.modules.mts";
@@ -34,6 +36,8 @@ export interface AppOptions {
   readonly sqliteFile?: string; // adapter "sqlite": a path, or ":memory:"
   readonly jobs?: JobsOptions; // given: a queue, a lock and a schedule (Chapter 5.8)
   readonly quotes?: QuotesOptions; // given: clients of the quote and audit services
+  // given: Terminus and GET /health/details
+  readonly observability?: ObservabilityOptions;
 }
 
 @Module({})
@@ -61,7 +65,7 @@ export class AppModule implements NestModule {
 
   static register(options: AppOptions): DynamicModule {
     const { env, logger, store, exportLines, bodyLimit = 1_048_576 } = options;
-    const { adapter = "file", sqliteFile, jobs, quotes } = options;
+    const { adapter = "file", sqliteFile, jobs, quotes, observability } = options;
     return {
       module: AppModule,
       imports: [
@@ -74,6 +78,9 @@ export class AppModule implements NestModule {
         ...(jobs === undefined ? [] : [JobsModule.register(jobs)]),
         // without the option the app calls no other process: the 5.8 app, unchanged
         ...(quotes === undefined ? [] : [QuotesModule.register(quotes)]),
+        // without the option there is no Terminus and no details route: the 5.9 app
+        ...(observability === undefined
+          ? [] : [ObservabilityModule.register(observability)]),
         HealthModule,
         PipelineModule,
       ],

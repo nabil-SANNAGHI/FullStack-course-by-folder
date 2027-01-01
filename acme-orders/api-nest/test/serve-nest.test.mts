@@ -93,6 +93,18 @@ test("without flags the environment decides; the hooks run at the stop", limit,
     await access(path.join(app.dir, "from-env"));
   });
 
+test("the served process's details route reads the coordinator's Health", limit,
+  async (t) => {
+    const app = await launch(t, false);
+    const res = await fetch(`${app.url}/health/details`,
+      { headers: { authorization: "Bearer tok-ana" } });
+    const body = (await res.json()) as { details: { readiness: { state: string } } };
+    assert.equal(res.status, 200);
+    assert.equal(body.details.readiness.state, "ready");
+    app.child.kill("SIGTERM");
+    assert.equal(await app.closed, 0);
+  });
+
 test("a bad configuration exits 2, a crash at start exits 1", limit, async (t) => {
   const dir = await tempDir(t);
   const run = (extra: Record<string, string>) =>

@@ -34,8 +34,9 @@ const crashLog = createLogger({ sink: (line) => void writeSync(1, `${line}\n`) }
 installProcessHandlers({ log: crashLog });
 
 const host = createNestHost(env);
-await startApp(env, {
+const app = await startApp(env, {
   signals: true,
   createServer: host.createServer,
   extraSteps: [{ name: "nest", run: () => host.close() }],
 }).catch(refuse);
+host.attach(app.health);

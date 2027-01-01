@@ -26,3 +26,6 @@ export const EXPORT_DIR = Symbol("EXPORT_DIR");
 export const QUOTE_CLIENT = Symbol("QUOTE_CLIENT");
 export const AUDIT_CLIENT = Symbol("AUDIT_CLIENT");
 export const QUOTE_DEADLINE_MS = Symbol("QUOTE_DEADLINE_MS");
+// What readiness says right now (Chapter 5.10): a function that answers with the
+// coordinator's snapshot (its state and the reasons it is not ready).
+export const READINESS = Symbol("READINESS");
