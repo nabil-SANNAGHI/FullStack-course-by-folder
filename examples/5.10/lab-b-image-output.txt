@@ -1,0 +1,21 @@
+$ docker build -f api-nest/Dockerfile -t acme-orders-nest .   # from acme-orders/
+build: ok
+$ docker run -d -e API_TOKEN=... -p 127.0.0.1:PORT:3000 acme-orders-nest
+livez: {"status":"ok"}
+readyz: {"status":"ready"}
+details: ok, readiness up (ready)
+user in the container: node
+pid 1 is node: node-MainThread
+typescript absent: yes
+@nestjs/microservices present: yes
+@nestjs/platform-fastify absent: yes
+$ docker stop NAME; docker inspect NAME --format {{.State.ExitCode}}
+docker stop: exit code 0
+"msg":"api-nest ready"
+"msg":"shutdown started"
+"msg":"shutdown step","step":"not ready"
+"msg":"drained"
+"msg":"shutdown step","step":"drain"
+"msg":"shutdown step","step":"store"
+"msg":"api-nest stopped"
+"msg":"shutdown step","step":"nest"

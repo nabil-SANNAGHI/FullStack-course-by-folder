@@ -1,0 +1,20 @@
+$ git diff --stat ba2a8c0 -- acme-orders/package.json acme-orders/package-lock.json
+ acme-orders/package-lock.json | 813 +++++++++++++++++++++++++++++++++++++++++-
+ acme-orders/package.json      |   4 +-
+ 2 files changed, 814 insertions(+), 3 deletions(-)
+$ git diff -U0 ba2a8c0 -- acme-orders/package.json | grep '^[+-] '
+-    "@nestjs/microservices": "12.8.0",
++    "@nestjs/platform-fastify": "12.8.0",
++    "fastify": "5.12.10",
++    "@nestjs/microservices": "12.8.0",
+$ git diff -U0 ba2a8c0 -- acme-orders/package-lock.json | grep -cE '^\+    "node_modules/'
+54
+$ git diff -U0 ba2a8c0 -- acme-orders/package-lock.json | grep -E '^-' | grep -v '^---'
+-        "@nestjs/microservices": "12.8.0",
+-      "devOptional": true,
+$ npm pkg get devDependencies.@nestjs/microservices dependencies.@nestjs/microservices
+{
+  "dependencies.@nestjs/microservices": "12.8.0"
+}
+$ npm ci --omit=dev --dry-run | grep microservices
+add @nestjs/microservices 12.8.0

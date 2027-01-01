@@ -1,0 +1,30 @@
+$ cd acme-orders && npm test | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 669
+ℹ pass 669
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 336
+ℹ pass 336
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && npm run typecheck; echo $?
+0
+$ cd acme-orders && node --test server/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 287
+ℹ pass 287
+ℹ fail 0
+$ cd acme-orders && node --test api-express/test/ | grep -E "^ℹ (tests|pass|fail) "
+ℹ tests 76
+ℹ pass 76
+ℹ fail 0
+$ git diff --stat ba2a8c0 -- acme-orders
+ acme-orders/README.md                              |   5 +-
+ acme-orders/api-nest/Dockerfile                    |  40 +
+ acme-orders/api-nest/Dockerfile.dockerignore       |  11 +
+ acme-orders/api-nest/test/adapters.test.mts        | 118 +++
+ acme-orders/api-nest/test/dockerfile.test.mts      |  94 +++
+ acme-orders/api-nest/test/production-deps.test.mts |  69 ++
+ .../api-nest/test/upgrade-checklist.test.mts       |  66 ++
+ acme-orders/package-lock.json                      | 813 ++++++++++++++++++++-
+ acme-orders/package.json                           |   4 +-
+ 9 files changed, 1215 insertions(+), 5 deletions(-)

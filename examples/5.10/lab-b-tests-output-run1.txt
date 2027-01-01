@@ -1,0 +1,27 @@
+$ cd acme-orders && npm run test:nest | grep -E "^ℹ (tests|pass|fail|skipped) "
+ℹ tests 336
+ℹ pass 336
+ℹ fail 0
+ℹ skipped 0
+$ cd acme-orders && for f in adapters dockerfile production-deps \
+    upgrade-checklist; do node --test api-nest/dist/api-nest/test/$f.test.mjs; done
+✔ the neutral filter answers alike on both adapters
+✔ the Express-form filter works on Express, fails on Fastify
+✔ the load script counts the answers that are not 2xx, on both adapters
+✔ the load script reports the same shape from both adapters
+ℹ tests 4
+✔ three stages, and the last one is what ships
+✔ each stage works in /app, and the two that install read the lock
+✔ every stage starts from the Part 04 server's pinned base image
+✔ production dependencies, a non-root user, exec-form CMD, a probe
+✔ the ignore file keeps the tests, the web apps and the secrets out
+ℹ tests 5
+✔ every package the app imports is a production dependency
+✔ the test-only packages stay out of the production list
+✔ the lock file records the same two lists as package.json
+ℹ tests 3
+✔ the Nest family is one exact version, in the file and on disk
+✔ every companion's peer range accepts the installed core's major
+✔ the version table of the course names what the lab installs
+✔ TypeScript stays below 7 until the Nest CLI accepts it
+ℹ tests 4

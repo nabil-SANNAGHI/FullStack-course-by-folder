@@ -1,0 +1,18 @@
+$ bash examples/5.10/probe-lab-b-survivors.sh
+unmutated: the image builds and /livez answers 200
+g14 Dockerfile:14 instruction deleted: COPY tsconfig.json ./ => (deleted)
+    the build FAILS at process "/bin/sh -c npm run build:nest" exit 2
+    first error: TS5083 about '/app/tsconfig.json'
+g15 Dockerfile:15 instruction deleted: COPY src ./src => (deleted)
+    the image builds, but /livez does not answer
+    the container is exited, exit code 1; first error: ERR_MODULE_NOT_FOUND
+g16 Dockerfile:16 instruction deleted: COPY server ./server => (deleted)
+    the image builds, but /livez does not answer
+    the container is exited, exit code 1; first error: ERR_MODULE_NOT_FOUND
+g17 Dockerfile:17 instruction deleted: COPY api-express ./api-express => (deleted)
+    the image builds, but /livez does not answer
+    the container is exited, exit code 1; first error: ERR_MODULE_NOT_FOUND
+g18 Dockerfile:18 instruction deleted: COPY api-nest ./api-nest => (deleted)
+    the build FAILS at process "/bin/sh -c npm run build:nest" exit 1
+    first error: TS5058 about 'api-nest/tsconfig.build.json'
+live Dockerfile unchanged: yes

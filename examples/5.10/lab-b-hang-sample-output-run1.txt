@@ -1,0 +1,26 @@
+$ node --test --test-force-exit --test-timeout=20000 \
+    api-nest/dist/api-nest/test/adapters.test.mjs
+original:
+  ✔ the neutral filter answers alike on both adapters
+  ✔ the Express-form filter works on Express, fails on Fastify
+  ✔ the load script counts the answers that are not 2xx, on both adapters
+  ✔ the load script reports the same shape from both adapters
+  ℹ tests 4
+  ℹ pass 4
+  ℹ fail 0
+  ℹ cancelled 0
+  exit code: 0
+mutant (while (started < options.requests) => while (true)):
+  ✔ the neutral filter answers alike on both adapters
+  ✔ the Express-form filter works on Express, fails on Fastify
+  ✖ the load script counts the answers that are not 2xx, on both adapters
+  ✖ the load script reports the same shape from both adapters
+  ℹ tests 4
+  ℹ pass 2
+  ℹ fail 0
+  ℹ cancelled 2
+  ✖ failing tests:
+    'test timed out after 30000ms'
+  exit code: 1
+processes left in the scratch copy: 0
+live file unchanged: yes
