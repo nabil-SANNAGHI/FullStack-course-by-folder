@@ -1,0 +1,14 @@
+$ node scripts/run-nest-example.mjs examples/5.10/build.mts
+== tsc on a service whose constructor takes a Repo
+emitDecoratorMetadata true: __metadata("design:paramtypes", [Repo])
+emitDecoratorMetadata false: no metadata
+== tsc on a number assigned a string
+noCheck false: reports TS2322; emits export const n = "not a number";
+noCheck true: reports nothing; emits export const n = "not a number";
+== the cut copy of api-nest/Dockerfile
+failed checks: none
+== a variant with the digest, USER, --omit=dev and exec form removed
+failed: the base image has a digest
+failed: the runner stage runs as node
+failed: production dependencies only
+failed: CMD is exec form

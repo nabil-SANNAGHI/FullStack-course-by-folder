@@ -1,0 +1,14 @@
+$ npm pkg get devDependencies.@nestjs/microservices dependencies.@nestjs/microservices
+{
+  "devDependencies.@nestjs/microservices": "12.8.0"
+}
+$ npm ci --omit=dev --dry-run | grep microservices
+add @nestjs/microservices 12.8.0
+$ grep -rl "@nestjs/microservices" acme-orders/api-nest/src
+acme-orders/api-nest/src/audit/audit.handler.mts
+acme-orders/api-nest/src/audit/order-audit.publisher.mts
+acme-orders/api-nest/src/quote/envelope.mts
+acme-orders/api-nest/src/quote/quote-client.mts
+acme-orders/api-nest/src/quote/quote.handler.mts
+acme-orders/api-nest/src/quote/quote.modules.mts
+acme-orders/api-nest/src/quote/service.mts
