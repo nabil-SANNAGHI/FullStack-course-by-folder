@@ -1,0 +1,12 @@
+$ node examples/5.10/choosing.mts
+== what each installed package declares
+express 5.3.0: runtime dependencies 28, engines.node >= 18
+fastify 5.12.10: runtime dependencies 15, engines.node (none declared)
+hono 5.0.7: runtime dependencies 0, engines.node >=22.12.0
+@nestjs/core 12.8.0: runtime dependencies 6, engines.node >= 20
+@nestjs/common 12.8.0: runtime dependencies 5, engines.node (none declared)
+== one contract, three frameworks
+express: contract pass; the 404 is text/html
+fastify: contract pass; the 404 is application/json
+hono: contract pass; the 404 is text/plain
+hono's answer is a web Response: true
