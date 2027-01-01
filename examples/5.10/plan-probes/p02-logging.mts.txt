@@ -1,0 +1,93 @@
+// P2: what a LoggerService receives, what bufferLogs holds, and the v12 ConsoleLogger's
+// JSON mode. Static logger state lives in the process, so each case runs in its own
+// child (fork of this compiled file, killed never: it ends by itself). No port, pid,
+// time or path reaches the output: a recorder replaces the console and the default
+// logger's lines are counted, never printed.
+import "reflect-metadata";
+import { spawnSync } from "node:child_process";
+import { ConsoleLogger, Controller, Get, Logger, Module } from "@nestjs/common";
+import type { LoggerService } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+
+const mode = process.argv[2];
+
+@Controller()
+class PingController {
+  @Get("ping") ping(): string { return "pong"; }
+}
+@Module({ controllers: [PingController] })
+class AppModule {}
+
+const seen: string[] = [];
+const recorder: LoggerService = {
+  log: (m, ...p) => void seen.push(`log ${JSON.stringify([m, ...p])}`),
+  error: (m, ...p) => void seen.push(`error ${JSON.stringify([m, ...p])}`),
+  warn: (m, ...p) => void seen.push(`warn ${JSON.stringify([m, ...p])}`),
+  debug: (m, ...p) => void seen.push(`debug ${JSON.stringify([m, ...p])}`),
+  verbose: (m, ...p) => void seen.push(`verbose ${JSON.stringify([m, ...p])}`),
+  fatal: (m, ...p) => void seen.push(`fatal ${JSON.stringify([m, ...p])}`),
+};
+
+function child(name: string): string {
+  const r = spawnSync(process.execPath, [process.argv[1] as string, name], { encoding: "utf8" });
+  return r.stdout.trimEnd();
+}
+
+if (mode === undefined) {
+  console.log("== 1. what a LoggerService receives");
+  console.log(child("args"));
+  console.log("== 2. bufferLogs (the recorder's lines; the default logger's lines are counted)");
+  for (const name of ["default", "buffer", "buffer-never", "off"]) console.log(child(name));
+  console.log("== 3. ConsoleLogger v12, JSON mode (pid and timestamp removed)");
+  console.log(child("json"));
+} else if (mode === "args") {
+  Logger.overrideLogger(recorder);
+  Logger.log("plain");
+  Logger.log("with context", "Ctx");
+  Logger.log("two values", { a: 1 }, "Ctx");
+  Logger.error("boom", "STACK-TEXT", "Ctx");
+  Logger.error("boom, one extra", "Ctx");
+  Logger.warn("warned");
+  Logger.debug("dbg");
+  Logger.verbose("verb");
+  Logger.fatal("fatal one", "Ctx");
+  const local = new Logger("Local");
+  local.log("from an instance");
+  local.error("instance error", "STACK-2");
+  for (const line of seen) console.log(line);
+} else if (mode === "json") {
+  const lines: string[] = [];
+  const write = (chunk: string | Uint8Array): boolean => { lines.push(String(chunk)); return true; };
+  process.stdout.write = write as typeof process.stdout.write;
+  process.stderr.write = write as typeof process.stderr.write;
+  new ConsoleLogger("Acme", { json: true }).log("created", { userId: 1 });
+  new ConsoleLogger("Acme", { json: true }).error("failed", "STACK-TEXT", "Acme");
+  new ConsoleLogger("Acme", { json: true, flattenParams: true }).log("flat", { userId: 2 });
+  new ConsoleLogger("Acme", { json: true, structuredParams: false }).log("legacy", { userId: 3 });
+  new ConsoleLogger("Acme", { json: true, redact: ["password"] }).log("redact", { password: "x", n: 1 });
+  const out = lines.map((line) => {
+    const o = JSON.parse(line) as Record<string, unknown>;
+    delete o["pid"]; delete o["timestamp"];
+    return JSON.stringify(o);
+  });
+  process.stdout.write = process.stdout.write.bind(process.stdout);
+  const real = (s: string): void => void process.stderr.constructor.prototype.write.call(process.stdout, s);
+  real(out.join("\n") + "\n");
+} else {
+  const options: Record<string, unknown> =
+    mode === "default" ? {} : mode === "off" ? { logger: false } : { bufferLogs: true };
+  let defaultLines = 0;
+  const real = process.stdout.write.bind(process.stdout);
+  process.stdout.write = ((chunk: string | Uint8Array): boolean => {
+    if (String(chunk).includes("\n")) defaultLines++;
+    return true;
+  }) as typeof process.stdout.write;
+  const app = await NestFactory.create(AppModule, { abortOnError: false, ...options });
+  if (mode !== "buffer-never") app.useLogger(recorder);
+  await app.init();
+  await app.close();
+  process.stdout.write = real;
+  const names = seen.map((s) => JSON.parse(s.slice(s.indexOf(" ") + 1))[0] as string);
+  console.log(`${mode}: recorder ${seen.length} lines, default logger ${defaultLines} lines`);
+  console.log(`  first: ${names[0] ?? "(none)"}`);
+}

@@ -1,0 +1,17 @@
+== express adapter
+  GET /ping (express-form): 200 {"ok":true} [content-type: application/json; charset=utf-8; x-powered-by: Express; content-length: 11]
+  GET /teapot (express-form): 418 {"error":{"code":"EXPRESS_FORM"}} [content-type: application/json; charset=utf-8; x-neutral: -]
+    the response object has: status:true json:true set:true header:true send:true writeHead:true code:false
+  GET /nope (express-form): 404 {"error":{"code":"EXPRESS_FORM"}} []
+  GET /ping (neutral): 200 {"ok":true} [content-type: application/json; charset=utf-8; x-powered-by: Express; content-length: 11]
+  GET /teapot (neutral): 418 {"error":{"code":"NEUTRAL"}} [content-type: application/json; charset=utf-8; x-neutral: yes]
+  GET /nope (neutral): 404 {"error":{"code":"NEUTRAL"}} []
+== fastify adapter
+  GET /ping (express-form): 200 {"ok":true} [content-type: application/json; charset=utf-8; x-powered-by: -; content-length: 11]
+  GET /teapot (express-form): 500 {"statusCode":500,"message":"Internal server error"} [content-type: application/json; charset=utf-8; x-neutral: -]
+    the response object has: status:true json:false set:false header:true send:true writeHead:false code:true
+  GET /nope (express-form): 500 {"statusCode":500,"message":"Internal server error"} []
+  GET /ping (neutral): 200 {"ok":true} [content-type: application/json; charset=utf-8; x-powered-by: -; content-length: 11]
+  GET /teapot (neutral): 418 {"error":{"code":"NEUTRAL"}} [content-type: application/json; charset=utf-8; x-neutral: yes]
+  GET /nope (neutral): 404 {"error":{"code":"NEUTRAL"}} []
+exit code 0

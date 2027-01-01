@@ -865,6 +865,22 @@ Status of each chapter lives in course/progress.md, not here.
   - 5.9.15 Interview questions and quiz (interview) -> 5.9.15-interview-quiz.md
   - 5.9.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.9.16-summary-answer-key.md
 - 5.10 NestJS in Production: Observability, Performance & Upgrades
+  - 5.10.1 Why this matters, objectives and prerequisites -> 5.10.01-why-this-matters.md
+  - 5.10.2 What the process says: `Logger`, `LoggerService`, `bufferLogs` and an adapter (core) -> 5.10.02-logging-in-nest.md
+  - 5.10.3 Is it alive and ready: Terminus over the Part 04 probes (core) -> 5.10.03-health-with-terminus.md
+  - 5.10.4 How it stops: `enableShutdownHooks`, `app.close()` and the coordinator (core) -> 5.10.04-shutdown-in-nest.md
+  - 5.10.5 Express or Fastify adapter, and the filter that breaks (core) -> 5.10.05-express-or-fastify-adapter.md
+  - 5.10.6 What a request costs: the pipeline, measured (core) -> 5.10.06-what-a-request-costs.md
+  - 5.10.7 What starting costs, and one profile (core) -> 5.10.07-startup-cost-and-profiling.md
+  - 5.10.8 Building for production: `tsc`, SWC named, the image (core) -> 5.10.08-building-for-production.md
+  - 5.10.9 Upgrading Nest: 11 to 12, deprecations, the TypeScript pin (core) -> 5.10.09-upgrading-nest.md
+  - 5.10.10 Express, Nest, Fastify or Hono (core) -> 5.10.10-choosing-a-framework.md
+  - 5.10.11 Guided lab A: the logger, the health route and one owner of the signal (guided lab) -> 5.10.11-lab-production-wiring.md
+  - 5.10.12 Guided lab B: adapters, the image and the upgrade checklist (guided lab) -> 5.10.12-lab-adapters-build-upgrade.md
+  - 5.10.13 Common mistakes and debugging clinic (debugging clinic) -> 5.10.13-common-mistakes.md
+  - 5.10.14 Exercises (exercises) -> 5.10.14-exercises.md
+  - 5.10.15 Interview questions and quiz (interview) -> 5.10.15-interview-quiz.md
+  - 5.10.16 Summary, cheat sheet, further reading and Answer Key (summary) -> 5.10.16-summary-answer-key.md
 
 ## Part 06 — Databases, Caching & Data Modeling (book/06-databases-caching/)
 

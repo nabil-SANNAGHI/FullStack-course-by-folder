@@ -1,0 +1,11 @@
+# file: acme-orders/api-nest/Dockerfile.dockerignore
+# Read by BuildKit instead of a .dockerignore when the Dockerfile is api-nest/Dockerfile.
+node_modules
+web
+web-next
+dist
+.git
+.env*
+.dev-orders
+**/*.test.mts
+**/test

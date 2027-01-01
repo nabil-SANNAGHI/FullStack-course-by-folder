@@ -1,0 +1,139 @@
+// P4: Nest's own shutdown (enableShutdownHooks + a real SIGTERM) in a CHILD process that
+// this file forks from itself, so the signal never reaches the parent. The child prints
+// its hook lines; the parent prints them in order with how the child ended. The child is
+// signalled by the pid `spawn` returned; a child that does not end by itself gets its
+// second signal from the parent and the parent says so. No clock: the in-flight request
+// waits on a tick loop until the server has stopped listening; no port or pid is printed.
+import "reflect-metadata";
+import { spawn } from "node:child_process";
+import { createInterface } from "node:readline";
+import { setImmediate as tick } from "node:timers/promises";
+import type { BeforeApplicationShutdown, OnApplicationShutdown, OnModuleDestroy } from "@nestjs/common";
+import { Controller, Get, Injectable, Module } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { TerminusModule } from "@nestjs/terminus";
+import type { Server } from "node:http";
+import type { AddressInfo } from "node:net";
+
+const [, , role, name = ""] = process.argv;
+
+// ---------------------------------------------------------------- the child
+if (role === "child") {
+  const say = (line: string): void => void process.stdout.write(`${line}\n`);
+  let server: Server | undefined;
+
+  @Injectable()
+  class Hooks implements OnModuleDestroy, BeforeApplicationShutdown, OnApplicationShutdown {
+    async onModuleDestroy(): Promise<void> {
+      say("onModuleDestroy");
+      if (name === "throws") throw new Error("destroy failed");
+      if (name === "held") { say("held"); await new Promise<void>(() => undefined); }
+    }
+    beforeApplicationShutdown(signal?: string): void {
+      say(`beforeApplicationShutdown ${signal ?? "undefined"}`);
+    }
+    onApplicationShutdown(signal?: string): void {
+      say(`onApplicationShutdown ${signal ?? "undefined"}`);
+    }
+  }
+
+  @Controller()
+  class Routes {
+    @Get("ping") ping(): string { return "pong"; }
+    @Get("slow") async slow(): Promise<string> {
+      say("handler started");
+      while (server?.listening === true) await tick(); // returns once close() has begun
+      say("handler finishing");
+      return "done";
+    }
+  }
+
+  let signals = 0;
+  if (name === "held") {
+    process.on("SIGTERM", () => { signals++; say(`signals seen ${signals}`); });
+  }
+  const grace = name === "terminus-grace";
+  @Module({
+    imports: grace ? [TerminusModule.forRoot({ logger: true, gracefulShutdownTimeoutMs: 1 })] : [],
+    controllers: [Routes],
+    providers: [Hooks],
+  })
+  class AppModule {}
+
+  const text = (m: unknown): string => (m instanceof Error ? m.message : String(m));
+  const lines = {
+    log: (m: unknown) => say(`log: ${text(m)}`),
+    error: (m: unknown) => say(`error: ${text(m)}`),
+    warn: () => undefined,
+  };
+  const loud = grace || name === "throws";
+  const app = await NestFactory.create(AppModule, { logger: loud ? lines : false, abortOnError: false });
+  app.enableShutdownHooks();
+  await app.listen(0, "127.0.0.1");
+  server = app.getHttpServer() as Server;
+  say(`READY ${(server.address() as AddressInfo).port}`);
+} else {
+  // ------------------------------------------------------------ the parent
+  const notes: string[] = [];
+  async function run(title: string, mode: string, act: (port: number, child: ReturnType<typeof spawn>, lines: AsyncIterator<string>) => Promise<void>): Promise<void> {
+    notes.length = 0;
+    const child = spawn(process.execPath, [process.argv[1] as string, "child", mode], { stdio: ["ignore", "pipe", "inherit"] });
+    const rl = createInterface({ input: child.stdout as NodeJS.ReadableStream });
+    const it = rl[Symbol.asyncIterator]();
+    const ended = new Promise<string>((resolve) => {
+      child.on("exit", (code, signal) => resolve(`exit code=${code} signal=${signal}`));
+    });
+    const seen: string[] = [];
+    const next = async (): Promise<string> => {
+      const r = await it.next();
+      const line = r.done === true ? "(closed)" : r.value;
+      return line;
+    };
+    let port = 0;
+    for (;;) {
+      const line = await next();
+      if (line.startsWith("READY ")) { port = Number(line.slice(6)); break; }
+    }
+    const wrapped: AsyncIterator<string> = { next: async () => { const v = await next(); seen.push(v); return { done: false, value: v }; } };
+    await act(port, child, wrapped);
+    // drain the remaining lines until the child ends
+    await Promise.race([ended, (async () => { for (;;) { const l = await next(); if (l === "(closed)") return; seen.push(l); } })()]);
+    const status = await ended;
+    console.log(`== ${title}`);
+    for (const l of seen) console.log(`  ${l}`);
+    console.log(`  ${status}`);
+    for (const n of notes) console.log(`  (${n})`);
+  }
+  const until = async (it: AsyncIterator<string>, text: string): Promise<void> => {
+    for (;;) { const v = (await it.next()).value as string; if (v.startsWith(text) || v === "(closed)") return; }
+  };
+
+  await run("1. SIGTERM, the order of the hooks", "plain", async (_p, child, it) => {
+    child.kill("SIGTERM"); await until(it, "onApplicationShutdown");
+  });
+  await run("2. a request in flight when the signal arrives", "plain", async (port, child, it) => {
+    const pending = fetch(`http://127.0.0.1:${port}/slow`, { signal: AbortSignal.timeout(20_000) })
+      .then(async (r) => `client got ${r.status} ${await r.text()}`, (e: Error) => `client got an error: ${e.cause instanceof Error ? e.cause.message : e.message}`);
+    await until(it, "handler started");
+    child.kill("SIGTERM");
+    notes.push(await pending);
+    await until(it, "onApplicationShutdown");
+  });
+  await run("3. an idle keep-alive connection when the signal arrives", "plain", async (port, child, it) => {
+    const res = await fetch(`http://127.0.0.1:${port}/ping`, { signal: AbortSignal.timeout(5_000) });
+    await res.text(); // the connection is kept alive and idle
+    child.kill("SIGTERM"); await until(it, "onApplicationShutdown");
+  });
+  await run("4. Terminus gracefulShutdownTimeoutMs with a SIGTERM", "terminus-grace", async (_p, child, it) => {
+    child.kill("SIGTERM"); await until(it, "onApplicationShutdown");
+  });
+  await run("5. a destroy hook that throws", "throws", async (_p, child, it) => {
+    child.kill("SIGTERM"); await until(it, "onModuleDestroy");
+  });
+  await run("6. a destroy hook that never resolves; a second signal", "held", async (_p, child, it) => {
+    child.kill("SIGTERM"); await until(it, "signals seen 1"); await until(it, "held");
+    child.kill("SIGTERM"); await until(it, "signals seen 2");
+    notes.push("the parent ends the child with SIGKILL: Nest ignored the second SIGTERM");
+    child.kill("SIGKILL");
+  });
+}

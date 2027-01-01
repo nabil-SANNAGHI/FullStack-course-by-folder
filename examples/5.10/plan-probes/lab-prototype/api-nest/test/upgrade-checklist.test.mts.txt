@@ -1,0 +1,58 @@
+// file: acme-orders/api-nest/test/upgrade-checklist.test.mts
+// The mechanical half of an upgrade (Section 5.10.8): one version across the Nest
+// packages, what is installed equals what package.json pins, every companion accepts
+// the installed core, and TypeScript is the pin that course/versions.md records.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { test } from "node:test";
+
+const limit = { timeout: 30_000 };
+const require = createRequire(import.meta.url);
+// the tests run with acme-orders/ as the working directory (npm run test:nest)
+const file = (name: string) => readFileSync(path.join(process.cwd(), name), "utf8");
+const pkg = JSON.parse(file("package.json")) as {
+  dependencies: Record<string, string>;
+  devDependencies: Record<string, string>;
+};
+const pins: Record<string, string> = { ...pkg.dependencies, ...pkg.devDependencies };
+const installed = (name: string) =>
+  (require(`${name}/package.json`) as { version: string; peerDependencies?: Record<string, string> });
+
+// The packages that are released together with @nestjs/core (one version number).
+const FAMILY = ["@nestjs/common", "@nestjs/core", "@nestjs/platform-express",
+  "@nestjs/platform-fastify", "@nestjs/testing", "@nestjs/microservices"];
+// Companions with their own numbering: they must accept the core's MAJOR in their peers.
+const COMPANIONS = ["@nestjs/config", "@nestjs/schedule", "@nestjs/event-emitter", "@nestjs/terminus"];
+
+test("the Nest family is one exact version, in the file and on disk", limit, () => {
+  const wanted = pins["@nestjs/core"] as string;
+  assert.match(wanted, /^\d+\.\d+\.\d+$/); // exact: no ^ and no ~
+  for (const name of FAMILY) {
+    assert.equal(pins[name], wanted, `${name} is pinned to ${pins[name]}`);
+    assert.equal(installed(name).version, wanted, `${name} is installed at ${installed(name).version}`);
+  }
+});
+
+test("every companion's peer range accepts the installed core's major", limit, () => {
+  const major = installed("@nestjs/core").version.split(".")[0] as string;
+  for (const name of COMPANIONS) {
+    const peers = installed(name).peerDependencies ?? {};
+    const range = peers["@nestjs/core"] ?? peers["@nestjs/common"] ?? "";
+    assert.ok(range.split("||").some((part) => part.trim() === `^${major}` || part.trim().startsWith(`^${major}.`)),
+      `${name} peers ${range}`);
+  }
+});
+
+test("the version table of the course names the versions the lab installs", limit, () => {
+  const table = file("../course/versions.md");
+  const row = (label: string) => table.split("\n").find((line) => line.startsWith(`| ${label}`)) ?? "";
+  assert.ok(row("NestJS (@nestjs/core)").includes(`| ${pins["@nestjs/core"]} |`));
+  assert.ok(row("TypeScript").includes(`| ${pins["typescript"]} |`));
+  assert.ok(row("@nestjs/terminus").includes(`${pins["@nestjs/terminus"]}`));
+});
+
+test("TypeScript stays below 7 until the Nest CLI and the linter accept it", limit, () => {
+  assert.equal(pins["typescript"]?.split(".")[0], "6");
+});

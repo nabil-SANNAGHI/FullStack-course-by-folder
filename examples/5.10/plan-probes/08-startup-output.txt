@@ -1,0 +1,12 @@
+== 1. boot time against the number of providers (numbers go to the samples file)
+10 providers in a chain: booted ok
+100 providers in a chain: booted ok
+1000 providers in a chain: booted ok
+3000 providers in a chain: booted ok
+== 2. loading the packages (after @nestjs/core and common are loaded: numbers go to the samples file)
+imports measured: true
+== 3. one --cpu-prof of a 1000-provider boot, self time grouped by package
+profile written: true
+packages seen in the profile: @nestjs/core, @nestjs/common
+@nestjs/core is among the top 4 by self time: true
+exit code 0

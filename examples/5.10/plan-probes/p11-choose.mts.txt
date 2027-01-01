@@ -1,0 +1,30 @@
+// P11: facts behind "Express, Nest, Fastify or Hono". Package metadata from the registry
+// (runtime dependencies, engines, size) and ONE run of Hono's own API with no server at
+// all (Hono's app.request takes a path and returns a web Response). Nothing here says
+// which is better; it says what each one is made of.
+import { execFileSync } from "node:child_process";
+import { Hono } from "hono";
+
+const view = (pkg: string, field: string): unknown => {
+  const out = execFileSync("npm", ["view", pkg, field, "--json"], { encoding: "utf8" }).trim();
+  return out === "" ? undefined : JSON.parse(out);
+};
+const count = (o: unknown): number => (o === undefined ? 0 : Object.keys(o as object).length);
+const kb = (n: unknown): string => `${Math.round(Number(n) / 1024)} KB`;
+
+console.log("== what each package is made of (npm registry, latest; size is unpackedSize)");
+for (const pkg of ["express", "fastify", "hono", "@nestjs/core", "@nestjs/common"]) {
+  const engines = view(pkg, "engines") as { node?: string } | undefined;
+  console.log(`${pkg}: runtime dependencies ${count(view(pkg, "dependencies"))}, ` +
+    `engines.node ${engines?.node ?? "(none declared)"}, unpacked ${kb(view(pkg, "dist.unpackedSize"))}`);
+}
+console.log("== Hono's own API, run without a server");
+const app = new Hono();
+app.get("/items/:id", (c) => c.json({ id: c.req.param("id") }));
+const ok = await app.request("/items/42");
+console.log(`GET /items/42 -> ${ok.status} ${await ok.text()} (${ok.headers.get("content-type")})`);
+const missing = await app.request("/nope");
+console.log(`GET /nope -> ${missing.status} ${await missing.text()}`);
+console.log(`the response is a web Response: ${ok instanceof Response}`);
+console.log("== the adapter that puts Hono on a Node server is a separate package");
+console.log(`@hono/node-server latest: ${view("@hono/node-server", "version")}`);

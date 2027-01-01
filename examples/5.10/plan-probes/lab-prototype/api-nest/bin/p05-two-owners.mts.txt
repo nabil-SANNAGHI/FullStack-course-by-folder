@@ -1,0 +1,75 @@
+// P5: who owns the signal. The real startApp (the coordinator of Section 4.11.11) with
+// Nest as its server, in a CHILD process (this file forks itself). Mode "coordinator":
+// the coordinator alone, as serve-nest.mts runs. Mode "both": Nest's enableShutdownHooks
+// is switched on as well (init is patched to call it), so one SIGTERM has two owners;
+// "both-grace" gives the coordinator a readiness grace longer than Nest's hooks take.
+// The driver signals the child by the pid spawn returned and prints the child's log
+// rows (time, pid, port and durations removed) and how it ended. No clock, no port.
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { createInterface } from "node:readline";
+import { NestApplication } from "@nestjs/core";
+import { startApp } from "../../server/src/app/start-app.mts";
+import { createNestHost } from "../src/nest-host.mts";
+
+const [, , role, mode = ""] = process.argv;
+
+if (role === "child") {
+  const env = {
+    API_TOKEN: "a-test-token-of-20-chars-or-more",
+    DATA_DIR: process.env["P5_DIR"] as string,
+    // a grace period longer than Nest's hooks: the coordinator is still in its first step
+    READINESS_GRACE_MS: mode === "both-grace" ? "2000" : "0",
+  };
+  if (mode.startsWith("both")) {
+    const init = NestApplication.prototype.init;
+    NestApplication.prototype.init = async function (this: NestApplication) {
+      this.enableShutdownHooks(); // the second owner
+      return init.call(this);
+    };
+  }
+  const host = createNestHost(env);
+  const app = await startApp(env, {
+    port: 0, diag: false, signals: true,
+    createServer: host.createServer,
+    extraSteps: [{ name: "nest", run: () => host.close() }],
+  });
+  host.attach(app.health);
+} else {
+  for (const m of ["coordinator", "both", "both-grace"]) {
+    const dir = mkdtempSync(path.join(tmpdir(), "p5-"));
+    const child = spawn(process.execPath, [process.argv[1] as string, "child", m], {
+      stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, P5_DIR: dir },
+    });
+    const ended = new Promise<string>((resolve) =>
+      child.on("exit", (code, signal) => resolve(`exit code=${code} signal=${signal}`)));
+    const rows: string[] = [];
+    const rl = createInterface({ input: child.stdout as NodeJS.ReadableStream });
+    const closed = new Promise<void>((resolve) => rl.once("close", () => resolve()));
+    await new Promise<void>((resolve) => {
+      rl.on("line", (line) => {
+        const row = JSON.parse(line) as Record<string, unknown>;
+        rows.push(`${String(row["msg"])}${typeof row["step"] === "string" ? ` [${row["step"]}]` : ""}` +
+          `${typeof row["signal"] !== "undefined" ? ` signal=${String(row["signal"])}` : ""}`);
+        if (row["msg"] === "listening") resolve();
+      });
+    });
+    child.kill("SIGTERM");
+    const status = await ended;
+    await closed;
+    console.log(`== ${m}`);
+    if (m === "both") {
+      // the two owners run side by side: the order of their rows and the exit code (0 or 1)
+      // depend on which finishes first, so only what never varies is printed
+      console.log(`  Nest ran its hooks with the signal name: ${rows.includes("api-nest stopped signal=SIGTERM")}`);
+      console.log(`  the coordinator ran its steps: ${rows.includes("shutdown started")}`);
+      console.log(`  the process ended by itself with a code of 0 or 1: ${/code=[01] signal=null/.test(status)}`);
+    } else {
+      for (const r of rows) console.log(`  ${r}`);
+      console.log(`  ${status}`);
+    }
+    rmSync(dir, { recursive: true, force: true });
+  }
+}

@@ -1,0 +1,57 @@
+// P9: the two compilers a Nest project can build with. tsc (through its API, with the
+// decorator options of acme-orders) and SWC (@swc/core 1.16.32, one transformSync) are
+// given the same source text: does each emit the constructor metadata that Nest's
+// injection reads (design:paramtypes), and what does each say about a type error?
+// SWC is named by the chapter, run once here. Nothing is written to disk.
+import ts from "typescript";
+import swc from "@swc/core";
+
+const good = `
+import { Injectable } from "@nestjs/common";
+@Injectable() export class Repo {}
+@Injectable() export class Service { constructor(repo: Repo) { void repo; } }
+`;
+const bad = `export const n: number = "not a number";\n`;
+
+function withTsc(source: string): { code: string; errors: string[] } {
+  const options: ts.CompilerOptions = {
+    target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.NodeNext, strict: true,
+    experimentalDecorators: true, emitDecoratorMetadata: true, noEmitOnError: false,
+    skipLibCheck: true, types: [],
+  };
+  const out = ts.transpileModule(source, { compilerOptions: options, fileName: "a.mts" });
+  const host = ts.createCompilerHost(options);
+  const original = host.getSourceFile.bind(host);
+  host.getSourceFile = (name, lang, ...rest) =>
+    name === "a.mts" ? ts.createSourceFile(name, source, lang) : original(name, lang, ...rest);
+  const program = ts.createProgram(["a.mts"], options, host);
+  const errors = ts.getPreEmitDiagnostics(program)
+    .filter((d) => d.file?.fileName === "a.mts").map((d) => `TS${d.code}`);
+  return { code: out.outputText, errors };
+}
+
+function withSwc(source: string, metadata: boolean): string {
+  return swc.transformSync(source, {
+    filename: "a.mts",
+    jsc: {
+      parser: { syntax: "typescript", decorators: true },
+      transform: { legacyDecorator: true, decoratorMetadata: metadata },
+      target: "es2022",
+    },
+    module: { type: "es6" },
+  }).code;
+}
+
+const tsc = withTsc(good);
+console.log("== the source: a service whose constructor takes a Repo");
+console.log(`tsc emits design:paramtypes: ${tsc.code.includes("design:paramtypes")}`);
+const swcOn = withSwc(good, true);
+const swcOff = withSwc(good, false);
+console.log(`swc (legacyDecorator + decoratorMetadata) emits design:paramtypes: ${swcOn.includes("design:paramtypes")}`);
+console.log(`swc with decoratorMetadata off emits design:paramtypes: ${swcOff.includes("design:paramtypes")}`);
+console.log("== the source: a number assigned a string");
+const broken = withTsc(bad);
+console.log(`tsc reports: ${broken.errors.join(", ") || "nothing"}`);
+let swcSays = "nothing";
+try { withSwc(bad, false); } catch (e) { swcSays = `an error: ${(e as Error).message.split("\n")[0]}`; }
+console.log(`swc reports: ${swcSays}`);

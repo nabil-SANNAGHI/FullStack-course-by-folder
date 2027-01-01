@@ -1,0 +1,133 @@
+// P7: what one request costs through more and more machinery, measured with the course's
+// own load script (server/bin/load.mts, Section 4.9.9), one SERVER PROCESS per
+// configuration (a fork of this compiled file) so the server and the load generator do
+// not share an event loop. The route is GET /items/42 -> {"id":"42"} in every
+// configuration. The printed output is only what must not vary (status and counts);
+// the numbers go to the file named by SAMPLES (two runs are compared by the plan, never
+// quoted as one figure). Besides the client's throughput the server process reports its
+// own CPU time (process.cpuUsage, user + system) before and after the measured run, so
+// the cost per request is the SERVER's even when the load generator is the bottleneck. LOAD is the file URL of load.mts. No port or pid is printed.
+import "reflect-metadata";
+import { spawn } from "node:child_process";
+import { createInterface } from "node:readline";
+import { appendFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { Controller, Get, Injectable, Module, Param } from "@nestjs/common";
+import type {
+  CallHandler, CanActivate, ExecutionContext, NestInterceptor, PipeTransform,
+} from "@nestjs/common";
+import { APP_GUARD, APP_INTERCEPTOR, APP_PIPE, NestFactory } from "@nestjs/core";
+import { ExpressAdapter } from "@nestjs/platform-express";
+import { FastifyAdapter } from "@nestjs/platform-fastify";
+import express from "express";
+import Fastify from "fastify";
+import { map, tap } from "rxjs";
+import type { AddressInfo } from "node:net";
+
+const CONFIGS = [
+  "node:http", "express", "fastify",
+  "nest+express (no pipeline)", "nest+express (pipeline)",
+  "nest+fastify (no pipeline)", "nest+fastify (pipeline)",
+] as const;
+
+// ------------------------------------------------------------------ the server side
+@Injectable() class AllowA implements CanActivate { canActivate(): boolean { return true; } }
+@Injectable() class AllowB implements CanActivate {
+  canActivate(context: ExecutionContext): boolean { return context.getType() === "http"; }
+}
+@Injectable() class Pass implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler) { return next.handle(); }
+}
+@Injectable() class Mapped implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler) { return next.handle().pipe(map((x: unknown) => x)); }
+}
+@Injectable() class Tapped implements NestInterceptor {
+  intercept(_c: ExecutionContext, next: CallHandler) { return next.handle().pipe(tap(() => undefined)); }
+}
+@Injectable() class Identity implements PipeTransform { transform(value: unknown): unknown { return value; } }
+
+@Controller("items")
+class Items { @Get(":id") one(@Param("id") id: string): { id: string } { return { id }; } }
+
+@Module({ controllers: [Items] }) class Bare {}
+@Module({
+  controllers: [Items],
+  providers: [
+    { provide: APP_GUARD, useClass: AllowA }, { provide: APP_GUARD, useClass: AllowB },
+    { provide: APP_INTERCEPTOR, useClass: Pass }, { provide: APP_INTERCEPTOR, useClass: Mapped },
+    { provide: APP_INTERCEPTOR, useClass: Tapped }, { provide: APP_PIPE, useClass: Identity },
+  ],
+})
+class Piped {}
+
+async function serve(config: string): Promise<number> {
+  const quiet = { logger: false, abortOnError: false } as const;
+  const id = (url: string | undefined): string => (url ?? "").split("/")[2] ?? "";
+  if (config === "node:http") {
+    const server = createServer((req, res) => {
+      const body = JSON.stringify({ id: id(req.url) });
+      res.writeHead(200, { "content-type": "application/json; charset=utf-8", "content-length": Buffer.byteLength(body) });
+      res.end(body);
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    return (server.address() as AddressInfo).port;
+  }
+  if (config === "express") {
+    const app = express();
+    app.get("/items/:id", (req, res) => void res.json({ id: req.params["id"] }));
+    const server = await new Promise<import("node:http").Server>((r) => { const s = app.listen(0, "127.0.0.1", () => r(s)); });
+    return (server.address() as AddressInfo).port;
+  }
+  if (config === "fastify") {
+    const app = Fastify();
+    app.get("/items/:id", async (req) => ({ id: (req.params as { id: string }).id }));
+    await app.listen({ port: 0, host: "127.0.0.1" });
+    return (app.server.address() as AddressInfo).port;
+  }
+  const module = config.includes("(pipeline)") ? Piped : Bare;
+  const app = config.startsWith("nest+express")
+    ? await NestFactory.create(module, new ExpressAdapter(), quiet)
+    : await NestFactory.create(module, new FastifyAdapter(), quiet);
+  await app.listen(0, "127.0.0.1");
+  return (app.getHttpServer().address() as AddressInfo).port;
+}
+
+// ---------------------------------------------------------------------- the driver
+if (process.argv[2] === "server") {
+  process.stdout.write(`READY ${await serve(process.argv[3] as string)}\n`);
+  createInterface({ input: process.stdin }).on("line", () => {
+    const u = process.cpuUsage();
+    process.stdout.write(`CPU ${u.user + u.system}\n`);
+  });
+} else {
+  const { loadRun } = (await import(process.env["LOAD"] as string)) as {
+    loadRun(url: string, o: { requests: number; concurrency: number }): Promise<{
+      requests: number; failed: number; throughput: number; p50: number; p95: number; p99: number }>;
+  };
+  const samples = process.env["SAMPLES"];
+  for (const config of CONFIGS) {
+    const child = spawn(process.execPath, [process.argv[1] as string, "server", config], { stdio: ["pipe", "pipe", "inherit"] });
+    const exited = new Promise<void>((resolve) => child.on("exit", () => resolve()));
+    const rl = createInterface({ input: child.stdout as NodeJS.ReadableStream });
+    const port = await new Promise<number>((resolve) => rl.once("line", (l) => resolve(Number(l.slice(6)))));
+    const cpu = (): Promise<number> => new Promise((resolve) => {
+      rl.once("line", (l) => resolve(Number(l.slice(4))));
+      (child.stdin as NodeJS.WritableStream).write("cpu\n");
+    });
+    const url = `http://127.0.0.1:${port}/items/42`;
+    const probe = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    const body = await probe.text();
+    await loadRun(url, { requests: 300, concurrency: 16 }); // warm-up: the JIT and the sockets
+    const before = await cpu();
+    const report = await loadRun(url, { requests: 3000, concurrency: 16 });
+    const after = await cpu();
+    child.kill("SIGTERM");
+    await exited;
+    const ordered = report.p50 <= report.p95 && report.p95 <= report.p99;
+    console.log(`${config}: GET /items/42 -> ${probe.status} ${body}; ${report.requests} requests, ` +
+      `${report.failed} failed, percentiles ordered ${ordered}, throughput positive ${report.throughput > 0}`);
+    if (samples !== undefined) {
+      appendFileSync(samples, `${config}: server CPU ${Math.round((after - before) / report.requests)} us/request, client throughput ${report.throughput}/s p50 ${report.p50} p95 ${report.p95} p99 ${report.p99} ms\n`);
+    }
+  }
+}

@@ -1,0 +1,28 @@
+// P12: the clinic case of Section 5.10.3. The details route WITHOUT its catch (the
+// controller is mutated by lab-extras.sh): Terminus throws a 503 HttpException for a
+// failing check, and the app's global exception filter (Section 5.5.9) answers what it
+// does not know with the contract's INTERNAL. Draining is the failing check.
+import { startApp } from "../../server/src/app/start-app.mts";
+import { createNestHost } from "../src/nest-host.mts";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+const dir = mkdtempSync(path.join(tmpdir(), "p12-"));
+const env = { API_TOKEN: "a-test-token-of-20-chars-or-more", DATA_DIR: dir, READINESS_GRACE_MS: "0", LOG_LEVEL: "warn" };
+const host = createNestHost(env);
+const app = await startApp(env, {
+  port: 0, diag: false, signals: false, sink: () => undefined, exit: () => undefined,
+  createServer: host.createServer,
+  extraSteps: [{ name: "nest", run: () => host.close() }],
+});
+host.attach(app.health);
+app.health.markDraining();
+const url = `http://127.0.0.1:${app.port}`;
+const ready = await fetch(`${url}/readyz`);
+console.log(`/readyz while draining: ${ready.status}`);
+const res = await fetch(`${url}/health/details`, { headers: { authorization: "Bearer tok-ana" } });
+console.log(`/health/details while draining: ${res.status} ${JSON.stringify(await res.json())}`);
+app.server.close();
+await host.close();
+rmSync(dir, { recursive: true, force: true });

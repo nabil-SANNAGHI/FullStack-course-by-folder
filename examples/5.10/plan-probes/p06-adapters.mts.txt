@@ -1,0 +1,91 @@
+// P6: the same Nest module on the Express adapter and on the Fastify adapter (12.8.0,
+// fastify 5.12.10): what differs for code that is ours. The response object a filter
+// receives; an Express-form filter on each; the adapter-neutral form (HttpAdapterHost);
+// default headers; the same 404; the listen call. Port 0; the port is never printed.
+import "reflect-metadata";
+import { Catch, Controller, Get, HttpException, Module } from "@nestjs/common";
+import type { ArgumentsHost, ExceptionFilter, INestApplication } from "@nestjs/common";
+import { APP_FILTER, HttpAdapterHost, NestFactory } from "@nestjs/core";
+import { ExpressAdapter } from "@nestjs/platform-express";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import { FastifyAdapter } from "@nestjs/platform-fastify";
+import type { NestFastifyApplication } from "@nestjs/platform-fastify";
+import type { AddressInfo } from "node:net";
+
+const shapes: string[] = [];
+
+@Catch(HttpException)
+class ExpressFormFilter implements ExceptionFilter {
+  catch(exception: HttpException, host: ArgumentsHost): void {
+    const response = host.switchToHttp().getResponse<Record<string, unknown>>();
+    const has = (name: string): string => `${name}:${typeof response[name] === "function"}`;
+    shapes.push(["status", "json", "set", "header", "send", "writeHead", "code"].map(has).join(" "));
+    // the Express form: response.status(code).json(body)
+    (response as unknown as { status(c: number): { json(b: unknown): void } })
+      .status(exception.getStatus()).json({ error: { code: "EXPRESS_FORM" } });
+  }
+}
+
+@Catch(HttpException)
+class NeutralFilter implements ExceptionFilter {
+  private readonly host: HttpAdapterHost;
+  constructor(host: HttpAdapterHost) { this.host = host; }
+  catch(exception: HttpException, host: ArgumentsHost): void {
+    const response = host.switchToHttp().getResponse();
+    const adapter = this.host.httpAdapter;
+    adapter.setHeader(response, "x-neutral", "yes");
+    adapter.reply(response, { error: { code: "NEUTRAL" } }, exception.getStatus());
+  }
+}
+
+@Controller()
+class Routes {
+  @Get("ping") ping(): { ok: true } { return { ok: true }; }
+  @Get("teapot") teapot(): never { throw new HttpException("short and stout", 418); }
+}
+
+function appModule(filter: "express-form" | "neutral") {
+  @Module({
+    controllers: [Routes],
+    providers: [{
+      provide: APP_FILTER,
+      useFactory: (host: HttpAdapterHost) => (filter === "neutral" ? new NeutralFilter(host) : new ExpressFormFilter()),
+      inject: [HttpAdapterHost],
+    }],
+  })
+  class M {}
+  return M;
+}
+
+async function start(adapter: "express" | "fastify", filter: "express-form" | "neutral"): Promise<{ app: INestApplication; base: string }> {
+  const options = { logger: false, abortOnError: false } as const;
+  const app: INestApplication = adapter === "express"
+    ? await NestFactory.create<NestExpressApplication>(appModule(filter), new ExpressAdapter(), options)
+    : await NestFactory.create<NestFastifyApplication>(appModule(filter), new FastifyAdapter(), options);
+  await app.listen(0, "127.0.0.1");
+  return { app, base: `http://127.0.0.1:${(app.getHttpServer().address() as AddressInfo).port}` };
+}
+
+const show = (res: Response, body: string, names: string[]): string =>
+  `${res.status} ${body.length > 70 ? body.slice(0, 70) + "..." : body} ` +
+  `[${names.map((n) => `${n}: ${res.headers.get(n) ?? "-"}`).join("; ")}]`;
+
+for (const adapter of ["express", "fastify"] as const) {
+  console.log(`== ${adapter} adapter`);
+  for (const filter of ["express-form", "neutral"] as const) {
+    const { app, base } = await start(adapter, filter);
+    try {
+      const ok = await fetch(`${base}/ping`, { signal: AbortSignal.timeout(5000) });
+      console.log(`  GET /ping (${filter}): ${show(ok, await ok.text(), ["content-type", "x-powered-by", "content-length"])}`);
+      shapes.length = 0;
+      const bad = await fetch(`${base}/teapot`, { signal: AbortSignal.timeout(5000) });
+      const text = await bad.text();
+      console.log(`  GET /teapot (${filter}): ${show(bad, text, ["content-type", "x-neutral"])}`);
+      if (filter === "express-form") console.log(`    the response object has: ${shapes[0]}`);
+      const missing = await fetch(`${base}/nope`, { signal: AbortSignal.timeout(5000) });
+      console.log(`  GET /nope (${filter}): ${show(missing, await missing.text(), [])}`);
+    } finally {
+      await app.close();
+    }
+  }
+}

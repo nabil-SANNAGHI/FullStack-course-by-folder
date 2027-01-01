@@ -1,0 +1,8 @@
+== the source: a service whose constructor takes a Repo
+tsc emits design:paramtypes: true
+swc (legacyDecorator + decoratorMetadata) emits design:paramtypes: true
+swc with decoratorMetadata off emits design:paramtypes: false
+== the source: a number assigned a string
+tsc reports: TS2322
+swc reports: nothing
+exit code 0

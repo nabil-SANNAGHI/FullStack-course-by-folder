@@ -1,0 +1,37 @@
+#### P5: who owns the signal
+== coordinator
+  api-nest ready
+  listening
+  shutdown started
+  shutdown step [not ready]
+  drained
+  shutdown step [drain]
+  shutdown step [store]
+  api-nest stopped signal=null
+  shutdown step [nest]
+  exit code=0 signal=null
+== both
+  Nest ran its hooks with the signal name: true
+  the coordinator ran its steps: true
+  the process ended by itself with a code of 0 or 1: true
+== both-grace
+  api-nest ready
+  listening
+  shutdown started
+  api-nest stopped signal=SIGTERM
+  second signal: exit now signal=SIGTERM
+  exit code=1 signal=null
+#### P13: the lab app under load, --cpu-prof, busy time by package
+load: 5000 requests, 0 failed
+exit code=0 signal=null
+profile written at exit: true
+packages seen in the profile: express, @nestjs/core, api-nest (this chapter's app), server (Part 04 code)
+#### P13b: the negative control of the production-deps test (the package.json as it is today)
+ℹ fail 1
+ℹ pass 1
+✖ every package the app imports is a production dependency
+✖ failing tests:
+#### P12: the details route without its catch
+/readyz while draining: 503
+/health/details while draining: 503 {"error":{"code":"INTERNAL"}}
+leftover processes (must print nothing):

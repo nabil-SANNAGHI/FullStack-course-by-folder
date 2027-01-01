@@ -1,0 +1,13 @@
+== what each package is made of (npm registry, latest; size is unpackedSize)
+express: runtime dependencies 28, engines.node >= 18, unpacked 75 KB
+fastify: runtime dependencies 15, engines.node (none declared), unpacked 3063 KB
+hono: runtime dependencies 0, engines.node >=22.12.0, unpacked 697 KB
+@nestjs/core: runtime dependencies 6, engines.node >= 20, unpacked 966 KB
+@nestjs/common: runtime dependencies 5, engines.node (none declared), unpacked 625 KB
+== Hono's own API, run without a server
+GET /items/42 -> 200 {"id":"42"} (application/json)
+GET /nope -> 404 404 Not Found
+the response is a web Response: true
+== the adapter that puts Hono on a Node server is a separate package
+@hono/node-server latest: 2.2.0
+exit code 0

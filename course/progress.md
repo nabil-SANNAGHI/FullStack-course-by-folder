@@ -1,6 +1,6 @@
 # Progress
 
-Next: Chapter 5.10 plan
+Next: Section 5.10.1
 
 Statuses: not started | planned (chapter plan approved) | in progress | drafted
 (written, review has open items) | complete (written and chapter review passed).
@@ -10,6 +10,7 @@ Update this file at the end of every writing session.
 
 | Date | Section | File | Notes |
 | --- | --- | --- | --- |
+| 2027-01-01 | Chapter 5.10 plan | course/plans/chapter-5.10.md (Status: approved, automatic), course/{outline,decisions (D430-D445),versions,progress}.md, examples/5.10/{build-section.mjs,build-key.mjs,check-blocks.mjs,samples.mjs,templates/,chapter-state/,plan-probes/ (p01-p11 and p16 probes, run-probes.sh, 01-16 saved outputs with -run1 twins, lab-prototype/ with apply-and-run.sh, lab-extras.sh, docker-evidence.sh, mutants.sh, copy-lib.sh)}, examples/5.{1..9}/check-blocks.mjs (5.10 chapter-state folder; 5.9 `closedAt = "27fbbcf"`), examples/tsconfig{,.nest}.json, scripts/typecheck-examples.mjs | Node v26.15.1. 9 core / 16 files / 6,200 words, ceilings +8% fixed. Versions: @nestjs/terminus 12.2.1, platform-fastify 12.8.0, fastify 5.12.10; SWC, Hono, nestjs-pino, @nestjs/observe named. Prototype on a copy of acme-orders: 325 Nest tests pass (293 + 32), contracts 21/21 and 24/24; mutation forecast 43 mutants: 38 killed, 5 survived, 0 hung; image built and run in a throwaway dockerd (`docker stop` exit 0). Findings: Express 5 is not an 11 to 12 change; two signal owners race; `@nestjs/microservices` is declared dev but shipped by peer resolution; client throughput cannot rank servers. acme-orders not touched. Next: Section 5.10.1 |
 | 2026-12-31 | 5.9 review fixes | reviews/chapter-5.9.md (Resolutions), book/05-express-nestjs/5.9.01 to .15 and .16 (generated), examples/5.9/{templates/,key-template.md,patterns.mts,errors.mts,clinic.mts,redis-transport.mts (+ saved outputs and -run1 twins),probe-lab-a-hang.sh,probe-lab-b-hang.sh,probe-lab-?-survivors.sh,probe-lab-?.sh (printed commands),lab-?-mutants-{output,detail}*,lab-?-mutant-reasons.tsv,lab-?-hang-output.txt,lab-?-{repeat,load}-output.txt,lab-a-dependency-output.txt}, course/{glossary,decisions (D418-D429),versions,progress}.md | Node v26.15.1. All 24 findings fixed (3 major, 13 minor, 8 nit; F-24 left as recommended, D421); `acme-orders`, `server/src` and `api-express/src` untouched. Hang scripts fixed (they printed the forced run's exit code): corrected runs show 4 Lab A and 2 Lab B mutants reach the 300/420 s limit plain, and only `m13` passes plain, so `m13` is a survivor: Lab A 23 of 179, Lab B 25 of 209 (D418, D423). Patterns, errors, clinic, Redis examples re-saved, two identical runs each. Chapter prose 6,213 words (5.9.16: 1,346; the script counts headings, D417 said 1,283); all sections within ceilings. Next: Chapter 5.10 plan |
 | 2026-12-31 | 5.9.16 Summary and key | book/05-express-nestjs/5.9.16-summary-answer-key.md (generated), examples/5.9/key-template.md, course/{decisions (D417),progress}.md | Key, 1,283 prose words (target 1,400, hard stop 1,450): summary table, checklist, further reading (saved probe lines), quiz answers from quiz-output.txt, six solutions with their saved checks, ten interview notes with grep/sed evidence. No glossary row. Chapter 5.9 prose 5,848 words. |
 | 2026-12-31 | 5.9.15 Interview (10) and quiz (9) | book/05-express-nestjs/5.9.15-interview-quiz.md (generated), examples/5.9/{quiz.mts,probe-quiz.sh,quiz-output.txt (+ -run1 twin),templates/5.9.15-interview-quiz.md}, course/{decisions (D415-D416),progress}.md | Node v26. One Nest program (run-nest-example; TCP on port 0, a gate, no clock, no port printed), run twice, identical: 1 `[]`, 2 `string`, 3 `Internal server error`, 4 `INVALID_INPUT`, 5 `nothing`, 6 `rpc`, 7 `EADDRINUSE`, 8 `3 tries, 3 side effects`, 9 `ECONNREFUSED`. Ten interview questions with follow-ups cite sections; answers go to 5.9.16 (`quiz-output.txt` is the Key's evidence). Glossary: 0 rows. 255 prose words (target 250, ceiling 270). Next: 5.9.16 |
@@ -971,7 +972,7 @@ Part status: planned (2026-12-29): 10 chapters, 164 section files, budget 64,000
 | 5.7 | Data Access in NestJS | complete |
 | 5.8 | Background Jobs, Scheduling & Queues | complete |
 | 5.9 | Microservices & Transports | complete |
-| 5.10 | NestJS in Production: Observability, Performance & Upgrades | not started |
+| 5.10 | NestJS in Production: Observability, Performance & Upgrades | planned |
 
 ### Part 06 — Databases, Caching & Data Modeling
 
